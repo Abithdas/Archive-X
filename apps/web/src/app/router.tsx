@@ -1,5 +1,10 @@
 import { noteLeft } from '@/features/entities/origin'
-import { Link, createRootRoute, createRoute, createRouter, redirect } from '@tanstack/react-router'
+import { Link, createRootRoute, createRoute, createRouter, redirect, useNavigate } from '@tanstack/react-router'
+import { useEffect } from 'react'
+import { useContentMode } from '@/features/content/useContentMode'
+import { experienceFrom } from '@/features/settings/logic'
+import { useExperienceSettings } from '@/features/settings/queries'
+import { pageHidden } from './pageVisibility'
 import { lazyPage as lazy } from './lazyRetry'
 const MovieDetailPage = lazy(() => import('@/features/series/MoviesPage').then((m) => ({ default: m.MovieDetailPage })))
 const DiscoverTitlePage = lazy(() => import('@/features/series/DiscoverPages').then((m) => ({ default: m.DiscoverTitlePage })))
@@ -23,10 +28,20 @@ import { ErrorScreen } from './ErrorScreen'
 import { Shell } from './Shell'
 
 const root = createRootRoute({ component: Shell })
-// The app opens on Photos; the video library lives at /videos.
-const index = createRoute({ getParentRoute: () => root, path: '/', beforeLoad: () => { throw redirect({ to: '/photos', replace: true }) } })
+// The app opens on Photos; the video library lives at /videos. In SFW, where the menus show only Home and Settings (pageVisibility.ts), it opens on Home.
+function Landing() {
+  const navigate = useNavigate()
+  const mode = useContentMode()
+  const experience = useExperienceSettings()
+  const ready = !mode.isPending && !experience.isPending
+  const exp = experienceFrom(experience.data)
+  const hidden = pageHidden('/photos', mode.data?.mode, mode.data?.mode === 'nsfw' ? exp.pages_nsfw : exp.pages_sfw)
+  useEffect(() => { if (ready) void navigate({ to: hidden ? '/videos' : '/photos', replace: true }) }, [ready, hidden, navigate])
+  return <div role="status" aria-label="Loading page" className="grid flex-1 place-items-center py-24"><span className="size-6 animate-spin rounded-full border-2 border-line border-t-accent" /></div>
+}
+const index = createRoute({ getParentRoute: () => root, path: '/', component: Landing })
 // Signed in already: /login (the address the server prints) just goes home. Signed out, the sign-in screen is shown before any page.
-const login = createRoute({ getParentRoute: () => root, path: '/login', beforeLoad: () => { throw redirect({ to: '/photos', replace: true }) } })
+const login = createRoute({ getParentRoute: () => root, path: '/login', component: Landing })
 const videos = createRoute({ getParentRoute: () => root, path: '/videos', component: LibraryPage })
 
 const movieDetail = createRoute({

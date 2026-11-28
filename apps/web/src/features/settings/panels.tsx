@@ -13,7 +13,9 @@ import { Switch } from '@/design/Switch'
 import { cn } from '@/design/cn'
 import { formatBytes } from '@/design/format'
 import { THEMES, SCALE_MAX, SCALE_MIN, SCALE_PRESETS } from '@/theme/themes'
-import { AUTONEXT_MODES, experienceFrom, pills, statusRows, type Experience, type PanelId } from './logic'
+import { OPTIONAL_PAGES, type PageMode } from '@/app/pageVisibility'
+import { labelsFor } from '@/features/content/labels'
+import { AUTONEXT_MODES, MENU_PAGES as MENU_ORDER, experienceFrom, pills, statusRows, type Experience, type PanelId } from './logic'
 import { useAuthStatus, useExperienceSettings, useIconsStatus, useMetadataSettings, usePreflight, useWebLogin } from './queries'
 import { CustomThemes } from './CustomThemes'
 import { useAppearance, useAppearanceActions } from './useAppearance'
@@ -116,6 +118,24 @@ function Row({ title, hint, children }: { title: string; hint?: string; children
   return <div className="flex items-center justify-between gap-4 border-b border-line py-3"><div className="min-w-0"><b className="block text-[15px]">{title}</b>{hint ? <small className="text-xs text-muted">{hint}</small> : null}</div>{children}</div>
 }
 
+/** Which pages the menus show in one mode: each page that is left out by default has its own switch, and each mode has its own set (app/pageVisibility.ts). */
+function PageSwitches({ mode, form, set }: { mode: PageMode; form: Experience; set: <K extends keyof Experience>(k: K, v: Experience[K]) => void }) {
+  const l = labelsFor(mode)
+  const names: Record<string, string> = { '/photos': 'Photos', '/performers': l.performers, '/studios': l.studios, '/operations': 'Operations', '/transfers': 'Transfers', '/ai': 'AI Assistance' }
+  const key = mode === 'sfw' ? 'pages_sfw' : 'pages_nsfw'
+  const on = form[key]
+  const toggle = (to: string, v: boolean) => set(key, MENU_ORDER.filter((p) => (p === to ? v : on.includes(p))))
+  return (
+    <section aria-label={`Pages in ${mode.toUpperCase()}`} className="mt-2 border-t border-line pt-3">
+      <h3 className="m-0 mb-1 text-sm font-bold">Pages in the menu: {mode.toUpperCase()}</h3>
+      <p className="m-0 pb-1 text-xs text-muted">{mode === 'sfw' ? 'Home and Settings are always shown. Switch on the others you want in the menu.' : 'Videos, Performers, Transfers and Settings are shown by default. Switch on the others you want in the menu.'}</p>
+      {OPTIONAL_PAGES[mode].map((to) => (
+        <Row key={to} title={names[to] ?? to}><Switch label={`${names[to]} in ${mode.toUpperCase()}`} checked={on.includes(to)} onChange={(v) => toggle(to, v)} /></Row>
+      ))}
+    </section>
+  )
+}
+
 export function ExperiencePanel() {
   const server = useExperienceSettings()
   const qc = useQueryClient()
@@ -148,6 +168,8 @@ export function ExperiencePanel() {
       <Row title="Ask to resume playback" hint="Offer to continue where you left off"><Switch label="Ask to resume playback" checked={form.resume_prompt} onChange={(v) => set('resume_prompt', v)} /></Row>
       <Row title="Live seek preview (timeline hover)" hint="Show frames while scrubbing"><Switch label="Live seek preview" checked={form.live_seek_preview} onChange={(v) => set('live_seek_preview', v)} /></Row>
       <p className="py-2 text-xs text-muted">Hover the playback timeline to preview a frame. On touch screens, drag to seek.</p>
+      <PageSwitches mode="sfw" form={form} set={set} />
+      <PageSwitches mode="nsfw" form={form} set={set} />
       <Row title="Trailers in expanded cards" hint="Movies and shows (SFW only): a muted trailer from YouTube plays in the card"><Switch label="Trailers in expanded cards" checked={form.hover_trailers} onChange={(v) => set('hover_trailers', v)} /></Row>
       <Row title="Ask about partial cache on close"><Switch label="Ask about partial cache on close" checked={form.partial_cache_prompt} onChange={(v) => set('partial_cache_prompt', v)} /></Row>
       <p className="py-2 text-xs text-muted">Off keeps cached bytes automatically without showing the close popup.</p>

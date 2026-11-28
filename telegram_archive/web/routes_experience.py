@@ -65,6 +65,16 @@ def _safe_theme_preset(value, legacy_mode='system'):
     return 'nord'
 
 
+# The pages the menus can leave out until Settings turns them on (the web app's pageVisibility.ts says which are left out in each mode).
+_OPTIONAL_PAGES = ('/photos', '/performers', '/studios', '/operations', '/transfers', '/ai')
+
+
+def _pages(value):
+    """A saved list of pages (comma separated) as a clean list: only known pages, each once, in the menu's order."""
+    have = {x.strip() for x in str(value or '').split(',')}
+    return [p for p in _OPTIONAL_PAGES if p in have]
+
+
 def _safe_grid_density(value):
     value = str(value or 'default').strip().lower()
     return value if value in {'compact', 'default', 'spacious'} else 'default'
@@ -329,6 +339,8 @@ def register(router, *, db, require_auth, resources=None, playback_state=None, p
             'ui_scale': _safe_ui_scale(db.setting('ax_ui_scale', '100')),
             'live_seek_preview': bool(db.setting('ta_live_seek_preview', '1') not in {'0', 'false', 'False'}),
             'hover_trailers': bool(db.setting('ta_hover_trailers', '1') not in {'0', 'false', 'False'}),
+            'pages_sfw': _pages(db.setting('ta_pages_sfw', '')),
+            'pages_nsfw': _pages(db.setting('ta_pages_nsfw', '')),
             'resume_prompt': bool(db.setting('ta_resume_prompt', '1') not in {'0', 'false', 'False'}),
             'partial_cache_prompt': bool(db.setting('ta_partial_cache_prompt', '0') not in {'0', 'false', 'False'}),
         }
@@ -339,7 +351,7 @@ def register(router, *, db, require_auth, resources=None, playback_state=None, p
     async def save_experience_settings(request: Request):
         require_auth(request)
         data = await request.json()
-        allowed = {'autoplay','autonext','autonext_mode','theme_mode','theme_preset','grid_density','ui_scale','live_seek_preview','resume_prompt','partial_cache_prompt','hover_trailers'}
+        allowed = {'autoplay','autonext','autonext_mode','theme_mode','theme_preset','grid_density','ui_scale','live_seek_preview','resume_prompt','partial_cache_prompt','hover_trailers','pages_sfw','pages_nsfw'}
         for k in allowed:
             if k not in data:
                 continue
@@ -347,6 +359,8 @@ def register(router, *, db, require_auth, resources=None, playback_state=None, p
             if k in {'autoplay','autonext','live_seek_preview','resume_prompt','partial_cache_prompt','hover_trailers'}:
                 v = '1' if bool(v) else '0'
                 db.set_setting(f'ta_{k}', v)
+            elif k in {'pages_sfw','pages_nsfw'}:
+                db.set_setting(f'ta_{k}', ','.join(_pages(','.join(str(x) for x in v) if isinstance(v, list) else '')))
             elif k == 'theme_mode':
                 v = str(v).strip().lower()
                 if v == 'auto-time': v = 'system'

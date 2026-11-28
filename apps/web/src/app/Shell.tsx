@@ -24,6 +24,7 @@ import { useSearch } from './search'
 import { toggleTheme, useTheme } from './theme'
 import { useUi } from './ui'
 import { useNavMode } from './navMode'
+import { usePageShown } from './pageVisibility'
 import { versionLabel } from './versionLabel'
 import { useCustomChrome, windowActions } from './windowChrome'
 import { useAppearance, useAppearanceActions, useAppearanceSync } from '@/features/settings/useAppearance'
@@ -329,7 +330,8 @@ export function Shell(): ReactNode {
     }
   }
   const labels = useLabels()
-  const GROUPS = groupsFor(labels)
+  const shown = usePageShown()
+  const GROUPS = groupsFor(labels).map((g) => ({ ...g, items: g.items.filter((n) => shown(n.to)) })).filter((g) => g.items.length)   // (SFW: only Home and Settings, unless Settings says otherwise)
   const phone = GROUPS.flatMap((g) => g.items).filter((n) => PHONE_NAV.includes(n.to))
   const activity = useActivity()
   const nav = useNavMode()

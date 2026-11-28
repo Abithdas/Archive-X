@@ -1,3 +1,4 @@
+import { usePageShown } from './pageVisibility'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from '@/api/client'
 import { entitiesUrl } from '@/api/hooks'
@@ -17,6 +18,9 @@ const readRecent = (): string[] => { try { const v = JSON.parse(localStorage.get
 const writeRecent = (id: string) => { try { localStorage.setItem(RECENT_KEY, JSON.stringify([id, ...readRecent().filter((x) => x !== id)].slice(0, 6))) } catch { /* private mode */ } }
 
 /** Ctrl K palette: pages, actions and, once you type, matching performers and studios; recent choices first; arrows + Enter, Esc closes. */
+/** The page each "Go to" command opens, for the pages SFW hides from the menus (see pageVisibility.ts). */
+const PAGE_OF: Record<string, string> = { photos: '/photos', people: '/photos', performers: '/performers', studios: '/studios', ops: '/operations', transfers: '/transfers' }
+
 export function CommandPalette() {
   const open = useUi((s) => s.palette)
   const { setPalette, setNotifications, requestSearchFocus } = useUi.getState()
@@ -31,6 +35,7 @@ export function CommandPalette() {
   const performers = useQuery({ queryKey: ['entities', 'performers'] as const, queryFn: () => api<Entity[]>(entitiesUrl('performers')), staleTime: 30_000, enabled: lookup })
   const studios = useQuery({ queryKey: ['entities', 'studios'] as const, queryFn: () => api<Entity[]>(entitiesUrl('studios')), staleTime: 30_000, enabled: lookup })
 
+  const pageShown = usePageShown()
   const cmds: Cmd[] = useMemo(() => [
     { id: 'photos', group: 'Go to', label: 'Open Photos', hint: 'Browse images and people', run: () => void navigate({ to: '/photos' }) },
     { id: 'people', group: 'Go to', label: 'Open People', hint: 'Faces found in your photos', run: () => { usePhotoStore.getState().setTab('faces'); void navigate({ to: '/photos' }) } },
@@ -44,7 +49,7 @@ export function CommandPalette() {
     { id: 'notifications', group: 'Actions', label: 'Open Notifications', hint: 'Important updates from your library', run: () => setNotifications(true) },
     { id: 'clear', group: 'Actions', label: 'Clear library filters', hint: 'Reset search and filters', run: () => { useLibraryStore.getState().resetFilters(); useSearch.getState().set('') } },
     { id: 'refresh', group: 'Actions', label: 'Refresh library', hint: 'Reload the selected channels', run: () => void qc.invalidateQueries({ queryKey: ['library'] }) },
-  ], [navigate, qc, requestSearchFocus, setNotifications])
+  ].filter((c) => !PAGE_OF[c.id] || pageShown(PAGE_OF[c.id]!)), [navigate, qc, requestSearchFocus, setNotifications, pageShown])
 
   const entityCmd = (kind: 'performers' | 'studios', e: Entity): Cmd => ({ id: `${kind}:${e.id}:${e.name}`, group: kind === 'performers' ? 'Performers' : 'Studios', label: e.name, hint: `${e.video_count} video${e.video_count === 1 ? '' : 's'}`, run: () => void navigate({ to: kind === 'performers' ? '/performers/$id' : '/studios/$id', params: { id: String(e.id) } }) })
   const shown: Cmd[] = useMemo(() => {
@@ -54,14 +59,14 @@ export function CommandPalette() {
         const c = byId.get(id)
         if (c) return [{ ...c, group: 'Recent' }]
         const m = /^(performers|studios):(\d+):(.*)$/.exec(id)
-        return m ? [{ ...entityCmd(m[1] as 'performers' | 'studios', { id: Number(m[2]), name: m[3]!, video_count: 0 } as Entity), id, group: 'Recent', hint: m[1] === 'performers' ? 'Performer' : 'Studio' }] : []
+        return m && pageShown(`/${m[1]}`) ? [{ ...entityCmd(m[1] as 'performers' | 'studios', { id: Number(m[2]), name: m[3]!, video_count: 0 } as Entity), id, group: 'Recent', hint: m[1] === 'performers' ? 'Performer' : 'Studio' }] : []
       }).slice(0, 4)
       return [...recents, ...cmds]
     }
     const match = (c: Cmd) => `${c.label} ${c.hint}`.toLowerCase().includes(term)
     const pick = (kind: 'performers' | 'studios', list?: Entity[]) => (list ?? []).filter((e) => e.name.toLowerCase().includes(term)).sort((a, b) => Number(b.name.toLowerCase().startsWith(term)) - Number(a.name.toLowerCase().startsWith(term)) || b.video_count - a.video_count).slice(0, 5).map((e) => entityCmd(kind, e))
-    return [...cmds.filter(match), ...pick('performers', performers.data), ...pick('studios', studios.data)]
-  }, [cmds, recent, term, performers.data, studios.data]) // eslint-disable-line react-hooks/exhaustive-deps
+    return [...cmds.filter(match), ...(pageShown('/performers') ? pick('performers', performers.data) : []), ...(pageShown('/studios') ? pick('studios', studios.data) : [])]
+  }, [cmds, recent, term, performers.data, studios.data, pageShown]) // eslint-disable-line react-hooks/exhaustive-deps
   const idx = Math.min(i, Math.max(0, shown.length - 1))
 
   useEffect(() => {

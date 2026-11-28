@@ -93,15 +93,20 @@ export interface Experience {
   resume_prompt: boolean
   live_seek_preview: boolean
   hover_trailers: boolean
+  /** The menu pages switched on in each mode (the others are left out of the menus: app/pageVisibility.ts). */
+  pages_sfw: string[]
+  pages_nsfw: string[]
   partial_cache_prompt: boolean
   autonext_mode: string
 }
 /** Server → form, with the same defaults as the classic loader (resume and seek preview default on, partial-cache prompt off). */
+export const MENU_PAGES = ['/photos', '/performers', '/studios', '/operations', '/transfers', '/ai']
+const pagesOf = (v: unknown): string[] => (Array.isArray(v) ? MENU_PAGES.filter((p) => v.includes(p)) : [])
 export function experienceFrom(r: Obj | undefined): Experience {
   const x = r ?? {}
   const mode = s(x.autonext_mode)
   return {
-    autoplay: Boolean(x.autoplay), autonext: Boolean(x.autonext), resume_prompt: x.resume_prompt !== false, live_seek_preview: x.live_seek_preview !== false, hover_trailers: x.hover_trailers !== false,
+    autoplay: Boolean(x.autoplay), autonext: Boolean(x.autonext), resume_prompt: x.resume_prompt !== false, live_seek_preview: x.live_seek_preview !== false, hover_trailers: x.hover_trailers !== false, pages_sfw: pagesOf(x.pages_sfw), pages_nsfw: pagesOf(x.pages_nsfw),
     partial_cache_prompt: x.partial_cache_prompt === true, autonext_mode: AUTONEXT_MODES.some(([k]) => k === mode) ? mode : 'context',
   }
 }

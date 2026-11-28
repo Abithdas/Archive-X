@@ -100,7 +100,7 @@ describe('Experience', () => {
     fireEvent.click(screen.getByRole('switch', { name: 'Autoplay next' }))
     fireEvent.click(screen.getByRole('button', { name: 'Save experience settings' }))
     await waitFor(() => expect(calls.some((c) => c.method === 'POST' && c.url === '/api/settings/experience')).toBe(true))
-    expect(calls.find((c) => c.method === 'POST')!.body).toEqual({ autoplay: true, autonext: true, resume_prompt: true, live_seek_preview: true, hover_trailers: true, partial_cache_prompt: false, autonext_mode: 'studio' })
+    expect(calls.find((c) => c.method === 'POST')!.body).toEqual({ autoplay: true, autonext: true, resume_prompt: true, live_seek_preview: true, hover_trailers: true, pages_sfw: [], pages_nsfw: [], partial_cache_prompt: false, autonext_mode: 'studio' })
   })
 })
 
@@ -131,5 +131,19 @@ describe('Appearance', () => {
     expect(screen.getByRole('slider', { name: 'Interface scale' })).toHaveValue('130')
     fireEvent.change(screen.getByRole('slider', { name: 'Interface scale' }), { target: { value: '85' } })
     expect(document.documentElement.dataset.uiScale).toBe('85')
+  })
+
+  it('has its own switches for the pages of the SFW menu and of the NSFW menu, off by default, and saves each list', async () => {
+    const calls = mount()
+    fireEvent.click(await screen.findByRole('button', { name: 'Experience' }))
+    await waitFor(() => expect(screen.getByRole('switch', { name: 'Autoplay' })).toBeChecked())      // (the saved settings have arrived)
+    for (const name of ['Photos in SFW', 'Cast in SFW', 'Studios & Networks in SFW', 'Operations in SFW', 'Transfers in SFW', 'AI Assistance in SFW', 'Photos in NSFW', 'Studios in NSFW', 'Operations in NSFW', 'AI Assistance in NSFW']) expect(screen.getByRole('switch', { name })).not.toBeChecked()
+    expect(screen.queryByRole('switch', { name: 'Transfers in NSFW' })).toBeNull()      // NSFW already shows Videos, Performers and Transfers
+    fireEvent.click(screen.getByRole('switch', { name: 'AI Assistance in SFW' }))
+    fireEvent.click(screen.getByRole('switch', { name: 'Photos in SFW' }))
+    fireEvent.click(screen.getByRole('switch', { name: 'Studios in NSFW' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Save experience settings' }))
+    await waitFor(() => expect(calls.some((c) => c.method === 'POST' && c.url === '/api/settings/experience')).toBe(true))
+    expect(calls.find((c) => c.method === 'POST')!.body).toMatchObject({ pages_sfw: ['/photos', '/ai'], pages_nsfw: ['/studios'] })
   })
 })

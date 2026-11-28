@@ -28,3 +28,16 @@ def test_trailers_in_cards_are_on_by_default_and_can_be_turned_off_and_on(client
     for value in (False, True, False):
         assert c.post("/api/settings/experience", json={"hover_trailers": value}, headers=H).status_code == 200
         assert c.get("/api/settings/experience", headers=H).json()["hover_trailers"] is value
+
+
+def test_the_menu_pages_of_each_mode_are_saved_separately_and_cleaned(client):
+    c, _ = client
+    got = c.get("/api/settings/experience", headers=H).json()
+    assert got["pages_sfw"] == [] and got["pages_nsfw"] == []                      # both modes start with the default pages only
+    r = c.post("/api/settings/experience", json={"pages_sfw": ["/ai", "/photos", "/photos", "/nope"], "pages_nsfw": ["/studios"]}, headers=H)
+    assert r.status_code == 200
+    got = c.get("/api/settings/experience", headers=H).json()
+    assert got["pages_sfw"] == ["/photos", "/ai"] and got["pages_nsfw"] == ["/studios"]    # known pages only, once each, in the menu's order
+    c.post("/api/settings/experience", json={"pages_sfw": []}, headers=H)
+    got = c.get("/api/settings/experience", headers=H).json()
+    assert got["pages_sfw"] == [] and got["pages_nsfw"] == ["/studios"]
