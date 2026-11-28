@@ -273,12 +273,15 @@ def _scale_filter(info: dict) -> list[str]:
     return []
 
 
-def plan_compat(info: dict) -> dict:
-    """Which streams can be copied unchanged and which must be converted."""
+def plan_compat(info: dict, hevc_copy: bool = False) -> dict:
+    """Which streams can be copied unchanged and which must be converted.
+
+    ``hevc_copy``: the player says this web view decodes HEVC itself (Windows' own decoder, on the GPU), so HEVC video is copied into the MP4 too
+    and only the audio is converted. That is the difference between a stream that runs far ahead of playback and one that buffers."""
     vc = (info.get("vcodec") or "").lower()
     pix = (info.get("pix_fmt") or "").lower()
     ac = (info.get("acodec") or "").lower()
-    copy_video = vc == "h264" and pix in ("yuv420p", "yuvj420p", "")
+    copy_video = (vc == "h264" and pix in ("yuv420p", "yuvj420p", "")) or (hevc_copy and vc in ("hevc", "h265") and pix in ("yuv420p", "yuv420p10le", ""))
     copy_audio = ac in MP4_COPY_AUDIO
     return {"copy_video": copy_video, "copy_audio": copy_audio, "has_audio": bool(ac)}
 
@@ -358,13 +361,13 @@ def hwaccel_input_args(hardware_profile: dict | None, encoder: str = "") -> list
         pass
     return args
 
-def compat_command(ffmpeg: str, url: str, info: dict, t0: float, encoder: str, hardware_profile: dict | None = None, *, force_transcode_video: bool = False, force_transcode_audio: bool = False) -> list[str]:
+def compat_command(ffmpeg: str, url: str, info: dict, t0: float, encoder: str, hardware_profile: dict | None = None, *, force_transcode_video: bool = False, force_transcode_audio: bool = False, hevc_copy: bool = False) -> list[str]:
     """Continuous fragmented MP4 from position t0 (seconds).
 
     ``force_transcode_video`` enables accurate decode/discard when copying from
     an unknown keyframe would violate the preview timestamp selected by the user.
     """
-    plan = plan_compat(info)
+    plan = plan_compat(info, hevc_copy)
     if force_transcode_video:
         plan["copy_video"] = False
     if force_transcode_audio:
@@ -377,6 +380,8 @@ def compat_command(ffmpeg: str, url: str, info: dict, t0: float, encoder: str, h
     cmd += ["-i", url, "-map", "0:v:0", "-map", "0:a:0?", "-sn", "-dn", "-map_metadata", "-1"]
     if plan["copy_video"]:
         cmd += ["-c:v", "copy"]
+        if str(info.get("vcodec") or "").lower() in ("hevc", "h265"):
+            cmd += ["-tag:v", "hvc1"]   # the tag browsers look for in an MP4
     else:
         cmd += _scale_filter(info) + _encoder_args(encoder, int(info.get("height") or 0), float(info.get("fps") or 0))
         cmd += ["-profile:v", "main", "-level:v", "4.1"]

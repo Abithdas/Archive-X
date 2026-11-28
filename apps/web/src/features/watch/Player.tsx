@@ -25,7 +25,11 @@ export const nextRate = (r: number) => RATES[(RATES.findIndex((x) => x === r) + 
 /** The player's box over the whole screen (it is in the top layer, whose containing block is the screen). */
 const FULL_BOX: React.CSSProperties = { position: 'fixed', inset: 0, width: '100%', height: '100%', maxWidth: 'none', maxHeight: 'none', margin: 0, padding: 0, border: 0, overflow: 'hidden' }
 /** How to ask this PC for a converted version of the video: `url(t)` starts it at second `t`; `info` answers its length (`{ duration }`) when the page does not know it. */
-export interface Convert { url: (t: number) => string; info?: string }
+export interface Convert { url: (t: number, hevc?: boolean) => string; info?: string }
+/** Whether this web view decodes HEVC itself (Windows' own decoder, on the GPU): then a conversion keeps the video as it is and changes only the sound. */
+export const canDecodeHevc = (): boolean => {
+  try { return typeof document !== 'undefined' && document.createElement('video').canPlayType('video/mp4; codecs="hvc1.1.6.L120.90"') !== '' } catch { return false }
+}
 const clampTime = (t: number, dur: number) => Math.max(0, Number.isFinite(dur) && dur > 0 ? Math.min(dur, t) : t)
 
 /**
@@ -68,7 +72,9 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
   const [convDur, setConvDur] = useState(0)
   const base = conv?.base ?? 0
   const now = () => base + (video.current?.currentTime ?? 0)
-  const activeSrc = conv && convert ? convert.url(conv.base) : src
+  const [hevcBad, setHevcBad] = useState(false)   // the copied HEVC picture did not show: the video is converted after all
+  const activeSrc = conv && convert ? convert.url(conv.base, canDecodeHevc() && !hevcBad) : src
+  useEffect(() => { setHevcBad(false) }, [src])
   useEffect(() => { setConv(null); setConvDur(0) }, [src])
   useEffect(() => {
     if (!conv || !convert?.info) return
@@ -80,6 +86,7 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
   /** The player cannot play this: convert it from where it stopped (once), and only when that fails too is the video unplayable. */
   const fail = () => {
     if (convert && !conv) { keepPlaying.current = !(video.current?.paused ?? true) || autoPlay; setConv({ base: Math.max(0, now() || pendingStart.current || startAt || 0) }); setLoading(true); return }
+    if (convert && conv && canDecodeHevc() && !hevcBad) { keepPlaying.current = true; setHevcBad(true); setConv({ base: now() }); setLoading(true); return }   // the HEVC-copy stream failed: once more, converting the video too
     setFailed(true); setLoading(false)
   }
   const silentChecked = useRef(false)
@@ -95,10 +102,11 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
   /** The sound plays but not one picture byte is ever decoded (HEVC, MPEG-4, ProRes or MJPEG this web view has no decoder for: a black screen with sound, and no error to react to):
    *  the video is converted. */
   const checkBlack = (v: HTMLVideoElement) => {
-    if (blackChecked.current || conv || v.paused || v.currentTime < 1.5) return
+    if (blackChecked.current || v.paused || v.currentTime < 1.5) return
     const c = v as HTMLVideoElement & { webkitVideoDecodedByteCount?: number }
     if (c.webkitVideoDecodedByteCount !== 0) return   // a picture is being decoded (or this browser does not tell)
     blackChecked.current = true
+    if (conv) { if (convert && canDecodeHevc() && !hevcBad) { keepPlaying.current = true; setHevcBad(true); setConv({ base: now() }); setLoading(true) } return }   // a copied HEVC picture that does not show: convert the video too
     if (convert) { keepPlaying.current = true; setConv({ base: v.currentTime }); setLoading(true) }
   }
   const failRef = useRef(fail)

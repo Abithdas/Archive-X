@@ -49,7 +49,7 @@ def register_playback_compat_routes(
     # FFmpeg compat stream.
     # ------------------------------------------------------------------
     """Register compatibility stream, HLS and external player routes."""
-    async def _start_compat_process(channel_id: int, message_id: int, info: dict, t0: float, selected: dict, *, force_transcode_video: bool = False, force_transcode_audio: bool = False):
+    async def _start_compat_process(channel_id: int, message_id: int, info: dict, t0: float, selected: dict, *, force_transcode_video: bool = False, force_transcode_audio: bool = False, hevc_copy: bool = False):
         """Start live compatibility output and fall through to a safe backend if
         the selected decoder/encoder cannot emit a first browser chunk.
 
@@ -57,7 +57,7 @@ def register_playback_compat_routes(
         optimization; interactive playback must never wait for the entire file.
         """
         ffmpeg = media_tools.find_ffmpeg()
-        plan = media_tools.plan_compat(info) if info.get("vcodec") else {"copy_video": False, "copy_audio": False, "has_audio": False}
+        plan = media_tools.plan_compat(info, hevc_copy) if info.get("vcodec") else {"copy_video": False, "copy_audio": False, "has_audio": False}
         if force_transcode_video:
             plan["copy_video"] = False
         if force_transcode_audio:
@@ -86,6 +86,7 @@ def register_playback_compat_routes(
                 info if info.get("vcodec") else {}, t0, encoder, profile,
                 force_transcode_video=force_transcode_video,
                 force_transcode_audio=force_transcode_audio,
+                hevc_copy=hevc_copy,
             )
             try:
                 proc=await asyncio.create_subprocess_exec(
@@ -167,8 +168,13 @@ def register_playback_compat_routes(
         try: target_time = max(0.0, float(request.query_params.get("t", "0") or 0))
         except (TypeError, ValueError, OverflowError): target_time = 0.0
         info = await _compat_info(channel_id, message_id)
-        selected = await _select_compat_profile((channel_id, message_id), info)
-        plan = media_tools.plan_compat(info) if info.get("vcodec") else {"copy_video": False, "copy_audio": False, "has_audio": False}
+        # The player asks for `hevc=1` when this web view decodes HEVC itself: the video is then copied and only the audio is converted (no MSE path: its codec string is H.264).
+        hevc_copy = request.query_params.get("hevc") == "1" and request.query_params.get("mse") != "1" and request.query_params.get("mse_force_transcode") != "1"
+        plan = media_tools.plan_compat(info, hevc_copy) if info.get("vcodec") else {"copy_video": False, "copy_audio": False, "has_audio": False}
+        if plan.get("copy_video"):
+            selected = {"status": "ready", "decoder": None, "encoder": "copy", "profile": {}}   # nothing to probe: no encoder is used
+        else:
+            selected = await _select_compat_profile((channel_id, message_id), info)
         mse_mode = request.query_params.get("mse") == "1" or request.query_params.get("mse_force_transcode") == "1"
         force_mse_compatibility = request.query_params.get("mse_force_transcode") == "1"
         force_transcode_video = force_mse_compatibility
@@ -209,6 +215,7 @@ def register_playback_compat_routes(
                 channel_id, message_id, info, stream_start, selected,
                 force_transcode_video=force_transcode_video,
                 force_transcode_audio=force_transcode_audio,
+                hevc_copy=hevc_copy,
             )
         except Exception:
             if acquired and resources is not None:
