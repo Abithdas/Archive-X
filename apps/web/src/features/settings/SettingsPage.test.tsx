@@ -133,17 +133,30 @@ describe('Appearance', () => {
     expect(document.documentElement.dataset.uiScale).toBe('85')
   })
 
-  it('has its own switches for the pages of the SFW menu and of the NSFW menu, off by default, and saves each list', async () => {
+  it('shows only the switches for the pages of the mode you are in, off by default, and saves that list', async () => {
     const calls = mount()
     fireEvent.click(await screen.findByRole('button', { name: 'Experience' }))
     await waitFor(() => expect(screen.getByRole('switch', { name: 'Autoplay' })).toBeChecked())      // (the saved settings have arrived)
-    for (const name of ['Photos in SFW', 'Cast in SFW', 'Studios & Networks in SFW', 'Operations in SFW', 'Transfers in SFW', 'AI Assistance in SFW', 'Photos in NSFW', 'Studios in NSFW', 'Operations in NSFW', 'AI Assistance in NSFW']) expect(screen.getByRole('switch', { name })).not.toBeChecked()
-    expect(screen.queryByRole('switch', { name: 'Transfers in NSFW' })).toBeNull()      // NSFW already shows Videos, Performers and Transfers
+    for (const name of ['Photos in SFW', 'Cast in SFW', 'Studios & Networks in SFW', 'Operations in SFW', 'Transfers in SFW', 'AI Assistance in SFW']) expect(await screen.findByRole('switch', { name })).not.toBeChecked()
+    expect(screen.queryByRole('switch', { name: /in NSFW$/ })).toBeNull()                    // SFW shows only SFW's pages: never NSFW's
+    expect(screen.getByRole('switch', { name: 'Trailers in expanded cards' })).toBeInTheDocument()   // (a SFW-only setting)
     fireEvent.click(screen.getByRole('switch', { name: 'AI Assistance in SFW' }))
     fireEvent.click(screen.getByRole('switch', { name: 'Photos in SFW' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Save experience settings' }))
+    await waitFor(() => expect(calls.some((c) => c.method === 'POST' && c.url === '/api/settings/experience')).toBe(true))
+    expect(calls.find((c) => c.method === 'POST')!.body).toMatchObject({ pages_sfw: ['/photos', '/ai'], pages_nsfw: [] })
+  })
+  it('in NSFW shows the NSFW pages only, and none of SFW\'s', async () => {
+    const calls = mount((url) => (url === '/api/content-mode' ? json({ ok: true, mode: 'nsfw', pin_set: false, locked_for: 0 }) : undefined))
+    fireEvent.click(await screen.findByRole('button', { name: 'Experience' }))
+    for (const name of ['Photos in NSFW', 'Studios in NSFW', 'Operations in NSFW', 'AI Assistance in NSFW']) expect(await screen.findByRole('switch', { name })).not.toBeChecked()
+    expect(screen.queryByRole('switch', { name: /in SFW$/ })).toBeNull()
+    expect(screen.queryByRole('switch', { name: 'Transfers in NSFW' })).toBeNull()      // NSFW already shows Videos, Performers and Transfers
+    expect(screen.queryByRole('switch', { name: 'Trailers in expanded cards' })).toBeNull()
     fireEvent.click(screen.getByRole('switch', { name: 'Studios in NSFW' }))
     fireEvent.click(screen.getByRole('button', { name: 'Save experience settings' }))
     await waitFor(() => expect(calls.some((c) => c.method === 'POST' && c.url === '/api/settings/experience')).toBe(true))
-    expect(calls.find((c) => c.method === 'POST')!.body).toMatchObject({ pages_sfw: ['/photos', '/ai'], pages_nsfw: ['/studios'] })
+    expect(calls.find((c) => c.method === 'POST')!.body).toMatchObject({ pages_sfw: [], pages_nsfw: ['/studios'] })
   })
 })
+

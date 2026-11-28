@@ -15,6 +15,7 @@ import { formatBytes } from '@/design/format'
 import { THEMES, SCALE_MAX, SCALE_MIN, SCALE_PRESETS } from '@/theme/themes'
 import { OPTIONAL_PAGES, type PageMode } from '@/app/pageVisibility'
 import { labelsFor } from '@/features/content/labels'
+import { useContentMode } from '@/features/content/useContentMode'
 import { AUTONEXT_MODES, MENU_PAGES as MENU_ORDER, experienceFrom, pills, statusRows, type Experience, type PanelId } from './logic'
 import { useAuthStatus, useExperienceSettings, useIconsStatus, useMetadataSettings, usePreflight, useWebLogin } from './queries'
 import { CustomThemes } from './CustomThemes'
@@ -118,7 +119,18 @@ function Row({ title, hint, children }: { title: string; hint?: string; children
   return <div className="flex items-center justify-between gap-4 border-b border-line py-3"><div className="min-w-0"><b className="block text-[15px]">{title}</b>{hint ? <small className="text-xs text-muted">{hint}</small> : null}</div>{children}</div>
 }
 
-/** Which pages the menus show in one mode: each page that is left out by default has its own switch, and each mode has its own set (app/pageVisibility.ts). */
+/** A titled group of settings with its own box, so the Experience tab reads in parts instead of one long list. */
+function Group({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
+  return (
+    <section aria-label={title} className={BOX}>
+      <h3 className="m-0 text-base font-extrabold">{title}</h3>
+      {hint ? <p className="m-0 mt-1 text-xs text-muted">{hint}</p> : null}
+      <div className="mt-2">{children}</div>
+    </section>
+  )
+}
+
+/** Which pages the menu shows in the mode you are in: each page that is left out by default has its own switch, and each mode has its own set (app/pageVisibility.ts). Only this mode's set is shown. */
 function PageSwitches({ mode, form, set }: { mode: PageMode; form: Experience; set: <K extends keyof Experience>(k: K, v: Experience[K]) => void }) {
   const l = labelsFor(mode)
   const names: Record<string, string> = { '/photos': 'Photos', '/performers': l.performers, '/studios': l.studios, '/operations': 'Operations', '/transfers': 'Transfers', '/ai': 'AI Assistance' }
@@ -126,19 +138,18 @@ function PageSwitches({ mode, form, set }: { mode: PageMode; form: Experience; s
   const on = form[key]
   const toggle = (to: string, v: boolean) => set(key, MENU_ORDER.filter((p) => (p === to ? v : on.includes(p))))
   return (
-    <section aria-label={`Pages in ${mode.toUpperCase()}`} className="mt-2 border-t border-line pt-3">
-      <h3 className="m-0 mb-1 text-sm font-bold">Pages in the menu: {mode.toUpperCase()}</h3>
-      <p className="m-0 pb-1 text-xs text-muted">{mode === 'sfw' ? 'Home and Settings are always shown. Switch on the others you want in the menu.' : 'Videos, Performers, Transfers and Settings are shown by default. Switch on the others you want in the menu.'}</p>
+    <Group title={`Menu pages (${mode.toUpperCase()})`} hint={mode === 'sfw' ? 'Home and Settings are always shown. Switch on the others you want in the menu.' : 'Videos, Performers, Transfers and Settings are shown by default. Switch on the others you want in the menu.'}>
       {OPTIONAL_PAGES[mode].map((to) => (
         <Row key={to} title={names[to] ?? to}><Switch label={`${names[to]} in ${mode.toUpperCase()}`} checked={on.includes(to)} onChange={(v) => toggle(to, v)} /></Row>
       ))}
-    </section>
+    </Group>
   )
 }
 
 export function ExperiencePanel() {
   const server = useExperienceSettings()
   const qc = useQueryClient()
+  const mode: PageMode = useContentMode().data?.mode === 'nsfw' ? 'nsfw' : 'sfw'
   const [form, setForm] = useState<Experience>(experienceFrom(undefined))
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
@@ -160,31 +171,38 @@ export function ExperiencePanel() {
     }
   }
   return (
-    <section aria-label="Playback" className={BOX}>
-      <Head icon="play" title="Playback" count="04 / 08" />
-      {server.isError ? <p role="alert" className="mb-3 text-sm text-warn">Could not load the saved settings.</p> : null}
-      <Row title="Autoplay" hint="Start videos as soon as they open"><Switch label="Autoplay" checked={form.autoplay} onChange={(v) => set('autoplay', v)} /></Row>
-      <Row title="Autoplay next" hint="Continue with the next video when one ends"><Switch label="Autoplay next" checked={form.autonext} onChange={(v) => set('autonext', v)} /></Row>
-      <Row title="Ask to resume playback" hint="Offer to continue where you left off"><Switch label="Ask to resume playback" checked={form.resume_prompt} onChange={(v) => set('resume_prompt', v)} /></Row>
-      <Row title="Live seek preview (timeline hover)" hint="Show frames while scrubbing"><Switch label="Live seek preview" checked={form.live_seek_preview} onChange={(v) => set('live_seek_preview', v)} /></Row>
-      <p className="py-2 text-xs text-muted">Hover the playback timeline to preview a frame. On touch screens, drag to seek.</p>
-      <PageSwitches mode="sfw" form={form} set={set} />
-      <PageSwitches mode="nsfw" form={form} set={set} />
-      <Row title="Trailers in expanded cards" hint="Movies and shows (SFW only): a muted trailer from YouTube plays in the card"><Switch label="Trailers in expanded cards" checked={form.hover_trailers} onChange={(v) => set('hover_trailers', v)} /></Row>
-      <Row title="Ask about partial cache on close"><Switch label="Ask about partial cache on close" checked={form.partial_cache_prompt} onChange={(v) => set('partial_cache_prompt', v)} /></Row>
-      <p className="py-2 text-xs text-muted">Off keeps cached bytes automatically without showing the close popup.</p>
-      <Row title="Autoplay source" hint="Which videos come next"><select value={form.autonext_mode} onChange={(e) => set('autonext_mode', e.target.value)} aria-label="Autoplay source" className={PICK}>
-        {AUTONEXT_MODES.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
-      </select></Row>
-      <CaptionModel />
-      <p className="mt-4 text-xs text-muted">Continue Watching, play position, play count, markers, favorites and recommendation shelves are stored locally. Provider APIs are used for enrichment rather than page rendering.</p>
-      <p className="mt-3 text-xs text-muted">Playback QoS prioritizes the browser requested byte range, keeps a short bitrate-based read-ahead window, and preloads only the next queued video prefix at background priority.</p>
-      <div className="mt-4 flex items-center gap-3">
-        <button type="button" onClick={() => void server.refetch()} className="h-11 rounded-xl border border-line-2 px-4 text-sm font-semibold">Reload</button>
-        <button type="button" disabled={busy} onClick={() => void save()} className="h-11 rounded-xl bg-accent px-5 text-sm font-bold text-accent-fg disabled:opacity-60">{busy ? 'Saving…' : 'Save experience settings'}</button>
-        <span role="status" className="text-sm text-muted">{msg}</span>
+    <div className="grid gap-5">
+      {server.isError ? <p role="alert" className="text-sm text-warn">Could not load the saved settings.</p> : null}
+      <Group title="Playback" hint="How videos start, continue and are previewed.">
+        <Row title="Autoplay" hint="Start videos as soon as they open"><Switch label="Autoplay" checked={form.autoplay} onChange={(v) => set('autoplay', v)} /></Row>
+        <Row title="Ask to resume playback" hint="Offer to continue where you left off"><Switch label="Ask to resume playback" checked={form.resume_prompt} onChange={(v) => set('resume_prompt', v)} /></Row>
+        <Row title="Live seek preview" hint="Show a frame when you hover the timeline (touch screens: drag to seek)"><Switch label="Live seek preview" checked={form.live_seek_preview} onChange={(v) => set('live_seek_preview', v)} /></Row>
+        <Row title="Ask about partial cache on close" hint="Off keeps the cached part automatically, without the close popup"><Switch label="Ask about partial cache on close" checked={form.partial_cache_prompt} onChange={(v) => set('partial_cache_prompt', v)} /></Row>
+      </Group>
+      <Group title="Up next" hint="What plays after a video ends.">
+        <Row title="Autoplay next" hint="Continue with the next video when one ends"><Switch label="Autoplay next" checked={form.autonext} onChange={(v) => set('autonext', v)} /></Row>
+        <Row title="Autoplay source" hint="Which videos come next"><select value={form.autonext_mode} onChange={(e) => set('autonext_mode', e.target.value)} aria-label="Autoplay source" className={PICK}>
+          {AUTONEXT_MODES.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+        </select></Row>
+      </Group>
+      {mode === 'sfw' ? (
+        <Group title="Cards" hint="How movie and show cards behave on Home.">
+          <Row title="Trailers in expanded cards" hint="A muted trailer from YouTube plays in the expanded card"><Switch label="Trailers in expanded cards" checked={form.hover_trailers} onChange={(v) => set('hover_trailers', v)} /></Row>
+        </Group>
+      ) : null}
+      <PageSwitches mode={mode} form={form} set={set} />
+      <Group title="Live captions">
+        <CaptionModel />
+      </Group>
+      <div className={cn(BOX, 'grid gap-3')}>
+        <div className="flex flex-wrap items-center gap-3">
+          <button type="button" disabled={busy} onClick={() => void save()} className="h-11 rounded-xl bg-accent px-5 text-sm font-bold text-accent-fg disabled:opacity-60">{busy ? 'Saving…' : 'Save experience settings'}</button>
+          <button type="button" onClick={() => void server.refetch()} className="h-11 rounded-xl border border-line-2 px-4 text-sm font-semibold">Reload</button>
+          <span role="status" className="text-sm text-muted">{msg}</span>
+        </div>
+        <p className="m-0 text-xs text-muted">Continue Watching, play position, play count, markers, favorites and recommendation shelves are stored locally. Provider APIs are used for enrichment rather than page rendering.</p>
       </div>
-    </section>
+    </div>
   )
 }
 

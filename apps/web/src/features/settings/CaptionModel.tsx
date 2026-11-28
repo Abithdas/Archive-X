@@ -34,7 +34,7 @@ export function CaptionModel() {
     } catch { toast.error('Could not change the caption model.') } finally { setBusy(false) }
   }
   return (
-    <section aria-label="Caption model" className="mt-4 rounded-2xl border border-line p-4">
+    <section aria-label="Caption model" className="py-2">
       <div className="flex items-center justify-between gap-4">
         <div className="min-w-0"><b className="block text-[15px]">Live caption model</b><small className="text-xs text-muted">The speech model that writes captions from the sound</small></div>
         <select aria-label="Live caption model" value={d.model} disabled={busy} onChange={(e) => void change(e.target.value)} className="h-10 w-44 shrink-0 rounded-xl border border-line-2 bg-bg px-3 text-sm font-medium sm:w-64">
