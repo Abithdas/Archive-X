@@ -23,8 +23,9 @@ export function PosterCard({ to, params, onClick, onHover, image, title, sub, ra
     </>
   )
   const hover = onHover ? { onPointerEnter: (e: React.PointerEvent) => { if (e.pointerType === 'mouse') onHover(e.currentTarget as HTMLElement) }, onFocus: (e: React.FocusEvent) => onHover(e.currentTarget as HTMLElement) } : {}
+  // `relative`: the screen-reader caption below is absolutely positioned, and without a positioned card around it, it ignores the row's clipping and widens the whole page (a window-wide scroll bar)
   return (
-    <div className={cn('grid gap-2', className)}>
+    <div className={cn('relative grid gap-2', className)}>
       {to
         ? <Link to={to} params={params} aria-label={label ?? `Open ${title}`} data-active={active || undefined} className={FRAME} {...hover}>{inner}</Link>
         : <button type="button" onClick={onClick} aria-label={label ?? `Details of ${title}`} data-active={active || undefined} className={FRAME} {...hover}>{inner}</button>}
