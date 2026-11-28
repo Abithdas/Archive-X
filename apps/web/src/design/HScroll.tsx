@@ -22,14 +22,16 @@ export function overflowState(scrollLeft: number, clientWidth: number, scrollWid
 const DRAG_START_PX = 5
 
 /**
- * The geometry of a row that shows only a peek of the card beside its right arrow: how many whole cards fit, and how wide the row is. The whole cards come first
- * (starting `pad` from the left edge); after them `peek` of the next card shows (a sliver, so that nobody takes it for a card to click). A row too narrow for one
- * card and its peek keeps one card.
+ * The row of a "peek" page (like dx.bi's): the row runs from one edge of the page to the other and its cards start `pad` from the left edge, lined up with the heading.
+ * Whole cards fill the space between the two margins exactly, and what is left of the next card (or the one before) shows in the margin, a sliver `pad - gap` wide.
+ * The cards are made a little wider than `minCard` so that they fill it exactly. Returns how many fit and how wide each card is, or null when the margin is too
+ * narrow to show a sliver (a phone), and the row is then an ordinary one.
  */
-export function peekLayout(available: number, pad: number, cardWidth: number, pitch: number, peek: number): { cards: number; width: number } {
-  const sliver = Math.round(cardWidth * peek)
-  const cards = Math.max(1, Math.floor((available - pad - sliver) / pitch))
-  return { cards, width: Math.min(available, pad + cards * pitch + sliver) }
+export function fitCards(rowWidth: number, pad: number, gap: number, minCard: number): { cards: number; card: number; sliver: number } | null {
+  const sliver = pad - gap
+  if (sliver < 24 || rowWidth <= 2 * pad) return null
+  const cards = Math.max(1, Math.floor((rowWidth - 2 * pad + gap) / (minCard + gap)))
+  return { cards, card: (rowWidth - 2 * pad - (cards - 1) * gap) / cards, sliver }
 }
 
 /** How much of each card shows in the row, 0 to 1 (a card cut by either edge is less than 1). */
@@ -48,6 +50,7 @@ export function HScroll({ children, label, className, arrowTop = 24, arrows = tr
   const dragged = useRef(false)
   const root = useRef<HTMLDivElement>(null)
   const step = useRef(0)   // the width of the cards one arrow press moves (peek rows)
+  const [peekBox, setPeekBox] = useState<{ pad: number; sliver: number; top: number; height: number } | null>(null)   // where the arrows go on a peek row
 
   const measure = useCallback(() => {
     const el = box.current
@@ -61,27 +64,31 @@ export function HScroll({ children, label, className, arrowTop = 24, arrows = tr
     }
   }, [peek])
 
-  // Peek rows: the row is as wide as whole cards plus a sliver of the next, so the card beside the arrow shows only that sliver.
+  // Peek rows: the cards are sized so that whole cards fill the space between the margins and a sliver of the next one shows in each margin.
   useEffect(() => {
-    const el = box.current, r = root.current
-    if (!peek || !el || !r) return
+    const el = box.current
+    if (!peek || !el) return
     const fit = () => {
       const cards = [...el.children] as HTMLElement[]
       if (cards.length < 2) return
-      el.style.width = ''; r.style.width = ''
+      cards.forEach((c) => { c.style.width = '' })
       // (layout pixels throughout: the page may be zoomed, and then the rectangles on screen are in other units than `width` and `scrollLeft`)
-      const natural = el.offsetWidth
-      const pitch = cards[1]!.offsetLeft - cards[0]!.offsetLeft
+      const first = cards[0]!, second = cards[1]!
+      const gap = second.offsetLeft - first.offsetLeft - first.offsetWidth
       const pad = parseFloat(getComputedStyle(el).paddingLeft) || 0
-      const { cards: k, width } = peekLayout(natural, pad, cards[0]!.offsetWidth, pitch, peek)
-      step.current = Math.max(1, k - 1) * pitch   // one whole card of the page before stays in view
-      el.style.width = `${width}px`; r.style.width = `${width - pad}px`   // (the row's own padding sticks out of the page's edge by `pad`, and the arrows belong to the page's edge)
+      const f = fitCards(el.clientWidth, pad, gap, first.offsetWidth)
+      if (!f) { step.current = 0; setPeekBox(null); measure(); return }
+      cards.forEach((c) => { c.style.width = `${f.card}px` })
+      step.current = f.cards * (f.card + gap)
+      const poster = (first.firstElementChild as HTMLElement | null) ?? first
+      const zoom = el.getBoundingClientRect().width / Math.max(1, el.offsetWidth)
+      setPeekBox({ pad, sliver: f.sliver, top: (poster.getBoundingClientRect().top - el.getBoundingClientRect().top) / zoom, height: poster.offsetHeight })
       measure()
     }
     fit()
     const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(fit)
-    if (r.parentElement) ro?.observe(r.parentElement)
-    return () => { ro?.disconnect(); el.style.width = ''; r.style.width = '' }
+    ro?.observe(el)
+    return () => { ro?.disconnect(); ([...el.children] as HTMLElement[]).forEach((c) => { c.style.width = '' }) }
   }, [peek, children, measure])
 
   useEffect(() => {
@@ -104,7 +111,7 @@ export function HScroll({ children, label, className, arrowTop = 24, arrows = tr
   const page = (dir: -1 | 1) => {
     const el = box.current
     if (!el) return
-    if (peek && step.current) { const pitch = el.children[1] ? (el.children[1] as HTMLElement).offsetLeft - (el.children[0] as HTMLElement).offsetLeft : step.current; el.scrollTo({ left: Math.max(0, Math.round(el.scrollLeft / pitch) * pitch + dir * step.current), behavior: 'smooth' }) }   // by whole cards
+    if (peek && step.current) { const pitch = el.children[1] ? (el.children[1] as HTMLElement).offsetLeft - (el.children[0] as HTMLElement).offsetLeft : step.current; el.scrollTo({ left: Math.max(0, Math.round(el.scrollLeft / pitch) * pitch + dir * step.current), behavior: 'smooth' }) }   // a page of whole cards: the sliver that showed becomes the first card
     else el.scrollBy({ left: dir * Math.max(120, el.clientWidth * 0.8), behavior: 'smooth' })
   }
 
@@ -138,19 +145,33 @@ export function HScroll({ children, label, className, arrowTop = 24, arrows = tr
       >
         {children}
       </div>
-      {arrows && edge.left ? <Arrow dir={-1} top={arrowTop} onClick={() => page(-1)} /> : null}
-      {arrows && edge.right ? <Arrow dir={1} top={arrowTop} onClick={() => page(1)} /> : null}
+      {arrows && edge.left ? <Arrow dir={-1} top={arrowTop} onClick={() => page(-1)} peek={peekBox} /> : null}
+      {arrows && edge.right ? <Arrow dir={1} top={arrowTop} onClick={() => page(1)} peek={peekBox} /> : null}
     </div>
   )
 }
 
-/** `top` is the height, from the top of the row, of the middle of what the arrows belong to (the row's own padding included). */
-function Arrow({ dir, top, onClick }: { dir: -1 | 1; top: number; onClick: () => void }) {
+/**
+ * `top` is the height, from the top of the row, of the middle of what the arrows belong to (the row's own padding included).
+ * On a peek row the arrow is a plain white chevron on the sliver in the margin (the whole strip beside the poster is the button: pressing the sliver turns the page
+ * and cannot open the card under it).
+ */
+function Arrow({ dir, top, onClick, peek }: { dir: -1 | 1; top: number; onClick: () => void; peek: { pad: number; sliver: number; top: number; height: number } | null }) {
+  const label = dir < 0 ? 'Scroll left' : 'Scroll right'
+  if (peek) {
+    const side = dir < 0 ? { left: -peek.pad } : { right: -peek.pad }
+    return (
+      <button type="button" onClick={onClick} aria-label={label} style={{ ...side, top: peek.top, height: peek.height, width: peek.sliver }}
+        className="group absolute z-10 hidden place-items-center text-white [@media(hover:hover)]:grid">
+        <svg viewBox="0 0 14 26" aria-hidden="true" className="h-7 w-4 drop-shadow-[0_1px_4px_rgb(0_0_0/0.85)] transition-transform group-hover:scale-125" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d={dir < 0 ? 'M11 2 3 13l8 11' : 'M3 2l8 11-8 11'} /></svg>
+      </button>
+    )
+  }
   return (
     <button
       type="button"
       onClick={onClick}
-      aria-label={dir < 0 ? 'Scroll left' : 'Scroll right'}
+      aria-label={label}
       style={{ top }}
       className={cn('absolute hidden size-8 -translate-y-1/2 place-items-center rounded-full border border-line-2 bg-surface/90 text-fg shadow-md backdrop-blur hover:bg-surface-2 [@media(hover:hover)]:grid', dir < 0 ? 'left-0' : 'right-0')}
     >

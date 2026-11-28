@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
-import { HScroll, overflowState, peekLayout, visibleFractions, wheelShift } from './HScroll'
+import { HScroll, fitCards, overflowState, visibleFractions, wheelShift } from './HScroll'
 
 describe('wheelShift', () => {
   it('turns an up-and-down wheel into sideways movement', () => expect(wheelShift(0, 100, 50, 400)).toBe(100))
@@ -107,15 +107,17 @@ describe('HScroll', () => {
   })
 })
 
-describe('peekLayout', () => {
-  it('fits whole cards and then only a 29% sliver of the next one, never wider than the room there is', () => {
-    // 168-wide cards 184 apart, 16 from the edge, 1000 of room: 9 sliver... (1000 - 16 - 49) / 184 = 5 whole cards
-    const l = peekLayout(1000, 16, 168, 184, 0.29)
-    expect(l.cards).toBe(5)
-    expect(l.width).toBe(16 + 5 * 184 + 49)
-    expect(l.width).toBeLessThanOrEqual(1000)
+describe('fitCards', () => {
+  it('fits whole cards exactly between the margins, so that what is left of the next card is a sliver in the margin', () => {
+    // a page 1760 wide with 68-wide margins and 16 between cards; cards at least 168: (1760 - 136 + 16) / 184 = 8 cards
+    const f = fitCards(1760, 68, 16, 168)!
+    expect(f.cards).toBe(8)
+    expect(f.sliver).toBe(52)                                           // the margin less the gap: what shows of the card beside the arrow
+    expect(2 * 68 + f.cards * f.card + (f.cards - 1) * 16).toBeCloseTo(1760)   // the cards fill the row exactly
+    expect(f.card).toBeGreaterThanOrEqual(168)
   })
-  it('keeps at least one card in a narrow room', () => expect(peekLayout(150, 16, 168, 184, 0.29).cards).toBe(1))
+  it('is null where the margin is too narrow for a sliver (a phone)', () => expect(fitCards(400, 16, 16, 168)).toBeNull())
+  it('keeps one card in a narrow room', () => expect(fitCards(300, 68, 16, 168)?.cards).toBe(1))
 })
 
 describe('visibleFractions', () => {

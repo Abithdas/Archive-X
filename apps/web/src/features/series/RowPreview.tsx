@@ -25,7 +25,7 @@ const reduced = () => typeof window.matchMedia === 'function' && window.matchMed
 // OF THAT ROW is allowed to put the row and its titles back. (One counter for the whole page used to let a preview in another row stop this row being put back:
 // its titles stayed pushed aside and the row broke up.)
 /** How far from a row's edge the arrow beside it reaches (its inset, the button and a margin): the pointer there is for the arrow, not for a card. */
-const ARROW_ZONE_PX = 72
+const ARROW_ZONE_PX = 80
 /** Whether the pointer is by an arrow of this row (an arrow shows on a side only while the row has more that way). */
 export function nearArrow(row: { getBoundingClientRect: () => { left: number; right: number }; scrollLeft: number; clientWidth: number; scrollWidth: number; offsetWidth?: number } | null | undefined, x: number): boolean {
   if (!row) return false
