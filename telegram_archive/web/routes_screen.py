@@ -622,10 +622,11 @@ def register_screen_routes(router: APIRouter, *, db, require_auth, fetch=None):
         info = await _compat_probe(hit[1], token)
         t0 = max(0.0, min(float(t), float(info.get("duration") or 0) or 1e9)) if t == t else 0.0
         encoder = await media_tools.best_h264_encoder()
-        plan = media_tools.plan_compat(info)
+        hevc_copy = request.query_params.get("hevc") == "1"   # the player says this web view decodes HEVC: the video is copied, only the sound is converted
+        plan = media_tools.plan_compat(info, hevc_copy)
         if not plan["copy_video"] and encoder == "copy":
             encoder = "libx264"
-        cmd = media_tools.compat_command(ffmpeg, hit[1], info, t0, "copy" if plan["copy_video"] else encoder)
+        cmd = media_tools.compat_command(ffmpeg, hit[1], info, t0, "copy" if plan["copy_video"] else encoder, hevc_copy=hevc_copy)
         proc = await asyncio.create_subprocess_exec(*cmd, stdin=asyncio.subprocess.DEVNULL, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE, creationflags=media_tools._NO_WINDOW)
         try:
             first = await asyncio.wait_for(proc.stdout.read(256 * 1024), timeout=25.0)

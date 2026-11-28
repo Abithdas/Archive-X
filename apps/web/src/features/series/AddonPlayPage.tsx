@@ -42,7 +42,7 @@ export function AddonPlayPage({ play }: { play: AddonPlay }) {
         <button type="button" onClick={() => router.history.back()} aria-label="Go back" title="Go back" className="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-surface hover:bg-surface-2"><Icon name="arrow-left" /></button>
         <h1 className="m-0 min-w-0 text-[clamp(16px,1.8vw,22px)] font-extrabold leading-tight tracking-tight [overflow-wrap:anywhere]">{play.name}</h1>
       </div>
-      <Player onBack={() => router.history.back()} key={play.src} skips={skips} src={play.src} convert={{ url: (t) => `/api/screen/stream-compat/${token}?t=${t.toFixed(3)}`, info: `/api/screen/stream-compat/${token}/info` }} autoPlay startAt={startAt} onTime={(t, d) => save(t, d)} onEnd={() => save(known.current.d, known.current.d, true)} addon={{ kind: play.kind, ident: play.ident, season: play.season, episode: play.episode, filename: play.name }} />
+      <Player onBack={() => router.history.back()} key={play.src} skips={skips} src={play.src} convert={{ url: (t, hevc) => `/api/screen/stream-compat/${token}?t=${t.toFixed(3)}${hevc ? '&hevc=1' : ''}`, info: `/api/screen/stream-compat/${token}/info` }} autoPlay startAt={startAt} onTime={(t, d) => save(t, d)} onEnd={() => save(known.current.d, known.current.d, true)} addon={{ kind: play.kind, ident: play.ident, season: play.season, episode: play.episode, filename: play.name }} />
     </div>
   )
 }

@@ -215,6 +215,7 @@ _encoder_lock: Optional[asyncio.Lock] = None
 # ==============================================================================
 
 def _encoder_args(encoder: str, height: int, fps: float) -> list[str]:
+    src_height = height or 1080
     h = height or 1080
     if h > 1080:
         h = 1080
@@ -227,7 +228,9 @@ def _encoder_args(encoder: str, height: int, fps: float) -> list[str]:
         return ["-c:v", "h264_qsv", "-preset", "faster", "-pix_fmt", "nv12", "-g", gop, *rate]
     if encoder == "h264_amf":
         return ["-c:v", "h264_amf", "-quality", "speed", "-pix_fmt", "yuv420p", "-g", gop, *rate]
-    return ["-c:v", "libx264", "-preset", "veryfast", "-tune", "zerolatency", "-crf", "22", "-pix_fmt", "yuv420p",
+    # The CPU has to keep ahead of playback while the app and the web view also run: the bigger the source, the faster (and larger) the setting.
+    preset = "ultrafast" if src_height > 1440 else "superfast" if src_height >= 1000 else "veryfast"
+    return ["-c:v", "libx264", "-preset", preset, "-tune", "zerolatency", "-crf", "22", "-pix_fmt", "yuv420p",
             "-g", gop, "-maxrate", f"{int(kbps * 1.5)}k", "-bufsize", f"{kbps * 2}k"]
 
 

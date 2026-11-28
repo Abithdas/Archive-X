@@ -28,3 +28,10 @@ def test_command_copies_video_tags_hvc1_and_converts_audio():
 def test_command_without_the_flag_still_encodes():
     cmd = mt.compat_command("ffmpeg", "http://x/v", INFO, 0.0, "libx264", None)
     assert "libx264" in cmd and "-tag:v" not in cmd
+
+
+def test_cpu_encoder_gets_faster_presets_for_bigger_sources():
+    def preset(h):
+        a = mt._encoder_args("libx264", h, 24)
+        return a[a.index("-preset") + 1]
+    assert preset(720) == "veryfast" and preset(1080) == "superfast" and preset(2160) == "ultrafast"
