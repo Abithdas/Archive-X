@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { containerLabel, statRows } from './streamStats'
+import { aheadOf, bufferedSeconds, containerLabel, statRows } from './streamStats'
 import { DEFAULT_PS, isDefaultPS, normalizePS, pictureFilter, zoomScale } from './pictureSound'
 
 describe('stream stats', () => {
@@ -19,6 +19,17 @@ describe('stream stats', () => {
     expect(rows.find((r) => r.k === 'Mode')).toMatchObject({ v: 'Converted on this PC', note: 'video kept as it is' })
     expect(rows.find((r) => r.k === 'Download speed')).toMatchObject({ v: '3.1 MB/s', spark: [1e6, 3.1e6] })
     expect(rows.find((r) => r.k === 'Ready')).toMatchObject({ v: '30% of the file', note: '600 MB of 2.00 GB' })
+  })
+})
+describe('what is really buffered', () => {
+  const ranges = (...r: Array<[number, number]>) => ({ length: r.length, start: (i: number) => r[i]![0], end: (i: number) => r[i]![1] })
+  it('adds up the ranges instead of reading where the last one ends', () => {
+    expect(bufferedSeconds(ranges([0, 30], [3000, 3060]))).toBe(90)        // skipped far ahead: only 90 s are loaded, not "everything up to 3060"
+    expect(bufferedSeconds(ranges())).toBe(0)
+  })
+  it('counts the time ready ahead from the range the position is in, and none outside every range', () => {
+    expect(aheadOf(ranges([0, 30], [3000, 3060]), 3010)).toBe(50)
+    expect(aheadOf(ranges([0, 30], [3000, 3060]), 1500)).toBe(0)
   })
 })
 describe('picture and sound', () => {

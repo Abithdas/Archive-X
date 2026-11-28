@@ -14,7 +14,7 @@ import { CcMenu } from './CcMenu'
 import { blockingEnabled, resumeAudio, routeThroughApp, setBlocking, setBoost, setSoundMode } from './audioGraph'
 import { SHARPEN_ID, loadPS, normalizePS, pictureFilter, savePS, zoomScale, type PictureSound } from './pictureSound'
 import { loadPrefs as loadPlayerPrefs, savePrefs as savePlayerPrefs } from './playerPrefs'
-import { sampleOf, statRows, type StreamFacts, type StreamSample } from './streamStats'
+import { bufferedSeconds, sampleOf, statRows, type StreamFacts, type StreamSample } from './streamStats'
 import { CaptionOverlay } from './CaptionOverlay'
 import { releasePlayback } from './release'
 import { enterFullscreen, leaveFullscreen, markGoingBack, useFullscreen } from './fullscreen'
@@ -58,6 +58,7 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
   const [time, setTime] = useState(0)
   const [dur, setDur] = useState(durationHint ?? 0)
   const [buffered, setBuffered] = useState(0)
+  const [have, setHave] = useState(0)   // seconds that really are buffered (not where the buffered part ends)
   const [saved] = useState(loadPlayerPrefs)   // volume, mute and speed carry over from the last video
   const [rate, setRate] = useState<number>(saved.rate)
   const [muted, setMuted] = useState(saved.muted)
@@ -252,7 +253,7 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
     }
   }, [rate, muted, volume, tracks.altUrl])
 
-  const buffer = dur > 0 ? Math.min(100, Math.round((buffered / dur) * 100)) : 0
+  const buffer = dur > 0 ? Math.min(100, Math.round((have / dur) * 100)) : 0
   return (
     <div ref={box} popover={isFs ? 'manual' : undefined} onPointerMove={isFs ? wake : undefined} onKeyDown={isFs ? wake : undefined} onTouchStart={isFs ? wake : undefined}
       style={isFs ? FULL_BOX : ({ '--pw': `min(100%, max(330px, calc((100dvh - 290px) / (var(--ax-page-zoom, 1) * var(--ax-ui-zoom, 1)) * ${ratio.toFixed(4)})))` } as React.CSSProperties)}
@@ -289,7 +290,7 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
             onTime?.(at, conv ? (dur || convDur || durationHint || 0) : (e.currentTarget.duration || durationHint || 0))
             const b = e.currentTarget.buffered
             setBuffered(b.length ? base + b.end(b.length - 1) : base)
-            trackSpeed(b.length ? b.end(b.length - 1) : 0)
+            setHave(bufferedSeconds(b)); trackSpeed(bufferedSeconds(b))
             setSample(sampleOf(e.currentTarget))
             checkSilent(e.currentTarget)
             checkBlack(e.currentTarget)

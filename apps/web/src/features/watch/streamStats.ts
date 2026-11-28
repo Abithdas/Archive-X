@@ -1,13 +1,25 @@
 import type { BufferStatus } from './PlayerControls'
 
 export interface StreamSample { width: number; height: number; ahead: number; dropped: number; total: number; rate: number }
+type Ranges = { length: number; start: (i: number) => number; end: (i: number) => number }
+/** Seconds of the video that really are in memory: the lengths of the buffered ranges added up. (Skipping to the middle leaves everything before it unbuffered: the END of the last range says nothing about how much was loaded.) */
+export function bufferedSeconds(b: Ranges): number {
+  let total = 0
+  for (let i = 0; i < b.length; i++) total += Math.max(0, b.end(i) - b.start(i))
+  return total
+}
+/** Seconds ready ahead of the playing position: to the end of the range the position is in (none when it is in no range). */
+export function aheadOf(b: Ranges, at: number): number {
+  for (let i = 0; i < b.length; i++) if (at >= b.start(i) - 0.25 && at <= b.end(i)) return Math.max(0, b.end(i) - at)
+  return 0
+}
 /** What the browser knows about the stream right now, read off the video element. */
 export function sampleOf(v: HTMLVideoElement): StreamSample {
   const b = v.buffered
   const q = v.getVideoPlaybackQuality?.()
   return {
     width: v.videoWidth || 0, height: v.videoHeight || 0,
-    ahead: b.length ? Math.max(0, b.end(b.length - 1) - v.currentTime) : 0,
+    ahead: aheadOf(b, v.currentTime),
     dropped: q?.droppedVideoFrames ?? 0, total: q?.totalVideoFrames ?? 0, rate: v.playbackRate || 1,
   }
 }
