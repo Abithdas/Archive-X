@@ -46,7 +46,7 @@ function Row({ title, hint, children, arrowTop = 132, onSeeAll }: { title: strin
   return (
     <section aria-label={title} className="grid gap-3">
       <div className="flex items-baseline justify-between gap-3"><h2 className="text-xl font-extrabold tracking-tight">{title}</h2>{onSeeAll ? <button type="button" onClick={onSeeAll} className="text-[13px] font-semibold text-muted transition-colors hover:text-fg">See all →</button> : hint ? <span className="text-[13px] text-muted">{hint}</span> : null}</div>
-      <HScroll label={`${title}, scroll sideways`} arrowTop={arrowTop} wheel={false} peek={0.29} className="-mx-4 -mb-7 -mt-2 flex snap-x scroll-px-4 gap-4 px-4 pb-10 pt-3 sm:-mx-[4.25rem] sm:scroll-px-[4.25rem] sm:px-[4.25rem]">{children}</HScroll>
+      <HScroll label={`${title}, scroll sideways`} arrowTop={arrowTop} wheel={false} peek={0.29} className="-mx-4 -mb-7 -mt-2 flex snap-x scroll-px-4 gap-4 px-4 pb-10 pt-3 sm:-mx-10 sm:scroll-px-10 sm:px-10">{children}</HScroll>
     </section>
   )
 }
@@ -107,7 +107,7 @@ function Hero({ items }: { items: Billboard[] }) {
     <section ref={box} aria-label="Featured" className="relative isolate -mb-28 min-h-[min(84vh,780px)] overflow-hidden bg-surface-2">
       {items.map((x, k) => (k === at || k === last.current % Math.max(1, n) || k === (at + 1) % Math.max(1, n)) ? <img key={x.id} src={x.backdrop || x.poster || PLACEHOLDER} alt="" aria-hidden="true" style={{ animationPlayState: k === at && seen ? 'running' : 'paused' }} className={cn('mo-hero-img absolute inset-0 -z-10 size-full object-cover object-[70%_25%]', k === at ? 'opacity-100' : 'opacity-0')} /> : null)}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,var(--color-bg)_2%,color-mix(in_srgb,var(--color-bg)_65%,transparent)_20%,transparent_50%),linear-gradient(90deg,rgb(0_0_0/0.82)_0%,rgb(0_0_0/0.45)_38%,transparent_70%)]" />
-      <div key={b.id} className="mo-enter relative flex min-h-[inherit] max-w-3xl flex-col justify-end gap-4 px-4 pb-40 pt-44 text-white sm:px-[4.25rem]">
+      <div key={b.id} className="mo-enter relative flex min-h-[inherit] max-w-3xl flex-col justify-end gap-4 px-4 pb-40 pt-44 text-white sm:px-10">
         <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/80">From your library</span>
         <h2 className="text-[clamp(40px,6.2vw,92px)] font-black leading-[0.92] tracking-[-0.04em] drop-shadow-xl">{b.title}</h2>
         <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[15px] font-medium text-white/90">
@@ -448,7 +448,7 @@ export function SfwHome() {
   }, [tab])
   const part = (id: HomeTab, layout: string, body: ReactNode) => (seen.has(id) ? <div key={id} hidden={tab !== id} className={tab === id ? `mo-tab-in ${layout}` : undefined}>{body}</div> : null)
   return (
-    <section ref={box} className={cn('flex w-full flex-1 flex-col', !bleed && 'px-4 pb-10 pt-4 sm:px-[4.25rem]')}>
+    <section ref={box} className={cn('flex w-full flex-1 flex-col', !bleed && 'px-4 pb-10 pt-4 sm:px-10')}>
       <h1 className="sr-only">{labels.videos}</h1>
       {bleed ? null : <div className="mb-6 flex flex-wrap items-center justify-between gap-3">{tabs(false)}{tab === 'library' ? downloadsButton(false) : null}</div>}
       {part('home', bleed ? 'flex flex-col' : 'grid gap-8', (
@@ -456,10 +456,10 @@ export function SfwHome() {
             {bleed ? (
               <div className="relative">
                 {d?.billboard.length ? <Hero items={d.billboard} /> : <div aria-hidden="true" className="-mb-28 min-h-[min(84vh,780px)] bg-surface-2" />}
-                <div className="absolute inset-x-0 top-20 z-10 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-[4.25rem]">{tabs(true)}</div>
+                <div className="absolute inset-x-0 top-20 z-10 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-10">{tabs(true)}</div>
               </div>
             ) : null}
-            <div className={cn('grid gap-8', bleed && 'relative z-10 px-4 pb-10 sm:px-[4.25rem]')}>
+            <div className={cn('grid gap-8', bleed && 'relative z-10 px-4 pb-10 sm:px-10')}>
             {d?.continue.length ? (
               <Row title="Continue watching" hint="Where you stopped" arrowTop={80}>
                 {d.continue.map((r) => {
