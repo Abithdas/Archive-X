@@ -1403,10 +1403,8 @@ def register_playback_routes(
             # not create an MFX session for the real HEVC stream. D3D11VA +
             # libx264 is a safer hardware-decode fallback because the decoder
             # is independent of QSV's encoder/session stack.
-            if os.name == "nt" and "d3d11va" in hwaccels and gpus:
-                candidates.append(("d3d11va", "libx264"))
-            # Same-GPU hardware encode paths next, but each is still verified
-            # against the exact media item before it is selected.
+            # Hardware ENCODE paths go first (each is verified against this exact file, and a broken one just falls through): a log from a
+            # 6-core PC showed 1080p HEVC being re-encoded by the CPU (libx264) while the GPU's encoder sat idle, and that buffered all the time.
             for enc in encoder_candidates:
                 if enc == "h264_nvenc" and "cuda" in hwaccels and any(g.get("vendor") == "nvidia" for g in gpus):
                     candidates.append(("cuda", enc))
@@ -1414,8 +1412,11 @@ def register_playback_routes(
                     candidates.append(("qsv", enc))
                 elif enc == "h264_amf" and os.name == "nt" and "d3d11va" in hwaccels and any(g.get("vendor") == "amd" for g in gpus):
                     candidates.append(("d3d11va", enc))
-            # Last resort: pure software conversion.
+            # GPU decode with a CPU encode, then pure software conversion.
+            if os.name == "nt" and "d3d11va" in hwaccels and gpus:
+                candidates.append(("d3d11va", "libx264"))
             candidates.append((None, "libx264"))
+            db.log(f"Compatibility candidates {key2[0]}/{key2[1]}: gpus={[g.get('vendor') for g in gpus]} hwaccels={sorted(hwaccels)} order={candidates}", "INFO")
 
             # If the video is already H.264 and only audio/container work is
             # required, don't force a video decode/encode stage.
