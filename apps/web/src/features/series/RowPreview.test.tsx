@@ -27,7 +27,7 @@ describe('a row card preview', () => {
     const card = await screen.findByRole('button', { name: 'Details of The Matrix' })
     vi.spyOn(card, 'getBoundingClientRect').mockReturnValue(rect(100, 100, 270, 350))
     vi.useFakeTimers()
-    fireEvent.pointerEnter(card, { pointerType: 'mouse' })
+    at(150, 200); fireEvent.pointerEnter(card, { pointerType: 'mouse' })   // (the pointer is on the card)
     expect(screen.queryByRole('dialog')).toBeNull()                                      // not at once: passing over a row opens nothing
     act(() => { vi.advanceTimersByTime(500) })
     const box = screen.getByRole('dialog', { name: 'Preview of The Matrix' })
@@ -47,7 +47,7 @@ describe('a row card preview', () => {
     const card = await screen.findByRole('button', { name: 'Details of The Matrix' })
     vi.spyOn(card, 'getBoundingClientRect').mockReturnValue(rect(100, 100, 270, 350))
     vi.useFakeTimers()
-    fireEvent.pointerEnter(card, { pointerType: 'mouse' })
+    at(150, 200); fireEvent.pointerEnter(card, { pointerType: 'mouse' })   // (the pointer is on the card)
     act(() => { vi.advanceTimersByTime(500) })
     vi.spyOn(screen.getByRole('dialog'), 'getBoundingClientRect').mockReturnValue(rect(40, 84, 380, 420))
     at(60, 400)                                                                          // off the card, on the preview
@@ -67,9 +67,9 @@ describe('a row card preview', () => {
     withRouter(<TwoRows />)
     const first = await screen.findByRole('button', { name: 'Details of The Matrix' }), second = await screen.findByRole('button', { name: 'Details of Reloaded' })
     vi.spyOn(first, 'getBoundingClientRect').mockReturnValue(rect(100, 100, 270, 350))
-    vi.spyOn(second, 'getBoundingClientRect').mockReturnValue(rect(100, 500, 270, 750))
+    vi.spyOn(second, 'getBoundingClientRect').mockReturnValue(rect(100, 100, 270, 350))   // (the pointer is on it too: two rows' cards, one pointer)
     vi.useFakeTimers()
-    fireEvent.pointerEnter(first, { pointerType: 'mouse' }); act(() => { vi.advanceTimersByTime(500) })
+    at(150, 200); fireEvent.pointerEnter(first, { pointerType: 'mouse' }); act(() => { vi.advanceTimersByTime(500) })
     expect(screen.getByRole('dialog', { name: 'Preview of The Matrix' })).toBeInTheDocument()
     const neighbour = screen.getByTestId('row-a').children[1] as HTMLElement
     act(() => { vi.advanceTimersByTime(50) })                                  // the titles glide aside

@@ -78,6 +78,7 @@ describe('which cards get a trailer', () => {
     withRouter(<Row />)
     const card = await screen.findByRole('button', { name: 'Details of The Matrix' })
     vi.spyOn(card, 'getBoundingClientRect').mockReturnValue({ left: 100, top: 100, right: 270, bottom: 350, width: 170, height: 250, x: 100, y: 100, toJSON() {} } as DOMRect)
+    fireEvent(document, Object.assign(new MouseEvent('pointermove', { clientX: 150, clientY: 200, bubbles: true }), { pointerType: 'mouse' }))   // the pointer is on the card
     fireEvent.pointerEnter(card, { pointerType: 'mouse' })
     await screen.findByRole('dialog', { name: 'Preview of The Matrix' }, { timeout: 3000 })
     await new Promise((r) => setTimeout(r, 400))

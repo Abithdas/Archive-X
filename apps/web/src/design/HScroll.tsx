@@ -49,6 +49,7 @@ export function HScroll({ children, label, className, arrowTop = 24, arrows = tr
   const drag = useRef<{ x: number; left: number; active: boolean } | null>(null)
   const dragged = useRef(false)
   const root = useRef<HTMLDivElement>(null)
+  const natural = useRef(0)   // a card's width as its class gives it
   const step = useRef(0)   // the width of the cards one arrow press moves (peek rows)
   const [peekBox, setPeekBox] = useState<{ pad: number; sliver: number; top: number; height: number } | null>(null)   // where the arrows go on a peek row
 
@@ -71,12 +72,13 @@ export function HScroll({ children, label, className, arrowTop = 24, arrows = tr
     const fit = () => {
       const cards = [...el.children] as HTMLElement[]
       if (cards.length < 2) return
-      cards.forEach((c) => { c.style.width = '' })
       // (layout pixels throughout: the page may be zoomed, and then the rectangles on screen are in other units than `width` and `scrollLeft`)
       const first = cards[0]!, second = cards[1]!
       const gap = second.offsetLeft - first.offsetLeft - first.offsetWidth
       const pad = parseFloat(getComputedStyle(el).paddingLeft) || 0
-      const f = fitCards(el.clientWidth, pad, gap, first.offsetWidth)
+      // The cards' own width (their class) is read once: clearing the sizes to measure it would shorten the row for a moment, and a row scrolled to its end is then pulled back by the browser.
+      if (!natural.current) natural.current = first.style.width ? 0 : first.offsetWidth
+      const f = natural.current ? fitCards(el.clientWidth, pad, gap, natural.current) : null
       if (!f) { step.current = 0; setPeekBox(null); measure(); return }
       cards.forEach((c) => { c.style.width = `${f.card}px` })
       step.current = f.cards * (f.card + gap)

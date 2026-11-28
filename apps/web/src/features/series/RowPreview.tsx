@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { api } from '@/api/client'
 import { Icon } from '@/design/Icon'
+import { zoomOf } from '@/design/placement'
 import { useContentMode } from '@/features/content/useContentMode'
 import { experienceFrom } from '@/features/settings/logic'
 import { useExperienceSettings } from '@/features/settings/queries'
@@ -63,9 +64,11 @@ export function useRowPreview(): { hover: (item: Previewable) => (el: HTMLElemen
   const gone = useRef<ReturnType<typeof setTimeout>>(undefined)
   const card = useRef<HTMLElement | null>(null)
   const pointerX = useRef(0)   // where the pointer is, for the arrows' zone
+  const pointerY = useRef(0)
+  const scrolledAt = useRef(0)   // when anything last scrolled: a card is not opened while the row is still gliding (the arrows scroll it smoothly)
   const lastOpen = useRef(0)   // when a preview was last on screen (shown now, or closed a moment ago)
   const showing = useRef(false)
-  const rowAt = useRef<{ row: HTMLElement | null | undefined; left: number }>({ row: null, left: 0 })
+  const rowAt = useRef<{ row: HTMLElement | null | undefined; left: number; at: number }>({ row: null, left: 0, at: 0 })
   const end = useCallback((quick?: boolean) => {
     clearTimeout(gone.current); clearTimeout(fadeEnd.current); setFading(null)
     card.current = null
@@ -84,20 +87,28 @@ export function useRowPreview(): { hover: (item: Previewable) => (el: HTMLElemen
     clearTimeout(open.current); clearTimeout(close.current); clearTimeout(gone.current)
     card.current = el
     const switching = showing.current || Date.now() - lastOpen.current < 400
-    open.current = setTimeout(() => { if (el.isConnected && !nearArrow(el.parentElement?.parentElement, pointerX.current)) { const row = el.parentElement?.parentElement; rowAt.current = { row, left: row?.scrollLeft ?? 0 }
+    const tryOpen = (tries: number) => {
+      if (!el.isConnected) return
+      if (Date.now() - scrolledAt.current < 250 && tries < 25) { open.current = setTimeout(() => tryOpen(tries + 1), 120); return }   // still scrolling (an arrow was pressed): wait for it to settle
+      const row = el.parentElement?.parentElement
+      if (nearArrow(row, pointerX.current) || !inside(pointerX.current, pointerY.current)) return   // by an arrow, or the pointer has since left this card
+      rowAt.current = { row, left: row?.scrollLeft ?? 0, at: Date.now() }
       const old = current.current
       if (old && !old.closing && old.card !== el) { setFading({ ...old, closing: true }); clearTimeout(fadeEnd.current); fadeEnd.current = setTimeout(() => setFading(null), CLOSING_MS) }
-      setShown({ item, card: el }) } }, switching ? SWITCH_AFTER_MS : OPEN_AFTER_MS)
-  }, [])
+      setShown({ item, card: el })
+    }
+    open.current = setTimeout(() => tryOpen(0), switching ? SWITCH_AFTER_MS : OPEN_AFTER_MS)
+  }, [inside])
   useEffect(() => {
     const move = (e: PointerEvent) => {
-      pointerX.current = e.clientX
+      pointerX.current = e.clientX; pointerY.current = e.clientY
       if (!card.current) return
       if (inside(e.clientX, e.clientY)) clearTimeout(close.current)
       else hide()
     }
     // the row settling under the neighbours that glide aside is not the pointer scrolling it: only a real move of the row (or the page) closes the preview
-    const away = (e?: Event) => { if (e && e.target instanceof Node && document.querySelector('[data-row-preview]')?.contains(e.target)) return; if (e && e.target === rowAt.current.row && Math.abs((rowAt.current.row?.scrollLeft ?? 0) - rowAt.current.left) < 2) return; clearTimeout(open.current); end(true) }
+    const away = (e?: Event) => { scrolledAt.current = Date.now(); if (e && e.target instanceof Node && document.querySelector('[data-row-preview]')?.contains(e.target)) return; if (e && e.target === rowAt.current.row && (Math.abs((rowAt.current.row?.scrollLeft ?? 0) - rowAt.current.left) < 2 || Date.now() - rowAt.current.at < 800)) return;   // (the row settling as the titles glide aside is put back by the preview itself, see Preview)
+      if (current.current) { clearTimeout(open.current); end(true) } }
     document.addEventListener('pointermove', move)
     window.addEventListener('scroll', away, true)
     window.addEventListener('resize', away)
@@ -119,21 +130,25 @@ function Preview({ item, card, closing, onDone }: Shown & { onDone: () => void }
   const still = reduced()
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
   const wrapper = card.parentElement   // the poster's own box in the row: its neighbours are the other titles
+  const [scroll0] = useState(() => card.parentElement?.parentElement?.scrollLeft ?? 0)   // where the row was when the preview was asked for
   const [rect] = useState(() => { const r = card.getBoundingClientRect(), dx = displacedBy(wrapper); return new DOMRect(r.left - dx, r.top, r.width, r.height) })   // where the card rests, not where it is passing
-  const width = Math.round(Math.min(Math.max(rect.width * 1.8, 21 * rem), Math.min(32 * rem, window.innerWidth - 24)))
+  // The page may be zoomed (the app zooms larger windows): rectangles and the window are in screen pixels, but the panel is placed and sized in the page's own pixels, which
+  // the zoom then scales. All the geometry below is worked out in screen pixels and divided by `z` where it is handed to CSS.
+  const z = zoomOf(wrapper ?? card)
+  const width = Math.round(Math.min(Math.max(rect.width * 1.8, 21 * rem * z), Math.min(32 * rem * z, window.innerWidth - 24)))   // screen pixels
 
   // Final geometry: wider than the card, centred on it, always fully on screen (at either end it grows inwards from the card's own edge).
   useLayoutEffect(() => {
     const el = box.current
     if (!el) return
-    const height = el.offsetHeight
+    const height = el.offsetHeight * z
     const margin = 12
-    const navBottom = 4.25 * rem + 8
+    const navBottom = (4.25 * rem + 8) * z
     let left = rect.left + rect.width / 2 - width / 2
     if (left < margin) left = Math.max(margin, rect.left)
     else if (left + width > window.innerWidth - margin) left = Math.min(window.innerWidth - margin, rect.right) - width
     const top = Math.max(navBottom, Math.min(rect.top + rect.height / 2 - height / 2, window.innerHeight - height - margin))
-    const px = (v: number) => `${Math.max(0, Math.round(v))}px`
+    const px = (v: number) => `${Math.max(0, Math.round(v / z))}px`
     const row = wrapper?.parentElement
     const siblings = row ? [...row.children] as HTMLElement[] : []
     const at = wrapper ? siblings.indexOf(wrapper) : -1
@@ -143,16 +158,22 @@ function Preview({ item, card, closing, onDone }: Shown & { onDone: () => void }
     const mine = wrapper ? resting(wrapper) : { left: rect.left, right: rect.right }
     const toLeft = Math.max(0, mine.left - left), toRight = Math.max(0, left + width - mine.right)
     const pushes: Array<[HTMLElement, number]> = at < 0 ? [] : siblings.filter((_, i) => i !== at).map((n) => [n, siblings.indexOf(n) < at ? -toLeft : toRight])
-    setGeo({ left: Math.round(left), top: Math.round(top), width, pushes,
+    setGeo({ left: Math.round(left / z), top: Math.round(top / z), width: Math.round(width / z), pushes: pushes.map(([n, dx]) => [n, dx / z] as [HTMLElement, number]),
       from: `inset(${px(rect.top - top)} ${px(left + width - rect.right)} ${px(top + height - rect.bottom)} ${px(rect.left - left)} round 6px)`,
-      ghost: { left: Math.round(rect.left - left), top: Math.round(rect.top - top), width: Math.round(rect.width), height: Math.round(rect.height) } })
-  }, [rect, rem, width, wrapper])
+      ghost: { left: Math.round((rect.left - left) / z), top: Math.round((rect.top - top) / z), width: Math.round(rect.width / z), height: Math.round(rect.height / z) } })
+  }, [rect, rem, width, wrapper, z])
 
   // The next frame after it is placed: reveal it, push the neighbours aside and let the card's own poster step out once the panel has grown over it.
   useEffect(() => {
     if (!geo) return
     const row = wrapper?.parentElement
     const mine = claim(row)
+    // The row must stay where it was while the titles glide aside (the browser may nudge it, which would carry the card away from under the pointer and close the panel).
+    // (the browser has been seen to pull a row that is scrolled to its end back by a couple of cards just as the panel is added, which carries the card from under the pointer)
+    const at0 = scroll0, t0 = Date.now()
+    if (row && Math.abs(row.scrollLeft - at0) > 1) row.scrollLeft = at0
+    const hold = () => { if (row && Date.now() - t0 < 800 && Math.abs(row.scrollLeft - at0) > 1) row.scrollLeft = at0 }
+    row?.addEventListener('scroll', hold)
     const raf = requestAnimationFrame(() => {
       setOpened(true)
       if (row && geo.pushes.length) row.style.scrollSnapType = 'none'   // rows snap to their titles: pushing titles aside moves the snap points, and the re-snap would scroll the row and close this
@@ -163,6 +184,7 @@ function Preview({ item, card, closing, onDone }: Shown & { onDone: () => void }
       card.style.transition = 'opacity .15s .2s'; card.style.opacity = '0'
     })
     return () => {
+      row?.removeEventListener('scroll', hold)
       cancelAnimationFrame(raf)
       card.style.opacity = ''   // this card's own picture always comes back, whoever has the row now
       if (!isLatest(row, mine)) return   // a newer preview of this row has taken it over: what it moved is its to put back
@@ -170,7 +192,7 @@ function Preview({ item, card, closing, onDone }: Shown & { onDone: () => void }
       // every title of the row goes back (not only the ones this preview pushed: the one it opened over may still be displaced from the preview before)
       for (const n of row ? ([...row.children] as HTMLElement[]) : geo.pushes.map(([x]) => x)) { n.style.transform = ''; setTimeout(() => { if (isLatest(row, mine)) n.style.transition = '' }, 500) }
     }
-  }, [geo, card, still, wrapper])
+  }, [geo, card, still, wrapper, scroll0])
   // Handing over (or closing): the card's own poster comes back as the panel fades, not after it has gone, so the row never shows a hole.
   useEffect(() => { if (closing && !still) { card.style.transition = 'opacity .2s ease'; card.style.opacity = '' } }, [closing, card, still])
 
@@ -205,7 +227,7 @@ function Preview({ item, card, closing, onDone }: Shown & { onDone: () => void }
   const go = item.open ? { ...item.open, onClick: onDone } : hasPage(item) ? { to: '/discover/$kind/$id' as const, params: { kind: item.kind === 'tv' ? 'series' : 'movie', id: item.imdb }, onClick: onDone } : null
   return (
     <div ref={box} role="dialog" data-row-preview aria-label={`Preview of ${item.title}`}
-      style={{ position: 'fixed', zIndex: 900, left: geo?.left ?? 0, top: geo?.top ?? 0, width, minHeight: Math.round(rect.height), visibility: geo ? 'visible' : 'hidden',
+      style={{ position: 'fixed', zIndex: 900, left: geo?.left ?? 0, top: geo?.top ?? 0, width: geo?.width ?? Math.round(width / z), minHeight: Math.round(rect.height / z), visibility: geo ? 'visible' : 'hidden',
         opacity: closing ? 0 : 1, transform: closing ? 'scale(0.97)' : 'none', transition: still ? 'none' : closing ? `transform ${CLOSING_MS}ms ease, opacity ${CLOSING_MS}ms ease` : 'opacity .1s ease' }}>
       {/* a deep shadow underneath for lift, and the title's own colours glowing softly around it once it has opened */}
       <span aria-hidden="true" style={{ position: 'absolute', inset: '10% 6% -4%', zIndex: -2, borderRadius: 18, background: 'rgba(0,0,0,.85)', filter: 'blur(28px)', opacity: on ? 1 : 0, transition: still ? 'none' : 'opacity .4s ease .12s', pointerEvents: 'none' }} />
