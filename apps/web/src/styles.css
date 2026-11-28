@@ -143,3 +143,6 @@ body {
 }
 @media (hover: hover) { [data-glow]:hover::after { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { :root:not([data-motion="full"]) { [data-glow]::after { display: none; } } }
+
+/* A card cut by the edge of a row that shows only a peek (design/HScroll.tsx, `peek`): a sliver beside the arrow, not something to press. */
+[data-peek] { opacity: 0.55; pointer-events: none; }

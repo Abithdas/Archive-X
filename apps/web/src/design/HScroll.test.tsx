@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
-import { HScroll, overflowState, wheelShift } from './HScroll'
+import { HScroll, overflowState, peekLayout, visibleFractions, wheelShift } from './HScroll'
 
 describe('wheelShift', () => {
   it('turns an up-and-down wheel into sideways movement', () => expect(wheelShift(0, 100, 50, 400)).toBe(100))
@@ -104,5 +104,35 @@ describe('HScroll', () => {
     pointer(ava, 'pointerdown', 200, 'touch')
     pointer(ava, 'pointermove', 100, 'touch')
     expect(box.scrollLeft).toBe(0)
+  })
+})
+
+describe('peekLayout', () => {
+  it('fits whole cards and then only a 29% sliver of the next one, never wider than the room there is', () => {
+    // 168-wide cards 184 apart, 16 from the edge, 1000 of room: 9 sliver... (1000 - 16 - 49) / 184 = 5 whole cards
+    const l = peekLayout(1000, 16, 168, 184, 0.29)
+    expect(l.cards).toBe(5)
+    expect(l.width).toBe(16 + 5 * 184 + 49)
+    expect(l.width).toBeLessThanOrEqual(1000)
+  })
+  it('keeps at least one card in a narrow room', () => expect(peekLayout(150, 16, 168, 184, 0.29).cards).toBe(1))
+})
+
+describe('visibleFractions', () => {
+  it('says how much of each card shows: whole cards 1, a card cut by an edge less', () => {
+    const f = visibleFractions(0, 400, [{ left: -50, right: 50 }, { left: 66, right: 234 }, { left: 250, right: 418 }, { left: 434, right: 602 }])
+    expect(f[0]).toBeCloseTo(0.5); expect(f[1]).toBe(1); expect(f[2]).toBeCloseTo(150 / 168); expect(f[3]).toBe(0)
+  })
+})
+
+describe('a row without the wheel', () => {
+  it('leaves the mouse wheel to the page', () => {
+    const { container } = render(<HScroll label="Row" wheel={false}><div style={{ width: 2000 }} /></HScroll>)
+    const row = container.querySelector('[role="group"]') as HTMLElement
+    Object.defineProperty(row, 'scrollWidth', { value: 2000, configurable: true }); Object.defineProperty(row, 'clientWidth', { value: 500, configurable: true })
+    const ev = new WheelEvent('wheel', { deltaY: 120, cancelable: true, bubbles: true })
+    row.dispatchEvent(ev)
+    expect(ev.defaultPrevented).toBe(false)      // the page scrolls, the row does not move
+    expect(row.scrollLeft).toBe(0)
   })
 })

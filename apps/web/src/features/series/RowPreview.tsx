@@ -24,6 +24,16 @@ const reduced = () => typeof window.matchMedia === 'function' && window.matchMed
 // Moving from one card to its neighbour: the old preview's clean-up (its delayed timers) must not undo what the new one has started, so only the newest preview
 // OF THAT ROW is allowed to put the row and its titles back. (One counter for the whole page used to let a preview in another row stop this row being put back:
 // its titles stayed pushed aside and the row broke up.)
+/** How far from a row's edge the arrow beside it reaches (its inset, the button and a margin): the pointer there is for the arrow, not for a card. */
+const ARROW_ZONE_PX = 72
+/** Whether the pointer is by an arrow of this row (an arrow shows on a side only while the row has more that way). */
+export function nearArrow(row: { getBoundingClientRect: () => { left: number; right: number }; scrollLeft: number; clientWidth: number; scrollWidth: number; offsetWidth?: number } | null | undefined, x: number): boolean {
+  if (!row) return false
+  const r = row.getBoundingClientRect()
+  const zone = ARROW_ZONE_PX * (row.offsetWidth ? (r.right - r.left) / row.offsetWidth : 1)   // (the page may be zoomed: the pointer is in screen pixels)
+  return (row.scrollLeft > 1 && x < r.left + zone) || (row.scrollLeft + row.clientWidth < row.scrollWidth - 1 && x > r.right - zone)
+}
+
 let claims = 0
 const latest = new WeakMap<Element, number>()
 const claim = (row: Element | null | undefined): number => { const t = ++claims; if (row) latest.set(row, t); return t }
@@ -52,6 +62,7 @@ export function useRowPreview(): { hover: (item: Previewable) => (el: HTMLElemen
   const close = useRef<ReturnType<typeof setTimeout>>(undefined)
   const gone = useRef<ReturnType<typeof setTimeout>>(undefined)
   const card = useRef<HTMLElement | null>(null)
+  const pointerX = useRef(0)   // where the pointer is, for the arrows' zone
   const lastOpen = useRef(0)   // when a preview was last on screen (shown now, or closed a moment ago)
   const showing = useRef(false)
   const rowAt = useRef<{ row: HTMLElement | null | undefined; left: number }>({ row: null, left: 0 })
@@ -73,13 +84,14 @@ export function useRowPreview(): { hover: (item: Previewable) => (el: HTMLElemen
     clearTimeout(open.current); clearTimeout(close.current); clearTimeout(gone.current)
     card.current = el
     const switching = showing.current || Date.now() - lastOpen.current < 400
-    open.current = setTimeout(() => { if (el.isConnected) { const row = el.parentElement?.parentElement; rowAt.current = { row, left: row?.scrollLeft ?? 0 }
+    open.current = setTimeout(() => { if (el.isConnected && !nearArrow(el.parentElement?.parentElement, pointerX.current)) { const row = el.parentElement?.parentElement; rowAt.current = { row, left: row?.scrollLeft ?? 0 }
       const old = current.current
       if (old && !old.closing && old.card !== el) { setFading({ ...old, closing: true }); clearTimeout(fadeEnd.current); fadeEnd.current = setTimeout(() => setFading(null), CLOSING_MS) }
       setShown({ item, card: el }) } }, switching ? SWITCH_AFTER_MS : OPEN_AFTER_MS)
   }, [])
   useEffect(() => {
     const move = (e: PointerEvent) => {
+      pointerX.current = e.clientX
       if (!card.current) return
       if (inside(e.clientX, e.clientY)) clearTimeout(close.current)
       else hide()

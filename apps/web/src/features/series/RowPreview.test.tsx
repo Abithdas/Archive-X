@@ -1,7 +1,7 @@
 import { act, fireEvent, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { PosterCard } from './PosterCard'
-import { useRowPreview, type Previewable } from './RowPreview'
+import { nearArrow, useRowPreview, type Previewable } from './RowPreview'
 import { withRouter } from '@/test/withRouter'
 
 const item: Previewable = { imdb: 'tt0133093', kind: 'movie', title: 'The Matrix', year: 1999, poster: '', background: '', rating: '8.7', overview: 'A hacker learns the truth.', genres: ['Action', 'Sci-Fi'], library: null }
@@ -81,5 +81,17 @@ describe('a row card preview', () => {
     expect(neighbour.style.transform).toBe('')                                    // the first row went back, whichever row opened last
     expect(first.parentElement!.style.transform).toBe('')
     expect(first.style.opacity).toBe('')
+  })
+})
+
+describe('near a row\'s arrows', () => {
+  const row = (scrollLeft: number) => ({ getBoundingClientRect: () => ({ left: 100, right: 1100 }), scrollLeft, clientWidth: 1000, scrollWidth: 3000 })
+  it('the pointer by an arrow is for the arrow: no preview opens there, and only on a side that has an arrow', () => {
+    expect(nearArrow(row(0), 1080)).toBe(true)          // right arrow (more to the right)
+    expect(nearArrow(row(0), 120)).toBe(false)          // no left arrow at the start
+    expect(nearArrow(row(500), 120)).toBe(true)         // scrolled: the left arrow shows
+    expect(nearArrow(row(500), 600)).toBe(false)        // the middle of the row is for the cards
+    expect(nearArrow(row(2000), 1080)).toBe(false)      // at the end: no right arrow
+    expect(nearArrow(null, 5)).toBe(false)
   })
 })

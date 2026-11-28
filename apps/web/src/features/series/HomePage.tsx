@@ -46,7 +46,7 @@ function Row({ title, hint, children, arrowTop = 132, onSeeAll }: { title: strin
   return (
     <section aria-label={title} className="grid gap-3">
       <div className="flex items-baseline justify-between gap-3"><h2 className="text-xl font-extrabold tracking-tight">{title}</h2>{onSeeAll ? <button type="button" onClick={onSeeAll} className="text-[13px] font-semibold text-muted transition-colors hover:text-fg">See all →</button> : hint ? <span className="text-[13px] text-muted">{hint}</span> : null}</div>
-      <HScroll label={`${title}, scroll sideways`} arrowTop={arrowTop} className="-mx-4 -mb-7 -mt-2 flex snap-x scroll-px-4 gap-4 px-4 pb-10 pt-3">{children}</HScroll>
+      <HScroll label={`${title}, scroll sideways`} arrowTop={arrowTop} wheel={false} peek={0.29} className="-mx-4 -mb-7 -mt-2 flex snap-x scroll-px-4 gap-4 px-4 pb-10 pt-3">{children}</HScroll>
     </section>
   )
 }
@@ -450,13 +450,13 @@ export function SfwHome() {
   return (
     <section ref={box} className={cn('flex w-full flex-1 flex-col', !bleed && 'px-4 pb-10 pt-4 sm:px-10')}>
       <h1 className="sr-only">{labels.videos}</h1>
-      {bleed ? null : <div className="mb-6 flex flex-wrap items-center justify-between gap-3">{tabs(false)}{downloadsButton(false)}</div>}
+      {bleed ? null : <div className="mb-6 flex flex-wrap items-center justify-between gap-3">{tabs(false)}{tab === 'library' ? downloadsButton(false) : null}</div>}
       {part('home', bleed ? 'flex flex-col' : 'grid gap-8', (
           <>
             {bleed ? (
               <div className="relative">
                 {d?.billboard.length ? <Hero items={d.billboard} /> : <div aria-hidden="true" className="-mb-28 min-h-[min(84vh,780px)] bg-surface-2" />}
-                <div className="absolute inset-x-0 top-20 z-10 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-10">{tabs(true)}{downloadsButton(true)}</div>
+                <div className="absolute inset-x-0 top-20 z-10 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-10">{tabs(true)}</div>
               </div>
             ) : null}
             <div className={cn('grid gap-8', bleed && 'relative z-10 px-4 pb-10 sm:px-10')}>

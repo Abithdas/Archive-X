@@ -22,19 +22,67 @@ export function overflowState(scrollLeft: number, clientWidth: number, scrollWid
 const DRAG_START_PX = 5
 
 /**
+ * The geometry of a row that shows only a peek of the card beside its right arrow: how many whole cards fit, and how wide the row is. The whole cards come first
+ * (starting `pad` from the left edge); after them `peek` of the next card shows (a sliver, so that nobody takes it for a card to click). A row too narrow for one
+ * card and its peek keeps one card.
+ */
+export function peekLayout(available: number, pad: number, cardWidth: number, pitch: number, peek: number): { cards: number; width: number } {
+  const sliver = Math.round(cardWidth * peek)
+  const cards = Math.max(1, Math.floor((available - pad - sliver) / pitch))
+  return { cards, width: Math.min(available, pad + cards * pitch + sliver) }
+}
+
+/** How much of each card shows in the row, 0 to 1 (a card cut by either edge is less than 1). */
+export function visibleFractions(boxLeft: number, boxRight: number, cards: ReadonlyArray<{ left: number; right: number }>): number[] {
+  return cards.map((c) => { const w = c.right - c.left; return w > 0 ? Math.max(0, Math.min(c.right, boxRight) - Math.max(c.left, boxLeft)) / w : 1 })
+}
+
+/**
  * A row that scrolls sideways by touch (the browser's own), mouse wheel, mouse drag and two arrow buttons that appear only when
  * something is out of view. The scroll bar stays hidden.
  */
-export function HScroll({ children, label, className, arrowTop = 24, arrows = true }: { children: ReactNode; label: string; className?: string; arrowTop?: number; arrows?: boolean }) {
+export function HScroll({ children, label, className, arrowTop = 24, arrows = true, wheel = true, peek }: { children: ReactNode; label: string; className?: string; arrowTop?: number; arrows?: boolean; wheel?: boolean; peek?: number }) {
   const box = useRef<HTMLDivElement>(null)
   const [edge, setEdge] = useState({ left: false, right: false })
   const drag = useRef<{ x: number; left: number; active: boolean } | null>(null)
   const dragged = useRef(false)
+  const root = useRef<HTMLDivElement>(null)
+  const step = useRef(0)   // the width of the cards one arrow press moves (peek rows)
 
   const measure = useCallback(() => {
     const el = box.current
-    if (el) setEdge(overflowState(el.scrollLeft, el.clientWidth, el.scrollWidth))
-  }, [])
+    if (!el) return
+    setEdge(overflowState(el.scrollLeft, el.clientWidth, el.scrollWidth))
+    if (peek) {   // a card cut by either edge is only a peek: it cannot be pressed or focused
+      const b = el.getBoundingClientRect()
+      const cards = [...el.children] as HTMLElement[]
+      const frac = visibleFractions(b.left, b.right, cards.map((c) => { const r = c.getBoundingClientRect(); return { left: r.left, right: r.right } }))
+      cards.forEach((c, i) => { const cut = (frac[i] ?? 1) < 0.98; if (cut) c.setAttribute('data-peek', ''); else c.removeAttribute('data-peek'); c.toggleAttribute('inert', cut) })
+    }
+  }, [peek])
+
+  // Peek rows: the row is as wide as whole cards plus a sliver of the next, so the card beside the arrow shows only that sliver.
+  useEffect(() => {
+    const el = box.current, r = root.current
+    if (!peek || !el || !r) return
+    const fit = () => {
+      const cards = [...el.children] as HTMLElement[]
+      if (cards.length < 2) return
+      el.style.width = ''; r.style.width = ''
+      // (layout pixels throughout: the page may be zoomed, and then the rectangles on screen are in other units than `width` and `scrollLeft`)
+      const natural = el.offsetWidth
+      const pitch = cards[1]!.offsetLeft - cards[0]!.offsetLeft
+      const pad = parseFloat(getComputedStyle(el).paddingLeft) || 0
+      const { cards: k, width } = peekLayout(natural, pad, cards[0]!.offsetWidth, pitch, peek)
+      step.current = Math.max(1, k - 1) * pitch   // one whole card of the page before stays in view
+      el.style.width = `${width}px`; r.style.width = `${width - pad}px`   // (the row's own padding sticks out of the page's edge by `pad`, and the arrows belong to the page's edge)
+      measure()
+    }
+    fit()
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(fit)
+    if (r.parentElement) ro?.observe(r.parentElement)
+    return () => { ro?.disconnect(); el.style.width = ''; r.style.width = '' }
+  }, [peek, children, measure])
 
   useEffect(() => {
     const el = box.current
@@ -45,18 +93,23 @@ export function HScroll({ children, label, className, arrowTop = 24, arrows = tr
       e.preventDefault()   // this is why the listener is native: React's wheel handler cannot cancel the page scroll
       el.scrollLeft += by
     }
-    el.addEventListener('wheel', onWheel, { passive: false })
+    if (wheel) el.addEventListener('wheel', onWheel, { passive: false })
     const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
     ro?.observe(el)
     if (el.firstElementChild) ro?.observe(el.firstElementChild)
     measure()
     return () => { el.removeEventListener('wheel', onWheel); ro?.disconnect() }
-  }, [measure, children])
+  }, [measure, children, wheel])
 
-  const page = (dir: -1 | 1) => box.current?.scrollBy({ left: dir * Math.max(120, box.current.clientWidth * 0.8), behavior: 'smooth' })
+  const page = (dir: -1 | 1) => {
+    const el = box.current
+    if (!el) return
+    if (peek && step.current) { const pitch = el.children[1] ? (el.children[1] as HTMLElement).offsetLeft - (el.children[0] as HTMLElement).offsetLeft : step.current; el.scrollTo({ left: Math.max(0, Math.round(el.scrollLeft / pitch) * pitch + dir * step.current), behavior: 'smooth' }) }   // by whole cards
+    else el.scrollBy({ left: dir * Math.max(120, el.clientWidth * 0.8), behavior: 'smooth' })
+  }
 
   return (
-    <div className="relative">
+    <div ref={root} className="relative">
       <div
         ref={box}
         role="group"
