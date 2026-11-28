@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { BulkAddToPerson, BulkDelete, SelectionBar, removalOptions } from './PhotoBulk'
+import { BulkAddToPerson, BulkDelete, BulkRemoveFromPerson, SelectionBar, faceIdsOf, removalOptions } from './PhotoBulk'
 import { withRouter } from '@/test/withRouter'
 import type { Photo } from './photos'
 
@@ -33,6 +33,42 @@ describe('SelectionBar', () => {
   it('offers Clear when everything shown is selected', async () => {
     render(<SelectionBar count={10} loaded={10} onAll={vi.fn()} onNone={vi.fn()} onPerson={vi.fn()} onDelete={vi.fn()} onDone={vi.fn()} />)
     expect(await screen.findByRole('button', { name: 'Clear' })).toBeInTheDocument()
+  })
+})
+
+describe('Not this person', () => {
+  const who = { performerId: 7, groupIds: [], groupId: null }
+  it('the bar offers it only while one person is being looked at, by that person\'s name', async () => {
+    const base = { count: 2, loaded: 10, onAll: vi.fn(), onNone: vi.fn(), onPerson: vi.fn(), onDelete: vi.fn(), onDone: vi.fn() }
+    const a = render(<SelectionBar {...base} />)
+    expect(await screen.findByText('2 selected')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /^Not / })).toBeNull()
+    a.unmount()
+    const onRemove = vi.fn()
+    render(<SelectionBar {...base} removeLabel="Ana" onRemove={onRemove} />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Not Ana…' })); expect(onRemove).toHaveBeenCalled()
+  })
+  it('takes only that person\'s face from a photo, by performer or by unnamed group, and leaves the others', () => {
+    const faces = [{ detection_id: 1, performer_id: 7, group_id: 70 }, { detection_id: 2, performer_id: 8, group_id: 80 }, { detection_id: 3, performer_id: null, group_id: 90 }]
+    expect(faceIdsOf(faces, who)).toEqual([1])
+    expect(faceIdsOf(faces, { performerId: null, groupIds: [90], groupId: null })).toEqual([3])
+    expect(faceIdsOf(faces, { performerId: null, groupIds: [], groupId: 80 })).toEqual([2])
+    expect(faceIdsOf(faces, { performerId: 99, groupIds: [], groupId: null })).toEqual([])
+  })
+  it('moves those faces out of the person (to nobody), keeps the photos, and says so', async () => {
+    const calls: Array<{ url: string; body?: unknown }> = []
+    vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
+      calls.push({ url: String(url), body: init?.body ? JSON.parse(String(init.body)) : undefined })
+      if (String(url).includes('of-photo')) return json({ ok: true, faces: String(url).includes('message_id=1') ? [{ detection_id: 11, performer_id: 7, group_id: 70 }, { detection_id: 12, performer_id: 8, group_id: 80 }] : [{ detection_id: 21, performer_id: 7, group_id: 70 }] })
+      return json({ ok: true, moved: 2, group_id: 5 })
+    }))
+    const onDone = vi.fn(), onClose = vi.fn()
+    render(<BulkRemoveFromPerson photos={[photo(1), photo(2)]} who={who} label="Ana" onClose={onClose} onDone={onDone} />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Take out of Ana' }))
+    await waitFor(() => expect(onDone).toHaveBeenCalled())
+    const move = calls.find((c) => c.url.includes('detections/move'))!
+    expect(move.body).toEqual({ detection_ids: [11, 21], performer_id: null })        // nobody's face 12 (another person) is not touched
+    expect(calls.some((c) => c.url.includes('delete'))).toBe(false)                    // no photo is deleted
   })
 })
 

@@ -1093,12 +1093,12 @@ def register_library_routes(
         def read():
             with db.reading() as rdb:
                 return rdb.execute(
-                    "SELECT d.id AS detection_id, g.performer_id, COALESCE(pr.name,'') AS performer_name FROM photo_face_detections d "
+                    "SELECT d.id AS detection_id, d.group_id, g.performer_id, COALESCE(pr.name,'') AS performer_name FROM photo_face_detections d "
                     "JOIN photo_library_items p ON p.id=d.photo_id LEFT JOIN photo_face_groups g ON g.id=d.group_id LEFT JOIN performers pr ON pr.id=g.performer_id "
                     "WHERE p.channel_id=? AND p.message_id=? ORDER BY d.id", (channel_id, int(message_id))).fetchall()
         rows = await asyncio.to_thread(read)
         return {"ok": True, "faces": [{"detection_id": int(r["detection_id"]), "crop_url": f"/api/photos/faces/crops/{int(r['detection_id'])}",
-                                       "performer_id": r["performer_id"], "performer_name": r["performer_name"]} for r in rows]}
+                                       "group_id": r["group_id"], "performer_id": r["performer_id"], "performer_name": r["performer_name"]} for r in rows]}
 
     @router.post("/api/photos/faces/different-person")
     async def photo_face_different_person(request: Request):

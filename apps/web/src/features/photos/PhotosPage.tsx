@@ -15,7 +15,7 @@ import { Popover, PILL } from './Popover'
 import { useDebounced } from '@/features/library/useDebounced'
 import { useFaceGroups } from './useFaceGroups'
 import { AddToPerson } from './AddToPerson'
-import { BulkAddToPerson, BulkDelete, SelectionBar, photoKey } from './PhotoBulk'
+import { BulkAddToPerson, BulkDelete, BulkRemoveFromPerson, SelectionBar, photoKey } from './PhotoBulk'
 import { PeopleRow } from './PeopleRow'
 import { ContentTags, useContentSummary } from './ContentTags'
 import { newMatchesText, useReviewCounts } from './useFaceReview'
@@ -66,7 +66,7 @@ export function PhotosPage() {
   // Selecting several photos: tick tiles, then add them to a person or delete them together.
   const [selecting, setSelecting] = useState(false)
   const [picks, setPicks] = useState<Set<string>>(new Set())
-  const [bulk, setBulk] = useState<null | 'delete' | 'person'>(null)
+  const [bulk, setBulk] = useState<null | 'delete' | 'person' | 'remove'>(null)
   const flipPick = (p: Photo) => setPicks((cur) => { const n = new Set(cur); const k = photoKey(p); if (n.has(k)) n.delete(k); else n.add(k); return n })
   const stopSelecting = () => { setSelecting(false); setPicks(new Set()) }
 
@@ -188,8 +188,8 @@ export function PhotosPage() {
         </div>
       ) : null}
       {adding ? <AddToPerson photo={adding} onClose={() => setAdding(null)} /> : null}
-      {selecting && tab === 'library' ? <SelectionBar count={picks.size} loaded={items.length} onAll={() => setPicks(new Set(items.map(photoKey)))} onNone={() => setPicks(new Set())} onPerson={() => setBulk('person')} onDelete={() => setBulk('delete')} onDone={stopSelecting} /> : null}
       {bulk === 'delete' ? <BulkDelete photos={items.filter((p) => picks.has(photoKey(p)))} onClose={() => setBulk(null)} onDone={(gone) => setPicks((cur) => new Set([...cur].filter((k) => !gone.includes(k))))} /> : null}
+      {bulk === 'remove' && face && !face.scope ? <BulkRemoveFromPerson photos={items.filter((p) => picks.has(photoKey(p)))} who={face} label={face.label} onClose={() => setBulk(null)} onDone={stopSelecting} /> : null}
       {bulk === 'person' ? <BulkAddToPerson photos={items.filter((p) => picks.has(photoKey(p)))} onClose={() => setBulk(null)} onDone={stopSelecting} /> : null}
       {checking && face && !face.scope ? <FaceReview performerId={face.performerId} groupIds={face.groupIds.length ? face.groupIds : face.groupId && face.groupId > 0 ? [face.groupId] : []} label={face.label} onClose={() => setChecking(false)} /> : null}
       {tab === 'faces' ? <PeopleView /> : null}
@@ -219,6 +219,7 @@ export function PhotosPage() {
       <div ref={sentinel} aria-hidden="true" className="h-8" hidden={!hasNextPage}>{isFetchingNextPage ? <span className="mx-auto block size-5 animate-spin rounded-full border-2 border-line border-t-accent" /> : null}</div>
       {hasNextPage ? <div className="text-center"><button type="button" onClick={more} disabled={isFetchingNextPage} className="h-10 rounded-xl border border-line-2 px-4 text-sm font-semibold">Load more</button></div> : null}
       </div>
+      {selecting && tab === 'library' ? <SelectionBar count={picks.size} loaded={items.length} onAll={() => setPicks(new Set(items.map(photoKey)))} onNone={() => setPicks(new Set())} onPerson={() => setBulk('person')} onDelete={() => setBulk('delete')} onDone={stopSelecting} removeLabel={face && !face.scope ? face.label : undefined} onRemove={face && !face.scope ? () => setBulk('remove') : undefined} /> : null}
       {viewer !== null && items[viewer] ? <PhotoViewer items={items} index={viewer} total={total} favorites={favorites} onIndex={setViewer} onClose={() => setViewer(null)} onFavorite={toggleFavorite} onNeedMore={more} /> : null}
       {different ? <Confirm title="Different person?" text={differentCopy} ok="Separate photo" danger busy={busy} onCancel={() => setDifferent(null)} onOk={() => void separate()} /> : null}
       {ask ? (() => { const c = deleteCopy(ask.mode, photoName(ask.photo), ask.photo.channel_title || 'this channel', isLocalPhoto(ask.photo)); return <Confirm title={c.title} text={c.text} ok={c.ok} danger busy={busy} onCancel={() => setAsk(null)} onOk={() => void remove()} /> })() : null}

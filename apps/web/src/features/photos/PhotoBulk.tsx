@@ -25,13 +25,14 @@ export function removalOptions(photos: readonly Photo[]): Array<{ mode: Removal;
   return out
 }
 
-/** The bar that appears while photos are selected. */
-export function SelectionBar({ count, loaded, onAll, onNone, onPerson, onDelete, onDone }: { count: number; loaded: number; onAll: () => void; onNone: () => void; onPerson: () => void; onDelete: () => void; onDone: () => void }) {
+/** The bar that appears while photos are selected. It stays at the bottom of the screen while the page scrolls (it is the last thing on the page, and sticks to the bottom edge). */
+export function SelectionBar({ count, loaded, onAll, onNone, onPerson, onDelete, onDone, removeLabel, onRemove }: { count: number; loaded: number; onAll: () => void; onNone: () => void; onPerson: () => void; onDelete: () => void; onDone: () => void; removeLabel?: string; onRemove?: () => void }) {
   return (
-    <div role="toolbar" aria-label="Selected photos" className="sticky bottom-3 z-30 mx-auto mt-4 flex w-fit max-w-full flex-wrap items-center gap-2 rounded-2xl border border-line-2 bg-surface/95 p-2 shadow-2xl backdrop-blur-xl">
+    <div role="toolbar" aria-label="Selected photos" className="sticky bottom-[84px] z-30 mx-auto mt-4 flex w-fit max-w-full flex-wrap items-center gap-2 rounded-2xl border border-line-2 bg-surface/95 p-2 shadow-2xl backdrop-blur-xl md:bottom-3">
       <span className="px-2 text-sm font-bold tabular-nums">{count.toLocaleString()} selected</span>
       <button type="button" className={BTN} onClick={count >= loaded ? onNone : onAll}>{count >= loaded ? 'Clear' : `Select all ${loaded.toLocaleString()} shown`}</button>
       <button type="button" className={BTN} disabled={!count} onClick={onPerson}><Icon name="user" className="size-4" />Add to a person…</button>
+      {onRemove ? <button type="button" className={BTN} disabled={!count} onClick={onRemove}><Icon name="user" className="size-4" />Not {removeLabel || 'this person'}…</button> : null}
       <button type="button" className={cn(BTN, 'text-bad')} disabled={!count} onClick={onDelete}><Icon name="trash" className="size-4" />Delete…</button>
       <button type="button" className={BTN} onClick={onDone}>Done</button>
     </div>
@@ -125,6 +126,54 @@ export function BulkAddToPerson({ photos, onClose, onDone }: { photos: Photo[]; 
         <p className="text-sm text-muted">Each photo with a single face is added to the person you choose. A photo with no face yet or with several faces is left out, because Archive X cannot tell which face you mean.</p>
         {busy ? <p role="status" className="text-sm">Adding…</p> : null}
         <NamePicker onPick={(p) => void add(p)} onCancel={onClose} />
+      </div>
+    </Dialog>
+  )
+}
+
+interface PersonFace { detection_id: number; group_id?: number | null; performer_id?: number | null }
+
+/** The faces of one photo that belong to the person (or the unnamed group) being looked at: the ones "Not this person" takes out. */
+export function faceIdsOf(faces: readonly PersonFace[], who: { performerId: number | null; groupIds: number[]; groupId: number | null }): number[] {
+  const groups = new Set([...who.groupIds, ...(who.groupId && who.groupId > 0 ? [who.groupId] : [])])
+  return faces.filter((f) => (who.performerId != null && f.performer_id === who.performerId) || (f.group_id != null && groups.has(f.group_id))).map((f) => f.detection_id)
+}
+
+/** "Not this person": the selected photos are not of the person being looked at, so their face is taken out of that person. The photos themselves stay (that is Delete). */
+export function BulkRemoveFromPerson({ photos, who, label, onClose, onDone }: { photos: Photo[]; who: { performerId: number | null; groupIds: number[]; groupId: number | null }; label: string; onClose: () => void; onDone: () => void }) {
+  const qc = useQueryClient()
+  const [busy, setBusy] = useState(false)
+  const run = async () => {
+    setBusy(true)
+    const ids: number[] = []
+    let none = 0
+    for (const p of photos) {
+      try {
+        const r = await api<{ faces: PersonFace[] }>(`/api/photos/faces/of-photo?channel_id=${encodeURIComponent(p.channel_id)}&message_id=${p.message_id}`)
+        const mine = faceIdsOf(r.faces ?? [], who)
+        if (mine.length) ids.push(...mine); else none++
+      } catch { none++ }
+    }
+    try {
+      if (ids.length) {
+        const r = await api<{ ok?: boolean; moved?: number; detail?: string }>('/api/photos/faces/detections/move', { method: 'POST', json: { detection_ids: ids, performer_id: null } })
+        if (!r?.ok) throw new ApiError(0, r?.detail || 'The faces were not moved.')
+      }
+      await refresh(qc)
+      const left = none ? ` ${none} had no face of ${label} to take out.` : ''
+      if (ids.length) toast(`Took ${ids.length} face${ids.length === 1 ? '' : 's'} out of ${label}. The photos stay; the faces are under “Who are these?”.${left}`, { duration: none ? 10_000 : 5000 }); else toast.error(`Nothing changed: none of the selected photos has a face of ${label}.`)
+      if (ids.length) onDone()
+      onClose()
+    } catch (e) { toast.error(reasonOf(e, `Could not take the faces out of ${label}.`)); setBusy(false) }
+  }
+  return (
+    <Dialog open onClose={() => { if (!busy) onClose() }} title={`Not ${label}: ${photos.length.toLocaleString()} photo${photos.length === 1 ? '' : 's'}`}>
+      <div className="grid gap-3">
+        <p className="text-sm text-muted">These {photos.length.toLocaleString()} photo{photos.length === 1 ? ' is' : 's are'} not of {label}. Their face is taken out of {label} and put under “Who are these?”, so the photo no longer shows under {label}. The photos are not deleted, and other people in them stay as they are.</p>
+        <div className="flex justify-end gap-2">
+          <button type="button" className={BTN} disabled={busy} onClick={onClose}>Cancel</button>
+          <button type="button" disabled={busy} onClick={() => void run()} className="h-10 rounded-xl bg-accent px-5 text-sm font-bold text-accent-fg disabled:opacity-50">{busy ? 'Working…' : `Take out of ${label}`}</button>
+        </div>
       </div>
     </Dialog>
   )
