@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '@/api/client'
 import { Icon } from '@/design/Icon'
 import { BackIcon, PlayIcon } from './PlayerIcons'
@@ -16,6 +16,7 @@ import { SHARPEN_ID, loadPS, normalizePS, pictureFilter, savePS, zoomScale, type
 import { loadPrefs as loadPlayerPrefs, savePrefs as savePlayerPrefs } from './playerPrefs'
 import { bufferedSeconds, sampleOf, statRows, type StreamFacts, type StreamSample } from './streamStats'
 import { CaptionOverlay } from './CaptionOverlay'
+import { createFrameKeeper } from './frameKeeper'
 import { releasePlayback } from './release'
 import { enterFullscreen, leaveFullscreen, markGoingBack, useFullscreen } from './fullscreen'
 import { loadStyle, saveStyle } from './captionStyle'
@@ -152,6 +153,9 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
   useEffect(() => setShift(0), [src])
   useEffect(() => { setBoostFailed(!(setBoost(video.current, ps.boost / 100) && setSoundMode(video.current, ps.sound))) }, [ps.boost, ps.sound])
   const [sample, setSample] = useState<StreamSample | null>(null)
+  const keeper = useRef(createFrameKeeper())   // pictures of what has been played, for the seek bar's hover
+  useEffect(() => { keeper.current.clear() }, [src])
+  const hoverPreview = useMemo(() => (preview ? { ...preview, local: keeper.current.local } : preview), [preview])
   const [net, setNet] = useState<{ bps: number; history: number[] }>({ bps: 0, history: [] })   // download speed, estimated from how fast the buffer grows
   const netLast = useRef<{ t: number; end: number } | null>(null)
   const tracks = useTracks(media, video, time, playing, shift, addon)
@@ -291,6 +295,7 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
             const b = e.currentTarget.buffered
             setBuffered(b.length ? base + b.end(b.length - 1) : base)
             setHave(bufferedSeconds(b)); trackSpeed(bufferedSeconds(b))
+            keeper.current.grab(e.currentTarget, at)
             setSample(sampleOf(e.currentTarget))
             checkSilent(e.currentTarget)
             checkBlack(e.currentTarget)
@@ -340,7 +345,7 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
       <div data-ov={overlay ? '' : undefined} onPointerEnter={() => { overBar.current = true; setIdle(false) }} onPointerLeave={() => { overBar.current = false }}
         className={cn('@container grid gap-1.5', overlay && 'absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-3 pb-2 pt-12 text-white [--color-fg:#fff] [--color-muted:#c9d1e0] transition-opacity duration-300 sm:px-4', isFs && 'px-4 pb-3 sm:px-8', !overlay && 'gap-3', overlay && !isFs && 'rounded-b-[18px] sm:rounded-b-[22px]', hideBar && 'pointer-events-none opacity-0')}>
         <PlayerControls
-          time={time} duration={dur} buffered={buffered} segments={segments} preview={preview} onSeek={seek}
+          time={time} duration={dur} buffered={buffered} segments={segments} preview={hoverPreview} onSeek={seek}
           playing={playing} onToggle={toggle} onPrev={onPrev} onNext={onNext}
           rate={rate} onRate={(r) => { setRate(r); flash(`Speed: ${r}x`) }}
           muted={muted} volume={volume} onMute={() => setMuted(!muted)} onVolume={(v) => { setVolume(v); setMuted(false) }}

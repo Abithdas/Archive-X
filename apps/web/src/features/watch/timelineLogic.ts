@@ -43,15 +43,16 @@ export function timeAt(clientX: number, left: number, width: number, duration: n
 export const bucketSecond = (t: number, duration: number) => Math.max(0, Math.min(Math.floor(duration > 0 ? duration : t), Math.round(t)))
 
 export type LiveStatus = 'loading' | 'ok' | 'failed' | undefined
-export interface PreviewChoice { kind: 'live' | 'loading' | 'snapshot' | 'none'; /** the moment of the frame shown: also where a click here seeks to */ time: number; frame: number }
+export interface PreviewChoice { kind: 'live' | 'loading' | 'snapshot' | 'local' | 'none'; /** the moment of the frame shown: also where a click here seeks to */ time: number; frame: number }
 /**
  * What the seek bubble shows for hover time `t`. Only a frame taken at that very second is shown as "the picture at this time";
  * while it loads the bubble waits (it never shows a picture from somewhere else under this time). If the exact frame cannot be made,
  * the nearest stored snapshot is shown with its own time, and a click there seeks to that same moment.
  */
-export function choosePreview(t: number, duration: number, status: LiveStatus, times: number[] | undefined, liveAvailable: boolean): PreviewChoice {
+export function choosePreview(t: number, duration: number, status: LiveStatus, times: number[] | undefined, liveAvailable: boolean, localAt?: number): PreviewChoice {
   const b = bucketSecond(t, duration)
   const snap = times?.length ? frameIndexFor(times, t) : -1
+  if (localAt !== undefined) return { kind: 'local', time: localAt, frame: -1 }   // a picture the player itself kept while it played there: nothing to wait for, and the time shown is that picture's own
   if (liveAvailable && status !== 'failed') return status === 'ok' ? { kind: 'live', time: b, frame: -1 } : { kind: 'loading', time: b, frame: -1 }
   if (snap >= 0) return { kind: 'snapshot', time: times![snap]!, frame: snap }
   return { kind: 'none', time: t, frame: -1 }

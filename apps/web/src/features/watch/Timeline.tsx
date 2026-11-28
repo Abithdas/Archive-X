@@ -4,7 +4,8 @@ import { formatDuration } from '@/features/library/format'
 import { bucketSecond, choosePreview, keyStep, layoutX, segmentAt, timeAt, type LiveStatus, type Segment } from './timelineLogic'
 
 /** `url`/`times`: the 36 stored snapshots. `live`: a frame taken at exactly the requested second (made on demand by the server). */
-export interface PreviewInfo { url: (frame: number) => string; times: number[]; live?: (second: number) => string }
+export interface PreviewInfo { url: (frame: number) => string; times: number[]; live?: (second: number) => string
+  /** A picture of that moment the player itself kept while it played there (a data address, and the second it is of), if it has one. */ local?: (second: number) => { src: string; at: number } | undefined }
 const clock = (s: number) => formatDuration(s) || '0:00'
 
 /**
@@ -33,12 +34,15 @@ export function Timeline({ time, duration, buffered, segments, preview, onSeek }
   const bucket = tip && duration > 0 ? bucketSecond(tip.t, duration) : -1
   current.current = bucket
   const liveOk = !!preview?.live && failures.current < 3
-  const choice = tip && duration > 0 ? choosePreview(tip.t, duration, liveState[bucket], preview?.times, liveOk) : null
+  const kept = tip && duration > 0 ? preview?.local?.(tip.t) : undefined
+  const localSrc = kept?.src
+  const choice = tip && duration > 0 ? choosePreview(tip.t, duration, liveState[bucket], preview?.times, liveOk, kept?.at) : null
   useEffect(() => { setLiveState({}); failures.current = 0 }, [preview])
   // Ask for the exact frame once the pointer has rested on a second for a moment (a little longer while dragging).
   useEffect(() => {
     if (!liveOk || bucket < 0 || !preview?.live) return
     if (liveState[bucket] === 'ok' || liveState[bucket] === 'failed' || liveState[bucket] === 'loading') return
+    if (preview.local?.(bucket)) return   // already have a picture from the player itself
     const t = setTimeout(() => {
       setLiveState((m) => ({ ...m, [bucket]: 'loading' }))
       const img = new Image()
@@ -101,6 +105,8 @@ export function Timeline({ time, duration, buffered, segments, preview, onSeek }
         <div className={cn('pointer-events-none absolute z-20 grid w-max max-w-[220px] -translate-x-1/2 justify-items-center gap-1', 'bottom-full mb-2')} style={{ left: `clamp(${preview ? 82 : 28}px, ${tip.x}px, calc(100% - ${preview ? 82 : 28}px))` }}>
           {choice.kind === 'live' ? (
             <img key={`live-${choice.time}`} src={preview!.live!(choice.time)} alt="" width={160} height={90} className="h-[90px] w-[160px] rounded-lg border border-line-2 bg-black object-cover shadow-[0_8px_24px_rgb(0_0_0/0.5)]" />
+          ) : choice.kind === 'local' && localSrc ? (
+            <img src={localSrc} alt="" width={160} height={90} className="h-[90px] w-[160px] rounded-lg border border-line-2 bg-black object-cover shadow-[0_8px_24px_rgb(0_0_0/0.5)]" />
           ) : choice.kind === 'loading' ? (
             <span role="status" aria-label="Loading preview" className="grid h-[90px] w-[160px] place-items-center rounded-lg border border-line-2 bg-black/80 shadow-[0_8px_24px_rgb(0_0_0/0.5)]"><span className="size-6 animate-spin rounded-full border-2 border-white/20 border-t-white" /></span>
           ) : choice.kind === 'snapshot' && imgOk ? (
