@@ -3,7 +3,8 @@ import { cn } from '@/design/cn'
 import { IconSwap } from '@/design/IconSwap'
 import { formatDuration } from '@/features/library/format'
 import { BufferIcon, ChevronIcon, FullscreenIcon, GearIcon, NextIcon, PauseIcon, PipIcon, PlayIcon, PrevIcon, VolumeIcon } from './PlayerIcons'
-import { Divider, MenuHead, MenuItem, MenuRow, PopMenu, VolumeBar } from './PlayerParts'
+import { Divider, MenuItem, PopMenu, VolumeBar } from './PlayerParts'
+import { StatsPanel } from './StatsPanel'
 import { Timeline, type PreviewInfo } from './Timeline'
 import type { Segment } from './timelineLogic'
 
@@ -13,7 +14,7 @@ export const clock = (s: number) => formatDuration(s) || '0:00'
 export const BTN = 'grid size-8 shrink-0 place-items-center rounded-md text-fg/85 transition-[background-color,color,transform] hover:bg-fg/10 hover:text-fg focus-visible:outline-2 focus-visible:outline-accent active:scale-95 disabled:opacity-35 disabled:hover:bg-transparent'
 
 /** A row is a heading (`head`) or a label and value. */
-export interface BufferStatus { chip: string; good: boolean; rows: Array<{ k: string; v: string; good?: boolean; head?: string }> }
+export interface BufferStatus { chip: string; good: boolean; rows: Array<{ k: string; v: string; good?: boolean; head?: string; note?: string; spark?: number[] }> }
 
 export interface ControlsProps {
   time: number; duration: number; buffered: number
@@ -49,9 +50,8 @@ export function PlayerControls(p: ControlsProps) {
           <button type="button" className={BTN} onClick={p.onNext} disabled={!p.onNext} aria-label="Next video" title="Next (N)"><NextIcon /></button>
           <Divider />
           <div className="hidden @lg:block">
-            <PopMenu label="Buffer status" align="left" drop={drop} button={<><BufferIcon /><span className={cn('size-1.5 rounded-full', p.status.good ? 'bg-emerald-400 shadow-[0_0_6px_#34d399]' : 'bg-amber-400')} /><span className="hidden @lg:inline">{p.status.chip}</span><ChevronIcon /></>}>
-              <MenuHead>Buffer status</MenuHead>
-              {p.status.rows.map((r) => r.head ? <MenuHead key={`h-${r.head}`}>{r.head}</MenuHead> : <MenuRow key={r.k} k={r.k} v={r.v} good={r.good} />)}
+            <PopMenu label="Playback status" align="left" drop={drop} panel button={<><BufferIcon /><span className={cn('size-1.5 rounded-full', p.status.good ? 'bg-emerald-400 shadow-[0_0_6px_#34d399]' : 'bg-amber-400')} /><span className="hidden @lg:inline">{p.status.chip}</span><ChevronIcon /></>}>
+              <StatsPanel rows={p.status.rows} />
             </PopMenu>
           </div>
           <Divider />

@@ -4,14 +4,21 @@ import { DEFAULT_PS, isDefaultPS, normalizePS, pictureFilter, zoomScale } from '
 
 describe('stream stats', () => {
   it('shows the playback part before anything is known', () => {
-    expect(statRows(40, null).map((r) => r.head ?? r.k)).toEqual(['Playback', 'Buffered', 'Ahead', 'Mode'])
+    expect(statRows(40, null).map((r) => r.head ?? r.k)).toEqual(['Playback', 'Mode', 'Buffered'])
   })
   it('adds Video, Audio, dropped frames, speed and the source once they are known', () => {
-    const rows = statRows(100, { width: 1920, height: 800, ahead: 12.34, dropped: 0, total: 900, rate: 1.5 }, { vcodec: 'hevc', tenBit: false, container: 'Matroska', bitrate: 2_100_000, acodec: 'aac', audio: 'English', source: 'Telegram' })
+    const rows = statRows(100, { width: 1920, height: 800, ahead: 12.34, dropped: 0, total: 900, rate: 1.5 }, { vcodec: 'hevc', tenBit: false, container: 'Matroska', bitrate: 2_100_000, acodec: 'aac', audio: 'English', source: 'Telegram', fps: 23.976 })
     const v = (k: string) => rows.find((r) => r.k === k)?.v
-    expect(rows.filter((r) => r.head).map((r) => r.head)).toEqual(['Video', 'Audio', 'Playback'])
-    expect(v('Resolution')).toBe('1920 × 800'); expect(v('Codec')).toBe('HEVC · 8-bit'); expect(v('Bitrate')).toBe('2.1 Mb/s'); expect(v('Container')).toBe('Matroska')
-    expect(v('English')).toBe('AAC'); expect(v('Ahead')).toBe('12.3 s'); expect(v('Dropped frames')).toBe('0 of 900'); expect(v('Speed')).toBe('1.5x'); expect(v('Source')).toBe('Telegram')
+    expect(rows.filter((r) => r.head).map((r) => r.head)).toEqual(['Video', 'Audio', 'Playback', 'Network'])
+    expect(v('Resolution')).toBe('1920 × 800 · 23.98 fps'); expect(v('Codec')).toBe('HEVC · 8-bit'); expect(v('Bitrate')).toBe('2.1 Mb/s'); expect(v('Container')).toBe('Matroska')
+    expect(v('English')).toBe('AAC'); expect(v('Buffered')).toBe('12.3 s ahead'); expect(v('Dropped frames')).toBe('0 of 900'); expect(v('Speed')).toBe('1.5x'); expect(v('Source')).toBe('Telegram')
+  })
+  it('lists every audio track, says how it is played, and shows the estimated download speed with its history', () => {
+    const rows = statRows(30, null, { acodec: 'eac3', audioTracks: [{ label: 'English [5.1]', active: true }, { label: 'German', active: false }], mode: 'Converted on this PC', modeNote: 'video kept as it is', source: 'Telegram', size: 2e9, net: { bps: 3.1e6, history: [1e6, 3.1e6] } })
+    expect(rows.find((r) => r.k === 'English [5.1]')?.v).toBe('EAC3'); expect(rows.find((r) => r.k === 'German')?.v).toBe('')
+    expect(rows.find((r) => r.k === 'Mode')).toMatchObject({ v: 'Converted on this PC', note: 'video kept as it is' })
+    expect(rows.find((r) => r.k === 'Download speed')).toMatchObject({ v: '3.1 MB/s', spark: [1e6, 3.1e6] })
+    expect(rows.find((r) => r.k === 'Ready')).toMatchObject({ v: '30% of the file', note: '600 MB of 2.00 GB' })
   })
 })
 describe('picture and sound', () => {

@@ -2,13 +2,10 @@ import { createContext, useContext, useEffect, useRef, useState, type KeyboardEv
 import { cn } from '@/design/cn'
 
 const MenuCtx = createContext<() => void>(() => undefined)
+/** Closes the menu or panel this is inside. */
+export const useMenuClose = () => useContext(MenuCtx)
 
 export const Divider = () => <span aria-hidden="true" className="mx-0.5 hidden h-3.5 w-px shrink-0 bg-fg/15 @lg:block" />
-export const MenuHead = ({ children }: { children: ReactNode }) => <div className="px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wider text-muted">{children}</div>
-export const MenuRow = ({ k, v, good }: { k: string; v: string; good?: boolean }) => (
-  <div className="flex justify-between gap-6 px-2.5 py-1 text-xs"><span className="text-muted">{k}</span><span className={cn('font-semibold', good && 'text-emerald-400')}>{v}</span></div>
-)
-
 export function MenuItem({ children, onClick, active, pressed, label }: { children: ReactNode; onClick: (close: () => void) => void; active?: boolean; pressed?: boolean; label?: string }) {
   const close = useContext(MenuCtx)
   return (

@@ -109,6 +109,17 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
     if (conv) { if (convert && canDecodeHevc() && !hevcBad) { keepPlaying.current = true; setHevcBad(true); setConv({ base: now() }); setLoading(true) } return }   // a copied HEVC picture that does not show: convert the video too
     if (convert) { keepPlaying.current = true; setConv({ base: v.currentTime }); setLoading(true) }
   }
+  const trackSpeed = (end: number) => {
+    const bitrate = facts?.bitrate ?? 0
+    const now = performance.now(), last = netLast.current
+    if (!last) { netLast.current = { t: now, end }; return }
+    if (now - last.t < 1000) return
+    const grown = end - last.end
+    netLast.current = { t: now, end }
+    if (grown < 0 || bitrate <= 0) return
+    const bps = (grown * bitrate) / 8 / ((now - last.t) / 1000)
+    setNet((n) => ({ bps, history: [...n.history, bps].slice(-30) }))
+  }
   const failRef = useRef(fail)
   failRef.current = fail
   const keepPlaying = useRef(false)   // a seek that starts a new conversion reloads the video: it carries on playing if it was playing
@@ -140,6 +151,8 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
   useEffect(() => setShift(0), [src])
   useEffect(() => { setBoostFailed(!(setBoost(video.current, ps.boost / 100) && setSoundMode(video.current, ps.sound))) }, [ps.boost, ps.sound])
   const [sample, setSample] = useState<StreamSample | null>(null)
+  const [net, setNet] = useState<{ bps: number; history: number[] }>({ bps: 0, history: [] })   // download speed, estimated from how fast the buffer grows
+  const netLast = useRef<{ t: number; end: number } | null>(null)
   const tracks = useTracks(media, video, time, playing, shift, addon)
   useAltAudio(video, altAudio, tracks.altUrl, muted, volume, rate)
   const tap = useRef<TapState | null>(null)
@@ -276,6 +289,7 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
             onTime?.(at, conv ? (dur || convDur || durationHint || 0) : (e.currentTarget.duration || durationHint || 0))
             const b = e.currentTarget.buffered
             setBuffered(b.length ? base + b.end(b.length - 1) : base)
+            trackSpeed(b.length ? b.end(b.length - 1) : 0)
             setSample(sampleOf(e.currentTarget))
             checkSilent(e.currentTarget)
             checkBlack(e.currentTarget)
@@ -329,7 +343,7 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
           playing={playing} onToggle={toggle} onPrev={onPrev} onNext={onNext}
           rate={rate} onRate={(r) => { setRate(r); flash(`Speed: ${r}x`) }}
           muted={muted} volume={volume} onMute={() => setMuted(!muted)} onVolume={(v) => { setVolume(v); setMuted(false) }}
-          status={{ chip: buffer >= 99 ? 'Cached' : `${buffer}%`, good: buffer >= 99, rows: statRows(buffer, sample, { ...facts, audio: tracks.info?.audio.find((a) => tracks.audio === null ? a.default || a.ordinal === 0 : a.index === tracks.audio)?.label }) }}
+          status={{ chip: buffer >= 99 ? 'Cached' : `${buffer}%`, good: buffer >= 99, rows: statRows(buffer, sample, { ...facts, net, mode: conv ? 'Converted on this PC' : 'Played in the app', modeNote: conv ? (/^(h264|avc)/i.test(facts?.vcodec ?? '') || (/^(hevc|h265)/i.test(facts?.vcodec ?? '') && canDecodeHevc() && !hevcBad) ? 'video kept as it is, sound changed to suit this window' : 'video and sound converted for this window') : undefined, audioTracks: tracks.info?.audio.map((a) => ({ label: a.label, active: tracks.audio === null ? a.default || a.ordinal === 0 : a.index === tracks.audio })), audio: tracks.info?.audio.find((a) => tracks.audio === null ? a.default || a.ordinal === 0 : a.index === tracks.audio)?.label }) }}
           pip={{ onClick: pip, label: 'Picture in picture', title: 'Picture in picture' }}
           tracksMenu={tracks.info && (tracks.info.audio.length > 1 || tracks.info.subtitles.length > 0 || (tracks.info.addon ?? []).length > 0 || tracks.info.captions.available) ? <CcMenu info={tracks.info} audio={tracks.audio} sub={tracks.sub} live={tracks.live} altBusy={tracks.altBusy} onAudio={tracks.pickAudio} onSub={tracks.pickSub} /> : null}
           onFullscreen={full}

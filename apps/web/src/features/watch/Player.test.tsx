@@ -253,10 +253,10 @@ describe('Player control deck (minimal player look)', () => {
     fireEvent.pointerDown(document.body)
     expect(screen.queryByRole('menu')).not.toBeInTheDocument()
   })
-  it('the buffer menu reports how much is buffered', () => {
+  it('the playback status panel reports how much is buffered', () => {
     mount()
-    fireEvent.click(screen.getByRole('button', { name: 'Buffer status' }))
-    expect(screen.getByRole('menu', { name: 'Buffer status' })).toHaveTextContent('Buffered0%')
+    fireEvent.click(screen.getByRole('button', { name: 'Playback status' }))
+    expect(screen.getByRole('menu', { name: 'Playback status' })).toHaveTextContent('Buffered')
   })
   it('the volume slider and mute button work', () => {
     const { container } = mount()
