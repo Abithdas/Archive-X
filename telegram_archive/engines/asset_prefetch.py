@@ -37,23 +37,34 @@ def _record_failure(kind: str, entity_id: int, url: str) -> None:
     _recent_failures[(kind, int(entity_id), str(url))] = time.monotonic()
 
 
+BATCH_ROWS = 200
+
+
 def _pending_assets(db, limit: int = MAX_ITEMS_PER_RUN):
+    """The performers and studios whose picture is not cached yet, up to `limit`. The table is read a couple of hundred rows at a time with the database lock let
+    go in between: one long hold of the lock (11.7 s on a large library, in the logs) froze the whole app, the page asking for the mode and the lists included."""
     remaining = max(1, int(limit or MAX_ITEMS_PER_RUN))
     out: dict[str, list] = {"performer": [], "studio": []}
     queries = (
         ("performer", "SELECT p.id,p.name,p.image FROM performers p LEFT JOIN performer_image_cache c ON c.performer_id=p.id "
-                      "WHERE COALESCE(p.image_locked,0)=0 AND TRIM(COALESCE(p.image,''))<>'' "
-                      "AND (c.data IS NULL OR c.url<>p.image) ORDER BY p.id"),
+                      "WHERE p.id>? AND COALESCE(p.image_locked,0)=0 AND TRIM(COALESCE(p.image,''))<>'' "
+                      "AND (c.data IS NULL OR c.url<>p.image) ORDER BY p.id LIMIT ?"),
         ("studio", "SELECT s.id,s.name,s.image FROM studios s LEFT JOIN studio_image_cache c ON c.studio_id=s.id "
-                   "WHERE COALESCE(s.image_locked,0)=0 AND TRIM(COALESCE(s.image,''))<>'' "
-                   "AND (c.data IS NULL OR c.url<>s.image) ORDER BY s.id"),
+                   "WHERE s.id>? AND COALESCE(s.image_locked,0)=0 AND TRIM(COALESCE(s.image,''))<>'' "
+                   "AND (c.data IS NULL OR c.url<>s.image) ORDER BY s.id LIMIT ?"),
     )
-    with db.lock:
-        for kind, sql in queries:
-            for row in db.conn.execute(sql):
+    for kind, sql in queries:
+        last = 0
+        while remaining > 0:
+            with db.lock:
+                rows = db.conn.execute(sql, (last, BATCH_ROWS)).fetchall()
+            if not rows:
+                break
+            for row in rows:
+                last = int(row["id"])
                 if remaining <= 0:
                     break
-                if _cooling_down(kind, int(row["id"]), str(row["image"] or "")):
+                if _cooling_down(kind, last, str(row["image"] or "")):
                     continue
                 out[kind].append(row)
                 remaining -= 1
