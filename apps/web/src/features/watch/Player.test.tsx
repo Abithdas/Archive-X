@@ -239,6 +239,7 @@ describe('Player control deck (minimal player look)', () => {
     const v = container.querySelector('video')!
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
     expect(screen.queryByRole('menuitem', { name: /Forward 30|Back 30/ })).toBeNull()
+    fireEvent.click(screen.getByRole('tab', { name: 'Playback' }))
     fireEvent.click(screen.getByRole('menuitemcheckbox', { name: 'Loop' }))
     expect(v.loop).toBe(true)
   })

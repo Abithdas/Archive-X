@@ -50,6 +50,7 @@ describe('keeping Chrome Live Caption away', () => {
     fireEvent.play(v)
     expect(FakeCtx.connected[0]).toEqual([v, { dest: true }])
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+    fireEvent.click(screen.getByRole('tab', { name: 'Playback' }))
     const sw = screen.getByRole('menuitemcheckbox', { name: /Keep Chrome's Live Caption off/ })
     expect(sw).toHaveAttribute('aria-checked', 'true')
     fireEvent.click(sw)

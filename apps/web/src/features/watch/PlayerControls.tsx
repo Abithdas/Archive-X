@@ -6,9 +6,6 @@ import { BufferIcon, ChevronIcon, FullscreenIcon, GearIcon, NextIcon, PauseIcon,
 import { Divider, MenuHead, MenuItem, MenuRow, PopMenu, VolumeBar } from './PlayerParts'
 import { Timeline, type PreviewInfo } from './Timeline'
 import type { Segment } from './timelineLogic'
-import { DEFAULT_STYLE, SIZE_STEP, clampSize, sizeLabel, type CaptionBg, type CaptionStyle } from './captionStyle'
-import type { TrackState } from './useTracks'
-import { DEFAULT_PS, ENHANCES, PS_RANGE, SOUNDS, ZOOMS, isDefaultPS, type PictureSound } from './pictureSound'
 
 /** The player's bar, its menus and its shortcuts. */
 export const RATES = [0.5, 0.75, 1, 1.25, 1.5, 2] as const
@@ -70,89 +67,11 @@ export function PlayerControls(p: ControlsProps) {
         <div className="flex items-center gap-1 @lg:gap-2.5">
           <button type="button" className={cn(BTN, 'hidden @lg:grid')} onClick={p.pip.onClick} disabled={p.pip.disabled} aria-pressed={p.pip.pressed} aria-label={p.pip.label} title={p.pip.title}><PipIcon /></button>
           {p.tracksMenu}
-          <PopMenu label="Settings" align="right" drop={drop} iconOnly button={<GearIcon />}>{p.settings}</PopMenu>
+          <PopMenu label="Settings" align="right" drop={drop} iconOnly panel button={<GearIcon />}>{p.settings}</PopMenu>
           <button type="button" className={BTN} onClick={p.onFullscreen} aria-label="Full screen" title="Full screen (F)"><FullscreenIcon /></button>
           {p.trailing}
         </div>
       </div>
-    </>
-  )
-}
-
-/** Caption look (size, box, reset): the same menu items in both players. */
-export function CaptionStyleItems({ style, onChange, head = true }: { style: CaptionStyle; onChange: (patch: Partial<CaptionStyle>) => void; head?: boolean }) {
-  return (
-    <>
-      {head ? <MenuHead>Caption style</MenuHead> : null}
-      <div className="flex items-center justify-between gap-3 px-2.5 py-1 text-xs"><span className="text-muted">Size</span>
-        <span className="flex items-center gap-1">
-          <button type="button" aria-label="Smaller captions" onClick={() => onChange({ size: clampSize(style.size - SIZE_STEP) })} className="grid size-7 place-items-center rounded-md border border-line-2 font-bold hover:bg-fg/10">A−</button>
-          <output aria-label="Caption size" className="w-10 text-center font-semibold tabular-nums">{sizeLabel(style.size)}</output>
-          <button type="button" aria-label="Larger captions" onClick={() => onChange({ size: clampSize(style.size + SIZE_STEP) })} className="grid size-7 place-items-center rounded-md border border-line-2 font-bold hover:bg-fg/10">A+</button>
-        </span></div>
-      {(['none', 'soft', 'solid'] as CaptionBg[]).map((b) => <MenuItem key={b} active={style.bg === b} onClick={() => onChange({ bg: b })}>{b === 'none' ? 'No box (outlined text)' : b === 'soft' ? 'Soft box' : 'Solid box'}</MenuItem>)}
-      <MenuItem onClick={() => onChange({ x: DEFAULT_STYLE.x, y: DEFAULT_STYLE.y, size: DEFAULT_STYLE.size })} label="Reset caption position and size">Reset position and size</MenuItem>
-    </>
-  )
-}
-
-const PILL = 'rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors'
-const Pills = <T extends string>({ label, items, value, onPick }: { label: string; items: Array<[T, string]>; value: T; onPick: (v: T) => void }) => (
-  <div role="radiogroup" aria-label={label} className="flex max-w-[16rem] flex-wrap gap-1.5 px-2.5 py-1">
-    {items.map(([k, text]) => <button key={k} type="button" role="radio" aria-checked={value === k} onClick={() => onPick(k)} className={cn(PILL, value === k ? 'border-transparent bg-fg text-bg' : 'border-line-2 text-fg/85 hover:bg-fg/10')}>{text}</button>)}
-  </div>
-)
-const Note = ({ children }: { children: ReactNode }) => <p className="max-w-[16rem] px-2.5 pb-1 text-[11px] leading-snug text-muted">{children}</p>
-
-/** Picture (zoom, enhancement), Sound (normal, dialogue boost, night mode, volume boost) and Subtitle sync. */
-export function PictureSoundItems({ value, onChange, boostFailed, sync }: { value: PictureSound; onChange: (patch: Partial<PictureSound>) => void; boostFailed?: boolean; sync?: { seconds: number; on: boolean; onChange: (s: number) => void } }) {
-  return (
-    <>
-      <MenuHead>Picture</MenuHead>
-      <Pills label="Picture zoom" items={ZOOMS} value={value.zoom} onPick={(zoom) => onChange({ zoom })} />
-      <Note>Zoom crops the edges. Remove black bars fills the window when the video does not match it.</Note>
-      <MenuHead>Picture enhancement</MenuHead>
-      <Pills label="Picture enhancement" items={ENHANCES} value={value.enhance} onPick={(enhance) => onChange({ enhance })} />
-      <Note>{value.enhance === 'off' ? 'The picture as it is in the file.' : value.enhance === 'sharpen' ? 'Brings out edges and fine detail in soft or low-resolution video.' : value.enhance === 'vivid' ? 'A little more contrast and colour for dull, washed-out video.' : 'Sharper detail and richer colour together.'}</Note>
-      <MenuHead>Sound</MenuHead>
-      <Pills label="Sound mode" items={SOUNDS} value={value.sound} onPick={(sound) => onChange({ sound })} />
-      <Note>{value.sound === 'night' ? 'Evens out loud and quiet scenes so you can keep the volume down.' : value.sound === 'dialogue' ? 'Lifts the range where speech sits.' : 'The sound as it is in the file.'}</Note>
-      <PsSlider k="boost" label="Volume boost" value={value.boost} onChange={onChange} />
-      {boostFailed ? <span className="max-w-[16rem] px-2.5 py-1 text-[11px] leading-snug text-warn">The sound changes are not available in this window.</span> : null}
-      {sync ? (<>
-        <MenuHead>Subtitle sync</MenuHead>
-        {sync.on ? (
-          <div className="flex items-center justify-between gap-3 px-2.5 py-1 text-xs"><span className="text-muted">Subtitles are</span>
-            <span className="flex items-center gap-1">
-              <button type="button" aria-label="Subtitles earlier" onClick={() => sync.onChange(Math.round((sync.seconds - 0.1) * 10) / 10)} className="grid size-7 place-items-center rounded-md border border-line-2 font-bold hover:bg-fg/10">−</button>
-              <output aria-label="Subtitle shift" className="w-14 text-center font-semibold tabular-nums">{sync.seconds > 0 ? '+' : ''}{sync.seconds.toFixed(1)} s</output>
-              <button type="button" aria-label="Subtitles later" onClick={() => sync.onChange(Math.round((sync.seconds + 0.1) * 10) / 10)} className="grid size-7 place-items-center rounded-md border border-line-2 font-bold hover:bg-fg/10">+</button>
-            </span></div>
-        ) : <Note>Turn subtitles on from the subtitles menu first.</Note>}
-      </>) : null}
-      <MenuItem onClick={() => onChange({ ...DEFAULT_PS })} label="Reset picture and sound">Reset picture and sound {isDefaultPS(value) ? <span className="text-muted">(standard)</span> : null}</MenuItem>
-    </>
-  )
-}
-function PsSlider({ k, label, value, onChange }: { k: 'boost'; label: string; value: number; onChange: (patch: Partial<PictureSound>) => void }) {
-  return (
-    <label className="flex items-center justify-between gap-3 px-2.5 py-1 text-xs"><span className="text-muted">{label}</span>
-      <span className="flex items-center gap-2"><input type="range" aria-label={label} min={PS_RANGE[k][0]} max={PS_RANGE[k][1]} step={5} value={value} onChange={(e) => onChange({ [k]: Number(e.target.value) })} className="w-24 accent-[var(--color-accent)]" /><output className="w-9 text-right font-semibold tabular-nums">{value}%</output></span></label>
-  )
-}
-
-/** Live captions (off, English, original language) and Auto-repeat: the same items in both players. */
-export function PlaybackItems({ tracks, loop, onLoop }: { tracks: TrackState; loop: boolean; onLoop: () => void }) {
-  return (
-    <>
-      <MenuHead>Live captions</MenuHead>
-      {tracks.info?.captions.available ? (<>
-        <MenuItem active={tracks.sub.kind !== 'live'} onClick={(close) => { if (tracks.sub.kind === 'live') tracks.pickSub({ kind: 'off' }); close() }}>Off</MenuItem>
-        <MenuItem active={tracks.sub.kind === 'live' && !tracks.sub.original} onClick={(close) => { tracks.pickSub({ kind: 'live' }); close() }}>English (translated)</MenuItem>
-        <MenuItem active={tracks.sub.kind === 'live' && !!tracks.sub.original} onClick={(close) => { tracks.pickSub({ kind: 'live', original: true }); close() }}>Original language</MenuItem>
-      </>) : <span className="max-w-[13rem] px-2.5 py-1 text-[11px] leading-snug text-muted">{tracks.info?.captions.engine === 'stream' ? 'Live captions are for videos in your library.' : tracks.info ? <>Needs <code>pip install faster-whisper</code></> : 'Loading…'}</span>}
-      <MenuHead>Playback</MenuHead>
-      <MenuItem onClick={onLoop} label="Loop" pressed={loop}>Auto-repeat <span className={loop ? 'text-emerald-400' : 'text-muted'}>{loop ? 'ON' : 'OFF'}</span></MenuItem>
     </>
   )
 }

@@ -76,9 +76,9 @@ describe('Player settings and tap skipping', () => {
     render(<Player src="/stream/-1/1" media={{ cid: '-1', mid: 1 }} durationHint={60} onOpenVlc={() => {}} />)
     await screen.findByRole('button', { name: 'Audio and subtitles' })
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+    fireEvent.click(screen.getByRole('tab', { name: 'Captions' }))
     expect(screen.getByRole('menuitemradio', { name: 'English (translated)' })).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('menuitemradio', { name: 'Original language' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+    fireEvent.click(screen.getByRole('menuitemradio', { name: 'Original language' }))   // the panel stays open: several things can be changed in a row
     expect(screen.getByRole('menuitemradio', { name: 'Original language' })).toHaveAttribute('aria-checked', 'true')
   })
   it('keeps adding 10 s per tap on the right side, and shows the running total', () => {
@@ -117,6 +117,7 @@ describe('caption look and status', () => {
     render(<Player src="/stream/-1/1" media={{ cid: '-1', mid: 1 }} durationHint={60} onOpenVlc={() => {}} />)
     await screen.findByRole('button', { name: 'Audio and subtitles' })
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+    fireEvent.click(screen.getByRole('tab', { name: 'Captions' }))
     fireEvent.click(screen.getByRole('button', { name: 'Larger captions' }))
     expect(screen.getByLabelText('Caption size')).toHaveTextContent('115%')
     fireEvent.click(screen.getByRole('menuitemradio', { name: 'Solid box' }))

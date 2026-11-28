@@ -2,9 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { api } from '@/api/client'
 import { Icon } from '@/design/Icon'
 import { BackIcon, PlayIcon } from './PlayerIcons'
-import { MenuItem, MenuSection } from './PlayerParts'
+import { SettingsPanel } from './SettingsPanel'
 import { SkipButton, skipNow, skipTarget, type Skip } from './skip'
-import { CaptionStyleItems, PictureSoundItems, PlaybackItems, PlayerControls, RATES, playerKey } from './PlayerControls'
+import { PlayerControls, RATES, playerKey } from './PlayerControls'
 import { cn } from '@/design/cn'
 import { SnapshotGrid, type SnapshotData } from './SnapshotGrid'
 import type { PreviewInfo } from './Timeline'
@@ -333,13 +333,9 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
           pip={{ onClick: pip, label: 'Picture in picture', title: 'Picture in picture' }}
           tracksMenu={tracks.info && (tracks.info.audio.length > 1 || tracks.info.subtitles.length > 0 || (tracks.info.addon ?? []).length > 0 || tracks.info.captions.available) ? <CcMenu info={tracks.info} audio={tracks.audio} sub={tracks.sub} live={tracks.live} altBusy={tracks.altBusy} onAudio={tracks.pickAudio} onSub={tracks.pickSub} /> : null}
           onFullscreen={full}
-          settings={<>
-            <MenuItem pressed={block} onClick={() => { const on = !block; setBlock(on); setBlocking(on); flash(on ? 'Chrome Live Caption blocked after reload' : 'Chrome Live Caption allowed after reload') }} label="Keep Chrome's Live Caption off this player">Keep Chrome's Live Caption off <span className={block ? 'text-emerald-400' : 'text-muted'}>{block ? 'ON' : 'OFF'}</span></MenuItem>
-            <p className="max-w-[15rem] px-2.5 pb-1 text-[11px] leading-snug text-muted">Plays the sound through the app so Chrome's own black "Live Caption" box has nothing to caption. Applies after a page reload.</p>
-            <MenuSection title="Picture and sound"><PictureSoundItems value={ps} onChange={changePs} boostFailed={boostFailed} sync={{ seconds: shift, on: tracks.sub.kind === 'track' || tracks.sub.kind === 'addon', onChange: setShift }} /></MenuSection>
-            <MenuSection title="Caption style" defaultOpen><CaptionStyleItems head={false} style={capStyle} onChange={changeCap} /></MenuSection>
-            <PlaybackItems tracks={tracks} loop={loop} onLoop={() => { setLoop(!loop); flash(`Auto-repeat: ${loop ? 'OFF' : 'ON'}`) }} />
-          </>}
+          settings={<SettingsPanel ps={ps} onPs={changePs} boostFailed={boostFailed} sync={{ seconds: shift, on: tracks.sub.kind === 'track' || tracks.sub.kind === 'addon', onChange: setShift }} capStyle={capStyle} onCap={changeCap} tracks={tracks}
+            loop={loop} onLoop={() => { setLoop(!loop); flash(`Auto-repeat: ${loop ? 'OFF' : 'ON'}`) }}
+            block={block} onBlock={() => { const on = !block; setBlock(on); setBlocking(on); flash(on ? 'Chrome Live Caption blocked after reload' : 'Chrome Live Caption allowed after reload') }} />}
         />
       </div>
     </div>
