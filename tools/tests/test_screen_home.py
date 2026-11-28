@@ -54,7 +54,10 @@ def fake(url, params, headers):
         return {"movie_results": [{"id": 603, "title": "The Matrix", "release_date": "1999-03-30"}], "tv_results": []}
     if url.endswith("/3/movie/603/watch/providers"):
         return {"results": {"US": {"link": "https://www.themoviedb.org/movie/603-the-matrix/watch?locale=US", "flatrate": [{"provider_name": "Netflix", "logo_path": "/n.jpg"}], "rent": [{"provider_name": "Apple TV", "logo_path": "/a.jpg"}]},
-                            "DE": {"link": "https://evil.example/x", "buy": [{"provider_name": "Amazon", "logo_path": "/z.jpg"}]}}}
+                            "DE": {"link": "https://evil.example/x", "buy": [{"provider_name": "Amazon", "logo_path": "/z.jpg"}]},
+                            "GB": {"link": "https://www.themoviedb.org/movie/603-the-matrix/watch?locale=GB", "flatrate": [{"provider_name": "Hulu", "logo_path": "/h.jpg"}, {"provider_name": "Hulu", "logo_path": "/h2.jpg"}],
+                                   "rent": [{"provider_name": "Amazon Video", "logo_path": "/a.jpg"}, {"provider_name": "YouTube", "logo_path": "/y.jpg"}, {"provider_name": "Plex", "logo_path": "/p.jpg"}],
+                                   "buy": [{"provider_name": "Amazon Video", "logo_path": "/a.jpg"}, {"provider_name": "YouTube", "logo_path": "/y.jpg"}, {"provider_name": "Fandango", "logo_path": "/f.jpg"}]}}}
     if url.endswith("/3/movie/603/external_ids"):
         return {"imdb_id": "tt0133093"}
     if url.endswith("/3/movie/42/external_ids"):
@@ -286,6 +289,8 @@ def test_where_to_watch_names_the_services_and_links_only_to_tmdb(tmp_path, monk
     got = c.get("/api/screen/where/movie/tt0133093?region=us").json()
     assert got["region"] == "US" and [g["label"] for g in got["groups"]] == ["Stream", "Rent"] and got["groups"][0]["providers"][0]["name"] == "Netflix"
     assert got["link"] == "https://www.themoviedb.org/movie/603-the-matrix/watch?locale=US"
+    gb = {g["label"]: [p["name"] for p in g["providers"]] for g in c.get("/api/screen/where/movie/tt0133093?region=gb").json()["groups"]}
+    assert gb == {"Stream": ["Hulu"], "Rent or buy": ["Amazon Video", "YouTube"], "Rent": ["Plex"], "Buy": ["Fandango"]}   # a service that rents and sells is listed once; the same service twice in a row too
     assert c.get("/api/screen/where/movie/tmdb-603?region=DE").json()["link"] == "https://www.themoviedb.org/movie/603/watch?locale=DE"   # a link that is not TMDB's own is never passed on
     assert c.get("/api/screen/where/movie/tt0133093?region=FR").json()["groups"] == []                         # nothing in that country
     assert c.get("/api/screen/where/series/tt0133093").json()["groups"] == []                                  # the number names a movie, not a series

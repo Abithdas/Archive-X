@@ -1208,10 +1208,26 @@ def register_screen_routes(router: APIRouter, *, db, require_auth, fetch=None):
                 tid = int(found[0]["tmdb_id"])
             row = ((scr._t(f"/{media}/{tid}/watch/providers") or {}).get("results") or {}).get(region) or {}
             groups = []
+            by_key = {key: [p for p in (row.get(key) or []) if isinstance(p, dict) and p.get("provider_name")] for key, _ in WATCH_GROUPS}
+            names = lambda key: {str(p["provider_name"]).strip().lower() for p in by_key[key]}
+            both = names("rent") & names("buy")   # a service that both rents and sells it is listed once, under "Rent or buy", not in two rows
+            def chip(p):
+                return {"name": str(p["provider_name"])[:40], "logo": si.image_url(p.get("logo_path") or "", "w92"), "open": _provider_open(str(p["provider_name"]), title) if title else ""}
+            def add(key, label, rows):
+                seen, out = set(), []
+                for p in rows:                    # one chip per service in a row (TMDB lists some services under two entries of the same name)
+                    low = str(p["provider_name"]).strip().lower()
+                    if low not in seen:
+                        seen.add(low); out.append(chip(p))
+                if out:
+                    groups.append({"key": key, "label": label, "providers": out[:12]})
             for key, label in WATCH_GROUPS:
-                rows = [p for p in (row.get(key) or []) if isinstance(p, dict) and p.get("provider_name")]
-                if rows:
-                    groups.append({"key": key, "label": label, "providers": [{"name": str(p["provider_name"])[:40], "logo": si.image_url(p.get("logo_path") or "", "w92"), "open": _provider_open(str(p["provider_name"]), title) if title else ""} for p in rows[:12]]})
+                if key == "rent":
+                    add("rentbuy", "Rent or buy", [p for p in by_key["rent"] if str(p["provider_name"]).strip().lower() in both])
+                if key in ("rent", "buy"):
+                    add(key, label, [p for p in by_key[key] if str(p["provider_name"]).strip().lower() not in both])
+                else:
+                    add(key, label, by_key[key])
             link = str(row.get("link") or "")
             if not link.startswith("https://www.themoviedb.org/"):
                 link = f"https://www.themoviedb.org/{media}/{tid}/watch?locale={region}"
