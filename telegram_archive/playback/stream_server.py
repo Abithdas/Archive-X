@@ -169,6 +169,54 @@ def range_timeout_for(base: float, *, cold: bool, preview: bool, cold_limit: flo
     return max(base, cold_limit) if cold and not preview else base
 
 
+def parse_byte_range(header: str | None, size: int) -> tuple[int, int] | None | str:
+    """The one byte range a request asks for, as (first, last) inclusive. None: no (usable) Range header, send it all. "bad": not satisfiable (416)."""
+    if not header or not header.strip().lower().startswith("bytes="):
+        return None
+    spec = header.strip()[6:].split(",")[0].strip()
+    m = re.fullmatch(r"(\d*)-(\d*)", spec)
+    if not m or (not m.group(1) and not m.group(2)):
+        return None
+    if not m.group(1):                                   # "-N": the last N bytes
+        n = int(m.group(2))
+        return "bad" if n == 0 or size == 0 else (max(0, size - n), size - 1)
+    first = int(m.group(1))
+    last = min(int(m.group(2)), size - 1) if m.group(2) else size - 1
+    return "bad" if first >= size or first > last else (first, last)
+
+
+async def serve_file_ranges(web, request, path: str, content_type: str):
+    """A file from this PC with byte ranges, read in plain chunks. aiohttp's own FileResponse hands the file to the operating system (Windows' TransmitFile),
+    which gave ffmpeg "Stream ends prematurely at 0" on a 4.9 GB video; reading and writing chunks works for any size on every system."""
+    size = os.path.getsize(path)
+    rng = parse_byte_range(request.headers.get("Range"), size)
+    headers = {"Content-Type": content_type, "Cache-Control": "no-store", "Accept-Ranges": "bytes"}
+    if rng == "bad":
+        return web.Response(status=416, headers={**headers, "Content-Range": f"bytes */{size}"})
+    first, last = rng if isinstance(rng, tuple) else (0, size - 1)
+    status = 206 if isinstance(rng, tuple) else 200
+    if status == 206:
+        headers["Content-Range"] = f"bytes {first}-{last}/{size}"
+    headers["Content-Length"] = str(max(0, last - first + 1))
+    resp = web.StreamResponse(status=status, headers=headers)
+    await resp.prepare(request)
+    if request.method == "HEAD" or size == 0:
+        return resp
+    left = last - first + 1
+    with open(path, "rb") as fh:
+        fh.seek(first)
+        while left > 0:
+            chunk = await asyncio.to_thread(fh.read, min(1 << 20, left))
+            if not chunk:
+                break
+            try:
+                await resp.write(chunk)
+            except (ConnectionResetError, ConnectionError, asyncio.CancelledError):
+                break                                     # the player closed the connection (a seek, or it is done)
+            left -= len(chunk)
+    return resp
+
+
 def _stream_log(message: str, level: str = "INFO") -> None:
     try:
         _ensure_playback_log_handler()
@@ -5444,7 +5492,7 @@ async def serve_local_player_feed(state: dict, tokens: StreamTokens, port: int, 
             if not path or not os.path.isfile(path):
                 return web.Response(status=404, text="the file is not on this PC any more")
             import mimetypes
-            return web.FileResponse(path, headers={"Content-Type": mimetypes.guess_type(path)[0] or "video/mp4", "Cache-Control": "no-store", "Accept-Ranges": "bytes"})
+            return await serve_file_ranges(web, request, path, mimetypes.guess_type(path)[0] or "video/mp4")
         get_engine = state.get("get_engine") if state else None
         if not get_engine:
             return web.Response(status=503, text="playback engine not ready")
