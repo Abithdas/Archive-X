@@ -491,6 +491,35 @@ def link_unmapped_to_unknown(db, *, batch: int = 2000) -> int:
     return total
 
 
+_known_cursor = {"id": 0}
+
+
+def link_known_for_unmapped(db, *, per_run: int = 2000, chunk: int = 500) -> int:
+    """For adult-library videos with no real performer or studio yet: link the ones the file name names, when that person or studio already exists in the library
+    (`link_known_entities_from_filenames`: conservative, never creates anything, respects locks, replaces the Unknown links). Works through the videos a couple of
+    thousand at a time from where the last run stopped, so a big library is covered over a few runs and no run holds the database for long. Returns links added."""
+    if not hasattr(db, "lock") or not hasattr(db, "conn"):
+        return 0
+    from . import content_mode
+    from ..metadata.filename_entities import link_known_entities_from_filenames
+    real_perf = ("NOT EXISTS (SELECT 1 FROM video_performers vp JOIN performers p ON p.id=vp.performer_id WHERE vp.video_id=m.id AND lower(trim(p.name))<>'unknown performer') "
+                 "AND NOT EXISTS (SELECT 1 FROM local_video_performers lvp JOIN performers p ON p.id=lvp.performer_id WHERE lvp.video_id=m.id AND lower(trim(p.name))<>'unknown performer')")
+    real_studio = "NOT EXISTS (SELECT 1 FROM video_studios vs JOIN studios s ON s.id=vs.studio_id WHERE vs.video_id=m.id AND lower(trim(s.name))<>'unknown studio')"
+    with db.lock:
+        ids = [int(r[0]) for r in db.conn.execute(
+            f"SELECT m.id FROM media m WHERE m.id>? AND m.source_channel {content_mode.NOT_SFW_SOURCE} AND COALESCE(m.status,'')<>'SOURCE_DELETED' "
+            f"AND (({real_perf}) OR ({real_studio})) ORDER BY m.id LIMIT ?", (_known_cursor["id"], int(per_run))).fetchall()]
+    if not ids:
+        _known_cursor["id"] = 0                       # reached the end: the next run starts again from the first
+        return 0
+    _known_cursor["id"] = ids[-1]
+    added = 0
+    for start in range(0, len(ids), chunk):
+        stats = link_known_entities_from_filenames(db, ids[start:start + chunk])
+        added += int(stats.get("performer_links_added", 0)) + int(stats.get("studio_links_added", 0))
+    return added
+
+
 def ensure_unknown_entity_links(db, media_ids: list[int] | tuple[int, ...] | None = None) -> int:
     """Classify missing performer/studio relationships as explicit Unknown entities."""
     if not hasattr(db, "lock") or not hasattr(db, "conn"):

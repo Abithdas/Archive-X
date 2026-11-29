@@ -462,7 +462,11 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
             await asyncio.sleep(20)
             while True:
                 try:
-                    n = await asyncio.to_thread(link_unmapped_to_unknown, db)
+                    from .core.resource_registry import link_known_for_unmapped
+                    known = await asyncio.to_thread(link_known_for_unmapped, db)     # names in the file name that are already in the library first,
+                    if known:
+                        db.log(f"Videos linked from names in their file names: {known} links", "INFO")
+                    n = await asyncio.to_thread(link_unmapped_to_unknown, db)          # then Unknown for what is left
                     if n:
                         db.log(f"Unmapped videos listed under Unknown Performer / Unknown Studio: {n} links", "INFO")
                 except asyncio.CancelledError:
