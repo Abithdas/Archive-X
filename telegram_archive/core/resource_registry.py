@@ -456,6 +456,41 @@ def ensure_unknown_performer_local_profile(db) -> bool:
         return True
 
 
+def link_unmapped_to_unknown(db, *, batch: int = 2000) -> int:
+    """Every adult-library video that has no performer, or no studio, at all is linked to the protected Unknown Performer / Unknown Studio, so it is listed there
+    (and found by the Unknown filter) instead of being in no list. A video the library has not been scanned for yet is covered too: a later match replaces these
+    links. Movies and shows (SFW folders) are left alone: the Unknown records are the adult library's. Works in short batches so the database is never held for long."""
+    if not hasattr(db, "lock") or not hasattr(db, "conn"):
+        return 0
+    from . import content_mode
+    ensure_resource_tables(db)
+    with db.lock:
+        db.conn.execute("INSERT OR IGNORE INTO performers(name) VALUES('Unknown Performer')")
+        db.conn.execute("INSERT OR IGNORE INTO studios(name) VALUES('Unknown Studio')")
+        perf = db.conn.execute("SELECT id FROM performers WHERE name='Unknown Performer' LIMIT 1").fetchone()
+        studio = db.conn.execute("SELECT id FROM studios WHERE name='Unknown Studio' LIMIT 1").fetchone()
+        db.conn.commit()
+    if not perf or not studio:
+        return 0
+    base = f"FROM media m WHERE m.source_channel {content_mode.NOT_SFW_SOURCE} AND COALESCE(m.status,'')<>'SOURCE_DELETED' AND "
+    lacking_perf = ("NOT EXISTS (SELECT 1 FROM video_performers vp WHERE vp.video_id=m.id) "
+                    "AND NOT EXISTS (SELECT 1 FROM local_video_performers lvp WHERE lvp.video_id=m.id)")
+    lacking_studio = "NOT EXISTS (SELECT 1 FROM video_studios vs WHERE vs.video_id=m.id)"
+    total = 0
+    for sql, insert in ((f"SELECT m.id {base}{lacking_perf} LIMIT ?", "INSERT OR IGNORE INTO video_performers(video_id,performer_id) VALUES(?,?)"),
+                        (f"SELECT m.id {base}{lacking_studio} LIMIT ?", "INSERT OR IGNORE INTO video_studios(video_id,studio_id,confidence) VALUES(?,?,1.0)")):
+        owner = int(perf["id"] if "performer" in insert else studio["id"])
+        while True:
+            with db.lock:
+                ids = [int(r[0]) for r in db.conn.execute(sql, (int(batch),)).fetchall()]
+                if not ids:
+                    break
+                db.conn.executemany(insert, [(i, owner) for i in ids])
+                db.conn.commit()
+            total += len(ids)
+    return total
+
+
 def ensure_unknown_entity_links(db, media_ids: list[int] | tuple[int, ...] | None = None) -> int:
     """Classify missing performer/studio relationships as explicit Unknown entities."""
     if not hasattr(db, "lock") or not hasattr(db, "conn"):

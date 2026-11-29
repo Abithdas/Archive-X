@@ -456,6 +456,22 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
         from .engines import missing_images as _missing_images
         missing_images_watch = asyncio.create_task(_missing_images.refresh_loop(db), name="missing-entity-pictures")
 
+        async def _unknown_sweep():
+            # A video nothing has been matched for yet is still in the Library: it is listed under Unknown Performer / Unknown Studio until a match replaces them.
+            from .core.resource_registry import link_unmapped_to_unknown
+            await asyncio.sleep(20)
+            while True:
+                try:
+                    n = await asyncio.to_thread(link_unmapped_to_unknown, db)
+                    if n:
+                        db.log(f"Unmapped videos listed under Unknown Performer / Unknown Studio: {n} links", "INFO")
+                except asyncio.CancelledError:
+                    raise
+                except Exception as exc:
+                    db.log(f"Unknown-entity sweep failed: {type(exc).__name__}: {exc}", "WARN")
+                await asyncio.sleep(600)
+        unknown_sweep = asyncio.create_task(_unknown_sweep(), name="unknown-entity-sweep")
+
         async def _player_feed_task():
             # Signed-link feed for VLC/MPC-HC (this PC and LAN devices).
             try:
@@ -530,11 +546,12 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
             pass
         prefetch_watch.cancel()
         missing_images_watch.cancel()
+        unknown_sweep.cancel()
         diagnostic_watch.cancel()
         playback_resource_watch.cancel()
         telegram_connect_task.cancel()
         await asyncio.gather(
-            warm, feed, prefetch_watch, missing_images_watch,
+            warm, feed, prefetch_watch, missing_images_watch, unknown_sweep,
             diagnostic_watch, playback_resource_watch, telegram_connect_task,
             return_exceptions=True,
         )
