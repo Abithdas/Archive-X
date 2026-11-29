@@ -16,6 +16,7 @@ work joining without performing network I/O itself.
 from __future__ import annotations
 
 from .swallowed import note as _swallowed_note
+from .db_lock import breathe as _breathe
 import asyncio
 import time
 from dataclasses import dataclass
@@ -488,7 +489,7 @@ def link_unmapped_to_unknown(db, *, batch: int = 500, pause: float = 0.05) -> in
                 db.conn.executemany(insert, [(i, owner) for i in ids])
                 db.conn.commit()
             total += len(ids)
-            time.sleep(pause)      # the lock is not handed out in turn: without a pause this loop takes it straight back and the page's own requests wait for the whole run
+            _breathe(pause)        # the lock is not handed out in turn: without a pause this loop takes it straight back and the page's own requests wait for the whole run
     return total
 
 
@@ -518,7 +519,7 @@ def link_known_for_unmapped(db, *, per_run: int = 2000, chunk: int = 500) -> int
     for start in range(0, len(ids), chunk):
         stats = link_known_entities_from_filenames(db, ids[start:start + chunk])
         added += int(stats.get("performer_links_added", 0)) + int(stats.get("studio_links_added", 0))
-        time.sleep(0.05)       # let the page's own requests take the database lock between chunks
+        _breathe()             # let the page's own requests take the database lock between chunks
     return added
 
 

@@ -6,11 +6,15 @@ of only the code that was waiting.
 """
 from __future__ import annotations
 
+import logging
 import sys
 import threading
 import time
 import traceback
 import weakref
+
+_log = logging.getLogger("archive_x.db_lock")
+LONG_WAIT_SECONDS = 20.0     # a thread that has waited this long for the lock says who has it, then keeps waiting (never gives up: a failed write is worse than a slow one)
 
 _ALL: "weakref.WeakSet[TrackedRLock]" = weakref.WeakSet()
 
@@ -63,7 +67,17 @@ class TrackedRLock:
         _ALL.add(self)
 
     def acquire(self, blocking: bool = True, timeout: float = -1) -> bool:
-        got = self._lock.acquire(blocking, timeout)
+        if not blocking or timeout >= 0:
+            got = self._lock.acquire(blocking, timeout)
+        else:
+            got = self._lock.acquire(False)             # free (or already ours): no waiting, no extra cost
+            waited = 0.0
+            while not got:
+                got = self._lock.acquire(True, LONG_WAIT_SECONDS)
+                if not got:
+                    waited += LONG_WAIT_SECONDS
+                    owner, held = self.held_for()
+                    _log.warning("waited %.0f s for the database lock; held for %.1f s by thread %s", waited, held, owner)
         if got:
             if self._depth == 0:
                 self._owner = threading.get_ident()
@@ -93,6 +107,12 @@ class TrackedRLock:
         """(thread id of the holder, seconds it has held the lock); (None, 0) when free."""
         owner, since = self._owner, self._since
         return (owner, time.monotonic() - since) if owner is not None else (None, 0.0)
+
+
+def breathe(seconds: float = 0.05) -> None:
+    """Call between the batches of a long loop that takes the lock each time. The lock is not handed out in turn (Python leaves it undefined which waiting
+    thread goes next), so a loop that releases and re-takes it at once can keep the page's own requests waiting for the whole run; a short pause lets them in."""
+    time.sleep(seconds)
 
 
 def long_holds(min_seconds: float = 2.0) -> str:

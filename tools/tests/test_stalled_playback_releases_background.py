@@ -38,7 +38,7 @@ def test_stalled_stream_lets_background_continue():
 def test_unknown_sweep_pauses_between_batches(monkeypatch):
     from telegram_archive.core import resource_registry as rr
     slept = []
-    monkeypatch.setattr(rr.time, "sleep", lambda s: slept.append(s))
+    monkeypatch.setattr(rr, "_breathe", lambda s=0.05: slept.append(s))
     import sqlite3, threading
     class DB:
         lock = threading.RLock()
@@ -58,3 +58,31 @@ def test_unknown_sweep_pauses_between_batches(monkeypatch):
     n = rr.link_unmapped_to_unknown(db, batch=10)
     assert n == 50                                         # 25 performer links + 25 studio links
     assert len(slept) >= 4                                 # a pause after every batch
+
+
+def test_db_lock_warns_about_a_long_wait_and_still_gets_the_lock(monkeypatch, caplog):
+    import threading, logging
+    from telegram_archive.core import db_lock
+    monkeypatch.setattr(db_lock, "LONG_WAIT_SECONDS", 0.1)
+    lock = db_lock.TrackedRLock()
+    got = []
+    started = threading.Event()
+    def holder():
+        with lock:
+            started.set()
+            time.sleep(0.35)
+    t = threading.Thread(target=holder); t.start(); started.wait()
+    with caplog.at_level(logging.WARNING, logger="archive_x.db_lock"):
+        with lock:
+            got.append(True)
+    t.join()
+    assert got and any("waited" in r.message for r in caplog.records)
+
+
+def test_db_lock_timeout_acquire_still_works():
+    from telegram_archive.core import db_lock
+    lock = db_lock.TrackedRLock()
+    assert lock.acquire(timeout=1)
+    lock.release()
+    assert lock.acquire(False)
+    lock.release()

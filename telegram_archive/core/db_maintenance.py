@@ -101,13 +101,17 @@ def compact(db, *, now_iso: str = "") -> dict:
         raise MaintenanceRefused("The database is already being maintained. Try again in a moment.")
     try:
         started = time.monotonic()
-        with db.lock:
+        if not db.lock.acquire(timeout=60):                  # something else is holding the database: say so instead of waiting without end
+            raise MaintenanceRefused("The database is busy right now. Try again in a moment.")
+        try:
             conn = db.conn
             conn.commit()
             conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
             conn.execute(f"PRAGMA auto_vacuum={INCREMENTAL}")
             conn.execute("VACUUM")
             conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        finally:
+            db.lock.release()
         db.set_setting("db_last_compact", now_iso or time.strftime("%Y-%m-%dT%H:%M:%S"))
         after = status(db)
         return {"ok": True, "seconds": round(time.monotonic() - started, 1), "before_bytes": st["file_bytes"], "after_bytes": after["file_bytes"],
@@ -170,9 +174,12 @@ def run_once(db, *, now: float | None = None) -> dict:
         out.update(give_back_space(db))
         main, wal = _paths(db)
         if wal.exists() and wal.stat().st_size > WAL_TRUNCATE_ABOVE_BYTES:
-            with db.lock:
-                db.conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
-            out["wal_trimmed"] = True
+            if db.lock.acquire(timeout=5):                   # a quiet-time trim: skipped when the database is busy, tried again next pass
+                try:
+                    db.conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+                finally:
+                    db.lock.release()
+                out["wal_trimmed"] = True
         stamp = now if now is not None else time.time()
         try:
             last = float(db.setting("db_last_optimize_at", 0) or 0)
