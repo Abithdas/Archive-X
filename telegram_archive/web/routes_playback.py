@@ -2006,6 +2006,17 @@ def register_playback_routes(
         require_auth(request)
         return _cached_asset_state(channel_id, message_id)
 
+    @router.get("/api/play/unreachable/{channel_id}/{message_id}")
+    async def play_unreachable(channel_id: int, message_id: int, request: Request):
+        """Whether this video lives in a Telegram data centre that this PC cannot connect to: the player says so plainly instead of buffering for ever."""
+        require_auth(request)
+        try:
+            engine = await _get_engine()
+        except Exception:
+            engine = None
+        dc = engine.unreachable_dc(channel_id, message_id) if engine is not None and hasattr(engine, "unreachable_dc") else 0
+        return {"unreachable": bool(dc), "dc": dc}
+
     @router.get("/stream-cached/{channel_id}/{message_id}")
     async def stream_cached(channel_id: int, message_id: int, request: Request):
         """Serve the persistent local browser-compatible MP4 with real byte ranges."""

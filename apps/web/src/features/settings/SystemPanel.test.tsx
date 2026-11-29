@@ -32,6 +32,22 @@ describe('System & network', () => {
     expect(screen.getByRole('note')).toHaveTextContent('converted on this PC')
   })
 
+  it('lets devices on the network in only when asked, and says it applies at the next start', async () => {
+    let lan = false
+    const calls = mount((u, i) => {
+      if (u !== '/api/settings/player-feed') return undefined
+      if (i?.method === 'POST') lan = JSON.parse(String(i.body)).lan
+      return json({ lan, open_now: false, restart_needed: lan })
+    })
+    const sw = await screen.findByRole('switch', { name: 'Let devices on my network play' })
+    await waitFor(() => expect(sw).toBeEnabled())
+    expect(sw).toHaveAttribute('aria-checked', 'false')
+    fireEvent.click(sw)
+    await waitFor(() => expect(sw).toHaveAttribute('aria-checked', 'true'))
+    expect(calls.some((c) => c.url === '/api/settings/player-feed' && c.method === 'POST')).toBe(true)
+    expect(screen.getByText('Applies the next time Archive X starts.')).toBeInTheDocument()
+  })
+
   it('shows the detected hardware', async () => {
     mount()
     const hw = await screen.findByLabelText('Hardware')

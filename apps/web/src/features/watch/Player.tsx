@@ -29,6 +29,9 @@ const FULL_BOX: React.CSSProperties = { position: 'fixed', inset: 0, width: '100
 /** How to ask this PC for a converted version of the video: `url(t)` starts it at second `t`; `info` answers its length (`{ duration }`) when the page does not know it. */
 export interface Convert { url: (t: number, hevc?: boolean) => string; info?: string }
 /** Whether this web view decodes HEVC itself (Windows' own decoder, on the GPU): then a conversion keeps the video as it is and changes only the sound. */
+/** Said when the video's Telegram data centre cannot be connected to from this network. */
+const BLOCKED_DC = (dc: number) => `This video is stored on Telegram data centre ${dc}, which this network cannot reach. Try a VPN or proxy, or another network.`
+
 export const canDecodeHevc = (): boolean => {
   try { return typeof document !== 'undefined' && document.createElement('video').canPlayType('video/mp4; codecs="hvc1.1.6.L120.90"') !== '' } catch { return false }
 }
@@ -68,6 +71,7 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
   useEffect(() => { savePlayerPrefs({ volume, muted, rate }) }, [volume, muted, rate])
   const [loading, setLoading] = useState(true)
   const [failed, setFailed] = useState(false)
+  const [blockedDc, setBlockedDc] = useState(0)   // the Telegram data centre this video lives in, when this network cannot reach it
   const [attempt, setAttempt] = useState(0)
   // A file this web view cannot decode is converted by this PC into an MP4 it can (what Stremio's streaming server does): `conv.base` is the second the converted stream starts at,
   // so the clock, the timeline and every seek are shifted by it, and a seek outside what was already converted starts a new conversion there.
@@ -102,6 +106,16 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
   }, [converting, cachedSrc, mediaCid, mediaMid]) // eslint-disable-line react-hooks/exhaustive-deps -- asked once when a conversion starts
   useEffect(() => { setHevcBad(false) }, [src])
   useEffect(() => { setConv(null); setConvDur(0) }, [src])
+  // A video that has not started (or has failed) after a while: ask whether its Telegram data centre is simply out of reach, and say so instead of only spinning.
+  useEffect(() => {
+    setBlockedDc(0)
+    if (!mediaCid || !Number.isFinite(mediaMid) || !(loading || failed)) return
+    let dead = false
+    const timer = window.setTimeout(() => {
+      api<{ unreachable?: boolean; dc?: number }>(`/api/play/unreachable/${encodeURIComponent(mediaCid)}/${mediaMid}`).then((r) => { if (!dead && r.unreachable) setBlockedDc(Number(r.dc) || 1) }).catch(() => undefined)
+    }, failed ? 0 : 20_000)
+    return () => { dead = true; window.clearTimeout(timer) }
+  }, [mediaCid, mediaMid, loading, failed])
   useEffect(() => {
     if (!conv || !convert?.info) return
     let dead = false
@@ -341,7 +355,7 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
         {snapshots && !started && !failed ? <SnapshotGrid data={snapshots} onPick={pickTime} /> : null}
         {conv && /^(hevc|h265)/i.test(facts?.vcodec ?? '') && !canDecodeHevc() ? <HevcNotice /> : null}
         {hint ? <div role="status" className="pointer-events-none absolute left-1/2 top-4 z-30 -translate-x-1/2 rounded-full border border-white/15 bg-[#141417]/90 px-4 py-1.5 text-xs font-medium text-white shadow-lg backdrop-blur-md">{hint}</div> : null}
-        {loading && !failed ? <div role="status" aria-label="Loading video" className="absolute inset-0 grid place-items-center"><span className="size-10 animate-spin rounded-full border-4 border-white/20 border-t-white" /></div> : null}
+        {loading && !failed ? <div role="status" aria-label="Loading video" className="absolute inset-0 grid place-items-center content-center justify-items-center gap-3"><span className="size-10 animate-spin rounded-full border-4 border-white/20 border-t-white" />{blockedDc ? <p className="max-w-md text-center text-sm font-semibold text-white">{BLOCKED_DC(blockedDc)}</p> : null}</div> : null}
         {!playing && !failed && !loading ? (
           <button type="button" onClick={toggle} aria-label="Play" className="absolute left-1/2 top-1/2 z-20 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-[#1e1f23]/80 text-white shadow-xl backdrop-blur-md transition-[scale] duration-200 hover:scale-105 active:scale-95 sm:size-14">
             <span className="ml-0.5"><PlayIcon cls="size-5 sm:size-6" /></span>
@@ -353,6 +367,7 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
             <p className="max-w-lg text-sm font-bold leading-snug sm:text-lg">
               <span className="sm:hidden">This video could not be played here.</span><span className="hidden sm:inline">This video could not be played from the original stream (this player cannot decode this file, or Telegram is not connected).</span>
             </p>
+            {blockedDc ? <p className="max-w-lg text-xs text-amber-200 sm:text-sm">{BLOCKED_DC(blockedDc)}</p> : null}
             <p className="hidden max-w-lg text-xs text-zinc-400 sm:block">You can retry the original stream or open it in VLC.</p>
             <div className="flex flex-wrap justify-center gap-2">
               <button type="button" onClick={() => setAttempt(attempt + 1)} className="h-9 rounded-xl bg-accent px-3 text-sm font-bold text-accent-fg sm:h-10 sm:px-4">Retry original</button>

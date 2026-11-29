@@ -170,6 +170,9 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
     sessions = session_store if session_store is not None else SessionStore(db)
     login_limiter = LoginRateLimiter()
     tokens = StreamTokens(db)
+    # The player feed answers this PC only, unless the user let devices on the network in (Settings -> System & network) or set the host in the environment.
+    if "TELEGRAM_ARCHIVE_PLAYER_HOST" not in os.environ and str(db.setting("player_feed_lan", "0")) in {"1", "true", "True"}:
+        config.LOCAL_PLAYER_HOST = "0.0.0.0"
     # One shared playback engine (all channels), created on first playback.
     app_state = {"engine": None, "get_engine": None, "player_port": config.LOCAL_PLAYER_PORT, "player_host": config.LOCAL_PLAYER_HOST, "hardware_profile": hardware_profile, "internet_test": None}
     def _local_video_file(channel_id: int, message_id: int):

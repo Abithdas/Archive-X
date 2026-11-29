@@ -3520,6 +3520,14 @@ class PlaybackEngine:
         self._warm_dc_in_background(int(getattr(document, "dc_id", 0) or 0))
         return message
 
+    def unreachable_dc(self, cid, mid, *, within: float = 600.0) -> int:
+        """The Telegram data centre this video lives in when this PC recently failed to open a connection to it (a network that blocks it), else 0."""
+        document = getattr(self.messages.get((int(cid), int(mid))), "document", None)
+        dc = int(getattr(document, "dc_id", 0) or 0)
+        failed_at = self.__dict__.get("_unreachable_dcs", {}).get(dc)
+        warm = self.__dict__.get("_warm_dcs", set())
+        return dc if dc and failed_at is not None and dc not in warm and time.monotonic() - failed_at <= within else 0
+
     def _warm_dc_in_background(self, target_dc: int) -> None:
         """Open the connection to the data centre a video lives in (a different one from the account's) on a task of its own, as soon as the video is known.
 
@@ -3540,8 +3548,10 @@ class PlaybackEngine:
                 sender = await asyncio.wait_for(borrower(target_dc), 120.0)
                 await returner(sender)
                 warm.add(target_dc)
+                self.__dict__.setdefault("_unreachable_dcs", {}).pop(target_dc, None)
                 _stream_log(f"DC {target_dc} connection ready after {time.monotonic() - began:.1f} s (opened ahead of the first range)")
             except Exception as exc:
+                self.__dict__.setdefault("_unreachable_dcs", {})[target_dc] = time.monotonic()
                 _stream_log(f"DC {target_dc} connection could not be opened ahead of the first range after {time.monotonic() - began:.1f} s: {type(exc).__name__}: {exc}", "WARN")
             finally:
                 pending.pop(target_dc, None)

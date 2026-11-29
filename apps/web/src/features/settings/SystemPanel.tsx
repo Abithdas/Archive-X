@@ -1,4 +1,4 @@
-import { useQueryClient } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useMemo, useState } from 'react'
 import { ApiError, api } from '@/api/client'
 import { Icon } from '@/design/Icon'
@@ -49,6 +49,30 @@ function usePlaySupport(): { rows: Row[]; advice: string } {
   return { rows: playSupportRows(can, hardware), advice: hevcAdvice(can) }
 }
 
+interface FeedState { lan: boolean; open_now: boolean; restart_needed: boolean }
+
+/** Who may use the signed links that VLC and MPC-HC play from: this PC only (the default), or phones and TVs on the same network too. */
+function PlayerFeedBox() {
+  const qc = useQueryClient()
+  const feed = useQuery({ queryKey: ['settings', 'player-feed'], queryFn: () => api<FeedState>('/api/settings/player-feed') })
+  const [busy, setBusy] = useState(false)
+  const set = async (lan: boolean) => {
+    setBusy(true)
+    try { qc.setQueryData(['settings', 'player-feed'], await api<FeedState>('/api/settings/player-feed', { method: 'POST', json: { lan } })) } finally { setBusy(false) }
+  }
+  const f = feed.data
+  return (
+    <section aria-label="Player links on the network" className={BOX}>
+      <div className="mb-2 flex items-center justify-between"><h3 className="flex items-center gap-3 text-xl font-extrabold"><span className="text-accent"><Icon name="info" className="size-5" /></span>Play on other devices</h3></div>
+      <p className="mb-3 text-sm text-muted">VLC and MPC-HC on this PC always work. Turn this on only to play from a phone or TV on your own network: anyone on that network who sees a link can play that one video for up to 7 days.</p>
+      <div className="flex flex-wrap items-center gap-3">
+        <button type="button" role="switch" aria-checked={Boolean(f?.lan)} aria-label="Let devices on my network play" disabled={!f || busy} onClick={() => void set(!f?.lan)} className={cn(BTN, f?.lan && 'border-accent text-accent')}>Let devices on my network play: {f?.lan ? 'On' : 'Off'}</button>
+        {f?.restart_needed ? <span role="status" className="text-xs text-warn">Applies the next time Archive X starts.</span> : null}
+      </div>
+    </section>
+  )
+}
+
 /** System & network: browser compatibility, detected hardware and an on-demand internet speed test. */
 export function SystemPanel() {
   const qc = useQueryClient()
@@ -84,6 +108,8 @@ export function SystemPanel() {
         {support.advice ? <p role="note" className="mt-3 rounded-xl border border-warn/40 bg-warn/10 p-3 text-sm">{support.advice}</p> : null}
         <p className="mt-3 text-xs text-muted">A video plays directly when everything in it is supported here. Otherwise this PC converts only what is needed (the sound, or the picture too) before it plays.</p>
       </section>
+
+      <PlayerFeedBox />
 
       <section aria-label="System and network optimization" className={BOX}>
         <div className="mb-2 flex items-center justify-between"><h3 className="flex items-center gap-3 text-xl font-extrabold"><span className="text-accent"><Icon name="gauge" className="size-5" /></span>System &amp; Network Optimization</h3><span className="hidden text-xs text-faint sm:block">Hardware-aware</span></div>

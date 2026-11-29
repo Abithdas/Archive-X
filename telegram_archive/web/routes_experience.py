@@ -346,6 +346,23 @@ def register(router, *, db, require_auth, resources=None, playback_state=None, p
         }
         return keys
 
+    @router.get('/api/settings/player-feed')
+    def player_feed_settings(request: Request):
+        """Whether phones and TVs on the network may use the signed player feed (VLC links). It applies from the next start."""
+        require_auth(request)
+        wanted = str(db.setting('player_feed_lan', '0')) in {'1', 'true', 'True'}
+        open_now = config.LOCAL_PLAYER_HOST not in {'127.0.0.1', '::1', 'localhost'}
+        return {'lan': wanted, 'open_now': open_now, 'restart_needed': wanted != open_now}
+
+    @router.post('/api/settings/player-feed')
+    async def save_player_feed_settings(request: Request):
+        require_auth(request)
+        data = await request.json()
+        if not isinstance(data, dict) or not isinstance(data.get('lan'), bool):
+            raise HTTPException(400, 'lan must be true or false')
+        db.set_setting('player_feed_lan', '1' if data['lan'] else '0')
+        return player_feed_settings(request)
+
     # Validate and save allowed UI experience settings.
     @router.post('/api/settings/experience')
     async def save_experience_settings(request: Request):

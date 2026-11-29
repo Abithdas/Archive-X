@@ -562,7 +562,9 @@ DATA_MANIFEST_VERSION = 1
 
 PORT = int(os.getenv("TELEGRAM_ARCHIVE_PORT", "8443"))
 LOCAL_PLAYER_PORT = int(os.getenv("TELEGRAM_ARCHIVE_PLAYER_PORT", "8444"))
-LOCAL_PLAYER_HOST = os.getenv("TELEGRAM_ARCHIVE_PLAYER_HOST", "0.0.0.0")
+# The signed-link feed for VLC / MPC-HC is open to this PC only. Phones and TVs on the network can be let in with Settings -> System & network ("Let devices on my network play"),
+# which is stored as the `player_feed_lan` setting and read at start-up; an explicit environment value wins over both.
+LOCAL_PLAYER_HOST = os.getenv("TELEGRAM_ARCHIVE_PLAYER_HOST", "127.0.0.1")
 METADATA_CACHE_TTL_SECONDS = max(0.0, float(os.getenv("ARCHIVE_X_METADATA_CACHE_TTL_SECONDS", str(90 * 86400))))
 
 # Browser opening is convenience-only and can be disabled for headless/server installs.

@@ -52,6 +52,25 @@ describe('Player converts what the web view cannot decode', () => {
     expect(video().getAttribute('src')).toBe('/raw2')
   })
 
+  describe('a video on a Telegram data centre this network cannot reach', () => {
+    const open = (unreachable: boolean) => {
+      vi.stubGlobal('fetch', vi.fn(async (url: string) => new Response(JSON.stringify(String(url).includes('/api/play/unreachable/') ? { unreachable, dc: 4 } : { duration: 600 }), { headers: { 'Content-Type': 'application/json' } })))
+      const r = render(<Player src="/raw" media={{ cid: '-100', mid: 7 }} convert={convert} />)
+      return { video: () => r.container.querySelector('video')! }
+    }
+    it('says so, instead of only failing, when playing fails', async () => {
+      const { video } = open(true)
+      fireEvent.error(video()); fireEvent.error(video())
+      expect(await screen.findByText(/stored on Telegram data centre 4, which this network cannot reach/)).toBeInTheDocument()
+    })
+    it('adds nothing when the data centre is reachable', async () => {
+      const { video } = open(false)
+      fireEvent.error(video()); fireEvent.error(video())
+      await waitFor(() => expect(screen.getByRole('alert')).toBeInTheDocument())
+      expect(screen.queryByText(/cannot reach/)).toBeNull()
+    })
+  })
+
   describe('a converted copy kept on this PC', () => {
     const withCache = (statuses: string[]) => {
       const calls: string[] = []
