@@ -669,6 +669,22 @@ def register_playback_routes(
             vkey, reason=str(body.get("reason") or "viewer_left")[:40],
             **release_kwargs,
         )
+        if not result.get("ignored"):
+            # The viewer left: the converted copy being built for this video stops too (it was made for the viewer; a partial file is removed),
+            # and when nothing is being watched any more the background work is let go at once instead of waiting for the lease to expire.
+            task = compat_cache_tasks.get(vkey)
+            if task is not None and not task.done():
+                task.cancel()
+                result["conversion_cache_stopped"] = True
+            if resources is not None:
+                try:
+                    watching = any(c.get("active") for claims in getattr(eng, "playback_claims", {}).values() for c in claims.values())
+                    if not watching and int(getattr(eng, "active_http_requests", 0) or 0) == 0:
+                        await resources.interactive_playback_exit()
+                        await resources.reconcile_playback(expected_streams=0, reason="viewer_left")
+                        result["background_released"] = True
+                except Exception as exc:
+                    db.log(f"Releasing background work after the viewer left failed: {type(exc).__name__}: {exc}", "WARN")
         return {"ok": True, "released": True, **result}
 
     @router.get("/api/play/status")
@@ -1540,6 +1556,13 @@ def register_playback_routes(
                 "hardware_encode": bool(selected.get("hardware_encode")),
             }
             db.log(f"Web playback cache ready {cid}/{mid}: {path.stat().st_size} bytes ({encoder})")
+        except asyncio.CancelledError:
+            try:
+                partial.unlink(missing_ok=True)       # the viewer left while it was being built: nothing half-made stays behind
+            except Exception:
+                _swallowed_note("routes_playback.register_playback_routes._build_compat_asset")
+            compat_cache_state.pop(key, None)
+            raise
         except Exception as exc:
             try:
                 partial.unlink(missing_ok=True)

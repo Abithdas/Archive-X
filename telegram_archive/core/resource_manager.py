@@ -33,6 +33,9 @@ import time
 _RESOURCE_CONTROL_MODES = {"automatic", "playback", "balanced", "background", "manual"}
 _RESOURCE_CONTROL_CATEGORIES = ("conversion", "thumbnail", "preview", "metadata", "upload")
 
+DEFAULT_MANUAL_LIMIT = 3     # what every lane of Manual mode starts at until the operator sets it
+
+
 def restore_persisted_resource_controls(db, resources) -> str:
     """Restore the last non-expiring resource policy saved by the operator.
 
@@ -240,7 +243,7 @@ class InteractiveResourceManager:
         category = str(category or "generic").lower()
         if self._effective_mode() != "manual":
             return self._category_limit_auto(category)
-        return int(self.manual_limits.get(category, self._category_limit_auto(category)))
+        return int(self.manual_limits.get(category, DEFAULT_MANUAL_LIMIT))
 
     def _category_limit_auto(self, category: str) -> int:
         category = str(category or "generic").lower()

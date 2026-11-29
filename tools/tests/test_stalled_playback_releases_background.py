@@ -86,3 +86,11 @@ def test_db_lock_timeout_acquire_still_works():
     lock.release()
     assert lock.acquire(False)
     lock.release()
+
+
+def test_manual_mode_lanes_start_at_three():
+    rm = _manager()
+    rm.configure(mode="manual", limits={"metadata": 5})
+    assert rm._configured_category_limit("metadata") == 5                       # what the operator set
+    for lane in ("conversion", "thumbnail", "preview", "upload"):
+        assert rm._configured_category_limit(lane) == 3                          # everything else: the default of 3

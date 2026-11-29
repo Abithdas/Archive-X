@@ -50,7 +50,7 @@ describe('Resource controls', () => {
     setup()
     fireEvent.change(mode(), { target: { value: 'manual' } })
     expect(screen.getByLabelText('Metadata')).toHaveValue(4)       // saved
-    expect(screen.getByLabelText('Conversion')).toHaveValue(2)     // default
+    expect(screen.getByLabelText('Conversion')).toHaveValue(3)     // default (3 for every lane)
     expect(screen.getByLabelText(/Pause transfer-heavy background work/)).toBeChecked()
   })
 
@@ -63,7 +63,7 @@ describe('Resource controls', () => {
     fireEvent.change(screen.getByLabelText('Keep these limits for'), { target: { value: '1800' } })
     fireEvent.click(screen.getByRole('button', { name: 'Save & use Manual mode' }))
     await waitFor(() => expect(posts(calls)).toHaveLength(1))
-    expect(posts(calls)[0]!.body).toEqual({ mode: 'manual', limits: { metadata: 6, thumbnail: 1, preview: 1, conversion: 2, upload: 8 }, playback_gate: false, expires_seconds: 1800, label: 'Manual resource limits' })
+    expect(posts(calls)[0]!.body).toEqual({ mode: 'manual', limits: { metadata: 6, thumbnail: 3, preview: 3, conversion: 3, upload: 8 }, playback_gate: false, expires_seconds: 1800, label: 'Manual resource limits' })
     await waitFor(() => expect(toast).toHaveBeenCalledWith('Manual limits saved and active for 30 minutes.'))
   })
 

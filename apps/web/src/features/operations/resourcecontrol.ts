@@ -9,7 +9,7 @@ export const MODES: ReadonlyArray<{ value: Mode; label: string }> = [
 export const LANE_KEYS = ['metadata', 'thumbnail', 'preview', 'conversion', 'upload'] as const
 export type Lane = (typeof LANE_KEYS)[number]
 export const LANE_LABELS: Record<Lane, string> = { metadata: 'Metadata', thumbnail: 'Thumbnail', preview: 'Preview', conversion: 'Conversion', upload: 'Upload' }
-export const DEFAULT_LIMITS: Record<Lane, number> = { metadata: 3, thumbnail: 1, preview: 1, conversion: 2, upload: 2 }
+export const DEFAULT_LIMITS: Record<Lane, number> = { metadata: 3, thumbnail: 3, preview: 3, conversion: 3, upload: 3 }
 export const EXPIRIES: ReadonlyArray<{ value: number; label: string }> = [{ value: 0, label: 'Until changed' }, { value: 900, label: '15 minutes' }, { value: 1800, label: '30 minutes' }, { value: 3600, label: '1 hour' }]
 
 const control = (res: Obj) => o(res.control)
