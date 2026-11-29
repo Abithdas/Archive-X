@@ -51,6 +51,7 @@ export interface SettingsPanelProps {
   capStyle: CaptionStyle; onCap: (patch: Partial<CaptionStyle>) => void
   tracks: TrackState
   loop: boolean; onLoop: () => void
+  hwDecode: boolean; onHwDecode: () => void
   block: boolean; onBlock: () => void
 }
 
@@ -120,6 +121,10 @@ export function SettingsPanel(p: SettingsPanelProps) {
         {tab === 'Playback' ? (<>
           <Section label="Repeat">
             <Switch on={p.loop} onClick={p.onLoop} label="Loop">Auto-repeat</Switch>
+          </Section>
+          <Section label="Decoding">
+            <Switch on={p.hwDecode} onClick={p.onHwDecode} label="Hardware decoding">Use the graphics card to decode video</Switch>
+            <Hint>Off: the processor decodes, which is the safest on every PC. On: the graphics card decodes, which is lighter on the processor but can freeze or blank the picture on some drivers. Applies from the next video.</Hint>
           </Section>
           <Section label="Chrome's Live Caption">
             <Switch on={p.block} onClick={p.onBlock} label="Keep Chrome's Live Caption off this player">Keep Chrome's Live Caption off</Switch>

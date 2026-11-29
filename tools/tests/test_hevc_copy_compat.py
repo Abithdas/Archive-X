@@ -58,6 +58,46 @@ def test_hardware_encoder_styles_drop_options_a_driver_refuses():
 def test_gpu_decoded_frames_come_back_to_system_memory_so_gpu_encoders_can_open():
     """Keeping the frames on the GPU made the pixel-format step a software filter on GPU frames: "Function not implemented", and no GPU encoder ever opened."""
     from telegram_archive.playback import media_tools as mt
-    for decoder, encoder in (("qsv", "h264_qsv"), ("d3d11va", "h264_amf"), ("d3d11va", "h264_nvenc"), ("cuda", "h264_nvenc"), ("d3d11va", "libx264")):
-        args = mt.hwaccel_input_args({"hardware_acceleration": {"preferred_decoder": decoder, "preferred_transcode_decoder": decoder}}, encoder)
-        assert args == ["-hwaccel", decoder]
+    mt.set_hw_decode(True)
+    try:
+        for decoder, encoder in (("qsv", "h264_qsv"), ("d3d11va", "h264_amf"), ("d3d11va", "h264_nvenc"), ("cuda", "h264_nvenc"), ("d3d11va", "libx264")):
+            args = mt.hwaccel_input_args({"hardware_acceleration": {"preferred_decoder": decoder, "preferred_transcode_decoder": decoder}}, encoder)
+            assert args == ["-hwaccel", decoder]
+    finally:
+        mt.set_hw_decode(False)
+
+
+def test_graphics_card_decoding_is_off_by_default_and_follows_the_player_setting():
+    from telegram_archive.playback import media_tools as mt
+    profile = {"hardware_acceleration": {"preferred_decoder": "d3d11va", "preferred_transcode_decoder": "d3d11va"}}
+    assert mt.hw_decode_enabled() is False
+    assert mt.hwaccel_input_args(profile, "libx264") == []
+    mt.set_hw_decode(True)
+    try:
+        assert mt.hwaccel_input_args(profile, "libx264") == ["-hwaccel", "d3d11va"]
+    finally:
+        mt.set_hw_decode(False)
+
+
+def test_hw_decode_endpoint_saves_the_choice_and_defaults_to_off(tmp_path):
+    from fastapi.testclient import TestClient
+    from telegram_archive.app import create_app
+    from telegram_archive.core.auth import ensure_web_credentials
+    from telegram_archive.core.database import Database
+    from telegram_archive.playback import media_tools as mt
+    pw, h = "correct-horse-battery", {"Origin": "https://testserver"}
+    db = Database(tmp_path / "t.db")
+    ensure_web_credentials(db)
+    mt.set_hw_decode(False)
+    try:
+        c = TestClient(create_app(db=db), base_url="https://testserver", client=("127.0.0.1", 5000))
+        assert c.post("/api/auth/setup", json={"username": "admin", "password": pw, "confirmation": pw}, headers=h).status_code < 300
+        assert c.post("/login", json={"username": "admin", "password": pw}, headers=h).status_code == 200
+        assert c.get("/api/play/hw-decode").json() == {"enabled": False}
+        assert c.post("/api/play/hw-decode", json={"enabled": True}, headers=h).json() == {"enabled": True}
+        assert db.setting("playback_hw_decode") == "1" and mt.hw_decode_enabled() is True
+        assert c.get("/api/play/hw-decode").json() == {"enabled": True}
+        assert c.post("/api/play/hw-decode", json={"enabled": False}, headers=h).json() == {"enabled": False}
+        assert mt.hw_decode_enabled() is False
+    finally:
+        mt.set_hw_decode(False)

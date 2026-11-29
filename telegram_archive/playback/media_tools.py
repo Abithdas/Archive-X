@@ -352,8 +352,23 @@ def resolve_mse_seek(target_time: float, *, copy_video: bool, keyframes=None,
 # Compat and HLS command lines.
 # ==============================================================================
 
+# Decoding with the graphics card is OFF until the viewer turns it on (player settings, Playback): the conversion decodes with the processor, and the
+# graphics card's video ENCODER may still be used. Set from the saved setting at start-up and when the viewer changes it.
+_HW_DECODE = {"on": False}
+
+
+def set_hw_decode(on: bool) -> None:
+    _HW_DECODE["on"] = bool(on)
+
+
+def hw_decode_enabled() -> bool:
+    return bool(_HW_DECODE["on"])
+
+
 def hwaccel_input_args(hardware_profile: dict | None, encoder: str = "") -> list[str]:
     """The GPU decode side of the conversion (what MPC-HC / LAV do on Windows): `-hwaccel qsv|d3d11va|cuda`, whatever encoder follows."""
+    if not _HW_DECODE["on"]:
+        return []
     profile = hardware_profile or {}
     accel_info = profile.get("hardware_acceleration") or {}
     accel = accel_info.get("preferred_transcode_decoder") or accel_info.get("preferred_decoder")

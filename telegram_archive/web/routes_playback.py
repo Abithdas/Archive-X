@@ -1452,6 +1452,10 @@ def register_playback_routes(
             if os.name == "nt" and "d3d11va" in hwaccels and gpus:
                 candidates.append(("d3d11va", "libx264"))
             candidates.append((None, "libx264"))
+            if not media_tools.hw_decode_enabled():
+                # Decoding with the graphics card is off (player settings, Playback): the processor decodes, the graphics card's encoder may still encode.
+                candidates = [(None, enc) for _dec, enc in candidates]
+                candidates = list(dict.fromkeys(candidates))
             db.log(f"Compatibility candidates {key2[0]}/{key2[1]}: gpus={[g.get('vendor') for g in gpus]} hwaccels={sorted(hwaccels)} order={candidates}", "INFO")
 
             # If the video is already H.264 and only audio/container work is
@@ -1462,8 +1466,9 @@ def register_playback_routes(
                         "hardware_decode": False, "hardware_encode": False,
                         "reason": "video-copy", "codec": codec, "pix_fmt": pix}
 
+            hw_decode_on = media_tools.hw_decode_enabled()
             for decoder, encoder in candidates:
-                if encoder != "libx264" and decoder is None:
+                if encoder != "libx264" and decoder is None and hw_decode_on:
                     continue
                 ok = await _probe_transcode_candidate(key2, info, decoder, encoder)
                 if ok:
@@ -2053,6 +2058,35 @@ def register_playback_routes(
             engine = None
         dc = engine.unreachable_dc(channel_id, message_id) if engine is not None and hasattr(engine, "unreachable_dc") else 0
         return {"unreachable": bool(dc), "dc": dc}
+
+    def _hw_decode_saved() -> bool:
+        try:
+            return str(db.setting("playback_hw_decode", "0")) in {"1", "true", "True"}
+        except Exception:
+            return False
+
+    media_tools.set_hw_decode(_hw_decode_saved())      # off until the viewer turns it on in the player's settings
+
+    @router.get("/api/play/hw-decode")
+    async def play_hw_decode(request: Request):
+        """Whether the graphics card decodes video (player settings, Playback). Off by default."""
+        require_auth(request)
+        return {"enabled": media_tools.hw_decode_enabled()}
+
+    @router.post("/api/play/hw-decode")
+    async def play_hw_decode_set(request: Request):
+        require_auth(request)
+        try:
+            body = await request.json()
+        except Exception:
+            body = {}
+        on = bool(body.get("enabled")) if isinstance(body, dict) else False
+        db.set_setting("playback_hw_decode", "1" if on else "0")
+        media_tools.set_hw_decode(on)
+        compat_profile_state.clear()          # the backend chosen for each video was picked under the old setting
+        media_hw_decode_cache.clear()
+        db.log(f"Hardware decoding {'turned on' if on else 'turned off'} in the player settings", "INFO")
+        return {"enabled": on}
 
     @router.get("/stream-cached/{channel_id}/{message_id}")
     async def stream_cached(channel_id: int, message_id: int, request: Request):

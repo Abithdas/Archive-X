@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Player } from './Player'
 
@@ -53,21 +53,54 @@ describe('Player converts what the web view cannot decode', () => {
   })
 
   describe('a window that claims to decode HEVC and shows no picture', () => {
-    it('is remembered: the next video is converted at once, without trying the copy first', () => {
+    const answer = (hw: boolean) => vi.stubGlobal('fetch', vi.fn(async (url: string) => new Response(JSON.stringify(String(url).includes('/api/play/hw-decode') ? { enabled: hw } : { duration: 600 }), { headers: { 'Content-Type': 'application/json' } })))
+    const settle = () => act(async () => { await new Promise((r) => setTimeout(r, 0)) })
+    it('is remembered: the next video is converted at once, without trying the copy first', async () => {
       localStorage.clear()
       vi.spyOn(HTMLVideoElement.prototype, 'canPlayType').mockReturnValue('probably')
       const asked: Array<boolean | undefined> = []
       const conv = { url: (t: number, hevc?: boolean) => { asked.push(hevc); return `/convert?t=${t}` }, info: '/convert/info' }
-      vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ duration: 600 }), { headers: { 'Content-Type': 'application/json' } })))
+      answer(true)                                                   // hardware decoding is turned on in the settings
       const a = render(<Player src="/raw" convert={conv} />)
+      await settle()
       const v = () => a.container.querySelector('video')!
       fireEvent.error(v()); expect(asked.at(-1)).toBe(true)        // first the copy (video kept, sound converted)
       fireEvent.error(v()); expect(asked.at(-1)).toBe(false)       // it shows nothing: the video is converted too
       a.unmount()
       const b = render(<Player src="/raw2" convert={conv} />)
+      await settle()
       fireEvent.error(b.container.querySelector('video')!)
       expect(asked.at(-1)).toBe(false)                              // the next video starts converted
       localStorage.clear()
+    })
+    it('is never tried while hardware decoding is off (the default): the video is converted, decoded by the processor', async () => {
+      localStorage.clear()
+      vi.spyOn(HTMLVideoElement.prototype, 'canPlayType').mockReturnValue('probably')
+      const asked: Array<boolean | undefined> = []
+      const conv = { url: (t: number, hevc?: boolean) => { asked.push(hevc); return `/convert?t=${t}` }, info: '/convert/info' }
+      answer(false)
+      const a = render(<Player src="/raw" convert={conv} />)
+      await settle()
+      fireEvent.error(a.container.querySelector('video')!)
+      expect(asked.at(-1)).toBe(false)
+    })
+  })
+
+  describe('the hardware decoding switch (settings, Playback)', () => {
+    it('is off by default, and turning it on tells the server', async () => {
+      const calls: string[] = []
+      vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
+        calls.push(`${init?.method ?? 'GET'} ${url} ${init?.body ?? ''}`)
+        return new Response(JSON.stringify(String(url).includes('/api/play/hw-decode') ? { enabled: false } : { duration: 600 }), { headers: { 'Content-Type': 'application/json' } })
+      }))
+      render(<Player src="/raw" convert={convert} />)
+      fireEvent.click(screen.getByRole('button', { name: /settings/i }))
+      fireEvent.click(screen.getByRole('tab', { name: 'Playback' }))
+      const sw = await screen.findByRole('menuitemcheckbox', { name: 'Hardware decoding' })
+      expect(sw).toHaveAttribute('aria-checked', 'false')
+      fireEvent.click(sw)
+      await waitFor(() => expect(sw).toHaveAttribute('aria-checked', 'true'))
+      expect(calls.some((c) => c.startsWith('POST /api/play/hw-decode') && c.includes('"enabled":true'))).toBe(true)
     })
   })
 

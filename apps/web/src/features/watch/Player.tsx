@@ -32,6 +32,7 @@ export interface Convert { url: (t: number, hevc?: boolean) => string; info?: st
 /** Said when the video's Telegram data centre cannot be connected to from this network. */
 const BLOCKED_DC = (dc: number) => `This video is stored on Telegram data centre ${dc}, which this network cannot reach. Try a VPN or proxy, or another network.`
 
+let hwDecodeKnown: boolean | null = null   // what the server last said, so a video opened later in this window does not start by asking
 const HEVC_BAD_KEY = 'ax.hevc_copy_bad'
 const HEVC_BAD_DAYS = 7
 /** An earlier video showed that this window claims to decode HEVC and then shows no picture: later videos are converted at once instead of trying the copy first (and flickering). Forgotten after a week, in case a decoder was installed since. */
@@ -88,11 +89,26 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
   const [convDur, setConvDur] = useState(0)
   const base = conv?.base ?? 0
   const now = () => base + (video.current?.currentTime ?? 0)
+  // Decoding with the graphics card is off until the viewer turns it on (settings, Playback). The picture of an HEVC video is only copied to this window (which
+  // decodes it with Windows' own hardware decoder) when it is on; otherwise the video is converted, decoded by the processor.
+  const [hwDecode, setHwDecode] = useState<boolean>(() => hwDecodeKnown ?? false)
+  useEffect(() => {
+    let dead = false
+    api<{ enabled?: boolean }>('/api/play/hw-decode').then((r) => { hwDecodeKnown = Boolean(r.enabled); if (!dead) setHwDecode(Boolean(r.enabled)) }).catch(() => undefined)
+    return () => { dead = true }
+  }, [])
+  const changeHwDecode = () => {
+    const on = !hwDecode
+    hwDecodeKnown = on; setHwDecode(on)
+    api('/api/play/hw-decode', { method: 'POST', json: { enabled: on } }).catch(() => { hwDecodeKnown = !on; setHwDecode(!on) })
+    flash(on ? 'Hardware decoding ON: from the next video' : 'Hardware decoding OFF: from the next video')
+  }
+  const hevcCopy = hwDecode && canDecodeHevc()
   const [hevcBad, setHevcBad] = useState(hevcCopyKnownBad)   // the copied HEVC picture did not show: the video is converted after all
   const rememberHevcBad = () => { noteHevcCopyBad(); setHevcBad(true) }
   // A converted copy kept on this PC (made in the background while the live conversion plays, when the graphics card can do both) takes over once it is ready: it seeks instantly.
   const [cachedSrc, setCachedSrc] = useState(false)
-  const activeSrc = cachedSrc && mediaCid ? `/stream-cached/${encodeURIComponent(mediaCid)}/${mediaMid}` : conv && convert ? convert.url(conv.base, canDecodeHevc() && !hevcBad) : src
+  const activeSrc = cachedSrc && mediaCid ? `/stream-cached/${encodeURIComponent(mediaCid)}/${mediaMid}` : conv && convert ? convert.url(conv.base, hevcCopy && !hevcBad) : src
   useEffect(() => { setCachedSrc(false) }, [src])
   const converting = Boolean(conv)
   useEffect(() => {
@@ -136,7 +152,7 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
   const fail = () => {
     if (cachedSrc) { setCachedSrc(false); keepPlaying.current = true; setConv({ base: Math.max(0, now()) }); setLoading(true); return }   // the kept copy would not play: the live conversion again
     if (convert && !conv) { keepPlaying.current = !(video.current?.paused ?? true) || autoPlay; setConv({ base: Math.max(0, now() || pendingStart.current || startAt || 0) }); setLoading(true); return }
-    if (convert && conv && canDecodeHevc() && !hevcBad) { keepPlaying.current = true; rememberHevcBad(); setConv({ base: now() }); setLoading(true); return }   // the HEVC-copy stream failed: once more, converting the video too
+    if (convert && conv && hevcCopy && !hevcBad) { keepPlaying.current = true; rememberHevcBad(); setConv({ base: now() }); setLoading(true); return }   // the HEVC-copy stream failed: once more, converting the video too
     setFailed(true); setLoading(false)
   }
   const silentChecked = useRef(false)
@@ -156,7 +172,7 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
     const c = v as HTMLVideoElement & { webkitVideoDecodedByteCount?: number }
     if (c.webkitVideoDecodedByteCount !== 0) return   // a picture is being decoded (or this browser does not tell)
     blackChecked.current = true
-    if (conv) { if (convert && canDecodeHevc() && !hevcBad) { keepPlaying.current = true; rememberHevcBad(); setConv({ base: now() }); setLoading(true) } return }   // a copied HEVC picture that does not show: convert the video too
+    if (conv) { if (convert && hevcCopy && !hevcBad) { keepPlaying.current = true; rememberHevcBad(); setConv({ base: now() }); setLoading(true) } return }   // a copied HEVC picture that does not show: convert the video too
     if (convert) { keepPlaying.current = true; setConv({ base: v.currentTime }); setLoading(true) }
   }
   const trackSpeed = (end: number) => {
@@ -377,7 +393,7 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
         {tracks.text ? <CaptionOverlay text={tracks.text} style={capStyle} onMove={(x, y) => setCapStyle((c) => ({ ...c, x, y }))} onMoveEnd={() => saveStyle(capRef.current)} /> : null}
         {tracks.liveStatus ? <div role="status" className="pointer-events-none absolute left-3 top-3 z-20 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">{tracks.liveStatus}</div> : null}
         {snapshots && !started && !failed ? <SnapshotGrid data={snapshots} onPick={pickTime} /> : null}
-        {conv && /^(hevc|h265)/i.test(facts?.vcodec ?? '') && !canDecodeHevc() ? <HevcNotice /> : null}
+        {conv && /^(hevc|h265)/i.test(facts?.vcodec ?? '') && !hevcCopy ? <HevcNotice /> : null}
         {hint ? <div role="status" className="pointer-events-none absolute left-1/2 top-4 z-30 -translate-x-1/2 rounded-full border border-white/15 bg-[#141417]/90 px-4 py-1.5 text-xs font-medium text-white shadow-lg backdrop-blur-md">{hint}</div> : null}
         {loading && !failed ? <div role="status" aria-label="Loading video" className="absolute inset-0 grid place-items-center content-center justify-items-center gap-3"><span className="size-10 animate-spin rounded-full border-4 border-white/20 border-t-white" />{blockedDc ? <p className="max-w-md text-center text-sm font-semibold text-white">{BLOCKED_DC(blockedDc)}</p> : null}</div> : null}
         {!playing && !failed && !loading ? (
@@ -414,12 +430,12 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
           playing={playing} onToggle={toggle} onPrev={onPrev} onNext={onNext}
           rate={rate} onRate={(r) => { setRate(r); flash(`Speed: ${r}x`) }}
           muted={muted} volume={volume} onMute={() => setMuted(!muted)} onVolume={(v) => { setVolume(v); setMuted(false) }}
-          status={{ chip: buffer >= 99 ? 'Cached' : `${buffer}%`, good: buffer >= 99, rows: statRows(buffer, sample, { ...facts, net, mode: conv ? 'Converted on this PC' : 'Played in the app', modeNote: conv ? (/^(h264|avc)/i.test(facts?.vcodec ?? '') || (/^(hevc|h265)/i.test(facts?.vcodec ?? '') && canDecodeHevc() && !hevcBad) ? 'video kept as it is, sound changed to suit this window' : 'video and sound converted for this window') : undefined, audioTracks: tracks.info?.audio.map((a) => ({ label: a.label, active: tracks.audio === null ? a.default || a.ordinal === 0 : a.index === tracks.audio })), audio: tracks.info?.audio.find((a) => tracks.audio === null ? a.default || a.ordinal === 0 : a.index === tracks.audio)?.label }) }}
+          status={{ chip: buffer >= 99 ? 'Cached' : `${buffer}%`, good: buffer >= 99, rows: statRows(buffer, sample, { ...facts, net, mode: conv ? 'Converted on this PC' : 'Played in the app', modeNote: conv ? (/^(h264|avc)/i.test(facts?.vcodec ?? '') || (/^(hevc|h265)/i.test(facts?.vcodec ?? '') && hevcCopy && !hevcBad) ? 'video kept as it is, sound changed to suit this window' : 'video and sound converted for this window') : undefined, audioTracks: tracks.info?.audio.map((a) => ({ label: a.label, active: tracks.audio === null ? a.default || a.ordinal === 0 : a.index === tracks.audio })), audio: tracks.info?.audio.find((a) => tracks.audio === null ? a.default || a.ordinal === 0 : a.index === tracks.audio)?.label }) }}
           pip={{ onClick: pip, label: 'Picture in picture', title: 'Picture in picture' }}
           tracksMenu={tracks.info && (tracks.info.audio.length > 1 || tracks.info.subtitles.length > 0 || (tracks.info.addon ?? []).length > 0 || tracks.info.captions.available) ? <CcMenu info={tracks.info} audio={tracks.audio} sub={tracks.sub} live={tracks.live} altBusy={tracks.altBusy} onAudio={tracks.pickAudio} onSub={tracks.pickSub} /> : null}
           onFullscreen={full}
           settings={<SettingsPanel ps={ps} onPs={changePs} boostFailed={boostFailed} sync={{ seconds: shift, on: tracks.sub.kind === 'track' || tracks.sub.kind === 'addon', onChange: setShift }} capStyle={capStyle} onCap={changeCap} tracks={tracks}
-            loop={loop} onLoop={() => { setLoop(!loop); flash(`Auto-repeat: ${loop ? 'OFF' : 'ON'}`) }}
+            loop={loop} onLoop={() => { setLoop(!loop); flash(`Auto-repeat: ${loop ? 'OFF' : 'ON'}`) }} hwDecode={hwDecode} onHwDecode={changeHwDecode}
             block={block} onBlock={() => { const on = !block; setBlock(on); setBlocking(on); flash(on ? 'Chrome Live Caption blocked after reload' : 'Chrome Live Caption allowed after reload') }} />}
         />
       </div>
