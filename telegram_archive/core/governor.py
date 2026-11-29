@@ -439,6 +439,10 @@ class TransferGovernor:
             self._restore_download_lanes_locked()
             self._download_lane_pause_until[lane] = max(self._download_lane_pause_until[lane], now + seconds)
             self._download_lane_reduced_until[lane] = max(self._download_lane_reduced_until[lane], now + 300.0)
+            if lane == "playback":
+                # The limit Telegram applies to a free account (FLOOD_PREMIUM_WAIT) is one allowance for the whole account, not one per lane: the background downloads
+                # (snapshots, byte caches) kept spending it while the video being watched waited, and its buffer ran dry. They wait out the same time.
+                self._download_lane_pause_until["range"] = max(self._download_lane_pause_until["range"], now + seconds)
             max_reduction = (max(0, self._telegram_global_range_limit - 1) if lane == "range" else
                              max(0, self._playback_range_limit - 1) if lane == "playback" else 0)
             self._download_lane_reduction[lane] = min(max_reduction, self._download_lane_reduction[lane] + 1)
@@ -451,7 +455,8 @@ class TransferGovernor:
         source = f"{request}, {lane} lane" if request else f"{lane} lane"
         location = f", channel {int(channel_id)} message {int(message_id)}" if channel_id else ""
         self.db.log(
-            f"Telegram asked to slow down — resuming in {seconds:.0f}s ({source}{location}); only this download lane paused",
+            f"Telegram asked to slow down — resuming in {seconds:.0f}s ({source}{location}); "
+            + ("the video's lane and the background downloads pause" if lane == "playback" else "only this download lane paused"),
             "WARN",
         )
 
