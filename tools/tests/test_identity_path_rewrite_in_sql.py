@@ -37,3 +37,15 @@ def test_done_once_and_remembered(tmp_path):
     with db.lock:
         assert db.conn.execute("SELECT path FROM timeline_preview_cache").fetchone()[0] == "/x/123/again.jpg"
     assert not stats
+
+
+def test_path_changes_do_not_run_the_library_ready_refresh_but_state_changes_do(tmp_path):
+    db = Database(tmp_path / "t.db")
+    with db.lock:
+        triggers = {r[0]: r[1] for r in db.conn.execute("SELECT name, sql FROM sqlite_master WHERE type='trigger' AND name LIKE 'ax_lr_%'")}
+    assert "ax_lr_asset_registry_update" not in triggers and "ax_lr_timeline_preview_cache_update" not in triggers
+    for name in ("ax_lr_asset_registry_update_scoped", "ax_lr_timeline_preview_cache_update_scoped"):
+        sql = triggers[name]
+        assert " UPDATE OF " in sql and "path" not in sql.split(" ON ")[0]
+    assert "frames_path" not in triggers["ax_lr_timeline_preview_cache_update_scoped"].split(" BEGIN ")[0]
+    assert "state" in triggers["ax_lr_asset_registry_update_scoped"].split(" BEGIN ")[0]

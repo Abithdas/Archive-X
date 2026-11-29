@@ -50,6 +50,14 @@ def _part_ids(row: str) -> str:
             f"WHERE sg.group_id={row}.group_id")
 
 
+# What the rule reads of these two tables. A change to anything else (their file paths, timestamps) cannot change which videos are ready, so their update
+# triggers fire only for these columns: rewriting thousands of stored paths used to run the whole refresh for every row, under the database lock, for minutes.
+_RULE_COLUMNS = {
+    "timeline_preview_cache": "source_channel, video_message_id, status, frame_count",
+    "asset_registry": "media_id, entity_type, entity_id, asset_type, state",
+}
+
+
 def _triggers() -> list[str]:
     out: list[str] = []
 
@@ -65,7 +73,10 @@ def _triggers() -> list[str]:
         ("split_file_parts", _part_ids),
     ):
         add(f"{table}_insert", "INSERT", table, _refresh(ids("NEW")))
-        add(f"{table}_update", "UPDATE", table, _refresh(ids("NEW")) + " " + _refresh(ids("OLD")))
+        if table in _RULE_COLUMNS:
+            add(f"{table}_update_scoped", f"UPDATE OF {_RULE_COLUMNS[table]}", table, _refresh(ids("NEW")) + " " + _refresh(ids("OLD")))
+        else:
+            add(f"{table}_update", "UPDATE", table, _refresh(ids("NEW")) + " " + _refresh(ids("OLD")))
         add(f"{table}_delete", "DELETE", table, _refresh(ids("OLD")))
     add("media_insert", "INSERT", "media", _refresh("SELECT NEW.id"))
     add("media_update", "UPDATE OF status, streamable, source_channel, source_message_id", "media", _refresh("SELECT NEW.id"))
@@ -115,6 +126,8 @@ def install(conn: sqlite3.Connection) -> None:
             conn.execute("DELETE FROM settings WHERE key=?", (MARKER,))
     conn.execute(f"CREATE TABLE IF NOT EXISTS {TABLE} (media_id INTEGER PRIMARY KEY, source_channel TEXT NOT NULL)")
     conn.execute(f"CREATE INDEX IF NOT EXISTS idx_ax_library_ready_channel ON {TABLE}(source_channel, media_id)")
+    for table in _RULE_COLUMNS:
+        conn.execute(f"DROP TRIGGER IF EXISTS ax_lr_{table}_update")      # the version that fired for every column
     for sql in _triggers():
         conn.execute(sql)
     done = conn.execute("SELECT 1 FROM settings WHERE key=?", (MARKER,)).fetchone() if "settings" in have else None
