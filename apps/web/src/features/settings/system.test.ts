@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { browserName, browserRows, hardwareRows, osName, speedResult } from './system'
+import { browserName, browserRows, hardwareRows, hevcAdvice, osName, playSupportRows, speedResult } from './system'
 
 describe('hardware summary', () => {
   it('lists CPU, GPU, RAM, storage and conversion', () => {
@@ -56,5 +56,20 @@ describe('browser detection', () => {
   it('words capability rows as the classic page does', () => {
     const rows = browserRows({ ua: edge, platform: 'Win32', touchPoints: 0, mp4: true, webm: false, hls: false, fetch: true, abort: true, pointer: false })
     expect(rows.map((r) => `${r.label}=${r.value}`)).toEqual(['Browser=Edge', 'OS=Windows', 'MP4 / H.264=Supported', 'WebM=Fallback', 'HLS=App fallback', 'Fetch=Available', 'Abort=Available', 'Pointer input=Fallback'])
+  })
+})
+
+describe('playback support', () => {
+  const yes = new Set(['video/mp4; codecs="avc1.640028"', 'audio/mp4; codecs="mp4a.40.2"', 'video/mp4; codecs="hvc1.2.4.L150.90"'])
+  it('says which codecs play directly and which are converted first, and where HEVC 10-bit is decoded', () => {
+    const rows = playSupportRows((t) => yes.has(t), true)
+    const v = (l: string) => rows.find((r) => r.label === l)?.value
+    expect(v('H.264 video')).toBe('Plays directly'); expect(v('HEVC 10-bit video')).toBe('Plays directly · graphics card')
+    expect(v('Dolby Digital (AC-3)')).toBe('Converted first')
+    expect(playSupportRows((t) => yes.has(t), false).find((r) => r.label === 'HEVC 10-bit video')?.value).toBe('Plays directly · processor')
+  })
+  it('gives the advice only when plain HEVC is not supported', () => {
+    expect(hevcAdvice(() => false)).toMatch(/HEVC Video Extensions/)
+    expect(hevcAdvice(() => true)).toBe('')
   })
 })

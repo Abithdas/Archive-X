@@ -64,3 +64,29 @@ export function browserRows(i: BrowserInput): Row[] {
     { label: 'Abort', value: i.abort ? 'Available' : 'Limited' }, { label: 'Pointer input', value: i.pointer ? 'Available' : 'Fallback' },
   ]
 }
+
+/** What this window's own player can decode, as the browser engine reports it (`canPlayType`), plus whether HEVC is decoded by the graphics card (`MediaCapabilities`).
+ *  A file with a codec marked "No" is converted by this PC before it plays, which is the slow part: the fix for HEVC is Windows' video extension, not a setting here. */
+export const PLAY_PROBES: Array<[string, string, string]> = [
+  ['H.264 video', 'video', 'video/mp4; codecs="avc1.640028"'],
+  ['HEVC / H.265 video', 'video', 'video/mp4; codecs="hvc1.1.6.L120.90"'],
+  ['HEVC 10-bit video', 'video', 'video/mp4; codecs="hvc1.2.4.L150.90"'],
+  ['AV1 video', 'video', 'video/mp4; codecs="av01.0.08M.08"'],
+  ['VP9 video', 'video', 'video/webm; codecs="vp9"'],
+  ['AAC audio', 'audio', 'audio/mp4; codecs="mp4a.40.2"'],
+  ['MP3 audio', 'audio', 'audio/mpeg'],
+  ['Opus audio', 'audio', 'audio/webm; codecs="opus"'],
+  ['FLAC audio', 'audio', 'audio/flac'],
+  ['Dolby Digital (AC-3)', 'audio', 'audio/mp4; codecs="ac-3"'],
+  ['Dolby Digital Plus (E-AC-3)', 'audio', 'audio/mp4; codecs="ec-3"'],
+]
+export function playSupportRows(can: (type: string) => boolean, hevcHardware: boolean | null): Row[] {
+  return PLAY_PROBES.map(([label, , type]) => {
+    const yes = can(type)
+    const note = label === 'HEVC 10-bit video' && yes && hevcHardware !== null ? (hevcHardware ? ' · graphics card' : ' · processor') : ''
+    return { label, value: yes ? `Plays directly${note}` : 'Converted first' }
+  })
+}
+/** The advice that goes with the table: only when HEVC is the one that is missing, since that is what most downloads are. */
+export const hevcAdvice = (can: (type: string) => boolean): string =>
+  can('video/mp4; codecs="hvc1.1.6.L120.90"') ? '' : 'This window cannot play HEVC (H.265) video, so every HEVC file is converted on this PC first, which is slow and can buffer. Installing "HEVC Video Extensions" from the Microsoft Store (the free "from Device Manufacturer" one works too) lets it play them directly with the graphics card. Restart Archive X afterwards.'

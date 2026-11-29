@@ -1,10 +1,10 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { ApiError, api } from '@/api/client'
 import { Icon } from '@/design/Icon'
 import { cn } from '@/design/cn'
 import { useHardware } from './queries'
-import { browserRows, hardwareRows, speedResult, type Row, type SpeedResult } from './system'
+import { browserRows, hardwareRows, hevcAdvice, playSupportRows, speedResult, type Row, type SpeedResult } from './system'
 
 type Obj = Record<string, unknown>
 const BOX = 'rounded-[18px] border border-line bg-surface p-5'
@@ -31,11 +31,30 @@ function useBrowserRows(): Row[] {
   }, [])
 }
 
+/** What this window can play, and (asked of the browser engine, so a moment later) whether HEVC 10-bit is decoded by the graphics card. */
+function usePlaySupport(): { rows: Row[]; advice: string } {
+  const [hardware, setHardware] = useState<boolean | null>(null)
+  const can = useMemo(() => {
+    let v: HTMLVideoElement | undefined
+    try { v = document.createElement('video') } catch { /* no DOM video */ }
+    return (type: string) => Boolean(v?.canPlayType?.(type))
+  }, [])
+  useEffect(() => {
+    let alive = true
+    const caps = (navigator as Navigator & { mediaCapabilities?: { decodingInfo: (c: unknown) => Promise<{ supported: boolean; powerEfficient: boolean }> } }).mediaCapabilities
+    caps?.decodingInfo({ type: 'file', video: { contentType: 'video/mp4; codecs="hvc1.2.4.L150.90"', width: 1920, height: 1080, bitrate: 8_000_000, framerate: 24 } })
+      .then((r) => { if (alive && r.supported) setHardware(r.powerEfficient) }).catch(() => undefined)
+    return () => { alive = false }
+  }, [])
+  return { rows: playSupportRows(can, hardware), advice: hevcAdvice(can) }
+}
+
 /** System & network: browser compatibility, detected hardware and an on-demand internet speed test. */
 export function SystemPanel() {
   const qc = useQueryClient()
   const hw = useHardware()
   const browser = useBrowserRows()
+  const support = usePlaySupport()
   const [speed, setSpeed] = useState<{ state: 'idle' | 'running' | 'done' | 'failed'; text: string; result?: SpeedResult; error?: string }>({ state: 'idle', text: '' })
   const [refreshing, setRefreshing] = useState(false)
 
@@ -60,7 +79,10 @@ export function SystemPanel() {
       <section aria-label="Browser compatibility" className={BOX}>
         <div className="mb-4 flex items-center justify-between"><h3 className="flex items-center gap-3 text-xl font-extrabold"><span className="text-accent"><Icon name="info" className="size-5" /></span>Browser compatibility</h3><span className="hidden text-xs text-faint sm:block">Feature detection &amp; fallback</span></div>
         <Rows rows={browser} label="Browser capabilities" />
-        <p className="mt-3 text-xs text-muted">The player always uses the direct stream (no conversion).</p>
+        <h4 className="mb-2 mt-5 text-sm font-bold">What this window plays directly</h4>
+        <Rows rows={support.rows} label="Codec support" />
+        {support.advice ? <p role="note" className="mt-3 rounded-xl border border-warn/40 bg-warn/10 p-3 text-sm">{support.advice}</p> : null}
+        <p className="mt-3 text-xs text-muted">A video plays directly when everything in it is supported here. Otherwise this PC converts only what is needed (the sound, or the picture too) before it plays.</p>
       </section>
 
       <section aria-label="System and network optimization" className={BOX}>
