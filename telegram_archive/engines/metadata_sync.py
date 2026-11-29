@@ -519,10 +519,8 @@ async def run(ctx):
     # reviewable provider candidates remain authoritative and are not overlaid.
     if reconcile_filename_entities and filename_fallback_ids:
         from ..metadata.filename_entities import link_known_entities_from_filenames
-        filename_links = await asyncio.to_thread(
-            link_known_entities_from_filenames, ctx.db, filename_fallback_ids
-        )
-        if any(filename_links.get(k, 0) for k in ("performer_links_added", "studio_links_added", "unknown_links_replaced", "ambiguous_entities_skipped")):
+        filename_links = await _supervised(ctx, link_known_entities_from_filenames, ctx.db, filename_fallback_ids, what="Filename entity fallback") or {}
+        if filename_links and any(filename_links.get(k, 0) for k in ("performer_links_added", "studio_links_added", "unknown_links_replaced", "ambiguous_entities_skipped")):
             ctx.db.log(
                 "Filename entity fallback after provider no-match: "
                 f"{filename_links['performer_links_added']} performer link(s), "
@@ -536,7 +534,7 @@ async def run(ctx):
     # Videos the providers still could not name get one look at their own snapshots (a studio's watermark, performers' faces). Suggestions
     # only: a person accepts them in Quick edit. Bounded, so a big library is worked through over several runs.
     await ctx.checkpoint()
-    snapshot_summary = await asyncio.to_thread(_snapshot_pass, ctx.db)
+    snapshot_summary = await _supervised(ctx, _snapshot_pass, ctx.db, timeout=900.0, what="Snapshot look at unnamed videos") or {}
     ctx.report(completed=total, total=total, operation="Finished", detail=_fingerprint_summary(stats), force=True)
     extra = []
     if snapshot_summary.get("studio_suggestions") or snapshot_summary.get("performer_suggestions"):
@@ -556,6 +554,19 @@ async def run(ctx):
 
 
 SNAPSHOT_LOOKS_PER_RUN = 25
+
+
+async def _supervised(ctx, fn, *args, timeout: float = 600.0, what: str = ""):
+    """Run a long step on a worker thread while the job keeps telling its watchdog it is alive (and Cancel stays responsive). The first of these steps to load the face
+    models took minutes without a sign of life, so the watchdog stopped the whole job (and with it the Telegram transfer waiting for it) after 60 s of silence.
+    A step that runs past `timeout` is skipped, not fatal."""
+    try:
+        return await ctx.cancellable(lambda: asyncio.to_thread(fn, *args), timeout=timeout, activity=True)
+    except (JobCancelled, asyncio.CancelledError):
+        raise
+    except TimeoutError:
+        ctx.db.log(f"{what or 'A step'} ran longer than {timeout:.0f}s and was skipped this run", "WARN")
+        return None
 
 
 def _snapshot_pass(db) -> dict:
