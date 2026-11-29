@@ -69,7 +69,7 @@ describe('playback support', () => {
     expect(playSupportRows((t) => yes.has(t), false).find((r) => r.label === 'HEVC 10-bit video')?.value).toBe('Plays directly · processor')
   })
   it('gives the advice only when plain HEVC is not supported', () => {
-    expect(hevcAdvice(() => false)).toMatch(/HEVC Video Extensions/)
+    expect(hevcAdvice(() => false)).toMatch(/converted on this PC/)
     expect(hevcAdvice(() => true)).toBe('')
   })
 })

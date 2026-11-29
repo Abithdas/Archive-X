@@ -1982,6 +1982,12 @@ def register_playback_routes(
             return {"status": "idle", "error": "media info unavailable"}
         if info.get("direct_likely"):
             return _start_direct_cache(key)
+        if data.get("hardware_only") and not media_tools.plan_compat(info).get("copy_video"):
+            # The player asks while it is converting live: a second full conversion on the processor would take the live one's share and make it buffer. With the graphics
+            # card's encoder there is room for both, and the finished file then plays with instant seeking.
+            selected = await _select_compat_profile(key, info)
+            if not selected.get("hardware_encode"):
+                return {"status": "skipped", "reason": "software conversion would compete with the live stream"}
         return _start_compat_cache(key, info)
 
     @router.get("/api/play/cache/status/{channel_id}/{message_id}")

@@ -76,7 +76,30 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
   const base = conv?.base ?? 0
   const now = () => base + (video.current?.currentTime ?? 0)
   const [hevcBad, setHevcBad] = useState(false)   // the copied HEVC picture did not show: the video is converted after all
-  const activeSrc = conv && convert ? convert.url(conv.base, canDecodeHevc() && !hevcBad) : src
+  // A converted copy kept on this PC (made in the background while the live conversion plays, when the graphics card can do both) takes over once it is ready: it seeks instantly.
+  const [cachedSrc, setCachedSrc] = useState(false)
+  const activeSrc = cachedSrc && mediaCid ? `/stream-cached/${encodeURIComponent(mediaCid)}/${mediaMid}` : conv && convert ? convert.url(conv.base, canDecodeHevc() && !hevcBad) : src
+  useEffect(() => { setCachedSrc(false) }, [src])
+  const converting = Boolean(conv)
+  useEffect(() => {
+    if (!converting || cachedSrc || !mediaCid || !Number.isFinite(mediaMid)) return
+    let dead = false
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const poll = () => {
+      api<{ status?: string }>(`/api/play/cache/status/${encodeURIComponent(mediaCid)}/${mediaMid}`).then((r) => {
+        if (dead) return
+        if (r.status === 'ready') {
+          const v = video.current
+          pendingStart.current = (conv?.base ?? 0) + (v?.currentTime ?? 0)
+          keepPlaying.current = !(v?.paused ?? true)
+          setCachedSrc(true); setConv(null); setLoading(true)
+        } else if (r.status === 'running') timer = setTimeout(poll, 5000)
+      }).catch(() => { if (!dead) timer = setTimeout(poll, 10000) })
+    }
+    api<{ status?: string }>('/api/play/cache/prepare', { method: 'POST', json: { channel_id: Number(mediaCid), message_id: mediaMid, hardware_only: true } })
+      .then((r) => { if (!dead && (r.status === 'running' || r.status === 'ready')) poll() }).catch(() => undefined)
+    return () => { dead = true; clearTimeout(timer) }
+  }, [converting, cachedSrc, mediaCid, mediaMid]) // eslint-disable-line react-hooks/exhaustive-deps -- asked once when a conversion starts
   useEffect(() => { setHevcBad(false) }, [src])
   useEffect(() => { setConv(null); setConvDur(0) }, [src])
   useEffect(() => {
@@ -88,6 +111,7 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
   useEffect(() => { if (conv && convDur > 0) setDur(convDur) }, [conv, convDur])   // a live converted stream cannot tell its own length: the server does
   /** The player cannot play this: convert it from where it stopped (once), and only when that fails too is the video unplayable. */
   const fail = () => {
+    if (cachedSrc) { setCachedSrc(false); keepPlaying.current = true; setConv({ base: Math.max(0, now()) }); setLoading(true); return }   // the kept copy would not play: the live conversion again
     if (convert && !conv) { keepPlaying.current = !(video.current?.paused ?? true) || autoPlay; setConv({ base: Math.max(0, now() || pendingStart.current || startAt || 0) }); setLoading(true); return }
     if (convert && conv && canDecodeHevc() && !hevcBad) { keepPlaying.current = true; setHevcBad(true); setConv({ base: now() }); setLoading(true); return }   // the HEVC-copy stream failed: once more, converting the video too
     setFailed(true); setLoading(false)

@@ -24,12 +24,12 @@ describe('System & network', () => {
     for (const label of ['Browser', 'OS', 'MP4 / H.264', 'WebM', 'HLS', 'Fetch', 'Abort', 'Pointer input']) expect(within(dl).getByText(label)).toBeInTheDocument()
     expect(screen.getByText(/A video plays directly when everything in it is supported here/)).toBeInTheDocument()
   })
-  it('lists what this window plays directly, and says what to do when HEVC is not among it', async () => {
+  it('lists what this window plays directly, and says what happens when HEVC is not among it', async () => {
     mount()
     const dl = await screen.findByLabelText('Codec support')
     for (const label of ['H.264 video', 'HEVC / H.265 video', 'HEVC 10-bit video', 'AV1 video', 'AAC audio', 'Dolby Digital Plus (E-AC-3)']) expect(within(dl).getByText(label)).toBeInTheDocument()
     expect(within(dl).getAllByText('Converted first').length).toBeGreaterThan(0)          // (the test browser plays none of them)
-    expect(screen.getByRole('note')).toHaveTextContent('HEVC Video Extensions')
+    expect(screen.getByRole('note')).toHaveTextContent('converted on this PC')
   })
 
   it('shows the detected hardware', async () => {

@@ -52,6 +52,39 @@ describe('Player converts what the web view cannot decode', () => {
     expect(video().getAttribute('src')).toBe('/raw2')
   })
 
+  describe('a converted copy kept on this PC', () => {
+    const withCache = (statuses: string[]) => {
+      const calls: string[] = []
+      vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
+        calls.push(`${init?.method ?? 'GET'} ${url}`)
+        const body = String(url).includes('/api/play/cache/prepare') ? { status: 'running' } : String(url).includes('/api/play/cache/status/') ? { status: statuses.shift() ?? 'ready' } : { duration: 600 }
+        return new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json' } })
+      }))
+      const r = render(<Player src="/raw" media={{ cid: '-100', mid: 7 }} convert={convert} />)
+      return { calls, video: () => r.container.querySelector('video')! }
+    }
+    it('is asked for (graphics card only) when a conversion starts, and takes over from the live one once it is ready, from the same second', async () => {
+      const { calls, video } = withCache(['ready'])
+      Object.defineProperty(video(), 'currentTime', { value: 40, configurable: true, writable: true })
+      fireEvent.error(video())
+      expect(video().getAttribute('src')).toBe('/convert?t=40')
+      await waitFor(() => expect(video().getAttribute('src')).toBe('/stream-cached/-100/7'))
+      expect(calls.some((c) => c === 'POST /api/play/cache/prepare')).toBe(true)
+    })
+    it('is not asked for when nothing is being converted', async () => {
+      const { calls } = withCache(['ready'])
+      await new Promise((r) => setTimeout(r, 30))
+      expect(calls.some((c) => c.includes('/api/play/cache/'))).toBe(false)
+    })
+    it('falls back to the live conversion if the kept copy cannot be played', async () => {
+      const { video } = withCache(['ready'])
+      fireEvent.error(video())
+      await waitFor(() => expect(video().getAttribute('src')).toBe('/stream-cached/-100/7'))
+      fireEvent.error(video())
+      expect(video().getAttribute('src')).toMatch(/^\/convert\?t=/)
+    })
+  })
+
   describe('a video that plays without any sound', () => {
     const playing = (v: HTMLVideoElement, audioBytes: number | undefined, at = 5) => {
       Object.defineProperty(v, 'paused', { value: false, configurable: true })

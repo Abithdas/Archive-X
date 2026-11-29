@@ -87,6 +87,6 @@ export function playSupportRows(can: (type: string) => boolean, hevcHardware: bo
     return { label, value: yes ? `Plays directly${note}` : 'Converted first' }
   })
 }
-/** The advice that goes with the table: only when HEVC is the one that is missing, since that is what most downloads are. */
+/** The note that goes with the table: only when plain HEVC is missing, since that is what most downloads are. Nothing to buy: Microsoft's HEVC extension is paid and does not work for everyone. */
 export const hevcAdvice = (can: (type: string) => boolean): string =>
-  can('video/mp4; codecs="hvc1.1.6.L120.90"') ? '' : 'This window cannot play HEVC (H.265) video, so every HEVC file is converted on this PC first, which is slow and can buffer. Installing "HEVC Video Extensions" from the Microsoft Store (the free "from Device Manufacturer" one works too) lets it play them directly with the graphics card. Restart Archive X afterwards.'
+  can('video/mp4; codecs="hvc1.1.6.L120.90"') ? '' : 'This window cannot play HEVC (H.265) video by itself, so HEVC files are converted on this PC while they play (with the graphics card where there is one). Seeking can pause for a moment; nothing needs to be installed.'
