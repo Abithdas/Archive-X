@@ -42,22 +42,24 @@ describe('a row card preview', () => {
     expect(screen.queryByRole('dialog')).toBeNull()
   })
 
-  it('opens over a card that is still gliding back from a neighbour\'s preview, once it has settled under the pointer', async () => {
-    withRouter(<Row />)
-    const card = await screen.findByRole('button', { name: 'Details of The Matrix' })
-    const wrapper = card.parentElement as HTMLElement
-    vi.stubGlobal('DOMMatrix', class { m41: number; constructor(t: string) { this.m41 = Number(/matrix\(1, 0, 0, 1, (-?\d+)/.exec(t)?.[1] ?? 0) } })   // (jsdom has none)
-    let shift = -260                                                                      // pushed 260px left by the neighbour's preview
-    vi.spyOn(card, 'getBoundingClientRect').mockImplementation(() => rect(100 + shift, 100, 270 + shift, 350))
-    const real = window.getComputedStyle.bind(window)
-    vi.spyOn(window, 'getComputedStyle').mockImplementation(((el: Element, pseudo?: string | null) => (el === wrapper ? new Proxy(real(el, pseudo), { get: (t, k) => (k === 'transform' ? `matrix(1, 0, 0, 1, ${shift}, 0)` : typeof t[k as keyof CSSStyleDeclaration] === 'function' ? (t[k as keyof CSSStyleDeclaration] as () => unknown).bind(t) : t[k as keyof CSSStyleDeclaration]) }) : real(el, pseudo))) as typeof getComputedStyle)
-    vi.useFakeTimers()
-    at(150, 200); fireEvent.pointerEnter(card, { pointerType: 'mouse' })
-    act(() => { vi.advanceTimersByTime(500) })
-    expect(screen.queryByRole('dialog')).toBeNull()                                      // still displaced: waits instead of giving up
-    shift = 0                                                                             // it has glided back under the pointer
-    act(() => { vi.advanceTimersByTime(500) })
-    expect(screen.getByRole('dialog', { name: 'Preview of The Matrix' })).toBeInTheDocument()
+  it('opens at once over a card that a neighbour\'s preview has pushed aside, whether the pointer is on the part that shows or where the card rests', async () => {
+    const run = async (x: number) => {
+      const view = withRouter(<Row />)
+      const card = await screen.findByRole('button', { name: 'Details of The Matrix' })
+      const wrapper = card.parentElement as HTMLElement
+      const shift = -260                                                                      // pushed 260px left by the neighbour's preview
+      vi.spyOn(card, 'getBoundingClientRect').mockImplementation(() => rect(100 + shift, 100, 270 + shift, 350))
+      const real = window.getComputedStyle.bind(window)
+      vi.spyOn(window, 'getComputedStyle').mockImplementation(((el: Element, pseudo?: string | null) => (el === wrapper ? new Proxy(real(el, pseudo), { get: (t, k) => (k === 'transform' ? `matrix(1, 0, 0, 1, ${shift}, 0)` : typeof t[k as keyof CSSStyleDeclaration] === 'function' ? (t[k as keyof CSSStyleDeclaration] as () => unknown).bind(t) : t[k as keyof CSSStyleDeclaration]) }) : real(el, pseudo))) as typeof getComputedStyle)
+      vi.stubGlobal('DOMMatrix', class { m41: number; constructor(t: string) { this.m41 = Number(/matrix\(1, 0, 0, 1, (-?\d+)/.exec(t)?.[1] ?? 0) } })   // (jsdom has none)
+      vi.useFakeTimers()
+      at(x, 200); fireEvent.pointerEnter(card, { pointerType: 'mouse' })
+      act(() => { vi.advanceTimersByTime(500) })
+      expect(screen.getByRole('dialog', { name: 'Preview of The Matrix' })).toBeInTheDocument()   // no waiting for the neighbour to finish closing
+      view.unmount(); vi.useRealTimers(); vi.restoreAllMocks()
+    }
+    await run(-50)     // on the strip of the card that still shows
+    await run(150)     // where the card will rest
   })
 
   it('folds back into the poster\'s shape when it closes, with the poster covering the wide picture, never fading out as a wide card over the tall one', async () => {
