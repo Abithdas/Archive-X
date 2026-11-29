@@ -353,36 +353,17 @@ def resolve_mse_seek(target_time: float, *, copy_video: bool, keyframes=None,
 # ==============================================================================
 
 def hwaccel_input_args(hardware_profile: dict | None, encoder: str = "") -> list[str]:
-    """Build the native GPU decode side of the MPC-style compatibility path.
-
-    On Windows, MPC-HC/MPCVR uses D3D11 decoding/rendering. Archive X cannot
-    embed MPCVR into an HTML video element, but it can keep decoded frames on
-    the GPU and hand them directly to a hardware H.264 encoder where FFmpeg's
-    backend supports that surface path. This avoids an unnecessary GPU→CPU
-    round-trip. If the encoder/surface pair is not one of the verified paths,
-    omit the output format and let FFmpeg perform its normal transfer/fallback.
-    """
+    """The GPU decode side of the conversion (what MPC-HC / LAV do on Windows): `-hwaccel qsv|d3d11va|cuda`, whatever encoder follows."""
     profile = hardware_profile or {}
     accel_info = profile.get("hardware_acceleration") or {}
     accel = accel_info.get("preferred_transcode_decoder") or accel_info.get("preferred_decoder")
     if accel not in {"cuda", "qsv", "d3d11va"}:
         return []
+    # The decoded frames come back to system memory (no `-hwaccel_output_format`): the GPU still does the decoding, and the encoder (GPU or CPU) is given ordinary frames.
+    # Keeping them on the GPU (qsv / d3d11 / cuda surfaces) looked faster, but every conversion step that follows (the pixel format the encoder needs, any scaling) is then a
+    # software filter that cannot read GPU frames: "Error reinitializing filters ... Function not implemented", so no GPU encoder ever opened on this PC's Intel and AMD
+    # GPUs and everything was encoded by the CPU.
     args = ["-hwaccel", accel]
-    if accel == "cuda" and encoder == "h264_nvenc":
-        # CUDA decode -> NVENC encode: keep the decoded frames on the GPU.
-        args += ["-hwaccel_output_format", "cuda"]
-    elif accel == "qsv" and encoder == "h264_qsv":
-        # QSV is FFmpeg's native zero-copy Windows transcoding path.
-        args += ["-hwaccel_output_format", "qsv"]
-    elif accel == "d3d11va" and encoder in {"h264_nvenc", "h264_amf"}:
-        # Native D3D11 surfaces are consumable by the Windows GPU encoders.
-        args += ["-hwaccel_output_format", "d3d11"]
-    elif accel == "d3d11va" and encoder == "libx264":
-        # MPC-HC/LAV-style decode path: decode HEVC through D3D11VA and let
-        # FFmpeg transfer frames back to system memory for the CPU H.264
-        # encoder. This is intentionally supported as a stable fallback when
-        # QSV/NVENC/AMF initialization is broken on a specific driver.
-        pass
     return args
 
 def compat_command(ffmpeg: str, url: str, info: dict, t0: float, encoder: str, hardware_profile: dict | None = None, *, force_transcode_video: bool = False, force_transcode_audio: bool = False, hevc_copy: bool = False) -> list[str]:

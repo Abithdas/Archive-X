@@ -53,3 +53,11 @@ def test_hardware_encoder_styles_drop_options_a_driver_refuses():
         for e in ("h264_amf", "h264_qsv"):
             mt.set_hw_style(e, None)
     assert "-maxrate" in mt._encoder_args("h264_amf", 1080, 24.0)
+
+
+def test_gpu_decoded_frames_come_back_to_system_memory_so_gpu_encoders_can_open():
+    """Keeping the frames on the GPU made the pixel-format step a software filter on GPU frames: "Function not implemented", and no GPU encoder ever opened."""
+    from telegram_archive.playback import media_tools as mt
+    for decoder, encoder in (("qsv", "h264_qsv"), ("d3d11va", "h264_amf"), ("d3d11va", "h264_nvenc"), ("cuda", "h264_nvenc"), ("d3d11va", "libx264")):
+        args = mt.hwaccel_input_args({"hardware_acceleration": {"preferred_decoder": decoder, "preferred_transcode_decoder": decoder}}, encoder)
+        assert args == ["-hwaccel", decoder]
