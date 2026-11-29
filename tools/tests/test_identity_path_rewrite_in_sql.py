@@ -1,0 +1,23 @@
+"""The channel-ID repair rewrites stored cache paths inside SQLite (only the rows that carry the old folder), instead of reading whole tables into Python under the lock."""
+from telegram_archive.core.database import Database
+from telegram_archive.core.telegram_identity_migration import _rewrite_cache_paths
+
+
+def test_only_old_folder_paths_are_rewritten(tmp_path):
+    db = Database(tmp_path / "t.db")
+    with db.lock:
+        db.conn.executemany(
+            "INSERT INTO timeline_preview_cache (source_channel, video_message_id, path, status, updated_at, frames_path) VALUES ('c',?,?,'ready','now',?)", [
+                (1, "/x/123/b.jpg", "C:\\cache\\123\\a.jpg"),
+                (2, "/x/999/b.jpg", None),
+                (3, "/x/1234/b.jpg", None),
+            ])
+        db.conn.commit()
+    stats: dict = {}
+    _rewrite_cache_paths(db, "123", "-100123", stats)
+    with db.lock:
+        rows = {r[0]: (r[1], r[2]) for r in db.conn.execute("SELECT video_message_id, frames_path, path FROM timeline_preview_cache")}
+    assert rows[1] == ("C:\\cache\\-100123\\a.jpg", "/x/-100123/b.jpg")
+    assert rows[2] == (None, "/x/999/b.jpg")
+    assert rows[3] == (None, "/x/1234/b.jpg")
+    assert stats["cache_paths_rekeyed"] == 2

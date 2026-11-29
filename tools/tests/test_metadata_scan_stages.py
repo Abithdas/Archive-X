@@ -308,7 +308,7 @@ def test_videos_deleted_from_telegram_are_not_treated_as_pending(monkeypatch):
 
 
 def test_a_big_pending_read_is_done_in_short_holds_of_the_database_lock(monkeypatch):
-    """A job on a large library was stopped by the watchdog (heartbeat_lag) because one statement held the lock for minutes: it is read in small batches now."""
+    """A job on a large library was stopped by the watchdog (heartbeat_lag) because one statement held the lock for minutes: it is read on the read-only connection now."""
     db = h.fresh_db()
     ch, hist = channel_with_videos(3)
     h.install(monkeypatch, hist)
@@ -325,7 +325,7 @@ def test_a_big_pending_read_is_done_in_short_holds_of_the_database_lock(monkeypa
         def __getattr__(self, name): return getattr(real, name)
     monkeypatch.setattr(db, "lock", Counting(), raising=False)
     got = h.pipe._local_inventory(h.make_ctx(db), ch, 0, pending_only=True)
-    assert len(got) == 753 and len(holds) >= 4                       # every video, read in several short holds
+    assert len(got) == 753 and len(holds) < 4        # every video, read on the read-only connection: the big read takes the write lock for nothing (a few small holds remain for the other steps)
     assert [v["message_id"] for v in h.pipe._local_inventory(h.make_ctx(db), ch, 2, pending_only=True)] and len(h.pipe._local_inventory(h.make_ctx(db), ch, 2, pending_only=True)) == 2
 
 

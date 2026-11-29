@@ -3351,22 +3351,19 @@ class Database:
         return self.job_dashboard_snapshot()[1]
 
     def get_job(self, jid):
-        with self.lock:
-            row = self.conn.execute(
-                "SELECT * FROM jobs WHERE id=?", (jid,)
-            ).fetchone()
-        if not row:
-            return None
-        d = dict(row)
-        with self.lock:
-            evts = self.conn.execute(
+        # Read-only connection: a job's progress report runs on the event loop, and must not wait for whoever holds the write lock.
+        with self.reading() as conn:
+            row = conn.execute("SELECT * FROM jobs WHERE id=?", (jid,)).fetchone()
+            if not row:
+                return None
+            d = dict(row)
+            evts = conn.execute(
                 "SELECT message FROM job_activity_events WHERE job_id=? ORDER BY id DESC LIMIT 60",
                 (jid,)
             ).fetchall()
-        d["events"] = [r["message"] for r in reversed(evts)]
-        with self.lock:
-            deps = self.conn.execute("SELECT d.job_id,d.depends_on_job_id,d.dependency_type,d.created_at,j.status AS dependency_status FROM job_dependencies d LEFT JOIN jobs j ON j.id=d.depends_on_job_id WHERE d.job_id=? ORDER BY d.created_at", (jid,)).fetchall()
-            executions = self.conn.execute("SELECT * FROM job_executions WHERE job_id=? ORDER BY attempt DESC LIMIT 10", (jid,)).fetchall()
+            d["events"] = [r["message"] for r in reversed(evts)]
+            deps = conn.execute("SELECT d.job_id,d.depends_on_job_id,d.dependency_type,d.created_at,j.status AS dependency_status FROM job_dependencies d LEFT JOIN jobs j ON j.id=d.depends_on_job_id WHERE d.job_id=? ORDER BY d.created_at", (jid,)).fetchall()
+            executions = conn.execute("SELECT * FROM job_executions WHERE job_id=? ORDER BY attempt DESC LIMIT 10", (jid,)).fetchall()
         d["dependencies"] = [dict(r) for r in deps]
         d["executions"] = [dict(r) for r in executions]
         try:

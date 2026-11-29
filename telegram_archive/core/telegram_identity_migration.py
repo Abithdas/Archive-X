@@ -231,30 +231,28 @@ def _rekey_asset_registry_ids(conn, raw: str, marked: str, stats: dict) -> None:
 
 
 def _rewrite_cache_paths(db, raw: str, marked: str, stats: dict) -> None:
-    """Update stored paths after channel-keyed cache folders are merged."""
+    """Update stored paths after channel-keyed cache folders are merged.
+
+    Done by SQLite itself on the rows that carry the old folder name: reading every path of two large tables into Python while holding the
+    database lock kept the whole app waiting for tens of seconds (a log showed 25 s) on every channel transfer.
+    """
+    patterns = [(f"/{raw}/", f"/{marked}/"), (f"\\{raw}\\", f"\\{marked}\\")]
     with db.lock:
         conn = db.conn
-        pairs = [(f"/{raw}/", f"/{marked}/"), (f"\\{raw}\\", f"\\{marked}\\")]
         for table in ("timeline_preview_cache", "asset_registry"):
             if not _table_exists(conn, table):
                 continue
             columns = _columns(conn, table)
-            path_columns = [column for column in ("path", "frames_path") if column in columns]
-            for path_column in path_columns:
-                rows = conn.execute(
-                    f'SELECT _rowid_ AS row_id,"{path_column}" AS stored_path FROM "{table}" WHERE "{path_column}" IS NOT NULL'
-                ).fetchall()
-                for row in rows:
-                    old_path = str(row["stored_path"] or "")
-                    new_path = old_path
-                    for old_part, new_part in pairs:
-                        new_path = new_path.replace(old_part, new_part)
-                    if new_path != old_path:
-                        conn.execute(
-                            f'UPDATE "{table}" SET "{path_column}"=? WHERE rowid=?',
-                            (new_path, row["row_id"]),
-                        )
-                        stats["cache_paths_rekeyed"] = stats.get("cache_paths_rekeyed", 0) + 1
+            for column in [c for c in ("path", "frames_path") if c in columns]:
+                expression = f'"{column}"'
+                for old_part, new_part in patterns:
+                    expression = f"REPLACE({expression}, ?, ?)"
+                params = [part for pair in patterns for part in pair]
+                where = " OR ".join(f'"{column}" LIKE ?' for _ in patterns)
+                like = [f"%{old_part}%" for old_part, _new in patterns]
+                cursor = conn.execute(f'UPDATE "{table}" SET "{column}"={expression} WHERE {where}', [*params, *like])
+                if cursor.rowcount and cursor.rowcount > 0:
+                    stats["cache_paths_rekeyed"] = stats.get("cache_paths_rekeyed", 0) + cursor.rowcount
         conn.commit()
 
 
