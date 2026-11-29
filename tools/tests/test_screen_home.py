@@ -162,6 +162,27 @@ def test_a_video_with_no_title_art_still_has_a_picture_in_continue_watching(tmp_
     assert got[2]["image"].startswith("http") or "/bb.jpg" in got[2]["image"]       # a matched title keeps its own art
 
 
+def test_continue_watching_shows_wide_pictures_never_the_tall_poster(tmp_path, monkeypatch):
+    monkeypatch.setattr(sid, "http_fetch", fake)
+    db = Database(tmp_path / "w.db")
+    _library(db)
+    c = _client(db)
+    got = {x["mid"]: x for x in c.get("/api/screen/home").json()["continue"]}
+    assert "/bbb.jpg" in got[2]["image"] and "/bb.jpg" not in got[2]["image"].replace("/bbb.jpg", "")      # the title's backdrop, not its poster
+    body = {"kind": "series", "ident": "tt0903747", "name": "x", "season": 1, "episode": 3, "position": 100, "duration": 1000, "poster": "https://p/tall.jpg"}
+    c.post("/api/screen/addon-progress", json=body, headers=H)
+    ep = next(x for x in c.get("/api/screen/home").json()["continue"] if x.get("addon") and x["addon"]["episode"] == 3)
+    assert "/bbb.jpg" in ep["image"] and "tall" not in ep["image"]                                       # a title in the library: its backdrop
+    c.post("/api/screen/addon-progress", json={"kind": "movie", "ident": "tt0000777", "name": "n", "position": 100, "duration": 1000, "poster": "https://p/tall2.jpg"}, headers=H)
+    def meta_for_unknown(url, *a, **k):
+        if url.endswith("/meta/movie/tt0000777.json"):
+            return {"meta": {"id": "tt0000777", "type": "movie", "name": "Z", "background": "https://b/wide.jpg", "poster": "https://p/tall2.jpg"}}
+        return fake(url, *a, **k)
+    monkeypatch.setattr(sid, "http_fetch", meta_for_unknown)
+    unknown = next(x for x in _client(db).get("/api/screen/home").json()["continue"] if x.get("addon") and x["addon"]["ident"] == "tt0000777")
+    assert unknown["image"] == "https://b/wide.jpg"                                                       # not in the library: the open catalogue's wide picture
+
+
 def test_discover_has_new_and_featured_from_cinemeta_streaming_lists_from_an_addon_with_tmdb_as_the_backup_and_anime(tmp_path, monkeypatch):
     monkeypatch.setattr(sid, "http_fetch", fake)
     ADDON_DOWN[0] = False

@@ -1510,6 +1510,19 @@ def register_screen_routes(router: APIRouter, *, db, require_auth, fetch=None):
             raise HTTPException(400, "Invalid title")
         return {"segments": await asyncio.to_thread(st.lookup, ident, kind, season, episode)}
 
+    def _wide_picture(kind: str, ident: str, down: list) -> str:
+        """The wide backdrop of an add-on title that is not in the library, from the open catalogue (kept ten minutes by the catalogue's own cache); '' when it cannot be had."""
+        if down:                                  # the catalogue did not answer a moment ago: the rest of this list does not wait for it again
+            return ""
+        try:
+            got = _catalog_get(f"/meta/{kind}/{ident}.json")
+            meta = (got or {}).get("meta") if isinstance(got, dict) else None
+            bg = str((meta or {}).get("background") or "")
+            return bg if bg.startswith("https://") else ""
+        except Exception:
+            down.append(True)
+            return ""
+
     @router.get("/api/screen/home")
     async def screen_home(request: Request):
         """What the Home page shows from your own library: videos to carry on with, episodes airing this week, what was added last, and a few titles for the billboard."""
@@ -1520,24 +1533,27 @@ def register_screen_routes(router: APIRouter, *, db, require_auth, fetch=None):
             out: dict = {}
             with db.reading() as c:
                 rows = c.execute(
-                    "SELECT wh.last_played_at AS at,wh.position,wh.duration,m.source_channel AS cid,m.source_message_id AS mid,m.title AS media_title,s.season,s.episode,t.kind,t.title AS ttitle,t.poster,t.year,e.name AS ename,e.still "
+                    "SELECT wh.last_played_at AS at,wh.position,wh.duration,m.source_channel AS cid,m.source_message_id AS mid,m.title AS media_title,s.season,s.episode,t.kind,t.title AS ttitle,t.poster,t.backdrop,t.year,e.name AS ename,e.still "
                     "FROM watch_history wh JOIN media m ON m.id=wh.media_id LEFT JOIN media_screen s ON s.media_id=m.id AND s.state='MATCHED' LEFT JOIN screen_titles t ON t.id=s.title_id "
                     "LEFT JOIN screen_episodes e ON e.title_id=s.title_id AND e.season=s.season AND e.episode=s.episode "
                     "WHERE wh.completed=0 AND wh.position>=20 AND wh.duration>0 AND wh.position<wh.duration*0.95 ORDER BY wh.last_played_at DESC LIMIT 12").fetchall()
                 out["continue"] = [{
                     "cid": r["cid"], "mid": r["mid"], "title": r["ttitle"] or r["media_title"] or "Video",
                     "sub": (f"S{r['season']} · E{r['episode']}" + (f" · {r['ename']}" if r["ename"] else "")) if r["kind"] == "tv" and r["season"] is not None and r["episode"] is not None else (str(r["year"]) if r["year"] else ""),
-                    "image": si.image_url(r["still"] or r["poster"] or "", "w500") or f"/api/thumb/{r['cid']}/{r['mid']}",   # no title art (a file that is not matched, or not on this PC): the video's own snapshot
+                    # Continue watching shows wide pictures: the episode's still, else the title's backdrop, else the video's own snapshot (never the tall poster, which a wide card crops to a strip)
+                    "image": si.image_url(r["still"] or "", "w500") or si.image_url(r["backdrop"] or "", "w780") or f"/api/thumb/{r['cid']}/{r['mid']}",
                     "pct": round(100 * r["position"] / r["duration"]), "left": max(1, round((r["duration"] - r["position"]) / 60)), "at": r["at"] or ""} for r in rows]
+                catalogue_down: list = []
                 for e in _addon_history():
-                    t = c.execute("SELECT title,poster,year FROM screen_titles WHERE imdb_id=? ORDER BY id LIMIT 1", (e["ident"],)).fetchone()
+                    t = c.execute("SELECT title,poster,backdrop,year FROM screen_titles WHERE imdb_id=? ORDER BY id LIMIT 1", (e["ident"],)).fetchone()
                     ep = c.execute("SELECT e.name,e.still FROM screen_episodes e JOIN screen_titles t ON t.id=e.title_id WHERE t.imdb_id=? AND e.season=? AND e.episode=?", (e["ident"], e.get("season"), e.get("episode"))).fetchone() if e.get("season") is not None else None
                     seasoned = e.get("season") is not None and e.get("episode") is not None
                     out["continue"].append({
                         "cid": "", "mid": 0, "addon": {"kind": e["kind"], "ident": e["ident"], "season": e.get("season"), "episode": e.get("episode")}, "resume": bool(e.get("stream")),
                         "title": (t["title"] if t else "") or e.get("title") or _release_title(e.get("name") or "") or "Video",
                         "sub": (f"S{e['season']} · E{e['episode']}" + (f" · {ep['name']}" if ep and ep["name"] else "")) if seasoned else (str(t["year"]) if t and t["year"] else ""),
-                        "image": si.image_url((ep["still"] if ep and ep["still"] else "") or (t["poster"] if t else "") or e.get("poster") or "", "w500"),
+                        "image": (si.image_url((ep["still"] if ep and ep["still"] else ""), "w500") or si.image_url((t["backdrop"] if t else "") or "", "w780")
+                                  or _wide_picture(e["kind"], e["ident"], catalogue_down) or si.image_url((t["poster"] if t else "") or e.get("poster") or "", "w500")),
                         "pct": round(100 * float(e["position"]) / float(e["duration"])), "left": max(1, round((float(e["duration"]) - float(e["position"])) / 60)), "at": str(e.get("at") or "")})
                 out["continue"] = sorted(out["continue"], key=lambda r: r["at"], reverse=True)[:12]
                 rows = c.execute(
