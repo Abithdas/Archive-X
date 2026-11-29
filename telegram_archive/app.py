@@ -375,6 +375,7 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
             job indefinitely.
             """
             from .playback import vlc_launcher
+            idle_holds_since = 0.0
             while True:
                 try:
                     eng = app_state.get("engine")
@@ -389,6 +390,16 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
                             _swallowed_note("app.create_app.lifespan._playback_resource_reconcile_watch")
                             continue
                     expected = browser_streams + (1 if external_active else 0)
+                    # Slots that nothing holds: no job running, nobody watching, and yet counted as taken for two minutes (a stream that ended without handing its slot back).
+                    holding = resources.background_active > 0 and not resources.playback_active and not any(not t.done() for t in jobs.running.values())
+                    if holding:
+                        idle_holds_since = idle_holds_since or time.monotonic()
+                        if time.monotonic() - idle_holds_since >= 120.0:
+                            freed = await resources.release_leaked_slots()
+                            idle_holds_since = 0.0
+                            db.log(f"Background worker watchdog freed {freed} worker slot(s) that nothing was using", "WARN", event="resources.leaked_slots_freed", details={"slots": freed})
+                    else:
+                        idle_holds_since = 0.0
                     stale = await resources.reconcile_playback(
                         expected_streams=expected,
                         reason="activity_reconciliation",

@@ -246,14 +246,16 @@ def register_playback_compat_routes(
                         proc.kill()
                     except ProcessLookupError:
                         pass
+                # The slot goes back FIRST: when the viewer leaves, this generator is cancelled, and the waits below would end in that cancellation
+                # before the release was reached (every abandoned conversion then kept a slot for ever).
+                if acquired and resources is not None:
+                    acquired = False
+                    await asyncio.shield(resources.release_background("conversion"))
                 try:
                     await asyncio.wait_for(proc.wait(), timeout=3)
                 except Exception:
                     _swallowed_note("routes_playback_compat.register_playback_compat_routes.stream_browser_compat.gen")
                     pass
-                if acquired and resources is not None:
-                    await resources.release_background("conversion")
-                    acquired = False
                 if proc.returncode not in (0, None, -9, 1, 255):
                     try:
                         err = (await proc.stderr.read()).decode("utf-8", "ignore")[-500:]

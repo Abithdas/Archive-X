@@ -505,15 +505,38 @@ class InteractiveResourceManager:
                     self._category_waiting.pop(category, None)
 
     async def release_background(self, category: str = "generic") -> None:
+        """Give a background slot back. The counts are lowered at once, before anything is awaited: a caller that is being cancelled (a viewer who left a converting video)
+        must never lose its release because the wait for the lock was the point where the cancellation arrived, or the slot is lost for good ("waiting for
+        independent worker capacity" with nothing running)."""
         category = str(category or "generic").lower()
+        self.background_active = max(0, self.background_active - 1)
+        if category in self._category_active:
+            self._category_active[category] = max(0, self._category_active[category] - 1)
+        if category == "metadata":
+            self._metadata_active = max(0, self._metadata_active - 1)
+        else:
+            self._non_metadata_active = max(0, self._non_metadata_active - 1)
+        try:
+            async with self._condition:
+                self._condition.notify_all()
+        except asyncio.CancelledError:
+            asyncio.get_running_loop().create_task(self._wake_waiters())       # the waiters still have to hear about the free slot
+            raise
+
+    async def release_leaked_slots(self) -> int:
+        """Give back every background slot. Used only when nothing at all is using one (no job running, nobody watching) yet the counts say slots are taken: a slot that
+        was never handed back would otherwise leave every job "waiting for independent worker capacity" for ever. Returns how many slots were taken."""
         async with self._condition:
-            self.background_active = max(0, self.background_active - 1)
-            if category in self._category_active:
-                self._category_active[category] = max(0, self._category_active[category] - 1)
-            if category == "metadata":
-                self._metadata_active = max(0, self._metadata_active - 1)
-            else:
-                self._non_metadata_active = max(0, self._non_metadata_active - 1)
+            leaked = int(self.background_active)
+            self.background_active = 0
+            self._metadata_active = 0
+            self._non_metadata_active = 0
+            self._category_active.clear()
+            self._condition.notify_all()
+            return leaked
+
+    async def _wake_waiters(self) -> None:
+        async with self._condition:
             self._condition.notify_all()
 
 

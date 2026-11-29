@@ -94,3 +94,38 @@ def test_manual_mode_lanes_start_at_three():
     assert rm._configured_category_limit("metadata") == 5                       # what the operator set
     for lane in ("conversion", "thumbnail", "preview", "upload"):
         assert rm._configured_category_limit(lane) == 3                          # everything else: the default of 3
+
+
+def test_a_cancelled_release_still_frees_the_slot():
+    """A viewer who leaves a converting video cancels the stream while it is giving its slot back: the slot must be free anyway."""
+    async def run():
+        rm = _manager()
+        await rm.acquire_background("conversion")
+        assert rm._non_metadata_active == 1 and rm.background_active == 1
+        await rm._condition.acquire()                                   # someone else holds the lock: the release has to wait for it...
+        task = asyncio.create_task(rm.release_background("conversion"))
+        await asyncio.sleep(0.05)
+        task.cancel()                                                    # ...and is cancelled while it waits
+        rm._condition.release()
+        try:
+            await task
+        except asyncio.CancelledError:
+            pass
+        assert rm._non_metadata_active == 0 and rm.background_active == 0 and rm._category_active.get("conversion", 0) == 0
+        await asyncio.sleep(0.05)                                        # and waiters are still told (no hang): a new acquire goes straight through
+        await asyncio.wait_for(rm.acquire_background("conversion"), 1)
+    asyncio.run(run())
+
+
+def test_leaked_slots_can_be_freed_and_waiters_go_through():
+    async def run():
+        rm = _manager()
+        rm.background_capacity = 8
+        rm.configure(mode="manual", limits={"conversion": 8})
+        for _ in range(3):
+            await asyncio.wait_for(rm.acquire_background("conversion"), 1)
+        assert rm._non_metadata_active == 3
+        assert await rm.release_leaked_slots() == 3
+        assert rm.background_active == 0 and rm._non_metadata_active == 0 and not rm._category_active
+        await asyncio.wait_for(rm.acquire_background("conversion"), 1)
+    asyncio.run(run())

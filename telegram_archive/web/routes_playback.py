@@ -1524,11 +1524,16 @@ def register_playback_routes(
             if resources is not None:
                 await resources.acquire_background("conversion")
                 acquired = True
-            proc = await asyncio.create_subprocess_exec(
-                *cmd, stdin=asyncio.subprocess.DEVNULL,
-                stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
-                creationflags=media_tools._NO_WINDOW,
-            )
+            try:
+                proc = await asyncio.create_subprocess_exec(
+                    *cmd, stdin=asyncio.subprocess.DEVNULL,
+                    stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
+                    creationflags=media_tools._NO_WINDOW,
+                )
+            except BaseException:
+                if acquired:
+                    await asyncio.shield(resources.release_background("conversion"))      # (the process never started: the slot must not stay taken)
+                raise
             try:
                 stdout, stderr = await proc.communicate()
             except asyncio.CancelledError:
@@ -1545,7 +1550,7 @@ def register_playback_routes(
                 raise
             finally:
                 if acquired:
-                    await resources.release_background("conversion")
+                    await asyncio.shield(resources.release_background("conversion"))
             if proc.returncode != 0 or not partial.exists() or partial.stat().st_size <= 1024:
                 err = stderr.decode("utf-8", "ignore")[-800:] if stderr else ""
                 raise RuntimeError(err or f"ffmpeg exited with {proc.returncode}")
