@@ -2683,10 +2683,10 @@ class Database:
                     return value
             return default
 
-        with self.lock:
-            row = self.conn.execute(
-                "SELECT value FROM settings WHERE key=?", (key,)
-            ).fetchone()
+        # A setting is read by almost every request, on the web server's own thread: the read connection (the database is in WAL mode, so a reader never
+        # waits for a writer) keeps those reads from queuing behind whatever holds the one write lock.
+        with self.reading() as rconn:
+            row = rconn.execute("SELECT value FROM settings WHERE key=?", (key,)).fetchone()
         if not row:
             if key in self._PERSISTENT_METADATA_KEYS:
                 self._load_persistent_metadata_keys()
