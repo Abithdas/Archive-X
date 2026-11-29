@@ -16,7 +16,7 @@ class FakePointerEvent extends MouseEvent {   // jsdom has no PointerEvent
   constructor(type: string, init: MouseEventInit & { pointerType?: string } = {}) { super(type, init); this.pointerType = init.pointerType ?? 'mouse' }
 }
 beforeEach(() => { vi.stubGlobal('PointerEvent', FakePointerEvent); vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('hover: hover'), addEventListener() {}, removeEventListener() {} })) })
-afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals() })
+afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
 
 const rect = (l: number, t: number, r: number, b: number) => ({ left: l, top: t, right: r, bottom: b, width: r - l, height: b - t, x: l, y: t, toJSON() {} }) as DOMRect
 const at = (x: number, y: number) => fireEvent(document, Object.assign(new MouseEvent('pointermove', { clientX: x, clientY: y, bubbles: true }), { pointerType: 'mouse' }))
@@ -40,6 +40,24 @@ describe('a row card preview', () => {
     at(900, 800)                                                                         // far away
     act(() => { vi.advanceTimersByTime(500) })                                            // the pause, then the short fade out
     expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
+  it('opens over a card that is still gliding back from a neighbour\'s preview, once it has settled under the pointer', async () => {
+    withRouter(<Row />)
+    const card = await screen.findByRole('button', { name: 'Details of The Matrix' })
+    const wrapper = card.parentElement as HTMLElement
+    vi.stubGlobal('DOMMatrix', class { m41: number; constructor(t: string) { this.m41 = Number(/matrix\(1, 0, 0, 1, (-?\d+)/.exec(t)?.[1] ?? 0) } })   // (jsdom has none)
+    let shift = -260                                                                      // pushed 260px left by the neighbour's preview
+    vi.spyOn(card, 'getBoundingClientRect').mockImplementation(() => rect(100 + shift, 100, 270 + shift, 350))
+    const real = window.getComputedStyle.bind(window)
+    vi.spyOn(window, 'getComputedStyle').mockImplementation(((el: Element, pseudo?: string | null) => (el === wrapper ? new Proxy(real(el, pseudo), { get: (t, k) => (k === 'transform' ? `matrix(1, 0, 0, 1, ${shift}, 0)` : typeof t[k as keyof CSSStyleDeclaration] === 'function' ? (t[k as keyof CSSStyleDeclaration] as () => unknown).bind(t) : t[k as keyof CSSStyleDeclaration]) }) : real(el, pseudo))) as typeof getComputedStyle)
+    vi.useFakeTimers()
+    at(150, 200); fireEvent.pointerEnter(card, { pointerType: 'mouse' })
+    act(() => { vi.advanceTimersByTime(500) })
+    expect(screen.queryByRole('dialog')).toBeNull()                                      // still displaced: waits instead of giving up
+    shift = 0                                                                             // it has glided back under the pointer
+    act(() => { vi.advanceTimersByTime(500) })
+    expect(screen.getByRole('dialog', { name: 'Preview of The Matrix' })).toBeInTheDocument()
   })
 
   it('stays while the pointer is on the preview itself', async () => {

@@ -80,7 +80,10 @@ export function useRowPreview(): { hover: (item: Previewable) => (el: HTMLElemen
   // The pointer is "on it" while it is inside the card or the preview (by position: the browser's own leave events misfire when a card moves under the pointer as it grows).
   const inside = useCallback((x: number, y: number) => {
     const within = (r: DOMRect | undefined) => Boolean(r) && x >= r!.left - 4 && x <= r!.right + 4 && y >= r!.top - 4 && y <= r!.bottom + 4
-    return within(card.current?.getBoundingClientRect()) || within(document.querySelector('[data-row-preview]')?.getBoundingClientRect())
+    const c = card.current?.getBoundingClientRect()
+    const dx = displacedBy(card.current?.parentElement ?? null)   // a card pushed aside by a neighbour's preview counts where it rests too, so moving back onto it (it glides back under the pointer) is still "on it"
+    const resting = c && dx ? new DOMRect(c.left - dx * zoomOf(card.current as HTMLElement), c.top, c.width, c.height) : undefined
+    return within(c) || within(resting) || within(document.querySelector('[data-row-preview]')?.getBoundingClientRect())
   }, [])
   const hover = useCallback((item: Previewable) => (el: HTMLElement) => {
     if (typeof window.matchMedia === 'function' && !window.matchMedia('(hover: hover)').matches) return   // touch: the card simply opens
@@ -90,6 +93,7 @@ export function useRowPreview(): { hover: (item: Previewable) => (el: HTMLElemen
     const tryOpen = (tries: number) => {
       if (!el.isConnected) return
       if (Date.now() - scrolledAt.current < 250 && tries < 25) { open.current = setTimeout(() => tryOpen(tries + 1), 120); return }   // still scrolling (an arrow was pressed): wait for it to settle
+      if (Math.abs(displacedBy(el.parentElement)) > 1 && tries < 25) { open.current = setTimeout(() => tryOpen(tries + 1), 120); return }   // the card is still gliding back from a preview that pushed it aside: it may reach the pointer in a moment
       const row = el.parentElement?.parentElement
       if (nearArrow(row, pointerX.current) || !inside(pointerX.current, pointerY.current)) return   // by an arrow, or the pointer has since left this card
       rowAt.current = { row, left: row?.scrollLeft ?? 0, at: Date.now() }
