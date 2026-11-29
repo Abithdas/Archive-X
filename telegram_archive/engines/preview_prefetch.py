@@ -730,6 +730,9 @@ def backfill_existing_local_preview_assets_sync(db) -> dict:
 # Pending rows and metadata hydration.
 # ==============================================================================
 
+PENDING_PAGE_ROWS = 500   # videos read per lock hold
+
+
 def _pending_rows(db, limit: int = 0, channels: list[int] | None = None, scope: str = "missing", message_ids: list[int] | None = None, targeted: bool = False, allow_failed_retry: bool = False, operator_channel_scan: bool = False, progress=None):
     """Select media rows that need snapshot work for the given scope."""
     scope = scope if scope in {"missing", "all"} else "missing"
@@ -781,7 +784,7 @@ def _pending_rows(db, limit: int = 0, channels: list[int] | None = None, scope: 
             "CREATE TABLE IF NOT EXISTS media_probe (source_channel TEXT NOT NULL,message_id INTEGER NOT NULL,"
             "info TEXT NOT NULL,updated_at TEXT NOT NULL,PRIMARY KEY(source_channel,message_id))"
         )
-    query = f"""SELECT m.source_channel, m.source_message_id, m.filename, m.title, m.duration, m.width, m.height,
+    query = f"""SELECT m.id AS _mid, m.source_channel, m.source_message_id, m.filename, m.title, m.duration, m.width, m.height,
                       m.size, m.codec, m.audio_codec, c.status AS cache_status, c.path, c.version, c.updated_at, c.frames_path, c.frame_count,
                       t.source AS thumbnail_source, mp.info AS probe_info
                FROM media m
@@ -791,16 +794,25 @@ def _pending_rows(db, limit: int = 0, channels: list[int] | None = None, scope: 
                  ON t.source_channel=m.source_channel AND t.video_message_id=m.source_message_id
                LEFT JOIN media_probe mp
                  ON mp.source_channel=CAST(m.source_channel AS TEXT) AND mp.message_id=CAST(m.source_message_id AS INTEGER)
-              WHERE {' AND '.join(clauses)}
-              ORDER BY m.id"""
+              WHERE {' AND '.join(clauses)} AND m.id>?
+              ORDER BY m.id LIMIT ?"""
     # For missing-only scans apply the limit only after local asset inspection;
     # a run of already-READY records must not hide a stale record farther down.
     local_filter = scope == "missing" and not targeted
-    if limit and not local_filter:
-        query += " LIMIT ?"
-        params.append(int(limit))
-    with db.lock:
-        rows = db.conn.execute(query, params).fetchall()
+    # The library is read a page at a time with the database lock let go in between: one hold of the lock for the whole join froze the app for 10-30 s
+    # on a large library (the event-loop watchdog log), and the metadata job was stopped by its watchdog as a result.
+    rows = []
+    last_id = 0
+    while True:
+        with db.lock:
+            page = db.conn.execute(query, [*params, last_id, PENDING_PAGE_ROWS]).fetchall()
+        if not page:
+            break
+        rows.extend(page)
+        last_id = int(page[-1]["_mid"])
+        if limit and not local_filter and len(rows) >= int(limit):
+            rows = rows[:int(limit)]
+            break
     if local_filter:
         pending = []
         reasons: list[str] = []

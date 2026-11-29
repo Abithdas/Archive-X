@@ -57,7 +57,7 @@ def _pending_assets(db, limit: int = MAX_ITEMS_PER_RUN):
         last = 0
         while remaining > 0:
             with db.lock:
-                rows = db.conn.execute(sql, (last, BATCH_ROWS)).fetchall()
+                rows = db.conn.execute(sql, (last, min(BATCH_ROWS, remaining + 8))).fetchall()   # (asking whether anything is pending needs one row, not two hundred)
             if not rows:
                 break
             for row in rows:
