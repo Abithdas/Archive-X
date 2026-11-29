@@ -173,6 +173,20 @@ class Database:
         self.ai_persistence = AIPersistence(self)
         # How long each step of opening takes, so a slow start can be traced to its step (printed by main.py, kept in the log).
         self.startup_steps: dict[str, float] = {}
+        # The statements of opening that took a second or more (what they were), for the same purpose: "schema 55 s" says a step was slow, this says which statement.
+        self.startup_slow_sql: list[dict] = []
+        trace = {"sql": "", "at": 0.0}
+
+        def _trace(statement: str) -> None:
+            now = time.monotonic()
+            if trace["sql"] and now - trace["at"] >= 1.0 and len(self.startup_slow_sql) < 12:
+                self.startup_slow_sql.append({"seconds": round(now - trace["at"], 1), "sql": " ".join(trace["sql"].split())[:240]})
+            trace["sql"], trace["at"] = statement or "", now
+        try:
+            self.conn.set_trace_callback(_trace)
+        except Exception:
+            _swallowed_note("database.Database.__init__")
+
         def step(name, fn):
             t0 = time.monotonic()
             fn()
@@ -189,6 +203,11 @@ class Database:
             with self.lock:
                 placeholders.install(self.conn)
         step("placeholders", _placeholders)
+        try:
+            _trace("")                                # closes the last statement being timed
+            self.conn.set_trace_callback(None)        # (tracing every statement for the life of the application would cost)
+        except Exception:
+            _swallowed_note("database.Database.__init__")
 
     def _create_v6_indexes(self):
         """Additive indexes for high-frequency V6 reads."""

@@ -64,9 +64,12 @@ async def _prefetch_messages(ctx, client, rows) -> dict:
     chunk and workers fall back to the old one-at-a-time lookup. Returned
     messages are matched by their actual message IDs, never by list position.
     """
+    from .local_scanner import is_local_channel
     by_channel: dict[int, list[int]] = {}
     for row in rows:
         try:
+            if is_local_channel(row["source_channel"]):
+                continue                        # a video in a folder on this PC is not a Telegram message
             by_channel.setdefault(int(row["source_channel"]), []).append(int(row["source_message_id"]))
         except Exception:
             _swallowed_note("metadata_sync._prefetch_messages")
@@ -356,35 +359,42 @@ async def run(ctx):
                       event="metadata.item_started", details={"filename": row["filename"],
                       "media_id": int(row["id"]), "channel_id": channel_id, "message_id": message_id})
             try:
-                key = (channel_id, message_id)
-                if prefetched is not None and key in prefetched:
-                    message = prefetched[key]
-                    _activity(ctx, f"Reused prefetched Telegram message details for {row['filename']}",
-                              operation="Metadata matching · reuse message lookup", current_item=row["filename"],
-                              event="metadata.message_reused", details={"channel_id": channel_id, "message_id": message_id})
+                from .local_scanner import is_local_channel
+                if is_local_channel(channel_id):
+                    # A video in a folder on this PC has no Telegram message to ask for (asking raised "IndexError" for every one of them): it is matched from its file name
+                    # and the file hash already stored for it.
+                    filename = str(row["filename"] or f"local_{message_id}.mp4")
+                    oshash = (str(row["oshash"] or "").strip() or None) if "oshash" in row.keys() else None
                 else:
-                    _activity(ctx, f"Fetching Telegram message metadata for {row['filename']}",
-                              operation="Metadata matching · fetch Telegram message", current_item=row["filename"],
-                              event="metadata.message_lookup_started", details={"channel_id": channel_id, "message_id": message_id})
-                    message = await ctx.cancellable(lambda: client.get_messages(channel_id, ids=message_id), timeout=MESSAGE_TIMEOUT_SECONDS, activity=True)
-                if message:
-                    _activity(ctx, f"Telegram message details resolved for {row['filename']}",
-                              operation="Metadata matching · source message ready", current_item=row["filename"],
-                              event="metadata.message_lookup_completed", details={"channel_id": channel_id, "message_id": message_id,
-                              "has_file": bool(getattr(message, "file", None))})
-                if not message or not getattr(message, "file", None):
-                    stats["failed"] += 1
-                    return
-                filename = getattr(message.file, "name", None) or row["filename"] or f"telegram_{message_id}.mp4"
+                    key = (channel_id, message_id)
+                    if prefetched is not None and key in prefetched:
+                        message = prefetched[key]
+                        _activity(ctx, f"Reused prefetched Telegram message details for {row['filename']}",
+                                  operation="Metadata matching · reuse message lookup", current_item=row["filename"],
+                                  event="metadata.message_reused", details={"channel_id": channel_id, "message_id": message_id})
+                    else:
+                        _activity(ctx, f"Fetching Telegram message metadata for {row['filename']}",
+                                  operation="Metadata matching · fetch Telegram message", current_item=row["filename"],
+                                  event="metadata.message_lookup_started", details={"channel_id": channel_id, "message_id": message_id})
+                        message = await ctx.cancellable(lambda: client.get_messages(channel_id, ids=message_id), timeout=MESSAGE_TIMEOUT_SECONDS, activity=True)
+                    if message:
+                        _activity(ctx, f"Telegram message details resolved for {row['filename']}",
+                                  operation="Metadata matching · source message ready", current_item=row["filename"],
+                                  event="metadata.message_lookup_completed", details={"channel_id": channel_id, "message_id": message_id,
+                                  "has_file": bool(getattr(message, "file", None))})
+                    if not message or not getattr(message, "file", None):
+                        stats["failed"] += 1
+                        return
+                    filename = getattr(message.file, "name", None) or row["filename"] or f"telegram_{message_id}.mp4"
 
-                # Hash the original Telegram file before provider matching even
-                # when a local filename reference exists. If no provider has an
-                # exact hash result, identify_video continues with filename clues
-                # and then falls back to the saved local reference.
-                if int(row["id"]) in fingerprints:
-                    oshash = fingerprints.pop(int(row["id"]))        # already read together with the rest of its batch
-                else:
-                    oshash = await fingerprint_of(row, message, filename, channel_id, message_id)
+                    # Hash the original Telegram file before provider matching even
+                    # when a local filename reference exists. If no provider has an
+                    # exact hash result, identify_video continues with filename clues
+                    # and then falls back to the saved local reference.
+                    if int(row["id"]) in fingerprints:
+                        oshash = fingerprints.pop(int(row["id"]))        # already read together with the rest of its batch
+                    else:
+                        oshash = await fingerprint_of(row, message, filename, channel_id, message_id)
 
                 _activity(ctx, f"Identifying scene metadata for {filename}",
                           operation="Metadata matching · match title and entities", current_item=filename,

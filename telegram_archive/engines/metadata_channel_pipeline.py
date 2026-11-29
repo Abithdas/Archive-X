@@ -1055,8 +1055,8 @@ def _local_inventory(ctx, channel_id: str, limit: int, *, pending_only: bool = F
         # The catalogue rows of the channel, newest first, are read in one short hold of the database lock. Which of them are already published is then asked
         # for a few hundred at a time with the lock let go in between: asking for all of them in one statement (NOT EXISTS over the published view) held
         # the lock for 30 to 130 s on a large library, the app's event loop stood still with it, and the watchdog stopped the job ("heartbeat_lag").
-        with ctx.db.lock:
-            candidates = ctx.db.conn.execute(
+        with ctx.db.reading() as rconn:     # (the read connection: a reader never holds the one write lock that the page and the watchdog wait for)
+            candidates = rconn.execute(
                 "SELECT m.id,m.source_channel,m.source_message_id,m.filename,m.title FROM media m "
                 "WHERE m.source_channel=? AND COALESCE(m.status,'')<>'SOURCE_DELETED' AND COALESCE(m.source_message_id,0)>0 "
                 "AND (CAST(m.source_channel AS TEXT) GLOB '-[0-9]*' OR (CAST(m.source_channel AS TEXT)<>'' AND CAST(m.source_channel AS TEXT) NOT GLOB '*[^0-9]*')) "
@@ -1067,8 +1067,8 @@ def _local_inventory(ctx, channel_id: str, limit: int, *, pending_only: bool = F
         for start in range(0, len(candidates), 300):
             chunk = candidates[start:start + 300]
             marks = ",".join("?" * len(chunk))
-            with ctx.db.lock:
-                done = {int(r[0]) for r in ctx.db.conn.execute(f"SELECT pm.id FROM archive_x_published_media pm WHERE pm.id IN ({marks})", [int(r["id"]) for r in chunk])}
+            with ctx.db.reading() as rconn:     # each chunk asks the published view, which takes about 3 s per 300 videos here: it must not hold the write lock (it froze the app's event loop and the watchdog stopped the job)
+                done = {int(r[0]) for r in rconn.execute(f"SELECT pm.id FROM archive_x_published_media pm WHERE pm.id IN ({marks})", [int(r["id"]) for r in chunk])}
             pending_rows.extend(r for r in chunk if int(r["id"]) not in done)
             if limit and len(pending_rows) >= limit:
                 pending_rows = pending_rows[:limit]
@@ -1087,8 +1087,8 @@ def _local_inventory(ctx, channel_id: str, limit: int, *, pending_only: bool = F
     if limit:
         sql += " LIMIT ?"
         params.append(limit)
-    with ctx.db.lock:
-        rows = ctx.db.conn.execute(sql, params).fetchall()
+    with ctx.db.reading() as rconn:
+        rows = rconn.execute(sql, params).fetchall()
     return [{
         "media_id": int(row["id"]),
         "channel_id": int(row["source_channel"]),

@@ -547,6 +547,8 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
                 db.log(f"Startup ready in {total:.1f}s ({detail})", "INFO" if total < 20 else "WARN",
                        event="startup.timing",
                        details={"total_seconds": round(total, 2), **{n: round(v, 2) for n, v in phases}, "database_steps": steps})
+                for slow in list(getattr(db, "startup_slow_sql", []) or []):
+                    db.log(f"Slow statement while opening the database ({slow['seconds']} s): {slow['sql']}", "WARN", event="startup.slow_sql", details=slow)
         except Exception:
             _swallowed_note("app.create_app.lifespan")
             pass

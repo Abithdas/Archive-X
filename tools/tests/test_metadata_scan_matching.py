@@ -371,3 +371,19 @@ def test_no_batched_lookup_without_a_stashdb_key(monkeypatch):
     finally:
         for k, v in old.items():
             db.set_setting(k, v if v is not None else "")
+
+
+def test_a_video_in_a_folder_on_this_pc_is_matched_by_its_file_name_without_asking_telegram(keyed, monkeypatch):
+    """Asking Telegram about a folder video's made-up channel id failed (IndexError) for every one of them."""
+    from telegram_archive.engines import local_scanner
+    ch = local_scanner.channel_id(7)
+    with keyed.lock:
+        for i in (1, 2):
+            keyed.conn.execute("INSERT INTO media(source_channel,source_message_id,filename,title,status) VALUES(?,?,?,?,'SCANNED')", (ch, i, f"local scene {i}.mp4", f"local scene {i}.mp4"))
+        keyed.conn.commit()
+    ident = Identify()
+    wire(monkeypatch, ident)
+    tg = Telegram()
+    go(ctx_for(keyed, ch, tg))
+    assert tg.asked == []                                                  # Telegram was not asked about them at all
+    assert sorted({c["id"] for c in ident.calls}) == [1, 2] and {c["filename"] for c in ident.calls} == {"local scene 1.mp4", "local scene 2.mp4"}
