@@ -62,6 +62,22 @@ describe('a row card preview', () => {
     await run(150)     // where the card will rest
   })
 
+  it('closes by itself when the card glides away from a pointer that has not moved (nothing else says the pointer has left)', async () => {
+    withRouter(<Row />)
+    const card = await screen.findByRole('button', { name: 'Details of The Matrix' })
+    let at0 = 0
+    vi.spyOn(card, 'getBoundingClientRect').mockImplementation(() => rect(100 + at0, 100, 270 + at0, 350))
+    vi.useFakeTimers()
+    at(150, 200); fireEvent.pointerEnter(card, { pointerType: 'mouse' })
+    act(() => { vi.advanceTimersByTime(500) })
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+    vi.spyOn(document, 'querySelector').mockImplementation(() => ({ getBoundingClientRect: () => rect(900, 100, 1100, 300) }) as unknown as Element)   // (the panel is elsewhere too)
+    at0 = -700                                                                                     // the card glided away, the pointer did not move: no event follows
+    act(() => { vi.advanceTimersByTime(900) })
+    vi.restoreAllMocks()
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
   it('folds back into the poster\'s shape when it closes, with the poster covering the wide picture, never fading out as a wide card over the tall one', async () => {
     withRouter(<Row />)
     const card = await screen.findByRole('button', { name: 'Details of The Matrix' })

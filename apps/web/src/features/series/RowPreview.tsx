@@ -117,6 +117,15 @@ export function useRowPreview(): { hover: (item: Previewable) => (el: HTMLElemen
     window.addEventListener('resize', away)
     return () => { document.removeEventListener('pointermove', move); window.removeEventListener('scroll', away, true); window.removeEventListener('resize', away); clearTimeout(open.current); clearTimeout(close.current); clearTimeout(gone.current); clearTimeout(fadeEnd.current) }
   }, [hide, inside, end])
+  // A preview whose pointer is no longer on it (nor on its card) goes away even if the pointer does not move again: opening it makes the cards glide, and a pointer that was on a
+  // card pushed aside (by the preview before) is left outside the new panel when the card glides back, with no further move to say so. (Found in a real browser: the panel
+  // stayed for ever after the pointer left sideways.)
+  const watching = Boolean(shown && !shown.closing)
+  useEffect(() => {
+    if (!watching) return
+    const timer = window.setInterval(() => { if (card.current && !inside(pointerX.current, pointerY.current)) hide() }, 250)
+    return () => window.clearInterval(timer)
+  }, [watching, inside, hide])
   current.current = shown
   showing.current = Boolean(shown && !shown.closing)
   if (showing.current) lastOpen.current = Date.now()
