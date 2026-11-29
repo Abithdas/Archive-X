@@ -230,30 +230,54 @@ def _rekey_asset_registry_ids(conn, raw: str, marked: str, stats: dict) -> None:
             stats["asset_registry_rekeyed"] = stats.get("asset_registry_rekeyed", 0) + 1
 
 
+_PATH_SLICE_ROWS = 20_000
+
+
 def _rewrite_cache_paths(db, raw: str, marked: str, stats: dict) -> None:
     """Update stored paths after channel-keyed cache folders are merged.
 
-    Done by SQLite itself on the rows that carry the old folder name: reading every path of two large tables into Python while holding the
-    database lock kept the whole app waiting for tens of seconds (a log showed 25 s) on every channel transfer.
+    SQLite does the rewriting, on the rows that carry the old folder name, in slices of rows with the lock let go between them: one pass over two large
+    tables under a single hold kept the whole app waiting (a log showed 22 s, on every channel transfer, and the watchdog then stopped the job).
+    Once a channel is done it is remembered, so later transfers do not scan again.
     """
+    import time as _time
+    done_key = f"cache_paths_rewritten_v1_{raw}_{marked}"
+    try:
+        if str(db.setting(done_key) or "") == "1":
+            return
+    except Exception:
+        pass
     patterns = [(f"/{raw}/", f"/{marked}/"), (f"\\{raw}\\", f"\\{marked}\\")]
-    with db.lock:
-        conn = db.conn
-        for table in ("timeline_preview_cache", "asset_registry"):
+    params = [part for pair in patterns for part in pair]
+    like = [f"%{old_part}%" for old_part, _new in patterns]
+    for table in ("timeline_preview_cache", "asset_registry"):
+        with db.lock:
+            conn = db.conn
             if not _table_exists(conn, table):
                 continue
-            columns = _columns(conn, table)
-            for column in [c for c in ("path", "frames_path") if c in columns]:
-                expression = f'"{column}"'
-                for old_part, new_part in patterns:
-                    expression = f"REPLACE({expression}, ?, ?)"
-                params = [part for pair in patterns for part in pair]
-                where = " OR ".join(f'"{column}" LIKE ?' for _ in patterns)
-                like = [f"%{old_part}%" for old_part, _new in patterns]
-                cursor = conn.execute(f'UPDATE "{table}" SET "{column}"={expression} WHERE {where}', [*params, *like])
+            columns = [c for c in ("path", "frames_path") if c in _columns(conn, table)]
+            top = int(conn.execute(f'SELECT COALESCE(MAX(rowid),0) FROM "{table}"').fetchone()[0] or 0)
+        for column in columns:
+            expression = f'"{column}"'
+            for _pair in patterns:
+                expression = f"REPLACE({expression}, ?, ?)"
+            where = " OR ".join(f'"{column}" LIKE ?' for _ in patterns)
+            low = 0
+            while low < top:
+                high = low + _PATH_SLICE_ROWS
+                with db.lock:
+                    cursor = db.conn.execute(
+                        f'UPDATE "{table}" SET "{column}"={expression} WHERE rowid>? AND rowid<=? AND ({where})',
+                        [*params, low, high, *like])
+                    db.conn.commit()
                 if cursor.rowcount and cursor.rowcount > 0:
                     stats["cache_paths_rekeyed"] = stats.get("cache_paths_rekeyed", 0) + cursor.rowcount
-        conn.commit()
+                low = high
+                _time.sleep(0.01)      # the app's own work gets the lock between two slices
+    try:
+        db.set_setting(done_key, "1")
+    except Exception:
+        pass
 
 
 def _rekey_pair_table(conn, table: str, channel_col: str, message_col: str, raw: str, marked: str,

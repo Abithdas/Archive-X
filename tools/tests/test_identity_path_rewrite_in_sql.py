@@ -21,3 +21,19 @@ def test_only_old_folder_paths_are_rewritten(tmp_path):
     assert rows[2] == (None, "/x/999/b.jpg")
     assert rows[3] == (None, "/x/1234/b.jpg")
     assert stats["cache_paths_rekeyed"] == 2
+
+
+def test_done_once_and_remembered(tmp_path):
+    db = Database(tmp_path / "t.db")
+    with db.lock:
+        db.conn.execute("INSERT INTO timeline_preview_cache (source_channel, video_message_id, path, status, updated_at) VALUES ('c',1,'/x/123/b.jpg','ready','now')")
+        db.conn.commit()
+    _rewrite_cache_paths(db, "123", "-100123", {})
+    with db.lock:
+        db.conn.execute("UPDATE timeline_preview_cache SET path='/x/123/again.jpg'")
+        db.conn.commit()
+    stats: dict = {}
+    _rewrite_cache_paths(db, "123", "-100123", stats)           # already done for this channel: no second scan
+    with db.lock:
+        assert db.conn.execute("SELECT path FROM timeline_preview_cache").fetchone()[0] == "/x/123/again.jpg"
+    assert not stats
