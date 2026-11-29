@@ -20,6 +20,7 @@ import asyncio
 import hashlib
 import json
 import shutil
+import threading
 import urllib.request
 from collections import defaultdict
 from pathlib import Path
@@ -162,6 +163,11 @@ def embed_aligned(recognizer, aligned):
     return mean / n if n and np.isfinite(n) else first
 
 
+# The face detector and recognizer are OpenCV objects with state of their own (`setInputSize` is set before every `detect`). Metadata scans run several videos at once in
+# threads and share these objects: two threads inside them corrupted the heap (Windows "access violation" / 0xc0000374) and closed the whole application. One thread at a time.
+MODEL_LOCK = threading.Lock()
+
+
 def _extract_faces(image_path: str, crop_dir_path: str, detector, recognizer) -> list[dict[str, Any]]:
     """Return image-derived embeddings and aligned face crops from one image."""
     import cv2
@@ -188,9 +194,10 @@ def _extract_faces(image_path: str, crop_dir_path: str, detector, recognizer) ->
         image = np.asarray(rgb)
     bgr = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
     height, width = bgr.shape[:2]
-    detector.setInputSize((int(width), int(height)))
     try:
-        _ok, detected = detector.detect(bgr)
+        with MODEL_LOCK:
+            detector.setInputSize((int(width), int(height)))
+            _ok, detected = detector.detect(bgr)
     except Exception as exc:
         raise RuntimeError(f"Face detector failed: {type(exc).__name__}") from exc
     if detected is None or len(detected) == 0:
@@ -202,8 +209,9 @@ def _extract_faces(image_path: str, crop_dir_path: str, detector, recognizer) ->
         try:
             if min(float(face[2]), float(face[3])) < MIN_FACE_PIXELS:
                 continue            # a face this small has too few pixels to tell people apart: it only adds noise to the groups
-            aligned = recognizer.alignCrop(bgr, face)
-            feature = embed_aligned(recognizer, aligned)
+            with MODEL_LOCK:
+                aligned = recognizer.alignCrop(bgr, face)
+                feature = embed_aligned(recognizer, aligned)
             if feature is None:
                 continue
             crop_path = crop_dir / f"{source_path.stem}_{face_index}.jpg"

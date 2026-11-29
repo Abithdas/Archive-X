@@ -196,8 +196,10 @@ def largest_face(image, detector):
     import cv2
     import numpy as np
     bgr = cv2.cvtColor(np.asarray(image), cv2.COLOR_RGB2BGR)
-    detector.setInputSize((bgr.shape[1], bgr.shape[0]))
-    _ok, found = detector.detect(bgr)
+    from .photo_face_clustering import MODEL_LOCK      # one thread at a time inside the detector (see there)
+    with MODEL_LOCK:
+        detector.setInputSize((bgr.shape[1], bgr.shape[0]))
+        _ok, found = detector.detect(bgr)
     if found is None or not len(found):
         return None
     best = max(found, key=lambda r: float(r[2]) * float(r[3]))
