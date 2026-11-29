@@ -244,10 +244,21 @@ class TransferGovernor:
             self.state.playback_active = self.state.playback_streams > 0
             self._playback_cond.notify_all()
 
+    def _playback_blocking(self) -> bool:
+        """Playback holds background traffic back, unless its stream has delivered nothing for a long while (a video whose data centre cannot be reached):
+        a stalled stream must not keep the snapshot, scan and metadata jobs waiting for as long as it hangs."""
+        if not (self.state.playback_active and self._playback_blocks_background):
+            return False
+        probe = getattr(self, "stall_probe", None)
+        try:
+            return not (probe is not None and probe())
+        except Exception:
+            return True
+
     def wait_for_playback_clear(self):
         """Block a non-playback Telegram operation until playback is idle."""
         with self._playback_cond:
-            while self.state.playback_active and self._playback_blocks_background:
+            while self._playback_blocking():
                 self._playback_cond.wait(timeout=0.25)
 
     async def wait_for_playback_clear_async(self):
@@ -396,7 +407,7 @@ class TransferGovernor:
                 limit = self._telegram_small_file_limit if kind == "small" else self._telegram_large_file_limit
                 active_dc = self._active_file_operations_by_dc.get(key, 0)
                 with self._playback_cond:
-                    playback_active = bool(self.state.playback_active and self._playback_blocks_background)
+                    playback_active = self._playback_blocking()
                 if active_dc < limit and (allow_during_playback or not playback_active):
                     self._active_file_operations_by_dc[key] = active_dc + 1
                     self._active_file_operations[kind] += 1
@@ -521,7 +532,7 @@ class TransferGovernor:
                 class_limit = max(1, self._telegram_global_range_limit - self._download_lane_reduction["range"])
                 playback_waiting = self._global_playback_waiters > 0
                 with self._playback_cond:
-                    playback_active = bool(self.state.playback_active and self._playback_blocks_background)
+                    playback_active = self._playback_blocking()
                 background_blocked = (not playback and not allow_during_playback
                                       and (playback_active or playback_waiting))
                 if (self._global_range_active < self._telegram_global_range_limit
@@ -1198,7 +1209,7 @@ class TransferGovernor:
             await self.wait_download_lane_async("fingerprint")
             await self._fingerprint_sem.acquire()
             with self._playback_cond:
-                playback_active = bool(self.state.playback_active and self._playback_blocks_background)
+                playback_active = self._playback_blocking()
             if playback_active:
                 self._fingerprint_sem.release()
                 await self.wait_for_playback_clear_async()

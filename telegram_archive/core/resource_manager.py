@@ -130,6 +130,7 @@ class InteractiveResourceManager:
         self._non_metadata_active = 0
         self.service_active = 0
         self._last_playback_activity = 0.0
+        self._last_stream_activity = 0.0       # the last time a playback stream was opened or delivered bytes (not a UI heartbeat)
         self._condition = asyncio.Condition()
         self.governor = governor
         self.control_mode = "automatic"
@@ -288,6 +289,9 @@ class InteractiveResourceManager:
             was_active = self.playback_active
             self.playback_streams += 1
             self._last_playback_activity = time.monotonic()
+            self._last_stream_activity = self._last_playback_activity
+            if self.governor is not None:
+                self.governor.stall_probe = self.playback_stalled
             if self.governor is not None and not was_active:
                 self.governor.playback_enter()
             self._condition.notify_all()
@@ -381,6 +385,15 @@ class InteractiveResourceManager:
 
     def note_playback_activity(self) -> None:
         self._last_playback_activity = time.monotonic()
+        self._last_stream_activity = self._last_playback_activity
+
+    STREAM_STALL_SECONDS = 45.0
+
+    def playback_stalled(self) -> bool:
+        """A playback stream is open but has delivered nothing for STREAM_STALL_SECONDS: it is hung (its data centre cannot be reached), so it stops holding the
+        background work back. The next byte it delivers (or the next stream) makes playback count again."""
+        return bool(self.playback_streams > 0 and self._last_stream_activity
+                    and time.monotonic() - self._last_stream_activity > self.STREAM_STALL_SECONDS)
 
 
     # ------------------------------------------------------------------
@@ -405,8 +418,11 @@ class InteractiveResourceManager:
             await asyncio.sleep(0)
             return
         async with self._condition:
-            while self.background_paused or (self.playback_streams > 0 and self.playback_blocks_category(category)):
-                await self._condition.wait()
+            while self.background_paused or (self.playback_streams > 0 and self.playback_blocks_category(category) and not self.playback_stalled()):
+                try:
+                    await asyncio.wait_for(self._condition.wait(), 5.0)       # woken by a change, or looks again in 5 s whether the stream has stalled
+                except asyncio.TimeoutError:
+                    pass
         await asyncio.sleep(0)
 
     async def wait_for_interactive_clear(self) -> None:
@@ -423,8 +439,11 @@ class InteractiveResourceManager:
         Other service callers retain the conservative playback wait by default.
         """
         async with self._condition:
-            while self.background_paused or (block_playback and self.playback_active):
-                await self._condition.wait()
+            while self.background_paused or (block_playback and self.playback_active and not self.playback_stalled()):
+                try:
+                    await asyncio.wait_for(self._condition.wait(), 5.0)
+                except asyncio.TimeoutError:
+                    pass
             self.service_active += 1
             self._condition.notify_all()
 
@@ -459,14 +478,17 @@ class InteractiveResourceManager:
                     class_capacity = self._reserved_class_capacity()
                     blocked = (
                         self.background_paused
-                        or (self.playback_blocks_category(category) and self.playback_active)
+                        or (self.playback_blocks_category(category) and self.playback_active and not self.playback_stalled())
                         or self.background_active >= self.background_capacity
                         or self._category_active.get(category, 0) >= self._configured_category_limit(category)
                         or class_active >= class_capacity
                     )
                     if not blocked:
                         break
-                    await self._condition.wait()
+                    try:
+                        await asyncio.wait_for(self._condition.wait(), 5.0)
+                    except asyncio.TimeoutError:
+                        pass
                 self.background_active += 1
                 self._category_active[category] = self._category_active.get(category, 0) + 1
                 if is_metadata:

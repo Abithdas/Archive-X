@@ -1354,13 +1354,24 @@ def register_playback_routes(
                "-i", _local_url(key[0], key[1], ttl=120), "-map", "0:v:0",
                "-frames:v", "2"]
         if encoder.startswith("h264_"):
-            cmd += ["-c:v", encoder, "-f", "null", "-"]
+            # the same settings the real conversion uses, pixel format included: without `-pix_fmt` a 10-bit picture (most HEVC releases) was refused by every
+            # hardware encoder here, so the probe rejected a GPU that the conversion itself would have used fine
+            try:
+                height = int(info.get("height") or 0)
+                fps = float(info.get("fps") or info.get("frame_rate") or 30.0)
+            except (TypeError, ValueError):
+                height, fps = 0, 30.0
+            cmd += [*media_tools._encoder_args(encoder, height, fps), "-f", "null", "-"]
         else:
             cmd += ["-f", "null", "-"]
         try:
-            rc, _out, _err = await media_tools._run(cmd, timeout=7, want_stdout=False)
+            rc, _out, err = await media_tools._run(cmd, timeout=12, want_stdout=False)
+            if rc != 0:
+                tail = (err or b"").decode("utf-8", "ignore").strip().splitlines()[-2:] if isinstance(err, (bytes, bytearray)) else str(err or "").strip().splitlines()[-2:]
+                db.log(f"Compatibility probe {key[0]}/{key[1]} decoder={decoder or 'software'} encoder={encoder} failed (exit {rc}): {' | '.join(tail)[:300]}", "INFO")
             return rc == 0
-        except Exception:
+        except Exception as exc:
+            db.log(f"Compatibility probe {key[0]}/{key[1]} decoder={decoder or 'software'} encoder={encoder} errored: {type(exc).__name__}: {exc}", "INFO")
             return False
 
     async def _select_compat_profile(key: tuple[int, int], info: dict) -> dict:

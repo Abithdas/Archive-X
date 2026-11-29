@@ -456,7 +456,7 @@ def ensure_unknown_performer_local_profile(db) -> bool:
         return True
 
 
-def link_unmapped_to_unknown(db, *, batch: int = 2000) -> int:
+def link_unmapped_to_unknown(db, *, batch: int = 500, pause: float = 0.05) -> int:
     """Every adult-library video that has no performer, or no studio, at all is linked to the protected Unknown Performer / Unknown Studio, so it is listed there
     (and found by the Unknown filter) instead of being in no list. A video the library has not been scanned for yet is covered too: a later match replaces these
     links. Movies and shows (SFW folders) are left alone: the Unknown records are the adult library's. Works in short batches so the database is never held for long."""
@@ -488,6 +488,7 @@ def link_unmapped_to_unknown(db, *, batch: int = 2000) -> int:
                 db.conn.executemany(insert, [(i, owner) for i in ids])
                 db.conn.commit()
             total += len(ids)
+            time.sleep(pause)      # the lock is not handed out in turn: without a pause this loop takes it straight back and the page's own requests wait for the whole run
     return total
 
 
@@ -517,6 +518,7 @@ def link_known_for_unmapped(db, *, per_run: int = 2000, chunk: int = 500) -> int
     for start in range(0, len(ids), chunk):
         stats = link_known_entities_from_filenames(db, ids[start:start + chunk])
         added += int(stats.get("performer_links_added", 0)) + int(stats.get("studio_links_added", 0))
+        time.sleep(0.05)       # let the page's own requests take the database lock between chunks
     return added
 
 
