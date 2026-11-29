@@ -11,7 +11,11 @@ RELEASE = "Rl.Tkn.2024.1080p.WEBRip.x264-GRP.mkv"
 
 
 @pytest.fixture()
-def client(tmp_path):
+def client(tmp_path, monkeypatch):
+    from telegram_archive.engines import screen_identify as sid
+    def down(*a, **k):
+        raise OSError("no network in this test")     # the catalogue is not asked for real: a card with no wide art falls back to the saved poster
+    monkeypatch.setattr(sid, "http_fetch", down)
     db = Database(tmp_path / "archive.db")
     ensure_web_credentials(db)
     c = TestClient(create_app(db=db), base_url="https://testserver", client=("127.0.0.1", 50000))

@@ -19,6 +19,7 @@ import { CaptionOverlay } from './CaptionOverlay'
 import { createFrameKeeper } from './frameKeeper'
 import { HevcNotice } from './HevcNotice'
 import { releasePlayback } from './release'
+import { freshStall, nextStall } from './stallLogic'
 import { enterFullscreen, leaveFullscreen, markGoingBack, useFullscreen } from './fullscreen'
 import { loadStyle, saveStyle } from './captionStyle'
 import { useAltAudio, useTracks, type AddonRef, type MediaRef } from './useTracks'
@@ -28,10 +29,18 @@ export const nextRate = (r: number) => RATES[(RATES.findIndex((x) => x === r) + 
 const FULL_BOX: React.CSSProperties = { position: 'fixed', inset: 0, width: '100%', height: '100%', maxWidth: 'none', maxHeight: 'none', margin: 0, padding: 0, border: 0, overflow: 'hidden' }
 /** How to ask this PC for a converted version of the video: `url(t)` starts it at second `t`; `info` answers its length (`{ duration }`) when the page does not know it. */
 export interface Convert { url: (t: number, hevc?: boolean) => string; info?: string }
-/** Whether this web view decodes HEVC itself (Windows' own decoder, on the GPU): then a conversion keeps the video as it is and changes only the sound. */
 /** Said when the video's Telegram data centre cannot be connected to from this network. */
 const BLOCKED_DC = (dc: number) => `This video is stored on Telegram data centre ${dc}, which this network cannot reach. Try a VPN or proxy, or another network.`
 
+const HEVC_BAD_KEY = 'ax.hevc_copy_bad'
+const HEVC_BAD_DAYS = 7
+/** An earlier video showed that this window claims to decode HEVC and then shows no picture: later videos are converted at once instead of trying the copy first (and flickering). Forgotten after a week, in case a decoder was installed since. */
+const hevcCopyKnownBad = (): boolean => {
+  try { return Date.now() - Number(localStorage.getItem(HEVC_BAD_KEY) || 0) < HEVC_BAD_DAYS * 86_400_000 } catch { return false }
+}
+const noteHevcCopyBad = () => { try { localStorage.setItem(HEVC_BAD_KEY, String(Date.now())) } catch { /* private window: this video only */ } }
+
+/** Whether this web view decodes HEVC itself (Windows' own decoder, on the GPU): then a conversion keeps the video as it is and changes only the sound. */
 export const canDecodeHevc = (): boolean => {
   try { return typeof document !== 'undefined' && document.createElement('video').canPlayType('video/mp4; codecs="hvc1.1.6.L120.90"') !== '' } catch { return false }
 }
@@ -79,7 +88,8 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
   const [convDur, setConvDur] = useState(0)
   const base = conv?.base ?? 0
   const now = () => base + (video.current?.currentTime ?? 0)
-  const [hevcBad, setHevcBad] = useState(false)   // the copied HEVC picture did not show: the video is converted after all
+  const [hevcBad, setHevcBad] = useState(hevcCopyKnownBad)   // the copied HEVC picture did not show: the video is converted after all
+  const rememberHevcBad = () => { noteHevcCopyBad(); setHevcBad(true) }
   // A converted copy kept on this PC (made in the background while the live conversion plays, when the graphics card can do both) takes over once it is ready: it seeks instantly.
   const [cachedSrc, setCachedSrc] = useState(false)
   const activeSrc = cachedSrc && mediaCid ? `/stream-cached/${encodeURIComponent(mediaCid)}/${mediaMid}` : conv && convert ? convert.url(conv.base, canDecodeHevc() && !hevcBad) : src
@@ -104,7 +114,6 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
       .then((r) => { if (!dead && (r.status === 'running' || r.status === 'ready')) poll() }).catch(() => undefined)
     return () => { dead = true; clearTimeout(timer) }
   }, [converting, cachedSrc, mediaCid, mediaMid]) // eslint-disable-line react-hooks/exhaustive-deps -- asked once when a conversion starts
-  useEffect(() => { setHevcBad(false) }, [src])
   useEffect(() => { setConv(null); setConvDur(0) }, [src])
   // A video that has not started (or has failed) after a while: ask whether its Telegram data centre is simply out of reach, and say so instead of only spinning.
   useEffect(() => {
@@ -127,7 +136,7 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
   const fail = () => {
     if (cachedSrc) { setCachedSrc(false); keepPlaying.current = true; setConv({ base: Math.max(0, now()) }); setLoading(true); return }   // the kept copy would not play: the live conversion again
     if (convert && !conv) { keepPlaying.current = !(video.current?.paused ?? true) || autoPlay; setConv({ base: Math.max(0, now() || pendingStart.current || startAt || 0) }); setLoading(true); return }
-    if (convert && conv && canDecodeHevc() && !hevcBad) { keepPlaying.current = true; setHevcBad(true); setConv({ base: now() }); setLoading(true); return }   // the HEVC-copy stream failed: once more, converting the video too
+    if (convert && conv && canDecodeHevc() && !hevcBad) { keepPlaying.current = true; rememberHevcBad(); setConv({ base: now() }); setLoading(true); return }   // the HEVC-copy stream failed: once more, converting the video too
     setFailed(true); setLoading(false)
   }
   const silentChecked = useRef(false)
@@ -147,7 +156,7 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
     const c = v as HTMLVideoElement & { webkitVideoDecodedByteCount?: number }
     if (c.webkitVideoDecodedByteCount !== 0) return   // a picture is being decoded (or this browser does not tell)
     blackChecked.current = true
-    if (conv) { if (convert && canDecodeHevc() && !hevcBad) { keepPlaying.current = true; setHevcBad(true); setConv({ base: now() }); setLoading(true) } return }   // a copied HEVC picture that does not show: convert the video too
+    if (conv) { if (convert && canDecodeHevc() && !hevcBad) { keepPlaying.current = true; rememberHevcBad(); setConv({ base: now() }); setLoading(true) } return }   // a copied HEVC picture that does not show: convert the video too
     if (convert) { keepPlaying.current = true; setConv({ base: v.currentTime }); setLoading(true) }
   }
   const trackSpeed = (end: number) => {
@@ -239,6 +248,21 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
     clearTimeout(hintTimer.current)
     hintTimer.current = setTimeout(() => setHint(''), 700)
   }
+  // The picture can stop while the page still says "playing" (a graphics-card overlay or notification took the display for a moment): pause and play it again, like the viewer would.
+  useEffect(() => {
+    if (!playing) return
+    const v0 = video.current
+    let state = freshStall(Date.now(), v0?.currentTime ?? 0)
+    const timer = window.setInterval(() => {
+      const v = video.current
+      if (!v) return
+      const r = nextStall(state, { at: Date.now(), time: v.currentTime, ready: v.readyState, paused: v.paused, seeking: v.seeking, ended: v.ended })
+      state = r.state
+      if (r.action === 'resume') { v.pause(); void v.play().catch(() => undefined) }
+      else if (r.action === 'nudge') { v.currentTime = v.currentTime + 0.05; void v.play().catch(() => undefined) }
+    }, 1000)
+    return () => window.clearInterval(timer)
+  }, [playing, activeSrc])
   useEffect(() => () => { clearTimeout(hintTimer.current); clearTimeout(tapTimer.current) }, [])   // a hint or a tap still waiting must not fire after the player is gone
   /** One tap toggles play. Double-tap the left or right third to skip 10 s; keep tapping to add 10 s more each time (like YouTube). */
   const onTap = (e: React.MouseEvent<HTMLVideoElement>) => {

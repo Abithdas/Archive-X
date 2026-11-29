@@ -214,6 +214,23 @@ _encoder_lock: Optional[asyncio.Lock] = None
 # H.264 encoder choice and compat planning.
 # ==============================================================================
 
+# How much of the rate control a graphics card's encoder is given. Some drivers refuse the full set of options ("Invalid argument") and take fewer: the compatibility probe
+# tries "full", then "plain" (a bitrate only), then "bare" (nothing but the format), and the first that works is what every conversion on this PC then uses.
+HW_STYLES = ("full", "plain", "bare")
+_HW_STYLE: dict[str, str] = {}
+
+
+def set_hw_style(encoder: str, style: str | None) -> None:
+    if style in HW_STYLES:
+        _HW_STYLE[encoder] = style
+    else:
+        _HW_STYLE.pop(encoder, None)
+
+
+def hw_style(encoder: str) -> str:
+    return _HW_STYLE.get(encoder, "full")
+
+
 def _encoder_args(encoder: str, height: int, fps: float) -> list[str]:
     src_height = height or 1080
     h = height or 1080
@@ -222,6 +239,10 @@ def _encoder_args(encoder: str, height: int, fps: float) -> list[str]:
     kbps = 6000 if h >= 1000 else 3500 if h >= 700 else 2000
     gop = str(int(round(max(fps or 30.0, 10.0) * 2)))
     rate = ["-b:v", f"{kbps}k", "-maxrate", f"{int(kbps * 1.5)}k", "-bufsize", f"{kbps * 2}k"]
+    style = hw_style(encoder)
+    if style != "full" and encoder in ("h264_nvenc", "h264_qsv", "h264_amf"):
+        pix = "nv12" if encoder == "h264_qsv" else "yuv420p"
+        return ["-c:v", encoder, "-pix_fmt", pix] + (["-b:v", f"{kbps}k"] if style == "plain" else [])
     if encoder == "h264_nvenc":
         return ["-c:v", "h264_nvenc", "-preset", "fast", "-pix_fmt", "yuv420p", "-g", gop, *rate]
     if encoder == "h264_qsv":

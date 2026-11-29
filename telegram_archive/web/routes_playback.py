@@ -1365,30 +1365,39 @@ def register_playback_routes(
             "preferred_transcode_decoder": decoder,
         }}
         hw = media_tools.hwaccel_input_args(profile, encoder) if encoder != "copy" else []
-        cmd = [ffmpeg, "-hide_banner", "-loglevel", "error", "-nostdin",
-               "-analyzeduration", "2M", "-probesize", "2M", *hw,
-               "-i", _local_url(key[0], key[1], ttl=120), "-map", "0:v:0",
-               "-frames:v", "2"]
-        if encoder.startswith("h264_"):
-            # the same settings the real conversion uses, pixel format included: without `-pix_fmt` a 10-bit picture (most HEVC releases) was refused by every
-            # hardware encoder here, so the probe rejected a GPU that the conversion itself would have used fine
+        base = [ffmpeg, "-hide_banner", "-loglevel", "error", "-nostdin",
+                "-analyzeduration", "2M", "-probesize", "2M", *hw,
+                "-i", _local_url(key[0], key[1], ttl=120), "-map", "0:v:0",
+                "-frames:v", "2"]
+        if not encoder.startswith("h264_"):
             try:
-                height = int(info.get("height") or 0)
-                fps = float(info.get("fps") or info.get("frame_rate") or 30.0)
-            except (TypeError, ValueError):
-                height, fps = 0, 30.0
-            cmd += [*media_tools._encoder_args(encoder, height, fps), "-f", "null", "-"]
-        else:
-            cmd += ["-f", "null", "-"]
+                rc, _out, _err = await media_tools._run(base + ["-f", "null", "-"], timeout=12, want_stdout=False)
+                return rc == 0
+            except Exception:
+                return False
         try:
-            rc, _out, err = await media_tools._run(cmd, timeout=12, want_stdout=False)
-            if rc != 0:
-                tail = (err or b"").decode("utf-8", "ignore").strip().splitlines()[-2:] if isinstance(err, (bytes, bytearray)) else str(err or "").strip().splitlines()[-2:]
-                db.log(f"Compatibility probe {key[0]}/{key[1]} decoder={decoder or 'software'} encoder={encoder} failed (exit {rc}): {' | '.join(tail)[:300]}", "INFO")
-            return rc == 0
-        except Exception as exc:
-            db.log(f"Compatibility probe {key[0]}/{key[1]} decoder={decoder or 'software'} encoder={encoder} errored: {type(exc).__name__}: {exc}", "INFO")
-            return False
+            height = int(info.get("height") or 0)
+            fps = float(info.get("fps") or info.get("frame_rate") or 30.0)
+        except (TypeError, ValueError):
+            height, fps = 0, 30.0
+        # The same settings the real conversion uses, pixel format included. A driver that refuses the full set of options ("Invalid argument") is tried with fewer,
+        # and the first style that works is kept for this encoder: every conversion on this PC then uses it.
+        for style in media_tools.HW_STYLES:
+            media_tools.set_hw_style(encoder, style)
+            cmd = base + [*media_tools._encoder_args(encoder, height, fps), "-f", "null", "-"]
+            try:
+                rc, _out, err = await media_tools._run(cmd, timeout=12, want_stdout=False)
+            except Exception as exc:
+                db.log(f"Compatibility probe {key[0]}/{key[1]} decoder={decoder or 'software'} encoder={encoder} style={style} errored: {type(exc).__name__}: {exc}", "INFO")
+                continue
+            if rc == 0:
+                if style != "full":
+                    db.log(f"Compatibility probe {key[0]}/{key[1]} encoder={encoder}: works with {style} settings only; those are used", "INFO")
+                return True
+            text = (err or b"").decode("utf-8", "ignore") if isinstance(err, (bytes, bytearray)) else str(err or "")
+            db.log(f"Compatibility probe {key[0]}/{key[1]} decoder={decoder or 'software'} encoder={encoder} style={style} failed (exit {rc}): {' | '.join(text.strip().splitlines())[-700:]}", "INFO")
+        media_tools.set_hw_style(encoder, None)
+        return False
 
     async def _select_compat_profile(key: tuple[int, int], info: dict) -> dict:
         """Select a verified per-media browser compatibility backend.

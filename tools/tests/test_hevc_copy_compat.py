@@ -35,3 +35,21 @@ def test_cpu_encoder_gets_faster_presets_for_bigger_sources():
         a = mt._encoder_args("libx264", h, 24)
         return a[a.index("-preset") + 1]
     assert preset(720) == "veryfast" and preset(1080) == "superfast" and preset(2160) == "ultrafast"
+
+
+def test_hardware_encoder_styles_drop_options_a_driver_refuses():
+    from telegram_archive.playback import media_tools as mt
+    try:
+        assert "-maxrate" in mt._encoder_args("h264_amf", 1080, 24.0)                                   # full: the rate limits are given
+        mt.set_hw_style("h264_amf", "plain")
+        plain = mt._encoder_args("h264_amf", 1080, 24.0)
+        assert "-b:v" in plain and "-maxrate" not in plain and "-g" not in plain and plain[:2] == ["-c:v", "h264_amf"]
+        mt.set_hw_style("h264_amf", "bare")
+        assert mt._encoder_args("h264_amf", 1080, 24.0) == ["-c:v", "h264_amf", "-pix_fmt", "yuv420p"]
+        assert mt._encoder_args("libx264", 1080, 24.0)[:2] == ["-c:v", "libx264"]                       # the CPU encoder is never touched
+        mt.set_hw_style("h264_qsv", "bare")
+        assert mt._encoder_args("h264_qsv", 720, 24.0)[-1] == "nv12"
+    finally:
+        for e in ("h264_amf", "h264_qsv"):
+            mt.set_hw_style(e, None)
+    assert "-maxrate" in mt._encoder_args("h264_amf", 1080, 24.0)

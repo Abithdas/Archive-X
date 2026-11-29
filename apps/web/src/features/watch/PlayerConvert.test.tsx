@@ -8,7 +8,7 @@ const opened = (src = '/raw') => {
   const r = render(<Player src={src} convert={convert} />)
   return { ...r, video: () => r.container.querySelector('video')! }
 }
-afterEach(() => vi.unstubAllGlobals())
+afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks() })
 
 describe('Player converts what the web view cannot decode', () => {
   it('switches to the converted stream, from the start, when the video cannot be played', () => {
@@ -50,6 +50,25 @@ describe('Player converts what the web view cannot decode', () => {
     fireEvent.error(video())
     rerender(<Player src="/raw2" convert={convert} />)
     expect(video().getAttribute('src')).toBe('/raw2')
+  })
+
+  describe('a window that claims to decode HEVC and shows no picture', () => {
+    it('is remembered: the next video is converted at once, without trying the copy first', () => {
+      localStorage.clear()
+      vi.spyOn(HTMLVideoElement.prototype, 'canPlayType').mockReturnValue('probably')
+      const asked: Array<boolean | undefined> = []
+      const conv = { url: (t: number, hevc?: boolean) => { asked.push(hevc); return `/convert?t=${t}` }, info: '/convert/info' }
+      vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ duration: 600 }), { headers: { 'Content-Type': 'application/json' } })))
+      const a = render(<Player src="/raw" convert={conv} />)
+      const v = () => a.container.querySelector('video')!
+      fireEvent.error(v()); expect(asked.at(-1)).toBe(true)        // first the copy (video kept, sound converted)
+      fireEvent.error(v()); expect(asked.at(-1)).toBe(false)       // it shows nothing: the video is converted too
+      a.unmount()
+      const b = render(<Player src="/raw2" convert={conv} />)
+      fireEvent.error(b.container.querySelector('video')!)
+      expect(asked.at(-1)).toBe(false)                              // the next video starts converted
+      localStorage.clear()
+    })
   })
 
   describe('a video on a Telegram data centre this network cannot reach', () => {
