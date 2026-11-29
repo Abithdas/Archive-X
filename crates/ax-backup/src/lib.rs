@@ -486,7 +486,7 @@ pub fn apply_retention(repo: &Path, daily: usize, weekly: usize, monthly: usize,
             }
         }
     }
-    rows.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap().then_with(|| b.1.cmp(&a.1)));
+    rows.sort_by(|a, b| b.0.total_cmp(&a.0).then_with(|| b.1.cmp(&a.1)));
     let mut keep: BTreeSet<PathBuf> = rows.iter().take(daily).map(|(_, p)| p.clone()).collect();
     let (mut weeks, mut months) = (BTreeSet::new(), BTreeSet::new());
     for (ts, p) in &rows {
