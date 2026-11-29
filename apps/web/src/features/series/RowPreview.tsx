@@ -253,7 +253,11 @@ function Preview({ item, card, closing, onDone }: Shown & { onDone: () => void }
           {item.genres.length ? <p className="m-0 text-sm text-white">{item.genres.slice(0, 3).join(' · ')}</p> : null}
         </div>
         {/* the card's own poster, fading into the panel's picture as it unfolds */}
-        {geo ? <span aria-hidden="true" style={{ position: 'absolute', zIndex: 5, left: geo.ghost.left, top: geo.ghost.top, width: geo.ghost.width, height: geo.ghost.height, borderRadius: 8, background: `#222 center / cover no-repeat url("${item.poster || art}")`, pointerEvents: 'none', opacity: on ? 0 : 1, transition: still ? 'none' : closing ? 'opacity .1s ease' : 'opacity .3s ease .16s' }} /> : null}   {/* (closing: the poster is back at once, so the wide picture is never seen inside the tall shape) */}
+        {geo ? <span aria-hidden="true" style={{ position: 'absolute', zIndex: 5, borderRadius: on ? 0 : 8, background: `#222 center / cover no-repeat url("${item.poster || art}")`, pointerEvents: 'none',
+          // opening: the poster GROWS with the panel (to the shape of the wide picture, cropped to fill it) and then dissolves into it, so the wide picture is never seen beside a poster that has stayed small;
+          // closing: it shrinks back to the poster's own shape, covering the wide picture as the panel folds
+          left: on ? 0 : geo.ghost.left, top: on ? 0 : geo.ghost.top, width: on ? geo.width : geo.ghost.width, height: on ? Math.round((geo.width * 9) / 16) : geo.ghost.height, opacity: on ? 0 : 1,
+          transition: still ? 'none' : closing ? `left ${CLOSING_MS}ms ease-in, top ${CLOSING_MS}ms ease-in, width ${CLOSING_MS}ms ease-in, height ${CLOSING_MS}ms ease-in, opacity .1s ease` : `left .48s ${EASE}, top .48s ${EASE}, width .48s ${EASE}, height .48s ${EASE}, opacity .28s ease .24s, border-radius .48s ease` }} /> : null}
       </div>
     </div>
   )
