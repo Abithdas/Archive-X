@@ -600,3 +600,27 @@ def test_opening_the_pages_names_what_was_never_named_once_in_a_while(tmp_path, 
     c.get("/api/screen/movies"); c.get("/api/screen/series"); c.get("/api/screen/home")
     time.sleep(0.3)
     assert calls == [None]                                                         # not again within ten minutes
+
+
+def test_a_list_whose_host_is_down_keeps_showing_its_last_good_answer(tmp_path, monkeypatch):
+    import time as _t
+    real_mono, offset, down, tries = _t.monotonic, [0.0], [False], [0]
+
+    def flaky(url, headers=None, params=None, *a, **k):
+        if "stremio-anime-catalogs" in url and down[0]:
+            tries[0] += 1
+            raise OSError("HTTP 504: the origin did not answer")
+        return fake(url, headers, params, *a, **k)
+
+    monkeypatch.setattr(sid, "http_fetch", flaky)
+    monkeypatch.setattr(_t, "monotonic", lambda: real_mono() + offset[0])
+    monkeypatch.setattr(_t, "sleep", lambda s: None)
+    db = Database(tmp_path / "s.db")
+    c = _client(db)
+    first = c.get("/api/screen/discover?catalog=anime-airing")
+    assert first.status_code == 200 and first.json()["items"]
+    down[0] = True; offset[0] = 3600.0                              # the answer is an hour old, and the host is down
+    again = c.get("/api/screen/discover?catalog=anime-airing")
+    assert again.status_code == 200 and again.json()["items"] == first.json()["items"]
+    assert tries[0] == 2                                            # it tried twice before giving up on the host
+    assert c.get("/api/screen/discover?catalog=anime-series&genre=Action").status_code == 502   # nothing kept for a list never seen: still an error

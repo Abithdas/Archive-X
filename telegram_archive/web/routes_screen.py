@@ -288,9 +288,25 @@ def register_screen_routes(router: APIRouter, *, db, require_auth, fetch=None):
         hit = discover_cache.get(key)
         if hit and _time.monotonic() - hit[0] < 600:
             return hit[1]
-        got = (fetch or sid.http_fetch)(key, {}, {})
+        got, failure = None, None
+        for attempt in (0, 1):                  # a list's host that answers 504 or times out often answers a moment later: one more try
+            try:
+                got = (fetch or sid.http_fetch)(key, {}, {})
+                failure = None
+                break
+            except Exception as exc:
+                failure = exc
+                if attempt == 0:
+                    _time.sleep(1.0)
+        if failure is not None:
+            if hit:                             # still down: the last good answer (however old) beats an empty row
+                db.log(f"A catalogue list could not be reached ({type(failure).__name__}); the last good answer is shown", "INFO")
+                return hit[1]
+            raise failure
         if len(discover_cache) > 200:
-            discover_cache.clear()
+            # (only the oldest half goes: the last good answers are what keeps a row filled while its host is down)
+            for old in sorted(discover_cache, key=lambda k: discover_cache[k][0])[:100]:
+                discover_cache.pop(old, None)
         discover_cache[key] = (_time.monotonic(), got)
         return got
 
