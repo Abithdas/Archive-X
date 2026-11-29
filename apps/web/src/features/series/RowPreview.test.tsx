@@ -60,6 +60,23 @@ describe('a row card preview', () => {
     expect(screen.getByRole('dialog', { name: 'Preview of The Matrix' })).toBeInTheDocument()
   })
 
+  it('folds back into the poster\'s shape when it closes, with the poster covering the wide picture, never fading out as a wide card over the tall one', async () => {
+    withRouter(<Row />)
+    const card = await screen.findByRole('button', { name: 'Details of The Matrix' })
+    vi.spyOn(card, 'getBoundingClientRect').mockReturnValue(rect(100, 100, 270, 350))
+    vi.useFakeTimers()
+    at(150, 200); fireEvent.pointerEnter(card, { pointerType: 'mouse' })
+    act(() => { vi.advanceTimersByTime(900) })
+    const box = screen.getByRole('dialog', { name: 'Preview of The Matrix' })
+    const panel = box.firstElementChild!.nextElementSibling!.nextElementSibling as HTMLElement                     // (the folding part: after the two glows)
+    const ghost = () => panel.querySelector('span[style*="border-radius: 8px"]') as HTMLElement                     // (the poster laid over the panel's picture)
+    at(900, 800)
+    act(() => { vi.advanceTimersByTime(160) })                                                                      // closing has begun
+    expect(panel.style.clipPath).not.toBe('inset(0px round 6px)')                                                   // folding back to the poster's rectangle
+    expect(panel.style.clipPath).not.toBe('inset(0 round 6px)')
+    expect(ghost().style.opacity).toBe('1')                                                                         // the poster is back at once
+  })
+
   it('stays while the pointer is on the preview itself', async () => {
     withRouter(<Row />)
     const card = await screen.findByRole('button', { name: 'Details of The Matrix' })

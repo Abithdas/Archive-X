@@ -232,11 +232,11 @@ function Preview({ item, card, closing, onDone }: Shown & { onDone: () => void }
   return (
     <div ref={box} role="dialog" data-row-preview aria-label={`Preview of ${item.title}`}
       style={{ position: 'fixed', zIndex: 900, left: geo?.left ?? 0, top: geo?.top ?? 0, width: geo?.width ?? Math.round(width / z), minHeight: Math.round(rect.height / z), visibility: geo ? 'visible' : 'hidden',
-        opacity: closing ? 0 : 1, transform: closing ? 'scale(0.97)' : 'none', transition: still ? 'none' : closing ? `transform ${CLOSING_MS}ms ease, opacity ${CLOSING_MS}ms ease` : 'opacity .1s ease' }}>
+        opacity: closing ? 0 : 1, transform: 'none', transition: still ? 'none' : closing ? `opacity 90ms ease ${CLOSING_MS - 90}ms` : 'opacity .1s ease' }}>   {/* (closing: the panel folds back into the poster's shape first and only vanishes at the very end) */}
       {/* a deep shadow underneath for lift, and the title's own colours glowing softly around it once it has opened */}
       <span aria-hidden="true" style={{ position: 'absolute', inset: '10% 6% -4%', zIndex: -2, borderRadius: 18, background: 'rgba(0,0,0,.85)', filter: 'blur(28px)', opacity: on ? 1 : 0, transition: still ? 'none' : 'opacity .4s ease .12s', pointerEvents: 'none' }} />
       <span aria-hidden="true" style={{ position: 'absolute', inset: '-14px -18px -22px', zIndex: -1, borderRadius: 22, background: `#181818 center / cover no-repeat url("${art}")`, filter: 'blur(30px) saturate(1.5) brightness(.9)', opacity: on ? 0.55 : 0, transform: on ? 'none' : 'scale(.92)', transition: still ? 'none' : `opacity .55s ease .16s, transform .6s ${EASE} .1s`, pointerEvents: 'none' }} />
-      <div style={{ position: 'relative', minHeight: 'inherit', display: 'flex', flexDirection: 'column', borderRadius: 6, background: '#181818', overflow: 'hidden', clipPath: geo && !on && !closing ? geo.from : 'inset(0 round 6px)', transition: still ? 'none' : `clip-path .48s ${EASE}`, boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.08)' }}>
+      <div style={{ position: 'relative', minHeight: 'inherit', display: 'flex', flexDirection: 'column', borderRadius: 6, background: '#181818', overflow: 'hidden', clipPath: geo && !on ? geo.from : 'inset(0 round 6px)', transition: still ? 'none' : closing ? `clip-path ${CLOSING_MS}ms ease-in` : `clip-path .48s ${EASE}`, boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.08)' }}>
         {go ? <Link {...go} aria-label={`Open ${item.title}`} className="block">{media}</Link> : media}
         <div className={on ? 'mo-preview-body grid gap-2.5 px-4 pb-4 pt-2' : 'grid gap-2.5 px-4 pb-4 pt-2 opacity-0'}>
           <div className="flex items-center gap-2">
@@ -253,7 +253,7 @@ function Preview({ item, card, closing, onDone }: Shown & { onDone: () => void }
           {item.genres.length ? <p className="m-0 text-sm text-white">{item.genres.slice(0, 3).join(' · ')}</p> : null}
         </div>
         {/* the card's own poster, fading into the panel's picture as it unfolds */}
-        {geo ? <span aria-hidden="true" style={{ position: 'absolute', zIndex: 5, left: geo.ghost.left, top: geo.ghost.top, width: geo.ghost.width, height: geo.ghost.height, borderRadius: 8, background: `#222 center / cover no-repeat url("${item.poster || art}")`, pointerEvents: 'none', opacity: on || closing ? 0 : 1, transition: still ? 'none' : 'opacity .3s ease .16s' }} /> : null}
+        {geo ? <span aria-hidden="true" style={{ position: 'absolute', zIndex: 5, left: geo.ghost.left, top: geo.ghost.top, width: geo.ghost.width, height: geo.ghost.height, borderRadius: 8, background: `#222 center / cover no-repeat url("${item.poster || art}")`, pointerEvents: 'none', opacity: on ? 0 : 1, transition: still ? 'none' : closing ? 'opacity .1s ease' : 'opacity .3s ease .16s' }} /> : null}   {/* (closing: the poster is back at once, so the wide picture is never seen inside the tall shape) */}
       </div>
     </div>
   )
