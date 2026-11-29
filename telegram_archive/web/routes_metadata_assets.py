@@ -214,17 +214,22 @@ def register_metadata_assets_routes(
         if not stages:
             stages = ["metadata", "performers", "channel_data", "snapshots"]
         from ..core.resource_registry import ensure_resource_tables
-        ensure_resource_tables(db)
-        with db.reading() as conn:
-            counts = {}
-            for channel in channels:
-                counts[channel] = int(conn.execute(
-                    "SELECT COUNT(*) FROM archive_x_catalogued_media cm "
-                    "WHERE cm.source_channel=? AND NOT EXISTS "
-                    "(SELECT 1 FROM archive_x_published_media pm WHERE pm.id=cm.id)",
-                    (channel,),
-                ).fetchone()[0] or 0)
-        active = db.active_jobs("METADATA_CHANNEL_PIPELINE")
+
+        def _count_pending() -> dict:
+            # The counts walk the whole catalogue and wait for the database lock: on a worker thread, never on the event loop (it froze the whole app for two minutes).
+            ensure_resource_tables(db)
+            out = {}
+            with db.reading() as conn:
+                for channel in channels:
+                    out[channel] = int(conn.execute(
+                        "SELECT COUNT(*) FROM archive_x_catalogued_media cm "
+                        "WHERE cm.source_channel=? AND NOT EXISTS "
+                        "(SELECT 1 FROM archive_x_published_media pm WHERE pm.id=cm.id)",
+                        (channel,),
+                    ).fetchone()[0] or 0)
+            return out
+        counts = await asyncio.to_thread(_count_pending)
+        active = await asyncio.to_thread(db.active_jobs, "METADATA_CHANNEL_PIPELINE")
         requested_channel_set = {str(x) for x in channels}
         for existing in active:
             try:

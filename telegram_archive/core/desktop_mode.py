@@ -116,6 +116,27 @@ def prepare_credentials(db) -> None:
         db.log("Desktop mode: first-run web login skipped (local-only session)")
 
 
+_ws_refused_at = 0.0
+
+
+def _log_ws_refusal(headers: dict) -> None:
+    """The page sees a connection refused here only as "closed (1006), never opened": say why in the log, once a minute at most."""
+    global _ws_refused_at
+    now = time.monotonic()
+    if now - _ws_refused_at < 60:
+        return
+    _ws_refused_at = now
+    try:
+        from .diagnostics import record_event
+        has_cookie = COOKIE.encode() in headers.get(b"cookie", b"")
+        record_event(event="live.socket_refused", level="WARN",
+                     message=f"Live updates connection refused by the desktop guard (no desktop secret; desktop cookie {'sent but wrong' if has_cookie else 'not sent'}; "
+                             f"host={headers.get(b'host', b'-').decode('latin1', 'ignore')}, origin={headers.get(b'origin', b'-').decode('latin1', 'ignore')})",
+                     details={"component": "desktop_guard"})
+    except Exception:
+        pass
+
+
 class DesktopGuardMiddleware:
     """Reject every HTTP and WebSocket request that does not carry the per-launch secret."""
 
@@ -145,6 +166,7 @@ class DesktopGuardMiddleware:
             await self.app(scope, receive, send)   # validates the ?token= itself
             return
         if kind == "websocket":
+            _log_ws_refusal(headers)
             await send({"type": "websocket.close", "code": 4403})
             return
         body = b'{"detail":"Archive X desktop session required"}'

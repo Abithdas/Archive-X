@@ -5,6 +5,7 @@ import { ErrorBoundary } from './app/ErrorScreen'
 import { installErrorLog } from './app/errorLog'
 import { installExternalLinks } from './app/externalLinks'
 import { setupPwa } from './app/pwa'
+import { installFreezeWatch } from './app/freezeWatch'
 import { mayReload } from './app/lazyRetry'
 import { applyScale, applyTheme, storedScale, storedTheme } from './theme/themes'
 import './styles.css'
@@ -23,6 +24,7 @@ installErrorLog()
 window.addEventListener('vite:preloadError', (e) => { if (mayReload()) { e.preventDefault(); window.location.reload() } })
 installExternalLinks()
 setupPwa()
+installFreezeWatch()
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary><App /></ErrorBoundary>

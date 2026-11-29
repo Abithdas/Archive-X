@@ -127,8 +127,8 @@ def refreshable_entity_ids(db, entity_type: str, entity_ids, *, force_recheck: b
     from ..core.sql_batches import batches, marks as _marks
     due_clause = f"({_metadata_due_sql(kind, 'entity')} OR {_artwork_due_sql(kind, 'entity')})"
     due: list[int] = []
-    with db.lock:
-        for batch in batches(ids):
+    for batch in batches(ids):
+        with db.lock:                       # one batch at a time: a single hold across all of them kept the database from everything else for 8 s in the logs
             due.extend(int(row[0]) for row in db.conn.execute(
                 f"SELECT entity.id FROM {table} entity WHERE entity.id IN ({_marks(len(batch))}) AND {due_clause}", tuple(batch)).fetchall())
     return sorted(due)
