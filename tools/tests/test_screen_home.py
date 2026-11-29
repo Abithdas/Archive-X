@@ -624,3 +624,26 @@ def test_a_list_whose_host_is_down_keeps_showing_its_last_good_answer(tmp_path, 
     assert again.status_code == 200 and again.json()["items"] == first.json()["items"]
     assert tries[0] == 2                                            # it tried twice before giving up on the host
     assert c.get("/api/screen/discover?catalog=anime-series&genre=Action").status_code == 502   # nothing kept for a list never seen: still an error
+
+
+
+def test_a_stream_that_cannot_be_opened_is_named_in_the_log_with_its_host_and_reason(tmp_path, monkeypatch):
+    from telegram_archive.metadata import addon_client as ac
+    monkeypatch.setattr(ac, "get_json", lambda url: {"name": "Streams", "resources": [{"name": "stream", "types": ["movie"], "idPrefixes": ["tt"]}], "types": ["movie"], "catalogs": []}
+                        if url.endswith("/manifest.json") else {"streams": [{"name": "Archive", "url": "https://archive.example/download/film.mp4?apikey=secretkey"}]})
+    monkeypatch.setattr(ac, "_resolve", lambda host: PUBLIC)
+    db = Database(tmp_path / "n.db")
+    c = _client(db)
+    db.set_setting("catalog_addons", [{"id": "0123456789", "url": "https://s.example", "name": "Streams"}])
+    listed = c.get("/api/screen/streams/movie/tt0133093").json()
+    item = next(i for i in listed["items"] if i["kind"] == "play")
+    def refuse(url, rng):
+        raise OSError("connection refused")
+    monkeypatch.setattr(ac, "open_stream", refuse)
+    lines = []
+    monkeypatch.setattr(db, "log", lambda message, level="INFO", **k: lines.append((level, message)))
+    r = c.get(item["play"])                                      # the item's own address: /api/screen/stream/<token>
+    assert r.status_code == 502
+    said = [m for lv, m in lines if "could not be opened" in m]
+    assert said and "archive.example" in said[0] and "connection refused" in said[0] and "direct" in said[0]
+    assert "secretkey" not in said[0] and "apikey" not in said[0]               # the address (it can carry a key) is never written, only the host

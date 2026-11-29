@@ -562,6 +562,22 @@ def register_screen_routes(router: APIRouter, *, db, require_auth, fetch=None):
         cw.worker_for(db).kick()
         return {"ok": True, **out}
 
+    _stream_notes: dict[str, float] = {}
+
+    def _stream_note(url: str, message: str, level: str = "INFO", *, server=None) -> None:
+        """One line in the log about a listed stream (its kind and host, never its address: it can carry a key), at most one of each message a minute."""
+        try:
+            kind = "torrent" if ss.is_torrent_url(server if server is not None else ss.configured(db), url) else "direct"
+            from urllib.parse import urlsplit
+            host = (urlsplit(url).netloc.rsplit("@", 1)[-1] or "-")[:60]   # (no user name or key that may sit before the @)
+            line = f"Stream ({kind}, {host}): {message}"[:400]
+            now = _time.monotonic()
+            if now - _stream_notes.get(line[:120], -1e9) >= 60:
+                _stream_notes[line[:120]] = now
+                db.log(line, level)
+        except Exception:
+            pass
+
     @router.get("/api/screen/stream/{token}")
     async def play_stream(token: str, request: Request):
         """Plays a direct stream that was listed as playable, passing its bytes on (and the range the player asks for). Only the addresses this app listed can be played."""
@@ -578,10 +594,14 @@ def register_screen_routes(router: APIRouter, *, db, require_auth, fetch=None):
             if ss.is_torrent_url(server, url):          # a torrent link of the streaming server: only that address, no redirects
                 return ss.open_torrent(server, url, request.headers.get("range", ""))
             return ac.open_stream(url, request.headers.get("range", ""))
+        started = _time.monotonic()
         try:
             resp = await asyncio.to_thread(opened)
         except Exception as exc:
+            _stream_note(url, f"The stream could not be opened after {_time.monotonic() - started:.1f}s: {type(exc).__name__}: {exc}", "WARN", server=server)
             raise HTTPException(502, "The stream could not be reached.") from exc
+        if _time.monotonic() - started >= 4.0:      # a slow start (a torrent finding its first peers, a busy host) is worth a line: it is what "it keeps loading" is made of
+            _stream_note(url, f"The stream took {_time.monotonic() - started:.1f}s to start (status {getattr(resp, 'status', 200)})", "INFO", server=server)
         headers = {k: v for k, v in ((h, resp.headers.get(h)) for h in ("Content-Type", "Content-Length", "Content-Range", "Accept-Ranges")) if v}
 
         async def body():
@@ -608,6 +628,7 @@ def register_screen_routes(router: APIRouter, *, db, require_auth, fetch=None):
             except FileNotFoundError as exc:
                 raise HTTPException(503, "ffmpeg is needed to convert this video for the browser.") from exc
             except Exception as exc:
+                _stream_note(url, f"ffprobe could not read the stream: {type(exc).__name__}: {exc}", "WARN")
                 raise HTTPException(502, "The stream could not be read.") from exc
         return compat_info[token]
 
@@ -653,6 +674,11 @@ def register_screen_routes(router: APIRouter, *, db, require_auth, fetch=None):
                 proc.kill()
             except ProcessLookupError:
                 pass
+            try:
+                tail = (await asyncio.wait_for(proc.stderr.read(2000), timeout=2.0)).decode("utf-8", "ignore").strip()[-300:]
+            except Exception:
+                tail = ""
+            _stream_note(hit[1], f"The conversion produced nothing within 25 s (ffmpeg: {tail or 'no message'})", "WARN")
             raise HTTPException(502, "This video could not be converted.")
 
         async def body():
