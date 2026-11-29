@@ -17,6 +17,7 @@ import { loadPrefs as loadPlayerPrefs, savePrefs as savePlayerPrefs } from './pl
 import { bufferedSeconds, sampleOf, statRows, type StreamFacts, type StreamSample } from './streamStats'
 import { CaptionOverlay } from './CaptionOverlay'
 import { createFrameKeeper } from './frameKeeper'
+import { HevcNotice } from './HevcNotice'
 import { releasePlayback } from './release'
 import { enterFullscreen, leaveFullscreen, markGoingBack, useFullscreen } from './fullscreen'
 import { loadStyle, saveStyle } from './captionStyle'
@@ -314,6 +315,7 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
         {tracks.text ? <CaptionOverlay text={tracks.text} style={capStyle} onMove={(x, y) => setCapStyle((c) => ({ ...c, x, y }))} onMoveEnd={() => saveStyle(capRef.current)} /> : null}
         {tracks.liveStatus ? <div role="status" className="pointer-events-none absolute left-3 top-3 z-20 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">{tracks.liveStatus}</div> : null}
         {snapshots && !started && !failed ? <SnapshotGrid data={snapshots} onPick={pickTime} /> : null}
+        {conv && /^(hevc|h265)/i.test(facts?.vcodec ?? '') && !canDecodeHevc() ? <HevcNotice /> : null}
         {hint ? <div role="status" className="pointer-events-none absolute left-1/2 top-4 z-30 -translate-x-1/2 rounded-full border border-white/15 bg-[#141417]/90 px-4 py-1.5 text-xs font-medium text-white shadow-lg backdrop-blur-md">{hint}</div> : null}
         {loading && !failed ? <div role="status" aria-label="Loading video" className="absolute inset-0 grid place-items-center"><span className="size-10 animate-spin rounded-full border-4 border-white/20 border-t-white" /></div> : null}
         {!playing && !failed && !loading ? (
