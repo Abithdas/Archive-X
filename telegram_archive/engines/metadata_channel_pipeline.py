@@ -2031,10 +2031,12 @@ async def _run_channel(ctx, payload: dict[str, Any], entry: dict[str, Any], chan
     # A snapshots-only integrity audit must not change entity readiness as a
     # side effect of merely loading all channel catalogue rows for filesystem
     # inspection. Other workflow modes retain the normal entity-completion step.
+    # Both run in a thread (a whole channel's videos: never on the event loop) while the job keeps its heartbeat: on a big channel each takes a minute or more, and a
+    # step with no sign of life made the watchdog stop a job that was working (heartbeat_lag, 90 s).
     if not snapshot_integrity_scan:
-        mark_media_entity_complete(ctx.db, media_ids)
+        await ctx.cancellable(lambda: asyncio.to_thread(mark_media_entity_complete, ctx.db, media_ids), activity=True)
     from ..core.resource_registry import media_readiness_stats
-    readiness = await asyncio.to_thread(media_readiness_stats, ctx.db, media_ids=media_ids)   # a whole channel's videos: not on the event loop
+    readiness = await ctx.cancellable(lambda: asyncio.to_thread(media_readiness_stats, ctx.db, media_ids=media_ids), activity=True)
     entry["readiness"] = readiness
     entry.setdefault("counts", {}).update({
         "published_ready": readiness["published_ready"],

@@ -710,8 +710,10 @@ def register_job_routes(
                 "duplicate_check": {"source":bool(dup.get("source",True)),"destination":bool(dup.get("destination",True)),"database":bool(dup.get("database",True))},
                 "cleanup": {"enabled":cleanup_enabled,"trash_channel":trash},
                 "snapshot_policy": snapshot_policy,
+                # Scanning the whole source channel for metadata and snapshots before moving anything is opt-in: a channel that was scanned already is moved as it is.
+                "prepare_metadata": bool(data.get("prepare_metadata", False)),
                 "source_count": len(source_channels),
-                "processing_policy": "INVENTORY_THEN_METADATA_ASSETS_THEN_TRANSFER",
+                "processing_policy": "INVENTORY_THEN_METADATA_ASSETS_THEN_TRANSFER" if data.get("prepare_metadata") else "INVENTORY_THEN_TRANSFER",
             })
             job_type="TELEGRAM_TRANSFER"
             jid=db.create_job(job_type, ",".join(source_channels), destination, True, detail=json.dumps(detail))

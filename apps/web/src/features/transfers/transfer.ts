@@ -31,9 +31,11 @@ export interface TelegramOptions {
   snapshots: 'existing' | 'generate'
   /** Only videos shorter than this many minutes; empty = any length. */
   maxMinutes: string
+  /** Scan the source channels for metadata and snapshots before moving (off: a channel that was scanned already is moved as it is). */
+  prepare: boolean
 }
 export const DEFAULT_LOCAL: LocalOptions = { folder: '', destination: '', images: false, subfolders: false, deleteSource: true, resolution: 'ANY', orientation: 'BOTH', oversized: 'optimize', maxMinutes: '' }
-export const DEFAULT_TELEGRAM: TelegramOptions = { channels: [], destination: '', sourceMedia: 'VIDEO', destinationMedia: 'VIDEO', orientation: 'BOTH', resolution: 'ANY', dupSource: true, dupDestination: true, dupDb: true, cleanup: false, trash: '', snapshots: 'existing', maxMinutes: '' }
+export const DEFAULT_TELEGRAM: TelegramOptions = { channels: [], destination: '', sourceMedia: 'VIDEO', destinationMedia: 'VIDEO', orientation: 'BOTH', resolution: 'ANY', dupSource: true, dupDestination: true, dupDb: true, cleanup: false, trash: '', snapshots: 'existing', maxMinutes: '', prepare: false }
 
 /** The limit as a number of minutes: undefined when empty or 0 (no limit), NaN when it is not a positive number. */
 export function parseMaxMinutes(text: string): number | undefined {
@@ -75,7 +77,7 @@ export const telegramPayload = (o: TelegramOptions) => ({
   source: 'telegram', source_channels: o.channels, destination_channel: o.destination, source_mode: o.sourceMedia, destination_mode: o.destinationMedia,
   orientation: o.orientation || 'BOTH', resolution_filter: o.resolution || 'ANY',
   duplicate_check: { source: o.dupSource, destination: o.dupDestination, database: o.dupDb }, cleanup: { enabled: o.cleanup, trash_channel: o.trash },
-  snapshot_policy: o.snapshots || 'existing',
+  snapshot_policy: o.snapshots || 'existing', prepare_metadata: Boolean(o.prepare),
   ...(parseMaxMinutes(o.maxMinutes) ? { max_duration_minutes: parseMaxMinutes(o.maxMinutes) } : {}),
 })
 

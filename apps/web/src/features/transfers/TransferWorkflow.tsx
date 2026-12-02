@@ -206,7 +206,7 @@ export function TransferWorkflow() {
               {destination(tg.destination, (v) => setT('destination', v), 'Destination channel')}
             </>
           )}
-          <div className="rounded-xl border border-line bg-bg p-3 text-xs text-muted"><b className="block text-sm text-fg">Preparation-first workflow</b>Media is inventoried first. Existing metadata and playback assets are reused; new or incomplete records are prepared and saved before delivery.</div>
+          <div className="rounded-xl border border-line bg-bg p-3 text-xs text-muted"><b className="block text-sm text-fg">How a transfer starts</b>Archive X brings the channel's list of videos up to date (new messages only), then moves what you chose. Channels that were scanned before are not scanned again unless you turn on Prepare metadata and snapshots first (Options &amp; Checks).</div>
         </div>
       ) : step === 1 ? (
         <div className="grid gap-4">
@@ -248,6 +248,9 @@ export function TransferWorkflow() {
               <Field label="Videos without saved snapshots" hint="The cover of each transferred video is its 36-frame snapshot set, made when a channel is scanned. A video that has none can be skipped (it stays in the source, and the job lists it) or have the set made from Telegram before it moves.">
                 <Select label="Videos without saved snapshots" value={tg.snapshots} onChange={(v) => setT('snapshots', v as TelegramOptions['snapshots'])} options={SNAPSHOT_CHOICES} />
               </Field>
+              <div className="rounded-xl border border-line p-2"><p className="px-2 pb-1 pt-1 text-xs font-bold text-muted">Preparation</p>
+                <Check checked={tg.prepare} onChange={(v) => setT('prepare', v)} title="Prepare metadata and snapshots first" hint="Off: the channel is moved as Archive X already knows it, with no new scan of the channel. On: the whole source channel is scanned for metadata and snapshots before anything moves (slow on a big channel)." />
+              </div>
               <div className="rounded-xl border border-line p-2"><p className="px-2 pb-1 pt-1 text-xs font-bold text-muted">Duplicate checks and cleanup</p>
                 <Check checked={tg.dupSource} onChange={(v) => setT('dupSource', v)} title="Check source duplicates" />
                 <Check checked={tg.dupDestination} onChange={(v) => setT('dupDestination', v)} title="Check destination" />
@@ -265,7 +268,7 @@ export function TransferWorkflow() {
           <dl className="grid gap-1.5 rounded-xl bg-bg p-3 text-sm">
             {(source === 'local'
               ? [['Source', scanned ? 'Scanned local folder' : 'Local files'], ['Media', local.images ? 'Images (as documents)' : 'Videos'], ['Folder', scanned ? folderName(scanned) : local.folder || '—'], ['Destination', local.destination ? nameOf(local.destination) : '—'], ['Include subfolders', scanned ? 'As added in Settings' : local.subfolders ? 'Yes' : 'No'], ['Delete local source after delivery', local.deleteSource ? 'Yes' : 'No'], ...(local.images ? [] : [['Orientation', local.orientation], ['Resolution', local.resolution], ['Length', describeMaxMinutes(local.maxMinutes)], ['Oversized files', local.oversized === 'optimize' ? 'Optimize to fit' : 'Skip']])]
-              : [['Source', 'Telegram media'], ['From', tg.channels.map(nameOf).join(', ') || '—'], ['Destination', tg.destination ? nameOf(tg.destination) : '—'], ['Media', `${tg.sourceMedia === 'VIDEO' ? 'Video' : 'File'} → ${tg.destinationMedia === 'VIDEO' ? 'Video' : 'File'}`], ['Orientation', tg.orientation], ['Resolution', tg.resolution], ['Duplicate checks', [tg.dupSource && 'source', tg.dupDestination && 'destination', tg.dupDb && 'database'].filter(Boolean).join(', ') || 'none'], ['Cleanup', tg.cleanup ? `Yes → ${nameOf(tg.trash)}` : 'No'], ['Length', describeMaxMinutes(tg.maxMinutes)], ['Without saved snapshots', tg.snapshots === 'generate' ? 'Make them from Telegram first' : 'Skip them (source kept)']]
+              : [['Source', 'Telegram media'], ['From', tg.channels.map(nameOf).join(', ') || '—'], ['Destination', tg.destination ? nameOf(tg.destination) : '—'], ['Media', `${tg.sourceMedia === 'VIDEO' ? 'Video' : 'File'} → ${tg.destinationMedia === 'VIDEO' ? 'Video' : 'File'}`], ['Orientation', tg.orientation], ['Resolution', tg.resolution], ['Duplicate checks', [tg.dupSource && 'source', tg.dupDestination && 'destination', tg.dupDb && 'database'].filter(Boolean).join(', ') || 'none'], ['Cleanup', tg.cleanup ? `Yes → ${nameOf(tg.trash)}` : 'No'], ['Length', describeMaxMinutes(tg.maxMinutes)], ['Without saved snapshots', tg.snapshots === 'generate' ? 'Make them from Telegram first' : 'Skip them (source kept)'], ['Scan the channel first', tg.prepare ? 'Yes: metadata and snapshots' : 'No: move it as it is']]
             ).map(([k, v]) => <div key={k} className="grid grid-cols-[minmax(0,150px)_minmax(0,1fr)] gap-3"><dt className="text-muted">{k}</dt><dd className="font-semibold [overflow-wrap:anywhere]">{v}</dd></div>)}
           </dl>
           {problem ? <p role="alert" className="mt-2 text-sm text-warn">{problem}</p> : <p className="mt-2 text-sm text-muted">Everything needed is set. Continue to Run.</p>}

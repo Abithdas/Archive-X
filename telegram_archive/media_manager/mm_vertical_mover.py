@@ -1985,7 +1985,8 @@ async def telegram_transfer_job_main(*, job_id=None, resume_job_id=None, job_det
             "destination_channel": {"id": int(destination.id), "title": channel_display_name(destination)},
             "job_id": str(job_id or ""), "duplicate_policy": duplicate_policy, "cover_policy": cover_policy,
             "duplicate_check": duplicate_check, "cleanup": job_detail.get("cleanup") or {},
-            "processing_policy": "INVENTORY_THEN_METADATA_ASSETS_THEN_TRANSFER",
+            "prepare_metadata": bool(job_detail.get("prepare_metadata", False)),
+            "processing_policy": "INVENTORY_THEN_METADATA_ASSETS_THEN_TRANSFER" if job_detail.get("prepare_metadata") else "INVENTORY_THEN_TRANSFER",
         }
         transfer_job_state_save(state)
         print("Configured by Telegram Transfer Manager module; no interactive mode selection is required.")
@@ -2268,13 +2269,25 @@ async def telegram_transfer_job_main(*, job_id=None, resume_job_id=None, job_det
     if duplicate_check.get("destination", True):
         destination_duplicate_index = await build_transfer_destination_duplicate_index(client, destination)
 
-    metadata_job = await _run_metadata_child_job(
-        globals().get("MEDIA_MANAGER_DB"), job_manager, manager_loop,
-        parent_job_id=job_id, channel_ids=preparation_channels,
-        stages=["metadata", "performers", "channel_data"] + ([] if cover_policy == "EXISTING" else ["snapshots"]),
-        label="Metadata & Assets", existing_job_id=child_jobs.get("metadata_assets"),
-    )
-    child_jobs["metadata_assets"] = metadata_job
+    # Scanning the whole source channel for metadata and snapshots before anything moves is opt-in ("Prepare metadata and snapshots first"): a channel that was
+    # scanned already is moved as it is, each video using the snapshots saved for it (and the job's choice for a video that has none). When it is asked for,
+    # a preparation that fails or is stopped no longer cancels the move: what it did prepare is used.
+    cfg_prepare = bool((state.get("config") or {}).get("prepare_metadata", False))
+    if cfg_prepare:
+        try:
+            metadata_job = await _run_metadata_child_job(
+                globals().get("MEDIA_MANAGER_DB"), job_manager, manager_loop,
+                parent_job_id=job_id, channel_ids=preparation_channels,
+                stages=["metadata", "performers", "channel_data"] + ([] if cover_policy == "EXISTING" else ["snapshots"]),
+                label="Metadata & Assets", existing_job_id=child_jobs.get("metadata_assets"),
+            )
+            child_jobs["metadata_assets"] = metadata_job
+        except RuntimeError as prep_exc:
+            globals().get("MEDIA_MANAGER_DB").log(f"Telegram Transfer Manager: preparing metadata and snapshots stopped ({prep_exc}); moving with what is prepared", "WARN",
+                                                   event="telegram_transfer.preparation_skipped", job_id=job_id)
+            print(f"[PREPARATION] Stopped: {prep_exc}. Moving with what is already prepared.")
+    else:
+        print("[PREPARATION] Metadata and snapshots are not prepared first: the channel is moved as it is scanned (turn on \"Prepare metadata and snapshots first\" to scan it again).")
     transfer_job_state_save(state)
 
     total_complete = total_failed = total_skipped = total_duplicates = total_needs_snapshots = 0

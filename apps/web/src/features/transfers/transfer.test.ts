@@ -32,8 +32,12 @@ describe('payloads', () => {
   it('telegram payload nests duplicate checks and cleanup', () => {
     expect(telegramPayload({ ...DEFAULT_TELEGRAM, channels: ['1', '2'], destination: '3', dupDb: false, cleanup: true, trash: '9' })).toEqual({
       source: 'telegram', source_channels: ['1', '2'], destination_channel: '3', source_mode: 'VIDEO', destination_mode: 'VIDEO', orientation: 'BOTH', resolution_filter: 'ANY',
-      duplicate_check: { source: true, destination: true, database: false }, cleanup: { enabled: true, trash_channel: '9' }, snapshot_policy: 'existing',
+      duplicate_check: { source: true, destination: true, database: false }, cleanup: { enabled: true, trash_channel: '9' }, snapshot_policy: 'existing', prepare_metadata: false,
     })
+  })
+  it('asks for the channel to be scanned first only when told to', () => {
+    expect(telegramPayload({ ...DEFAULT_TELEGRAM, channels: ['1'], destination: '2' }).prepare_metadata).toBe(false)
+    expect(telegramPayload({ ...DEFAULT_TELEGRAM, channels: ['1'], destination: '2', prepare: true }).prepare_metadata).toBe(true)
   })
   it('sends the length limit only when one is set, for both sources', () => {
     expect('max_duration_minutes' in telegramPayload({ ...DEFAULT_TELEGRAM, channels: ['1'], destination: '2' })).toBe(false)
