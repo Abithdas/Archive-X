@@ -384,6 +384,11 @@ def test_uploading_a_folder_keeps_the_files_and_follows_the_safety_rules(tmp_pat
     assert detail["delete_local_after_delivery"] is False and detail["folder"] == str(root) and detail["include_subfolders"] is True      # the files stay on this PC
     gone = c.post(url, json={"destination": "-1005", "keep_files": False}, headers=H).json()
     assert _json.loads(db.get_job(gone["job_id"])["detail"])["delete_local_after_delivery"] is True                                           # only when asked for
+    assert (detail["orientation"], detail["resolution_filter"], detail["oversized_file_policy"]) == ("BOTH", "ANY", "optimize") and "max_duration_minutes" not in detail
+    chosen = c.post(url, json={"destination": "-1005", "orientation": "VERTICAL", "resolution_filter": "1080P", "max_duration_minutes": 10, "oversized_file_policy": "skip"}, headers=H).json()
+    picked = _json.loads(db.get_job(chosen["job_id"])["detail"])                                                                               # the same filters as an upload of any folder
+    assert (picked["orientation"], picked["resolution_filter"], picked["max_duration_minutes"], picked["oversized_file_policy"]) == ("VERTICAL", "1080P", 10, "skip")
+    assert c.post(url, json={"destination": "-1005", "orientation": "SIDEWAYS"}, headers=H).status_code == 400
     assert c.post(f"/api/local-folders/{sid}", json={"excluded": [str(root / "x")]}, headers=H).status_code == 200
     with db.lock:
         db.conn.execute("UPDATE local_sources SET excluded='[\"sub\"]' WHERE id=?", (sid,))

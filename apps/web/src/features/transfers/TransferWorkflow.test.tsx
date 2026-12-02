@@ -211,9 +211,24 @@ describe('A scanned local folder', () => {
     fireEvent.change(dest, { target: { value: '-1001' } })
     toRun()
     fireEvent.click(await screen.findByRole('button', { name: 'Upload scanned folder' }))
-    await waitFor(() => expect(calls.find((c) => c.url === '/api/local-folders/3/upload')?.body).toEqual({ destination: '-1001', keep_files: true }))
+    await waitFor(() => expect(calls.find((c) => c.url === '/api/local-folders/3/upload')?.body).toEqual({ destination: '-1001', keep_files: true, resolution_filter: 'ANY', orientation: 'BOTH', oversized_file_policy: 'optimize' }))
     expect(calls.some((c) => c.url === '/api/telegram-transfer/start')).toBe(false)
     expect(await screen.findByText(/Upload to Family films started: 11 videos with snapshots ready/)).toBeInTheDocument()
+  })
+
+  it('has the same filters as an upload of any folder, and sends them with the upload', async () => {
+    const calls = mount(withFolders)
+    await screen.findByRole('option', { name: 'Films · SFW · 12 videos' })
+    fireEvent.change(await screen.findByRole('combobox', { name: 'Folder to upload' }), { target: { value: '3' } })
+    await screen.findByRole('option', { name: 'Family films' })
+    fireEvent.change(await screen.findByRole('combobox', { name: 'Destination channel' }), { target: { value: '-1001' } })
+    next(/Next: Options/)
+    fireEvent.change(screen.getByLabelText('Video orientation for the scanned folder'), { target: { value: 'VERTICAL' } })
+    fireEvent.change(screen.getByLabelText('Only scanned-folder videos shorter than this many minutes'), { target: { value: '10' } })
+    fireEvent.change(screen.getByLabelText('Oversized file handling for the scanned folder'), { target: { value: 'skip' } })
+    next(/Next: Review/); next(/Next: Run/)
+    fireEvent.click(await screen.findByRole('button', { name: 'Upload scanned folder' }))
+    await waitFor(() => expect(calls.find((c) => c.url === '/api/local-folders/3/upload')?.body).toEqual({ destination: '-1001', keep_files: true, resolution_filter: 'ANY', orientation: 'VERTICAL', oversized_file_policy: 'skip', max_duration_minutes: 10 }))
   })
 
   it('keeps the files unless deleting them is chosen, and says what that means', async () => {
@@ -223,12 +238,12 @@ describe('A scanned local folder', () => {
     await screen.findByRole('option', { name: 'Family films' })
     fireEvent.change(await screen.findByRole('combobox', { name: 'Destination channel' }), { target: { value: '-1001' } })
     next(/Next: Options/)
-    expect(screen.getByText(/uploaded as it is/)).toBeInTheDocument()
+    expect(screen.getByText(/uploaded with its snapshots/)).toBeInTheDocument()
     fireEvent.click(screen.getByRole('checkbox', { name: /Delete local source after verified delivery/ }))
     expect(screen.getByRole('alert')).toHaveTextContent(/cannot be brought back/)
     next(/Next: Review/); next(/Next: Run/)
     fireEvent.click(await screen.findByRole('button', { name: 'Upload scanned folder' }))
-    await waitFor(() => expect(calls.find((c) => c.url === '/api/local-folders/3/upload')?.body).toEqual({ destination: '-1001', keep_files: false }))
+    await waitFor(() => expect(calls.find((c) => c.url === '/api/local-folders/3/upload')?.body).toEqual({ destination: '-1001', keep_files: false, resolution_filter: 'ANY', orientation: 'BOTH', oversized_file_policy: 'optimize' }))
   })
 
   it('needs a destination of its kind, and a folder is never listed as a Telegram source', async () => {

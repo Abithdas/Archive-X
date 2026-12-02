@@ -33,9 +33,11 @@ export interface TelegramOptions {
   maxMinutes: string
   /** Scan the source channels for metadata and snapshots before moving (off: a channel that was scanned already is moved as it is). */
   prepare: boolean
+  /** Delete each video from the source channel once its copy in the destination is verified (a move). Off: the source stays (a copy). */
+  deleteSource: boolean
 }
 export const DEFAULT_LOCAL: LocalOptions = { folder: '', destination: '', images: false, subfolders: false, deleteSource: true, resolution: 'ANY', orientation: 'BOTH', oversized: 'optimize', maxMinutes: '' }
-export const DEFAULT_TELEGRAM: TelegramOptions = { channels: [], destination: '', sourceMedia: 'VIDEO', destinationMedia: 'VIDEO', orientation: 'BOTH', resolution: 'ANY', dupSource: true, dupDestination: true, dupDb: true, cleanup: false, trash: '', snapshots: 'existing', maxMinutes: '', prepare: false }
+export const DEFAULT_TELEGRAM: TelegramOptions = { channels: [], destination: '', sourceMedia: 'VIDEO', destinationMedia: 'VIDEO', orientation: 'BOTH', resolution: 'ANY', dupSource: true, dupDestination: true, dupDb: true, cleanup: false, trash: '', snapshots: 'existing', maxMinutes: '', prepare: false, deleteSource: true }
 
 /** The limit as a number of minutes: undefined when empty or 0 (no limit), NaN when it is not a positive number. */
 export function parseMaxMinutes(text: string): number | undefined {
@@ -77,7 +79,7 @@ export const telegramPayload = (o: TelegramOptions) => ({
   source: 'telegram', source_channels: o.channels, destination_channel: o.destination, source_mode: o.sourceMedia, destination_mode: o.destinationMedia,
   orientation: o.orientation || 'BOTH', resolution_filter: o.resolution || 'ANY',
   duplicate_check: { source: o.dupSource, destination: o.dupDestination, database: o.dupDb }, cleanup: { enabled: o.cleanup, trash_channel: o.trash },
-  snapshot_policy: o.snapshots || 'existing', prepare_metadata: Boolean(o.prepare),
+  snapshot_policy: o.snapshots || 'existing', prepare_metadata: Boolean(o.prepare), delete_source: Boolean(o.deleteSource),
   ...(parseMaxMinutes(o.maxMinutes) ? { max_duration_minutes: parseMaxMinutes(o.maxMinutes) } : {}),
 })
 
@@ -128,11 +130,17 @@ export const folderLabel = (f: ScannedFolder): string => `${folderName(f)} · ${
 /** A folder holds one kind, and so does a channel: only the channels of the folder's kind (and never another folder) can receive it. */
 export const channelsForFolder = <T extends { role?: string | null; content_rating?: string | null }>(channels: readonly T[], folder: Pick<ScannedFolder, 'content_rating'>): T[] =>
   channels.filter((c) => c.role !== 'local' && (c.content_rating ?? 'nsfw') === folder.content_rating)
-export function validateScanned(folder: ScannedFolder | null, destination: string): string {
+export function validateScanned(folder: ScannedFolder | null, destination: string, maxMinutes = ''): string {
   if (!folder) return 'Choose a scanned folder.'
   if (!folder.videos) return 'This folder has no videos to upload yet.'
   if (!destination) return 'Choose a destination channel.'
+  if (Number.isNaN(parseMaxMinutes(maxMinutes))) return MAX_MINUTES_PROBLEM
   return ''
+}
+/** What a scanned folder's upload is told: the same filters and file-size handling as an upload of any folder. */
+export function scannedPayload(o: LocalOptions) {
+  const limit = parseMaxMinutes(o.maxMinutes)
+  return { destination: o.destination, keep_files: !o.deleteSource, resolution_filter: o.resolution || 'ANY', orientation: o.orientation || 'BOTH', oversized_file_policy: o.oversized || 'optimize', ...(limit ? { max_duration_minutes: limit } : {}) }
 }
 export function scannedMessage(r: { seeded: number; rebuilt: number; skipped: number; destination: string }): string {
   const ready = r.seeded + r.rebuilt

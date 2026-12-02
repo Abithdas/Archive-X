@@ -40,3 +40,22 @@ def test_a_transfer_does_not_scan_the_channel_first_unless_asked(tmp_path, monke
     r = _start(c, prepare_metadata=True)
     d = _detail(db, r.json()["id"])
     assert d["prepare_metadata"] is True and d["processing_policy"] == "INVENTORY_THEN_METADATA_ASSETS_THEN_TRANSFER"
+
+
+def test_a_transfer_moves_by_default_and_copies_when_the_source_is_kept(tmp_path, monkeypatch):
+    db, c = _client(tmp_path, monkeypatch)
+    assert _detail(db, _start(c).json()["id"])["delete_source"] is True
+    assert _detail(db, _start(c, delete_source=False).json()["id"])["delete_source"] is False
+
+
+def test_a_copy_records_the_verified_pair_and_leaves_the_source_alone():
+    import asyncio
+    from types import SimpleNamespace
+    from telegram_archive.media_manager import telegram_media_manager as mv
+    assert mv._keeps_source({"config": {"delete_source": False}}) is True
+    assert mv._keeps_source({"config": {"delete_source": True}}) is False
+    assert mv._keeps_source({"config": {}}) is False and mv._keeps_source({}) is False      # anything else is a move, as always
+    entry, saved = {}, []
+    p = SimpleNamespace(entry=entry, message=SimpleNamespace(id=5), source_ids=[5, 6], dest_video_id=9, prepared_display_name="clip")
+    asyncio.run(mv._complete_deleted_move(None, None, p, None, lambda st: saved.append(1), {"config": {"delete_source": False}}))
+    assert entry == {"source_deleted": False, "status": "COMPLETE"} and saved

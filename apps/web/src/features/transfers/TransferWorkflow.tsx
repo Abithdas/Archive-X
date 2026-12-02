@@ -11,7 +11,7 @@ import { Segmented } from '@/design/Segmented'
 import { CARD, CHANNEL_LIST, Check, FIELD, Field, Stepper, detail, videosHint } from './parts'
 import { ChannelAvatar } from '@/features/channels/ChannelAvatar'
 import {
-  DEFAULT_LOCAL, DEFAULT_TELEGRAM, ORIENTATIONS, channelsForFolder, folderLabel, folderName, scannedMessage, validateScanned, RESOLUTIONS, SNAPSHOT_CHOICES, describeMaxMinutes, localPayload, planPhotoScan, resolveAsk, startMessage, telegramPayload, validateLocal, validateTelegram,
+  DEFAULT_LOCAL, DEFAULT_TELEGRAM, ORIENTATIONS, channelsForFolder, folderLabel, folderName, scannedMessage, scannedPayload, validateScanned, RESOLUTIONS, SNAPSHOT_CHOICES, describeMaxMinutes, localPayload, planPhotoScan, resolveAsk, startMessage, telegramPayload, validateLocal, validateTelegram,
   type LocalOptions, type PhotoPlan, type PhotoScan, type ScannedFolder, type Source, type TelegramOptions,
 } from './transfer'
 
@@ -49,7 +49,7 @@ export function TransferWorkflow() {
   const nameOf = (id: string) => chans.find((c) => c.telegram_id === id)?.title ?? id
   const setL = <K extends keyof LocalOptions>(k: K, v: LocalOptions[K]) => setLocal((o) => ({ ...o, [k]: v }))
   const setT = <K extends keyof TelegramOptions>(k: K, v: TelegramOptions[K]) => setTg((o) => ({ ...o, [k]: v }))
-  const problem = source === 'local' ? (scanned ? validateScanned(scanned, local.destination) : validateLocal(local)) : validateTelegram(tg)
+  const problem = source === 'local' ? (scanned ? validateScanned(scanned, local.destination, local.maxMinutes) : validateLocal(local)) : validateTelegram(tg)
   const canNext = step >= 2 || problem === ''
 
   // The folder chosen last time comes back pre-filled (classic: loadFolderPreference).
@@ -109,7 +109,7 @@ export function TransferWorkflow() {
     setMsg('')
     try {
       if (source === 'local' && scanned) {
-        const r = await api<{ seeded: number; rebuilt: number; skipped: number; destination: string }>(`/api/local-folders/${scanned.id}/upload`, { method: 'POST', json: { destination: local.destination, keep_files: !local.deleteSource } })
+        const r = await api<{ seeded: number; rebuilt: number; skipped: number; destination: string }>(`/api/local-folders/${scanned.id}/upload`, { method: 'POST', json: scannedPayload(local) })
         finish(scannedMessage(r), true)
         void qc.invalidateQueries({ queryKey: ['lanes'] })
         void qc.invalidateQueries({ queryKey: ['status'] })
@@ -213,7 +213,13 @@ export function TransferWorkflow() {
           <div><h3 className="text-[15px] font-bold">2 · Options &amp; Checks</h3></div>
           {source === 'local' && scanned ? (
             <>
-              <p className="text-sm text-muted">A scanned folder is uploaded as it is: every video in it, with its snapshots and what is known about it. Filters and file-size handling do not apply here; use Any folder above for those.</p>
+              <p className="text-sm text-muted">A scanned folder is uploaded with its snapshots and what is known about each video, so nothing is made or looked up twice. Videos already delivered to Telegram are recognised by their fingerprint and not sent again.</p>
+              <Field label="Video orientation" hint="Uses the displayed orientation, including phone rotation metadata. A specific orientation skips files with unknown dimensions."><Select label="Video orientation for the scanned folder" value={local.orientation} onChange={(v) => setL('orientation', v)} options={ORIENTATIONS} /></Field>
+              <Field label="Source resolution" hint="Filters original files; no re-encoding. A specific tier skips unknown dimensions."><Select label="Source resolution for the scanned folder" value={local.resolution} onChange={(v) => setL('resolution', v)} options={RESOLUTIONS} /></Field>
+              <Field label="Only videos shorter than (minutes)" hint="Leave empty for any length. 10 sends only videos under 10 minutes; a video exactly 10:00 long, or one whose length cannot be read, is left out."><input value={local.maxMinutes} onChange={(e) => setL('maxMinutes', e.target.value)} inputMode="decimal" placeholder="Any length" aria-label="Only scanned-folder videos shorter than this many minutes" className={FIELD} /></Field>
+              <Field label="When a file exceeds Telegram's safe upload limit" hint="Optimize keeps one Telegram file but re-encodes when needed. Skip leaves oversized files on your device without uploading them.">
+                <Select label="Oversized file handling for the scanned folder" value={local.oversized} onChange={(v) => setL('oversized', v as LocalOptions['oversized'])} options={[['optimize', 'Optimize to fit (may reduce quality; original preserved)'], ['skip', 'Skip oversized files (keep local source)']]} />
+              </Field>
               <div className="rounded-xl border border-line p-2"><Check checked={local.deleteSource} onChange={(v) => setL('deleteSource', v)} title="Delete local source after verified delivery" hint="Off by default. Each file is deleted from this PC only after Telegram has confirmed it." /></div>
               {local.deleteSource ? <p role="alert" className="rounded-xl bg-bad/10 px-3 py-2 text-xs text-bad">Files deleted from this PC cannot be brought back from here.</p> : null}
             </>
@@ -248,6 +254,10 @@ export function TransferWorkflow() {
               <Field label="Videos without saved snapshots" hint="The cover of each transferred video is its 36-frame snapshot set, made when a channel is scanned. A video that has none can be skipped (it stays in the source, and the job lists it) or have the set made from Telegram before it moves.">
                 <Select label="Videos without saved snapshots" value={tg.snapshots} onChange={(v) => setT('snapshots', v as TelegramOptions['snapshots'])} options={SNAPSHOT_CHOICES} />
               </Field>
+              <div className="rounded-xl border border-line p-2">
+                <Check checked={tg.deleteSource} onChange={(v) => setT('deleteSource', v)} title="Delete source after verified delivery" hint="On: the transfer moves each video, deleting it from the source channel only after its copy in the destination is verified. Off: the videos are copied and stay in the source." />
+              </div>
+              {!tg.deleteSource ? <p className="rounded-xl bg-surface-3 px-3 py-2 text-xs text-muted">Copy only: the source channel keeps every video. Run it again later and Check destination skips what is already there.</p> : null}
               <div className="rounded-xl border border-line p-2"><p className="px-2 pb-1 pt-1 text-xs font-bold text-muted">Preparation</p>
                 <Check checked={tg.prepare} onChange={(v) => setT('prepare', v)} title="Prepare metadata and snapshots first" hint="Off: the channel is moved as Archive X already knows it, with no new scan of the channel. On: the whole source channel is scanned for metadata and snapshots before anything moves (slow on a big channel)." />
               </div>
@@ -268,7 +278,7 @@ export function TransferWorkflow() {
           <dl className="grid gap-1.5 rounded-xl bg-bg p-3 text-sm">
             {(source === 'local'
               ? [['Source', scanned ? 'Scanned local folder' : 'Local files'], ['Media', local.images ? 'Images (as documents)' : 'Videos'], ['Folder', scanned ? folderName(scanned) : local.folder || '—'], ['Destination', local.destination ? nameOf(local.destination) : '—'], ['Include subfolders', scanned ? 'As added in Settings' : local.subfolders ? 'Yes' : 'No'], ['Delete local source after delivery', local.deleteSource ? 'Yes' : 'No'], ...(local.images ? [] : [['Orientation', local.orientation], ['Resolution', local.resolution], ['Length', describeMaxMinutes(local.maxMinutes)], ['Oversized files', local.oversized === 'optimize' ? 'Optimize to fit' : 'Skip']])]
-              : [['Source', 'Telegram media'], ['From', tg.channels.map(nameOf).join(', ') || '—'], ['Destination', tg.destination ? nameOf(tg.destination) : '—'], ['Media', `${tg.sourceMedia === 'VIDEO' ? 'Video' : 'File'} → ${tg.destinationMedia === 'VIDEO' ? 'Video' : 'File'}`], ['Orientation', tg.orientation], ['Resolution', tg.resolution], ['Duplicate checks', [tg.dupSource && 'source', tg.dupDestination && 'destination', tg.dupDb && 'database'].filter(Boolean).join(', ') || 'none'], ['Cleanup', tg.cleanup ? `Yes → ${nameOf(tg.trash)}` : 'No'], ['Length', describeMaxMinutes(tg.maxMinutes)], ['Without saved snapshots', tg.snapshots === 'generate' ? 'Make them from Telegram first' : 'Skip them (source kept)'], ['Scan the channel first', tg.prepare ? 'Yes: metadata and snapshots' : 'No: move it as it is']]
+              : [['Source', 'Telegram media'], ['From', tg.channels.map(nameOf).join(', ') || '—'], ['Destination', tg.destination ? nameOf(tg.destination) : '—'], ['Media', `${tg.sourceMedia === 'VIDEO' ? 'Video' : 'File'} → ${tg.destinationMedia === 'VIDEO' ? 'Video' : 'File'}`], ['Orientation', tg.orientation], ['Resolution', tg.resolution], ['Duplicate checks', [tg.dupSource && 'source', tg.dupDestination && 'destination', tg.dupDb && 'database'].filter(Boolean).join(', ') || 'none'], ['Cleanup', tg.cleanup ? `Yes → ${nameOf(tg.trash)}` : 'No'], ['Length', describeMaxMinutes(tg.maxMinutes)], ['Without saved snapshots', tg.snapshots === 'generate' ? 'Make them from Telegram first' : 'Skip them (source kept)'], ['Scan the channel first', tg.prepare ? 'Yes: metadata and snapshots' : 'No: move it as it is'], ['Delete source after delivery', tg.deleteSource ? 'Yes (a move)' : 'No (a copy)']]
             ).map(([k, v]) => <div key={k} className="grid grid-cols-[minmax(0,150px)_minmax(0,1fr)] gap-3"><dt className="text-muted">{k}</dt><dd className="font-semibold [overflow-wrap:anywhere]">{v}</dd></div>)}
           </dl>
           {problem ? <p role="alert" className="mt-2 text-sm text-warn">{problem}</p> : <p className="mt-2 text-sm text-muted">Everything needed is set. Continue to Run.</p>}

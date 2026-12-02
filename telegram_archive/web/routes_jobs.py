@@ -712,6 +712,8 @@ def register_job_routes(
                 "snapshot_policy": snapshot_policy,
                 # Scanning the whole source channel for metadata and snapshots before moving anything is opt-in: a channel that was scanned already is moved as it is.
                 "prepare_metadata": bool(data.get("prepare_metadata", False)),
+                # A transfer moves (the source is deleted once the copy is verified) unless the page turns "Delete source after verified delivery" off.
+                "delete_source": bool(data.get("delete_source", True)),
                 "source_count": len(source_channels),
                 "processing_policy": "INVENTORY_THEN_METADATA_ASSETS_THEN_TRANSFER" if data.get("prepare_metadata") else "INVENTORY_THEN_TRANSFER",
             })

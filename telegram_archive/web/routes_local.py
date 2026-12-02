@@ -301,6 +301,19 @@ def register_local_routes(router: APIRouter, *, db, require_auth, config, jobs=N
         keep_files = body.get("keep_files", True) is not False
         if not destination.lstrip("-").isdigit():
             raise HTTPException(400, "Choose the Telegram channel to upload to")
+        # The same filters and file-size handling as an upload of any folder (Options & Checks): the upload job applies them to each video.
+        from ..core.resolution_filter import normalize_resolution_filter
+        from ..core.duration_filter import normalize_max_minutes
+        from ..core.upload_limits import normalize_oversized_file_policy
+        try:
+            resolution_filter = normalize_resolution_filter(body.get("resolution_filter"))
+            max_minutes = normalize_max_minutes(body.get("max_duration_minutes"))
+            oversized_policy = normalize_oversized_file_policy(body.get("oversized_file_policy"), legacy_split_upload=False, default="optimize")
+        except ValueError as exc:
+            raise HTTPException(400, str(exc)) from exc
+        orientation = str(body.get("orientation") or "BOTH").upper()
+        if orientation not in {"HORIZONTAL", "VERTICAL", "BOTH"}:
+            raise HTTPException(400, "Invalid video orientation")
         ch = ls.channel_id(int(source_id))
 
         def prepare():
@@ -336,7 +349,11 @@ def register_local_routes(router: APIRouter, *, db, require_auth, config, jobs=N
                 tally[key] = tally.get(key, 0) + 1
                 if key == "skipped" and len(why) < 5:
                     why.append(out)
-            detail = json.dumps({"folder": src["path"], "include_subfolders": bool(src["recursive"]), "delete_local_after_delivery": not keep_files, "origin": "local_folder", "local_folder_id": int(source_id)})
+            options = {"folder": src["path"], "include_subfolders": bool(src["recursive"]), "delete_local_after_delivery": not keep_files, "origin": "local_folder", "local_folder_id": int(source_id),
+                       "resolution_filter": resolution_filter, "orientation": orientation, "oversized_file_policy": oversized_policy, "split_upload": oversized_policy == "split"}
+            if max_minutes is not None:
+                options["max_duration_minutes"] = max_minutes
+            detail = json.dumps(options)
             jid = db.create_job("UPLOAD_LOCAL", "", destination, False, detail=detail)
             jobs.submit(jid)
             return {"ok": True, "job_id": jid, "destination": dest["title"], "keep_files": keep_files, **tally, "why": why}

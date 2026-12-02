@@ -906,9 +906,21 @@ async def _bookkeep_verified_move(client, source, destination, p, db, save_state
     print(f"  Deleting SOURCE after destination verification (video + associated thumbnail if present): {source_ids}")
 
 
+def _keeps_source(state) -> bool:
+    """The job was told to copy: the source messages stay (Options & Checks, "Delete source after verified delivery" off). Anything else moves, as always."""
+    config = (state or {}).get("config") if isinstance(state, dict) else None
+    return isinstance(config, dict) and config.get("delete_source") is False
+
+
 async def _complete_deleted_move(source, destination, p, db, save_state_fn, state):
-    """The source messages are gone (confirmed): record that, and finish the item."""
+    """The source messages are gone (confirmed): record that, and finish the item. A job that keeps its sources records the verified copy only."""
     entry, message = p.entry, p.message
+    if _keeps_source(state):
+        entry["source_deleted"] = False
+        entry["status"] = "COMPLETE"
+        save_state_fn(state)
+        print(f"  COPY COMPLETE (source kept): {p.prepared_display_name or safe_video_name(message)}")
+        return
     source_thumbnail_id = int(entry.get("source_thumbnail_message_id_to_delete") or 0)
     if source_thumbnail_id > 0 and source_thumbnail_id in p.source_ids[1:]:
         _mark_moved_source_thumbnail_deleted(db, source, source_thumbnail_id)
@@ -1001,6 +1013,9 @@ async def _media_finish_moves(client, source, destination, pendings, state, sour
         live = recorded
         # ---- 3. delete the sources of the videos that got this far, together; confirm together
         removed = []
+        if live and _keeps_source(state):
+            removed = list(live)      # a copy: every verified pair is finished, nothing is deleted from the source
+            live = []
         if live:
             all_ids = list(dict.fromkeys(i for k in live for i in pendings[k].source_ids))
             started = time.monotonic()
@@ -1986,6 +2001,7 @@ async def telegram_transfer_job_main(*, job_id=None, resume_job_id=None, job_det
             "job_id": str(job_id or ""), "duplicate_policy": duplicate_policy, "cover_policy": cover_policy,
             "duplicate_check": duplicate_check, "cleanup": job_detail.get("cleanup") or {},
             "prepare_metadata": bool(job_detail.get("prepare_metadata", False)),
+            "delete_source": bool(job_detail.get("delete_source", True)),
             "processing_policy": "INVENTORY_THEN_METADATA_ASSETS_THEN_TRANSFER" if job_detail.get("prepare_metadata") else "INVENTORY_THEN_TRANSFER",
         }
         transfer_job_state_save(state)
@@ -2212,7 +2228,7 @@ async def telegram_transfer_job_main(*, job_id=None, resume_job_id=None, job_det
     print("Metadata            : persisted Archive X catalogue; no provider refresh during transfer")
     print("Thumbnail           : Archive X playback snapshot (representative frame from retained 36-frame set)")
     print("Caption             : title / studio / performers / date only; tags excluded")
-    print("Source deletion     : ONLY after destination verification")
+    print("Source deletion     : " + ("NO: the source is kept (a copy)" if _keeps_source(state) else "ONLY after destination verification"))
     print("Duplicate cleanup   : separate job; not mixed into this transfer")
     if source_mode == "FILE" and destination_mode == "VIDEO":
         print("FILE -> VIDEO       : temporary download + conversion/upload required")
