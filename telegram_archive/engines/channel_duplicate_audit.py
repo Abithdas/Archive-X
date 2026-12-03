@@ -58,7 +58,7 @@ def load_indexed_video_rows(
         if full_record
         else (
             "m.id,m.source_channel,m.source_message_id,m.title,m.filename,m.size,m.duration,"
-            "m.width,m.height,m.upload_date,m.thumbnail_message_id,m.oshash,m.uploaded_oshash"
+            "m.width,m.height,m.bitrate,m.fps,m.codec,m.upload_date,m.thumbnail_message_id,m.oshash,m.uploaded_oshash"
         )
     )
     with db.reading() as conn:
@@ -182,6 +182,9 @@ def build_duplicate_groups(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "duration": float(row.get("duration") or 0),
                 "width": int(row.get("width") or 0),
                 "height": int(row.get("height") or 0),
+                "bitrate": int(row.get("bitrate") or 0),
+                "fps": float(row.get("fps") or 0),
+                "codec": str(row.get("codec") or ""),
                 "upload_date": str(row.get("upload_date") or ""),
                 "thumbnail_message_id": thumb_id or None,
                 "document_id": row_document_id(row) or None,

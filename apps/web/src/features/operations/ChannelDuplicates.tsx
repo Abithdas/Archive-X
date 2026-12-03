@@ -11,7 +11,7 @@ import { ZoomImage } from '@/design/ImageZoom'
 import { AnimatePresence, motion, panelItem } from '@/design/motion'
 import { smokeKey } from '@/design/smoke'
 import { cn } from '@/design/cn'
-import { ALL_FAILED, ALL_INDEXED, CHOOSE_SCOPE, DELETE_FAILED, SCAN_FAILED, SNAPSHOT_FRAMES, candidateKey, channelName, confirmCopy, deleteBody, deletePlan, doneToast, formatDuration, formatResolution, formatSize, frameUrl, introText, progressText, resultWarnings, scanSummary, scanTitles, scanUrl, scanningText, scopeOptions, selectionState, stoppedStatus, stoppedToast, validIds, type Candidate, type DeleteResult, type DupScan, withoutCopy } from './dupes'
+import { ALL_FAILED, ALL_INDEXED, CHOOSE_SCOPE, autoSelectLowerQuality, autoSelectNote, DELETE_FAILED, SCAN_FAILED, SNAPSHOT_FRAMES, candidateKey, channelName, confirmCopy, deleteBody, deletePlan, doneToast, formatDuration, formatResolution, formatSize, frameUrl, introText, progressText, resultWarnings, scanSummary, scanTitles, scanUrl, scanningText, scopeOptions, selectionState, stoppedStatus, stoppedToast, validIds, type Candidate, type DeleteResult, type DupScan, withoutCopy } from './dupes'
 
 type Saved = Array<{ telegram_id?: string | number; title?: string | null }>
 const BTN = 'inline-flex h-9 items-center gap-2 rounded-xl border border-line-2 px-3 text-sm font-semibold hover:bg-fg/5 disabled:opacity-50'
@@ -64,7 +64,7 @@ export function Frames({ cid, mid, title }: { cid: string; mid: number; title: s
   )
 }
 
-function Copy({ row, group, saved, picked, disabled, onToggle }: { row: Candidate; group: number; saved: Saved; picked: boolean; disabled: boolean; onToggle: () => void }) {
+function Copy({ row, group, saved, picked, keeping, disabled, onToggle }: { row: Candidate; group: number; saved: Saved; picked: boolean; keeping?: boolean; disabled: boolean; onToggle: () => void }) {
   const mid = Number(row.message_id || 0)
   const cid = String(row.channel_id ?? '')
   const title = String(row.title || row.filename || `Video ${mid}`)
@@ -77,7 +77,7 @@ function Copy({ row, group, saved, picked, disabled, onToggle }: { row: Candidat
           <span>Select to delete</span>
         </label>
         <div className="min-w-0 flex-1 text-left">
-          <b className="block truncate text-sm" title={title}>{title}</b>
+          <b className="block truncate text-sm" title={title}>{title}{keeping ? <span className="ml-2 rounded-full bg-good/15 px-2 py-0.5 text-[10px] font-bold text-good">Keeping · highest quality</span> : null}</b>
           <div className="text-xs text-muted">{channel} · Message ID <b>{mid}</b></div>
           <dl className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-label="Video properties">
             {[['Resolution', formatResolution(row.width, row.height)], ['File size', formatSize(row.size)], ['Duration', formatDuration(row.duration)]].map(([k, v]) => <div key={k}><dt className="inline text-faint">{k} </dt><dd className="inline font-semibold">{v}</dd></div>)}
@@ -110,6 +110,7 @@ function DuplicateDialog({ scope, saved, onClose }: { scope: string; saved: Save
   const [deleting, setDeleting] = useState(false)
   const [note, setNote] = useState('')
   const [picked, setPicked] = useState<Set<string>>(new Set())
+  const [keep, setKeep] = useState<Set<string>>(new Set())      // the copies the automatic choice keeps (marked on the cards)
   const [ask, setAsk] = useState<null | { title: string; text: string; ok: string; run: () => void }>(null)
   const alive = useRef(true)
   useEffect(() => { alive.current = true; return () => { alive.current = false } }, [])
@@ -117,7 +118,7 @@ function DuplicateDialog({ scope, saved, onClose }: { scope: string; saved: Save
 
   const run = useCallback(async (quiet = false) => {
     // `quiet` re-reads the answer without blanking the page, so what is left stays where it is while the check runs.
-    setBusy(true); if (!quiet) { setPicked(new Set()); setScan(null); setStatus(scanningText(all)) }
+    setBusy(true); setKeep(new Set()); if (!quiet) { setPicked(new Set()); setScan(null); setStatus(scanningText(all)) }
     try {
       const r = await api<DupScan>(scanUrl(scope))
       if (!alive.current) return
@@ -133,6 +134,12 @@ function DuplicateDialog({ scope, saved, onClose }: { scope: string; saved: Save
   const titles = scan ? scanTitles(scan, saved) : { title: all ? 'Duplicate videos across channels' : 'Duplicate videos', context: 'Verified duplicate review' }
   const sum = scan ? scanSummary(scan) : null
   const toggle = (key: string) => setPicked((s) => { const n = new Set(s); if (n.has(key)) n.delete(key); else n.add(key); return n })
+
+  // The preference: keep the highest-quality copy of each group, select the lower-quality ones for deletion (up to one batch). Nothing is deleted until confirmed.
+  const autoSelect = () => {
+    const a = autoSelectLowerQuality(groups)
+    setPicked(a.keys); setKeep(a.keep); setNote(autoSelectNote(a))
+  }
 
   const start = () => {
     const plan = deletePlan(groups, picked, saved)
@@ -173,6 +180,7 @@ function DuplicateDialog({ scope, saved, onClose }: { scope: string; saved: Save
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3">
           <div aria-live="polite" className="min-w-0 text-left"><b className="block text-sm">{sel.countText}</b><small className="text-xs text-muted">{sel.hint}</small></div>
           <div className="flex flex-wrap gap-2">
+            <button type="button" disabled={busy || deleting || !groups.length} onClick={autoSelect} className={BTN} title="Keeps the highest-quality copy of each group (picture size, then bitrate, then file size) and selects the others">Auto-select lower quality</button>
             <button type="button" disabled={!sel.canDelete} onClick={start} className="inline-flex h-9 items-center gap-2 rounded-xl bg-bad px-3 text-sm font-bold text-white disabled:opacity-50"><Icon name="trash" className="size-4" />Delete{sel.count ? ` ${sel.count}` : ''} selected</button>
             <button type="button" disabled={busy || deleting} onClick={() => void run()} className={BTN}><Icon name="refresh" className="size-4" />Scan again</button>
             <button type="button" disabled={deleting} onClick={onClose} className={BTN}>Close</button>
@@ -203,7 +211,7 @@ function DuplicateDialog({ scope, saved, onClose }: { scope: string; saved: Save
               <motion.section key={g._id ?? gi} {...panelItem} aria-label={`Group ${gi + 1}`} className="relative grid gap-2 rounded-2xl border border-line p-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-2"><h5 className="text-sm font-bold">Group {gi + 1} <span className="font-normal text-muted">· {Number(g.duplicate_count || rows.length)} matching copies</span></h5><span className="text-[11px] text-accent">{(g.proof ?? []).join(' · ')}</span></div>
                 <AnimatePresence mode="popLayout" initial={false}>
-                  {rows.map((r) => { const k = candidateKey(r); return <motion.div key={k} {...panelItem}><Copy row={r} group={gi} saved={saved} picked={picked.has(k)} disabled={deleting || busy || (!picked.has(k) && !sel.canSelectMore)} onToggle={() => toggle(k)} /></motion.div> })}
+                  {rows.map((r) => { const k = candidateKey(r); return <motion.div key={k} {...panelItem}><Copy row={r} group={gi} saved={saved} picked={picked.has(k)} keeping={keep.has(k) && !picked.has(k)} disabled={deleting || busy || (!picked.has(k) && !sel.canSelectMore)} onToggle={() => toggle(k)} /></motion.div> })}
                 </AnimatePresence>
               </motion.section>
             )

@@ -10,7 +10,7 @@ export const DELETE_FAILED = 'The delete request failed.'
 
 export interface Candidate {
   channel_id?: string | number; message_id?: number; title?: string | null; filename?: string | null; channel_title?: string | null
-  width?: number; height?: number; duration?: number; size?: number
+  width?: number; height?: number; duration?: number; size?: number; bitrate?: number; fps?: number; codec?: string | null
   document_id?: string | null; registry_key?: string | null; oshash?: string | null; registry_oshash?: string | null; uploaded_oshash?: string | null
 }
 export interface DupGroup { candidates?: Candidate[]; proof?: string[]; duplicate_count?: number; _id?: number }
@@ -113,6 +113,58 @@ export function deletePlan(groups: readonly DupGroup[], keys: ReadonlySet<string
     plan.push({ row: t.row, keeper, label: `• ${title} — ${channelName(t.row.channel_id, t.row.channel_title, saved)}, message ${mid}, ${Number(t.row.width || 0)}×${Number(t.row.height || 0)}, ${formatSize(t.row.size)}` })
   }
   return plan
+}
+
+/** How good a copy is, as numbers to compare in this order: picture size (pixels), bitrate (the stored one, else file size over duration), file size, frame rate. A missing value counts as 0, so a copy with known facts beats one without. */
+export function qualityScore(r: Candidate): number[] {
+  const pixels = Math.max(0, Number(r.width) || 0) * Math.max(0, Number(r.height) || 0)
+  const size = Math.max(0, Number(r.size) || 0)
+  const duration = Math.max(0, Number(r.duration) || 0)
+  const bitrate = Number(r.bitrate) > 0 ? Number(r.bitrate) : duration > 0 ? (size * 8) / duration : 0
+  return [pixels, Math.round(bitrate / 1000), size, Math.max(0, Number(r.fps) || 0)]
+}
+const compareQuality = (a: Candidate, b: Candidate): number => {
+  const x = qualityScore(a), y = qualityScore(b)
+  for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return y[i]! - x[i]!       // better first
+  return 0
+}
+/** The copy to keep in a group: the best quality; for equal quality the oldest message (lowest id), so the choice never changes between scans. */
+export function bestCopy(group: DupGroup): Candidate | null {
+  const list = [...(group.candidates ?? [])]
+  list.sort((a, b) => compareQuality(a, b) || Number(a.message_id || 0) - Number(b.message_id || 0) || String(a.channel_id ?? '').localeCompare(String(b.channel_id ?? '')))
+  return list[0] ?? null
+}
+
+export interface AutoSelection { keys: Set<string>; keep: Set<string>; groups: number; copies: number; equalGroups: number; capped: boolean }
+/** Pick the lower-quality copies of every group for deletion and keep the best one. Never more than `limit` (one batch), and never a copy without a directly matching copy left unselected. */
+export function autoSelectLowerQuality(groups: readonly DupGroup[], limit: number = BATCH_LIMIT): AutoSelection {
+  const keys = new Set<string>(), keep = new Set<string>()
+  let touched = 0, equalGroups = 0, capped = false
+  for (const group of groups) {
+    const best = bestCopy(group)
+    if (!best) continue
+    keep.add(candidateKey(best))
+    const others = (group.candidates ?? []).filter((c) => candidateKey(c) !== candidateKey(best)).sort((a, b) => compareQuality(b, a) || Number(b.message_id || 0) - Number(a.message_id || 0))   // worst first
+    let picked = 0, differs = false
+    for (const row of others) {
+      if (keys.size >= limit) { capped = true; break }
+      const k = candidateKey(row)
+      keys.add(k)
+      const ok = (group.candidates ?? []).filter((c) => keys.has(candidateKey(c))).every((c) => findKeeper(group, c, keys))
+      if (!ok) { keys.delete(k); continue }
+      picked++
+      if (compareQuality(best, row) !== 0) differs = true
+    }
+    if (picked) { touched++; if (!differs) equalGroups++ }
+  }
+  return { keys, keep, groups: touched, copies: keys.size, equalGroups, capped }
+}
+export function autoSelectNote(a: AutoSelection): string {
+  if (!a.copies) return 'Nothing to select: no group has a copy that can be removed while a directly matching copy is kept.'
+  const base = `Selected ${a.copies} lower-quality ${a.copies === 1 ? 'copy' : 'copies'} in ${a.groups} group${a.groups === 1 ? '' : 's'}; the highest-quality copy of each is kept.`
+  const tie = a.equalGroups ? ` ${a.equalGroups} group${a.equalGroups === 1 ? ' has' : 's have'} copies of equal quality: the oldest message is kept.` : ''
+  const cap = a.capped ? ` A batch holds ${BATCH_LIMIT}: delete these, then select again for the rest.` : ''
+  return `${base}${tie}${cap} Review, then delete.`
 }
 
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`

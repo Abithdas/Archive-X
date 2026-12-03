@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { withoutCopy, ALL_INDEXED, BATCH_LIMIT, candidateKey, channelName, confirmCopy, deleteBody, deletePlan, findKeeper, formatDuration, formatSize, frameUrl, resultWarnings, scanSummary, scanTitles, scanUrl, scopeOptions, selectionState, sharesIdentity, validIds } from './dupes'
+import { autoSelectLowerQuality, autoSelectNote, bestCopy, qualityScore, withoutCopy, ALL_INDEXED, BATCH_LIMIT, candidateKey, channelName, confirmCopy, deleteBody, deletePlan, findKeeper, formatDuration, formatSize, frameUrl, resultWarnings, scanSummary, scanTitles, scanUrl, scopeOptions, selectionState, sharesIdentity, validIds } from './dupes'
 
 const row = (cid: number, mid: number, extra = {}) => ({ channel_id: cid, message_id: mid, title: `V${mid}`, size: 100, width: 1920, height: 1080, document_id: 'D1', ...extra })
 const group = { candidates: [row(1, 1), row(1, 2), row(2, 3)] }
@@ -68,4 +68,46 @@ describe('withoutCopy', () => {
     expect(next.groups!.map((g) => g._id)).toEqual([0]); expect(scan.groups).toHaveLength(2)   // the original is untouched
   })
   it('ignores a key that is not there', () => { expect(withoutCopy(scan, '-1:99').groups).toHaveLength(2) })
+})
+
+describe('auto-select lower quality', () => {
+  const q = (mid: number, extra = {}) => ({ channel_id: 1, message_id: mid, title: `V${mid}`, document_id: 'D1', size: 1000, width: 1280, height: 720, duration: 60, ...extra })
+  it('ranks by picture size, then bitrate, then file size', () => {
+    expect(qualityScore(q(1, { width: 1920, height: 1080 }))[0]).toBeGreaterThan(qualityScore(q(2))[0]!)
+    const lowBitrate = q(1, { bitrate: 1_000_000 }), highBitrate = q(2, { bitrate: 5_000_000 })
+    expect(bestCopy({ candidates: [lowBitrate, highBitrate] })?.message_id).toBe(2)
+    expect(bestCopy({ candidates: [q(1, { size: 100 }), q(2, { size: 900 })] })?.message_id).toBe(2)                         // no stored bitrate: size over duration
+    expect(bestCopy({ candidates: [q(1), q(2, { width: 1920, height: 1080, size: 10 })] })?.message_id).toBe(2)              // the bigger picture wins over a bigger file
+    expect(bestCopy({ candidates: [q(1, { width: 0, height: 0 }), q(2)] })?.message_id).toBe(2)                              // known facts beat unknown
+  })
+  it('keeps the best copy of each group and selects the others', () => {
+    const g1 = { candidates: [q(1), q(2, { width: 1920, height: 1080 }), q(3, { width: 640, height: 360 })] }
+    const g2 = { candidates: [q(10, { document_id: 'D2', size: 500 }), q(11, { document_id: 'D2', size: 2000 })] }
+    const a = autoSelectLowerQuality([g1, g2])
+    expect([...a.keys].sort()).toEqual(['1:1', '1:10', '1:3'])
+    expect([...a.keep].sort()).toEqual(['1:11', '1:2'])
+    expect(a.groups).toBe(2); expect(a.copies).toBe(3); expect(a.capped).toBe(false); expect(a.equalGroups).toBe(0)
+    expect(selectionState([g1, g2], a.keys).missingKeeper).toBe(false)                                                      // the page's own rule is satisfied
+  })
+  it('keeps the oldest of copies that are the same quality and says so', () => {
+    const a = autoSelectLowerQuality([{ candidates: [q(7), q(5), q(6)] }])
+    expect([...a.keep]).toEqual(['1:5']); expect([...a.keys].sort()).toEqual(['1:6', '1:7']); expect(a.equalGroups).toBe(1)
+    expect(autoSelectNote(a)).toMatch(/equal quality: the oldest message is kept/)
+  })
+  it('never leaves a selected copy without a directly matching copy kept', () => {
+    // 1 and 2 share a document, 2 and 3 share a hash: 1 and 3 are not directly alike
+    const chain = { candidates: [q(1, { document_id: 'A', size: 100, width: 640, height: 360 }), q(2, { document_id: 'A', oshash: 'h', size: 100 }), q(3, { document_id: 'B', oshash: 'h', size: 100, width: 1920, height: 1080 })] }
+    const a = autoSelectLowerQuality([chain])
+    expect(selectionState([chain], a.keys).missingKeeper).toBe(false)
+    expect(a.keep.has('1:3')).toBe(true)
+  })
+  it('stops at one batch and says to run again', () => {
+    const groups = Array.from({ length: 30 }, (_, i) => ({ candidates: [q(i * 2 + 1, { document_id: `G${i}` }), q(i * 2 + 2, { document_id: `G${i}`, width: 1920, height: 1080 })] }))
+    const a = autoSelectLowerQuality(groups)
+    expect(a.copies).toBe(BATCH_LIMIT); expect(a.capped).toBe(true); expect(autoSelectNote(a)).toMatch(/select again for the rest/)
+  })
+  it('selects nothing when no group can lose a copy', () => {
+    const a = autoSelectLowerQuality([])
+    expect(a.copies).toBe(0); expect(autoSelectNote(a)).toMatch(/Nothing to select/)
+  })
 })

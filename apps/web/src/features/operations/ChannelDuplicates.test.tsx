@@ -121,4 +121,19 @@ describe('Duplicate video review', () => {
     expect(await within(dlg).findByText('No verified duplicate videos found.')).toBeInTheDocument()
     expect(within(dlg).getByText(/No Telegram messages were changed/)).toBeInTheDocument()
   })
+
+  it('auto-selects the lower-quality copies, keeps the best, and deletes nothing until confirmed', async () => {
+    const scan = { ...SCAN, groups: [{ duplicate_count: 3, proof: ['Same Telegram document ID'], candidates: [row(1), row(2, { width: 1920, height: 1080 }), row(3, { width: 640, height: 360 })] }] }
+    const calls = mount((u) => (u.startsWith('/api/channel-maintenance/duplicates') ? json(scan) : undefined))
+    const dlg = await open()
+    await within(dlg).findByText(/Group 1/)
+    fireEvent.click(within(dlg).getByRole('button', { name: 'Auto-select lower quality' }))
+    expect(within(dlg).getByText(/Selected 2 lower-quality copies in 1 group/)).toBeInTheDocument()
+    expect((within(dlg).getByLabelText(/Select Clip 1 from/) as HTMLInputElement).checked).toBe(true)
+    expect((within(dlg).getByLabelText(/Select Clip 3 from/) as HTMLInputElement).checked).toBe(true)
+    expect((within(dlg).getByLabelText(/Select Clip 2 from/) as HTMLInputElement).checked).toBe(false)     // the 1920×1080 copy stays
+    expect(within(dlg).getByText('Keeping · highest quality')).toBeInTheDocument()
+    expect(deletes(calls)).toHaveLength(0)
+  })
 })
+
