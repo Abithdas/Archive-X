@@ -30,6 +30,10 @@ def _ensure(db: Any) -> None:
         db.conn.execute("""CREATE TABLE IF NOT EXISTS name_directory (
             kind TEXT NOT NULL, key TEXT NOT NULL, name TEXT NOT NULL, source TEXT NOT NULL DEFAULT '',
             seen INTEGER NOT NULL DEFAULT 1, updated_at REAL NOT NULL DEFAULT 0, PRIMARY KEY (kind, key))""")
+        # Every name here came from an adult provider (StashDB, ThePornDB): they are marked so, and only adult files read them. Movie cast never goes in.
+        cols = {r[1] for r in db.conn.execute("PRAGMA table_info(name_directory)").fetchall()}
+        if "rating" not in cols:
+            db.conn.execute("ALTER TABLE name_directory ADD COLUMN rating TEXT NOT NULL DEFAULT 'nsfw'")
         db.conn.commit()
     _READY.add(id(db))
 
@@ -50,7 +54,7 @@ def remember(db: Any, kind: str, names: Iterable[str], source: str = "") -> int:
         _ensure(db)
         with db.lock:
             db.conn.executemany(
-                "INSERT INTO name_directory(kind,key,name,source,updated_at) VALUES(?,?,?,?,?) "
+                "INSERT INTO name_directory(kind,key,name,source,updated_at,rating) VALUES(?,?,?,?,?,'nsfw') "
                 "ON CONFLICT(kind,key) DO UPDATE SET seen=seen+1, updated_at=excluded.updated_at", rows)
             db.conn.commit()
         _CACHE.pop((id(db), kind), None)
@@ -83,7 +87,7 @@ def _names(db: Any, kind: str) -> dict[tuple[str, ...], str]:
     try:
         _ensure(db)
         with db.lock:
-            rows = db.conn.execute("SELECT key,name FROM name_directory WHERE kind=?", (kind,)).fetchall()
+            rows = db.conn.execute("SELECT key,name FROM name_directory WHERE kind=? AND rating='nsfw'", (kind,)).fetchall()
         table = {tuple(str(r[0]).split()): str(r[1]) for r in rows}
     except Exception:
         table = {}

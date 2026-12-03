@@ -133,7 +133,7 @@ def _decode_aliases(raw: object) -> list[str]:
 
 
 _ENTITY_CACHE_LOCK = threading.RLock()
-_ENTITY_CACHE: dict[tuple[int, str], tuple[float, dict[str, Any]]] = {}
+_ENTITY_CACHE: dict[tuple[int, str, str], tuple[float, dict[str, Any]]] = {}
 _ENTITY_CACHE_TTL_SECONDS = 30.0
 
 
@@ -144,26 +144,28 @@ _ENTITY_CACHE_TTL_SECONDS = 30.0
 # Finds known entities in filenames.
 # ==============================================================================
 
-def _entity_catalog(db, table: str) -> dict[str, Any]:
+def _entity_catalog(db, table: str, rating: str = "") -> dict[str, Any]:
     """Cache parsed entity aliases briefly; a 9,000-video scan must not reload
     every performer and studio row for every filename. The TTL allows edits to
     become visible quickly without tying catalog mutations to this parser."""
-    key = (id(db), table)
+    key = (id(db), table, rating)
     now = time.monotonic()
     with _ENTITY_CACHE_LOCK:
         cached = _ENTITY_CACHE.get(key)
         if cached and now - cached[0] < _ENTITY_CACHE_TTL_SECONDS:
             return cached[1]
     lock = getattr(db, "lock", None)
+    # Adult performers and studios are rated "nsfw", movie cast and networks "sfw": a file in one library is read against that library's names only.
+    where = " WHERE COALESCE(content_rating,'nsfw')='%s'" % rating if rating in ("sfw", "nsfw") else ""
     try:
         if lock is None:
             raw_rows = db.conn.execute(
-                f"SELECT id,name,COALESCE(aliases,'[]') AS aliases FROM {table} ORDER BY id"
+                f"SELECT id,name,COALESCE(aliases,'[]') AS aliases FROM {table}{where} ORDER BY id"
             ).fetchall()
         else:
             with lock:
                 raw_rows = db.conn.execute(
-                    f"SELECT id,name,COALESCE(aliases,'[]') AS aliases FROM {table} ORDER BY id"
+                    f"SELECT id,name,COALESCE(aliases,'[]') AS aliases FROM {table}{where} ORDER BY id"
                 ).fetchall()
     except Exception:
         return {"rows": {}, "aliases": [], "by_key": {}, "owners": {}, "trigrams": {}}
@@ -213,11 +215,11 @@ def _entity_catalog(db, table: str) -> dict[str, Any]:
     return result
 
 
-def _match_catalog_entities(db, table: str, filename: str) -> tuple[list[dict], list[str]]:
+def _match_catalog_entities(db, table: str, filename: str, rating: str = "") -> tuple[list[dict], list[str]]:
     """Find known performers or studios in a filename; returns matches and clues."""
     if db is None or not hasattr(db, "conn"):
         return [], []
-    catalog = _entity_catalog(db, table)
+    catalog = _entity_catalog(db, table, rating)
     rows = catalog["rows"]
     if not rows:
         return [], []
@@ -399,6 +401,25 @@ def _structured_performer_clue(stem: str, parsed: dict, full_date: str | None) -
     return " ".join(word.strip(" .-") for word in words[:2]).strip() or None
 
 
+def _content_rating_of(db, context: dict | None) -> str:
+    """'sfw' or 'nsfw' for the channel the file is in (from the context), or '' when it is not known: then nothing is narrowed or added."""
+    channel = str((context or {}).get("source_channel") or (context or {}).get("channel_id") or "").strip()
+    if not channel or db is None or not hasattr(db, "conn"):
+        return ""
+    try:
+        lock = getattr(db, "lock", None)
+        sql = "SELECT content_rating FROM channels WHERE CAST(telegram_id AS TEXT)=? LIMIT 1"
+        if lock is None:
+            row = db.conn.execute(sql, (channel,)).fetchone()
+        else:
+            with lock:
+                row = db.conn.execute(sql, (channel,)).fetchone()
+    except Exception:
+        return ""
+    value = str((row[0] if row else "") or "").strip().lower()
+    return value if value in ("sfw", "nsfw") else ""
+
+
 def extract_filename_parameters(db: Any, filename: str, context: dict | None = None) -> dict:
     """Extract title, performer(s), studio and release date/year as normalized clues.
 
@@ -412,8 +433,9 @@ def extract_filename_parameters(db: Any, filename: str, context: dict | None = N
     context = context if isinstance(context, dict) else {}
     full_date, year, years = _parse_dates(stem, parsed)
 
-    performers, ambiguous_performers = _match_catalog_entities(db, "performers", stem)
-    studios, ambiguous_studios = _match_catalog_entities(db, "studios", stem)
+    rating = _content_rating_of(db, context)
+    performers, ambiguous_performers = _match_catalog_entities(db, "performers", stem, rating)
+    studios, ambiguous_studios = _match_catalog_entities(db, "studios", stem, rating)
     labelled_performers = _label_value(stem, ("performer", "performers", "starring", "cast"))
     labelled_studio = _label_value(stem, ("studio", "site"))
     labelled_title = _label_value(stem, ("title",))
@@ -482,7 +504,7 @@ def extract_filename_parameters(db: Any, filename: str, context: dict | None = N
         performer_candidates = [n for n in extra["candidates"] if n]
 
     # Full names learned from metadata providers (kept locally): a name found whole in the file beats where the parser guessed it ends.
-    if db is not None and hasattr(db, "conn"):
+    if db is not None and hasattr(db, "conn") and rating == "nsfw":     # the directory holds names from the adult providers only
         from ..engines.name_directory import find_in
         known = {_compact(n) for n in performer_names}
         for name in find_in(db, "performer", stem):
@@ -510,7 +532,7 @@ def extract_filename_parameters(db: Any, filename: str, context: dict | None = N
     # often than the same one: keep the full name as the clue and the short one only as a weaker follow-up, never as a confirmed match.
     full_name = (extra["candidates"] or [""])[0]
     if full_name and " " in full_name and performers:
-        owners = _entity_catalog(db, "performers")["owners"]
+        owners = _entity_catalog(db, "performers", rating)["owners"]
         full_key = " ".join(_tokens(full_name))
         if full_key not in owners:
             kept, demoted = [], []

@@ -64,11 +64,19 @@ def _db(*names):
     import sqlite3
     import threading
     from types import SimpleNamespace
+    from telegram_archive.engines import name_directory
+    from telegram_archive.metadata import filename_matching
+    # the catalogue caches are keyed by the database object's id, which a new test database can reuse
+    filename_matching._ENTITY_CACHE.clear()
+    name_directory._CACHE.clear()
+    name_directory._READY.clear()
     c = sqlite3.connect(":memory:")
     c.row_factory = sqlite3.Row
-    c.execute("create table performers(id integer primary key,name text,aliases text)")
-    c.execute("create table studios(id integer primary key,name text,aliases text)")
-    c.executemany("insert into performers(name) values(?)", [(n,) for n in names])
+    c.execute("create table performers(id integer primary key,name text,aliases text,content_rating text)")
+    c.execute("create table studios(id integer primary key,name text,aliases text,content_rating text)")
+    c.execute("create table channels(telegram_id text,content_rating text)")
+    c.execute("insert into channels values('100','nsfw'),('200','sfw')")
+    c.executemany("insert into performers(name,content_rating) values(?,'nsfw')", [(n,) for n in names])
     return SimpleNamespace(conn=c, lock=threading.RLock())
 
 
@@ -87,7 +95,7 @@ def test_names_kept_from_providers_give_full_name_clues():
     from telegram_archive.engines.name_directory import remember_scenes
     db = _db()
     remember_scenes(db, [{"performers": ["Lory Peach", "Jo Ann Smith"], "studio": "Bang Bros"}], "stashdb")
-    r = extract(db, "Lory_Peach_And_Jo_Ann_Smith_BangBros_XXX_1080p.mp4")
+    r = extract(db, "Lory_Peach_And_Jo_Ann_Smith_BangBros_XXX_1080p.mp4", {"source_channel": "100"})
     assert "Lory Peach" in r["performer_candidates"] and "Jo Ann Smith" in r["performer_candidates"]
     assert r["studio"]
 
@@ -98,3 +106,30 @@ def test_the_directory_never_creates_a_catalogue_match():
     remember_scenes(db, [{"performers": ["Lory Peach"]}], "tpdb")
     r = extract(db, "Lory_Peach_Title_XXX.mp4")
     assert r["performers"] == [] and r["known_performer_ids"] == []
+
+
+def test_movie_cast_is_not_read_in_an_adult_file_and_adult_names_not_in_a_movie_file():
+    db = _db("Sara Retali")
+    db.conn.execute("insert into performers(name,content_rating) values('Lory Peach','sfw')")
+    adult = extract(db, "Nubiles_24_12_25_Lory_Peach_Title_XXX.mp4", {"source_channel": "100"})
+    assert "Lory Peach" not in adult["performers"] and not adult["known_performer_ids"]
+    movie = extract(db, "Sara_Retali_Title_2020.mp4", {"source_channel": "200"})
+    assert movie["performers"] == []
+
+
+def test_the_name_directory_is_only_read_for_adult_files():
+    from telegram_archive.engines.name_directory import remember_scenes
+    db = _db()
+    remember_scenes(db, [{"performers": ["Lory Peach"]}], "stashdb")
+    name = "Lory_Peach_Title_XXX.mp4"
+    assert extract(db, name, {"source_channel": "100"})["performer_candidates"][0] == "Lory Peach"
+    from telegram_archive.engines.name_directory import find_in
+    assert find_in(db, "performer", name) == ["Lory Peach"]
+    # a movie file (sfw channel) and a file of unknown channel never read it: the full name only shows up from the file name itself
+    for ctx in ({"source_channel": "200"}, {}):
+        assert extract(db, "Lory_Jane_Smith_Title.mp4", ctx)["performers"] == []
+    db2 = _db()
+    remember_scenes(db2, [{"performers": ["Jane Doe Smith"]}], "stashdb")
+    assert "Jane Doe Smith" not in extract(db2, "Jane_Doe_Smith_Title.mp4", {"source_channel": "200"})["performer_candidates"]
+    assert "Jane Doe Smith" not in extract(db2, "Jane_Doe_Smith_Title.mp4", {})["performer_candidates"]
+    assert "Jane Doe Smith" in extract(db2, "Jane_Doe_Smith_Title.mp4", {"source_channel": "100"})["performer_candidates"]

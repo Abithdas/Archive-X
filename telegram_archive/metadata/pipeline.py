@@ -371,7 +371,7 @@ def _filename_performer_conflict(filename: str, best: dict, outcome: dict, conte
         # Use catalog names/aliases solely to detect names literally present in
         # the filename. Do not pass the video's already-linked performer context,
         # which would turn an existing cast into a false filename conflict.
-        hints = extract_filename_parameters(db, filename, {})
+        hints = extract_filename_parameters(db, filename, {"source_channel": (context or {}).get("source_channel") or ""})   # only the channel, so the right library's names are read
     except Exception:
         hints = {}
     def _clean(values):
