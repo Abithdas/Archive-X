@@ -103,7 +103,7 @@ export function Player({ media, infoPending = false, src, poster, durationHint, 
     api('/api/play/hw-decode', { method: 'POST', json: { enabled: on } }).catch(() => { hwDecodeKnown = !on; setHwDecode(!on) })
     flash(on ? 'Hardware decoding ON: from the next video' : 'Hardware decoding OFF: from the next video')
   }
-  const hevcCopy = hwDecode && canDecodeHevc()
+  const hevcCopy = canDecodeHevc()   // the copy decodes in this window, not in ffmpeg: it does not depend on the server's hardware-decoding switch
   const [hevcBad, setHevcBad] = useState(hevcCopyKnownBad)   // the copied HEVC picture did not show: the video is converted after all
   const rememberHevcBad = () => { noteHevcCopyBad(); setHevcBad(true) }
   // A converted copy kept on this PC (made in the background while the live conversion plays, when the graphics card can do both) takes over once it is ready: it seeks instantly.

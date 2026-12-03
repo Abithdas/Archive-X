@@ -73,7 +73,7 @@ describe('Player converts what the web view cannot decode', () => {
       expect(asked.at(-1)).toBe(false)                              // the next video starts converted
       localStorage.clear()
     })
-    it('is never tried while hardware decoding is off (the default): the video is converted, decoded by the processor', async () => {
+    it('is still tried first while hardware decoding is off (the default): the copy is decoded by this window, not by ffmpeg', async () => {
       localStorage.clear()
       vi.spyOn(HTMLVideoElement.prototype, 'canPlayType').mockReturnValue('probably')
       const asked: Array<boolean | undefined> = []
@@ -82,7 +82,7 @@ describe('Player converts what the web view cannot decode', () => {
       const a = render(<Player src="/raw" convert={conv} />)
       await settle()
       fireEvent.error(a.container.querySelector('video')!)
-      expect(asked.at(-1)).toBe(false)
+      expect(asked.at(-1)).toBe(true)
     })
   })
 
