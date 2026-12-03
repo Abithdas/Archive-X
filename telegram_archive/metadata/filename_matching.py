@@ -26,6 +26,7 @@ from pathlib import PurePosixPath, PureWindowsPath
 from typing import Any
 
 from .parser import clean_text, parse_scene_name, split_fused_quality_before_date
+from .release_names import plausible_name, release_clues
 
 _VIDEO_EXT_RE = re.compile(r"\.(?:mp4|m4v|mkv|mov|avi|wmv|webm|ts|flv|mpg|mpeg)$", re.I)
 _FULL_DATE_YMD = re.compile(r"(?<!\d)((?:19|20)\d{2})[._/ -](\d{1,2})[._/ -](\d{1,2})(?!\d)")
@@ -418,7 +419,7 @@ def extract_filename_parameters(db: Any, filename: str, context: dict | None = N
     labelled_title = _label_value(stem, ("title",))
 
     performer_names = [str(item["name"]) for item in performers]
-    performer_names.extend(str(value).strip() for value in (parsed.get("performers") or []) if str(value or "").strip())
+    performer_names.extend(str(value).strip() for value in (parsed.get("performers") or []) if str(value or "").strip() and plausible_name(str(value)))
     if labelled_performers:
         # Use explicit role labels as search clues. Do not promote them to local
         # records; provider identity and confidence rules still govern creation.
@@ -465,6 +466,21 @@ def extract_filename_parameters(db: Any, filename: str, context: dict | None = N
                 if studio_name not in studio_candidates:
                     studio_candidates.append(studio_name)
 
+    # Release-name shapes the general parser misses (digit-ending studios, episodes, platform+year, site in the middle): fill only what is still empty.
+    extra = release_clues(stem)
+    if not studio_name and extra["studio"] and not any(_compact(extra["studio"]) == _compact(v) for v in performer_names):
+        studio_name = extra["studio"]
+        if studio_name not in studio_candidates:
+            studio_candidates.append(studio_name)
+    if not full_date and extra["date"]:
+        full_date = extra["date"]
+    if not year and extra["year"]:
+        year = extra["year"]
+    if not performer_names:
+        performer_names = [n for n in extra["performers"] if n]
+    if not performer_names and not performer_candidates:
+        performer_candidates = [n for n in extra["candidates"] if n]
+
     names_to_strip = list(performer_names)
     names_to_strip.extend(performer_candidates)
     names_to_strip.extend(studio_candidates)
@@ -477,8 +493,8 @@ def extract_filename_parameters(db: Any, filename: str, context: dict | None = N
         # Prioritize a query with the tentative leading name removed, but also
         # retain the full title so titles that happen to start with two words
         # are not silently truncated by a filename heuristic.
-        first, second = performer_candidates[0].split(" ", 1)
-        prefix_pattern = rf"(?i)^\s*{re.escape(first)}[\W_]+{re.escape(second)}(?:\b|$)"
+        first, _sep, second = performer_candidates[0].partition(" ")
+        prefix_pattern = rf"(?i)^\s*{re.escape(first)}[\W_]+{re.escape(second)}(?:\b|$)" if second else rf"(?i)^\s*{re.escape(first)}(?:\b|$)"
         stripped_title = re.sub(prefix_pattern, " ", cleaned_residual, count=1).strip(" .-_[]()")
         if len(_tokens(stripped_title)) >= 2 and _compact(stripped_title) != _compact(cleaned_residual):
             title_search_variants.append(stripped_title)
