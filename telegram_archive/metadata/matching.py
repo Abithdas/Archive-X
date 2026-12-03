@@ -586,6 +586,25 @@ def _candidate_evidence(filename: str, candidate: dict, context: dict | None = N
     }
 
 
+def _pick_by_filename_studio(matches: list[dict], hints: dict) -> dict | None:
+    """One fingerprint, several site records: the studio in the file name chooses the record when exactly one of them is that studio.
+
+    A candidate counts only when its studio and the file name's studio are the same name (ignoring case, spaces and ".com") or one contains the other
+    with at least five letters; two different scenes both fitting means nothing is chosen."""
+    def key(value):
+        return re.sub(r"(?:com|net|tv)$", "", re.sub(r"[^a-z0-9]+", "", str(value or "").casefold()))
+    wanted = {key(hints.get("studio")), *(key(v) for v in hints.get("studio_candidates") or [])} - {""}
+    if not wanted:
+        return None
+    fits = []
+    for candidate in matches:
+        name = key(candidate.get("studio") or candidate.get("site"))
+        if name and any(name == w or (min(len(name), len(w)) >= 5 and (name in w or w in name)) for w in wanted):
+            fits.append(candidate)
+    scenes = {str(c.get("id") or "") for c in fits}
+    return fits[0] if fits and len(scenes) == 1 else None
+
+
 async def identify_with_confidence(db, *, oshash: str | None, filename: str,
                                    context: dict | None = None, hash_only: bool = False,
                                    visual_phash: str | None = None) -> dict:
@@ -649,6 +668,17 @@ async def identify_with_confidence(db, *, oshash: str | None, filename: str,
     if method and method.endswith("oshash"):
         best = matches[0]
         scenes = {str(m.get("id") or "") for m in matches if str(m.get("id") or "")}
+        chosen = _pick_by_filename_studio(matches, hints) if len(scenes) > 1 else None
+        if chosen is not None:
+            chosen["_archive_match"] = {"score": 0.97, "quality": 0.97,
+                "matched_dimensions": ["hash", "studio"], "available_dimensions": ["hash", "studio"],
+                "evidence_text": "exact file fingerprint; the file name's studio picks this site record"}
+            chosen["_archive_confidence"] = "HIGH"
+            chosen["_archive_reason"] = "exact file fingerprint match; the file name's studio picks this site record"
+            return {"hints": hints, "confidence": "HIGH", "reason": chosen["_archive_reason"], "score": 0.97,
+                    "best": chosen, "matches": [chosen, *[m for m in matches if m is not chosen]], "errors": errors,
+                    "searched_clues": result.get("searched_clues") or [], "searched_dates": result.get("searched_dates") or [],
+                    "searched_year": result.get("searched_year")}
         if len(scenes) > 1:
             website_variants = _website_variant_indexes(matches)
             reason = (

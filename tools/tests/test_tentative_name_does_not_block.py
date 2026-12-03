@@ -28,3 +28,14 @@ def test_a_different_person_still_blocks_a_weak_match():
 
 def test_a_strong_match_outweighs_a_guessed_name():
     assert not conflict("Nubiles_24_12_25_Nikoletta_Title_XXX.mp4", best("Eden Ivy", "Marcus"), {"score": 0.95}, {})
+
+
+def test_the_file_names_studio_picks_one_of_several_site_records():
+    from telegram_archive.metadata.matching import _pick_by_filename_studio as pick
+    a = {"id": "1", "studio": "Vixen"}
+    b = {"id": "2", "studio": "Tushy"}
+    assert pick([a, b], {"studio": "Vixen", "studio_candidates": ["Vixen"]}) is a
+    assert pick([a, b], {"studio": "Vixen.com"}) is a
+    assert pick([a, b], {"studio": "Blacked"}) is None
+    assert pick([a, {"id": "3", "studio": "Vixen"}], {"studio": "Vixen"}) is None
+    assert pick([a, b], {}) is None
