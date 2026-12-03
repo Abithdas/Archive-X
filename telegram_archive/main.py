@@ -53,6 +53,29 @@ def remove_obsolete_files():
         shutil.rmtree(video, ignore_errors=True)
 
 
+def websocket_available(config) -> bool:
+    """Whether uvicorn can serve WebSocket at all (the `websockets` or `wsproto` package is installed and was found)."""
+    try:
+        config.load()
+    except Exception:
+        return True            # not for this check to decide: the server reports its own load errors
+    return config.ws_protocol_class is not None
+
+
+def _warn_if_no_websocket(config) -> None:
+    """Without a WebSocket library every /ws handshake is answered 404 and the page falls back to polling; the only trace is a warning on stderr,
+    which a windowed app does not keep. Say it in the log instead."""
+    if websocket_available(config):
+        return
+    try:
+        from .core.diagnostics import record_event
+        record_event(event="live.websocket_unavailable", level="ERROR",
+                     message="This build cannot serve live updates: no WebSocket library (websockets or wsproto) is installed, so the page polls instead",
+                     details={"component": "server"})
+    except Exception:
+        pass
+
+
 def _run_desktop_server(app):
     """Desktop mode: plain HTTP on a bound loopback socket, announced to the shell on stdout.
 
@@ -67,7 +90,9 @@ def _run_desktop_server(app):
     async def _serve():
         loop = asyncio.get_running_loop()
         # open streams and live-update sockets must not hold the shutdown: after 3 s uvicorn closes them
-        server = uvicorn.Server(uvicorn.Config(app, log_level="warning", lifespan="on", timeout_graceful_shutdown=3))
+        config = uvicorn.Config(app, log_level="warning", lifespan="on", timeout_graceful_shutdown=3)
+        server = uvicorn.Server(config)
+        _warn_if_no_websocket(config)
 
         def _request_stop():
             loop.call_soon_threadsafe(setattr, server, "should_exit", True)

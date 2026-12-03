@@ -1,5 +1,7 @@
 fastapi>=0.115,<1
 uvicorn>=0.30,<1
+# uvicorn serves WebSocket only when one of these is installed (its "standard" extra): without it /ws answers 404 and the page never gets live updates
+websockets>=13,<18
 telethon==1.45.0
 python-socks[asyncio]>=2.5,<3
 aiohttp>=3.9,<4

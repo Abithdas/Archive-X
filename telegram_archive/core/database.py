@@ -1307,7 +1307,10 @@ class Database:
         self.conn.execute("CREATE INDEX IF NOT EXISTS idx_job_executions_lease ON job_executions(lease_expires_at, status)")
         self._migrate_execution_lane_schema_locked()
         self._migrate_resource_lease_schema_locked()
-        self.conn.execute("UPDATE jobs SET admission_state=CASE WHEN status='QUEUED' THEN 'READY' ELSE 'READY' END WHERE admission_state IS NULL OR admission_state=''")
+        # `admission_state` cannot be NULL (NOT NULL DEFAULT 'READY'), and `x IS NULL OR x=''` kept the planner from using the index on it: it read the whole jobs table every launch
+        # to find nothing (3.5 s). Plain `x=''` uses the index; the other repair gets a partial index of its own.
+        self.conn.execute("CREATE INDEX IF NOT EXISTS idx_jobs_admission_updated_blank ON jobs(id) WHERE admission_updated_at IS NULL")
+        self.conn.execute("UPDATE jobs SET admission_state='READY' WHERE admission_state=''")
         self.conn.execute("UPDATE jobs SET admission_updated_at=COALESCE(admission_updated_at, updated_at) WHERE admission_updated_at IS NULL")
         self.conn.commit()
 

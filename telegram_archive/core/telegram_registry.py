@@ -132,7 +132,13 @@ def ensure_telegram_registry(db) -> None:
         """)
         # V29.4.223: v29.4.222 registered local staging rows as if they were
         # channels; remove them so they stop appearing as channel cards.
-        stale_keys = [r[0] for r in db.conn.execute(
+        # One-off repair: done once and remembered, not searched for again at every launch (the scan took 4 s).
+        stale_done = False
+        try:
+            stale_done = bool(db.setting("telegram_registry_stale_rows_removed_v1", ""))
+        except Exception:
+            stale_done = False
+        stale_keys = [] if stale_done else [r[0] for r in db.conn.execute(
             "SELECT registry_key FROM telegram_document_locations WHERE channel_id GLOB '*[^0-9-]*'").fetchall()]
         if stale_keys:
             db.conn.execute("DELETE FROM telegram_document_locations WHERE channel_id GLOB '*[^0-9-]*'")
@@ -140,7 +146,12 @@ def ensure_telegram_registry(db) -> None:
                 db.conn.execute(
                     "DELETE FROM telegram_document_registry WHERE registry_key=? AND NOT EXISTS("
                     "SELECT 1 FROM telegram_document_locations l WHERE l.registry_key=?)", (stale, stale))
-        db.conn.execute("DELETE FROM telegram_channel_registry_state WHERE channel_id GLOB '*[^0-9-]*'")
+        if not stale_done:
+            db.conn.execute("DELETE FROM telegram_channel_registry_state WHERE channel_id GLOB '*[^0-9-]*'")
+            try:
+                db.set_setting("telegram_registry_stale_rows_removed_v1", "1")
+            except Exception:
+                pass
         # Legacy rows cannot reveal Telegram's internal document ID without a
         # message lookup. Keep them represented under a location-scoped key;
         # the next ordinary scan upgrades that key when a document ID is seen.

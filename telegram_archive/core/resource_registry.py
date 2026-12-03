@@ -215,6 +215,10 @@ def _ensure_resource_schema(db) -> None:
         # which kept their videos (and the channel) out of the Library.
         # Runs once per database connection (this function is called often).
         if getattr(db, "_catalogue_state_repaired", None) is not db.conn:
+            # The repairs below look for rows that are 'UNKNOWN' / 'STALE'; there are usually none. These indexes hold only such rows, so each repair
+            # is a lookup that finds nothing instead of a read of the whole table on every launch (6 s with 175,000 videos).
+            db.conn.execute("CREATE INDEX IF NOT EXISTS idx_resource_state_catalogue_open ON resource_state(media_id) WHERE catalogue_state='UNKNOWN'")
+            db.conn.execute("CREATE INDEX IF NOT EXISTS idx_resource_state_metadata_open ON resource_state(media_id) WHERE metadata_state IN ('UNKNOWN','STALE')")
             db.conn.execute("""UPDATE resource_state SET catalogue_state='COMPLETE', updated_at=?
                                WHERE catalogue_state='UNKNOWN'
                                  AND media_id IN (SELECT id FROM media)""", (now,))

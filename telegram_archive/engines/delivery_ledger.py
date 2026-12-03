@@ -1077,8 +1077,9 @@ def repair_legacy_channel_peer_ids(db) -> dict[str, int]:
                             pass
             if _table_exists(db, "asset_registry"):
                 for item in db.conn.execute(
-                    "SELECT entity_id FROM asset_registry WHERE entity_type='telegram_video' AND entity_id LIKE ?",
-                    (f"{raw}:%",),
+                    # A prefix range, not LIKE: LIKE cannot use the (entity_type, entity_id) index on a BINARY column and read every telegram_video asset (6.8 s at start-up).
+                    "SELECT entity_id FROM asset_registry WHERE entity_type='telegram_video' AND entity_id>=? AND entity_id<?",
+                    (f"{raw}:", f"{raw};"),     # ';' follows ':' in ASCII
                 ).fetchall():
                     try:
                         stranded_ids.add(int(str(item["entity_id"]).split(":", 1)[1]))

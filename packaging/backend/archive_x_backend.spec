@@ -10,7 +10,8 @@ PKG = ROOT / "telegram_archive"
 # The app imports many modules lazily (inside functions, __import__) - take the whole package.
 hiddenimports = collect_submodules("telegram_archive")
 hiddenimports += collect_submodules("uvicorn")
-hiddenimports += ["websockets", "websockets.legacy", "wsproto", "h11", "h2", "python_socks", "qrcode", "PIL.Image"]
+hiddenimports += collect_submodules("websockets")      # uvicorn picks its WebSocket implementation by name at run time
+hiddenimports += ["wsproto", "h11", "h2", "python_socks", "qrcode", "PIL.Image"]
 
 datas = [
     # Fonts and icons the React UI loads from /static.
