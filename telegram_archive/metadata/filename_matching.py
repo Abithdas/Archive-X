@@ -522,6 +522,7 @@ def extract_filename_parameters(db: Any, filename: str, context: dict | None = N
                     kept.append(item)
             if demoted:
                 performers = kept
+                ambiguous_performers = list(dict.fromkeys([*ambiguous_performers, *demoted]))
                 performer_names = [n for n in performer_names if n not in demoted]
                 performer_candidates = [full_name] + [n for n in demoted if n != full_name] + [c for c in performer_candidates if c != full_name]
 
