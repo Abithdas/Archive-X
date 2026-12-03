@@ -1,6 +1,7 @@
 """Metadata channel scan, the stage runner: each stage alone and combined, a failure in each stage, cancels at every point, resuming."""
 import asyncio
 import json
+import threading
 
 import pytest
 
@@ -318,9 +319,12 @@ def test_a_big_pending_read_is_done_in_short_holds_of_the_database_lock(monkeypa
             db.conn.execute("INSERT INTO media (source_channel, source_message_id, filename) VALUES (?,?,?)", (ch, n, f"v{n}.mp4"))
         db.conn.commit()
     holds = []
+    me = threading.get_ident()
     real = db.lock
     class Counting:
-        def __enter__(self): holds.append(1); return real.__enter__()
+        def __enter__(self):
+            if threading.get_ident() == me: holds.append(1)      # this thread only: other tests' background threads share the lock under full-suite load
+            return real.__enter__()
         def __exit__(self, *a): return real.__exit__(*a)
         def __getattr__(self, name): return getattr(real, name)
     monkeypatch.setattr(db, "lock", Counting(), raising=False)
