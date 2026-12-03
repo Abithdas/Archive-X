@@ -374,10 +374,13 @@ def _filename_performer_conflict(filename: str, best: dict, outcome: dict, conte
         hints = extract_filename_parameters(db, filename, {})
     except Exception:
         hints = {}
-    raw_clues = []
-    for raw in (hints.get("performers") or [], hints.get("performer_candidates") or []):
-        raw_clues.extend([raw] if isinstance(raw, str) else list(raw) if isinstance(raw, (tuple, list, set)) else [])
-    clues = list(dict.fromkeys(str(value or "").strip() for value in raw_clues if str(value or "").strip()))
+    def _clean(values):
+        return list(dict.fromkeys(str(v or "").strip() for v in values if str(v or "").strip()))
+    # Names the catalogue or a label confirmed are explicit; a leading-words guess from the file name ("Ella Finds" out of "Ella Finds Trouble") is
+    # only tentative, the title may begin sooner, so it must not veto a provider scene whose cast fits the part of it that is a name.
+    explicit = _clean(hints.get("performers") or [])
+    tentative = _clean(hints.get("performer_candidates") or [])
+    clues = explicit
     cast_raw = best.get("performer_details") or best.get("performers") or []
     cast = []
     for item in cast_raw:
@@ -389,11 +392,23 @@ def _filename_performer_conflict(filename: str, best: dict, outcome: dict, conte
         else:
             cast.append(str(item or "").strip())
     cast = [item for item in cast if item]
-    if not clues or not cast:
+    if not (clues or tentative) or not cast:
         return False
     def norm(value):
         return "".join(re.findall(r"[a-z0-9]+", str(value or "").casefold()))
     normalized_cast = [norm(person) for person in cast if norm(person)]
+    cast_words = {w for person in cast for w in re.findall(r"[a-z0-9]+", person.casefold()) if len(w) >= 3}
+    for guess in tentative:
+        words = [w for w in re.findall(r"[a-z0-9]+", guess.casefold()) if w]
+        key = norm(guess)
+        # fits when the whole guess, or any word of it, is a name in the cast (the other word is then a title word)
+        if not key or not normalized_cast or any(
+                key == name or SequenceMatcher(None, key, name).ratio() >= 0.90 for name in normalized_cast) or any(len(w) >= 3 and w in cast_words for w in words):
+            continue
+        # a guess that matches nothing in the cast is a conflict only when the file gave no explicit name and the rest of the evidence is not strong
+        # (a strong match on the other evidence, title or studio and date, outweighs a guessed name)
+        if not clues and float(outcome.get("score") or 0.0) < 0.85:
+            return True
     for clue in clues:
         key = norm(clue)
         if not key:
