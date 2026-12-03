@@ -534,6 +534,84 @@ def _varied(vectors: list, count: int) -> list:
     return [vectors[i] for i in chosen]
 
 
+SFACE_FLOOR = 0.30      # SFace cosine under which a performer's reference is not like their others
+LAST_CLEAN: dict[str, int] = {"dropped": 0, "performers": 0}
+_CLEAN_CACHE: dict[tuple, tuple[list[int], Any]] = {}
+
+
+def clean_references(ids: list[int], matrix, *, floor: float = 0.30, cross_margin: float = 0.08, chunk: int = 2000, protect_from: int | None = None):
+    """Keep only the references that are really that performer: a provider gallery holds other people (a co-star alone, a wrong picture), and one such
+    face is enough for the matcher to name the wrong person.
+
+    1. Within a performer (three or more references): a reference that is not like the others (median similarity to them under `floor`) is dropped.
+       Two that disagree cannot be told apart (either picture may be the wrong one), so both stay; a single one stays.
+    Rows from `protect_from` on are faces the person confirmed by hand: they are never dropped (and they help judge the others).
+    2. Across performers: a reference that is clearly closer to another performer's typical face than to its own (by `cross_margin`, and at least `floor`
+       + 0.1) is that other person: dropped.
+    Returns (ids, matrix) of what is kept; `LAST_CLEAN` says how many rows went."""
+    import numpy as np
+    if matrix is None or not len(ids):
+        return list(ids), matrix
+    sig = (len(ids), round(float(np.asarray(matrix, dtype=np.float64).sum()), 4), floor, cross_margin)
+    cached = _CLEAN_CACHE.get(sig)
+    if cached is not None:
+        return list(cached[0]), cached[1]
+    arr = np.asarray(matrix, dtype=np.float32)
+    owner = np.asarray(ids, dtype=np.int64)
+    keep = np.ones(len(ids), dtype=bool)
+    protected = np.zeros(len(ids), dtype=bool)
+    if protect_from is not None:
+        protected[int(protect_from):] = True
+    rows_of: dict[int, np.ndarray] = {}
+    for pid in np.unique(owner):
+        rows_of[int(pid)] = np.where(owner == pid)[0]
+    for pid, rows in rows_of.items():
+        if len(rows) < 2:
+            continue
+        if len(rows) == 2:
+            continue
+        sims = arr[rows] @ arr[rows].T
+        np.fill_diagonal(sims, np.nan)
+        typical = np.nanmedian(sims, axis=1)
+        for local, row in enumerate(rows):
+            if typical[local] < floor and not protected[row]:
+                keep[row] = False
+        if not keep[rows].any():                       # nothing agrees with anything: keep the first, the profile picture
+            keep[rows[0]] = True
+    centroids, order = [], []
+    for pid, rows in rows_of.items():
+        good = rows[keep[rows]]
+        if len(good):
+            c = arr[good].mean(axis=0)
+            n = float(np.linalg.norm(c))
+            if n:
+                centroids.append(c / n)
+                order.append(pid)
+    if len(order) > 1:
+        cent = np.stack(centroids).astype(np.float32)
+        slot = {pid: i for i, pid in enumerate(order)}
+        for start in range(0, len(ids), chunk):
+            block = slice(start, min(len(ids), start + chunk))
+            scores = arr[block] @ cent.T
+            for local in range(scores.shape[0]):
+                row = start + local
+                if not keep[row] or protected[row] or int(owner[row]) not in slot:
+                    continue
+                own = float(scores[local, slot[int(owner[row])]])
+                scores[local, slot[int(owner[row])]] = -2.0
+                other = float(scores[local].max())
+                if other >= floor + 0.10 and other > own + cross_margin:
+                    keep[row] = False
+    LAST_CLEAN["dropped"] = int((~keep).sum())
+    LAST_CLEAN["performers"] = int(len({int(owner[i]) for i in np.where(~keep)[0]}))
+    out_ids = [int(i) for i, k in zip(ids, keep) if k]
+    out = arr[keep] if keep.any() else None
+    if len(_CLEAN_CACHE) > 4:
+        _CLEAN_CACHE.clear()
+    _CLEAN_CACHE[sig] = (out_ids, out)
+    return list(out_ids), out
+
+
 def reference_matrix(conn, wanted: Iterable[int] | None = None, *, confirmed: bool = True):
     """(performer id per row, matrix of normalised reference faces). One row per reference: the profile picture, each gallery face and a
     handful of varied faces confirmed for the performer (never a face taken out of them). A performer can appear on several rows."""
@@ -557,6 +635,7 @@ def reference_matrix(conn, wanted: Iterable[int] | None = None, *, confirmed: bo
             add(int(r["performer_id"]), r["embedding_json"])
     except Exception:
         _swallowed_note("performer_gallery.reference_matrix.gallery")      # no gallery table yet
+    provider_rows = len(vecs)
     if confirmed:
         try:
             neg = {(int(r[0]), int(r[1])) for r in conn.execute("SELECT detection_id,performer_id FROM photo_face_negatives").fetchall()}
@@ -582,7 +661,9 @@ def reference_matrix(conn, wanted: Iterable[int] | None = None, *, confirmed: bo
             for v in _varied(group, CONFIRMED_EXEMPLARS):
                 ids.append(pid)
                 vecs.append(v)
-    return ids, (np.stack(vecs) if vecs else None)
+    if not vecs:
+        return ids, None
+    return clean_references(ids, np.stack(vecs), floor=SFACE_FLOOR, protect_from=provider_rows)
 
 
 def best_per_performer(ids: list[int], scores, *, top: int = 1) -> tuple[list[int], list[float]]:

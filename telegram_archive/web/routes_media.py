@@ -106,7 +106,7 @@ def register_media_routes(
         def work():
             snapshot_identity.learn_studio_marks(db)
             try:
-                extract = snapshot_identity.make_extractor()
+                extract = snapshot_identity.make_extractor(db)
             except Exception:
                 _swallowed_note("routes_media.snapshot_suggestions_run.models")
                 extract = None

@@ -388,7 +388,9 @@ def confirmed_faces(db, pid, seeds):
     return out
 
 
-def test_references_combine_the_profile_picture_the_gallery_and_confirmed_faces():
+def test_references_combine_the_profile_picture_the_gallery_and_confirmed_faces(monkeypatch):
+    # this test uses unrelated random vectors for one performer: the combining is what is checked, not the cleaning (test_reference_cleaning.py)
+    monkeypatch.setattr(pg, "clean_references", lambda ids, matrix, **kw: (list(ids), matrix))
     db = h.fresh_db(); pid = performer(db)
     vec_row(db, pid, 1)
     sync(db, pid, Net({"https://x.test/a.jpg": jpeg(noise=1)}), ["https://x.test/a.jpg"])

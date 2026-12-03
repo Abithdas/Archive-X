@@ -12,7 +12,7 @@ def test_catalog_lists_the_five_models_with_state_and_what_they_power(monkeypatc
     monkeypatch.setattr(pf, "_cache_root", lambda: tmp_path)
     monkeypatch.setattr(lt, "_root", lambda: tmp_path / "look")
     items = lm.catalog({"runtime": {"ready": False, "runtime": {"exists": False}, "model": {"exists": False}}})
-    assert [m["id"] for m in items] == ["llm", "faces", "captions", "content", "looks"]
+    assert [m["id"] for m in items] == ["llm", "faces", "captions", "content", "looks", "arcface"]
     by = {m["id"]: m for m in items}
     assert by["llm"]["state"] == "not_set_up" and "Downloads the engine" in by["llm"]["hint"]
     assert by["faces"]["state"] == "not_downloaded" and by["faces"]["installable"]       # opencv is installed here

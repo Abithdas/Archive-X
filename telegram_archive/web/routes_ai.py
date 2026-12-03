@@ -180,7 +180,7 @@ def register_ai_routes(router: APIRouter, env: dict, bridge) -> ArchiveXAI:
             except LocalAIError as exc:
                 return {"ok": False, "detail": str(exc)}
             return {"ok": True, "ms": result.get("latency_ms"), "detail": "The assistant model answered."}
-        if model_id not in {"faces", "captions", "content", "looks"}:
+        if model_id not in {"faces", "captions", "content", "looks", "arcface"}:
             raise HTTPException(404, "Unknown model")
         try:
             return await asyncio.wait_for(asyncio.to_thread(local_models.self_test, model_id), timeout=180)
@@ -189,7 +189,7 @@ def register_ai_routes(router: APIRouter, env: dict, bridge) -> ArchiveXAI:
         except Exception as exc:
             return {"ok": False, "detail": f"{type(exc).__name__}: {exc}"[:300]}
 
-    FAMILIES = {"llm", "faces", "captions", "content", "looks"}
+    FAMILIES = {"llm", "faces", "captions", "content", "looks", "arcface"}
 
     async def _start_install(model_id: str, variant_id: str | None) -> dict[str, Any]:
         from ..ai import local_models
@@ -204,7 +204,7 @@ def register_ai_routes(router: APIRouter, env: dict, bridge) -> ArchiveXAI:
                 raise HTTPException(404, "Unknown size")
             started = setup.SETUP.start(db, ai, key, engines[0].key)
             return {"ok": True, "started": started, "already_running": not started}
-        if model_id not in {"faces", "captions", "content", "looks"}:
+        if model_id not in {"faces", "captions", "content", "looks", "arcface"}:
             raise HTTPException(404, "Unknown model")
         known = {v["id"] for v in local_models.variants_of(model_id)}
         if variant_id is not None and variant_id not in known:

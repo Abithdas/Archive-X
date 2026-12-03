@@ -123,11 +123,14 @@ def match_studio(video_marks_: dict, references: dict[int, dict[str, list[float]
 
 
 # ---------------------------------------------------------------- faces -------------------------------------------------------------------------
-def face_votes(per_frame_faces: list[list[list[float]]], ref_ids: list[int], ref_matrix) -> dict[int, dict]:
+def face_votes(per_frame_faces: list[list[list[float]]], ref_ids: list[int], ref_matrix, *, dim: int = 128,
+               min_score: float | None = None, margin: float | None = None) -> dict[int, dict]:
     """performer -> {frames, mean, best, faces} from the faces found in each frame. A face votes for the performer whose best reference it
     matches (at least FACE_MIN_SCORE, and FACE_MARGIN better than the runner-up performer). `faces` are the embeddings that voted."""
     import numpy as np
     from .performer_gallery import best_per_performer
+    min_score = FACE_MIN_SCORE if min_score is None else min_score
+    margin = FACE_MARGIN if margin is None else margin
     votes: dict[int, dict] = {}
     if ref_matrix is None or not len(ref_ids):
         return votes
@@ -136,14 +139,14 @@ def face_votes(per_frame_faces: list[list[list[float]]], ref_ids: list[int], ref
         for embedding in frame_faces:
             v = np.asarray(embedding, dtype=np.float32)
             n = float(np.linalg.norm(v))
-            if v.shape != (128,) or not n or not np.isfinite(n):
+            if v.shape != (dim,) or not n or not np.isfinite(n):
                 continue
             v = v / n
             people, scores = best_per_performer(ref_ids, ref_matrix @ v, top=1)
             order = np.argsort(-np.asarray(scores))
             best = float(scores[order[0]])
             second = float(scores[order[1]]) if len(order) > 1 else -1.0
-            if best < FACE_MIN_SCORE or best - second < FACE_MARGIN:
+            if best < min_score or best - second < margin:
                 continue
             pid = int(people[int(order[0])])
             entry = votes.setdefault(pid, {"frames": 0, "scores": [], "faces": []})
@@ -159,8 +162,8 @@ def face_votes(per_frame_faces: list[list[list[float]]], ref_ids: list[int], ref
     return out
 
 
-def enough_for_a_suggestion(vote: dict) -> bool:
-    return vote["frames"] >= FACE_MIN_FRAMES and vote["mean"] >= FACE_MIN_MEAN
+def enough_for_a_suggestion(vote: dict, *, min_frames: int | None = None, min_mean: float | None = None) -> bool:
+    return vote["frames"] >= (FACE_MIN_FRAMES if min_frames is None else min_frames) and vote["mean"] >= (FACE_MIN_MEAN if min_mean is None else min_mean)
 
 
 # ---------------------------------------------------------------- frames -----------------------------------------------------------------------
@@ -221,31 +224,57 @@ def _models():
     return pfc._new_models(yunet, sface)
 
 
-def make_extractor() -> Callable[[str], list[list[float]]]:
-    """image path -> face embeddings."""
+def use_arcface(db=None) -> bool:
+    """The stronger recogniser is used for videos when its models are on this PC (setting `face_model` = 'sface' keeps the older one)."""
+    try:
+        from . import arcface
+        if not arcface.installed():
+            return False
+        if db is not None and str(db.setting("face_model", "auto") or "auto").lower() == "sface":
+            return False
+        return True
+    except Exception:
+        _swallowed_note("snapshot_identity.use_arcface")
+        return False
+
+
+def make_extractor(db=None) -> Callable[[str], list[list[float]]]:
+    """image path -> face embeddings (ArcFace, 512 numbers, when installed; otherwise SFace, 128)."""
+    if use_arcface(db):
+        from . import arcface
+        reader = arcface.make_reader()
+
+        def extract_arc(path: str) -> list[list[float]]:
+            return [f["embedding"] for f in reader(path)]
+        extract_arc.arcface = True
+        extract_arc.reader = reader
+        return extract_arc
     from . import photo_face_clustering as pfc
     detector, recognizer = _models()
 
     def extract(path: str) -> list[list[float]]:
         with tempfile.TemporaryDirectory(prefix="ax-snap-faces-") as crops:
             return [f["embedding"] for f in pfc._extract_faces(path, crops, detector, recognizer)]
+    extract.arcface = False
     return extract
 
 
 _SHARED: dict = {"fn": None, "tried": 0.0}
 
 
-def shared_extractor() -> Callable[[str], list[list[float]]] | None:
+def shared_extractor(db=None) -> Callable[[str], list[list[float]]] | None:
     """One face reader for the whole process (loading the models takes a moment), or None while they are not installed. A failed attempt is
     not repeated for five minutes."""
     import time
     if _SHARED["fn"] is not None:
-        return _SHARED["fn"]
+        if getattr(_SHARED["fn"], "arcface", False) or not use_arcface(db):
+            return _SHARED["fn"]
+        _SHARED["fn"] = None        # the stronger models were installed since: switch to them
     if time.monotonic() - _SHARED["tried"] < 300 and _SHARED["tried"]:
         return None
     _SHARED["tried"] = time.monotonic()
     try:
-        _SHARED["fn"] = make_extractor()
+        _SHARED["fn"] = make_extractor(db)
     except Exception:
         _swallowed_note("snapshot_identity.shared_extractor")
         _SHARED["fn"] = None
@@ -338,9 +367,17 @@ def studio_references(db) -> dict[int, dict[str, list[float]]]:
     return out
 
 
-def _references(db):
-    """(ids, matrix) of every performer reference: profile pictures, gallery, confirmed photo faces and faces confirmed from snapshots."""
+def _references(db, extract=None):
+    """(ids, matrix) of every performer reference: profile pictures, gallery, confirmed photo faces and faces confirmed from snapshots.
+    With the ArcFace extractor the references are its own: pictures of the performers read with that model (the first call reads a batch)."""
     import numpy as np
+    if getattr(extract, "arcface", False):
+        from . import arcface
+        ids, matrix = arcface.references(db)
+        if not ids:
+            arcface.build_references(db, extract.reader, limit=150)
+            ids, matrix = arcface.references(db)
+        return ids, matrix
     from .performer_gallery import reference_matrix
     with db.lock:
         ids, matrix = reference_matrix(db.conn)
@@ -401,7 +438,7 @@ def identify_video(db, media_id: int, *, extract: Callable[[str], list[list[floa
     studios = studios if studios is not None else studio_references(db)
     result["marks_known"] = len(studios)
     if extract is not None and refs is None and not linked_people:
-        refs = _references(db)
+        refs = _references(db, extract)
     if not linked_studio:
         marks = marks_of(db, media_id)
         for m in match_studio(marks or {}, studios) if studios else []:
@@ -418,12 +455,21 @@ def identify_video(db, media_id: int, *, extract: Callable[[str], list[list[floa
                 except Exception:
                     _swallowed_note("snapshot_identity.identify_video.extract")
                     per_frame.append([])
-            for pid, vote in face_votes(per_frame, ids, matrix).items():
-                if pid in linked_people or not enough_for_a_suggestion(vote):
+            arc = bool(getattr(extract, "arcface", False))
+            if arc:
+                from . import arcface as _arc
+                votes = face_votes(per_frame, ids, matrix, dim=_arc.DIM, min_score=_arc.FACE_MIN_SCORE, margin=_arc.FACE_MARGIN)
+            else:
+                votes = face_votes(per_frame, ids, matrix)
+            for pid, vote in votes.items():
+                if pid in linked_people or not (enough_for_a_suggestion(vote, min_frames=_arc.FACE_MIN_FRAMES, min_mean=_arc.FACE_MIN_MEAN) if arc else enough_for_a_suggestion(vote)):
                     continue
-                _store(db, media_id, "performer", pid, vote["mean"], {"frames": vote["frames"], "best": round(vote["best"], 4), "faces": vote["faces"]})
+                evidence = {"frames": vote["frames"], "best": round(vote["best"], 4), "faces": vote["faces"]}
+                if arc:
+                    evidence["model"] = "arcface"
+                _store(db, media_id, "performer", pid, vote["mean"], evidence)
                 result["performers"].append({"performer_id": pid, "frames": vote["frames"], "score": round(vote["mean"], 4)})
-    _mark_looked(db, media_id, len(refs[0]) if (refs is not None and extract is not None) else -1, len(studios))
+    _mark_looked(db, media_id, (len(refs[0]) + (1_000_000 if getattr(extract, "arcface", False) else 0)) if (refs is not None and extract is not None) else -1, len(studios))
     return result
 
 
@@ -445,14 +491,22 @@ def run(db, *, limit: int = 100, extract: Callable[[str], list[list[float]]] | N
     summary["studios_learned"] = learn_studio_marks(db)
     if extract is None and use_faces:
         try:
-            extract = make_extractor()
+            extract = make_extractor(db)
         except Exception:
             _swallowed_note("snapshot_identity.run.models")
             extract = None
     summary["faces"] = extract is not None
     studios = studio_references(db)
-    refs = _references(db) if extract is not None else None
-    for vid in unresolved_videos(db, limit, face_refs=len(refs[0]) if refs is not None else -1, studio_marks=len(studios)):
+    refs = _references(db, extract) if extract is not None else None
+    arc_salt = 1_000_000 if getattr(extract, "arcface", False) else 0
+    if arc_salt:
+        try:    # a batch more of the performers' pictures is read with this model on every run, until all are
+            from . import arcface
+            if arcface.build_references(db, extract.reader, limit=300):
+                refs = _references(db, extract)
+        except Exception:
+            _swallowed_note("snapshot_identity.run.arc_refs")
+    for vid in unresolved_videos(db, limit, face_refs=(len(refs[0]) + arc_salt) if refs is not None else -1, studio_marks=len(studios)):
         out = identify_video(db, vid, extract=extract, refs=refs, studios=studios)
         summary["videos"] += 1
         summary["studio_suggestions"] += len(out["studio"])
@@ -504,6 +558,17 @@ def settle(db, media_id: int, performer_ids: list[int], studio_id: int | None, k
                     faces = json.loads(r["evidence_json"]).get("faces") or []
                 except Exception:
                     faces = []
+                try:
+                    is_arc = json.loads(r["evidence_json"]).get("model") == "arcface"
+                except Exception:
+                    is_arc = False
+                if is_arc:      # faces of the stronger model keep to their own table (512 numbers)
+                    for emb in faces[:FACE_KEEP]:
+                        db.conn.execute("CREATE TABLE IF NOT EXISTS video_arc_references (id INTEGER PRIMARY KEY AUTOINCREMENT, performer_id INTEGER NOT NULL, video_id INTEGER NOT NULL, embedding_json TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT '')")
+                        db.conn.execute("INSERT INTO video_arc_references(performer_id,video_id,embedding_json,created_at) VALUES (?,?,?,?)",
+                                        (int(r["entity_id"]), int(media_id), json.dumps(emb), _now()))
+                        kept += 1
+                    continue
                 for emb in faces[:FACE_KEEP]:
                     db.conn.execute("INSERT INTO video_face_references(performer_id,video_id,embedding_json,created_at) VALUES (?,?,?,?)",
                                     (int(r["entity_id"]), int(media_id), json.dumps(emb), _now()))

@@ -68,6 +68,14 @@ def _faces_ready() -> bool:
         return False
 
 
+def _arcface_ready() -> bool:
+    try:
+        from ..engines import arcface
+        return arcface.installed()
+    except Exception:
+        return False
+
+
 def _looks_ready() -> bool:
     from ..engines import photo_look_tags as lt
     from . import model_hub as hub
@@ -149,6 +157,7 @@ def catalog(ai_status: dict | None = None, llm_file: str = "") -> list[dict[str,
     wname = whisper_name()
     cv_ok = _has("cv2")
     faces = _faces_ready()
+    arc = _arcface_ready()
     looks = _looks_ready()
     ort_ok = _has("onnxruntime")
     content = _content_ready()
@@ -171,6 +180,10 @@ def catalog(ai_status: dict | None = None, llm_file: str = "") -> list[dict[str,
          "state": "needs_package" if not _has("tokenizers") or not ort_ok else "ready" if looks else "not_downloaded", "installable": _has("tokenizers") and ort_ok and not looks,
          "powers": ["Photos: Looks (suggested)"],
          "hint": "Needs onnxruntime and tokenizers (pip install onnxruntime tokenizers)." if not _has("tokenizers") or not ort_ok else "" if looks else "Downloads about 155 MB once (checked against a fixed checksum)."},
+        {"id": "arcface", "name": "Faces, stronger (ArcFace)", "detail": "A more accurate face fingerprint for naming performers in a video's snapshots", "size_mb": 191,
+         "licence": "InsightFace models: non-commercial research use", "state": "ready" if arc else "needs_package" if not (ort_ok and cv_ok) else "not_downloaded",
+         "installable": ort_ok and cv_ok and not arc, "powers": ["Video snapshots: performer suggestions (more accurate)"],
+         "hint": "" if arc else "Needs onnxruntime and opencv-python-headless." if not (ort_ok and cv_ok) else "Optional download of about 191 MB (checked against fixed checksums). Photos keep using the standard faces."},
     ]
     for m in items:
         vs = variants_of(m["id"], llm_file)
@@ -202,6 +215,14 @@ def self_test(model_id: str) -> dict[str, Any]:
             det, rec = pf._new_models(root / "face_detection_yunet_2023mar.onnx", root / "face_recognition_sface_2021dec.onnx")
             _blank_image(img)
             faces = pf._extract_faces(str(img), str(Path(tmp) / "crops"), det, rec)
+            return {"ok": True, "ms": round((time.perf_counter() - t0) * 1000), "detail": f"Loaded and ran. {len(faces)} faces in the blank test picture (none expected)."}
+        if model_id == "arcface":
+            if not _arcface_ready():
+                return {"ok": False, "detail": "The ArcFace models are not downloaded yet."}
+            from ..engines import arcface
+            read = arcface.make_reader()
+            _blank_image(img)
+            faces = read(str(img))
             return {"ok": True, "ms": round((time.perf_counter() - t0) * 1000), "detail": f"Loaded and ran. {len(faces)} faces in the blank test picture (none expected)."}
         if model_id == "captions":
             if not _has("faster_whisper"):
@@ -243,7 +264,7 @@ def download(model_id: str, variant_id: str | None = None, on_progress=None, can
     from . import model_hub as hub
     if model_id == "captions":
         _download_captions(variant_id or whisper_name(), on_progress)
-    elif model_id in {"faces", "content", "looks"}:
+    elif model_id in {"faces", "content", "looks", "arcface"}:
         hub.fetch(model_id, variant_id or hub.selected(model_id), on_progress, cancel)
     else:
         raise ValueError("This model is set up another way; see its hint.")

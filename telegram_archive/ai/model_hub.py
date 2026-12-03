@@ -52,6 +52,13 @@ FAMILIES: dict[str, list[Variant]] = {
             File("face_recognition_sface_2021dec.onnx", ("https://github.com/opencv/opencv_zoo/raw/main/models/face_recognition_sface/face_recognition_sface_2021dec.onnx", HF + "opencv/face_recognition_sface/resolve/main/face_recognition_sface_2021dec.onnx"),
                  "0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79", 38_696_353))),
     ],
+    "arcface": [
+        Variant("standard", "Stronger (ArcFace)", 191, "SCRFD finds faces and ArcFace (ResNet-50) gives each a 512-number fingerprint. Used for naming performers in a video's snapshots, where faces are small and soft: on a public test it named 99.3 % right against 88.8 % for the standard pair. Photos keep their own groups. Published for non-commercial research use.", True, (
+            File("det_10g.onnx", (HF + "public-data/insightface/resolve/main/models/buffalo_l/det_10g.onnx",),
+                 "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91", 16_923_827),
+            File("w600k_r50.onnx", (HF + "public-data/insightface/resolve/main/models/buffalo_l/w600k_r50.onnx",),
+                 "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43", 174_383_860))),
+    ],
     "content": [
         Variant("fast", "Standard", 12, "A small detector (YOLOv8 nano, 320 pixels) that says which regions are visible in a photo. It is the only one offered: its licence (AGPL-3.0) is why it is a download you ask for and not part of the app.", True, (
             File("320n.onnx", (HF + "deepghs/nudenet_onnx/resolve/main/320n.onnx",), "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f", 12_150_158),)),
@@ -90,7 +97,7 @@ def recommended(family: str) -> str:
 
 def variant_dir(family: str, variant_id: str) -> Path:
     """Where a variant's files live. The recommended variants keep the folders earlier versions already used, so nothing is downloaded twice."""
-    if family == "faces":
+    if family in ("faces", "arcface"):
         from ..engines import photo_face_clustering as pf
         return pf._cache_root() / "models"
     if family == "looks":
@@ -199,7 +206,7 @@ def remove(family: str, variant_id: str) -> int:
                     p.unlink()
             except OSError:
                 pass
-    if family not in {"faces", "looks"} or variant_id not in {"standard", "b32"}:   # a folder this module made; the legacy ones may hold other things
+    if family not in {"faces", "looks", "arcface"} or variant_id not in {"standard", "b32"}:   # a folder this module made; the legacy ones may hold other things
         try:
             root.rmdir()
         except OSError:

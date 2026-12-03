@@ -131,7 +131,7 @@ def snapshot_signals(db, media_id: int, *, compute: bool = True) -> list[Signal]
         with db.lock:
             looked = db.conn.execute("SELECT 1 FROM video_snapshot_looks WHERE video_id=?", (int(media_id),)).fetchone()
         if not looked:
-            si.identify_video(db, int(media_id), extract=si.shared_extractor())
+            si.identify_video(db, int(media_id), extract=si.shared_extractor(db))
     with db.lock:
         rows = db.conn.execute(
             "SELECT q.kind,q.score,COALESCE(p.name,s.name,'') AS name FROM video_snapshot_suggestions q "
