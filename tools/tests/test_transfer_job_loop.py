@@ -187,3 +187,28 @@ def test_a_cancel_leaves_posted_copies_and_untouched_sources_and_the_next_run_fi
         mp.undo()
     assert w.in_source() == []
     assert len([p for p in w.client.posts if p[2] == "video"]) == 5                       # the ones already posted were not posted again
+
+
+def test_the_records_of_a_group_are_made_together_and_one_that_fails_leaves_the_others_finished(monkeypatch, capsys):
+    w = JobWorld(monkeypatch, 6)
+    bad = w.messages[3].id
+    real = tmm._bookkeep_verified_move
+    live = {"now": 0, "most": 0}
+
+    async def slow(client, source, destination, p, *a, **k):
+        live["now"] += 1
+        live["most"] = max(live["most"], live["now"])
+        try:
+            await asyncio.sleep(0.05)                                      # a Telegram round trip: the others' records go on meanwhile
+            if p.message.id == bad:
+                raise RuntimeError("records failed for this one")
+            return await real(client, source, destination, p, *a, **k)
+        finally:
+            live["now"] -= 1
+    monkeypatch.setattr(tmm, "_bookkeep_verified_move", slow)
+    w.run(delivery_batch_size=6)
+    assert 1 < live["most"] <= tmm.RECORDS_AT_ONCE                         # together, but never more than the limit
+    assert w.in_source() == [bad]                                          # the failed one keeps its source; the other five were moved
+    out = capsys.readouterr().out
+    assert "Completed items     : 5" in out and "Failed items        : 1" in out
+    assert any(k.startswith("records: ") for k in TIMER.totals)             # the timer keeps the sub-steps of the records, by name

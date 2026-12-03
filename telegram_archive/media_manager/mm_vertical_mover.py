@@ -834,6 +834,18 @@ def _video_lock_for(db, source, message):
                                 source_message_id=source_message_id, file_path=safe_video_name(message))
 
 
+class _Substep:
+    """Times one step of a video's records and adds it to the video's clock under its own name (the TIMING line then shows which one is slow)."""
+    def __init__(self, pending, name):
+        self.pending, self.name = pending, name
+    def __enter__(self):
+        self.started = time.monotonic()
+        return self
+    def __exit__(self, *exc):
+        self.pending.clock.add("records: " + self.name, time.monotonic() - self.started)
+        return False
+
+
 async def _bookkeep_verified_move(client, source, destination, p, db, save_state_fn, state, destination_mode):
     """Everything between 'the destination pair is verified' and 'the source is deleted': the records of the new copy, the hidden source, the
     representative snapshot. Leaves `p.source_ids` as the Telegram messages to delete (the video and, when it has one, its own picture)."""
@@ -844,9 +856,10 @@ async def _bookkeep_verified_move(client, source, destination, p, db, save_state
         f"thumbnail={dest_thumb_id} | native cover/thumbnail + separate message PASS"
     )
     previous_thumbnail_id = int(entry.get("source_thumbnail_message_id_to_delete") or 0)
-    source_thumbnail_id = await _resolve_associated_source_thumbnail_for_move(
-        client, source, message, db, known_message_id=previous_thumbnail_id or None,
-    )
+    with _Substep(p, "find cover"):
+        source_thumbnail_id = await _resolve_associated_source_thumbnail_for_move(
+            client, source, message, db, known_message_id=previous_thumbnail_id or None,
+        )
     if source_thumbnail_id:
         entry["source_thumbnail_message_id_to_delete"] = int(source_thumbnail_id)
         save_state_fn(state)
@@ -854,13 +867,14 @@ async def _bookkeep_verified_move(client, source, destination, p, db, save_state
             print(f"  Associated SOURCE thumbnail found: msg={source_thumbnail_id}")
     else:
         entry.pop("source_thumbnail_message_id_to_delete", None)
-    await _record_verified_transfer_location(
-        db, source, message, destination, dest_video_id, dest_thumb_id,
-        client=client, action="TRANSFER", caption=p.caption,
-        video_meta=p.prepared_video_meta,
-        filename=p.prepared_display_name or safe_video_name(message),
-        file_path=p.prepared_local_video, destination_message=p.destination_video_message,
-    )
+    with _Substep(p, "ledger"):
+        await _record_verified_transfer_location(
+            db, source, message, destination, dest_video_id, dest_thumb_id,
+            client=client, action="TRANSFER", caption=p.caption,
+            video_meta=p.prepared_video_meta,
+            filename=p.prepared_display_name or safe_video_name(message),
+            file_path=p.prepared_local_video, destination_message=p.destination_video_message,
+        )
     # The destination is now verified and has its own Library record. Hide
     # the old source record immediately so a failed Telegram delete cannot
     # leave two visible Library copies. A later success promotes the source
@@ -871,31 +885,35 @@ async def _bookkeep_verified_move(client, source, destination, p, db, save_state
         # the function and the earlier prefetch_key calculation would fail
         # with UnboundLocalError before any transfer operation starts.
         from ..engines.delivery_ledger import mark_verified_transfer_source_hidden
-        await asyncio.to_thread(
-            mark_verified_transfer_source_hidden, db,
-            source_channel=canonical_peer_id(source), source_message_id=int(message.id),
-            destination_channel=canonical_peer_id(destination), destination_message_id=int(dest_video_id),
-            source_deleted=False,
-        )
+        with _Substep(p, "hide source"):
+            await asyncio.to_thread(
+                mark_verified_transfer_source_hidden, db,
+                source_channel=canonical_peer_id(source), source_message_id=int(message.id),
+                destination_channel=canonical_peer_id(destination), destination_message_id=int(dest_video_id),
+                source_deleted=False,
+            )
     entry["destination_channel_id"] = int(getattr(destination, "id", destination))
     entry["destination_video_id"] = int(dest_video_id)
     entry["destination_thumbnail_id"] = int(dest_thumb_id)
     entry["destination_state"] = "VERIFIED"
     save_state_fn(state)
 
-    await _store_delivery_representative_snapshot(
-        db, destination, dest_video_id, dest_thumb_id,
-        source=source, source_video=message, generated_sheet=p.generated,
-        local_video_path=p.prepared_local_video,
-    )
-    await _sync_verified_transfer_destination_registry(
-        db, client, destination, dest_video_id, dest_thumb_id,
-        destination_message=p.destination_video_message,
-    )
-    _cleanup_verified_delivery_artifacts(
-        source, message, local_video_path=p.prepared_local_video, db=db,
-        temporary_local_video=p.prepared_local_video is not None,
-    )
+    with _Substep(p, "snapshot"):
+        await _store_delivery_representative_snapshot(
+            db, destination, dest_video_id, dest_thumb_id,
+            source=source, source_video=message, generated_sheet=p.generated,
+            local_video_path=p.prepared_local_video,
+        )
+    with _Substep(p, "registry"):
+        await _sync_verified_transfer_destination_registry(
+            db, client, destination, dest_video_id, dest_thumb_id,
+            destination_message=p.destination_video_message,
+        )
+    with _Substep(p, "cleanup"):
+        _cleanup_verified_delivery_artifacts(
+            source, message, local_video_path=p.prepared_local_video, db=db,
+            temporary_local_video=p.prepared_local_video is not None,
+        )
     source_ids = [int(message.id)]
     source_thumbnail_id = int(entry.get("source_thumbnail_message_id_to_delete") or 0)
     if source_thumbnail_id > 0 and source_thumbnail_id != int(message.id):
@@ -904,6 +922,9 @@ async def _bookkeep_verified_move(client, source, destination, p, db, save_state
     save_state_fn(state)
     p.source_ids = source_ids
     print(f"  Deleting SOURCE after destination verification (video + associated thumbnail if present): {source_ids}")
+
+
+RECORDS_AT_ONCE = 4   # videos whose records are made at the same time within a finishing group
 
 
 def _keeps_source(state) -> bool:
@@ -997,19 +1018,26 @@ async def _media_finish_moves(client, source, destination, pendings, state, sour
             verified.append(k)
         live = verified
         # ---- 2. the records of each verified copy, one video at a time under that video's own lock
-        recorded = []
-        for k in live:
+        # Up to RECORDS_AT_ONCE videos at a time: each waits on Telegram round trips and file copies, which overlap; every video still has its own lock and its own
+        # result, and a video that fails does not stop the others.
+        gate = asyncio.Semaphore(RECORDS_AT_ONCE)
+
+        async def _record_one(k):
             p = pendings[k]
-            try:
+            async with gate:
                 async with _video_lock_for(db, source, p.message):
-                    p.clock.resume()
                     await _bookkeep_verified_move(client, source, destination, p, db, save_state_fn, state, destination_mode)
-                p.clock.mark("bookkeeping")
+            p.clock.pause()          # the sub-steps added their own time; nothing more to mark
+
+        outcomes = await asyncio.gather(*(_record_one(k) for k in live), return_exceptions=True)
+        recorded = []
+        for k, outcome in zip(live, outcomes):
+            if isinstance(outcome, asyncio.CancelledError):
+                raise outcome
+            if isinstance(outcome, BaseException):
+                results[k] = outcome
+            else:
                 recorded.append(k)
-            except asyncio.CancelledError:
-                raise
-            except Exception as exc:
-                results[k] = exc
         live = recorded
         # ---- 3. delete the sources of the videos that got this far, together; confirm together
         removed = []
