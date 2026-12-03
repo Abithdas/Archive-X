@@ -55,6 +55,7 @@ def _part_ids(row: str) -> str:
 _RULE_COLUMNS = {
     "timeline_preview_cache": "source_channel, video_message_id, status, frame_count",
     "asset_registry": "media_id, entity_type, entity_id, asset_type, state",
+    "resource_state": "media_id, catalogue_state, metadata_state, entity_state, snapshot_state",
 }
 
 

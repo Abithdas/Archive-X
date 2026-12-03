@@ -1600,7 +1600,33 @@ async def transfer_prefetch_metadata(client, source, candidates, state, db=None)
     print(f"\n[PREFETCH COMPLETE] {len(candidates):,} item(s) | metadata ready: {ready:,} | elapsed: {elapsed:.1f}s")
 
 
-async def transfer_scan_candidates(client, source, source_mode, orientation, state=None):
+def _prefilter_known_ids(conn, source_key, ids, max_minutes, resolution_filter):
+    """Leave out of the Telegram read the videos the database already knows the length or resolution filter would drop.
+
+    Only a stored, real duration or a stored short edge counts (a missing value keeps the video: the filters run again on the
+    message itself afterwards), and the short edge does not change with rotation. Returns (ids to read, how many were left out).
+    """
+    if not ids or (max_minutes is None and resolution_filter in (None, "", "ANY")):
+        return ids, 0
+    from ..core.duration_filter import known as duration_filter_known, within_limit as duration_filter_within
+    from ..core.resolution_filter import resolution_tier_for_dimensions
+    drop = set()
+    for pos in range(0, len(ids), 500):
+        chunk = ids[pos:pos + 500]
+        marks = ",".join("?" for _ in chunk)
+        for row in conn.execute(
+            f"SELECT CAST(source_message_id AS INTEGER) AS mid, duration, width, height FROM media "
+            f"WHERE CAST(source_channel AS TEXT)=? AND source_message_id IN ({marks})", (source_key, *chunk)):
+            if max_minutes is not None and duration_filter_known(row["duration"]) and not duration_filter_within(row["duration"], max_minutes):
+                drop.add(int(row["mid"]))
+            elif resolution_filter not in (None, "", "ANY"):
+                tier = resolution_tier_for_dimensions(row["width"], row["height"])
+                if tier is not None and tier != resolution_filter:
+                    drop.add(int(row["mid"]))
+    return [i for i in ids if i not in drop], len(drop)
+
+
+async def transfer_scan_candidates(client, source, source_mode, orientation, state=None, max_minutes=None, resolution_filter="ANY"):
     """Full oldest->newest scan with durable manifest checkpoints.
 
     The manifest is written during the scan, not only after it completes. If
@@ -1664,12 +1690,15 @@ async def transfer_scan_candidates(client, source, source_mode, orientation, sta
                         (source_key, source_key),
                     ).fetchall()
                     known_ids = sorted({int(row["message_id"]) for row in rows if int(row["message_id"] or 0) > 0})
+                    known_ids, prefiltered = _prefilter_known_ids(conn, source_key, known_ids, max_minutes, resolution_filter)
         except Exception as exc:
             try: inventory_db.log(f"Transfer completed-inventory lookup failed channel={source_key}: {type(exc).__name__}: {exc}", "WARN")
             except Exception: pass
             inventory_complete = False
     if inventory_complete:
         print(f"Using completed Archive X inventory: {len(known_ids):,} known message ID(s); no Telegram history rescan.")
+        if prefiltered:
+            print(f"[PREFILTER] {prefiltered:,} video(s) already known to fall outside the length / resolution choice are not read from Telegram.")
         for offset in range(0, len(known_ids), 100):
             await transfer_control_checkpoint()
             batch_ids = known_ids[offset:offset + 100]
@@ -2387,10 +2416,10 @@ async def telegram_transfer_job_main(*, job_id=None, resume_job_id=None, job_det
                 candidates = await restore_manifest(saved_manifest)
             elif can_resume and saved_manifest and not saved_scan_complete:
                 print(f"Resuming an interrupted source scan from message {(state.get('scan_progress') or {}).get(source_key, {}).get('last_id', 0):,}; {len(saved_manifest):,} candidates are already saved.")
-                await transfer_scan_candidates(client, source, source_mode, orientation, state=state)
+                await transfer_scan_candidates(client, source, source_mode, orientation, state=state, max_minutes=max_minutes, resolution_filter=resolution_filter)
                 candidates = await restore_manifest((state.get("scan_manifest") or {}).get(source_key) or [])
             else:
-                candidates = await transfer_scan_candidates(client, source, source_mode, orientation, state=state)
+                candidates = await transfer_scan_candidates(client, source, source_mode, orientation, state=state, max_minutes=max_minutes, resolution_filter=resolution_filter)
                 if candidates and isinstance(candidates[0], dict):
                     candidates = await restore_manifest(candidates)
 

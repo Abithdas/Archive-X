@@ -59,3 +59,24 @@ def test_a_copy_records_the_verified_pair_and_leaves_the_source_alone():
     p = SimpleNamespace(entry=entry, message=SimpleNamespace(id=5), source_ids=[5, 6], dest_video_id=9, prepared_display_name="clip")
     asyncio.run(mv._complete_deleted_move(None, None, p, None, lambda st: saved.append(1), {"config": {"delete_source": False}}))
     assert entry == {"source_deleted": False, "status": "COMPLETE"} and saved
+
+
+def test_known_length_and_resolution_choices_skip_the_telegram_read(tmp_path):
+    from telegram_archive.core.database import Database
+    from telegram_archive.media_manager import telegram_media_manager as mv
+    db = Database(tmp_path / "p.db")
+    rows = [(1, 300, 1920, 1080), (2, 3000, 1920, 1080), (3, 0, 0, 0), (4, 200, 720, 1280), (5, 100, 640, 360)]
+    with db.lock:
+        for mid, dur, w, h in rows:
+            db.conn.execute("INSERT INTO media(source_channel, source_message_id, filename, duration, width, height, status) VALUES('-100', ?, 'v.mp4', ?, ?, ?, 'SCANNED')", (mid, dur, w, h))
+        db.conn.commit()
+    ids = [1, 2, 3, 4, 5, 6]   # 6 has no row: unknown, so it is kept
+    with db.reading() as conn:
+        assert mv._prefilter_known_ids(conn, "-100", ids, None, "ANY") == (ids, 0)
+        kept, dropped = mv._prefilter_known_ids(conn, "-100", ids, 10, "ANY")          # under 10 minutes
+        assert kept == [1, 3, 4, 5, 6] and dropped == 1                                  # 2 (50 min) is out; 3 (unknown) stays
+        tier = mv.resolution_tier_for_dimensions if hasattr(mv, "resolution_tier_for_dimensions") else None
+        from telegram_archive.core.resolution_filter import resolution_tier_for_dimensions as t
+        want = t(1920, 1080)
+        kept, dropped = mv._prefilter_known_ids(conn, "-100", ids, None, want)
+        assert 1 in kept and 2 in kept and 3 in kept and 6 in kept and 5 not in kept

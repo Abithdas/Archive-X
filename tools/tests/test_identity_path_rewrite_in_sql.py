@@ -49,3 +49,20 @@ def test_path_changes_do_not_run_the_library_ready_refresh_but_state_changes_do(
         assert " UPDATE OF " in sql and "path" not in sql.split(" ON ")[0]
     assert "frames_path" not in triggers["ax_lr_timeline_preview_cache_update_scoped"].split(" BEGIN ")[0]
     assert "state" in triggers["ax_lr_asset_registry_update_scoped"].split(" BEGIN ")[0]
+
+
+def test_resource_state_refresh_runs_for_state_changes_not_for_timestamps(tmp_path):
+    db = Database(tmp_path / "t.db")
+    with db.lock:
+        names = {r[0] for r in db.conn.execute("SELECT name FROM sqlite_master WHERE type='trigger' AND name LIKE 'ax_lr_resource_state%'")}
+        assert "ax_lr_resource_state_update" not in names and "ax_lr_resource_state_update_scoped" in names
+        db.conn.execute("INSERT INTO media(source_channel, source_message_id, filename, status) VALUES('-100', 1, 'a.mp4', 'READY')")
+        mid = db.conn.execute("SELECT id FROM media").fetchone()[0]
+        db.conn.execute("INSERT INTO resource_state(media_id, updated_at) VALUES(?, 'x')", (mid,))
+        # a sentinel row proves whether the refresh ran: the refresh deletes and re-evaluates the video's row
+        db.conn.execute("INSERT OR REPLACE INTO ax_library_ready(media_id, source_channel) VALUES(?, 'sentinel')", (mid,))
+        db.conn.execute("UPDATE resource_state SET updated_at='y', last_reason='z' WHERE media_id=?", (mid,))
+        assert db.conn.execute("SELECT source_channel FROM ax_library_ready WHERE media_id=?", (mid,)).fetchone()[0] == "sentinel"
+        db.conn.execute("UPDATE resource_state SET snapshot_state='READY' WHERE media_id=?", (mid,))
+        row = db.conn.execute("SELECT source_channel FROM ax_library_ready WHERE media_id=?", (mid,)).fetchone()
+        assert row is None or row[0] != "sentinel"

@@ -35,7 +35,7 @@ class JobWorld:
         async def resolve(c, cid):
             return t.peer(int(cid))
 
-        async def scan(c, source, source_mode, orientation, state=None):
+        async def scan(c, source, source_mode, orientation, state=None, **_filters):
             return list(self.messages)
 
         async def nothing(*a, **k):
@@ -168,7 +168,7 @@ def test_a_cancel_leaves_posted_copies_and_untouched_sources_and_the_next_run_fi
     async def resolve(c, cid):
         return t.peer(int(cid))
 
-    async def scan(c, source, source_mode, orientation, state=None):
+    async def scan(c, source, source_mode, orientation, state=None, **_filters):
         return list(w.messages)
 
     async def nothing(*a, **k):
