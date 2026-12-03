@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import os
 import shutil
+import sqlite3
 import threading
 import time
 from pathlib import Path
@@ -157,12 +158,30 @@ def give_back_space(db, budget_seconds: float = 4.0) -> dict:
     return {"released_bytes": released * page_size, "remaining_free_bytes": remaining * page_size}
 
 
-def optimize(db) -> None:
-    """Refresh the query planner's statistics where tables have changed a lot (cheap: it looks at a few hundred rows of an index)."""
-    with db.lock:
-        db.conn.execute("PRAGMA analysis_limit=400")
-        db.conn.execute("PRAGMA optimize")
-        db.conn.commit()
+OPTIMIZE_MAX_HOLD_SECONDS = 20.0
+
+
+def optimize(db) -> bool:
+    """Refresh the query planner's statistics where tables have changed a lot. It holds the shared write lock, so it is cut short after
+    OPTIMIZE_MAX_HOLD_SECONDS (a large library once held it for five minutes and froze every request that wrote a setting). Returns whether it finished."""
+    if not db.lock.acquire(timeout=5):
+        return False
+    conn = db.conn
+    deadline = time.monotonic() + OPTIMIZE_MAX_HOLD_SECONDS
+    try:
+        conn.set_progress_handler(lambda: 1 if time.monotonic() > deadline else 0, 1000)
+        try:
+            conn.execute("PRAGMA analysis_limit=400")
+            conn.execute("PRAGMA optimize")
+            conn.commit()
+            return True
+        except sqlite3.OperationalError:                     # interrupted by the deadline: nothing half-written is kept
+            conn.rollback()
+            return False
+        finally:
+            conn.set_progress_handler(None, 0)
+    finally:
+        db.lock.release()
 
 
 def run_once(db, *, now: float | None = None) -> dict:
@@ -186,10 +205,10 @@ def run_once(db, *, now: float | None = None) -> dict:
         except (TypeError, ValueError):
             last = 0.0
         if stamp - last >= OPTIMIZE_EVERY_SECONDS:
-            optimize(db)
-            db.set_setting("db_last_optimize_at", stamp)
-            db.set_setting("db_last_optimize", time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(stamp)))
-            out["optimized"] = True
+            if optimize(db):
+                db.set_setting("db_last_optimize_at", stamp)
+                db.set_setting("db_last_optimize", time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(stamp)))
+                out["optimized"] = True
         return out
     finally:
         _RUN_LOCK.release()

@@ -39,9 +39,13 @@ def register_content_routes(router: APIRouter, *, db, require_auth):
                     await asyncio.to_thread(cm.set_pin, db, str(body.get("new_pin")))
                 except ValueError as exc:
                     raise HTTPException(400, str(exc)) from exc
-        cm.set_mode(db, mode)
-        db.log(f"Content mode set to {mode.upper()}")
-        return {"ok": True, "mode": mode, "pin_set": cm.pin_is_set(db)}
+        # the settings write waits for the shared database lock: never on the event loop, or one long write elsewhere freezes the whole app
+        def _apply():
+            cm.set_mode(db, mode)
+            db.log(f"Content mode set to {mode.upper()}")
+            return cm.pin_is_set(db)
+        pin_set = await asyncio.to_thread(_apply)
+        return {"ok": True, "mode": mode, "pin_set": pin_set}
 
     @router.post("/api/content-mode/pin")
     async def content_mode_pin(request: Request):
