@@ -481,6 +481,50 @@ def extract_filename_parameters(db: Any, filename: str, context: dict | None = N
     if not performer_names and not performer_candidates:
         performer_candidates = [n for n in extra["candidates"] if n]
 
+    # Full names learned from metadata providers (kept locally): a name found whole in the file beats where the parser guessed it ends.
+    if db is not None and hasattr(db, "conn"):
+        from ..engines.name_directory import find_in
+        known = {_compact(n) for n in performer_names}
+        for name in find_in(db, "performer", stem):
+            if _compact(name) not in known and name not in performer_candidates:
+                performer_candidates.insert(0, name)
+        if not studio_name:
+            for name in find_in(db, "studio", stem):
+                studio_name = name
+                if name not in studio_candidates:
+                    studio_candidates.append(name)
+                break
+
+    # Two catalogue names in one file where one sits inside the other ("Lory" inside "Lory Peach"): the longer one is the person.
+    if len(performers) > 1:
+        keys = {id(i): [" ".join(_tokens(a)) for a in i["matched_aliases"]] for i in performers}
+        def _inside(a, b):
+            return any(x and y != x and f" {x} " in f" {y} " for x in keys[id(a)] for y in keys[id(b)])
+        inner = [i for i in performers if any(_inside(i, o) for o in performers if o is not i)]
+        if inner:
+            gone = {str(i["name"]) for i in inner}
+            performers = [i for i in performers if i not in inner]
+            performer_names = [n for n in performer_names if n not in gone]
+
+    # A short catalogue name ("Lory") inside a longer name in the file ("Lory Peach") that the catalogue does not have is a different person far more
+    # often than the same one: keep the full name as the clue and the short one only as a weaker follow-up, never as a confirmed match.
+    full_name = (extra["candidates"] or [""])[0]
+    if full_name and " " in full_name and performers:
+        owners = _entity_catalog(db, "performers")["owners"]
+        full_key = " ".join(_tokens(full_name))
+        if full_key not in owners:
+            kept, demoted = [], []
+            for item in performers:
+                short_tokens = [" ".join(_tokens(a)) for a in item["matched_aliases"]]
+                if any(t and t != full_key and full_key.startswith(t + " ") for t in short_tokens):
+                    demoted.append(str(item["name"]))
+                else:
+                    kept.append(item)
+            if demoted:
+                performers = kept
+                performer_names = [n for n in performer_names if n not in demoted]
+                performer_candidates = [full_name] + [n for n in demoted if n != full_name] + [c for c in performer_candidates if c != full_name]
+
     names_to_strip = list(performer_names)
     names_to_strip.extend(performer_candidates)
     names_to_strip.extend(studio_candidates)

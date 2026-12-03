@@ -58,3 +58,43 @@ def test_initials_are_not_a_performer():
 
 def test_a_title_word_is_not_taken_as_a_second_name():
     assert clue("Nubiles_24_12_25_Nikoletta_I_Missed_You_XXX_1080p.mp4")[2] == "Nikoletta"
+
+
+def _db(*names):
+    import sqlite3
+    import threading
+    from types import SimpleNamespace
+    c = sqlite3.connect(":memory:")
+    c.row_factory = sqlite3.Row
+    c.execute("create table performers(id integer primary key,name text,aliases text)")
+    c.execute("create table studios(id integer primary key,name text,aliases text)")
+    c.executemany("insert into performers(name) values(?)", [(n,) for n in names])
+    return SimpleNamespace(conn=c, lock=threading.RLock())
+
+
+def test_a_short_catalogue_name_does_not_claim_a_longer_name_in_the_file():
+    r = extract(_db("Lory", "Sara Retali"), "Nubiles_24_12_25_Lory_Peach_Title_Words_XXX_1080p.mp4")
+    assert r["performers"] == [] and r["known_performer_ids"] == []
+    assert r["performer_candidates"][0] == "Lory Peach" and "Lory" in r["performer_candidates"]
+
+
+def test_the_full_catalogue_name_still_matches():
+    r = extract(_db("Lory", "Lory Peach"), "Nubiles_24_12_25_Lory_Peach_Title_Words_XXX_1080p.mp4")
+    assert r["performers"] == ["Lory Peach"]
+
+
+def test_names_kept_from_providers_give_full_name_clues():
+    from telegram_archive.engines.name_directory import remember_scenes
+    db = _db()
+    remember_scenes(db, [{"performers": ["Lory Peach", "Jo Ann Smith"], "studio": "Bang Bros"}], "stashdb")
+    r = extract(db, "Lory_Peach_And_Jo_Ann_Smith_BangBros_XXX_1080p.mp4")
+    assert "Lory Peach" in r["performer_candidates"] and "Jo Ann Smith" in r["performer_candidates"]
+    assert r["studio"]
+
+
+def test_the_directory_never_creates_a_catalogue_match():
+    from telegram_archive.engines.name_directory import remember_scenes
+    db = _db()
+    remember_scenes(db, [{"performers": ["Lory Peach"]}], "tpdb")
+    r = extract(db, "Lory_Peach_Title_XXX.mp4")
+    assert r["performers"] == [] and r["known_performer_ids"] == []

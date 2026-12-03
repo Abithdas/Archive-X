@@ -792,6 +792,15 @@ async def stashdb_by_phash(db, api_key: str, phash: str) -> list[dict]:
     return scenes
 
 
+def _keep_names(db, scenes, source: str) -> None:
+    """Keep the performer and studio names a provider returned in the local name directory (search evidence for later file names)."""
+    try:
+        from ..engines.name_directory import remember_scenes
+        remember_scenes(db, scenes, source)
+    except Exception:
+        pass
+
+
 async def stashdb_search_scenes(db, api_key: str, term: str, limit: int = 10) -> list[dict]:
     """Search StashDB scene records by a filename-derived clue.
 
@@ -826,6 +835,7 @@ async def stashdb_search_scenes(db, api_key: str, term: str, limit: int = 10) ->
     for scene in scenes:
         scene.setdefault("_search_terms", []).append(term)
     _cache_put(db, "stashdb", key, scenes)
+    _keep_names(db, scenes, "stashdb")
     return scenes
 
 
@@ -949,6 +959,7 @@ async def tpdb_parse(db, token: str, filename: str, *, year: str | int | None = 
         _record_provider_call(db, "tpdb", status="ERROR", error=str(exc), latency_ms=(time.perf_counter()-started)*1000.0)
         raise
     _cache_put(db, "tpdb", key, scenes)
+    _keep_names(db, scenes, "tpdb")
     return scenes
 
 
