@@ -14,6 +14,7 @@ from __future__ import annotations
 from ..core.swallowed import note as _swallowed_note
 import asyncio
 import json
+import threading
 import time
 from typing import Any, Callable, Optional
 
@@ -73,6 +74,9 @@ class JobContext:
         self._pending: dict[str, Any] = {}
         self._operation: Optional[str] = None
         self._telemetry_stage = str(job.get("current_operation") or "")
+        self._telemetry_gate = threading.Lock()
+        self._telemetry_pending: dict | None = None
+        self._telemetry_writer_running = False
         self._telemetry_item = str(job.get("current_item") or "")
         self._last_write = 0.0
         self._pending_detail: Optional[str] = None
@@ -155,12 +159,37 @@ class JobContext:
             telemetry["stage"] = self._telemetry_stage
             telemetry["current_item"] = self._telemetry_item
         if telemetry:
-            try:
-                self.db.set_job_transfer_telemetry(self.job_id, telemetry)
-            except Exception:
-                # Telemetry is advisory and must not fail the actual scan.
-                _swallowed_note("context.JobContext._publish_stage_telemetry")
-                pass
+            self._write_telemetry_off_the_loop(telemetry)
+
+    def _write_telemetry_off_the_loop(self, telemetry: dict) -> None:
+        """Telemetry is advisory: write it from one background thread, latest value wins. This runs on the event loop, and the write takes the database lock,
+        which a long write elsewhere can hold for seconds (the event-loop watchdog log showed the whole app frozen at exactly this line)."""
+        with self._telemetry_gate:
+            self._telemetry_pending = dict(telemetry)
+            if self._telemetry_writer_running:
+                return
+            self._telemetry_writer_running = True
+
+        def _drain() -> None:
+            while True:
+                with self._telemetry_gate:
+                    values, self._telemetry_pending = self._telemetry_pending, None
+                    if values is None:
+                        self._telemetry_writer_running = False
+                        return
+                try:
+                    for _attempt in range(3):
+                        if self.db.set_job_transfer_telemetry(self.job_id, values) is not False:
+                            break
+                        time.sleep(0.3)          # the write was throttled (one per 0.25 s): try again unless a newer value is waiting
+                        with self._telemetry_gate:
+                            if self._telemetry_pending is not None:
+                                break
+                except Exception:
+                    # Telemetry is advisory and must not fail the actual scan.
+                    _swallowed_note("context.JobContext._publish_stage_telemetry")
+
+        threading.Thread(target=_drain, name="job-stage-telemetry", daemon=True).start()
 
     def activity(self, message: str, *, operation: Optional[str] = None,
                  current_item: Optional[str] = None, level: str = "INFO",

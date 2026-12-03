@@ -804,8 +804,8 @@ def _pending_rows(db, limit: int = 0, channels: list[int] | None = None, scope: 
     rows = []
     last_id = 0
     while True:
-        with db.lock:
-            page = db.conn.execute(query, [*params, last_id, PENDING_PAGE_ROWS]).fetchall()
+        with db.reading_unfiltered() as conn:      # a read: it does not take the write lock the rest of the app is waiting for
+            page = conn.execute(query, [*params, last_id, PENDING_PAGE_ROWS]).fetchall()
         if not page:
             break
         rows.extend(page)

@@ -262,6 +262,17 @@ class Database:
                 self._read_conns.add(conn)
         yield _ReadConnection(conn)
 
+    @contextmanager
+    def reading_unfiltered(self):
+        """A read connection that sees every row, whatever SFW / NSFW mode the page that led here is in: for background work, which acts on everything it was given."""
+        from .content_mode import FILTER_ACTIVE
+        token = FILTER_ACTIVE.set(False)
+        try:
+            with self.reading() as conn:
+                yield conn
+        finally:
+            FILTER_ACTIVE.reset(token)
+
     def _close_read_connections(self):
         with self._read_conns_lock:
             conns = list(self._read_conns)
@@ -3320,8 +3331,9 @@ class Database:
         if job_type:
             sql += " AND job_type=?"
             args.append(job_type)
-        with self.lock:
-            rows = self.conn.execute(sql + " ORDER BY created_at", args).fetchall()
+        # A plain read: it must not wait for the write lock (the event loop asks this every few seconds and froze for 9 s behind a long write).
+        with self.reading_unfiltered() as conn:
+            rows = conn.execute(sql + " ORDER BY created_at", args).fetchall()
         return [dict(r) for r in rows]
 
     def job_dashboard_snapshot(self):

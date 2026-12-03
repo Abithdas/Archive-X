@@ -290,14 +290,14 @@ def marks_of(db, media_id: int, *, refresh: bool = False) -> dict[str, tuple[lis
 
 def learn_studio_marks(db, *, index_limit: int = 200) -> int:
     """Learn each studio's watermark from its videos (up to `index_limit` newly read per call). Returns studios that now have a mark."""
-    with db.lock:
-        todo = [int(r[0]) for r in db.conn.execute(
+    with db.reading_unfiltered() as conn:      # reads: they do not take the write lock the rest of the app is waiting for
+        todo = [int(r[0]) for r in conn.execute(
             "SELECT DISTINCT vs.video_id FROM video_studios vs LEFT JOIN video_watermark_marks w ON w.video_id=vs.video_id "
             "WHERE w.video_id IS NULL ORDER BY vs.video_id LIMIT ?", (int(index_limit),)).fetchall()]
     for vid in todo:
         marks_of(db, vid)
-    with db.lock:
-        rows = db.conn.execute("SELECT vs.studio_id, w.marks_json FROM video_studios vs JOIN video_watermark_marks w ON w.video_id=vs.video_id").fetchall()
+    with db.reading_unfiltered() as conn:
+        rows = conn.execute("SELECT vs.studio_id, w.marks_json FROM video_studios vs JOIN video_watermark_marks w ON w.video_id=vs.video_id").fetchall()
     per: dict[int, list[dict]] = {}
     for r in rows:
         try:
