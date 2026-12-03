@@ -1152,6 +1152,10 @@ def register_playback_routes(
     compat_cache_state: dict[tuple[int, int], dict] = {}
     compat_profile_tasks: dict[tuple[int, int], asyncio.Task] = {}
     compat_profile_state: dict[tuple[int, int], dict] = {}
+    # A decode+encode path that failed for one video fails the same way for the next one of the same kind (a driver without the feature):
+    # remembered for ten minutes so each new video does not wait through the failing probe again. The software path is never skipped.
+    failed_hw_paths: dict[tuple, float] = {}
+    HW_PATH_RETRY_SECONDS = 600.0
 
     # Persistent source cache for browser-compatible Telegram media.
     # Unlike the RAM/sparse playback cache, this survives application restarts.
@@ -1470,8 +1474,16 @@ def register_playback_routes(
             for decoder, encoder in candidates:
                 if encoder != "libx264" and decoder is None and hw_decode_on:
                     continue
+                path_key = (decoder, encoder, codec, pix)
+                failed_at = failed_hw_paths.get(path_key)
+                if failed_at is not None and (decoder or encoder != "libx264") and time.monotonic() - failed_at < HW_PATH_RETRY_SECONDS:
+                    db.log(f"Compatibility path skipped for {key2[0]}/{key2[1]}: decoder={decoder or 'software'} encoder={encoder} failed earlier for {codec}/{pix}", "INFO")
+                    continue
                 ok = await _probe_transcode_candidate(key2, info, decoder, encoder)
+                if not ok and (decoder or encoder != "libx264"):
+                    failed_hw_paths[path_key] = time.monotonic()
                 if ok:
+                    failed_hw_paths.pop(path_key, None)
                     profile = copy.deepcopy(base)
                     h = profile.setdefault("hardware_acceleration", {})
                     h["preferred_decoder"] = decoder
@@ -2083,6 +2095,7 @@ def register_playback_routes(
         on = bool(body.get("enabled")) if isinstance(body, dict) else False
         db.set_setting("playback_hw_decode", "1" if on else "0")
         media_tools.set_hw_decode(on)
+        failed_hw_paths.clear()
         compat_profile_state.clear()          # the backend chosen for each video was picked under the old setting
         media_hw_decode_cache.clear()
         db.log(f"Hardware decoding {'turned on' if on else 'turned off'} in the player settings", "INFO")
