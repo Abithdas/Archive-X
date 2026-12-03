@@ -25,10 +25,12 @@ def test_a_progress_sentence_does_not_replace_a_pipeline_jobs_settings():
     jid = _job(db, "METADATA_CHANNEL_PIPELINE", settings)
     ctx = JobContext(jid, db.get_job(jid), db, None, None, None)
     ctx.report(completed=21, total=21, operation="Finished", detail="fingerprints 0/21 ok · 21 fallback", force=True)
+    assert ctx.flush()
     row = db.get_job(jid)
     assert json.loads(row["detail"]) == json.loads(settings)
     assert row["current_operation"] == "Finished"            # the rest of the report still lands
     ctx.report(detail=json.dumps({"channel_ids": ["-1001453865657"], "progress": {"done": 1}}), force=True)
+    assert ctx.flush()
     assert json.loads(db.get_job(jid)["detail"])["progress"] == {"done": 1}   # a settings update (JSON) is still stored
     db.close()
 
@@ -40,5 +42,33 @@ def test_other_jobs_keep_showing_their_progress_line():
     jid = _job(db, "SOME_OTHER_JOB", json.dumps({"a": 1}))
     ctx = JobContext(jid, db.get_job(jid), db, None, None, None)
     ctx.report(detail="Polling RSS feed", force=True)
+    assert ctx.flush()
     assert db.get_job(jid)["detail"] == "Polling RSS feed"
+    db.close()
+
+
+def test_a_progress_report_never_waits_for_the_database_lock():
+    """report() runs on the event loop; a long write elsewhere must delay the dashboard row, not the caller."""
+    import threading
+    import time
+    from telegram_archive.core.database import Database
+    from telegram_archive.jobs.context import JobContext
+    db = Database()
+    jid = _job(db, "SCAN", "")
+    ctx = JobContext(jid, db.get_job(jid), db, None, None, None)
+    held, release = threading.Event(), threading.Event()
+
+    def hold():
+        with db.lock:
+            held.set()
+            release.wait(10)
+
+    threading.Thread(target=hold, daemon=True).start()
+    held.wait()
+    started = time.monotonic()
+    ctx.report(completed=3, total=9, operation="Working", force=True)
+    assert time.monotonic() - started < 1.0
+    release.set()
+    assert ctx.flush(10)
+    assert db.get_job(jid)["current_operation"] == "Working"
     db.close()

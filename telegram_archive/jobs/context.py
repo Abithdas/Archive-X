@@ -78,6 +78,12 @@ class JobContext:
         self._telemetry_pending: dict | None = None
         self._telemetry_writer_running = False
         self._telemetry_item = str(job.get("current_item") or "")
+        self._checkpoint_gate = threading.Lock()
+        self._checkpoint_pending: dict[str, Any] = {}
+        self._checkpoint_detail: Optional[str] = None
+        self._checkpoint_writer_running = False
+        self._checkpoint_idle = threading.Event()
+        self._checkpoint_idle.set()
         self._last_write = 0.0
         self._pending_detail: Optional[str] = None
         self.pipeline = getattr(manager, "pipeline_for", lambda _job_id: None)(job_id)
@@ -127,27 +133,62 @@ class JobContext:
         pending, self._pending = self._pending, {}
         detail_now, self._pending_detail = self._pending_detail, None
         if pending or detail_now is not None:
-            current_row = self.db.get_job(self.job_id) or {}
-            current_status = str(current_row.get("status") or "")
-            # Preserve terminal states written by the job lifecycle reconciler. A late progress/completion report from an interactive
-            # runner must never resurrect COMPLETED/CANCELLED/FAILED back to RUNNING.
-            terminal = {"COMPLETED", "COMPLETED_WITH_ERRORS", "CANCELLED", "FAILED"}
-            pending["status"] = current_status if current_status in ("PAUSING", "CANCEL_REQUESTED", *terminal) else "RUNNING"
-            if detail_now is not None and not _would_overwrite_settings(current_row, detail_now):
-                pending["detail"] = detail_now
-            checkpoint = dict(pending)
-            self.db.save_job_checkpoint(
-                self.job_id, checkpoint,
-                stage=pending.get("current_operation"),
-                item_id=pending.get("current_item"),
-                item_index=pending.get("completed"),
-                total_items=pending.get("total"),
-                current_operation=pending.get("current_operation"),
-                update_fields=pending,
-            )
-            recovery = getattr(self._manager, "recovery", None)
-            if recovery is not None:
-                recovery.checkpoint(self.job, checkpoint=checkpoint, operation=pending.get("current_operation"))
+            self._persist_off_the_loop(pending, detail_now)
+
+    def _persist_off_the_loop(self, pending: dict, detail_now: Optional[str]) -> None:
+        """The checkpoint read and write take the database lock, which a long write elsewhere can hold for seconds; report() runs on the event loop.
+        One background writer drains the latest merged values (newer fields win), so a slow database delays the dashboard, never the app."""
+        with self._checkpoint_gate:
+            self._checkpoint_pending.update(pending)
+            if detail_now is not None:
+                self._checkpoint_detail = detail_now
+            if self._checkpoint_writer_running:
+                return
+            self._checkpoint_writer_running = True
+            self._checkpoint_idle.clear()
+
+        def _drain() -> None:
+            while True:
+                with self._checkpoint_gate:
+                    values, self._checkpoint_pending = self._checkpoint_pending, {}
+                    detail, self._checkpoint_detail = self._checkpoint_detail, None
+                    if not values and detail is None:
+                        self._checkpoint_writer_running = False
+                        self._checkpoint_idle.set()
+                        return
+                try:
+                    self._write_checkpoint(values, detail)
+                except Exception:
+                    _swallowed_note("context.JobContext._persist_off_the_loop")
+
+        threading.Thread(target=_drain, name="job-checkpoint", daemon=True).start()
+
+    def flush(self, timeout: float = 5.0) -> bool:
+        """Wait until every queued progress write has reached the database (for the end of a job and for tests)."""
+        return self._checkpoint_idle.wait(timeout)
+
+    def _write_checkpoint(self, pending: dict, detail_now: Optional[str]) -> None:
+        current_row = self.db.get_job(self.job_id) or {}
+        current_status = str(current_row.get("status") or "")
+        # Preserve terminal states written by the job lifecycle reconciler. A late progress/completion report from an interactive
+        # runner must never resurrect COMPLETED/CANCELLED/FAILED back to RUNNING.
+        terminal = {"COMPLETED", "COMPLETED_WITH_ERRORS", "CANCELLED", "FAILED"}
+        pending["status"] = current_status if current_status in ("PAUSING", "CANCEL_REQUESTED", *terminal) else "RUNNING"
+        if detail_now is not None and not _would_overwrite_settings(current_row, detail_now):
+            pending["detail"] = detail_now
+        checkpoint = dict(pending)
+        self.db.save_job_checkpoint(
+            self.job_id, checkpoint,
+            stage=pending.get("current_operation"),
+            item_id=pending.get("current_item"),
+            item_index=pending.get("completed"),
+            total_items=pending.get("total"),
+            current_operation=pending.get("current_operation"),
+            update_fields=pending,
+        )
+        recovery = getattr(self._manager, "recovery", None)
+        if recovery is not None:
+            recovery.checkpoint(self.job, checkpoint=checkpoint, operation=pending.get("current_operation"))
 
     def _publish_stage_telemetry(self) -> None:
         if str(self.job.get("job_type") or "").upper() not in {

@@ -296,9 +296,9 @@ def make_face_reader() -> Callable[[str], list[dict]]:
 def marks_of(db, media_id: int, *, refresh: bool = False) -> dict[str, tuple[list[float], float]] | None:
     """The corner marks of a video, from the cache or its snapshots (None when it has too few). Cached because learning a studio reads
     every one of its videos."""
-    with db.lock:
-        row = None if refresh else db.conn.execute("SELECT marks_json FROM video_watermark_marks WHERE video_id=?", (int(media_id),)).fetchone()
-        ref = video_ref(db.conn, media_id)
+    with db.reading_unfiltered() as conn:      # a read: it does not take the write lock the rest of the app waits on
+        row = None if refresh else conn.execute("SELECT marks_json FROM video_watermark_marks WHERE video_id=?", (int(media_id),)).fetchone()
+        ref = video_ref(conn, media_id)
     if row is not None:
         try:
             return {k: (v[0], float(v[1])) for k, v in json.loads(row[0]).items()}
@@ -356,8 +356,8 @@ def learn_studio_marks(db, *, index_limit: int = 200) -> int:
 
 
 def studio_references(db) -> dict[int, dict[str, list[float]]]:
-    with db.lock:
-        rows = db.conn.execute("SELECT studio_id,corner,vector_json FROM studio_watermarks").fetchall()
+    with db.reading_unfiltered() as conn:      # a read: it does not take the write lock the rest of the app waits on
+        rows = conn.execute("SELECT studio_id,corner,vector_json FROM studio_watermarks").fetchall()
     out: dict[int, dict[str, list[float]]] = {}
     for r in rows:
         try:
@@ -379,9 +379,9 @@ def _references(db, extract=None):
             ids, matrix = arcface.references(db)
         return ids, matrix
     from .performer_gallery import reference_matrix
-    with db.lock:
-        ids, matrix = reference_matrix(db.conn)
-        rows = db.conn.execute("SELECT performer_id,embedding_json FROM video_face_references").fetchall()
+    with db.reading_unfiltered() as conn:      # a read: it does not take the write lock the rest of the app waits on
+        ids, matrix = reference_matrix(conn)
+        rows = conn.execute("SELECT performer_id,embedding_json FROM video_face_references").fetchall()
     extra_ids, extra_vecs = [], []
     for r in rows:
         try:
@@ -419,12 +419,12 @@ def _mark_looked(db, media_id: int, face_refs: int, studio_marks: int) -> None:
 def identify_video(db, media_id: int, *, extract: Callable[[str], list[list[float]]] | None, refs=None, studios=None) -> dict:
     """Suggest a studio and performers for one video from its snapshots. Never changes the video itself. Returns what was suggested."""
     result = {"studio": [], "performers": [], "frames": 0, "studio_has": False, "people_has": False, "faces_known": 0, "marks_known": 0}
-    with db.lock:
-        ref = video_ref(db.conn, media_id)
+    with db.reading_unfiltered() as conn:      # a read: it does not take the write lock the rest of the app waits on
+        ref = video_ref(conn, media_id)
         # Unknown Performer / Unknown Studio are placeholders for "nobody found yet": a video that only has those is exactly the one to look at.
-        linked_studio = db.conn.execute(
+        linked_studio = conn.execute(
             "SELECT 1 FROM video_studios vs JOIN studios s ON s.id=vs.studio_id WHERE vs.video_id=? AND LOWER(TRIM(s.name))<>'unknown studio' LIMIT 1", (int(media_id),)).fetchone() is not None
-        linked_people = {int(r[0]) for r in db.conn.execute(
+        linked_people = {int(r[0]) for r in conn.execute(
             "SELECT vp.performer_id FROM video_performers vp JOIN performers p ON p.id=vp.performer_id WHERE vp.video_id=? AND LOWER(TRIM(p.name))<>'unknown performer' "
             "UNION SELECT lvp.performer_id FROM local_video_performers lvp JOIN performers p ON p.id=lvp.performer_id WHERE lvp.video_id=? AND LOWER(TRIM(p.name))<>'unknown performer'",
             (int(media_id), int(media_id))).fetchall()}
@@ -476,8 +476,8 @@ def identify_video(db, media_id: int, *, extract: Callable[[str], list[list[floa
 def unresolved_videos(db, limit: int = 100, *, face_refs: int = -1, studio_marks: int = 0) -> list[int]:
     """Videos with no studio or no performer yet that have not been looked at since the studio marks and face references last changed,
     newest first (so a new gallery picture or a newly learned mark gives them another look, and nothing is read twice for nothing)."""
-    with db.lock:
-        return [int(r[0]) for r in db.conn.execute(
+    with db.reading_unfiltered() as conn:      # a read: it does not take the write lock the rest of the app waits on
+        return [int(r[0]) for r in conn.execute(
             "SELECT m.id FROM media m LEFT JOIN video_snapshot_looks k ON k.video_id=m.id WHERE m.source_message_id>0 AND COALESCE(m.status,'')<>'SOURCE_DELETED' "
             "AND (NOT EXISTS (SELECT 1 FROM video_studios s WHERE s.video_id=m.id) OR (NOT EXISTS (SELECT 1 FROM video_performers p WHERE p.video_id=m.id) "
             "AND NOT EXISTS (SELECT 1 FROM local_video_performers l WHERE l.video_id=m.id))) "

@@ -1124,7 +1124,7 @@ def register_entity_routes(
             db.conn.commit()
         from ..core.resource_registry import ensure_unknown_performer_local_profile, mark_media_entity_complete
         await asyncio.to_thread(ensure_unknown_performer_local_profile, db)
-        mark_media_entity_complete(db, [int(media["id"])])
+        await asyncio.to_thread(mark_media_entity_complete, db, [int(media["id"])])
         caption_sync = await _sync_catalogue_caption(int(media["id"]))
         db.log(f"Local performer mapping: {performer['name']} -> channel {channel_id} message {message_id}")
         return {"ok": True, "performer": dict(performer), "local": True, "caption_sync": caption_sync}
@@ -1215,7 +1215,7 @@ def register_entity_routes(
                 (vid, "site", 1, "manual mapping", now))
             db.conn.commit()
         from ..core.resource_registry import mark_media_entity_complete
-        mark_media_entity_complete(db, [vid])
+        await asyncio.to_thread(mark_media_entity_complete, db, [vid])
         caption_sync = await _sync_catalogue_caption(vid)
         def _work():
             db.log(f"Local site mapping: {new} -> channel {channel_id} message {message_id}")

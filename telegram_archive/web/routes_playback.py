@@ -809,7 +809,8 @@ def register_playback_routes(
                 if probe_tasks.get(k) is t:
                     probe_tasks.pop(k, None)
                 if not t.cancelled() and t.exception() is not None:
-                    db.log(f"Could not read video details {k[0]}/{k[1]}: {t.exception()}", "WARN")
+                    exc = t.exception()
+                    db.log(f"Could not read video details {k[0]}/{k[1]}: {type(exc).__name__}: {str(exc) or 'no message (timed out or the connection dropped)'}", "WARN")
             task.add_done_callback(_done)
         if not wait:
             return None

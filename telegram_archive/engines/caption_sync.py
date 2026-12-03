@@ -326,6 +326,7 @@ async def sync_catalogue_caption(db, telegram, media_id: int) -> dict[str, Any]:
     changed = 0
     unchanged = 0
     failures: list[tuple[str, int, str, str]] = []
+    flood_seconds = 0
 
     for target_channel, target_message_id in targets:
         entry = {"channel_id": target_channel, "message_id": int(target_message_id)}
@@ -348,6 +349,8 @@ async def sync_catalogue_caption(db, telegram, media_id: int) -> dict[str, Any]:
                 changed += 1
         except Exception as exc:
             raw = f"{type(exc).__name__}: {exc}"
+            from .media_utils import flood_wait_seconds
+            flood_seconds = max(flood_seconds, flood_wait_seconds(exc))
             status = "permission_denied" if _permission_denied(exc) else "failed"
             detail = "This account cannot edit this scanned/delivered message." if status == "permission_denied" else f"{type(exc).__name__}: {exc}"
             entry.update(status=status, detail=detail)
@@ -394,9 +397,11 @@ async def sync_catalogue_caption(db, telegram, media_id: int) -> dict[str, Any]:
     except Exception:
         _swallowed_note("caption_sync.sync_catalogue_caption")
         pass
-    return _result(media_id, status, detail, ok=ok, channel_id=source_channel,
-                   message_id=source_message_id, targets=outcomes,
-                   synced_count=changed, failed_count=failed_count)
+    result = _result(media_id, status, detail, ok=ok, channel_id=source_channel,
+                      message_id=source_message_id, targets=outcomes,
+                      synced_count=changed, failed_count=failed_count)
+    result["flood_seconds"] = flood_seconds       # Telegram asked for a wait: the callers stop the sweep instead of hitting it again for every video
+    return result
 
 
 async def sync_verified_delivery_caption(db, telegram, media_id: int) -> dict[str, Any]:

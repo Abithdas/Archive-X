@@ -641,6 +641,9 @@ async def _off_loop(ctx, fn, *args):
     return await ctx.cancellable(lambda: asyncio.to_thread(fn, *args), activity=True)
 
 
+CAPTION_FLOOD_STOP_SECONDS = 90      # a longer Telegram wait ends the caption sweep; every further edit would only meet the same wait
+
+
 async def _discover_and_store_inventory(ctx, channel_id: str, limit: int, *, full_scan: bool = False) -> list[dict[str, Any]]:
     """Refresh Telegram inventory incrementally and persist the filename catalogue.
 
@@ -1382,6 +1385,10 @@ async def _sync_changed_captions(ctx, channel_id: str, changed_ids: list[int], v
                 failed += 1
             ctx.report(completed=index, total=len(ids), current_item=name_by_id.get(media_id, str(media_id)),
                        operation=f"Caption sync {index}/{len(ids)}", force=(index == 1 or index == len(ids)))
+            if int(outcome.get("flood_seconds") or 0) > CAPTION_FLOOD_STOP_SECONDS:
+                failed += len(ids) - index
+                ctx.db.log(f"Caption sync paused: Telegram asks for a {int(outcome['flood_seconds'])}s wait on edits. {len(ids) - index} caption(s) stay queued and are retried on the next scan.", "WARN")
+                break
         except (JobCancelled, asyncio.CancelledError):
             raise
         except Exception as exc:
@@ -1471,6 +1478,11 @@ async def _reconcile_verified_delivery_captions(ctx, payload: dict[str, Any], me
             )
             if not outcome.get("ok"):
                 state["failed"] = int(state.get("failed") or 0) + 1
+            if int(outcome.get("flood_seconds") or 0) > CAPTION_FLOOD_STOP_SECONDS:
+                state["completed"] = index
+                state["failed"] = int(state.get("failed") or 0) + (total - index)
+                ctx.db.log(f"Uploaded caption reconciliation paused: Telegram asks for a {int(outcome['flood_seconds'])}s wait on edits; the rest stay queued for the next run.", "WARN")
+                break
         except (JobCancelled, asyncio.CancelledError):
             state["state"] = "INTERRUPTED"
             state["completed"] = index - 1
@@ -2382,7 +2394,7 @@ async def run_local_media(ctx, media_items: list[dict[str, Any]], *, force_metad
     # a Telegram channel), which a later performer or studio stage replaces. This used to wait for all three stages to be ticked, and a folder that was scanned with
     # fewer never showed its videos.
     if "metadata" in set(selected_stages):
-        mark_media_entity_complete(ctx.db, [int(v["media_id"]) for v in videos])
+        await _off_loop(ctx, mark_media_entity_complete, ctx.db, [int(v["media_id"]) for v in videos])
     snapshot_failures = entry.get("snapshot_failures") if isinstance(entry.get("snapshot_failures"), list) else []
     ready_count = max(0, len(videos) - len(snapshot_failures))
     entry["state"] = "COMPLETED_WITH_ERRORS" if snapshot_failures else "COMPLETED"

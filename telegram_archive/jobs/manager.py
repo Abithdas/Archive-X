@@ -1253,13 +1253,13 @@ class JobManager:
                     if status not in {"RUNNING", "CANCEL_REQUESTED", "PAUSING"} and jid not in self.running:
                         continue
                     if status == "CANCEL_REQUESTED" or self.cancel_requested(jid):
-                        self.db.update_job(jid, status="CANCELLED", current_operation="Stopped")
+                        await self._reconcile_job(jid, status="CANCELLED", current_operation="Stopped")
                         self._cancelled.discard(jid)
                         continue
                     if mm_runner.error:
-                        self.db.update_job(jid, status="FAILED", error=str(mm_runner.error)[:1000], current_operation="Media Manager failed")
+                        await self._reconcile_job(jid, status="FAILED", error=str(mm_runner.error)[:1000], current_operation="Media Manager failed")
                     elif mm_runner.completed is not None or mm_runner.seq:
-                        self.db.update_job(jid, status="COMPLETED", progress=100, current_operation="Completed")
+                        await self._reconcile_job(jid, status="COMPLETED", progress=100, current_operation="Completed")
             except asyncio.CancelledError:
                 raise
             except Exception as exc:
@@ -1271,6 +1271,18 @@ class JobManager:
                     last_error = error
                     self.db.log(f"Job lifecycle reconciliation failed: {error}", "WARN")
                 continue
+
+    async def _reconcile_job(self, jid: str, **fields) -> None:
+        """Write a lifecycle state the reconciler decided on, off the event loop. The snapshot it decided from can be a moment old: if the watchdog stopped
+        the job in between, the job is already in a final state and the late write is dropped (it used to log "Invalid job transition CANCELLED -> COMPLETED")."""
+        def _write() -> None:
+            try:
+                self.db.update_job(jid, **fields)
+            except ValueError as exc:
+                current = str((self.db.get_job(jid) or {}).get("status") or "")
+                if not str(exc).startswith("Invalid job transition") or current not in {"COMPLETED", "COMPLETED_WITH_ERRORS", "CANCELLED", "FAILED"}:
+                    raise
+        await asyncio.to_thread(_write)
 
     async def _worker(self):
         """Main queue loop: admit each job or requeue it, then spawn it."""

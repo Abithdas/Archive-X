@@ -555,8 +555,8 @@ async def _identify_video_core(db, *, channel_id, message_id, filename, oshash=N
     confidence, best = outcome["confidence"], outcome["best"]
     score = float(outcome.get("score") or 0.0)
     if best is not None:
-        identity_conflicts = performer_identity_conflicts(db, best)
-        filename_cast_conflict = _filename_performer_conflict(filename, best, outcome, context, db=db)
+        identity_conflicts = await asyncio.to_thread(performer_identity_conflicts, db, best)     # database reads: never on the event loop
+        filename_cast_conflict = await asyncio.to_thread(_filename_performer_conflict, filename, best, outcome, context, db=db)
         if identity_conflicts or filename_cast_conflict:
             doubtful_names = ", ".join(dict.fromkeys(str(item.get("name") or "") for item in identity_conflicts if item.get("name")))
             identity_reason = (f"Performer identity needs review ({doubtful_names or 'ambiguous cast identity'}); no duplicate performer records were created."
@@ -616,7 +616,7 @@ async def _identify_video_core(db, *, channel_id, message_id, filename, oshash=N
         for candidate in matches[:8]:
             candidate_confidence = str(candidate.get("_archive_confidence") or confidence)
             candidate_reason = str(candidate.get("_archive_reason") or outcome.get("reason") or "Provider candidate needs review")
-            candidate_conflicts = performer_identity_conflicts(db, candidate)
+            candidate_conflicts = await asyncio.to_thread(performer_identity_conflicts, db, candidate)
             if candidate_conflicts:
                 names = ", ".join(dict.fromkeys(str(item.get("name") or "") for item in candidate_conflicts if item.get("name")))
                 if candidate_confidence == "HIGH":
@@ -628,8 +628,8 @@ async def _identify_video_core(db, *, channel_id, message_id, filename, oshash=N
             candidate_score = evidence.get("score")
             if candidate_score is None:
                 candidate_score = score if candidate is best else None
-            suggestion_id = save_suggestion(
-                db, channel_id, message_id, candidate, candidate_confidence,
+            suggestion_id = await asyncio.to_thread(
+                save_suggestion, db, channel_id, message_id, candidate, candidate_confidence,
                 candidate_reason, score=float(candidate_score) if candidate_score is not None else None,
             )
             if suggestion_id is not None:
@@ -647,7 +647,7 @@ async def _identify_video_core(db, *, channel_id, message_id, filename, oshash=N
     ref = lookup_reference(db, filename)
     if ref and ref["confidence"] in ("HIGH", "MEDIUM"):
         match = reference_to_provider_match(ref)
-        identity_conflicts = performer_identity_conflicts(db, match)
+        identity_conflicts = await asyncio.to_thread(performer_identity_conflicts, db, match)
         identity_reason = ""
         if identity_conflicts:
             doubtful_names = ", ".join(dict.fromkeys(str(item.get("name") or "") for item in identity_conflicts if item.get("name")))
@@ -665,8 +665,8 @@ async def _identify_video_core(db, *, channel_id, message_id, filename, oshash=N
             reason = f"local reference match ({ref['method']})" + identity_reason + ("; protected manual mapping — confirmation required" if protected_fields else ("; manual suggestion scan" if suggest_only else ""))
             match["_archive_confidence"] = confidence
             match["_archive_reason"] = reason
-            suggestion_id = save_suggestion(
-                db, channel_id, message_id, match, confidence, reason,
+            suggestion_id = await asyncio.to_thread(
+                save_suggestion, db, channel_id, message_id, match, confidence, reason,
                 score=0.75 if identity_conflicts or confidence != "HIGH" else 1.0,
             )
             if suggestion_id is not None:
