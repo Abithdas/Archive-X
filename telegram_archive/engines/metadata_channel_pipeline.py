@@ -633,6 +633,14 @@ def _report_inventory_scan_progress(ctx, channel_name: str, scan_stats: dict[str
     )
 
 
+async def _off_loop(ctx, fn, *args):
+    """Run a blocking call in a thread while the job keeps its heartbeat.
+
+    A bare `await asyncio.to_thread(...)` and a `with db.lock:` on the loop give the watchdog no sign of life while they wait for the database lock
+    (another stage holds it for a minute on a big library), and it stopped the whole transfer ("heartbeat_lag", 90 s). Here the wait is supervised."""
+    return await ctx.cancellable(lambda: asyncio.to_thread(fn, *args), activity=True)
+
+
 async def _discover_and_store_inventory(ctx, channel_id: str, limit: int, *, full_scan: bool = False) -> list[dict[str, Any]]:
     """Refresh Telegram inventory incrementally and persist the filename catalogue.
 
@@ -663,15 +671,18 @@ async def _discover_and_store_inventory(ctx, channel_id: str, limit: int, *, ful
     channel_entity = await ctx.cancellable(
         lambda: client.get_entity(int(channel_id)), timeout=30.0
     )
-    with ctx.db.lock:
-        existing_max = int(ctx.db.conn.execute(
-            "SELECT COALESCE(MAX(CAST(source_message_id AS INTEGER)),0) FROM media WHERE source_channel=?",
-            (channel_id,),
-        ).fetchone()[0] or 0)
-        existing_rows = ctx.db.conn.execute(
-            "SELECT CAST(source_message_id AS INTEGER) FROM media WHERE source_channel=?",
-            (channel_id,),
-        ).fetchall()
+    def _read_existing():
+        with ctx.db.lock:
+            top = int(ctx.db.conn.execute(
+                "SELECT COALESCE(MAX(CAST(source_message_id AS INTEGER)),0) FROM media WHERE source_channel=?",
+                (channel_id,),
+            ).fetchone()[0] or 0)
+            rows = ctx.db.conn.execute(
+                "SELECT CAST(source_message_id AS INTEGER) FROM media WHERE source_channel=?",
+                (channel_id,),
+            ).fetchall()
+        return top, rows
+    existing_max, existing_rows = await _off_loop(ctx, _read_existing)
     existing_media_ids = {int(row[0] or 0) for row in existing_rows if int(row[0] or 0) > 0}
     flood_before = 0
     try:
@@ -680,7 +691,7 @@ async def _discover_and_store_inventory(ctx, channel_id: str, limit: int, *, ful
         _swallowed_note("metadata_channel_pipeline._discover_and_store_inventory")
         pass
     highwater_key = f"inventory_highwater_v1_{int(channel_id)}"
-    saved_highwater = await asyncio.to_thread(ctx.db.setting, highwater_key, None)
+    saved_highwater = await _off_loop(ctx, ctx.db.setting, highwater_key, None)
     try:
         highwater = max(0, int(saved_highwater)) if saved_highwater is not None else existing_max
     except (TypeError, ValueError):
@@ -689,16 +700,18 @@ async def _discover_and_store_inventory(ctx, channel_id: str, limit: int, *, ful
     if saved_highwater is None and not full_scan:
         # Establish the pre-scan boundary before any new rows are inserted. If a
         # bounded scan stops early, the next run keeps discovering the remainder.
-        await asyncio.to_thread(ctx.db.set_setting, highwater_key, highwater)
+        await _off_loop(ctx, ctx.db.set_setting, highwater_key, highwater)
 
     initial_records: dict[str, dict[str, Any]] = {}
     if not full_scan and base_min_id > 0:
-        with ctx.db.lock:
-            known = ctx.db.conn.execute(
-                "SELECT source_message_id,filename,title,size,duration FROM media "
-                "WHERE source_channel=? AND CAST(source_message_id AS INTEGER)>?",
-                (channel_id, base_min_id),
-            ).fetchall()
+        def _read_known():
+            with ctx.db.lock:
+                return ctx.db.conn.execute(
+                    "SELECT source_message_id,filename,title,size,duration FROM media "
+                    "WHERE source_channel=? AND CAST(source_message_id AS INTEGER)>?",
+                    (channel_id, base_min_id),
+                ).fetchall()
+        known = await _off_loop(ctx, _read_known)
         for row in known:
             mid = int(row["source_message_id"] or 0)
             if mid > 0:
@@ -713,15 +726,18 @@ async def _discover_and_store_inventory(ctx, channel_id: str, limit: int, *, ful
     # all registered volumes. Keep that logical row in the scan result, and
     # require every physical message to be seen before a full scan can preserve
     # it. The physical `.001` document is not itself a playable video record.
-    with ctx.db.lock:
-        split_tables = {str(row[0]) for row in ctx.db.conn.execute(
-            "SELECT name FROM sqlite_master WHERE type='table' AND name IN ('split_file_groups','split_file_parts')"
-        ).fetchall()}
-        split_groups = ctx.db.conn.execute(
-            "SELECT group_id,primary_message_id FROM split_file_groups "
-            "WHERE destination_channel=? AND status='VERIFIED' AND primary_message_id IS NOT NULL",
-            (str(channel_id),),
-        ).fetchall() if split_tables == {"split_file_groups", "split_file_parts"} else []
+    def _read_split_groups():
+        with ctx.db.lock:
+            tables = {str(row[0]) for row in ctx.db.conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='table' AND name IN ('split_file_groups','split_file_parts')"
+            ).fetchall()}
+            groups = ctx.db.conn.execute(
+                "SELECT group_id,primary_message_id FROM split_file_groups "
+                "WHERE destination_channel=? AND status='VERIFIED' AND primary_message_id IS NOT NULL",
+                (str(channel_id),),
+            ).fetchall() if tables == {"split_file_groups", "split_file_parts"} else []
+        return tables, groups
+    split_tables, split_groups = await _off_loop(ctx, _read_split_groups)
     split_updated_at = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat()
     if split_groups:
         from ..core.split_files import load_split_group, SplitFileError
@@ -730,7 +746,7 @@ async def _discover_and_store_inventory(ctx, channel_id: str, limit: int, *, ful
             if primary_id <= 0:
                 continue
             try:
-                split_group = await asyncio.to_thread(load_split_group, ctx.db, str(channel_id), primary_id)
+                split_group = await _off_loop(ctx, load_split_group, ctx.db, str(channel_id), primary_id)
                 if not split_group or str(split_group.get("status") or "").upper() != "VERIFIED":
                     raise SplitFileError("split group is no longer verified")
             except SplitFileError as exc:
@@ -761,12 +777,12 @@ async def _discover_and_store_inventory(ctx, channel_id: str, limit: int, *, ful
     scan_stats: dict[str, Any] = {}
     mode_key = "full" if full_scan else f"after_{base_min_id}"
     checkpoint_key = f"inventory_scan_checkpoint_v2_{int(channel_id)}_{mode_key}"
-    checkpoint = await asyncio.to_thread(ctx.db.setting, checkpoint_key, {})
+    checkpoint = await _off_loop(ctx, ctx.db.setting, checkpoint_key, {})
     if not isinstance(checkpoint, dict) or checkpoint.get("version") != 2 or int(checkpoint.get("base_min_id") or 0) != base_min_id:
         checkpoint = None
 
     async def save_checkpoint(value):
-        await asyncio.to_thread(ctx.db.set_setting, checkpoint_key, value)
+        await _off_loop(ctx, ctx.db.set_setting, checkpoint_key, value)
         # History walks checkpoint every bounded batch; use that same boundary
         # to pause cleanly if the optional daily scan window has ended.
         await _scan_window_wait(ctx)
@@ -792,11 +808,11 @@ async def _discover_and_store_inventory(ctx, channel_id: str, limit: int, *, ful
     )
     enumeration_complete = bool(scan_stats.get("enumeration_complete", scan_stats.get("complete")))
     if enumeration_complete:
-        await asyncio.to_thread(ctx.db.set_setting, checkpoint_key, {})
+        await _off_loop(ctx, ctx.db.set_setting, checkpoint_key, {})
     elif scan_stats.get("limit_hit"):
         # A requested item limit is not a full inventory. Do not advance the
         # high-water mark or mark unvisited history as deleted.
-        await asyncio.to_thread(ctx.db.set_setting, checkpoint_key, {})
+        await _off_loop(ctx, ctx.db.set_setting, checkpoint_key, {})
     if checkpoint:
         ctx.db.log(
             f"Collect filenames {channel_id}: resumed inventory cursor; "
@@ -839,7 +855,7 @@ async def _discover_and_store_inventory(ctx, channel_id: str, limit: int, *, ful
                           "caption": str(record.get("caption") or "")},
                 identity_key=f"telegram-split:{channel_key}:{primary_id}", status="PREPARING",
             )
-    await asyncio.to_thread(_store_split_groups)
+    await _off_loop(ctx, _store_split_groups)
     def _store_media_rows():
         # Records are written in short chunks: one lock hold and one commit per ~50 ms of work, not one per record. A commit per record cost
         # a disk flush for every video (slow on a big library or a hard disk), and the chunk limit keeps the database lock free often enough
@@ -1016,7 +1032,7 @@ async def _discover_and_store_inventory(ctx, channel_id: str, limit: int, *, ful
                                         "full_history": bool(scan_stats.get("full_history")),
                                         "limit_hit": bool(scan_stats.get("limit_hit"))})
         return rows
-    rows = await asyncio.to_thread(_store_media_rows)
+    rows = await _off_loop(ctx, _store_media_rows)
 
     ctx.db.log(
         f"Channel inventory {'full reconciliation' if full_scan else 'incremental refresh'} {channel_id}: "
