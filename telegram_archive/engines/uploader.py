@@ -1020,14 +1020,18 @@ async def _prepare_local_upload_catalogue(
     by_path = {str(Path(str(v.get("path") or "")).resolve(strict=False)).casefold(): v
                for v in prepared_videos if isinstance(v, dict) and v.get("path")}
 
-    for video in videos:
+    for position, video in enumerate(videos, 1):
         entry = dict(manifest.get(str(video)) or {})
         prepared = by_path.get(str(video.resolve(strict=False)).casefold())
+        if position == 1 or position % 25 == 0 or position == len(videos):
+            ctx.report(completed=position - 1, total=len(videos), current_item=video.name,
+                       operation=f"Local Upload · checking snapshots {position}/{len(videos)}")
         media_id = int((prepared or {}).get("media_id") or entry.get("media_id") or 0)
         try:
             if not media_id:
                 raise RuntimeError("Local inventory did not create a staging record")
-            _require_local_upload_assets_ready(ctx.db, media_id, video)
+            # 36 images are opened and checked per video: on the event loop, 853 videos froze it for minutes and the watchdog stopped the upload
+            await ctx.cancellable(lambda: asyncio.to_thread(_require_local_upload_assets_ready, ctx.db, media_id, video), activity=True)
             caption = await build_local_upload_caption(
                 ctx.db, video, dict(entry.get("probe") or {}),
                 oshash_value=str(entry.get("oshash") or ""), media_id=media_id,
