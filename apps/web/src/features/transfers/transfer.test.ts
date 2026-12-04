@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_LOCAL, DEFAULT_TELEGRAM, MAX_MINUTES_PROBLEM, localPayload, parseMaxMinutes, planPhotoScan, resolveAsk, startMessage, telegramPayload, validateLocal, validateTelegram } from './transfer'
+import { DEFAULT_LOCAL, DEFAULT_TELEGRAM, MAX_MINUTES_PROBLEM, localPayload, parseMaxMinutes, planPhotoScan, resolveAsk, startMessage, startedJobView, telegramPayload, validateLocal, validateTelegram } from './transfer'
 
 describe('validation', () => {
   it('local needs a folder and a destination', () => {
@@ -99,5 +99,25 @@ describe('start messages', () => {
     expect(startMessage('local', { id: 'j' }, false, null)).toBe('Local preparation/transfer queued.')
     expect(startMessage('local', { id: 'j' }, true, 7)).toContain('7 supported photo(s) detected')
     expect(startMessage('telegram', { id: 'j' }, false, null)).toBe('Telegram media inspection/preparation queued.')
+  })
+})
+
+describe('startedJobView (what the Run step says about a job it just started)', () => {
+  it('shows the live operation, count and progress while the job is listed', () => {
+    const v = startedJobView({ status: 'RUNNING', operation: 'Local Upload · inventory and snapshots before transfer', completed: 120, total: 853, progress: 14 }, false, 3)
+    expect(v.tone).toBe('working')
+    expect(v.text).toContain('Started · running')
+    expect(v.text).toContain('inventory and snapshots')
+    expect(v.text).toContain('(120 of 853)')
+    expect(v.pct).toBe(14)
+  })
+  it('says it is waiting, then that it is not in this list, when the job has not appeared', () => {
+    expect(startedJobView(undefined, false, 4).text).toMatch(/Waiting for the job/)
+    const late = startedJobView(undefined, false, 40)
+    expect(late.tone).toBe('unlisted')
+    expect(late.text).toMatch(/Operations/)
+  })
+  it('says the job is no longer running once it has been seen and then left the list', () => {
+    expect(startedJobView(undefined, true, 600).tone).toBe('done')
   })
 })

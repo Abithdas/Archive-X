@@ -2,7 +2,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useMemo, useState } from 'react'
 import { toast } from 'sonner'
 import { ApiError, api } from '@/api/client'
-import { useChannels, useSourceChannels } from '@/api/hooks'
+import { useChannels, useLanes, useSourceChannels } from '@/api/hooks'
 import { isLocalChannel } from '@/features/channels/local'
 import { useLocalFolders } from '@/features/content/useContentMode'
 import { Dialog } from '@/design/Dialog'
@@ -11,7 +11,7 @@ import { Segmented } from '@/design/Segmented'
 import { CARD, CHANNEL_LIST, Check, FIELD, Field, Stepper, detail, videosHint } from './parts'
 import { ChannelAvatar } from '@/features/channels/ChannelAvatar'
 import {
-  DEFAULT_LOCAL, DEFAULT_TELEGRAM, ORIENTATIONS, channelsForFolder, folderLabel, folderName, scannedMessage, scannedPayload, validateScanned, RESOLUTIONS, SNAPSHOT_CHOICES, describeMaxMinutes, localPayload, planPhotoScan, resolveAsk, startMessage, telegramPayload, validateLocal, validateTelegram,
+  DEFAULT_LOCAL, DEFAULT_TELEGRAM, ORIENTATIONS, channelsForFolder, folderLabel, folderName, scannedMessage, scannedPayload, startedJobView, validateScanned, RESOLUTIONS, SNAPSHOT_CHOICES, describeMaxMinutes, localPayload, planPhotoScan, resolveAsk, startMessage, telegramPayload, validateLocal, validateTelegram,
   type LocalOptions, type PhotoPlan, type PhotoScan, type ScannedFolder, type Source, type TelegramOptions,
 } from './transfer'
 
@@ -41,6 +41,18 @@ export function TransferWorkflow() {
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
   const [ask, setAsk] = useState<Ask | null>(null)
+  const lanes = useLanes()
+  const [started, setStarted] = useState<{ id: string; at: number } | null>(null)
+  const [seen, setSeen] = useState(false)
+  const [now, setNow] = useState(() => Date.now())
+  const startedJob = started ? (lanes.data?.jobs ?? []).find((j) => String(j.id) === started.id) : undefined
+  useEffect(() => { if (startedJob) setSeen(true) }, [startedJob])
+  useEffect(() => {
+    if (!started) return
+    const t = window.setInterval(() => setNow(Date.now()), 1000)
+    return () => window.clearInterval(t)
+  }, [started])
+  const follow = (id: string | undefined) => { if (id) { setStarted({ id, at: Date.now() }); setSeen(false) } }
   const chans = (channels.data ?? []).filter((c) => !isLocalChannel(c))   // a local folder is a source of its own below, never a Telegram channel
   const folderQuery = useLocalFolders()
   const folders: ScannedFolder[] = (folderQuery.data?.folders ?? []).filter((f) => f.exists !== false).map((f) => ({ id: f.id, path: f.path, title: f.title, content_rating: f.content_rating, videos: f.videos }))
@@ -91,6 +103,7 @@ export function TransferWorkflow() {
   const start = async (payload: object, count: number | null) => {
     const r = await api<{ id?: string; detail?: string }>('/api/telegram-transfer/start', { method: 'POST', json: payload })
     finish(startMessage(source, r, local.images, count), Boolean(r.id))
+    follow(r.id)
     void qc.invalidateQueries({ queryKey: ['lanes'] })
     void qc.invalidateQueries({ queryKey: ['status'] })
   }
@@ -109,8 +122,9 @@ export function TransferWorkflow() {
     setMsg('')
     try {
       if (source === 'local' && scanned) {
-        const r = await api<{ seeded: number; rebuilt: number; skipped: number; destination: string }>(`/api/local-folders/${scanned.id}/upload`, { method: 'POST', json: scannedPayload(local) })
+        const r = await api<{ seeded: number; rebuilt: number; skipped: number; destination: string; job_id?: string }>(`/api/local-folders/${scanned.id}/upload`, { method: 'POST', json: scannedPayload(local) })
         finish(scannedMessage(r), true)
+        follow(r.job_id)
         void qc.invalidateQueries({ queryKey: ['lanes'] })
         void qc.invalidateQueries({ queryKey: ['status'] })
         return
@@ -287,7 +301,17 @@ export function TransferWorkflow() {
         <div className="grid gap-3">
           <h3 className="text-[15px] font-bold">4 · Run</h3>
           <div><button type="button" disabled={busy} onClick={() => void run()} className="h-11 rounded-xl bg-accent px-6 text-sm font-extrabold text-accent-fg disabled:opacity-60">{busy ? 'Starting…' : source === 'local' ? (scanned ? 'Upload scanned folder' : local.images ? 'Start image upload' : 'Start local transfer') : 'Start Telegram transfer'}</button></div>
+          {busy ? <p role="status" className="text-sm text-muted">Starting the job. For a large folder this takes a moment while its videos are checked; the job appears below as soon as it exists.</p> : null}
           <p className="min-h-5 text-xs text-muted" aria-live="polite">{msg}</p>
+          {started ? (() => {
+            const view = startedJobView(startedJob, seen, (now - started.at) / 1000)
+            return (
+              <div role="status" aria-label="Started job" className="rounded-xl border border-line-2 p-3 text-sm">
+                <p className={view.tone === 'unlisted' ? 'text-warn' : 'font-semibold'}>{view.text}</p>
+                {view.tone === 'working' && startedJob ? <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line-2"><div className="h-full bg-accent transition-all" style={{ width: `${Math.max(view.pct, 3)}%` }} /></div> : null}
+              </div>
+            )
+          })() : null}
         </div>
       )}
       <div className="mt-auto flex justify-between gap-2 pt-5">

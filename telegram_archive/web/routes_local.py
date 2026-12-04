@@ -356,6 +356,7 @@ def register_local_routes(router: APIRouter, *, db, require_auth, config, jobs=N
                 options["max_duration_minutes"] = max_minutes
             detail = json.dumps(options)
             jid = db.create_job("UPLOAD_LOCAL", "", destination, False, detail=detail)
+            db.update_job(jid, current_operation=f"Queued: checking {len(rows):,} folder video(s) before the upload")      # the page shows this the moment the job exists
             jobs.submit(jid)
             return {"ok": True, "job_id": jid, "destination": dest["title"], "keep_files": keep_files, **tally, "why": why}
         try:

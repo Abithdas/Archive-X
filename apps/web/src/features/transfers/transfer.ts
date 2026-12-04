@@ -146,3 +146,22 @@ export function scannedMessage(r: { seeded: number; rebuilt: number; skipped: nu
   const ready = r.seeded + r.rebuilt
   return `Upload to ${r.destination} started: ${ready.toLocaleString()} video${ready === 1 ? '' : 's'} with snapshots ready${r.rebuilt ? ` (${r.rebuilt.toLocaleString()} made wider first)` : ''}${r.skipped ? `, ${r.skipped.toLocaleString()} will be prepared by the upload` : ''}. Follow it in Operations.`
 }
+
+
+/** What the Run step says about a job it has just started, from the live lanes: it fills the gap between the click and the first byte, which for a large
+ * folder is many minutes of preparation. `seenBefore` is whether the job has been in the list at least once; `waitedSeconds` is the time since the click. */
+export interface StartedJobView { tone: 'working' | 'done' | 'unlisted'; text: string; pct: number }
+export function startedJobView(job: Record<string, unknown> | undefined, seenBefore: boolean, waitedSeconds: number): StartedJobView {
+  if (job) {
+    const status = String(job.status ?? '').replaceAll('_', ' ').toLowerCase() || 'queued'
+    const op = String(job.operation ?? '').trim()
+    const done = Number(job.completed ?? 0)
+    const total = Number(job.total ?? 0)
+    const count = total > 0 ? ` (${done.toLocaleString()} of ${total.toLocaleString()})` : ''
+    const pct = Math.max(0, Math.min(100, Number(job.progress ?? 0) || 0))
+    return { tone: 'working', text: `Started · ${status}${op ? ` · ${op}` : ''}${count}`, pct }
+  }
+  if (seenBefore) return { tone: 'done', text: 'This job is no longer running. Open Operations to see how it ended.', pct: 0 }
+  if (waitedSeconds < 15) return { tone: 'working', text: 'Started. Waiting for the job to show up…', pct: 0 }
+  return { tone: 'unlisted', text: 'Started, but it is not in this page\'s list. It may belong to the other SFW / NSFW mode, or it already finished: open Operations to follow it.', pct: 0 }
+}
