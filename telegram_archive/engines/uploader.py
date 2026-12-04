@@ -774,7 +774,7 @@ async def _commit_verified_local_delivery(
             ).fetchone()
         source_message_id = int(source_row["source_message_id"] or 0) if source_row else 0
 
-    _require_local_upload_assets_ready(ctx.db, prepared_media_id, source_path)
+    await asyncio.to_thread(_require_local_upload_assets_ready, ctx.db, prepared_media_id, source_path)
     signature = manifest.get("metadata_signature") if isinstance(manifest.get("metadata_signature"), dict) else {}
     if signature:
         try:
@@ -1322,14 +1322,17 @@ async def run(ctx: JobContext):
         if pending:
             # Recheck each eligible source immediately before the send queue. A
             # single file that lost readiness stays local; its peers still proceed.
-            for _path in pending:
+            for _position, _path in enumerate(pending, 1):
                 _entry = dict(manifest.get(str(_path)) or {})
                 if not _entry.get("upload_ready"):
                     continue
+                if _position == 1 or _position % 25 == 0:
+                    ctx.report(completed=_position - 1, total=len(pending), current_item=_path.name,
+                               operation=f"Local Upload · last check before sending {_position}/{len(pending)}")
                 try:
                     if not int(_entry.get("media_id") or 0):
                         raise RuntimeError("Local inventory did not create a staging record")
-                    _require_local_upload_assets_ready(ctx.db, int(_entry["media_id"]), _path)
+                    await ctx.cancellable(lambda: asyncio.to_thread(_require_local_upload_assets_ready, ctx.db, int(_entry["media_id"]), _path), activity=True)
                 except (JobCancelled, asyncio.CancelledError):
                     raise
                 except Exception as exc:
