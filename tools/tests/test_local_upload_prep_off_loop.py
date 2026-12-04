@@ -14,7 +14,9 @@ SRC = (Path(__file__).resolve().parents[2] / "telegram_archive" / "engines" / "u
 def test_the_snapshot_check_only_runs_in_worker_threads():
     lines = [ln.strip() for ln in SRC.splitlines() if "_require_local_upload_assets_ready(" in ln and not ln.lstrip().startswith(("def ", "#"))]
     # the two places it is called plainly are inside functions that are themselves handed to asyncio.to_thread
-    assert len(lines) == 1 and lines[0].startswith("_require_local_upload_assets_ready(ctx.db"), lines
+    # plain calls: the send-time recheck (inside _recheck, handed to to_thread) and the "already prepared" lookup (itself only run through to_thread)
+    assert len(lines) == 2 and any(ln.startswith("_require_local_upload_assets_ready(ctx.db") for ln in lines), lines
+    assert "asyncio.to_thread(_already_prepared_local_media, ctx.db, media_items)" in SRC
     assert "asyncio.to_thread(_recheck)" in SRC
     assert "asyncio.to_thread(_require_local_upload_assets_ready, ctx.db, media_id, video)" in SRC
     assert "asyncio.to_thread(_require_local_upload_assets_ready, ctx.db, prepared_media_id, source_path)" in SRC
@@ -113,3 +115,45 @@ def test_reading_file_details_reports_progress_and_saves_rarely(tmp_path):
     assert any(t == f"Reading file details {len(files)}/{len(files)}" for t in texts), texts[-3:]
     assert len(saves) <= 3, saves                       # not once per file
     assert len(state["file_manifest"]) == len(files)
+
+
+def test_videos_already_prepared_skip_the_preparation_job(tmp_path, monkeypatch):
+    """Only a video whose record matches the file (hash, size) AND passes the send-time readiness check is reused; the rest still go to the preparation job."""
+    import hashlib
+    from telegram_archive.core.database import Database
+    from telegram_archive.engines import uploader
+
+    db = Database(tmp_path / "a.db")
+    try:
+        def mid(oshash):                       # the formula run_local_media uses for a local video's id
+            d = hashlib.sha256(("local_upload:" + oshash).encode()).digest()
+            return (int.from_bytes(d[:8], "big") & 0x7FFFFFFFFFFFFFFF) or 1
+
+        def row(name, oshash, size):
+            with db.lock:
+                db.conn.execute("INSERT INTO media(source_channel,source_message_id,filename,size,oshash,status,created_at,updated_at) VALUES('local_upload',?,?,?,?,'SCANNED','t','t')",
+                                (mid(oshash), name, size, oshash))
+                db.conn.commit()
+
+        row("ok.mp4", "aa", 10); row("resized.mp4", "bb", 10); row("broken.mp4", "cc", 10)
+        items = [{"path": str(tmp_path / n), "filename": n, "oshash": h, "metadata": {"duration": 1}, "metadata_signature": {"size": s}}
+                 for n, h, s in [("ok.mp4", "aa", 10), ("resized.mp4", "bb", 99), ("broken.mp4", "cc", 10), ("new.mp4", "dd", 10)]]
+
+        def fake_ready(_db, media_id, path, *, log=True):
+            assert log is False                # the quiet check: an unready video is expected here, not a warning
+            if path.name == "broken.mp4":
+                raise RuntimeError("36 validated snapshots")
+            return {}
+        monkeypatch.setattr(uploader, "_require_local_upload_assets_ready", fake_ready)
+        got = uploader._already_prepared_local_media(db, items)
+    finally:
+        db.close()
+    assert [Path(v["path"]).name for v in got.values()] == ["ok.mp4"]
+    only = next(iter(got.values()))
+    assert only["message_id"] == mid("aa") and only["media_id"] > 0 and only["channel_id"] == "local_upload"
+
+
+def test_the_catalogue_step_only_queues_the_videos_that_are_not_ready():
+    assert "_already_prepared_local_media, ctx.db, media_items" in SRC
+    assert "if media_items and (not child or" in SRC
+    assert "prepared_videos: list = list(reused.values())" in SRC

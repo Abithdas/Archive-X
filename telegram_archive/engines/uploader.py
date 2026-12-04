@@ -19,6 +19,7 @@ from ..core.swallowed import note as _swallowed_note
 import asyncio
 import gc
 import html
+import hashlib
 import json
 import os
 import secrets
@@ -697,7 +698,40 @@ async def _prefetch_local_upload_manifest(
 # Asset readiness and verified delivery commit.
 # ==============================================================================
 
-def _require_local_upload_assets_ready(db, media_id: int, video_path: Path) -> dict:
+def _local_message_id(oshash: str) -> int:
+    """The id the inventory step gives a local video (same formula as run_local_media): derived from the file's content hash."""
+    digest = hashlib.sha256(("local_upload:" + oshash).encode("utf-8")).digest()
+    return (int.from_bytes(digest[:8], "big") & 0x7FFFFFFFFFFFFFFF) or 1
+
+
+def _already_prepared_local_media(db, media_items: list[dict]) -> dict[str, dict]:
+    """Videos whose inventory record and 36 validated snapshots already exist from an earlier run: path -> the same record the preparation job would have
+    returned. They need no preparation job (it re-checks and re-writes what is already there: 16 minutes for 862 videos). A video is only reused when the
+    stored record still matches the file (same content hash, same size) and every readiness check the send itself makes passes; anything else goes through
+    the preparation job as before."""
+    ready: dict[str, dict] = {}
+    for item in media_items:
+        oshash = str(item.get("oshash") or "").strip()
+        path = Path(str(item["path"]))
+        if not oshash:
+            continue
+        message_id = _local_message_id(oshash)
+        try:
+            with db.reading_unfiltered() as conn:
+                row = conn.execute("SELECT id,size FROM media WHERE source_channel='local_upload' AND source_message_id=?", (message_id,)).fetchone()
+            if not row or int(row["size"] or 0) != int((item.get("metadata_signature") or {}).get("size") or -1):
+                continue
+            _require_local_upload_assets_ready(db, int(row["id"]), path, log=False)
+        except Exception:
+            continue
+        ready[str(path.resolve(strict=False)).casefold()] = {
+            "media_id": int(row["id"]), "channel_id": "local_upload", "message_id": message_id, "filename": str(item.get("filename") or path.name),
+            "path": str(path), "oshash": oshash, "metadata": dict(item.get("metadata") or {}), "identity_preflight": None,
+        }
+    return ready
+
+
+def _require_local_upload_assets_ready(db, media_id: int, video_path: Path, *, log: bool = True) -> dict:
     """Require only the technical assets needed to send and register a local video.
 
     Provider scene matches and performer/studio links are intentionally not
@@ -744,7 +778,8 @@ def _require_local_upload_assets_ready(db, media_id: int, video_path: Path) -> d
     if missing:
         reason = ", ".join(dict.fromkeys(missing))
         try:
-            db.log(f"Local Upload preparation is incomplete for media_id={media_id}: {reason}", "WARN")
+            if log:
+                db.log(f"Local Upload preparation is incomplete for media_id={media_id}: {reason}", "WARN")
         except Exception:
             _swallowed_note("uploader._require_local_upload_assets_ready")
             pass
@@ -1002,12 +1037,21 @@ async def _prepare_local_upload_catalogue(
             "metadata": dict(entry.get("probe") or {}), "metadata_signature": signature,
         })
         signature_parts.append((str(video.resolve(strict=False)).casefold(), oshash.casefold(), signature["size"], signature["mtime_ns"]))
+    # Videos prepared by an earlier run (record and 36 validated snapshots in place) skip the preparation job; only the others go to it.
+    ctx.report(completed=0, total=len(videos), current_item="", operation=f"Checking which of {len(videos):,} video(s) are already prepared", force=True)
+    reused = await ctx.cancellable(lambda: asyncio.to_thread(_already_prepared_local_media, ctx.db, media_items), activity=True)
+    keep = [i for i, item in enumerate(media_items) if str(Path(item["path"]).resolve(strict=False)).casefold() not in reused]
+    media_items = [media_items[i] for i in keep]
+    signature_parts = [signature_parts[i] for i in keep]
+    if reused:
+        ctx.db.log(f"Upload Local Files: {len(reused):,} of {len(videos):,} video(s) already have their inventory and 36 snapshots; "
+                   f"{len(media_items):,} still need preparing.")
     prep_signature = _hashlib.sha256(json.dumps(signature_parts, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
 
     child_id = str(state.get("metadata_assets_job_id") or "").strip()
-    child = ctx.db.get_job(child_id) if child_id and str(state.get("metadata_assets_signature") or "") == prep_signature else None
+    child = None if not media_items else ctx.db.get_job(child_id) if child_id and str(state.get("metadata_assets_signature") or "") == prep_signature else None
     child_status = str((child or {}).get("status") or "").upper()
-    if not child or child_status in {"FAILED", "CANCELLED", "INTERRUPTED", "COMPLETED_WITH_ERRORS"}:
+    if media_items and (not child or child_status in {"FAILED", "CANCELLED", "INTERRUPTED", "COMPLETED_WITH_ERRORS"}):
         detail = {
             "workflow": "local_media", "source_namespace": "local_upload",
             "parent_job_id": ctx.job_id, "parent_automation_item": f"local-upload:{ctx.job_id}",
@@ -1023,23 +1067,25 @@ async def _prepare_local_upload_catalogue(
         state["metadata_assets_job_id"] = child_id
         state["metadata_assets_signature"] = prep_signature
         ctx.save_state(state)
-    ctx.activity(
-        f"Local inventory and snapshots queued for {len(videos)} upload(s)",
-        operation="Local Upload · inventory and snapshots before transfer", current_item="",
-        event="local_upload.metadata_assets_started",
-        details={"child_job_id": child_id, "video_count": len(videos), "source_namespace": "local_upload"}, progress=True, force=True,
-    )
-    child_row = await _wait_for_orchestrated_child(
-        ctx, child_id, label="Inventory & snapshots", parent_label="Local Upload",
-        event_namespace="local_upload", parent_job_type="UPLOAD_LOCAL",
-        allow_completed_with_errors=True,
-    )
-    try:
-        child_detail = json.loads(child_row.get("detail") or "{}")
-    except Exception:
-        child_detail = {}
-    queue = child_detail.get("channel_queue") if isinstance(child_detail.get("channel_queue"), list) else []
-    prepared_videos = queue[0].get("videos") if queue and isinstance(queue[0], dict) else []
+    prepared_videos: list = list(reused.values())
+    if media_items:
+        ctx.activity(
+            f"Local inventory and snapshots queued for {len(media_items)} upload(s)",
+            operation="Local Upload · inventory and snapshots before transfer", current_item="",
+            event="local_upload.metadata_assets_started",
+            details={"child_job_id": child_id, "video_count": len(media_items), "source_namespace": "local_upload"}, progress=True, force=True,
+        )
+        child_row = await _wait_for_orchestrated_child(
+            ctx, child_id, label="Inventory & snapshots", parent_label="Local Upload",
+            event_namespace="local_upload", parent_job_type="UPLOAD_LOCAL",
+            allow_completed_with_errors=True,
+        )
+        try:
+            child_detail = json.loads(child_row.get("detail") or "{}")
+        except Exception:
+            child_detail = {}
+        queue = child_detail.get("channel_queue") if isinstance(child_detail.get("channel_queue"), list) else []
+        prepared_videos += (queue[0].get("videos") if queue and isinstance(queue[0], dict) else []) or []
     by_path = {str(Path(str(v.get("path") or "")).resolve(strict=False)).casefold(): v
                for v in prepared_videos if isinstance(v, dict) and v.get("path")}
 
