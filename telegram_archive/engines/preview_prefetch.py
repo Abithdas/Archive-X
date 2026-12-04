@@ -470,7 +470,40 @@ def frame_times(duration: float) -> list[float]:
     return [d * (0.02 + 0.96 * i / (FRAME_COUNT - 1)) for i in range(FRAME_COUNT)]
 
 
+_QUALITY_CACHE: dict[tuple, dict] = {}
+_QUALITY_CACHE_MAX = 8192
+
+
+def _frames_signature(root: Path) -> tuple | None:
+    """(name, size, mtime_ns) of the 36 canonical frames: a few file stats, which says whether the images could have changed since they were last decoded."""
+    try:
+        parts = []
+        for idx in range(1, FRAME_COUNT + 1):
+            st = (root / f"frame_{idx:02d}.jpg").stat()
+            parts.append((st.st_size, st.st_mtime_ns))
+        return (str(root), tuple(parts))
+    except OSError:
+        return None
+
+
 def frame_quality_sync(frames_dir: Path) -> dict:
+    """The snapshot-set validation below, remembered while no frame file changes. Decoding 36 JPEGs per video is what a local upload spent most of its
+    preparation on, three times over for the same files; a changed size or modification time always validates again."""
+    root = Path(frames_dir)
+    signature = _frames_signature(root)
+    if signature is not None:
+        cached = _QUALITY_CACHE.get(signature)
+        if cached is not None:
+            return dict(cached)
+    quality = _frame_quality_uncached(root)
+    if signature is not None and quality.get("ready"):          # only a good result is kept: a failing set is looked at again every time
+        if len(_QUALITY_CACHE) >= _QUALITY_CACHE_MAX:
+            _QUALITY_CACHE.clear()
+        _QUALITY_CACHE[signature] = dict(quality)
+    return quality
+
+
+def _frame_quality_uncached(frames_dir: Path) -> dict:
     """Validate the exact canonical 36-frame set and count visual diversity.
 
     Only frame_01.jpg through frame_36.jpg belong to the canonical set. Older

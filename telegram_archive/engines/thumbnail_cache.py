@@ -1060,6 +1060,13 @@ async def _trace_local_snapshot_frames(ctx, source: Path, metadata: dict | None,
     if key in seen:
         return
     seen.add(key)
+    if cache_state == "reused":
+        # The cached set was validated just before this call: one line says so, instead of 36 image decodes and 36 journal rows per video
+        # (30,000 rows for a folder of 850 videos, written one by one on the event loop).
+        ctx.activity(f"36 cached snapshot frames verified: {source.name}", operation="Snapshots · 36 cached frames verified",
+                     current_item=source.name, event="snapshot.frame_verified",
+                     details={"source_filename": source.name, "frame_count": 36, "cache_state": cache_state, "source_oshash": fingerprint}, progress=True)
+        return
     duration = _snapshot_activity_metadata(source, metadata).get("duration_seconds") or 0.0
     video_meta = _snapshot_activity_metadata(source, metadata)
     frames_dir = local_playback_snapshot_frames_path(source)

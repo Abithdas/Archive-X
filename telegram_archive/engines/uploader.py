@@ -940,6 +940,9 @@ async def _commit_verified_local_delivery(
     return {"delivery": delivery_record, "caption_sync": caption_sync}
 
 
+LOCAL_PREFLIGHT_PARALLEL = 8      # videos checked at once before a local upload starts
+
+
 async def _prepare_local_upload_catalogue(
     ctx: JobContext,
     videos: list[Path],
@@ -1020,18 +1023,15 @@ async def _prepare_local_upload_catalogue(
     by_path = {str(Path(str(v.get("path") or "")).resolve(strict=False)).casefold(): v
                for v in prepared_videos if isinstance(v, dict) and v.get("path")}
 
-    for position, video in enumerate(videos, 1):
+    async def _check(video: Path):
+        """One video's check, in a worker thread: (video, entry, caption or None, error text or None). Never raises except for cancellation."""
         entry = dict(manifest.get(str(video)) or {})
         prepared = by_path.get(str(video.resolve(strict=False)).casefold())
-        if position == 1 or position % 25 == 0 or position == len(videos):
-            ctx.report(completed=position - 1, total=len(videos), current_item=video.name,
-                       operation=f"Local Upload · checking snapshots {position}/{len(videos)}")
         media_id = int((prepared or {}).get("media_id") or entry.get("media_id") or 0)
         try:
             if not media_id:
                 raise RuntimeError("Local inventory did not create a staging record")
-            # 36 images are opened and checked per video: on the event loop, 853 videos froze it for minutes and the watchdog stopped the upload
-            await ctx.cancellable(lambda: asyncio.to_thread(_require_local_upload_assets_ready, ctx.db, media_id, video), activity=True)
+            await asyncio.to_thread(_require_local_upload_assets_ready, ctx.db, media_id, video)
             caption = await build_local_upload_caption(
                 ctx.db, video, dict(entry.get("probe") or {}),
                 oshash_value=str(entry.get("oshash") or ""), media_id=media_id,
@@ -1043,33 +1043,43 @@ async def _prepare_local_upload_catalogue(
                 f"Local preflight failed: {type(exc).__name__}: {exc}"
                 if str(exc) else f"Local preflight failed: {type(exc).__name__}"
             )
+            return video, entry, media_id, prepared, None, reason
+        return video, entry, media_id, prepared, caption, None
+
+    # Eight videos at a time: each check is mostly reading and decoding small image files, so a few in parallel use the disk and CPU that one at a time leaves idle.
+    for start in range(0, len(videos), LOCAL_PREFLIGHT_PARALLEL):
+        chunk = videos[start:start + LOCAL_PREFLIGHT_PARALLEL]
+        ctx.report(completed=start, total=len(videos), current_item=chunk[0].name,
+                   operation=f"Local Upload · checking snapshots {start + 1}/{len(videos)}")
+        results = await ctx.cancellable(lambda chunk=chunk: asyncio.gather(*[_check(v) for v in chunk]), activity=True)
+        for video, entry, media_id, prepared, caption, reason in results:
+            if reason is not None:
+                entry.update({
+                    "media_id": media_id,
+                    "media_channel": "local_upload",
+                    "upload_ready": False,
+                    "preparation_error": reason[:1000],
+                })
+                manifest[str(video)] = entry
+                failed[str(video)] = reason
+                ctx.db.log(
+                    f"Upload Local Files: {video.name} was not sent because local preparation failed; "
+                    f"keeping the source and continuing: {reason[:600]}",
+                    "WARN",
+                    event="telegram_upload.preflight_skipped",
+                    job_id=ctx.job_id,
+                    details={"filename": video.name, "media_id": media_id, "error": reason[:1000]},
+                )
+                continue
             entry.update({
                 "media_id": media_id,
                 "media_channel": "local_upload",
-                "upload_ready": False,
-                "preparation_error": reason[:1000],
+                "media_message_id": int((prepared or {}).get("message_id") or 0),
+                "identification_status": "PENDING",
+                "caption": caption,
+                "upload_ready": True,
             })
             manifest[str(video)] = entry
-            failed[str(video)] = reason
-            ctx.db.log(
-                f"Upload Local Files: {video.name} was not sent because local preparation failed; "
-                f"keeping the source and continuing: {reason[:600]}",
-                "WARN",
-                event="telegram_upload.preflight_skipped",
-                job_id=ctx.job_id,
-                details={"filename": video.name, "media_id": media_id, "error": reason[:1000]},
-            )
-            continue
-
-        entry.update({
-            "media_id": media_id,
-            "media_channel": "local_upload",
-            "media_message_id": int((prepared or {}).get("message_id") or 0),
-            "identification_status": "PENDING",
-            "caption": caption,
-            "upload_ready": True,
-        })
-        manifest[str(video)] = entry
     state["file_manifest"] = manifest
     state["failed"] = dict(failed)
     state["metadata_assets_media_ids"] = {str(Path(str(v.get("path") or "")).resolve(strict=False)).casefold(): int(v.get("media_id") or 0)
@@ -1322,24 +1332,33 @@ async def run(ctx: JobContext):
         if pending:
             # Recheck each eligible source immediately before the send queue. A
             # single file that lost readiness stays local; its peers still proceed.
-            for _position, _path in enumerate(pending, 1):
+            to_check = []
+            for _path in pending:
                 _entry = dict(manifest.get(str(_path)) or {})
-                if not _entry.get("upload_ready"):
-                    continue
-                if _position == 1 or _position % 25 == 0:
-                    ctx.report(completed=_position - 1, total=len(pending), current_item=_path.name,
-                               operation=f"Local Upload · last check before sending {_position}/{len(pending)}")
-                try:
-                    if not int(_entry.get("media_id") or 0):
-                        raise RuntimeError("Local inventory did not create a staging record")
-                    await ctx.cancellable(lambda: asyncio.to_thread(_require_local_upload_assets_ready, ctx.db, int(_entry["media_id"]), _path), activity=True)
-                except (JobCancelled, asyncio.CancelledError):
-                    raise
-                except Exception as exc:
-                    reason = (
-                        f"Local preflight failed: {type(exc).__name__}: {exc}"
-                        if str(exc) else f"Local preflight failed: {type(exc).__name__}"
-                    )
+                if _entry.get("upload_ready"):
+                    to_check.append((_path, _entry))
+
+            def _recheck() -> dict[str, str]:
+                """One worker-thread pass over every eligible file (snapshot validation is cached, so a set checked a moment ago costs a few file stats)."""
+                lost: dict[str, str] = {}
+                for _path, _entry in to_check:
+                    try:
+                        if not int(_entry.get("media_id") or 0):
+                            raise RuntimeError("Local inventory did not create a staging record")
+                        _require_local_upload_assets_ready(ctx.db, int(_entry["media_id"]), _path)
+                    except Exception as exc:
+                        lost[str(_path)] = (
+                            f"Local preflight failed: {type(exc).__name__}: {exc}"
+                            if str(exc) else f"Local preflight failed: {type(exc).__name__}"
+                        )
+                return lost
+            if to_check:
+                ctx.report(completed=0, total=len(to_check), operation=f"Local Upload · last check before sending {len(to_check):,} video(s)")
+                lost = await ctx.cancellable(lambda: asyncio.to_thread(_recheck), activity=True)
+                for _path, _entry in to_check:
+                    reason = lost.get(str(_path))
+                    if reason is None:
+                        continue
                     _entry.update({"upload_ready": False, "preparation_error": reason[:1000]})
                     manifest[str(_path)] = _entry
                     failed[str(_path)] = reason
