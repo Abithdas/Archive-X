@@ -1046,12 +1046,15 @@ async def _prepare_local_upload_catalogue(
             return video, entry, media_id, prepared, None, reason
         return video, entry, media_id, prepared, caption, None
 
+    async def _check_chunk(chunk):
+        return await asyncio.gather(*[_check(v) for v in chunk])
+
     # Eight videos at a time: each check is mostly reading and decoding small image files, so a few in parallel use the disk and CPU that one at a time leaves idle.
     for start in range(0, len(videos), LOCAL_PREFLIGHT_PARALLEL):
         chunk = videos[start:start + LOCAL_PREFLIGHT_PARALLEL]
         ctx.report(completed=start, total=len(videos), current_item=chunk[0].name,
                    operation=f"Local Upload · checking snapshots {start + 1}/{len(videos)}")
-        results = await ctx.cancellable(lambda chunk=chunk: asyncio.gather(*[_check(v) for v in chunk]), activity=True)
+        results = await ctx.cancellable(lambda chunk=chunk: _check_chunk(chunk), activity=True)
         for video, entry, media_id, prepared, caption, reason in results:
             if reason is not None:
                 entry.update({

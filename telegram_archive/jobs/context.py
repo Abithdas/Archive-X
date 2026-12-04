@@ -287,7 +287,7 @@ class JobContext:
         message and its paired thumbnail are not left half-created. Cancel may
         stop the in-flight operation immediately.
         """
-        task = asyncio.create_task(awaitable_factory())
+        task = asyncio.ensure_future(awaitable_factory())   # a coroutine, or an already-made future (asyncio.gather returns one)
         started = time.monotonic()
         last_control_report = 0.0
         try:

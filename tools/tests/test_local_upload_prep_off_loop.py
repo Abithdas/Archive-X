@@ -54,3 +54,27 @@ def test_a_validated_snapshot_set_is_not_decoded_again_until_a_file_changes(tmp_
     assert len(calls) == 2 and not changed["ready"] and "frame_05.jpg" in changed["corrupt_frames"]
     pp.frame_quality_sync(root)
     assert len(calls) == 3                                                         # a failing set is never remembered
+
+
+def test_cancellable_accepts_the_future_that_gather_returns():
+    """30.12.29 handed `asyncio.gather(...)` to the wait wrapper, which wanted a coroutine: the upload failed with "a coroutine was expected" right after preparing."""
+    import asyncio
+    from types import SimpleNamespace
+    from telegram_archive.jobs.context import JobContext
+
+    async def one(n):
+        await asyncio.sleep(0.01)
+        return n
+
+    stub = SimpleNamespace(
+        _publish_stage_telemetry=lambda: None, watchdog=None, pipeline=None, job_id="j", _operation="", db=None,
+        _manager=SimpleNamespace(cancel_requested=lambda _j: False),
+        pause_requested=lambda: False, skip_requested=lambda: False,
+    )
+    got = asyncio.run(JobContext.cancellable(stub, lambda: asyncio.gather(one(1), one(2)), activity=True))
+    assert got == [1, 2]
+
+
+def test_the_chunked_check_hands_the_wrapper_a_coroutine():
+    assert "ctx.cancellable(lambda chunk=chunk: _check_chunk(chunk), activity=True)" in SRC
+    assert "async def _check_chunk(chunk):" in SRC
