@@ -617,8 +617,22 @@ async def _prefetch_local_upload_manifest(
 
     resolution_filter = normalize_resolution_filter(resolution_filter)
     manifest = dict(state.get("file_manifest") or {})
-    semaphore = asyncio.Semaphore(2)
+    semaphore = asyncio.Semaphore(LOCAL_PREFETCH_PARALLEL)
     started = time.monotonic()
+    progress = {"done": 0, "saved_at": started}
+
+    async def _finished(video: Path):
+        """One more file read: say so (the page shows it), and save the manifest at most every few seconds. Saving it after every file rewrote all of it
+        862 times, on the event loop: minutes of nothing happening, growing with the square of the file count."""
+        progress["done"] += 1
+        ctx.report(completed=progress["done"], total=total, current_item=video.name,
+                   operation=f"Reading file details {progress['done']}/{total}")
+        now = time.monotonic()
+        if now - progress["saved_at"] >= PREFETCH_SAVE_EVERY_SECONDS:
+            progress["saved_at"] = now
+            snapshot = dict(state)
+            snapshot["file_manifest"] = dict(manifest)
+            await ctx.blocking(ctx.save_state, snapshot)
 
     async def one(video: Path):
         key = str(video)
@@ -627,6 +641,7 @@ async def _prefetch_local_upload_manifest(
             size = int(st.st_size)
         except Exception as exc:
             manifest[key] = {"path": key, "name": video.name, "size": 0, "error": f"stat: {exc}"}
+            await _finished(video)
             return
         entry = dict(manifest.get(key) or {})
         entry.update({
@@ -658,9 +673,10 @@ async def _prefetch_local_upload_manifest(
             entry["metadata_error"] = f"{type(exc).__name__}: {exc}"
         manifest[key] = entry
         state["file_manifest"] = manifest
-        ctx.save_state(state)
+        await _finished(video)
 
     await asyncio.gather(*(one(v) for v in videos))
+    ctx.save_state(state)
     elapsed = max(time.monotonic() - started, 0.001)
     state["file_manifest"] = manifest
     state["manifest_summary"] = {
@@ -940,6 +956,8 @@ async def _commit_verified_local_delivery(
     return {"delivery": delivery_record, "caption_sync": caption_sync}
 
 
+LOCAL_PREFETCH_PARALLEL = 6       # files probed at once while reading file details (a few KB of each are read: the disk, not the CPU, is the limit)
+PREFETCH_SAVE_EVERY_SECONDS = 3.0
 LOCAL_PREFLIGHT_PARALLEL = 8      # videos checked at once before a local upload starts
 
 
@@ -966,8 +984,10 @@ async def _prepare_local_upload_catalogue(
     for video in videos:
         entry = dict(manifest.get(str(video)) or {})
         try:
-            stat = video.stat()
-            signature = {"path": str(video.resolve(strict=False)), "size": int(stat.st_size), "mtime_ns": int(stat.st_mtime_ns)}
+            def _signature(v=video):
+                st = v.stat()
+                return {"path": str(v.resolve(strict=False)), "size": int(st.st_size), "mtime_ns": int(st.st_mtime_ns)}
+            signature = await asyncio.to_thread(_signature)      # disk access: never on the event loop
         except OSError as exc:
             raise RuntimeError(f"Cannot prepare local upload source {video}: {exc}") from exc
         oshash = str(entry.get("oshash") or "").strip()
@@ -1196,16 +1216,21 @@ async def run(ctx: JobContext):
     # Snapshot the selected files immediately, including byte size, before any
     # upload work begins. This also gives the UI/state file a durable inventory.
     manifest = dict(state.get("file_manifest") or {})
-    for _video in candidates:
-        try:
-            _size = int(_video.stat().st_size)
-        except OSError:
-            _size = 0
-        manifest[str(_video)] = {
-            **dict(manifest.get(str(_video)) or {}),
-            "path": str(_video), "name": _video.name, "size": _size,
-            "size_human": human_size(_size),
-        }
+
+    def _snapshot_sizes():
+        # a stat per file: on a big folder (or a network drive) that is long enough to freeze the app when done on the event loop
+        for _video in candidates:
+            try:
+                _size = int(_video.stat().st_size)
+            except OSError:
+                _size = 0
+            manifest[str(_video)] = {
+                **dict(manifest.get(str(_video)) or {}),
+                "path": str(_video), "name": _video.name, "size": _size,
+                "size_human": human_size(_size),
+            }
+    ctx.report(completed=0, total=len(candidates), current_item="", operation=f"Reading the size of {len(candidates):,} file(s)", force=True)
+    await ctx.blocking(_snapshot_sizes)
     state["file_manifest"] = manifest
     state["manifest_summary"] = {
         "files": len(candidates),
@@ -1218,7 +1243,7 @@ async def run(ctx: JobContext):
     # it, while the manifest/metadata pass runs once before the first transfer.
     candidates = _sort_local_upload_candidates(candidates, manifest)
     now_ts = time.time()
-    busy = [v for v in candidates if is_still_changing(v, now=now_ts)]
+    busy = await ctx.blocking(lambda: [v for v in candidates if is_still_changing(v, now=now_ts)])
     pending = [v for v in candidates if v not in busy]
     state.pop("resolution_filter_summary", None)
     state.pop("orientation_filter_summary", None)

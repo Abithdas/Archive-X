@@ -78,3 +78,38 @@ def test_cancellable_accepts_the_future_that_gather_returns():
 def test_the_chunked_check_hands_the_wrapper_a_coroutine():
     assert "ctx.cancellable(lambda chunk=chunk: _check_chunk(chunk), activity=True)" in SRC
     assert "async def _check_chunk(chunk):" in SRC
+
+
+def test_reading_file_details_reports_progress_and_saves_rarely(tmp_path):
+    """Starting a local upload showed nothing for four minutes: the manifest was re-saved (all 862 entries) after every file, and no progress was reported."""
+    import asyncio
+    from types import SimpleNamespace
+    from telegram_archive.engines import uploader
+
+    files = []
+    for i in range(30):
+        f = tmp_path / f"v{i:02d}.mp4"
+        f.write_bytes(b"x" * (100 + i))
+        files.append(f)
+    reports, saves = [], []
+
+    async def blocking(fn, *a, **k):
+        return fn(*a, **k)
+
+    def probe(_ff, _v):
+        return {"width": 1920, "height": 1080, "duration": 60}
+
+    ctx = SimpleNamespace(
+        report=lambda **kw: reports.append(kw), blocking=blocking,
+        save_state=lambda st: saves.append(len(st.get("file_manifest") or {})),
+    )
+    uploader.probe, saved = probe, uploader.probe
+    try:
+        state = {}
+        asyncio.run(uploader._prefetch_local_upload_manifest(ctx, files, None, state, total=len(files)))
+    finally:
+        uploader.probe = saved
+    texts = [r.get("operation") for r in reports]
+    assert any(t == f"Reading file details {len(files)}/{len(files)}" for t in texts), texts[-3:]
+    assert len(saves) <= 3, saves                       # not once per file
+    assert len(state["file_manifest"]) == len(files)
