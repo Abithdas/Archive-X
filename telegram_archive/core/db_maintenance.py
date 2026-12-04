@@ -235,3 +235,56 @@ def start_background(db, stop: threading.Event | None = None) -> threading.Threa
     thread = threading.Thread(target=loop, name="db-maintenance", daemon=True)
     thread.start()
     return thread
+
+
+# ----------------------------------------------------------------------
+# Health snapshot (goes into the log bundle as diagnostics/database.json)
+# ----------------------------------------------------------------------
+SNAPSHOT_MAX_SECONDS = 8.0        # the whole snapshot: a huge table must not make the bundle wait
+SNAPSHOT_TOP_TABLES = 40
+
+
+def health_snapshot(db, *, max_seconds: float = SNAPSHOT_MAX_SECONDS) -> dict:
+    """The size of the file and of the WAL, the free space in it, every table's row count and (where SQLite can say) its bytes, the statements that made the
+    start slow, and who holds the write lock. Read from a read connection: it never waits for the write lock, so it can be taken while the app is busy."""
+    main, wal = _paths(db)
+    deadline = time.monotonic() + max_seconds
+    out: dict = {"file": str(main.name), "wal_bytes": wal.stat().st_size if wal.exists() else 0}
+    try:
+        out["file_disk_bytes"] = main.stat().st_size
+    except OSError:
+        out["file_disk_bytes"] = 0
+    out["startup_steps"] = dict(getattr(db, "startup_steps", {}) or {})
+    out["startup_slow_sql"] = list(getattr(db, "startup_slow_sql", []) or [])
+    try:
+        owner, held = db.lock.held_for()
+        out["write_lock"] = {"held_by": str(owner or ""), "held_seconds": round(float(held or 0.0), 1)}
+    except Exception:
+        out["write_lock"] = {}
+    tables: list[dict] = []
+    skipped: list[str] = []
+    with db.reading_unfiltered() as conn:
+        out["pragmas"] = {n: _pragma(conn, n) for n in ("page_size", "page_count", "freelist_count", "auto_vacuum", "user_version")}
+        out["journal_mode"] = str(conn.execute("PRAGMA journal_mode").fetchone()[0])
+        names = [r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name")]
+        sizes: dict[str, int] = {}
+        try:
+            for name, size in conn.execute("SELECT name, SUM(pgsize) FROM dbstat GROUP BY name"):
+                sizes[str(name)] = int(size or 0)
+        except sqlite3.Error:
+            pass                      # dbstat is not compiled into every SQLite: counts alone are still useful
+        for name in names:
+            if time.monotonic() > deadline:
+                skipped.append(name)
+                continue
+            try:
+                count = int(conn.execute(f'SELECT COUNT(*) FROM "{name}"').fetchone()[0])
+            except sqlite3.Error as exc:
+                tables.append({"table": name, "error": f"{type(exc).__name__}: {exc}"})
+                continue
+            tables.append({"table": name, "rows": count, "bytes": sizes.get(name)})
+    tables.sort(key=lambda t: (t.get("bytes") or 0, t.get("rows") or 0), reverse=True)
+    out["tables"] = tables[:SNAPSHOT_TOP_TABLES]
+    out["tables_total"] = len(names)
+    out["tables_not_counted_in_time"] = skipped
+    return out

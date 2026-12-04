@@ -124,7 +124,7 @@ Send this file when you report a problem. It stays on your PC until you send it;
 What is inside
   logs/          the application's log files (up to the last {file_mb} MB of each)
   activity/      the "Recent activity" list
-  diagnostics/   the diagnostic report, playback snapshot and the errors the app ignored
+  diagnostics/   the diagnostic report, playback snapshot, database sizes and the errors the app ignored
   system/        versions, operating system, tools and free disk space
   manifest.json  every file with its size, whether it was cut, and everything left out
 
@@ -268,6 +268,11 @@ def collect_extras(*, config: Any, db: Any, report: Callable[[], str] | None = N
         from .route_usage import RouteUsage
         return RouteUsage(config.LOG_DIR / "route-usage.json").snapshot()
     part("diagnostics/route-usage.json", route_usage)
+
+    def database() -> Any:
+        from .db_maintenance import health_snapshot
+        return health_snapshot(db)
+    part("diagnostics/database.json", database)
 
     if report is not None:
         part("diagnostics/report.txt", report)

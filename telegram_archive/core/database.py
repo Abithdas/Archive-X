@@ -148,6 +148,7 @@ class Database:
         self._event_commit_batch = 25
         self._event_commit_interval = 0.50
         self._job_transfer_telemetry_write_times = {}
+        self._job_transfer_telemetry_cache: dict[str, dict] = {}   # the last written snapshot per job: no SELECT before each write
         self._read_local = threading.local()
         self._read_conns: set[sqlite3.Connection] = set()
         self._read_conns_lock = threading.Lock()
@@ -3079,38 +3080,47 @@ class Database:
         if not update:
             return False
         now_mono = time.monotonic()
-        with self.lock:
-            row = self.conn.execute(
-                "SELECT telemetry FROM job_transfer_telemetry WHERE job_id=?", (jid,)
-            ).fetchone()
-            try:
-                current = json.loads(row["telemetry"] or "{}") if row else {}
-                if not isinstance(current, dict):
-                    current = {}
-            except (TypeError, ValueError):
-                current = {}
-            changed_stage = "stage" in update and str(update["stage"]) != str(current.get("stage") or "")
-            last_write = float(self._job_transfer_telemetry_write_times.get(jid, 0.0))
-            interval = max(0.25, float(min_interval or 0))
-            # A stage transition must be visible promptly, but even transitions
-            # are capped to four writes per second. Item/byte samples use the
-            # regular one-second cadence.
-            if now_mono - last_write < interval and not (
-                changed_stage and now_mono - last_write >= 0.25
-            ):
+        interval = max(0.25, float(min_interval or 0))
+        # The throttle is decided before the lock is touched: most calls are refused here, at no cost, and never queue behind a long write.
+        cached = self._job_transfer_telemetry_cache.get(jid)
+        last_write = float(self._job_transfer_telemetry_write_times.get(jid, 0.0))
+        if cached is not None:
+            changed_stage = "stage" in update and str(update["stage"]) != str(cached.get("stage") or "")
+            # A stage transition must be visible promptly, but even transitions are capped to four writes per second.
+            if now_mono - last_write < interval and not (changed_stage and now_mono - last_write >= 0.25):
                 return False
+        # Telemetry is advisory: when the write lock is busy, skip this sample (the caller sends the next one) instead of freezing whoever called.
+        if not self.lock.acquire(timeout=0.25):
+            return False
+        try:
+            if cached is None:
+                row = self.conn.execute("SELECT telemetry FROM job_transfer_telemetry WHERE job_id=?", (jid,)).fetchone()
+                try:
+                    cached = json.loads(row["telemetry"] or "{}") if row else {}
+                    if not isinstance(cached, dict):
+                        cached = {}
+                except (TypeError, ValueError):
+                    cached = {}
+                changed_stage = "stage" in update and str(update["stage"]) != str(cached.get("stage") or "")
+                if now_mono - last_write < interval and not (changed_stage and now_mono - last_write >= 0.25):
+                    return False
+            current = dict(cached)
             if update.get("file_name") and str(update["file_name"]) != str(current.get("file_name") or ""):
                 for key in ("direction", "bytes_done", "bytes_total", "rate_bytes_per_second", "eta_seconds", "transfer_state"):
                     current.pop(key, None)
             current.update(update)
-            timestamp = config.now_iso()
             self.conn.execute(
                 "INSERT INTO job_transfer_telemetry(job_id,telemetry,updated_at) VALUES(?,?,?) "
                 "ON CONFLICT(job_id) DO UPDATE SET telemetry=excluded.telemetry,updated_at=excluded.updated_at",
-                (jid, json.dumps(current, ensure_ascii=False, separators=(",", ":"), default=str), timestamp),
+                (jid, json.dumps(current, ensure_ascii=False, separators=(",", ":"), default=str), config.now_iso()),
             )
             self.conn.commit()
             self._job_transfer_telemetry_write_times[jid] = now_mono
+            if len(self._job_transfer_telemetry_cache) > 256:
+                self._job_transfer_telemetry_cache.clear()
+            self._job_transfer_telemetry_cache[jid] = current
+        finally:
+            self.lock.release()
         return True
 
     def get_job_transfer_telemetry(self, job_ids) -> dict[str, dict]:
@@ -3123,8 +3133,8 @@ class Database:
         if not ids:
             return {}
         marks = ",".join("?" for _ in ids)
-        with self.lock:
-            rows = self.conn.execute(
+        with self.reading_unfiltered() as conn:      # a plain read (WAL): it never waits for the write lock
+            rows = conn.execute(
                 f"SELECT job_id,telemetry,updated_at FROM job_transfer_telemetry WHERE job_id IN ({marks})",
                 tuple(ids),
             ).fetchall()
@@ -3302,8 +3312,8 @@ class Database:
     def get_job_checkpoint(self, jid):
         """Return the latest generic checkpoint for a job, if one exists."""
         import json
-        with self.lock:
-            row = self.conn.execute("SELECT * FROM job_checkpoints WHERE job_id=?", (jid,)).fetchone()
+        with self.reading_unfiltered() as conn:
+            row = conn.execute("SELECT * FROM job_checkpoints WHERE job_id=?", (jid,)).fetchone()
         if not row:
             return None
         result = dict(row)
@@ -3316,8 +3326,8 @@ class Database:
         return result
 
     def jobs(self, limit=50):
-        with self.lock:
-            rows = self.conn.execute(
+        with self.reading_unfiltered() as conn:
+            rows = conn.execute(
                 "SELECT * FROM jobs ORDER BY created_at DESC LIMIT ?", (limit,)
             ).fetchall()
         return [dict(r) for r in rows]
