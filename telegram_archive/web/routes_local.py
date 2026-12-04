@@ -300,6 +300,7 @@ def register_local_routes(router: APIRouter, *, db, require_auth, config, jobs=N
         destination = str(body.get("destination") or "").strip()
         keep_files = body.get("keep_files", True) is not False
         if not destination.lstrip("-").isdigit():
+            db.log("Upload of a local folder refused (400): no Telegram channel chosen", "WARN", event="local_upload.refused")
             raise HTTPException(400, "Choose the Telegram channel to upload to")
         # The same filters and file-size handling as an upload of any folder (Options & Checks): the upload job applies them to each video.
         from ..core.resolution_filter import normalize_resolution_filter
@@ -357,7 +358,14 @@ def register_local_routes(router: APIRouter, *, db, require_auth, config, jobs=N
             jid = db.create_job("UPLOAD_LOCAL", "", destination, False, detail=detail)
             jobs.submit(jid)
             return {"ok": True, "job_id": jid, "destination": dest["title"], "keep_files": keep_files, **tally, "why": why}
-        return await asyncio.to_thread(prepare)
+        try:
+            out = await asyncio.to_thread(prepare)
+        except HTTPException as exc:
+            # The page shows the reason for a moment; the logs keep it, so a refused upload can be explained afterwards.
+            db.log(f"Upload of local folder {source_id} to {destination} refused ({exc.status_code}): {exc.detail}", "WARN", event="local_upload.refused")
+            raise
+        db.log(f"Upload of local folder {source_id} to {destination} started as job {out.get('job_id')}: {out.get('seeded', 0)} video(s) seeded, {out.get('skipped', 0)} skipped", "INFO", event="local_upload.started")
+        return out
 
     @router.delete("/api/local-folders/{source_id}")
     async def remove_folder(source_id: int, request: Request):

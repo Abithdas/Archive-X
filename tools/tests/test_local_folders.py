@@ -621,3 +621,19 @@ def test_snapshots_of_a_file_with_few_key_frames_are_different_pictures(tmp_path
         assert lv._frame(ffmpeg, str(clip), t, out)
         seen.add(hashlib.md5(out.read_bytes()).hexdigest())
     assert len(seen) == 12
+
+
+def test_a_refused_folder_upload_leaves_its_reason_in_the_log(tmp_path, monkeypatch):
+    from telegram_archive.jobs.manager import JobManager
+    monkeypatch.setattr(JobManager, "submit", lambda self, jid: None)
+    monkeypatch.setattr(JobManager, "is_active", lambda self, kind: False)
+    db, c, H, sid, ch, root = _prepared_folder(tmp_path, mode="sfw")
+    with db.lock:
+        db.conn.execute("INSERT INTO channels(telegram_id,title,role,in_library,content_rating,holds,updated_at) VALUES('-1006','Adult','available',1,'nsfw','videos','2026-01-01')")
+        db.conn.commit()
+    logged = []
+    real = db.log
+    monkeypatch.setattr(db, "log", lambda message, level="INFO", **kw: (logged.append((level, kw.get("event"), message)), real(message, level, **kw))[1])
+    assert c.post(f"/api/local-folders/{sid}/upload", json={"destination": "-1006"}, headers=H).status_code == 409
+    refused = [m for _l, e, m in logged if e == "local_upload.refused"]
+    assert refused and "holds one kind only" in refused[0] and "-1006" in refused[0]
