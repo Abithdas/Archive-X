@@ -470,6 +470,14 @@ def ensure_source(db, root: str) -> int | None:
         rows = [(int(r["id"]), os.path.realpath(r["path"])) for r in conn.execute("SELECT id, path FROM local_sources").fetchall()]
     for sid, path in rows:
         if real == path or real.startswith(path + os.sep):
+            with db.reading() as conn:
+                mark = conn.execute("SELECT COALESCE(content_rating,'nsfw') FROM channels WHERE telegram_id=?", (ls.channel_id(sid),)).fetchone()
+            if mark is not None and str(mark[0]) != "sfw":
+                # A file inside a folder marked NSFW belongs to that folder: it is hidden in SFW and never named from the catalogue. Taking the folder over would
+                # also mix the two modes, so it is refused and said, instead of the downloads quietly never showing.
+                db.log(f"Collection: the folder {real} is inside the library folder {path}, which is marked NSFW, so finished downloads would only show in NSFW. "
+                       "Choose a Collection folder outside it.", "WARN", event="collection.folder_is_nsfw")
+                return None
             return sid
         if path.startswith(real + os.sep):
             return None
@@ -483,6 +491,48 @@ def ensure_source(db, root: str) -> int | None:
     return sid
 
 
+def unnamed_finished(db) -> bool:
+    """Is there a finished download that is not in the library under its title yet (the file is missing from the scan, or it has no match)?"""
+    with db.reading_unfiltered() as conn:
+        rows = conn.execute("SELECT i.path FROM collection_items i WHERE i.state='DONE' AND COALESCE(i.path,'')<>'' ORDER BY i.id DESC LIMIT 400").fetchall()
+        for r in rows:
+            real = os.path.realpath(r["path"])
+            if not os.path.isfile(real):
+                continue                                                            # the file was moved or deleted: nothing to name
+            hit = conn.execute(
+                "SELECT 1 FROM local_video_files l JOIN media m ON m.source_channel=l.channel_id AND m.source_message_id=l.message_id "
+                "JOIN media_screen s ON s.media_id=m.id AND s.state='MATCHED' WHERE l.path=?", (real,)).fetchone()
+            if not hit:
+                return True
+    return False
+
+
+def match_finished(db) -> int:
+    """Name each finished download from the Collection's own record: it knows the title (IMDb id), the season and the episode it fetched, so it does not have to be
+    guessed from the file name (which needs a provider key and the network, and left the file out of Movies & Shows when that failed). Returns how many were named."""
+    from . import screen_identify
+    named = 0
+    with db.reading_unfiltered() as conn:
+        rows = [dict(r) for r in conn.execute(
+            "SELECT i.id, i.season, i.episode, i.path, t.kind, t.imdb FROM collection_items i JOIN collection_titles t ON t.id=i.title_id "
+            "WHERE i.state='DONE' AND COALESCE(i.path,'')<>'' AND COALESCE(t.imdb,'')<>''").fetchall()]
+    for r in rows:
+        real = os.path.realpath(r["path"])
+        with db.reading_unfiltered() as conn:
+            m = conn.execute(
+                "SELECT m.id, (SELECT 1 FROM media_screen s WHERE s.media_id=m.id AND s.state='MATCHED') AS done FROM local_video_files l "
+                "JOIN media m ON m.source_channel=l.channel_id AND m.source_message_id=l.message_id WHERE l.path=?", (real,)).fetchone()
+        if not m or m["done"]:
+            continue
+        kind = "tv" if r["kind"] == "series" else "movie"
+        try:
+            screen_identify.choose(db, int(m["id"]), kind, None, r["season"] if kind == "tv" else None, r["episode"] if kind == "tv" else None, imdb_id=r["imdb"])
+            named += 1
+        except Exception as exc:
+            db.log(f"Collection: could not name {os.path.basename(real)} from its title ({type(exc).__name__}: {str(exc)[:120]}); it will be named from its file name instead.", "INFO")
+    return named
+
+
 def import_new(db, root: str) -> None:
     """Scan the Collection folder so finished files join the library, then name them (the same steps a folder scan takes)."""
     from . import local_scanner as ls, local_videos, screen_identify
@@ -492,6 +542,7 @@ def import_new(db, root: str) -> None:
         return
     ls.scan_source(db, sid)
     local_videos.process(db, ls.channel_id(sid))
+    match_finished(db)
     if screen_identify.configured(db):
         screen_identify.run(db, ls.channel_id(sid))
 
@@ -575,7 +626,7 @@ def tick(db, *, meta_of, finder, server_base: str, ensure_server, stop: threadin
                 if results[-1] == "halt":
                     break
         done = results.count("done")
-        if done:
+        if done or unnamed_finished(db):          # also what finished earlier and never made it into Movies & Shows
             import_files(db, cfg["dir"])
     except Exception as exc:
         db.log(f"Collection round failed: {type(exc).__name__}: {exc}", "WARN")

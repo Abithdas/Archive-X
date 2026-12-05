@@ -477,3 +477,74 @@ def test_the_number_of_downloads_at_once_is_kept_between_one_and_four(db):
     for given, kept in ((2, 2), ("3", 3), (0, 1), (9, 4), ("x", 1)):
         col.save_settings(db, {"parallel": given})
         assert col.settings(db)["parallel"] == kept
+
+
+# ---- a finished download shows in SFW ------------------------------------------------------------------------------------------------------------
+def test_a_collection_folder_inside_an_nsfw_folder_is_refused_and_said(db, tmp_path):
+    """Files inside a folder marked NSFW belong to it: they would never show in SFW. The old code took that folder over without a word."""
+    adult = tmp_path / "Private"
+    (adult / "Movies").mkdir(parents=True)
+    from telegram_archive.engines import local_scanner as ls
+    now = "2026-01-01"
+    with db.lock:
+        cur = db.conn.execute("INSERT INTO local_sources(path,recursive,created_at) VALUES(?,1,?)", (str(adult), now))
+        db.conn.execute("INSERT INTO channels(telegram_id,title,role,in_library,content_rating,holds,updated_at) VALUES(?,?,?,1,'nsfw','videos',?)", (ls.channel_id(cur.lastrowid), "Private", "local", now))
+        db.conn.commit()
+    assert col.ensure_source(db, str(adult / "Movies")) is None
+    with db.lock:
+        db._flush_event_buffer_locked()             # (log lines are written in small batches)
+    assert any("marked NSFW" in r["message"] for r in db.conn.execute("SELECT message FROM events").fetchall())
+
+
+def test_a_finished_download_is_named_from_the_collections_own_record_and_listed_in_sfw(db, tmp_path, monkeypatch):
+    from telegram_archive.engines import local_scanner as ls, local_videos
+    root = tmp_path / "Collection"
+    f = root / "Dark (2017)" / "Season 01" / "Dark - S01E02.mkv"
+    f.parent.mkdir(parents=True)
+    f.write_bytes(BIG)
+    monkeypatch.setattr(local_videos, "process", lambda *a, **k: {})            # no ffmpeg work: this is about naming and showing
+    title(db)
+    with db.lock:
+        db.conn.execute("INSERT INTO collection_items(title_id,season,episode,name,state,path,updated_at) VALUES(1,1,2,'x','DONE',?,'t')", (str(f),))
+        db.conn.commit()
+    seen = []
+
+    def fake_choose(_db, media_id, kind, tmdb_id, season=None, episode=None, fetch=None, imdb_id=None):
+        seen.append((kind, season, episode, imdb_id))
+        tid = sid.store_title(_db, {"kind": kind, "tmdb_id": 700, "imdb_id": imdb_id, "title": "Dark", "year": 2017})
+        with _db.lock:
+            _db.conn.execute("INSERT INTO media_screen(media_id,title_id,season,episode,state,confidence,updated_at) VALUES(?,?,?,?,'MATCHED',1,'t')", (media_id, tid, season, episode))
+            _db.conn.commit()
+        return {"title": "Dark"}
+    monkeypatch.setattr(sid, "choose", fake_choose)
+    monkeypatch.setattr(sid, "configured", lambda _db: False)                    # filename identification is NOT what names it here
+    col.import_new(db, str(root))
+    assert seen == [("tv", 1, 2, "tt5753856")]
+    sfw = db.conn.execute("SELECT c.content_rating FROM media m JOIN channels c ON c.telegram_id=m.source_channel WHERE m.filename='Dark - S01E02.mkv'").fetchone()
+    assert sfw["content_rating"] == "sfw"
+    with db.reading() as c:                                                      # the SFW view (the default mode) lists it, with its title
+        from telegram_archive.core.content_mode import FILTER_ACTIVE
+        tok = FILTER_ACTIVE.set(True)
+        try:
+            with db.reading() as fc:
+                rows = fc.execute("SELECT t.title FROM media_screen s JOIN media m ON m.id=s.media_id JOIN screen_titles t ON t.id=s.title_id WHERE s.state='MATCHED'").fetchall()
+        finally:
+            FILTER_ACTIVE.reset(tok)
+    assert [r["title"] for r in rows] == ["Dark"]
+    assert col.match_finished(db) == 0                                           # already named: not asked again
+
+
+def test_a_round_imports_earlier_finished_downloads_that_were_never_named(db, tmp_path):
+    f = tmp_path / "Collection" / "Movie (2020).mkv"
+    f.parent.mkdir(parents=True)
+    f.write_bytes(BIG)
+    title(db, kind="movie", imdb="tt1234567", name="Movie")
+    with db.lock:
+        db.conn.execute("INSERT INTO collection_items(title_id,season,episode,name,state,path,updated_at) VALUES(1,0,0,'x','DONE',?,'t')", (str(f),))
+        db.conn.commit()
+    assert col.unnamed_finished(db) is True
+    calls = []
+    col.tick(db, meta_of=lambda k, i: {}, finder=lambda *a: [], server_base="", ensure_server=lambda: (True, ""), import_files=lambda d, r: calls.append(r), today=TODAY)
+    assert calls == [str(tmp_path / "Collection")]
+    f.unlink()
+    assert col.unnamed_finished(db) is False                                    # a file that is gone is not waited for
