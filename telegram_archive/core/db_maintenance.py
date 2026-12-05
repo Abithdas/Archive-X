@@ -283,9 +283,9 @@ def health_snapshot(db, *, max_seconds: float = SNAPSHOT_MAX_SECONDS) -> dict:
                 tables.append({"table": name, "max_rowid": int(top or 0)})
             except sqlite3.Error:
                 tables.append({"table": name, "max_rowid": None})
-        tables.sort(key=lambda t: t.get("max_rowid") or 0, reverse=True)
+        tables.sort(key=lambda t: 0 if "_fts_" in t["table"] else (t.get("max_rowid") or 0), reverse=True)
         # Pass 2: the bytes of a row, sampled from the newest 200 rows of the biggest tables, times their row count: which tables hold the file.
-        for t in tables[:SAMPLE_TABLES]:
+        for t in [x for x in tables if "_fts_" not in x["table"]][:SAMPLE_TABLES]:       # (the search index's own tables use row ids that mean nothing here)
             if time.monotonic() > deadline:
                 break
             try:
