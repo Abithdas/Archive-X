@@ -73,4 +73,16 @@ def test_health_snapshot_lists_tables_without_the_write_lock(db):
 
 def test_health_snapshot_stops_at_its_time_budget(db):
     snap = dm.health_snapshot(db, max_seconds=-1)
-    assert snap["tables"] == [] and len(snap["tables_not_counted_in_time"]) == snap["tables_total"]
+    # even with no time left, every table still has its instant row estimate; only the exact counts are skipped
+    assert snap["tables"] and all("max_rowid" in t for t in snap["tables"])
+    assert len(snap["tables_not_counted_in_time"]) == snap["tables_total"]
+
+
+def test_health_snapshot_estimates_which_tables_are_fat(db):
+    with db.lock:
+        db.conn.executemany("INSERT INTO settings(key,value) VALUES(?,?)", [(f"k{i}", "x" * 5000) for i in range(300)])
+        db.conn.commit()
+    snap = dm.health_snapshot(db)
+    row = next(t for t in snap["tables"] if t["table"] == "settings")
+    assert row["rows"] >= 300 and row["avg_row_bytes"] >= 5000 and row["approx_bytes"] >= 5000 * 300
+    assert snap["tables"][0]["table"] == "settings"        # the fattest table comes first

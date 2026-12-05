@@ -242,6 +242,8 @@ def start_background(db, stop: threading.Event | None = None) -> threading.Threa
 # ----------------------------------------------------------------------
 SNAPSHOT_MAX_SECONDS = 8.0        # the whole snapshot: a huge table must not make the bundle wait
 SNAPSHOT_TOP_TABLES = 40
+SAMPLE_TABLES = 30                # tables whose row size is sampled
+EXACT_COUNT_BELOW_ROWS = 300_000  # a table with fewer rows than this is counted exactly
 
 
 def health_snapshot(db, *, max_seconds: float = SNAPSHOT_MAX_SECONDS) -> dict:
@@ -272,18 +274,44 @@ def health_snapshot(db, *, max_seconds: float = SNAPSHOT_MAX_SECONDS) -> dict:
             for name, size in conn.execute("SELECT name, SUM(pgsize) FROM dbstat GROUP BY name"):
                 sizes[str(name)] = int(size or 0)
         except sqlite3.Error:
-            pass                      # dbstat is not compiled into every SQLite: counts alone are still useful
+            pass                      # dbstat is not compiled into every SQLite: the sampled estimate below takes its place
+        # Pass 1, instant for every table: the highest row id (a lookup at the end of the table, not a scan). On a 6 GB file a COUNT(*) of each table
+        # used up the whole time budget on the first few tables.
         for name in names:
+            try:
+                top = conn.execute(f'SELECT MAX(rowid) FROM "{name}"').fetchone()[0]
+                tables.append({"table": name, "max_rowid": int(top or 0)})
+            except sqlite3.Error:
+                tables.append({"table": name, "max_rowid": None})
+        tables.sort(key=lambda t: t.get("max_rowid") or 0, reverse=True)
+        # Pass 2: the bytes of a row, sampled from the newest 200 rows of the biggest tables, times their row count: which tables hold the file.
+        for t in tables[:SAMPLE_TABLES]:
             if time.monotonic() > deadline:
-                skipped.append(name)
+                break
+            try:
+                cols = [r[1] for r in conn.execute(f'PRAGMA table_info("{t["table"]}")')]
+                if not cols:
+                    continue
+                width = "+".join(f'COALESCE(LENGTH(CAST("{c}" AS BLOB)),0)' for c in cols)
+                avg = conn.execute(f'SELECT AVG(w) FROM (SELECT {width} AS w FROM "{t["table"]}" ORDER BY rowid DESC LIMIT 200)').fetchone()[0]
+                t["avg_row_bytes"] = int(avg or 0)
+                t["approx_bytes"] = int(avg or 0) * int(t["max_rowid"] or 0)
+            except sqlite3.Error:
+                pass
+        # Pass 3: exact counts of the small tables, while time remains.
+        for t in sorted(tables, key=lambda x: x.get("max_rowid") or 0):
+            if time.monotonic() > deadline:
+                skipped.append(t["table"])
+                continue
+            if (t.get("max_rowid") or 0) > EXACT_COUNT_BELOW_ROWS:
                 continue
             try:
-                count = int(conn.execute(f'SELECT COUNT(*) FROM "{name}"').fetchone()[0])
+                t["rows"] = int(conn.execute(f'SELECT COUNT(*) FROM "{t["table"]}"').fetchone()[0])
             except sqlite3.Error as exc:
-                tables.append({"table": name, "error": f"{type(exc).__name__}: {exc}"})
-                continue
-            tables.append({"table": name, "rows": count, "bytes": sizes.get(name)})
-    tables.sort(key=lambda t: (t.get("bytes") or 0, t.get("rows") or 0), reverse=True)
+                t["error"] = f"{type(exc).__name__}: {exc}"
+        for t in tables:
+            t["bytes"] = sizes.get(t["table"])
+    tables.sort(key=lambda t: (t.get("bytes") or t.get("approx_bytes") or 0, t.get("max_rowid") or 0), reverse=True)
     out["tables"] = tables[:SNAPSHOT_TOP_TABLES]
     out["tables_total"] = len(names)
     out["tables_not_counted_in_time"] = skipped
