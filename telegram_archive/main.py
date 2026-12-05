@@ -137,6 +137,8 @@ class _phase:
         self.name = name
     def __enter__(self):
         self.t = time.monotonic()
+        from .core import startup_progress
+        startup_progress.set_label(self.name)
     def __exit__(self, *exc):
         STARTUP_PHASES.append((self.name, time.monotonic() - self.t))
         return False
@@ -152,6 +154,8 @@ def main():
     except AlreadyRunning as exc:
         print(f"  {exc}. Close the running Archive X first.")
         raise SystemExit(2)
+    from .core import startup_progress
+    startup_progress.start(config.LOG_DIR / "startup-progress.log")
     from .core import crash_log
     crash_log.install(config.LOG_DIR)   # a crash inside native code (decoder, image library) leaves a stack trace in the log bundle
     with _phase("cleanup"):

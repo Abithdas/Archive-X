@@ -169,6 +169,26 @@ mod fake {
     }
 
     #[test]
+    fn a_slow_start_that_keeps_reporting_is_not_killed() {
+        // 2.4 s to get ready, one line every 0.3 s, against an idle limit of 1 s: it has been quiet for 0.3 s at most, so it lives.
+        let dir = tempfile::tempdir().unwrap();
+        let exe = script(&dir, "slow.sh", r#"for i in 1 2 3 4 5 6 7 8; do echo "still starting $i"; sleep 0.3; done; echo "ARCHIVE_X_READY {\"port\": 4244, \"pid\": $$, \"version\": \"t\"}"; sleep 30"#);
+        let mut b = spawn(&LaunchOptions { exe, ready_timeout: Some(Duration::from_secs(1)), ..Default::default() }).unwrap();
+        assert_eq!(b.port(), 4244);
+        b.shutdown(Duration::from_millis(300));
+    }
+
+    #[test]
+    fn a_start_that_goes_quiet_is_killed_even_after_it_printed() {
+        let dir = tempfile::tempdir().unwrap();
+        let exe = script(&dir, "quiet.sh", r#"for i in 1 2 3; do echo "still starting $i"; sleep 0.2; done; sleep 60"#);
+        let t = Instant::now();
+        let res = spawn(&LaunchOptions { exe, ready_timeout: Some(Duration::from_secs(1)), ..Default::default() });
+        assert!(matches!(res, Err(LaunchError::Timeout(..))));
+        assert!(t.elapsed() < Duration::from_secs(6));
+    }
+
+    #[test]
     fn missing_executable_is_a_clear_error() {
         let res = spawn(&LaunchOptions { exe: "/nonexistent/archive-x-backend".into(), ..Default::default() });
         assert!(matches!(res, Err(LaunchError::Spawn(_))));

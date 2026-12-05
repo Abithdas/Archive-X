@@ -192,6 +192,9 @@ struct FrontDoor {
     port: u16,
 }
 
+/// The most a start may take, as a multiple of the idle limit, however often the backend prints.
+const HARD_LIMIT_FACTOR: u32 = 10;
+
 pub struct Backend {
     child: Child,
     front: Option<FrontDoor>,
@@ -245,13 +248,20 @@ impl Backend {
         }
 
         let log = std::sync::Arc::new(std::sync::Mutex::new(Vec::<String>::new()));
+        // When the backend last printed anything. A slow start (a big database checked on a slow disk) is not a hung one as long as the backend keeps
+        // saying so: the limit counts from its last line, not from the launch, with an overall cap.
+        let last_activity = std::sync::Arc::new(std::sync::Mutex::new(Instant::now()));
         let (tx, rx) = mpsc::channel::<Result<Ready, LaunchError>>();
         let stdout = child.stdout.take().expect("piped stdout");
         let stderr = child.stderr.take().expect("piped stderr");
         let log_out = log.clone();
+        let activity_out = last_activity.clone();
         let out_reader = thread::spawn(move || {
             let mut sent = false;
             for line in BufReader::new(stdout).lines().map_while(Result::ok) {
+                if let Ok(mut t) = activity_out.lock() {
+                    *t = Instant::now();
+                }
                 if !sent {
                     if let Some(parsed) = parse_ready_line(&line) {
                         let _ = tx.send(parsed);
@@ -263,14 +273,18 @@ impl Backend {
             }
         });
         let log_err = log.clone();
+        let activity_err = last_activity.clone();
         let err_reader = thread::spawn(move || {
             for line in BufReader::new(stderr).lines().map_while(Result::ok) {
+                if let Ok(mut t) = activity_err.lock() {
+                    *t = Instant::now();
+                }
                 push_log(&log_err, line);
             }
         });
 
         let readers = [out_reader, err_reader];
-        let deadline = Instant::now() + timeout;
+        let hard_deadline = Instant::now() + timeout * HARD_LIMIT_FACTOR;
         loop {
             match rx.recv_timeout(Duration::from_millis(100)) {
                 Ok(Ok(ready)) => {
@@ -305,7 +319,9 @@ impl Backend {
                 drain(&readers);
                 return Err(LaunchError::Exited(status.code(), snapshot(&log)));
             }
-            if Instant::now() >= deadline {
+            let idle_since = last_activity.lock().map(|t| *t).unwrap_or_else(|_| Instant::now());
+            let now = Instant::now();
+            if now >= hard_deadline || now.duration_since(idle_since) >= timeout {
                 let _ = child.kill();
                 let _ = child.wait();
                 return Err(LaunchError::Timeout(timeout, snapshot(&log)));

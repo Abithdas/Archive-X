@@ -40,6 +40,7 @@ from typing import Any
 from .. import config
 from ..ai.ai_persistence import AIPersistence
 from .db_lock import TrackedRLock
+from . import startup_progress
 
 
 
@@ -190,6 +191,7 @@ class Database:
 
         def step(name, fn):
             t0 = time.monotonic()
+            startup_progress.set_label(f"opening the database: {name}")
             fn()
             self.startup_steps[name] = round(time.monotonic() - t0, 2)
         step("schema", self.init_schema)
@@ -209,6 +211,17 @@ class Database:
             self.conn.set_trace_callback(None)        # (tracing every statement for the life of the application would cost)
         except Exception:
             _swallowed_note("database.Database.__init__")
+
+    def _timed(self, name, fn, *args):
+        """Run one part of the schema step; a part that takes half a second or more is recorded under `schema/<name>` so a slow start says which part."""
+        startup_progress.set_label(f"opening the database: {name}")
+        t0 = time.monotonic()
+        try:
+            return fn(*args)
+        finally:
+            took = time.monotonic() - t0
+            if took >= 0.5:
+                self.startup_steps[f"schema/{name}"] = round(took, 2)
 
     def _create_v6_indexes(self):
         """Additive indexes for high-frequency V6 reads."""
@@ -1168,13 +1181,13 @@ class Database:
                 self.fts_available = True
             except sqlite3.OperationalError:
                 self.fts_available = False
-            self._migrate_columns()
-            self.ai_persistence.migrate_legacy_schema()
-            self._migrate_entity_identity()
-            self._repair_unsafe_title_references()
-            self._repair_ambiguous_title_mappings()
-            self._rebuild_search_indexes()
-            self._install_search_triggers()
+            self._timed('_migrate_columns', self._migrate_columns)
+            self._timed('ai_persistence', self.ai_persistence.migrate_legacy_schema)
+            self._timed('_migrate_entity_identity', self._migrate_entity_identity)
+            self._timed('_repair_unsafe_title_references', self._repair_unsafe_title_references)
+            self._timed('_repair_ambiguous_title_mappings', self._repair_ambiguous_title_mappings)
+            self._timed('_rebuild_search_indexes', self._rebuild_search_indexes)
+            self._timed('_install_search_triggers', self._install_search_triggers)
             # Indexes that depend on migration columns must be created after the
             # ALTER TABLE pass; SQLite rejects CREATE INDEX on a missing column.
             self.conn.execute("CREATE INDEX IF NOT EXISTS idx_media_metadata_source ON media(metadata_source)")
@@ -1188,18 +1201,18 @@ class Database:
             # System-wide local resource registry: SQLite remains the control-plane
             # authority while Telegram remains the large-video object store.
             from .resource_registry import ensure_resource_tables
-            ensure_resource_tables(self)
+            self._timed('resource_tables', ensure_resource_tables, self)
             # V29.4.222: inventory-only Telegram document registry migration.
             # This copies locally available catalogue/readiness state and never
             # downloads messages or media from Telegram.
             from .telegram_registry import ensure_telegram_registry
-            ensure_telegram_registry(self)
+            self._timed('telegram_registry', ensure_telegram_registry, self)
             self.conn.commit()
-            self._migrate_job_orchestration_schema_locked()
-            self._migrate_job_journal_schema_locked()
-            self._repair_legacy_catalogue_ids()
-            self._load_persistent_metadata_keys()
-            self._backfill_identification_state()
+            self._timed('_migrate_job_orchestration_schema_locked', self._migrate_job_orchestration_schema_locked)
+            self._timed('_migrate_job_journal_schema_locked', self._migrate_job_journal_schema_locked)
+            self._timed('_repair_legacy_catalogue_ids', self._repair_legacy_catalogue_ids)
+            self._timed('_load_persistent_metadata_keys', self._load_persistent_metadata_keys)
+            self._timed('_backfill_identification_state', self._backfill_identification_state)
             # V29.4.168: delivery history is durable and verified Telegram posts
             # are materialized as Library records. The one-time DB-only reconcile
             # repairs deliveries made by older builds without uploading again.

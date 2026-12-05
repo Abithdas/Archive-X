@@ -265,4 +265,6 @@ def watch_parent(stop_callback, *, interval: float = 2.0) -> threading.Thread | 
 def announce_ready(port: int) -> None:
     """One machine-readable line on stdout for the desktop shell: it learns the port from this."""
     payload: dict[str, Any] = {"port": int(port), "pid": os.getpid(), "version": config.APP_VERSION}
+    from . import startup_progress
+    startup_progress.done()
     print(READY_PREFIX + json.dumps(payload), flush=True)
