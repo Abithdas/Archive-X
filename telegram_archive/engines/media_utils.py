@@ -406,9 +406,12 @@ async def verify_destination_pair(client, destination, video_id: int, thumbnail_
                 # beginning of the expected source filename. This prevents a
                 # successful upload from being treated as unverified solely
                 # because Telegram shortened the displayed filename.
+                # Telegram also drops brackets and similar characters without leaving a space ("[Site](720P" becomes "Site720P"), so the
+                # comparison ignores spaces as well: what must match is the run of letters and digits.
+                exp_run, act_run = exp_key.replace(" ", ""), act_key.replace(" ", "")
                 prefix_ok = (
-                    len(act_key) >= 24
-                    and exp_key.startswith(act_key)
+                    len(act_run) >= 24
+                    and exp_run.startswith(act_run)
                 )
                 if not prefix_ok:
                     return False, f"filename mismatch: expected {expected_video_name!r}, got {actual!r}"
@@ -437,8 +440,8 @@ async def verify_destination_pair(client, destination, video_id: int, thumbnail_
                     # Apply the same Telegram filename normalization/truncation
                     # rule used for the video message.
                     prefix_ok = (
-                        len(actual_thumb_key) >= 24
-                        and expected_thumb_key.startswith(actual_thumb_key)
+                        len(actual_thumb_key.replace(" ", "")) >= 24
+                        and expected_thumb_key.replace(" ", "").startswith(actual_thumb_key.replace(" ", ""))
                     )
                     if not prefix_ok:
                         return False, f"thumbnail filename mismatch: expected {expected_thumb!r}, got {actual_thumb!r}"
