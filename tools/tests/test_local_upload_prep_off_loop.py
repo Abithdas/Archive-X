@@ -157,3 +157,14 @@ def test_the_catalogue_step_only_queues_the_videos_that_are_not_ready():
     assert "_already_prepared_local_media, ctx.db, media_items" in SRC
     assert "if media_items and (not child or" in SRC
     assert "prepared_videos: list = list(reused.values())" in SRC
+
+
+def test_the_telegram_calls_between_videos_are_supervised_and_their_saves_are_off_the_loop():
+    """A connection that has just timed out can leave the next bare Telegram call waiting with no heartbeat, and the watchdog stopped the whole job (heartbeat_lag)."""
+    import inspect
+    from telegram_archive.engines import uploader
+    src = inspect.getsource(uploader.run)
+    assert "await _latest_destination_message_id(" not in src, "the baseline lookup must go through ctx.cancellable"
+    assert "ctx.cancellable(lambda: _latest_destination_message_id(" in src
+    assert "await verify_delivery(" not in src and "ctx.cancellable(lambda: verify_delivery(" in src
+    assert src.count("await ctx.blocking(ctx.save_state, state)") >= 2

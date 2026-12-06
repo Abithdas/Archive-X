@@ -1132,18 +1132,24 @@ async def _attach_local_video_cover(client, target_entity, message, cover, *,
             message_id=message_id,
         )
     try:
-        await _retry(lambda: _await_upload_stage(
-            lambda: client(functions.messages.EditMessageRequest(
-                peer=target_entity,
-                id=message_id,
-                media=types.InputMediaDocument(
-                    id=utils.get_input_document(document),
-                    video_cover=cover,
-                ),
-            )),
-            status_callback,
-            "Repairing the Telegram video cover",
-        ))
+        try:
+            await _retry(lambda: _await_upload_stage(
+                lambda: client(functions.messages.EditMessageRequest(
+                    peer=target_entity,
+                    id=message_id,
+                    media=types.InputMediaDocument(
+                        id=utils.get_input_document(document),
+                        video_cover=cover,
+                    ),
+                )),
+                status_callback,
+                "Repairing the Telegram video cover",
+            ), stop_if=lambda e: type(e).__name__ == "MessageNotModifiedError")   # no point asking again
+        except Exception as edit_exc:
+            # "Message not modified" means Telegram already holds exactly this cover (the message object we were given was older than the
+            # server's copy). That is the wanted state, not a failure: fall through to the check below, which reads the message afresh.
+            if type(edit_exc).__name__ != "MessageNotModifiedError":
+                raise
         checked = await _await_upload_stage(
             lambda: client.get_messages(target_entity, ids=message_id),
             status_callback,

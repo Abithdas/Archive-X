@@ -2095,7 +2095,10 @@ async def run(ctx: JobContext):
                     )
                     baseline_message_id = send_checkpoint.get("baseline_message_id")
                     if baseline_message_id is None:
-                        baseline_message_id = await _latest_destination_message_id(client, destination)
+                        # Each Telegram call between two videos is supervised: a connection that has just timed out can leave the next plain call waiting for minutes
+                        # with no sign of life, and the watchdog stopped the whole job for it (heartbeat_lag). Now it reports, and a call that does not answer
+                        # fails this one video, which is retried later, instead of the job.
+                        baseline_message_id = await ctx.cancellable(lambda: _latest_destination_message_id(client, destination), timeout=120, activity=True)
                     baseline_message_id = int(baseline_message_id or 0)
                     send_checkpoint.update({
                         "stage": "send_started",
@@ -2110,7 +2113,7 @@ async def run(ctx: JobContext):
                     })
                     pending_delivery[video_key] = send_checkpoint
                     state["pending_delivery"] = dict(pending_delivery)
-                    ctx.save_state(state)
+                    await ctx.blocking(ctx.save_state, state)   # waits for the database lock: not on the event loop
 
                     while True:
                         try:
@@ -2204,18 +2207,18 @@ async def run(ctx: JobContext):
                     })
                     pending_delivery[video_key] = send_checkpoint
                     state["pending_delivery"] = dict(pending_delivery)
-                    ctx.save_state(state)
+                    await ctx.blocking(ctx.save_state, state)
 
                     from .delivery_pipeline import verify_delivery, verify_split_delivery
                     if split_info:
-                        verified, verification_reason = await verify_split_delivery(client, destination, split_info)
-                        thumb_check = await client.get_messages(destination, ids=thumb_id) if verified else None
+                        verified, verification_reason = await ctx.cancellable(lambda: verify_split_delivery(client, destination, split_info), timeout=180, activity=True)
+                        thumb_check = await ctx.cancellable(lambda: client.get_messages(destination, ids=thumb_id), timeout=120, activity=True) if verified else None
                         if verified and thumb_check is None:
                             verified, verification_reason = False, "The split upload contact sheet is missing"
                     else:
-                        verified, verification_reason = await verify_delivery(
+                        verified, verification_reason = await ctx.cancellable(lambda: verify_delivery(
                             client, destination, video_id, thumb_id, expected_name=video.name,
-                        )
+                        ), timeout=180, activity=True)
                     if not verified:
                         raise RuntimeError(
                             f"Destination verification failed: {verification_reason}; source file was kept."
