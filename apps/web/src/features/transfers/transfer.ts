@@ -142,7 +142,9 @@ export function scannedPayload(o: LocalOptions) {
   const limit = parseMaxMinutes(o.maxMinutes)
   return { destination: o.destination, keep_files: !o.deleteSource, resolution_filter: o.resolution || 'ANY', orientation: o.orientation || 'BOTH', oversized_file_policy: o.oversized || 'optimize', ...(limit ? { max_duration_minutes: limit } : {}) }
 }
-export function scannedMessage(r: { seeded: number; rebuilt: number; skipped: number; destination: string }): string {
+export function scannedMessage(r: { seeded: number; rebuilt: number; skipped: number; destination: string; queued?: number }): string {
+  // The upload is queued at once and its folder videos are made ready beside it; the job's own line shows how far that is.
+  if (r.queued) return `Upload to ${r.destination} queued: getting ${r.queued.toLocaleString()} video${r.queued === 1 ? '' : 's'} ready first. Follow it in Operations.`
   const ready = r.seeded + r.rebuilt
   return `Upload to ${r.destination} started: ${ready.toLocaleString()} video${ready === 1 ? '' : 's'} with snapshots ready${r.rebuilt ? ` (${r.rebuilt.toLocaleString()} made wider first)` : ''}${r.skipped ? `, ${r.skipped.toLocaleString()} will be prepared by the upload` : ''}. Follow it in Operations.`
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_LOCAL, DEFAULT_TELEGRAM, MAX_MINUTES_PROBLEM, localPayload, parseMaxMinutes, planPhotoScan, resolveAsk, startMessage, startedJobView, telegramPayload, validateLocal, validateTelegram } from './transfer'
+import { DEFAULT_LOCAL, DEFAULT_TELEGRAM, MAX_MINUTES_PROBLEM, localPayload, scannedMessage, parseMaxMinutes, planPhotoScan, resolveAsk, startMessage, startedJobView, telegramPayload, validateLocal, validateTelegram } from './transfer'
 
 describe('validation', () => {
   it('local needs a folder and a destination', () => {
@@ -119,5 +119,11 @@ describe('startedJobView (what the Run step says about a job it just started)', 
   })
   it('says the job is no longer running once it has been seen and then left the list', () => {
     expect(startedJobView(undefined, true, 600).tone).toBe('done')
+  })
+})
+
+describe('scannedMessage', () => {
+  it('says the folder videos are being got ready when the upload is queued at once', () => {
+    expect(scannedMessage({ seeded: 0, rebuilt: 0, skipped: 0, destination: 'Family films', queued: 862 })).toBe('Upload to Family films queued: getting 862 videos ready first. Follow it in Operations.')
   })
 })

@@ -6,6 +6,7 @@ import json
 import os
 import string
 import threading
+import time
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Request
@@ -342,30 +343,50 @@ def register_local_routes(router: APIRouter, *, db, require_auth, config, jobs=N
             if jobs.is_active("UPLOAD_LOCAL"):
                 raise HTTPException(409, "An upload is already running: see Operations")
             from ..engines import local_upload_bridge as bridge
-            tally: dict[str, int] = {"seeded": 0, "rebuilt": 0, "skipped": 0}
-            why: list[str] = []
-            for r in rows:
-                out = bridge.seed(db, ch, int(r["message_id"]))
-                key = out.split(":", 1)[0]
-                tally[key] = tally.get(key, 0) + 1
-                if key == "skipped" and len(why) < 5:
-                    why.append(out)
             options = {"folder": src["path"], "include_subfolders": bool(src["recursive"]), "delete_local_after_delivery": not keep_files, "origin": "local_folder", "local_folder_id": int(source_id),
                        "resolution_filter": resolution_filter, "orientation": orientation, "oversized_file_policy": oversized_policy, "split_upload": oversized_policy == "split"}
             if max_minutes is not None:
                 options["max_duration_minutes"] = max_minutes
             detail = json.dumps(options)
+            # The job exists before anything is prepared. Making each video's snapshots ready (36 pictures copied, the file read for its fingerprint) took
+            # minutes for a large folder while this request waited, and the page showed nothing because there was no job to follow: the request now returns
+            # at once, and the preparation runs beside it, reporting on the job's own row.
             jid = db.create_job("UPLOAD_LOCAL", "", destination, False, detail=detail)
-            db.update_job(jid, current_operation=f"Queued: checking {len(rows):,} folder video(s) before the upload")      # the page shows this the moment the job exists
-            jobs.submit(jid)
-            return {"ok": True, "job_id": jid, "destination": dest["title"], "keep_files": keep_files, **tally, "why": why}
+            total = len(rows)
+            db.update_job(jid, current_operation=f"Queued: getting {total:,} folder video(s) ready")
+
+            def seed_all():
+                tally: dict[str, int] = {"seeded": 0, "rebuilt": 0, "skipped": 0}
+                why: list[str] = []
+                last = 0.0
+                try:
+                    for n, r in enumerate(rows, 1):
+                        out = bridge.seed(db, ch, int(r["message_id"]))
+                        key = out.split(":", 1)[0]
+                        tally[key] = tally.get(key, 0) + 1
+                        if key == "skipped" and len(why) < 5:
+                            why.append(out)
+                        now = time.monotonic()
+                        if now - last >= 2.0 or n == total:
+                            last = now
+                            db.update_job(jid, current_operation=f"Getting folder videos ready · {n:,}/{total:,}", progress=round(100.0 * n / max(total, 1), 1))
+                    db.log(f"Upload of local folder {source_id} to {destination}: {tally.get('seeded', 0)} video(s) seeded, {tally.get('rebuilt', 0)} rebuilt, {tally.get('skipped', 0)} skipped", "INFO", event="local_upload.seeded")
+                    jobs.submit(jid)
+                except Exception as exc:
+                    db.log(f"Upload of local folder {source_id} could not be prepared: {type(exc).__name__}: {exc}", "ERROR", event="local_upload.prepare_failed")
+                    try:
+                        db.update_job(jid, status="FAILED", error=f"{type(exc).__name__}: {exc}", current_operation="Could not get the folder videos ready")
+                    except Exception:
+                        pass
+            threading.Thread(target=seed_all, name="local-upload-seed", daemon=True).start()
+            return {"ok": True, "job_id": jid, "destination": dest["title"], "keep_files": keep_files, "seeded": 0, "rebuilt": 0, "skipped": 0, "queued": total, "why": []}
         try:
             out = await asyncio.to_thread(prepare)
         except HTTPException as exc:
             # The page shows the reason for a moment; the logs keep it, so a refused upload can be explained afterwards.
             db.log(f"Upload of local folder {source_id} to {destination} refused ({exc.status_code}): {exc.detail}", "WARN", event="local_upload.refused")
             raise
-        db.log(f"Upload of local folder {source_id} to {destination} started as job {out.get('job_id')}: {out.get('seeded', 0)} video(s) seeded, {out.get('skipped', 0)} skipped", "INFO", event="local_upload.started")
+        db.log(f"Upload of local folder {source_id} to {destination} started as job {out.get('job_id')}: {out.get('queued', 0)} video(s) being got ready", "INFO", event="local_upload.started")
         return out
 
     @router.delete("/api/local-folders/{source_id}")

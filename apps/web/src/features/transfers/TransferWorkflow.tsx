@@ -122,7 +122,7 @@ export function TransferWorkflow() {
     setMsg('')
     try {
       if (source === 'local' && scanned) {
-        const r = await api<{ seeded: number; rebuilt: number; skipped: number; destination: string; job_id?: string }>(`/api/local-folders/${scanned.id}/upload`, { method: 'POST', json: scannedPayload(local) })
+        const r = await api<{ seeded: number; rebuilt: number; skipped: number; destination: string; queued?: number; job_id?: string }>(`/api/local-folders/${scanned.id}/upload`, { method: 'POST', json: scannedPayload(local) })
         finish(scannedMessage(r), true)
         follow(r.job_id)
         void qc.invalidateQueries({ queryKey: ['lanes'] })

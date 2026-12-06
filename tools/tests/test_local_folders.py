@@ -375,7 +375,14 @@ def test_uploading_a_folder_keeps_the_files_and_follows_the_safety_rules(tmp_pat
     r = c.post(url, json={"destination": "-1005"}, headers=H)
     assert r.status_code == 200, r.text
     out = r.json()
-    assert (out["seeded"], out["rebuilt"], out["skipped"], out["keep_files"]) == (1, 0, 0, True) and submitted == [out["job_id"]]
+    # The request returns at once with the job; the folder's videos are got ready beside it and the job is handed over when they are.
+    assert (out["queued"], out["keep_files"]) == (1, True)
+    import time as _time
+    for _ in range(100):
+        if submitted == [out["job_id"]]:
+            break
+        _time.sleep(0.05)
+    assert submitted == [out["job_id"]]
     with db.reading() as conn:
         job = conn.execute("SELECT job_type,destination_channel,detail FROM jobs WHERE id=?", (out["job_id"],)).fetchone()
     import json as _json
