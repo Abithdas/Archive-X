@@ -388,7 +388,10 @@ def cleanup_legacy_startup_cache() -> dict[str, int]:
     root = _root()
     if not root.exists():
         return {"manifests_migrated": 0, "bytes_removed": 0}
+    from .shutdown_flag import STOPPING
     for path in root.rglob("index.json"):
+        if STOPPING.is_set():       # the application is exiting
+            break
         try:
             manifest = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError, TypeError):

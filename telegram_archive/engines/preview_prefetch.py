@@ -715,7 +715,11 @@ def backfill_existing_local_preview_assets_sync(db) -> dict:
         except (TypeError, ValueError):
             continue
     repair_failed = False
+    from ..core.shutdown_flag import STOPPING
     for cid, mid in sorted(keys):
+        if STOPPING.is_set():       # the application is exiting: stop here, and do not mark the pass complete
+            result["stopped"] = True
+            return result
         result["scanned"] += 1
         try:
             # Promote older-version JPEGs locally when the current version path

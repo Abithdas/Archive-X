@@ -187,6 +187,8 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
         # Do not hold the HTTP listener hostage to Telegram's MTProto handshake or
         # a slow get_me() call. The login page and local UI must remain available
         # when Telegram is offline, credentials need setup, or the network is slow.
+        from .core import shutdown_flag as _shutdown_flag
+        _shutdown_flag.STOPPING.clear()   # a new run of the application (and of a test client) starts with the flag down
         content_automation.disarm_on_boot(db)
         jobs.start()          # restores interrupted jobs; Content Automation and Upload Local require explicit Resume/Cancel
         from .core import db_maintenance
@@ -197,6 +199,7 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
         # from existing JPEGs only; it never connects to Telegram or rebuilds
         # missing frames. Keep it off the ASGI event loop so normal requests stay
         # available while a larger library is backfilled.
+        legacy_repairs = asyncio.create_task(asyncio.to_thread(db.run_legacy_repairs), name="legacy-data-repairs")   # repairs of older data: beside the start, not in it
         from .engines.preview_prefetch import backfill_existing_local_preview_assets_sync
         local_preview_backfill = asyncio.create_task(
             asyncio.to_thread(backfill_existing_local_preview_assets_sync, db),
@@ -558,6 +561,8 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
         except Exception as exc:
             db.log(f"Collection worker did not start: {type(exc).__name__}: {exc}", "WARN")
         yield
+        from .core import shutdown_flag
+        shutdown_flag.STOPPING.set()   # the start-up repair workers end at their next item
         warm.cancel()
         feed.cancel()
         try:
@@ -575,17 +580,12 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
             diagnostic_watch, playback_resource_watch, telegram_connect_task,
             return_exceptions=True,
         )
-        # Let the read/repair-only startup worker finish before closing SQLite.
-        await asyncio.gather(local_preview_backfill, legacy_index_cleanup, return_exceptions=True)
-        # Teardown is best-effort per component so one failed service cannot
-        # skip job recovery markers or leave the database connection open.
-        try:
-            await asyncio.wait_for(page_enricher.stop(), timeout=3)
-        except Exception as exc:
-            db.log(f"Page enricher shutdown error: {type(exc).__name__}: {exc}", "WARN")
+        # Exit has to be quick and has to leave the database in a state the next start does not repair: the launcher ends the process tree 12 s
+        # after asking it to stop, and an exit that is cut off leaves no clean-shutdown marker, so the next start runs recovery.
+        # So: the job checkpoint and its marker come first; everything else is stopped side by side under one overall limit.
         try:
             # Interrupted work is persisted; Upload Local resumes only after explicit operator choice.
-            await asyncio.wait_for(jobs.stop(), timeout=6)   # a slow job must not hold the window shut: its checkpoint is what the next start resumes from
+            await asyncio.wait_for(jobs.stop(), timeout=5)   # a slow job must not hold the window shut: its checkpoint is what the next start resumes from
         except Exception as exc:
             db.log(f"Job manager shutdown error: {type(exc).__name__}: {exc}", "ERROR", event="shutdown.jobs_failed")
             try:
@@ -593,38 +593,54 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
             except Exception:
                 _swallowed_note("app.create_app.lifespan")
                 pass
-        _eng = app_state.get("engine")
-        if _eng is not None:
-            try:
-                await asyncio.wait_for(_eng.stop(), timeout=4)
-            except Exception as exc:
-                db.log(f"Playback engine shutdown error: {type(exc).__name__}: {exc}", "WARN")
-            app_state["engine"] = None
-        ai_service = getattr(app.state, "ai_assistant", None)
-        if ai_service is not None:
-            try:
-                ai_service.close()
-            except Exception as exc:
-                db.log(f"Local AI shutdown error: {type(exc).__name__}: {exc}", "WARN", event="ai.runtime.shutdown")
-        try:
+
+        async def _stop_page_enricher():
+            await asyncio.wait_for(page_enricher.stop(), timeout=3)
+
+        async def _stop_engine():
+            _eng = app_state.get("engine")
+            if _eng is not None:
+                try:
+                    await asyncio.wait_for(_eng.stop(), timeout=3)
+                finally:
+                    app_state["engine"] = None
+
+        async def _stop_ai():
+            ai_service = getattr(app.state, "ai_assistant", None)
+            if ai_service is not None:
+                await asyncio.to_thread(ai_service.close)
+
+        async def _stop_collection():
             from .engines import collection_worker as _collection_worker
             await asyncio.to_thread(_collection_worker.stop_for, db)
-        except Exception as exc:
-            db.log(f"Collection shutdown error: {type(exc).__name__}: {exc}", "WARN")
-        try:
+
+        async def _stop_streaming():
             from .metadata import stremio_runtime as _streaming_runtime
             await asyncio.to_thread(_streaming_runtime.stop)   # the streaming server that was started for torrents goes with the app
-        except Exception as exc:
-            db.log(f"Streaming server shutdown error: {type(exc).__name__}: {exc}", "WARN")
-        try:
+
+        async def _stop_telegram():
             await asyncio.wait_for(telegram.disconnect(), timeout=3)   # a dead connection can take far longer than this to give up
-        except Exception as exc:
-            db.log(f"Telegram shutdown error: {type(exc).__name__}: {exc}", "WARN")
-        from .core.http_client import close_async_sessions
-        try:
+
+        async def _stop_http():
+            from .core.http_client import close_async_sessions
             await close_async_sessions()
+
+        async def _wait_workers():
+            # The start-up repair workers see the stop flag and end at their next item; a worker in the middle of a long item must not hold the exit.
+            await asyncio.wait_for(asyncio.gather(local_preview_backfill, legacy_index_cleanup, legacy_repairs, return_exceptions=True), timeout=2)
+
+        _parts = [("Page enricher", _stop_page_enricher), ("Playback engine", _stop_engine), ("Local AI", _stop_ai), ("Collection", _stop_collection),
+                  ("Streaming server", _stop_streaming), ("Telegram", _stop_telegram), ("HTTP sessions", _stop_http), ("Start-up workers", _wait_workers)]
+
+        async def _run_part(label, fn):
+            try:
+                await fn()
+            except Exception as exc:
+                db.log(f"{label} shutdown error: {type(exc).__name__}: {exc}", "WARN")
+        try:
+            await asyncio.wait_for(asyncio.gather(*[_run_part(label, fn) for label, fn in _parts]), timeout=6)
         except Exception as exc:
-            db.log(f"HTTP session shutdown error: {type(exc).__name__}: {exc}", "WARN")
+            db.log(f"Shutdown went on without waiting for every part ({type(exc).__name__})", "WARN", event="shutdown.parts_timed_out")
         finally:
             try:
                 db.close()

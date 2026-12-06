@@ -1230,6 +1230,28 @@ class Database:
             self._timed('_repair_legacy_catalogue_ids', self._repair_legacy_catalogue_ids)
             self._timed('_load_persistent_metadata_keys', self._load_persistent_metadata_keys)
             self._timed('_backfill_identification_state', self._backfill_identification_state)
+            try:
+                from ..engines.delivery_ledger import ensure_delivery_ledger_schema
+                self._timed('delivery_ledger_schema', ensure_delivery_ledger_schema, self)   # the tables exist from the start; the repairs of old rows run later (run_legacy_repairs)
+            except Exception as exc:
+                self.log(f"Delivery ledger schema was deferred: {type(exc).__name__}: {exc}", "WARN")
+    def run_legacy_repairs(self):
+        """Repairs of data written by older builds. They only read and fix local records, none is needed to show the library, and together they took
+        most of a three-minute start on a large library (every verified transfer is checked on every start), so the application runs them beside
+        itself after it is up, one after the other; each step's time is kept in `legacy_repair_steps`."""
+        from .shutdown_flag import STOPPING
+        self.legacy_repair_steps = {}
+
+        def timed(name, fn):
+            if STOPPING.is_set():
+                return
+            t0 = time.monotonic()
+            try:
+                fn()
+            finally:
+                self.legacy_repair_steps[name] = round(time.monotonic() - t0, 2)
+
+        def delivery_reconcile():
             # V29.4.168: delivery history is durable and verified Telegram posts
             # are materialized as Library records. The one-time DB-only reconcile
             # repairs deliveries made by older builds without uploading again.
@@ -1252,6 +1274,8 @@ class Database:
                             self.conn.commit()
             except Exception as exc:
                 self.log(f"Verified delivery history reconcile was deferred: {type(exc).__name__}: {exc}", "WARN")
+
+        def peer_identity_repair():
             # V29.4.197: repair historical upload rows keyed by raw positive
             # entity IDs and remap preserved preview assets to canonical peers.
             # This is a local DB/filesystem repair; it never re-uploads media.
@@ -1277,6 +1301,8 @@ class Database:
                             self.conn.commit()
             except Exception as exc:
                 self.log(f"Channel identity/preview repair was deferred: {type(exc).__name__}: {exc}", "WARN")
+
+        def transfer_source_rows():
             # V29.4.231: historical Telegram transfers materialized destination
             # rows but left the old source media row active after source deletion.
             # Repair that stale Library state from verified delivery history only;
@@ -1306,6 +1332,12 @@ class Database:
                 ensure_telegram_registry(self)
             except Exception as exc:
                 self.log(f"Telegram document registry migration was deferred: {type(exc).__name__}: {exc}", "WARN")
+
+        t_all = time.monotonic()
+        timed('delivery_reconcile', delivery_reconcile)
+        timed('peer_identity_repair', peer_identity_repair)
+        timed('transfer_source_rows', transfer_source_rows)
+        self.log("Repairs of older data finished in %.1f s (%s)" % (time.monotonic() - t_all, ", ".join(f"{k} {v}s" for k, v in self.legacy_repair_steps.items())), "INFO", event="startup.legacy_repairs")
 
 
     # ------------------------------------------------------------------
