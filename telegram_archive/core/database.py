@@ -32,6 +32,7 @@ from .swallowed import note as _swallowed_note
 import json
 import sqlite3
 import threading
+import weakref
 import time
 from contextlib import contextmanager
 from pathlib import Path
@@ -129,6 +130,27 @@ def _merge_alias_list(existing, new_name):
 # Single persistence facade. The groups below are natural mixin/repository split points.
 # ==============================================================================
 
+class _ReadSlot:
+    """One thread's read connection. It lives in that thread's own storage, so it is closed when the thread ends (or the database closes).
+    Connections used to be kept in a plain set as well, which kept the ones from finished worker threads open for good: each holds a page cache,
+    the temporary views and its mapped pages, and a long session with many jobs reached tens of GB."""
+    __slots__ = ("conn", "__weakref__")
+
+    def __init__(self):
+        self.conn = None
+
+    def close(self):
+        conn, self.conn = self.conn, None
+        if conn is not None:
+            try:
+                conn.close()
+            except Exception:
+                _swallowed_note("database._ReadSlot.close")
+
+    def __del__(self):
+        self.close()
+
+
 class Database:
 
     # ------------------------------------------------------------------
@@ -151,7 +173,7 @@ class Database:
         self._job_transfer_telemetry_write_times = {}
         self._job_transfer_telemetry_cache: dict[str, dict] = {}   # the last written snapshot per job: no SELECT before each write
         self._read_local = threading.local()
-        self._read_conns: set[sqlite3.Connection] = set()
+        self._read_conns: "weakref.WeakSet[_ReadSlot]" = weakref.WeakSet()   # weak: a thread that ends takes its connection with it
         self._read_conns_lock = threading.Lock()
         try:
             self._open_steps()
@@ -258,7 +280,13 @@ class Database:
         from .content_mode import FILTER_ACTIVE, install_views
         filtered = FILTER_ACTIVE.get()
         slot = 'fconn' if filtered else 'conn'
-        conn = getattr(self._read_local, slot, None)
+        holder = getattr(self._read_local, slot, None)
+        if holder is None:
+            holder = _ReadSlot()
+            setattr(self._read_local, slot, holder)   # the thread's own storage owns it: when the thread ends, the holder goes and closes the connection
+            with self._read_conns_lock:
+                self._read_conns.add(holder)
+        conn = holder.conn
         if conn is None:
             path = Path(self.path).resolve()
             uri = f"file:{path.as_posix()}?mode=ro"
@@ -266,14 +294,12 @@ class Database:
             conn.row_factory = sqlite3.Row
             conn.execute('PRAGMA busy_timeout=1500')
             conn.execute('PRAGMA temp_store=MEMORY')   # changing temp_store deletes temp views, so this comes before them
-            conn.execute('PRAGMA cache_size=-32768')
+            conn.execute('PRAGMA cache_size=-8192')   # one per web/worker thread, and the file is memory-mapped anyway: 32 MB each added up to GBs
             conn.execute('PRAGMA mmap_size=268435456')
             if filtered:
                 install_views(conn)   # and they must exist before query_only is switched on
             conn.execute('PRAGMA query_only=ON')
-            setattr(self._read_local, slot, conn)
-            with self._read_conns_lock:
-                self._read_conns.add(conn)
+            holder.conn = conn
         yield _ReadConnection(conn)
 
     @contextmanager
@@ -289,19 +315,10 @@ class Database:
 
     def _close_read_connections(self):
         with self._read_conns_lock:
-            conns = list(self._read_conns)
+            holders = list(self._read_conns)
             self._read_conns.clear()
-        for conn in conns:
-            try:
-                conn.close()
-            except Exception:
-                _swallowed_note("database.Database._close_read_connections")
-                pass
-        try:
-            self._read_local.conn = None
-        except Exception:
-            _swallowed_note("database.Database._close_read_connections")
-            pass
+        for holder in holders:
+            holder.close()
 
     def init_schema(self):
         """Create tables and indexes, then run the migrations and repairs."""
