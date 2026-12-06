@@ -704,34 +704,49 @@ def _local_message_id(oshash: str) -> int:
     return (int.from_bytes(digest[:8], "big") & 0x7FFFFFFFFFFFFFFF) or 1
 
 
-def _already_prepared_local_media(db, media_items: list[dict]) -> dict[str, dict]:
+def _already_prepared_local_media(db, media_items: list[dict], counter: dict | None = None) -> dict[str, dict]:
     """Videos whose inventory record and 36 validated snapshots already exist from an earlier run: path -> the same record the preparation job would have
     returned. They need no preparation job (it re-checks and re-writes what is already there: 16 minutes for 862 videos). A video is only reused when the
     stored record still matches the file (same content hash, same size) and every readiness check the send itself makes passes; anything else goes through
-    the preparation job as before."""
-    ready: dict[str, dict] = {}
-    for item in media_items:
-        oshash = str(item.get("oshash") or "").strip()
-        path = Path(str(item["path"]))
-        if not oshash:
-            continue
-        message_id = _local_message_id(oshash)
+    the preparation job as before.
+
+    The checks read 36 pictures per video, so they run eight at a time, and `counter["done"]` is raised as each finishes so the job can show how far it is
+    (on a real library this step ran 10 silent minutes, and the watchdog stopped the job for having made no progress)."""
+    from concurrent.futures import ThreadPoolExecutor
+    from ..core.resource_registry import ensure_resource_tables
+    ensure_resource_tables(db)   # once for the whole batch, not once per video
+
+    def check(item):
         try:
+            oshash = str(item.get("oshash") or "").strip()
+            if not oshash:
+                return None
+            path = Path(str(item["path"]))
+            message_id = _local_message_id(oshash)
             with db.reading_unfiltered() as conn:
                 row = conn.execute("SELECT id,size FROM media WHERE source_channel='local_upload' AND source_message_id=?", (message_id,)).fetchone()
             if not row or int(row["size"] or 0) != int((item.get("metadata_signature") or {}).get("size") or -1):
-                continue
-            _require_local_upload_assets_ready(db, int(row["id"]), path, log=False)
+                return None
+            _require_local_upload_assets_ready(db, int(row["id"]), path, log=False, ensure=False)
+            return (str(path.resolve(strict=False)).casefold(), {
+                "media_id": int(row["id"]), "channel_id": "local_upload", "message_id": message_id, "filename": str(item.get("filename") or path.name),
+                "path": str(path), "oshash": oshash, "metadata": dict(item.get("metadata") or {}), "identity_preflight": None,
+            })
         except Exception:
-            continue
-        ready[str(path.resolve(strict=False)).casefold()] = {
-            "media_id": int(row["id"]), "channel_id": "local_upload", "message_id": message_id, "filename": str(item.get("filename") or path.name),
-            "path": str(path), "oshash": oshash, "metadata": dict(item.get("metadata") or {}), "identity_preflight": None,
-        }
+            return None
+        finally:
+            if counter is not None:
+                counter["done"] = int(counter.get("done", 0)) + 1
+
+    ready: dict[str, dict] = {}
+    with ThreadPoolExecutor(8, thread_name_prefix="prepared-check") as pool:
+        for found in pool.map(check, media_items):
+            if found:
+                ready[found[0]] = found[1]
     return ready
 
 
-def _require_local_upload_assets_ready(db, media_id: int, video_path: Path, *, log: bool = True) -> dict:
+def _require_local_upload_assets_ready(db, media_id: int, video_path: Path, *, log: bool = True, ensure: bool = True) -> dict:
     """Require only the technical assets needed to send and register a local video.
 
     Provider scene matches and performer/studio links are intentionally not
@@ -745,9 +760,10 @@ def _require_local_upload_assets_ready(db, media_id: int, video_path: Path, *, l
     path = Path(video_path)
     if not path.is_file() or path.stat().st_size <= 0:
         raise RuntimeError(f"Local Upload source is missing or empty: {path.name}")
-    ensure_resource_tables(db)
-    with db.lock:
-        row = db.conn.execute(
+    if ensure:
+        ensure_resource_tables(db)
+    with db.reading_unfiltered() as conn:   # a read: it must not queue for the write lock 640 times
+        row = conn.execute(
             "SELECT m.id,m.source_channel,m.filename,rs.catalogue_state,rs.snapshot_state,"
             "(SELECT ar.path FROM asset_registry ar WHERE ar.media_id=m.id "
             "AND ar.asset_type='PLAYBACK_REPRESENTATIVE' AND ar.state='READY' "
@@ -1039,7 +1055,19 @@ async def _prepare_local_upload_catalogue(
         signature_parts.append((str(video.resolve(strict=False)).casefold(), oshash.casefold(), signature["size"], signature["mtime_ns"]))
     # Videos prepared by an earlier run (record and 36 validated snapshots in place) skip the preparation job; only the others go to it.
     ctx.report(completed=0, total=len(videos), current_item="", operation=f"Checking which of {len(videos):,} video(s) are already prepared", force=True)
-    reused = await ctx.cancellable(lambda: asyncio.to_thread(_already_prepared_local_media, ctx.db, media_items), activity=True)
+    check_progress = {"done": 0}
+
+    async def _check_prepared():
+        worker = asyncio.ensure_future(asyncio.to_thread(_already_prepared_local_media, ctx.db, media_items, check_progress))
+        total_checks = max(1, len(media_items))
+        while True:
+            done, _ = await asyncio.wait({worker}, timeout=2.0)
+            if done:
+                return await worker
+            n = int(check_progress["done"])
+            ctx.report(completed=n, total=total_checks, current_item="", progress=100.0 * n / total_checks, force=True,
+                       operation=f"Checking saved snapshots · {n:,}/{total_checks:,}")
+    reused = await ctx.cancellable(_check_prepared, activity=True)
     keep = [i for i, item in enumerate(media_items) if str(Path(item["path"]).resolve(strict=False)).casefold() not in reused]
     media_items = [media_items[i] for i in keep]
     signature_parts = [signature_parts[i] for i in keep]

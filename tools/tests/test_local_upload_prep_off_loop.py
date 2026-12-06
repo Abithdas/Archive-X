@@ -16,7 +16,7 @@ def test_the_snapshot_check_only_runs_in_worker_threads():
     # the two places it is called plainly are inside functions that are themselves handed to asyncio.to_thread
     # plain calls: the send-time recheck (inside _recheck, handed to to_thread) and the "already prepared" lookup (itself only run through to_thread)
     assert len(lines) == 2 and any(ln.startswith("_require_local_upload_assets_ready(ctx.db") for ln in lines), lines
-    assert "asyncio.to_thread(_already_prepared_local_media, ctx.db, media_items)" in SRC
+    assert "asyncio.to_thread(_already_prepared_local_media, ctx.db, media_items, check_progress)" in SRC
     assert "asyncio.to_thread(_recheck)" in SRC
     assert "asyncio.to_thread(_require_local_upload_assets_ready, ctx.db, media_id, video)" in SRC
     assert "asyncio.to_thread(_require_local_upload_assets_ready, ctx.db, prepared_media_id, source_path)" in SRC
@@ -139,13 +139,15 @@ def test_videos_already_prepared_skip_the_preparation_job(tmp_path, monkeypatch)
         items = [{"path": str(tmp_path / n), "filename": n, "oshash": h, "metadata": {"duration": 1}, "metadata_signature": {"size": s}}
                  for n, h, s in [("ok.mp4", "aa", 10), ("resized.mp4", "bb", 99), ("broken.mp4", "cc", 10), ("new.mp4", "dd", 10)]]
 
-        def fake_ready(_db, media_id, path, *, log=True):
+        def fake_ready(_db, media_id, path, *, log=True, ensure=True):
             assert log is False                # the quiet check: an unready video is expected here, not a warning
             if path.name == "broken.mp4":
                 raise RuntimeError("36 validated snapshots")
             return {}
         monkeypatch.setattr(uploader, "_require_local_upload_assets_ready", fake_ready)
-        got = uploader._already_prepared_local_media(db, items)
+        counter = {}
+        got = uploader._already_prepared_local_media(db, items, counter)
+        assert counter["done"] == len(items), "every video counted, so the job can show how far the check is"
     finally:
         db.close()
     assert [Path(v["path"]).name for v in got.values()] == ["ok.mp4"]
