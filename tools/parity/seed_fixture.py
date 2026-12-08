@@ -123,6 +123,11 @@ def seed_videos(c):
     c.execute("UPDATE performers SET content_rating='sfw' WHERE id IN (7,8,11,12)")
     c.execute("UPDATE studios SET content_rating='sfw' WHERE id IN (5,6)")
     c.execute("UPDATE tags SET content_rating='sfw' WHERE id IN (7,8)")
+    # Mapping locks and history (GET /api/mapping/locks and /history): video 1 is NSFW, video 2 SFW; one lock is switched off.
+    for vid, field, locked in [(1, "performers", 1), (1, "studio", 0), (2, "tags", 1), (3, "title", 1)]:
+        c.execute("INSERT OR REPLACE INTO metadata_mapping_locks(video_id,field,locked,reason,updated_at) VALUES(?,?,?,?,?)", (vid, field, locked, "manual", iso(1)))
+    for n, (vid, field, old_v, new_v) in enumerate([(1, "performers", "[]", '["Ava"]'), (1, "studio", None, "Studio A"), (2, "tags", "[1]", "[1, 2]")], 1):
+        c.execute("INSERT OR REPLACE INTO metadata_mapping_history(id,video_id,field,old_value,new_value,action,created_at) VALUES(?,?,?,?,?,?,?)", (n, vid, field, old_v, new_v, "set", iso(n)))
 
 
 def vec(rng):

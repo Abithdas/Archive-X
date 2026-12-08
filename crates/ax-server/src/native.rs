@@ -62,6 +62,9 @@ pub const ROUTES: &[&str] = &[
     "settings_metadata",
     "settings_folder_preference",
     "settings_weblogin",
+    "video_lookup",
+    "mapping_locks",
+    "mapping_history",
 ];
 
 /// A request that belongs to an enabled native route.
@@ -250,6 +253,15 @@ impl Native {
                 }
             }
         }
+        if let Some(id) = path.strip_prefix("/api/mapping/history/") {
+            // FastAPI's `int` takes more spellings; only a plain integer is answered here
+            let digits = id.strip_prefix('-').unwrap_or(id);
+            if digits.is_empty() || digits.len() > 18 || !digits.bytes().all(|b| b.is_ascii_digit()) {
+                return None;
+            }
+            let id = id.parse::<i64>().ok()?;
+            return self.enabled.get("mapping_history").map(|n| Match { name: n, id: Some(id), pair: None, kind: None, needs_body: false, mutating: false });
+        }
         let (name, id) = match path {
             "/api/photos/channels" => ("photos_channels", None),
             "/api/performers" => ("performers_list", None),
@@ -268,6 +280,8 @@ impl Native {
             "/api/settings/metadata" => ("settings_metadata", None),
             "/api/settings/folder-preference" => ("settings_folder_preference", None),
             "/api/settings/weblogin" => ("settings_weblogin", None),
+            "/api/videos/lookup" => ("video_lookup", None),
+            "/api/mapping/locks" => ("mapping_locks", None),
             _ => {
                 let rest = path.strip_prefix("/api/")?;
                 let (kind, tail) = rest.split_once('/')?;
@@ -398,6 +412,21 @@ impl Native {
             }
             "ai_investigations" => {
                 let resp = self.ai_investigations(headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "video_lookup" => {
+                let resp = self.video_lookup(query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "mapping_locks" => {
+                let resp = self.mapping_locks(query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "mapping_history" => {
+                let resp = self.mapping_history(m.id?, headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }

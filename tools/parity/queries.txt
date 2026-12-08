@@ -153,3 +153,20 @@
 /api/search?q=file_1
 /api/search?q=%20%20Mia%20%20
 /api/search?q=one%20two%20three%20four%20five%20six%20seven%20eight%20nine
+# Small library reads (crates/ax-server/src/native_mapping.rs): video 1 (-1002/1001) is NSFW, video 2 (-1003/1002) SFW.
+/api/videos/lookup?channel_id=-1002&message_id=1001
+/api/videos/lookup?channel_id=-1003&message_id=1002
+/api/videos/lookup?channel_id=%20-1003%20&message_id=1002
+/api/videos/lookup?channel_id=-1003&message_id=999999
+/api/videos/lookup
+/api/videos/lookup?message_id=abc
+/api/videos/lookup?message_id=%2B1002&channel_id=-1003
+/api/mapping/locks?media_ids=1,2,3,x,-4
+/api/mapping/locks?media_ids=
+/api/mapping/locks
+/api/mapping/history/1
+/api/mapping/history/2
+/api/mapping/history/999
+/api/mapping/history/abc
+/api/settings/folder-preference?key=transfer_source
+/api/settings/folder-preference?key=other

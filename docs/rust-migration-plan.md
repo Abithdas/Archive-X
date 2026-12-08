@@ -290,7 +290,7 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
    - provider keys from the vault;
    - `/internal/provider-keys` and `/internal/content-mode` are then no longer needed.
 5. **Auth:** Rust issues the desktop session cookie as well as checking it; `content_guard` and content mode are fully in Rust.
-6. **Remaining read routes** with no engine behind them: the rest of `routes_library`, `routes_entities`, `routes_entity_pages`, `routes_tags_logs`, `routes_experience`, and the read parts of `routes_system`.
+6. **Remaining read routes** with no engine behind them: the rest of `routes_library`, `routes_entities`, `routes_entity_pages`, `routes_tags_logs`, `routes_experience`, and the read parts of `routes_system`. Batch 1 done (video lookup, mapping locks and history; see the log).
 7. ~~**Hot-query plan test:** every query Rust runs on `media`, `telegram_document_*` and `jobs` gets an `EXPLAIN QUERY PLAN` check that it uses an index (lesson 7b).~~ Done (`crates/ax-db/tests/hot_query_plans.rs`). It found two jobs reads with no index, and Python's schema gained both indexes (see the log).
 
 ### Phase 3: jobs and supervision (3–4 weeks)
