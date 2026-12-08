@@ -2,94 +2,25 @@
 //! writes in the source and compares them with the list, both ways, and checks that the running app (`ax-server`) does not call the write functions of the
 //! libraries that are ported but not yet in charge of their tables.
 
+mod common;
+
+use common::{rust_files, string_literals_joined, workspace};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 /// Functions of the "not in the app" libraries that only read (or only compute), so `ax-server` may call them.
-const READ_ONLY: [&str; 6] = [
+const READ_ONLY: [&str; 9] = [
     "ax_db::jobs::iso_from_unix",
+    "ax_db::settings::get_read_only",
+    "ax_db::settings::py_str",
+    "ax_db::settings::Stores",
     "ax_ai::persistence::get_investigation",
     "ax_ai::persistence::list_investigations",
     "ax_ai::persistence::list_chat_messages",
     "ax_ai::persistence::list_observations",
     "ax_ai::persistence::list_evidence_history",
 ];
-
-fn workspace() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../..").canonicalize().unwrap()
-}
-
-fn rust_files(dir: &Path, out: &mut Vec<PathBuf>) {
-    let Ok(entries) = fs::read_dir(dir) else { return };
-    for entry in entries.flatten() {
-        let path = entry.path();
-        if path.is_dir() {
-            rust_files(&path, out);
-        } else if path.extension().is_some_and(|e| e == "rs") {
-            out.push(path);
-        }
-    }
-}
-
-/// The text of every string literal in `source` (normal and raw), up to the first `#[cfg(test)]`: test modules write fixtures, the app does not run them.
-fn string_literals(source: &str) -> String {
-    let source = source.split("#[cfg(test)]").next().unwrap_or("");
-    let b: Vec<char> = source.chars().collect();
-    let mut out = String::new();
-    let mut i = 0;
-    while i < b.len() {
-        let c = b[i];
-        if c == '/' && b.get(i + 1) == Some(&'/') {
-            while i < b.len() && b[i] != '\n' {
-                i += 1;
-            }
-        } else if c == '\'' {
-            // a char literal such as '"' or '\"'; a lifetime has no closing quote nearby
-            if b.get(i + 2) == Some(&'\'') {
-                i += 3;
-            } else if b.get(i + 1) == Some(&'\\') && b.get(i + 3) == Some(&'\'') {
-                i += 4;
-            } else {
-                i += 1;
-            }
-        } else if c == 'r' && (b.get(i + 1) == Some(&'"') || b.get(i + 1) == Some(&'#')) && (i == 0 || !(b[i - 1].is_alphanumeric() || b[i - 1] == '_')) {
-            let mut j = i + 1;
-            let mut hashes = 0;
-            while b.get(j) == Some(&'#') {
-                hashes += 1;
-                j += 1;
-            }
-            if b.get(j) != Some(&'"') {
-                i += 1;
-                continue;
-            }
-            j += 1;
-            let close: String = std::iter::once('"').chain(std::iter::repeat_n('#', hashes)).collect();
-            let rest: String = b[j..].iter().collect();
-            let end = rest.find(&close).unwrap_or(rest.len());
-            out.push_str(&rest[..end]);
-            out.push(' ');
-            i = j + rest[..end].chars().count() + close.chars().count();
-        } else if c == '"' {
-            i += 1;
-            while i < b.len() && b[i] != '"' {
-                if b[i] == '\\' {
-                    i += 1;
-                }
-                if i < b.len() {
-                    out.push(b[i]);
-                }
-                i += 1;
-            }
-            out.push(' ');
-            i += 1;
-        } else {
-            i += 1;
-        }
-    }
-    out
-}
 
 /// The tables written by the SQL in `text`: `INSERT [OR x] INTO t`, `REPLACE INTO t`, `DELETE FROM t`, `UPDATE t SET`.
 fn written_tables(text: &str) -> BTreeSet<String> {
@@ -147,7 +78,7 @@ fn found_writes(root: &Path) -> BTreeMap<String, BTreeSet<String>> {
     let mut found: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
     for file in files {
         let rel = file.strip_prefix(root).unwrap().to_string_lossy().replace('\\', "/");
-        for table in written_tables(&string_literals(&fs::read_to_string(&file).unwrap())) {
+        for table in written_tables(&string_literals_joined(&fs::read_to_string(&file).unwrap())) {
             found.entry(table).or_default().insert(rel.clone());
         }
     }
@@ -167,7 +98,7 @@ fn the_scanner_sees_the_statement_shapes_the_code_uses() {
         #[cfg(test)]
         mod tests { const T: &str = "INSERT INTO fixture VALUES(1)"; }
     "##;
-    let got: Vec<String> = written_tables(&string_literals(src)).into_iter().collect();
+    let got: Vec<String> = written_tables(&string_literals_joined(src)).into_iter().collect();
     assert_eq!(got, ["five", "four", "one", "three", "two"]);
 }
 

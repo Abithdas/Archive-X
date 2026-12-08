@@ -486,7 +486,14 @@ def register_system_routes(
         return JSONResponse({"stashdb": str(db.setting("stashdb_api_key") or ""), "tpdb": str(db.setting("tpdb_api_token") or ""),
                              "data_dir": str(config.DATABASE_DIR), "db_path": str(config.DB_PATH),
                              "playback_asset_dir": str(config.PLAYBACK_ASSET_DIR),
-                             "user_data_dir": str(config.USER_DATA_DIR), "cache_dir": str(config.CACHE_DIR)}, headers={"Cache-Control": "no-store"})
+                             "user_data_dir": str(config.USER_DATA_DIR), "cache_dir": str(config.CACHE_DIR),
+                             # Where the sealed settings live, so the Rust front door can read them (ax_db::settings).
+                             "vault": {"key_dir": str(Path(config.DATA_LOCATION_FILE).parent),
+                                       "secrets_path": str(config.SECRETS_PATH),
+                                       "metadata_keys_path": str(config.METADATA_KEYS_PATH),
+                                       "encrypted_user_files": [str(config.SECRETS_PATH), str(config.METADATA_KEYS_PATH),
+                                                                str(config.MEDIA_MANAGER_CONFIG_PATH)]}},
+                            headers={"Cache-Control": "no-store"})
 
     @router.get("/api/app/ping")
     async def app_ping(request: Request):

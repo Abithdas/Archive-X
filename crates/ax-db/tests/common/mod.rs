@@ -3,6 +3,8 @@
 
 use ax_db::rusqlite::{types::ValueRef, Connection};
 use serde_json::{Map, Value};
+use std::fs;
+use std::path::{Path, PathBuf};
 
 pub fn schema() -> Value {
     serde_json::from_str(include_str!("../../schema/schema.json")).unwrap()
@@ -78,4 +80,104 @@ pub fn rows(c: &Connection, table: &str) -> Vec<Map<String, Value>> {
     .unwrap()
     .map(|r| r.unwrap())
     .collect()
+}
+
+pub fn workspace() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../..").canonicalize().unwrap()
+}
+
+pub fn rust_files(dir: &Path, out: &mut Vec<PathBuf>) {
+    let Ok(entries) = fs::read_dir(dir) else { return };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        if path.is_dir() {
+            rust_files(&path, out);
+        } else if path.extension().is_some_and(|e| e == "rs") {
+            out.push(path);
+        }
+    }
+}
+
+/// Every string literal in `source` (normal and raw, escapes dropped), up to the first `#[cfg(test)]`: test modules write fixtures, the app does
+/// not run them.
+pub fn string_literals(source: &str) -> Vec<String> {
+    let source = source.split("#[cfg(test)]").next().unwrap_or("");
+    let b: Vec<char> = source.chars().collect();
+    let mut out = Vec::new();
+    let mut i = 0;
+    while i < b.len() {
+        let c = b[i];
+        if c == '/' && b.get(i + 1) == Some(&'/') {
+            while i < b.len() && b[i] != '\n' {
+                i += 1;
+            }
+        } else if c == '\'' {
+            // a char literal such as '"' or '\"'; a lifetime has no closing quote nearby
+            if b.get(i + 2) == Some(&'\'') {
+                i += 3;
+            } else if b.get(i + 1) == Some(&'\\') && b.get(i + 3) == Some(&'\'') {
+                i += 4;
+            } else {
+                i += 1;
+            }
+        } else if c == 'r' && (b.get(i + 1) == Some(&'"') || b.get(i + 1) == Some(&'#')) && (i == 0 || !(b[i - 1].is_alphanumeric() || b[i - 1] == '_')) {
+            let mut j = i + 1;
+            let mut hashes = 0;
+            while b.get(j) == Some(&'#') {
+                hashes += 1;
+                j += 1;
+            }
+            if b.get(j) != Some(&'"') {
+                i += 1;
+                continue;
+            }
+            j += 1;
+            let close: String = std::iter::once('"').chain(std::iter::repeat_n('#', hashes)).collect();
+            let rest: String = b[j..].iter().collect();
+            let end = rest.find(&close).unwrap_or(rest.len());
+            out.push(rest[..end].to_string());
+            i = j + rest[..end].chars().count() + close.chars().count();
+        } else if c == '"' {
+            i += 1;
+            let mut text = String::new();
+            while i < b.len() && b[i] != '"' {
+                if b[i] == '\\' {
+                    i += 1;
+                    match b.get(i) {
+                        // a backslash at the end of a line continues the literal without the newline and the next line's indent
+                        Some('\n') => {
+                            i += 1;
+                            while i < b.len() && b[i].is_whitespace() {
+                                i += 1;
+                            }
+                        }
+                        Some(&e) => {
+                            text.push(match e {
+                                'n' => '\n',
+                                't' => '\t',
+                                'r' => '\r',
+                                '0' => '\0',
+                                other => other,
+                            });
+                            i += 1;
+                        }
+                        None => {}
+                    }
+                    continue;
+                }
+                text.push(b[i]);
+                i += 1;
+            }
+            out.push(text);
+            i += 1;
+        } else {
+            i += 1;
+        }
+    }
+    out
+}
+
+/// The literals of `source` as one text, separated by spaces.
+pub fn string_literals_joined(source: &str) -> String {
+    string_literals(source).join(" ")
 }

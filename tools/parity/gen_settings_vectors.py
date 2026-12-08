@@ -138,6 +138,15 @@ SCENARIOS = {
             {"op": "get", "key": "tmdb_api_key", "default": "d"},
         ],
     },
+    "secrets file not encrypted yet": {
+        "setup": {"secrets_plain": "{\"telegram_api_hash\": \"plain\", \"web_username\": \"\"}", "rows": {"web_username": "\"old\""}},
+        "ops": [
+            {"op": "get", "key": "theme", "default": "d"},
+            {"op": "get", "key": "telegram_api_hash"},
+            {"op": "get", "key": "web_username"},
+            {"op": "get", "key": "telegram_api_hash"},
+        ],
+    },
     "no provider-keys file": {
         "setup": {"rows": {"anthropic_api_key": "\"gone\""}},
         "ops": [
@@ -184,6 +193,8 @@ def run(setup, ops, tmp: Path):
     db.conn.commit()
     if setup.get("secrets"):
         ef.write_json(config.SECRETS_PATH, setup["secrets"], "archive-x-credentials-v1")
+    if "secrets_plain" in setup:
+        config.SECRETS_PATH.write_text(setup["secrets_plain"], encoding="utf-8")
     if "provider_keys" in setup:
         ef.write_json(config.METADATA_KEYS_PATH, setup["provider_keys"], "archive-x-provider-keys-v1")
     if "provider_keys_plain" in setup:

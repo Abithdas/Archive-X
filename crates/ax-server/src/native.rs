@@ -58,6 +58,10 @@ pub const ROUTES: &[&str] = &[
     "cached_stream",
     "ai_history",
     "ai_investigations",
+    "settings_scan_schedule",
+    "settings_metadata",
+    "settings_folder_preference",
+    "settings_weblogin",
 ];
 
 /// A request that belongs to an enabled native route.
@@ -92,6 +96,8 @@ pub struct Native {
     pub(crate) asset_dir: Mutex<Option<std::path::PathBuf>>,
     /// The user-data and cache folders (config.USER_DATA_DIR, config.CACHE_DIR), asked of the backend once.
     pub(crate) photo_roots: Mutex<Option<(std::path::PathBuf, std::path::PathBuf)>>,
+    /// Where the sealed settings live (native_settings.rs), asked of the backend once.
+    pub(crate) settings_stores: Mutex<Option<Arc<ax_db::settings::Stores>>>,
 }
 
 impl Native {
@@ -124,6 +130,7 @@ impl Native {
             touch_interval,
             asset_dir: Mutex::new(None),
             photo_roots: Mutex::new(None),
+            settings_stores: Mutex::new(None),
         }))
     }
 
@@ -257,6 +264,10 @@ impl Native {
             "/api/photos" => ("photos_list", None),
             "/api/ai/history" => ("ai_history", None),
             "/api/ai/investigations" => ("ai_investigations", None),
+            "/api/settings/scan-schedule" => ("settings_scan_schedule", None),
+            "/api/settings/metadata" => ("settings_metadata", None),
+            "/api/settings/folder-preference" => ("settings_folder_preference", None),
+            "/api/settings/weblogin" => ("settings_weblogin", None),
             _ => {
                 let rest = path.strip_prefix("/api/")?;
                 let (kind, tail) = rest.split_once('/')?;
@@ -387,6 +398,12 @@ impl Native {
             }
             "ai_investigations" => {
                 let resp = self.ai_investigations(headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "settings_scan_schedule" | "settings_metadata" | "settings_folder_preference" | "settings_weblogin" => {
+                let page = crate::native_settings::Page::from_route(route)?;
+                let resp = self.settings_page(page, query, headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }

@@ -85,6 +85,57 @@ pub fn get(conn: &Connection, stores: &Stores, key: &str, default: Value) -> R<V
     Ok(value)
 }
 
+/// `Database.setting(key, default)` for a reader that must not write: the value, or `None` when Python's own read would change something
+/// (move an old secret row to the secrets file, run the provider-keys move, seal a secrets file that is still clear text). The caller
+/// then lets Python answer. Nothing here writes, not even the vault's key file.
+pub fn get_read_only(conn: &Connection, stores: &Stores, key: &str, default: Value) -> R<Option<Value>> {
+    let Some(value) = setting_one_read_only(conn, stores, key, default.clone())? else { return Ok(None) };
+    if key == "tpdb_api_token" && (empty(&value) || py_eq(&value, &default)) {
+        let Some(legacy) = setting_one_read_only(conn, stores, "tpdb_token", Value::Null)? else { return Ok(None) };
+        if !empty(&legacy) {
+            return Ok(Some(legacy));
+        }
+    }
+    Ok(Some(value))
+}
+
+/// The secrets file's object without rewriting it; `None` when it is still clear text (Python seals it on its first read).
+fn secrets_read_only(stores: &Stores) -> R<Option<Map<String, Value>>> {
+    let path = &stores.secrets.path;
+    let Ok(raw) = std::fs::read(path) else {
+        return Ok(if path.exists() { None } else { Some(Map::new()) });
+    };
+    if !raw.starts_with(ax_core::vault::MAGIC) {
+        return Ok(None);
+    }
+    let clear = stores.secrets.vault.unseal(&raw, ax_config::secrets::PURPOSE)?;
+    match serde_json::from_slice::<Value>(&clear) {
+        Ok(Value::Object(map)) => Ok(Some(map)),
+        _ => Err(VaultError("Protected JSON data is invalid; no data was overwritten.".into()).into()),
+    }
+}
+
+fn setting_one_read_only(conn: &Connection, stores: &Stores, key: &str, default: Value) -> R<Option<Value>> {
+    if is_secret_key(key) {
+        let Some(secrets) = secrets_read_only(stores)? else { return Ok(None) };
+        let secret = secrets.get(key).cloned().unwrap_or(Value::Null);
+        if !empty(&secret) {
+            return Ok(Some(secret));
+        }
+        if let Some(text) = row(conn, key)? {
+            if !empty(&loads_or_text(text)) {
+                return Ok(None); // Python moves this row to the secrets file
+            }
+        }
+        return Ok(Some(default));
+    }
+    match row(conn, key)? {
+        Some(text) => Ok(Some(loads_or_text(text))),
+        None if PERSISTENT_METADATA_KEYS.contains(&key) => Ok(None), // Python runs the provider-keys move first
+        None => Ok(Some(default)),
+    }
+}
+
 /// `Database.set_setting(key, value)`.
 pub fn set(conn: &Connection, stores: &Stores, key: &str, value: &Value) -> R<()> {
     if is_secret_key(key) {
@@ -170,7 +221,7 @@ fn load_persistent_metadata_keys(conn: &Connection, stores: &Stores) -> R<()> {
 }
 
 /// Python's `str(value)` for a value read from JSON.
-fn py_str(v: &Value) -> String {
+pub fn py_str(v: &Value) -> String {
     match v {
         Value::String(s) => s.clone(),
         other => py_repr(other),

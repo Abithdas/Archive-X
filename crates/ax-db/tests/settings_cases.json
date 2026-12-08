@@ -1927,6 +1927,103 @@
    }
   ]
  },
+ "secrets file not encrypted yet": {
+  "setup": {
+   "secrets_plain": "{\"telegram_api_hash\": \"plain\", \"web_username\": \"\"}",
+   "rows": {
+    "web_username": "\"old\""
+   }
+  },
+  "baseline": [
+   "ax_library_ready_v1",
+   "search_index_version",
+   "telegram_registry_stale_rows_removed_v1",
+   "v18.25_ambiguous_title_repair_done"
+  ],
+  "steps": [
+   {
+    "op": {
+     "op": "get",
+     "key": "theme",
+     "default": "d"
+    },
+    "result": "d",
+    "error": null,
+    "state": {
+     "rows": {
+      "web_username": "\"old\""
+     },
+     "secrets": {
+      "sealed": false,
+      "value": {
+       "telegram_api_hash": "plain",
+       "web_username": ""
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "telegram_api_hash"
+    },
+    "result": "plain",
+    "error": null,
+    "state": {
+     "rows": {
+      "web_username": "\"old\""
+     },
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "telegram_api_hash": "plain",
+       "web_username": ""
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "web_username"
+    },
+    "result": "old",
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "telegram_api_hash": "plain",
+       "web_username": "old"
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "telegram_api_hash"
+    },
+    "result": "plain",
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "telegram_api_hash": "plain",
+       "web_username": "old"
+      }
+     },
+     "provider_keys": null
+    }
+   }
+  ]
+ },
  "no provider-keys file": {
   "setup": {
    "rows": {

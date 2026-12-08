@@ -4,7 +4,7 @@
 use ax_config::secrets::{SecretsStore, PURPOSE};
 use ax_core::vault::{Vault, MAGIC};
 use ax_db::rusqlite::Connection;
-use ax_db::settings::{get, set, Stores, PROVIDER_KEYS_PURPOSE};
+use ax_db::settings::{get, get_read_only, set, Stores, PROVIDER_KEYS_PURPOSE};
 use serde_json::{json, Map, Value};
 use std::fs;
 use std::path::Path;
@@ -39,7 +39,7 @@ fn state(c: &Connection, stores: &Stores, baseline: &[String], setup_rows: &Map<
 #[test]
 fn every_recorded_get_and_set_gives_the_same_answer_rows_and_files() {
     let cases: Map<String, Value> = serde_json::from_str(include_str!("settings_cases.json")).unwrap();
-    assert!(cases.len() >= 9);
+    assert!(cases.len() >= 10);
     for (name, case) in &cases {
         let dir = tempfile::tempdir().unwrap();
         let auth = dir.path().join("auth");
@@ -59,6 +59,9 @@ fn every_recorded_get_and_set_gives_the_same_answer_rows_and_files() {
         if let Some(s) = setup.get("secrets").and_then(Value::as_object) {
             vault.write_json(&stores.secrets.path, s, PURPOSE).unwrap();
         }
+        if let Some(t) = setup.get("secrets_plain").and_then(Value::as_str) {
+            fs::write(&stores.secrets.path, t).unwrap();
+        }
         if let Some(p) = setup.get("provider_keys").and_then(Value::as_object) {
             vault.write_json(&stores.provider_keys, p, PROVIDER_KEYS_PURPOSE).unwrap();
         }
@@ -68,6 +71,28 @@ fn every_recorded_get_and_set_gives_the_same_answer_rows_and_files() {
         for (i, step) in case["steps"].as_array().unwrap().iter().enumerate() {
             let op = &step["op"];
             let key = op["key"].as_str().unwrap();
+            if op["op"] == "get" {
+                // The read-only reader answers exactly when Python's read changed nothing, and then with Python's answer.
+                let before = state(&c, &stores, &baseline, &setup_rows);
+                let ro = get_read_only(&c, &stores, key, op.get("default").cloned().unwrap_or(Value::Null));
+                assert_eq!(state(&c, &stores, &baseline, &setup_rows), before, "{name} step {i} {op}: the read-only reader wrote something");
+                let python_wrote = before != step["state"];
+                match ro {
+                    Ok(Some(v)) => {
+                        assert!(!python_wrote, "{name} step {i} {op}: answered although Python's read changed something");
+                        assert_eq!(v, step["result"], "{name} step {i} {op}: read-only answer");
+                    }
+                    Ok(None) => {
+                        // Python's provider-keys move runs on every read of a provider key that has no row, even when it finds nothing to move
+                        // (it rewrites the emptied file): that read writes, though nothing visible changes.
+                        let migration_runs = !ax_config::secrets::is_secret_key(key)
+                            && ax_db::settings::PERSISTENT_METADATA_KEYS.contains(&key)
+                            && !before["rows"].as_object().unwrap().contains_key(key);
+                        assert!(python_wrote || migration_runs, "{name} step {i} {op}: handed to Python although its read changed nothing");
+                    }
+                    Err(e) => assert_eq!(Value::String(e.to_string()), step["error"], "{name} step {i} {op}: read-only error"),
+                }
+            }
             let outcome = match op["op"].as_str().unwrap() {
                 "get" => get(&c, &stores, key, op.get("default").cloned().unwrap_or(Value::Null)),
                 _ => set(&c, &stores, key, &op["value"]).map(|()| Value::Null),
