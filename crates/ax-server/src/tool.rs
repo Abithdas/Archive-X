@@ -49,6 +49,7 @@ fn failure(msg: &str, kind: &str) -> Value {
 pub fn run(name: &str, request: &Value) -> Value {
     match name {
         "backup" => backup(request),
+        "layout" => layout(request),
         other => failure(&format!("unknown tool: {other}"), "internal"),
     }
 }
@@ -117,5 +118,26 @@ fn backup(r: &Value) -> Value {
         Ok(_) if vault_failed.get() => failure("the protected-storage key could not be used", "vault"),
         Ok(v) => json!({"ok": true, "result": v}),
         Err(e) => failure(&e.0, if vault_failed.get() { "vault" } else { "value" }),
+    }
+}
+
+/// `layout`: the data folder and every path `config.py` derives from it, as the Rust start-up would choose them. Read-only: no folder is
+/// made and no queued move or staged restore is applied. Python compares the answer with its own `config` values once it has started.
+fn layout(r: &Value) -> Value {
+    let env = match ax_config::Env::from_process(path(r, "app_dir")) {
+        Ok(e) => e,
+        Err(e) => return failure(&format!("cannot read the working folder: {e}"), "internal"),
+    };
+    match ax_config::location::choose(&env) {
+        Ok(chosen) => {
+            let folder = ax_config::DataFolder::new(chosen.user_data_dir.clone());
+            json!({"ok": true, "result": {
+                "user_data_dir": chosen.user_data_dir.display().to_string(),
+                "from_environment": chosen.from_environment,
+                "pending": chosen.pending,
+                "paths": folder.named_paths(&env),
+            }})
+        }
+        Err(e) => failure(&e.to_string(), "value"),
     }
 }

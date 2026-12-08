@@ -200,6 +200,11 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
         # missing frames. Keep it off the ASGI event loop so normal requests stay
         # available while a larger library is backfilled.
         legacy_repairs = asyncio.create_task(asyncio.to_thread(db.run_legacy_repairs), name="legacy-data-repairs")   # repairs of older data: beside the start, not in it
+        # The Rust start-up (ax-config) works out the data folder too; its answer is only compared and logged (rust-migration-plan Phase 1).
+        from .core import rust_shadow as _rust_shadow
+        from .core.diagnostics import record_event as _record_event
+        from . import config as _layout_config
+        rust_layout_check = asyncio.create_task(asyncio.to_thread(_rust_shadow.compare_layout, _layout_config, _record_event), name="rust-layout-check")
         from .engines.preview_prefetch import backfill_existing_local_preview_assets_sync
         local_preview_backfill = asyncio.create_task(
             asyncio.to_thread(backfill_existing_local_preview_assets_sync, db),
@@ -627,7 +632,7 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
 
         async def _wait_workers():
             # The start-up repair workers see the stop flag and end at their next item; a worker in the middle of a long item must not hold the exit.
-            await asyncio.wait_for(asyncio.gather(local_preview_backfill, legacy_index_cleanup, legacy_repairs, return_exceptions=True), timeout=2)
+            await asyncio.wait_for(asyncio.gather(local_preview_backfill, legacy_index_cleanup, legacy_repairs, rust_layout_check, return_exceptions=True), timeout=2)
 
         _parts = [("Page enricher", _stop_page_enricher), ("Playback engine", _stop_engine), ("Local AI", _stop_ai), ("Collection", _stop_collection),
                   ("Streaming server", _stop_streaming), ("Telegram", _stop_telegram), ("HTTP sessions", _stop_http), ("Start-up workers", _wait_workers)]

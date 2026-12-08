@@ -130,6 +130,8 @@ jobs:
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt
       - run: python tools/parity/check_backup_tool.py target/release/ax-server.exe --local-key
+      # The Rust start-up must choose the same data folder and paths as Python on Windows
+      - run: python -m pytest tools/tests/test_rust_layout_shadow.py -q -p no:cacheprovider
 
   python-lint:
     runs-on: ubuntu-latest
