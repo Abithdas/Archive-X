@@ -95,7 +95,7 @@ mod tests {
 
     #[test]
     fn bitrate_matches_python() {
-        // values produced by the Python original (see docs/rust-migration-plan.md, progress log)
+        // values produced by the Python original (see docs/rust-migration-log.md)
         assert_eq!(target_video_bitrate(600.0, 2_000_000_000, 128, 0.94), 24_938_666);
         assert_eq!(target_video_bitrate(0.0, 2_000_000_000, 128, 0.94), 15_039_872_000);
         assert_eq!(target_video_bitrate(36000.0, 1_000, 128, 0.94), 250_000);

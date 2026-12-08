@@ -1,211 +1,463 @@
 # Archive X: plan to move the Python backend to Rust
 
-Status: draft for review. Written 2026-11-20. Nothing here has been run yet; Phase 0 is where the numbers below get verified.
+Revised 2026-12-08 (first written 2026-11-20). The log of units already ported is in [`rust-migration-log.md`](rust-migration-log.md). The inventory in section 2 was measured on the code at `79b089b` (release 30.12.35).
 
-Goal: replace `telegram_archive/` (about 109k lines of Python, 218 files) with Rust, so the app is Tauri shell + Rust backend + web app + C++ player, with no Python runtime in the installer. The Rust front door (`crates/ax-server`) and `ax-db` already exist and already answer a growing list of routes, so this is a continuation of the existing strangler migration, with [rust-anything](https://github.com/erkamyaman/rust-anything) added as the proof layer.
+**Goal:** remove `telegram_archive/` and ship the app as four parts: the Tauri shell, one Rust backend binary (`ax-server`), the web app, and the libmpv player. The installer contains no Python runtime. Nothing the user has today may stop working: their library, favourites, resume points, settings, credentials, backups, transfers and the SFW/NSFW separation.
 
-## 1. What rust-anything does and does not do for us
+**How:** keep the strangler approach already in use. The Rust front door sits in front of Python and answers more routes over time. Every route group and every engine moves only after it gives the same answers as Python on recorded cases. Python is removed in one final release, as decided earlier: there is no half-migrated public release.
 
-It records what the original does from the outside, then replays that recording against a rewrite and fails on any difference.
+---
 
-| Need | Tool support | Notes for Archive X |
+## 1. Ground rules (the "everything keeps working" contract)
+
+1. **One switch per unit.** Each route group and each engine has a name in `ax-server`'s native-route list (today `--native-routes`, `crates/ax-server/src/native.rs::ROUTES`). Turning the name off sends the request back to Python. Every Rust route keeps this until Phase 7.
+2. **No move without comparison.** A unit is switched on by default only when:
+   - the parity harness (`tools/parity/run_parity.py`) gives identical answers in both SFW and NSFW mode;
+   - the write replay (`writes.json`) changes the same rows;
+   - `test_sfw_leaks` passes;
+   - `cargo fmt`, `clippy -D warnings` and `cargo test` pass.
+3. **Python tests stay green until the end.** All 1,319 tests keep running in CI until Phase 7. A Python test is deleted only together with the Python code it covers, and only after a Rust test covers the same behaviour.
+4. **Same data folder, same file formats:**
+   - the SQLite schema is unchanged, and the Rust side adds no tables Python cannot read;
+   - the encrypted credentials vault and the `AXBK1` backups are already compatible both ways (see the log);
+   - the settings JSON is unchanged.
+5. **One owner per table at a time.** While both backends run, each table has exactly one writer: Python or Rust. Ownership moves table by table (section 6.3). This rule prevents both lost updates and lock fights.
+6. **SFW is never mingled with NSFW.** Every Rust read goes through `ax_db`'s filtered views. Every new GET route is added to the leak test in the same commit.
+7. **Lessons from production incidents are built in from the start** (all from 30.12.31–30.12.35):
+   - **one write connection** (an actor task) and a bounded pool of read connections that close with their thread (the read-connection leak);
+   - **no `CAST` on indexed columns** in queries, with a test that runs `EXPLAIN QUERY PLAN` on hot queries (the 43 s oshash join);
+   - **all blocking work in `spawn_blocking` with a heartbeat** and a cancellation token (the remux silence, the stopped transfers);
+   - **shutdown within 5 s** and a clean-exit marker (the slow and unclean exit);
+   - **start-up does nothing heavy** before the window opens (the deferred legacy repairs).
+
+---
+
+## 2. Inventory: everything the Python backend touches
+
+### 2.1 Size
+
+| Package | Files | Lines | Notes |
+|---|---:|---:|---|
+| `engines/` | 53 | 27,389 | Upload, send, thumbnails, previews, faces, metadata channel pipeline, collection |
+| `core/` | 84 | 21,801 | Database (3,487), governor, watchdogs, resource manager, Telegram ranges, diagnostics |
+| `web/` | 28 | 20,313 | 448 routes (209 GET, 233 POST, 7 DELETE, 1 WebSocket) |
+| `metadata/` | 26 | 10,665 | Providers (3,362), matching, parser, Stremio runtime |
+| `media_manager/` | 9 | 10,267 | Vertical mover (3,202), router, thumbnail engine, organiser |
+| `playback/` | 15 | 8,425 | `stream_server.py` (5,593), captions, tracks, VLC launcher |
+| `operations/` | 5 | 7,265 | Automation (4,314), torrent engine, RSS, qBittorrent |
+| `ai/` | 11 | 3,079 | Assistant, local model runtime, safety, knowledge |
+| `jobs/` | 8 | 3,091 | Manager (1,744), orchestrator, context, recovery |
+| `telegram/` | 6 | 1,995 | Telethon service, governed client, encrypted session |
+| top level | 4 | ~1,700 | `app.py` (wiring and lifespan), `main.py`, `config.py` |
+| **Total** | **251** | **115,977** | |
+
+Rust today is 26,791 lines in 11 crates.
+
+### 2.2 How the processes connect
+
+```
+Tauri shell (apps/desktop/src-tauri)
+  └─ launcher-core ─ spawns ─┬─ archive-x-backend (PyInstaller, packaging/backend)   ← removed in Phase 7
+                             │     prints "ARCHIVE_X_READY {json}", stops on POST /desktop/shutdown
+                             └─ ax-server (front door) ── proxies unknown routes ──► Python
+                                   │  asks Python: /internal/provider-keys, /internal/content-mode
+                                   │  shares ARCHIVE_X_PROXY_KEY and ARCHIVE_X_LAUNCH_SECRET
+                                   ├─ serves apps/web/dist
+                                   └─ /stream, /stream-cached, /stream-compat ◄── libmpv player (axplayer)
+Web app (apps/web) ── 294 of the 448 routes by text search, plus /ws (live events)
+```
+
+Every link in this chart has to keep working at each phase:
+
+| Link | Where | What changes in the migration |
 |---|---|---|
-| HTTP API parity | `app record --http`, `app replay`, `app front-door` (axum proxy), `app wire --route`, `app lift` | Best fit. Our backend is an HTTP server and we already have an axum front door. |
-| Side effects (webhooks, mail, DB rows) | `--effects http,smtp`, `--db-reset`, `--db-dump` | The DB dump covers our SQLite state. Telegram traffic is MTProto, not HTTP, so it needs our own sink (see 4.1). |
-| Per-function ports | `bridge`, `record`, `diff`, `gate` (pyo3 bridge) | Use only for pure leaf modules (parsers, retry policy, path safety). Not for the stateful engines. |
-| Dependency mapping | `analyze . --whole-app` | Gives the port order, units that must move together, and crates with no equivalent. |
-| Cross-session work | `rust/MAP.md`, `HANDOFF.md`, `DECISIONS.md` | Fits a migration this size done over many sessions. |
-| **Not covered** | Anything the recording does not exercise | It states this itself ("What it can't catch"). Telegram, playback seeking, jobs and the AI assistant need our own recorded scenarios. |
+| Ready line and port | `launcher-core/src/lib.rs` `parse_ready_line` | `ax-server` prints the same line when it runs alone (Phase 7) |
+| Graceful stop | `POST /desktop/shutdown`, 12 s grace, Windows job object | Same route in Rust; jobs checkpoint and the clean-exit marker is written |
+| Desktop session handshake | `core/desktop_mode.py`, `core/auth.py`, `session_cookie.py`, `ax-server/src/auth.rs` | Rust already checks the cookie; it must also issue it |
+| Internal questions | `/internal/provider-keys` (12 uses), `/internal/content-mode` (3) | Disappear when settings and content mode move (Phase 2) |
+| WebSocket `/ws` | `main.py`, `http_middleware.py`, `route_usage.py`, `desktop_mode.py`, `routes_settings.py` | An event bus in Rust (`tokio::sync::broadcast`) that both Rust engines and the proxied Python can publish to (section 6.4) |
+| Player streams | `/stream/{channel}/{message}`: local and cached in Rust, Telegram-backed in Python | Telegram-backed streams move with `ax-playback` (Phase 5) |
+| Packaging | `packaging/backend/*.spec`, `build.ps1`, `fetch-ffmpeg.sh`, `desktop.yml` | PyInstaller step removed; ffmpeg bundling kept |
+| CI | `ci.yml`: `backend-tests`, `backend-desktop-mode`, `python-lint`, `parity`, `front-door`, `front-door-windows`, `launcher` | Python jobs run until Phase 7; parity stays until the last route moves |
 
-Caveat: `app lift` assumes the end state is a single pure-Rust binary built from `rust/app`. We already have a workspace, so we use `front-door`/`wire`/replay as the safety net but keep our own crate layout (decision D1) instead of letting it scaffold `rust/app`.
+### 2.3 External programs the backend starts
 
-## 2. Where we are today
-
-- Rust already: `ax-server` (static files, proxy, streaming, ~15 named native routes in `native.rs`: library/photos/performers/tags lists, favourites, play progress/history, local/cached streams), `ax-db` (read-only SQLite + the tables Rust owns, SFW/NSFW views from `visibility.sql`), `ax-names`, `ax-faces`, `launcher-core`, `native-player`, the Tauri shell.
-- Python still owns: all writes outside Rust's tables, Telegram (Telethon), jobs, every engine, metadata providers, playback segment cache, automation (RSS/qBittorrent), AI assistant, media manager, auth/sessions, backup, diagnostics.
-- Largest Python files (migration risk): `playback/stream_server.py` 5.5k, `operations/automation.py` 4.3k, `metadata/providers.py` 3.4k, `core/database.py` 3.3k, `media_manager/mm_vertical_mover.py` 2.7k, `web/routes_library.py` 2.6k, `engines/metadata_channel_pipeline.py` 2.5k, `operations/torrent_engine.py` 2.2k.
-- Gaps found while reading the repo:
-  - `tools/` was deleted in recent commits. `docs/architecture.md` still depends on `tools/gen_visibility_sql.py`, `tools/parity/compare.py` and `tools/tests/test_sfw_leaks.py`. These are the existing parity and SFW-leak safety nets. **Restored in this PR** from `2f1a06f^`.
-  - `docs/plan.md` and `docs/adr/` (ADRs 0002 to 0010) are also deleted but still referenced. Restore or rewrite them; decisions below should be recorded as ADRs again.
-
-## 3. Decisions to settle first (grilling round)
-
-rust-anything's whole-app flow starts by writing each decision as an ADR. Recommended answers are given; these need your confirmation before Phase 1.
-
-| # | Decision | Recommendation |
+| Program | Used by | Rust plan |
 |---|---|---|
-| D1 | Crate layout | Keep the existing workspace. Add crates per domain (`ax-core`, `ax-telegram`, `ax-jobs`, `ax-metadata`, `ax-playback`, `ax-automation`, `ax-ai`) and make `ax-server` the single binary. Use rust-anything only for recording, replay and gating. |
-| D2 | Telegram client | `grammers` (pure Rust MTProto). **Decided: a one-time re-login is acceptable**, so the Telethon session does not have to be imported. Importing it stays a nice-to-have if the spike is cheap (see 4.1). |
-| D3 | Web framework | `axum` on `hyper` (already hyper-based in `ax-server`). |
-| D4 | SQLite | `rusqlite` (already used). Keep the schema and in-place migrations; port `database.py` migrations verbatim. |
-| D5 | Single process | Keep one process with explicit shared state (`Arc` services), not global singletons, so tests no longer depend on module state. |
-| D6 | Video/image work | PyAV and Pillow replaced by `ffmpeg-next` for decode, and the `image` crate for derivatives. Decide whether ffmpeg is bundled or shelled out. |
-| D7 | Local AI | Keep the llama-style runtime as a child process (already is); port only the orchestration, tools and safety rules. |
-| D8 | Cutover | Per-route-group switches (`--native-routes`) stay until a group is 100% in Rust; Python is removed last, behind a single release. |
-| D9 | Data compatibility | Same SQLite file and encrypted credentials format, so upgrading users keep everything. |
+| `ffmpeg` / `ffprobe` (43 call sites) | uploader, thumbnails, previews, media tools, size optimiser, split files, internal media, compat playback, media manager | Keep running them as child processes. Write one `ax-media::ffmpeg` module for supervision, progress, heartbeat and kill-on-cancel. Do not link `ffmpeg-next`: linking adds build pain and gains little. |
+| PyAV (`core/pyav_support.py`) | Probing and frame grabs in process | Replace with `ffprobe -print_format json` and `ffmpeg -frames:v 1` |
+| qBittorrent | `operations/qbittorrent_supervisor.py` | Same supervision over its Web API with `reqwest` |
+| Local AI runtime (llama-style server) | `ai/local_ai_runtime.py` | Already a child process; port only the supervisor and the HTTP client |
+| Node (Stremio streaming server) | `metadata/stremio_runtime.py`, `streaming_server.py` | Keep as a child process; port the supervisor |
+| VLC | `playback/vlc_launcher.py` | Port the launcher (it builds a command line and a signed URL), or drop it if libmpv covers every case |
+| `nvidia-smi`, `winget` | hardware detection, prerequisites | `sysinfo` crate plus the same probes |
 
-## 4. Risks that decide the schedule
+### 2.4 Outside services
 
-### 4.1 Telegram
-- Decided: a one-time re-login on first launch of the Rust build is acceptable, so session import is optional. Phase 0 spike: try importing Telethon's `.session` (SQLite, auth key + DC) into `grammers`; if it is not quick, skip it. Either way the upgrade must show a clear sign-in prompt, keep the library, favourites, resume points and settings, and delete the old Python session file only after the new login works.
-- `TransferGovernor` is the only FloodWait/concurrency gate; the Rust port must keep that invariant (one gate, no engine does its own).
-- Parity cannot be recorded against live Telegram. Build a **fake Telegram sink** (a trait `TelegramApi` with a recorded-fixture implementation) used by both the Python recording harness and the Rust tests.
+- **Telegram MTProto**: Telethon 1.45 plus `cryptg` and `python-socks`. Used by 12 modules (14,466 lines). Covers login with a QR code, upload (up to 4 GB on Premium), ranged download by DC, file references, FloodWait, proxies, edits (covers), moves and deletes.
+- **Metadata providers**: TMDB (API and images), OMDb, TVmaze, Cinemeta, OpenSubtitles (two endpoints), Kitsu, Wikidata, Wikipedia, StashDB, ThePornDB, TheIntroDB, AniSkip, Stremio add-ons.
+- **Model and update downloads**: Hugging Face, GitHub releases, raw.githubusercontent.
+- **Network test**: speed.cloudflare.com.
+- **Streaming-service links**: about 20 sites (Netflix, Prime Video, Disney+ and others), as plain URL templates.
 
-### 4.2 Playback (`stream_server.py`)
-- 512 KiB segments, sparse disk cache, read-ahead following the playhead, priority scheduler that cancels stale reads on seek. Behaviour depends on timing, so byte-for-byte replay is not enough; add scenario tests (sequential read, seek, concurrent seeks, cache hit/miss).
-- `ax-server` already streams local and cached files; the Telegram-backed path is what remains.
+### 2.5 Python libraries and their Rust replacements
 
-### 4.3 SFW/NSFW enforcement
-- The rule lives in SQLite TEMP views plus `content_guard`. Any new Rust read path must use `ax_db` filtered connections. Keep `test_sfw_leaks` running against both backends at every phase, and extend it to every GET route (the docs admit it does not cover all of them).
+| Python | Modules (lines) | Rust | Risk |
+|---|---|---|---|
+| FastAPI, Starlette, uvicorn, websockets | 28 (21.5k) | hyper (already in use) plus a small router; `tokio-tungstenite` for `/ws`. Optionally `axum` on the same hyper. | Low |
+| Telethon | 12 (14.5k) | **Decision D2 (section 4)**: `grammers` or TDLib | **High** |
+| sqlite3 | 9 (8.1k) | `rusqlite` (already in `ax-db`) | Medium (migrations) |
+| aiohttp, requests | 6 (9.1k) | `reqwest` with `rustls` | Low |
+| Pillow | 27 (21.4k) | `image`, `fast_image_resize`, `zune-jpeg`, `webp` | Medium (EXIF rotation, very large images, quality settings) |
+| OpenCV, numpy | 12 (6.9k) | `ndarray` and `imageproc`; `ax-faces` already exists | Medium |
+| onnxruntime, tokenizers | 3 (0.7k) | `ort` and `tokenizers` (the Rust original of the Python package) | Low to medium |
+| faster-whisper | 2 (0.8k) | `whisper-rs` (whisper.cpp), or keep it as an optional sidecar download | Medium |
+| cryptography, argon2-cffi | 2 (0.8k) | `aes-gcm`, `argon2`; already done in `ax-backup` and `ax-core::vault` | Done |
+| qrcode | 1 | `qrcode` crate | Low |
+| psutil | 2 | `sysinfo` | Low |
+| tkinter (folder and file pickers) | `routes_experience`, `routes_telegram` | Tauri dialog plugin, called from the web app. The backend stops opening windows. | Low |
+| ctypes, msvcrt (Windows) | 11 | `windows` crate; `ax-config` already has `LockFileEx` | Medium (needs a Windows run) |
+| playwright | `routes_ai`, `routes_test_bridge` | Test and assistant tooling only. Move it to a dev tool, not the product. | Low |
 
-### 4.4 Semantic traps rust-anything flags for Python sources
-- Python `int` is unbounded, `str` is Unicode code points, dict order is insertion, float formatting differs, `datetime` naive/aware rules. The metadata filename parser and `screen_identify` title comparison are exposed to all of these; record with the tool's trap generators plus real file names from the library.
+### 2.6 Database
 
-### 4.5 Oversized modules
-- `exec()`-joined `mm_*.py` fragments cannot be analysed by static tools; flatten them in Python first (Phase 0) so they can be recorded and ported as ordinary units.
+A fresh database made by Python has 118 tables (including the full-text shadow tables), 199 indexes, 75 triggers and 4 views. `ax-db/schema/schema.sql` is generated from that database and checked in CI. `database.py` and the modules around it contain 42 `_migrate_*` / `ensure_*_schema` functions. They are still unported: they need real old databases to test against (section 6.3).
+
+### 2.7 What runs in the background at start (`app.py` lifespan)
+
+The Rust start-up must recreate each item and stop it within the 5 s shutdown budget:
+
+- database maintenance (idle VACUUM and statistics)
+- legacy data repairs (in the background)
+- local preview backfill
+- legacy index clean-up
+- Telegram connect
+- diagnostic snapshot watch
+- playback resource watch
+- asset prefetch watch
+- missing entity pictures loop
+- unknown entity sweep
+- player feed
+- engine warm/reconnect
+- collection worker
+- the job manager worker loops and the watchdogs
+
+### 2.8 Hubs: the modules most of the code depends on
+
+These are ported first, or put behind a trait, because almost everything imports them:
+
+| Module | Imported by | Lines |
+|---|---:|---:|
+| `core/swallowed` (error logging helper) | 100 | 52 |
+| `config` | 86 | 723 (ported: `ax-config`) |
+| `core/resource_registry` | 24 | 898 |
+| `core/content_mode` | 24 | 195 |
+| `engines/thumbnail_cache` | 24 | 1,625 |
+| `engines/preview_prefetch` | 17 | 2,108 |
+| `engines/media_utils` | 17 | 462 |
+| `metadata/providers` | 15 | 3,362 |
+| `core/diagnostics` | 14 | 724 |
+| `metadata/fingerprint` | 14 | 106 (ported: `ax-core::scene_parser`) |
+| `playback/media_tools` | 13 | 901 |
+| `jobs/context` | 13 | 472 |
+| `engines/entity_identity` | 12 | 919 |
+| `playback/stream_server` | 10 | 5,593 |
+| `core/telegram_registry` | 10 | 687 |
+| `core/split_files` | 10 | 795 |
+| `engines/telegram_sender` | 9 | 2,238 |
+| `core/database` | 8 directly (most code reaches it through `db` objects) | 3,487 |
+
+### 2.9 Routes by file
+
+"Seen in apps/" means the path appears in the web app or desktop sources (a text search, so a route built in a way the search misses shows as unused). **Do not delete an "unused" route on this evidence alone**: check it against `route_usage` statistics from a real install first (`core/route_usage.py` already records which routes are called).
+
+| File | Routes | Seen in apps/ |
+|---|---:|---:|
+| `routes_screen.py` | 45 | 42 |
+| `routes_library.py` | 40 | 29 |
+| `routes_ai.py` | 38 | 20 |
+| `routes_telegram.py` | 36 | 26 |
+| `routes_entities.py` | 30 | 16 |
+| `routes_playback.py` | 30 | 16 |
+| `routes_system.py` | 28 | 16 |
+| `routes_jobs.py` | 25 | 13 |
+| `routes_media.py` | 24 | 17 |
+| `routes_tags_logs.py` | 24 | 16 |
+| `routes_experience.py` | 23 | 19 |
+| `routes_settings.py` | 22 | 19 |
+| `routes_entity_pages.py` | 17 | 6 |
+| `routes_automation.py` | 12 | 0 (check its prefix) |
+| `routes_local.py` | 11 | 11 |
+| `routes_playback_compat.py` | 10 | 5 |
+| `routes_tracks.py` | 8 | 8 |
+| `routes_collection.py` | 7 | 7 |
+| `routes_test_bridge.py` | 7 | 0 (test only) |
+| `routes_content.py` | 5 | 5 |
+| `routes_metadata_assets.py` | 5 | 2 |
+| `routes_frontend.py` | 1 | 1 |
+| **Total** | **448** | **294** |
+
+The Rust front door answers 34 named native routes (`native.rs::ROUTES`), plus the face-learning and name-list routes (`learning.rs`, `names.rs`). On the parity harness that covers 150 GET requests in SFW mode and 156 in NSFW mode.
+
+---
+
+## 3. Where Rust stands
+
+| Crate | Lines | What it holds | Wired into the running app? |
+|---|---:|---|---|
+| `ax-server` | 10,576 | Front door: static files, proxy, auth and origin guard, native routes, local and cached streams, photo files, search, favourites, play progress | **Yes** |
+| `ax-db` | 2,682 | Read connections with SFW/NSFW views, fresh schema, job/lease/job-read writes | Reads yes; job writes no |
+| `ax-core` | 4,175 | retry, safe paths, filters, net errors, size optimiser maths, vault, tag taxonomy, scene parser, job policy, resource and governor policy | Partly (taxonomy, text helpers) |
+| `ax-names`, `ax-faces` | 1,519 | Name directory, face crops and grouping | Yes |
+| `ax-jobs` | 1,577 | Orchestrator, manager policy | No |
+| `ax-config` | 1,975 | Data folder, start-up layout, instance lock, desktop-mode decisions | No |
+| `ax-backup` | 826 | Backup create/inspect/restore, AXBK1 | No |
+| `ax-ai` | 1,845 | Safety, findings, knowledge index, persistence | No |
+| `launcher-core` | 870 | Starts the backend and the front door, Windows job object | Yes |
+| `archive-x-desktop` | 746 | Tauri shell | Yes |
+
+Four crates (`ax-jobs`, `ax-config`, `ax-backup`, `ax-ai`) are written and compared with Python, but nothing calls them yet. Phase 1 wires them in. This is the cheapest progress available: the code exists and was checked against Python's real behaviour.
+
+---
+
+## 4. Decisions
+
+Decisions already taken (from the first version, still valid):
+
+- **D1** keep the workspace and add a crate per domain;
+- **D3** hyper/axum;
+- **D4** rusqlite, with the schema unchanged;
+- **D5** one process with `Arc` services, no globals;
+- **D7** the local AI stays a child process;
+- **D8** per-group switches, with Python removed last;
+- **D9** same data formats;
+- **a one-time Telegram re-login is acceptable;**
+- **no intermediate release.**
+
+Decisions still open or changed:
+
+| # | Decision | Recommendation | Why |
+|---|---|---|---|
+| D2 | Telegram client | **Spike both `grammers` and TDLib (via `tdlib-rs`) for one week; pick on evidence.** | This is the largest risk in the plan. Archive X needs a lot from the client: 4 GB Premium uploads in parallel parts, ranged downloads from the right DC with file-reference refresh, CDN files, FloodWait with the governor, edits with a new cover, proxies and QR login. `grammers` is pure Rust and fits the governor, but less is proven at this scale. TDLib is very mature but is C++, keeps its own database and does its own scheduling, which works against `TransferGovernor` being the only gate. The spike checklist is in section 5, Phase 0. |
+| D6 | Video and image work | ffmpeg and ffprobe as child processes (section 2.3); `image` + `fast_image_resize` for derivatives | Same as today (Python already shells out 43 times). No linking risk. |
+| D10 | Folder and file pickers | Tauri dialog, called from the web app | The backend should not open windows (tkinter today). |
+| D11 | Event bus during the migration | `ax-server` owns `/ws`. Python publishes to it through an internal POST until its engines are gone. | Lets engines move one at a time while the web app keeps a single live connection. |
+| D12 | Write ownership while both run | Per-table owner list in `ax-db` (`OWNERSHIP.md` plus a test) | Prevents two writers on one table (rule 5). |
+| D13 | Speech-to-text captions | `whisper-rs`, with the model downloaded on first use like today | Keeps captions without Python. If the spike shows quality or speed problems, ship captions as an optional download. |
+
+---
 
 ## 5. Phases
 
-Each phase ends with: replay at 100% for the routes moved, SFW leak test green, `cargo test` green, then the route group is switched on by default on the development branch (no intermediate public release; Python is deleted only in the final release).
+Estimates assume one person working with Claude sessions, as so far. Each phase ends on the dev branch with the gates of rule 2. **Nothing reaches `main` except through your "push to main".** Public releases keep shipping the Python backend (with the front door) until Phase 7.
 
-### Phase 0: foundations (about 1 to 2 weeks)
-1. Install the tool (`cargo install rust-anything`) and run `rust-anything analyze . --whole-app` on this repo. Commit the output as the port map and port order; reconcile it with section 5.
-2. Restore `tools/` (parity, visibility generator, SFW leak test) and the deleted docs/ADRs from git history.
-3. Build the **recording harness**: a script that starts the Python backend in desktop mode with a seeded SQLite fixture (SFW and NSFW rows, local folders, fake channels), the fake Telegram sink, and `ARCHIVE_X_LAUNCH_SECRET`, then runs `rust-anything app record . --http --db-reset ... --db-dump ...`. Inputs: the route list from `routes_*.py`, plus the existing parity corpus.
-4. `app replay` against Python itself must pass 100% twice in a row (proves the recording is deterministic; wildcards for ids/timestamps via `--normalize`).
-5. Spikes: optional Telethon session import into `grammers` (re-login is acceptable); ffmpeg bundling; flatten `mm_*.py`.
-6. Settle D1 to D9 and write them as ADRs.
+### Phase 0: preparation (1 week)
 
-### Phase 1: pure leaf logic (2 to 3 weeks)
-Units with no I/O or only filesystem: `retry_policy`, `safe_paths`, `sql_batches`, `encrypted_files`, `session_cookie`, `net_errors`, `duration_filter`, `resolution_filter`, `size_optimizer`, filename/fingerprint parsing in `metadata/`, title matching in `screen_identify`.
-Use `bridge` → `record` → port → `diff` → `gate` per unit (pyo3 shadow lets Python keep calling the Rust version while the rest is migrated). Output: `ax-core`, `ax-metadata` (parsers only).
+1. **Telegram spike (D2).** Build a small binary with each client and check this list against a test account:
+   - QR login and session saved through `ax-core::vault`;
+   - upload of a 3.9 GB file with parallel parts, plus the speed;
+   - ranged download of 512 KiB blocks at random offsets, including a file reference that expired;
+   - FloodWait seen and reported to the caller (not retried inside the client);
+   - edit a message's media with a new cover;
+   - forward/move and delete;
+   - read channel history in pages of 100;
+   - SOCKS proxy.
+2. **Fake Telegram (`TelegramApi` trait).** A recorded-fixture version of the client, used by Rust tests and by a Python adapter, so transfers, uploads and streams can be replayed without a live account.
+3. **Route usage from a real install.** Add a "copy route statistics" item to the log bundle (the data is already in `route_usage`). The next log bundle then shows which of the 154 routes the text search did not find are really unused.
+4. **Old databases.** Collect an anonymised `archive.db` from each schema era you still have, needed for the migrations in Phase 2. Without them the migrations would be guesses.
+5. **Write the ADRs** for D2, D10–D13 in `docs/adr/`.
 
-### Phase 2: database and read routes (3 to 4 weeks)
-1. Port `core/database.py`: connection setup, WAL, `db.lock`, `db.reading()`, all in-place migrations (one test per migration from every historical schema version).
-2. Extend `ax-db` so Rust can write every table, then move ownership table by table (settings, media, channels, photo library, entities, tags, watch history, sessions, jobs state).
-3. Move read-only route groups into `ax-server` native routes: `routes_library`, `routes_entities`, `routes_entity_pages`, `routes_tags_logs`, `routes_experience`, `routes_frontend`, `routes_system`. Each group: record, port, `app wire --route`, replay, switch on.
-4. Port content-mode, auth, sessions, desktop-session handshake (`core/desktop_mode.py`, `core/auth.py`, `content_guard.py`).
+### Phase 1: wire in what is already written (1–2 weeks)
 
-### Phase 3: Telegram and jobs (4 to 6 weeks)
-1. `ax-telegram`: `TelegramService` on grammers, encrypted session storage, the governor, the fake sink.
-2. `ax-jobs`: `JobManager`/`JobOrchestrator` (admission, dependencies, retries, leases; INTERRUPTED-on-restart rule), durable in SQLite.
-3. Engines in order of dependence: delivery ledger, channel sync, thumbnail/snapshot/preview caches, uploader, sender, transfer manager, face clustering, local scanner (`local_scanner`, `local_videos`, `local_upload_bridge`).
-4. Routes: `routes_telegram`, `routes_jobs`, `routes_local`, `routes_media`, `routes_tracks`.
+1. **`ax-config` in `ax-server`.** Rust chooses the data folder and creates the layout. Python still does it as well; the two are compared at start, and a difference goes to the log.
+2. **Backups.** `BACKUP_CREATE` runs `ax_backup::create_backup` through an internal route. Progress is reported back to the Python job through its context. Restore and inspect are ported as routes.
+3. **AI notebook routes** (`ai_findings`, knowledge search, investigations) served by `ax-ai`. The assistant loop stays in Python.
+4. **Event bus (D11).** `ax-server` owns `/ws`. Python posts its events to `/internal/events`. The web app sees no change.
+5. **Ownership list (D12)** with the tables Rust already writes (`play_progress`, favourites, markers).
 
-### Phase 4: metadata and playback (4 to 6 weeks)
-1. `ax-metadata`: providers (TMDB, OMDb, TVmaze, Cinemeta, OpenSubtitles, NSFW providers), `metadata_cache` TTLs (30 days hits, 7 days misses, refused keys never cached), review flow, `metadata_channel_pipeline`.
-2. `ax-playback`: segment fetcher, sparse cache, read-ahead, scheduler, signed URLs for external players, the playback session controller.
-3. Routes: `routes_metadata_assets`, `routes_screen`, `routes_playback`, `routes_playback_compat`, `routes_content`.
+### Phase 2: database layer and settings (3–4 weeks)
 
-### Phase 5: automation, media manager, AI (3 to 5 weeks)
-1. `ax-automation`: RSS ingest, qBittorrent supervisor, torrent engine (`reqwest`, `feed-rs`).
-2. Media manager (`mm_*`): router, mover, archiver, duplicate finder, organizer.
-3. `ax-ai`: assistant, tools, safety rules, model downloads, local runtime supervision. Settings, backup, diagnostics, log bundle.
+1. **`ax-db` write side:**
+   - a single writer actor;
+   - typed methods for each table group (settings, media, channels, photos, entities, tags, watch history, sessions);
+   - each method is recorded from Python's `Database` and replayed, like the job methods (the method in the log).
+2. **Migrations:** the 42 `_migrate_*` / `ensure_*` steps, one test per step:
+   - run each old database through Python and through Rust, then compare the schema and every row;
+   - for a step no old database covers, "age" a fresh database by removing what that step adds.
+3. **Legacy repairs** (`run_legacy_repairs`), with a "done" marker so they stop running on every start (today `transfer_source_rows` costs about 30 s on each launch).
+4. **Settings and secrets:**
+   - `/api/settings/*` and `/api/upload-policy`;
+   - provider keys from the vault;
+   - `/internal/provider-keys` and `/internal/content-mode` are then no longer needed.
+5. **Auth:** Rust issues the desktop session cookie as well as checking it; `content_guard` and content mode are fully in Rust.
+6. **Remaining read routes** with no engine behind them: the rest of `routes_library`, `routes_entities`, `routes_entity_pages`, `routes_tags_logs`, `routes_experience`, and the read parts of `routes_system`.
+7. **Hot-query plan test:** every query Rust runs on `media`, `telegram_document_*` and `jobs` gets an `EXPLAIN QUERY PLAN` check that it uses an index (lesson 7b).
 
-### Phase 6: cutover and removal (1 to 2 weeks)
-1. Run `app replay` against the pure-Rust server, fallback rate 0, no route still proxied to Python.
-2. Remove the Python proxy path and `--upstream`; remove Python from `packaging/backend`, `pyproject.toml`, `requirements.txt`, the PyInstaller-style frozen backend; update `launcher-core` to start only `ax-server`.
-3. Installer size, startup time, memory comparison; release as a major version with an upgrade test from the last Python release (same data folder; the user signs in to Telegram once).
+### Phase 3: jobs and supervision (3–4 weeks)
 
-Rough total: 18 to 28 weeks of focused work, dominated by Phases 3 and 4. Phases are sequential on the critical path (database before everything; Telegram before jobs and playback) but routes within a phase can be ported in parallel by separate sessions, claiming one unit each in `MAP.md`.
+1. **`ax-jobs` manager loops:**
+   - worker lanes, pause/resume/cancel, the INTERRUPTED-on-restart rule and supervised children;
+   - an `Engine` trait: `run(ctx) -> Result`, with `ctx.report`, `ctx.heartbeat`, `ctx.cancelled()` and `ctx.blocking(f)`, which heartbeats while `f` runs;
+   - a `PythonEngine` adapter that calls back into Python through an internal route, so engines that have not moved still run under the Rust manager.
+2. **Watchdogs** (`core/watchdogs.py`, 1,296 lines), with the same per-job-type policy table (heartbeat warn/timeout, progress timeout). Compared with Python on recorded event sequences.
+3. **Governor and resource manager runtime.** Their decisions are already ported (`governor_policy`, `resource_policy`); add the waiting, the timers and the semaphores.
+4. **Routes:** `routes_jobs`, the job parts of `routes_system`, `/api/status`, `/api/bootstrap`, `/api/watchdogs`, `/api/diagnostics/*`.
+5. **Diagnostics and log bundle** (`log_bundle.py`, `diagnostics.py`, `observability.py`, `issue_digest.py`). The bundle format stays the same, so log analysis keeps working.
 
-## 6. Working method per unit
+### Phase 4: Telegram and the transfer family (5–7 weeks, the critical path)
 
-1. Claim the unit in `MAP.md`.
-2. Record the original (cases saved under `rust/app-cases/` or `tools/parity/`), run twice, wildcards for volatile fields.
-3. Write the Rust; for routes, add a named route in `ax-server/native.rs` or the new crate; run the routes with `--native-routes <name>` so each can be switched off.
-4. `app replay` (must be 100% for the unit) plus SFW leak test plus `cargo fmt`, `clippy -D warnings`, `cargo test`.
-5. Commit, update `MAP.md` and `HANDOFF.md`.
-6. Delete the Python code for the group only in Phase 6, once everything passes together.
+1. **`ax-telegram`:**
+   - the client chosen in D2, behind the `TelegramApi` trait;
+   - the encrypted session file (the user signs in once after the upgrade);
+   - `governed_client` and `client_policy` on the governor, so it stays the only FloodWait gate;
+   - capabilities (Premium limits).
+2. **Registry and ranges:**
+   - `telegram_registry`, `telegram_identity` (and its migration);
+   - `aligned_telegram_range`, `telegram_range_transport`, `telegram_media_range_resource`;
+   - `scan_range_cache`, `channel_sync`, `channel_index_state`.
+3. **Delivery:**
+   - `delivery_ledger` (1,359 lines);
+   - `delivery_pipeline`, `safe_message_move`;
+   - `telegram_sender` (2,238 lines), including the cover repair and the fix for "Telegram did not persist the repaired custom cover";
+   - `transfer_manager`, `transfer_progress`, `transfer_timing`.
+4. **Uploads:**
+   - `uploader` (2,474 lines);
+   - `local_upload_bridge`, `local_scanner`, `local_videos`;
+   - `photo_uploader`, `upload_limits`, `split_files`;
+   - `size_optimizer` (the async encode loop on top of the maths already ported).
+5. **Media manager:**
+   - `mm_vertical_mover` (3,202 lines; Telegram→Telegram transfers);
+   - `mm_vertical_archiver`, `mm_smart_router`, `mm_channel_organizer`, `mm_duplicate_finder`, `mm_thumbnail_engine`;
+   - `runner`, `telegram_media_manager`.
+   - First flatten the `exec()`-joined fragments in Python, so their behaviour can be recorded.
+6. **Routes:** `routes_telegram`, `routes_local`, `routes_media`, and the media-manager routes.
+7. **Recorded scenarios through the fake Telegram:**
+   - upload with deletion of the verified source;
+   - transfer with the orientation prefilter;
+   - FloodWait in the middle of a batch;
+   - a cancel in the middle of a remux;
+   - restart with jobs INTERRUPTED and then resumed;
+   - a 2 GB+ file split.
 
-## 7. Done criteria
-- `app replay` 100% passed, fallback 0.
-- No Python in the installer; one `ax-server` binary plus the Tauri shell and player.
-- SFW leak test covers every GET route and passes.
-- An upgrade from the last Python release keeps the library, favourites, resume points, settings, settings. Telegram needs a single re-login.
+### Phase 5: playback, thumbnails and previews (4–6 weeks)
 
-## 8. Open questions for you
-1. ~~Is a one-time Telegram re-login acceptable?~~ Yes (confirmed).
-2. ~~Intermediate release (Phases 0 to 2 plus playback)?~~ No. Decided: no intermediate release; the Python backend is removed in a single release after Phase 6. Route groups are still switched on one at a time behind `--native-routes` for testing, but are not shipped as a half-migrated product.
-3. ~~Restore `tools/`?~~ Done in this PR (the parity, SFW-leak and visibility tools CI depends on). The deleted `docs/plan.md`, `docs/adr/` and `docs/security/` are not restored; this plan replaces plan.md and the ADRs should be rewritten in Phase 0.
+1. **`ax-playback`:**
+   - `stream_server.py` (5,593 lines): 512 KiB segments, a sparse disk cache, read-ahead behind the playhead, and a priority scheduler that cancels stale reads on seek;
+   - `qos`, `performance`, `algorithms`, `tracks`, `captions` (D13);
+   - `media_tools`, `playback_index_cache`, `internal_media`.
+   - Byte replay is not enough here. Add timed scenario tests: a sequential read, a seek, two seeks at once, a cache hit and a miss, and a stream while an upload runs.
+2. **Thumbnails, previews and snapshots:**
+   - `thumbnail_cache` (1,625 lines), `preview_prefetch` (2,108), `preview_resolver`;
+   - `snapshot_cache`, `image_derivatives`, `imaging`, `photo_cache`, `photo_reconcile`, `photo_channel_scanner`;
+   - `asset_prefetch`, `missing_images`.
+   - Compare the images with Python's by size and by a perceptual-hash distance, not byte for byte (the encoders differ).
+3. **Routes:**
+   - `routes_playback`, `routes_playback_compat`, `routes_tracks`, `routes_content`;
+   - `/stream/{telegram channel}/{message}`;
+   - VLC launcher, or remove it (D-decision at that time).
 
-## 9. Progress log
+### Phase 6: metadata, faces, automation, AI, collection (5–7 weeks)
 
-Update this table as units move. A unit is "done" when its Rust tests pass and its Python original has been compared on the same inputs.
+1. **`ax-metadata`:**
+   - `providers` (3,362 lines) with the cache rules (30 days for hits, 7 for misses, refused keys never cached);
+   - `matching`, `filename_matching`, `screen_ids`, `suggestions`, `pipeline`, `reviews`, `auto_match_review`, `release_names`, `performer_similarity`, `perceptual`;
+   - the Stremio add-on client and its runtime supervisor;
+   - `metadata_channel_pipeline` (2,618 lines), `metadata_sync`, `metadata_assets`;
+   - `entity_identity`, `entity_data`, `page_enricher`, `screen_identify`.
+   - Record real provider answers once and replay them in tests. Tests never call the providers.
+2. **Faces and image analysis** (on `ax-faces` and `ort`):
+   - `arcface`, `photo_face_clustering`, `snapshot_identity`, `performer_snapshot_faces`, `performer_smart_crop`;
+   - `content_detector`, `photo_look_tags`, `photo_content_tags`;
+   - performer and studio galleries and image sync, duplicate audits.
+3. **`ax-automation`:** `automation.py` (4,314 lines), `torrent_engine` (2,246), `rss`, `qbittorrent_supervisor`; the collection engine, its rules and its worker.
+4. **AI:** the assistant loop, tools, evidence, the local runtime supervisor, model setup and downloads (persistence, safety and knowledge are already done).
+5. **Routes:** `routes_screen` (45, the largest), `routes_metadata_assets`, `routes_ai`, `routes_automation`, `routes_collection`, and the rest of `routes_entities`.
 
-| Date | Phase | Unit | Rust | Status | Notes |
-|---|---|---|---|---|---|
-| 2026-11-20 | 0 | `rust-anything analyze --whole-app` | `docs/rust-analysis.md` | done | The tool maps by package (22 units), so everything under `telegram_archive/` shows as wave 0 and the `fastapi` and dynamic-code "blocked" flags are expected: we replace FastAPI with axum, not wrap it. Use the file-level order in section 5 instead of its wave numbers. The tool's own `bridge` and `diff` loop is not used for ports of whole packages. |
-| 2026-11-20 | 1 | `core/retry_policy.py` | `ax-core::retry_policy` | done | The caller passes error type name, message and `seconds` instead of an exception object, plus an explicit `jitter`. Differs from Python only in the `reason` text when Telegram sends a flood wait too big for i64 (the value is capped). |
-| 2026-11-20 | 1 | `core/safe_paths.py` | `ax-core::safe_paths` | done | Own non-strict `realpath`. Also accepts a filesystem-root base, which Python rejects by accident. |
-| 2026-11-20 | 1 | `core/sql_batches.py` | `ax-core::sql_batches` | done | |
-| 2026-11-20 | 1 | `core/duration_filter.py` | `ax-core::duration_filter` | done | `message_duration_seconds` stays with the Telegram client port. Compared against Python on 17 inputs. |
-| 2026-11-20 | 1 | `core/resolution_filter.py` | `ax-core::resolution_filter` | done | Compared against Python on 8 selections and 7 sizes. |
-| 2026-11-20 | 1 | `core/net_errors.py` | `ax-core::net_errors` | done | The caller names the error family (`Kind`) instead of passing an exception object; the same text patterns apply. |
-| 2026-11-20 | 1 | `core/size_optimizer.py` (pure parts) | `ax-core::size_optimizer` | partial | Bitrate maths, next-pass bitrate, duration fallback and the FFmpeg command line are ported and compared with Python. The async encode loop waits for the media worker port. |
-| | 1 | `core/session_cookie.py` | - | deferred | It is a thin wrapper over FastAPI's response object, so it is rewritten with the axum auth layer in Phase 2. |
-| 2026-11-20 | 1 | `core/encrypted_files.py` | `ax-core::vault` | done (Windows DPAPI unrun) | Same file format both ways: a blob written by Python opens in Rust, and a blob written by Rust opens in Python, with the same derived key. Per-user key file, "no key but encrypted data exists" refusal, plaintext upgrade on first read, atomic write and the backup purpose table are ported. Differences: JSON is written compactly, and paths come from a `Vault` struct instead of `config`. The Windows DPAPI branch compiles and passes clippy for `x86_64-pc-windows-msvc` but has not been run on Windows; test it on a Windows machine before relying on it (a key written by Python's DPAPI code must open in Rust). |
-| 2026-11-20 | 0 | Parity harness | `tools/parity/run_parity.py` | done for reads | One command starts two seeded Python backends (and `ax-server` in front of one) and runs `compare.py` in SFW and NSFW mode: 475 GET routes, 130 of them answered by Rust. `--self-check` compares the two Python copies with each other (0 differences), so a difference means a real one. Not yet wired in: the write routes (`compare_writes.py` needs a signed-in user). The fixture's rows are all NSFW, so SFW mode shows an empty library; adding some SFW rows to `seed_fixture.py` would test the SFW side better. |
-| 2026-11-20 | 2 | `/api/performers` list | `ax-server::native` | fixed | The harness found that the Rust list lacked the `movies` and `series` counts Python added later. Now ported (`title_counts`). |
-| 2026-11-20 | 2 | channel/studio video lists in SFW | `ax-server::native` | fixed | A channel or studio that exists but belongs to the other mode now answers the guard's "Not found" like Python, and odd channel-id spellings (`-001001`) go to Python. |
-| 2026-11-20 | 2 | `GET /api/studios` | `ax-server::native` (`studios_list`) | done | Plain list only. A search, an odd limit, an empty list, or a video that names a studio but has no link yet (Python's `_backfill_studios_from_media` repairs that first) all go to Python. Matches Python on the parity harness (NSFW pass now has 81 routes answered by Rust). 5 new tests in `tests/native_studios.rs`. |
-| 2026-11-20 | 2 | `metadata/tag_taxonomy.py` | `ax-core::tag_taxonomy` | done | Port of the whole module. Normalisation uses NFKC, full case folding (`caseless`) and a `\w` that follows Python's `isalnum` by Unicode category, not the `regex` crate's `\w` (which also accepts combining marks). Python's `round(x, 5)` is reproduced through exact decimal formatting. Pinned by 585 KiB of vectors made from the Python module (`tools/parity/gen_taxonomy_vectors.py`, checked in CI): names with accents, ß, İ, final sigma, combining marks, full-width forms, superscripts, emoji; every taxonomy field, the ranked order and the map order match. |
-| 2026-11-20 | 2 | `GET /api/tag-taxonomy` | `ax-server::native` (`tag_taxonomy`) | done | Answers from the current mode's tags on every request. Python keeps its answer for 30 s and shares it between SFW and NSFW, so a mode switch can show the other mode's tags for up to 30 s; the Rust route does not copy that. The parity harness compares only the `?refresh=1` form because of that cache. 3 new tests in `tests/native_tag_taxonomy.rs`. |
-| 2026-11-20 | 0 | Parity harness: writes and SFW data | `tools/parity/run_parity.py --writes` | done | The fixture now has two SFW channels (with their videos and photos), four SFW performers, two studios and two tags, so the SFW pass lists real items (Rust answers 76 routes there, 79 in NSFW, all identical). `--writes` replays the 51 state-changing requests of `writes.json` against both servers and compares the answers and the rows each one changed: identical. The harness is now a CI job (`parity`): Python against Python, then Python against the Rust front door. |
-| 2026-11-20 | 2 | `GET /api/performers/{id}/videos` | `ax-server::native` (`performer_videos`) | done | The performer page, with the same-person merge, the optional `studio_id` filter, the provider page found in `provider_payload`, and the file-name-first display name (the performer page puts the file name before the title; the studio page does the opposite). Python first rewrites the "Unknown Performer" row to a local-only profile on every request; Rust only checks whether that rewrite would change anything (`unknown_performer_is_tidy`, compared with Python on 11 row states) and hands the request to Python when it would. A `studio_id` that is not a plain number also goes to Python. 6 new tests in `tests/native_performer_videos.rs`. Harness: identical in SFW and NSFW, 84 routes answered by Rust. |
-| 2026-11-20 | 0 | Parity harness fixes | `tools/parity/compare.py` | done | Discovery now asks both servers (it only asked Python, whose studio list repairs data on first use, so Python ran ahead of Rust). Cache-busting `?v=<time>` stamps are normalised. Three runs in a row: 0 differences in 285 + 295 reads and 51 writes. |
-| 2026-11-20 | 2 | `GET /api/performers/{id}/edit`, `/api/studios/{id}/edit`, `/api/performers/{id}/metadata` | `ax-server::native` (`entity_edit`, `performer_metadata`) | done | The edit forms are plain reads; the performer metadata page shares the Unknown Performer check with the performer video list. 5 new tests in `tests/native_entity_pages.rs`. |
-| 2026-11-20 | 2 | Content guard on hidden performers and studios | `ax-server::native` (`entity_hidden`) | fixed | New harness lines request ids the fixture marks NSFW in both modes. In SFW that showed `/api/studios/{id}/metadata` answering "Studio not found" where Python's content guard answers "Not found" (a real, pre-existing difference). Fixed for it and used by the new routes. Rust now answers 100 routes in SFW and 104 in NSFW, all identical. |
-| 2026-11-20 | 2 | `GET /api/photos/{channel}/{message}/thumbnail`, `/preview`, `/image` | `ax-server::native_photos` | done | The Photos grid asks for dozens of these at once. A file already on disk is sent from the front door with Starlette's `FileResponse` headers and ETag (MD5 of "<mtime as a Python float>-<size>", checked against Python's formula on a real file; headers and bytes compared with Python's over three rounds of nine requests). Left to Python: a thumbnail or preview that has to be rendered (or is older than its original), an original that has to be fetched, a row with no recorded cache path (Python writes it), a `Range` request, an image type other than JPEG, PNG, WebP or GIF, and any path outside the user-data and cache folders. A photo hidden by the content mode answers the guard's "Not found". Needs the backend's `/internal/provider-keys` to report `user_data_dir` and `cache_dir` (added; an older backend without them just means Python answers). 6 new tests in `tests/native_photos.rs`. |
-| 2026-11-20 | 0 | Parity harness: shared proxy key, photo twice-requests | `tools/parity/run_parity.py` | done | Both backends now run with the same `ARCHIVE_X_PROXY_KEY` as the front door (the desktop shell does the same), so the front door's `/internal/` questions are answered; without it every native file route silently fell back to Python. Photo URLs are requested twice so the second answer comes from the cache. Background bookkeeping table `telegram_caption_sync` is ignored in the write comparison (it flaked once in ten runs). Rust answers 113 routes in SFW and 117 in NSFW, all identical, plus 51 writes. |
-| 2026-11-20 | 2 | `GET /api/source-channels` | `ax-server::native` (`source_channels`) | done | A management list: it reads the real `channels` table (not the mode's view) and, only in SFW, leaves out the channels that are in the library as NSFW. 1 test. |
-| 2026-11-20 | 2 | `GET /api/studios/{id}/family` | `ax-server::native` (`studio_family`) | done | Parent, child and sister labels from `entity_metadata`. The fixture now carries provider rows for the studios in the shapes the route reads (parent as object under details, at the top, as text, numeric id, upper-case provider, text that is not JSON), so the harness checks the relations, not just an empty answer; an extra Python run on 5 hand-made rows gave the same answer as the Rust test. Values that are not scalars (lists, objects, fractions) in id and name positions go to Python. `ax-core::text::casefold` added. 4 tests. Rust answers 125 routes in SFW and 130 in NSFW, all identical. |
-| 2026-11-20 | 2 | `GET /api/channels` | `ax-server::native` (`library_channels`) | done | The Library's channel list: channels with ready videos, channels that only appear through their videos (a local folder named after its folder, an unnamed Telegram channel in NSFW only; a folder that is gone is not listed), and the registry's counts (present, prepared, pending, moved away, last scan). The fixture now has a registry, an orphan channel and a local folder, so the harness checks all of that (Rust and Python agree in both modes, and on `last_scan_status: null` for a channel with a registry but no scan row). A query that fails (a missing table) goes to Python so it reports the problem. 2 tests. Rust answers 131 routes in NSFW, all identical. |
-| 2026-11-20 | 2 | `GET /api/search` | `ax-server::native` (`global_search`) | done | Videos, performers, tags and studios for a text. Words are split like Python's `re.findall(r"[\w]+")` (`ax-core::text::word_tokens`, checked against Python on 44 texts with accents, combining marks, superscripts, emoji) and matched as prefixes in the SQLite full-text index when the database has its four index tables; plain `LIKE` text otherwise, and when the index finds no video. A `limit` Python's `int()` would read differently goes to Python; an index query that fails falls back like Python; any other failure goes to Python. The harness asks 22 search variants (accents, CJK, quotes, `%`, `+`, limits, empty): identical. 6 tests. Rust answers 150 routes in SFW and 156 in NSFW. |
+### Phase 7: cut-over and removal (2 weeks)
 
-## 10. Read routes still answered by Python, and why
+1. Parity harness: every route answered by Rust, and the proxy fallback count is 0 over a full run in both modes.
+2. `ax-server` runs alone:
+   - it prints the ready line itself;
+   - `launcher-core` starts only it;
+   - the `--upstream` proxy and `/internal/*` are removed.
+3. **Upgrade test on Windows** from the last Python release, using a copy of a real data folder:
+   - library, favourites, resume points, settings, backups and local folders are all present;
+   - the old Telegram session is deleted only after the new sign-in works;
+   - SFW mode shows nothing from NSFW.
+4. Remove `telegram_archive/`, `packaging/backend`, `pyproject.toml`, `requirements.txt`, the PyInstaller steps in `desktop.yml`, and the Python CI jobs. Keep the parity fixtures as Rust test data.
+5. Measure and compare with the last Python release: installer size, cold start, memory after an hour of browsing, memory during a 4 GB upload, and exit time.
+6. Release as a major version, only on your "push to main and release".
 
-After the routes above, what is left of the read-only API falls into these groups. None of it is a surprise; this list is here so the next session does not have to rediscover it.
+**Total: about 24–33 weeks.** Phases 4 and 5 are the critical path. Read routes inside a phase can be done in parallel by separate sessions.
 
-| Routes | Why they stay for now | What unblocks them |
+---
+
+## 6. Mechanics while both backends run
+
+### 6.1 Per-unit routine
+
+1. Pick the unit and add a row "in progress" to the log.
+2. Record Python:
+   - routes: add cases to the parity corpus (`queries.txt`, `writes.json`);
+   - functions: a `tools/parity/gen_*_vectors.py` script, so CI notices when Python changes.
+3. Write the Rust and register its native-route name.
+4. Check:
+   - parity in SFW and NSFW mode;
+   - the leak test;
+   - deliberate breakages of the Rust code must be caught by the tests (the method used so far, see the log);
+   - `cargo test`.
+5. Switch it on by default on the dev branch, and update the log.
+
+### 6.2 Engines during the overlap
+
+An engine moves as a whole: its job type is registered with a Rust `Engine` instead of the `PythonEngine` adapter. The job row, journal, checkpoint and progress events are the same, so the web app's job pages do not change. Rollback is the switch: turn the engine's name off and Python runs that job type again.
+
+### 6.3 Table ownership
+
+The order follows the phases:
+
+1. settings and secrets;
+2. entities, tags and the library views;
+3. jobs, journals, leases and checkpoints;
+4. the Telegram registry, delivery ledger and media rows;
+5. playback caches and thumbnails;
+6. metadata, faces, automation and collection.
+
+While Python still owns a table, Rust only reads it. While Rust owns a table, Python writes to it only through an internal Rust route.
+
+### 6.4 Live events
+
+`ax-server` owns `/ws` and a broadcast channel. Python's event writer posts batches to `/internal/events` (Phase 1). Rust engines publish directly. Event names and payloads are kept, and the web app's event tests cover them.
+
+---
+
+## 7. Risks
+
+| Risk | Effect | What reduces it |
 |---|---|---|
-| `/api/status`, `/api/bootstrap`, `/api/system/hardware`, `/api/operations/*`, `/api/telegram-transfer*`, `/api/watchdogs`, `/api/diagnostics/*`, `/api/play/status`, `/api/test-bridge/*` | They report live state of the Python process (jobs, lanes, engines, watchdogs, hardware). The UI polls several of them every 2.5 to 5 seconds. | Phases 3 to 5: the jobs, engines and watchdogs have to exist in Rust before there is anything to report. |
-| `/api/play/*` (cache status, compatibility plan, preview manifest, tracks), `/stream/{telegram channel}/{video}` | Playback engine: block cache, read-ahead, Telegram downloads, FFmpeg probing. | Phase 4 (`ax-playback`) and the Telegram client. |
-| `/api/settings/*`, `/api/telegram/*`, `/api/upload-policy` | Mix in API keys and the encrypted credentials, the Telegram connection state and environment values; rarely loaded, so little to gain. | The `vault` port wired into a settings crate (Phase 2 end), the Telegram client (Phase 3). |
-| `/api/photos/content-tags` | Reports whether the image-analysis packages and model are installed in the Python process, besides the counts. | The AI/analysis port (Phase 5). |
-| `/api/performers/{id}/similar`, `/suggested`, `/image-candidates`, `/career-counts`; `/api/studios/{id}/suggested`, `/image-candidates`, `/career-counts`; `*/provider-search` | Scoring over free-form provider JSON with Python's truthiness and types (and an age computed from today's date), or calls to the metadata providers. A faithful port needs the metadata providers port first. | `ax-metadata` providers (Phase 4); for `similar`, a differential test corpus of real provider payloads. |
-| `/api/metadata/*`, `/api/media-manager/*`, `/api/operations/automation/*`, `/api/photos/faces/performers*`, the full form of `/api/photos/faces/groups` | Review queues, media-manager and automation state, face-matching: engines. | Phases 4 and 5. |
-| Every write route not in `tools/parity/writes.json` (uploads, deletes, edits, syncs, job submissions) | They change Telegram or engine state, or run jobs. | The matching engines; each gets recorded cases in `writes.json` first. |
+| The Telegram client cannot match Telethon (large uploads, file references, CDN) | Phase 4 slips, or a feature is lost | Spike both clients first (Phase 0). The fake Telegram keeps the rest of the work moving. |
+| Playback timing differs (stutter, slow seeks) | Visible on the first play | Timed scenario tests; switch per route; compare on your machine before default-on |
+| Migrations from old databases | An upgrading user loses data | Real old databases (Phase 0.4); a backup is taken automatically before the first Rust start |
+| Two writers on one table during the overlap | Lost updates, lock waits | Ownership list with a test (D12) |
+| Windows-only code that was never run (DPAPI, `LockFileEx`, job objects) | Start-up failure on Windows only | The `front-door-windows` CI job runs those tests; the upgrade test in Phase 7 runs on Windows |
+| Image output differs slightly | Thumbnails look different, or caches are regenerated | Compare by perceptual hash; keep the existing cache files valid |
+| Size of `routes_screen`, `automation`, `stream_server` | Long units that are hard to review | Split each into its own small routes and engines first, in Python, under the existing tests |
+| Behaviour Python has by accident (latent bugs found while recording) | A faithful port copies the bug | Keep the bug during the port and fix it afterwards as a separate change (the method used so far) |
 
-Everything in the tables of section 9 has Rust and Python agreeing on the parity harness in SFW and NSFW mode, with CI (`parity` job) enforcing it.
+---
 
-What cannot be done from a development session without a real account: anything that talks to Telegram. The `grammers` client, the fake Telegram sink for recording, and the first real login need either credentials from the owner or a recorded transcript of a real session.
+## 8. Done criteria
 
-## 11. The job system: what could be ported, and what it waits for
+- No request reaches Python, and the installer contains no Python.
+- Parity: 100% in both modes. The leak test covers every GET route and passes.
+- Rust tests cover what the 1,319 Python tests covered (each Python test file is mapped to its Rust tests in the log).
+- The upgrade from the last Python release keeps everything on a real Windows data folder; Telegram needs one sign-in.
+- Start-up is no slower than 30.12.35, exit takes under 5 s, and memory stays flat over a long session.
 
-Read of `telegram_archive/jobs/` (3,000 lines) on 2026-11-20, before starting Phase 3:
+---
 
-- `manager.py` (1,732 lines) imports every engine (`uploader`, `metadata_assets`, `transfer_manager`, `preview_prefetch`, `content_automation`, the media manager, backup ...) and the Telegram service, and runs them in asyncio worker loops. A Rust job manager has nothing to run until at least some of those engines exist in Rust, and Python and Rust engines cannot share one in-memory queue.
-- `orchestrator.py` (admission, dependencies, leases, retry scheduling) is written against about thirty job methods of `core/database.py` (`set_job_admission`, `acquire_job_execution`, `heartbeat_job_execution`, `expired_job_executions`, `execution_lane_snapshot` ...), the resource manager and the governor. It cannot be ported faithfully before the database layer.
-- `priorities.py`, the failure classes and the retry delay are pure. Ported as `ax-core::job_policy`, compared with Python on 16 priority rows and 13 failures (0 differences). The retry jitter in Python comes from `hash(job_id)`, which Python randomises per process, so Rust takes the jitter as a parameter.
+## 9. Next steps
 
-So the order inside Phase 3 is: (1) `core/database.py` into a Rust crate with the job methods first, (2) the resource manager and the governor, (3) the orchestrator on top of them, (4) the manager's worker loops with a trait for engines, (5) engines one at a time. Until step 4 the Python manager keeps running every job; the front door only reads the jobs tables (`/api/jobs*` stays in Python for now).
-
-| Date | Phase | Unit | Rust | Status | Notes |
-|---|---|---|---|---|---|
-| 2026-11-20 | 3 | `jobs/priorities.py` and the pure parts of `jobs/orchestrator.py` | `ax-core::job_policy` | done | `job_priority`, `classify_failure`, `retry_delay`. 4 tests. |
-| 2026-11-20 | 3 | Job lifecycle writes of `core/database.py`: `create_job`, `transition_job`, `update_job`, `append_job_journal`, `add_job_dependencies`, `job_dependencies` | `ax-db::jobs` | done (not used yet) | The first step of the order in section 11. The method for the rest of the database layer: `tools/parity/gen_job_op_vectors.py` runs operation sequences on Python's real `Database` (6 scenarios, 49 steps: lifecycle, refused transitions, plain updates, journal entries with unicode, dependencies with duplicates, self references, unknown jobs and cycles) and records the error text and the rows of `jobs`, `job_journal` and `job_dependencies` after each step, with ids and times replaced; `crates/ax-db/tests/job_ops.rs` replays them in Rust and must reach identical rows and errors. CI checks that the recorded file is current. Caught while writing it: Python commits the job before it looks at the dependencies, so a refused dependency leaves the job behind (the Rust replay does the same), and the text of a bind error depends on the Python version, so that case is not recorded. Nothing calls these functions yet: they are for the manager loops (step 4). |
-| 2026-11-20 | 3 | Execution, admission, execution-lane and resource-lease writes of `core/database.py`: `acquire/interrupt_stale/heartbeat/finish_job_execution`, `expired_job_executions`, `set_job_retry_policy`, `set_job_admission`, `job_orchestration_snapshot`, `acquire/release/expire_execution_lane_slots`, `execution_lane_snapshot`, `acquire_resource_lease`, `invalidate_stale_resource_leases`, `expire_resource_leases`, `resource_lease_snapshot` | `ax-db::leases` | done (not used yet) | Same record-and-replay method, on a fake clock: `tools/parity/gen_lease_op_vectors.py` patches Python's clock (it starts in 2031 and moves only when a scenario says so), so every timestamp, every lease expiry and the string comparison between Python's two time forms are compared exactly (8 scenarios, about 120 steps). The replay test is not vacuous: three deliberate mutations of the Rust code (a default lane capacity, the next-run comparison and the priority comparison in the admission change check) were each caught after the missing scenarios were added. Python's timestamps come in two forms that sort against each other: `isoformat()` (with microseconds when there are any) for leases and `now_iso()` (seconds) for the rest, and `'...:23+00:00' < '...:23.000005+00:00'` because `+` sorts before `.`; `ax_db::leases::Now` keeps both. Found while recording: (1) a job with two RESERVED resource leases cannot start, because Python gives every one of them the new lease id and the unique index on `lease_id` refuses the second (recorded as a scenario; the Rust port behaves the same, so fixing it is a separate, deliberate change); (2) a lane acquisition that is refused leaves the deletion of expired slots uncommitted in Python until the next commit; the Rust port commits it at once, which the recorded scenarios do not distinguish because Python's own snapshot reads then take a different connection. Nothing calls these yet. |
-| 2026-11-20 | 3 | Job queries of `core/database.py`: `jobs`, `active_jobs`, `job_dashboard_snapshot`, `get_job`, `latest_job_activity_id`, `recent_job_activity`, `get_job_transfer_telemetry`, `get_job_checkpoint`, `save_job_checkpoint` | `ax-db::job_reads` | done (not used yet) | Same method (`tools/parity/gen_job_read_vectors.py`, `tests/job_read_ops.rs`; 5 scenarios). Seven deliberate breakages of the Rust code (the `before_id` comparison, the order of the event list, the 300-character cut of `item_id`, the limit of 0 meaning 200, the listing order, blank ids, a null status) were each caught; the eighth (not removing repeated ids from `IN (...)`) cannot show in any answer. Not ported: `set_job_transfer_telemetry` (it throttles with process memory and `time.monotonic`, which a second process cannot share) and the buffered event writer behind `log()` (also process memory), and Python's flush of that buffer before reading activity: a Rust reader sees only stored events. Two generators produced files that changed from run to run until fixed (ties between dependencies created in the same second come back in the order of random ids, and a dict keyed by job id comes back in that order too); the generators now avoid the ties and sort keys, and the check was run repeatedly. |
-| 2026-11-20 | 3 | Fresh-install schema of `core/database.py` | `ax-db::schema::create_fresh` (`schema/schema.sql`) | done (not used yet) | A new database made from the SQL file has the 117 tables, about 195 indexes, 51 triggers, 3 views and the four full-text indexes of one Python creates, and the same starting rows (4 settings, 4 data counters). The file is generated from a database Python just created (`tools/parity/dump_schema_sql.py`; 69 KiB; CI checks it is current, the same way as `schema.json`), so a schema change on the Python side fails CI until the file is regenerated. Tests compare the result with `schema.json`, a separate snapshot made from Python's `PRAGMA table_info`: every column, type, not-null and key matches; the full-text tables accept inserts and prefix searches in Rust's SQLite (FTS5 is there); creating over an existing database is refused. |
-| 2026-11-20 | 3 | Decisions of `core/resource_manager.py` (`InteractiveResourceManager`): control modes and temporary overrides, category limits, the reserved metadata slot, playback leases and reconcile, service slot, admission predicate, media policy, snapshot | `ax-core::resource_policy` | done (not used yet) | The counters and rules without the asyncio waiting: `try_take_background` is the predicate of Python's `acquire_background` loop, and whoever runs the loops waits on its own notification when the answer is no. Same method (`tools/parity/gen_resource_policy_vectors.py`, `tests/resource_policy.rs`): Python's real manager with its own view of time faked (asyncio keeps the real clock, or its timeouts never fire; the first attempt hung for that reason), 25 scenarios, the full snapshot compared after every step. Of eight deliberate breakages of the Rust code, seven were caught; the eighth (a reserved-slot threshold of 2 versus 3) gives the same number for both and cannot show, and one expiry comparison (`>=` versus `>`) was missed until a scenario landed exactly on the expiry second. Not ported: the governor calls (side effects for the caller to make from the changes it sees), the eight-second expiry watcher of interactive playback (a timer task), the asyncio waits. `restore_persisted_resource_controls` belongs with the settings port. |
-| 2026-11-20 | 3 | Decisions of `core/governor.py` (`TransferGovernor`): FloodWait handling and learned lane floors, network cooldown, range and RPC pacing intervals, download-lane pauses and reductions, per-DC file slots, global range slots, playback lanes and emergency mode, playback range admission, upload ramping and backoff, snapshot | `ax-core::governor_policy` | done (not used yet) | Same method (`tools/parity/gen_governor_vectors.py`, `tests/governor.rs`): Python's real governor with its module's time faked and every wait made to raise, so "would have to wait" is recorded as `waits` and no thread is left behind; 440+ steps, the log lines and the full snapshot compared after each. Each permit is a `try_*` with the test of Python's wait loop. 31 deliberate breakages of the Rust code: 26 caught at once; the rest needed scenarios that land exactly on a 30 s boundary, recover a pace down to its learned floor, put a rate dip against the running average, or start an upload ramp from a pair outside the table; two cannot be told apart (an upload threshold that is never 7, a flood timestamp compared against a monotonic clock that is never below 30 s), and one needs two requests waiting at once (`playback_range_waiting > 0` in the range permit), which a single-caller recording cannot produce. Found on the way: `serde_json` parses floats one ulp off unless `float_roundtrip` is on, which the first long float chain exposed (now enabled for `ax-core`); `note_range_success` restores the background range limit to 2, not to the configured 8 (kept). Not ported: the spacing the slot context managers sleep for between requests, the transfer and fingerprint semaphores, everything that sleeps. The mean of the last six range samples uses plain summation where Python's `fmean` is exact; it only feeds a comparison. |
-| 2026-11-20 | 3 | `jobs/orchestrator.py` (`JobOrchestrator`): `prepare` (every admission branch), `effective_priority`, `waiting`/`ready`, execution start, throttled heartbeat, finish, `schedule_failure`, `recover_expired_leases`, `snapshot` | `ax-jobs::orchestrator` (new crate on `ax-db`, `ax-core::resource_policy`, `ax-core::governor_policy`) | done (not used yet) | Same method (`tools/parity/gen_orchestrator_vectors.py`, `tests/orchestrator.rs`): Python's real `JobOrchestrator` over a real `Database`, the real resource manager and governor, and a small fake manager, on one fake clock; 290 steps, the result, the error text and the rows of six tables compared after each (only changed tables are stored, 1.5 MB). Every `prepare` outcome occurs in the recording (ready, delayed, deadline, cancelled, paused, dependency, dependency failed, lane draining, lane capacity, resource, duplicate). Mutations of the Rust code: 36 tried, all but the unobservable ones caught: the dependency lists passed as `payload` are not stored by Python's `set_job_admission`; a priority cannot exceed its base; five congested lanes are impossible with two lanes per job. **Latent Python bug, kept**: `_resource_decision` reads `effective_limits` from the top of `resources.snapshot()`, where it is not (it is under `control`), so it always falls back to the background capacity: the operator's manual category limits and the automatic ones never apply in admission, and the `RESOURCE_CATEGORY_CAPACITY` branch cannot be reached with the real resource manager (the class reservation stops a category first). Fixing it changes which jobs start, so it is a separate, deliberate change. The manager is the `ManagerView` trait; `parse_iso` covers the forms of `datetime.fromisoformat` that stored times take (a `T` or a space, a fraction, `Z` or an offset, date only). The jitter of `hash(job_id)` is a parameter, as for `retry_delay`. |
-| 2026-11-20 | 3 | The pure decisions of `jobs/manager.py`: `job_resource_category`, `_execution_keys` and `execution_lane_keys`, `execution_lanes_conflict`, `execution_lane_capacity` (drain and pressure), `merge_metadata_detail`, `_metadata_pipeline_completion_status`, `_job_is_manual`, and the operations of `metadata_assets.unified_detail` | `ax-jobs::manager_policy` | done (not used yet) | These are the answers the orchestrator asks of its manager. Same method (`tools/parity/gen_manager_policy_vectors.py`, `tests/manager_policy.rs`): 16 job types times 51 detail payloads (valid, empty, not JSON, JSON that is not an object, odd types inside) = 816 jobs, five answers each, plus 66 conflict pairs, 218 capacity cases, 18 merges and 16 completions; Python's exceptions are recorded and reproduced, because the callers do not catch them (a detail that is JSON but not an object, `operations` that is a number: `'int' object is not iterable`, `'list' object has no attribute 'get'`). `merge_metadata_detail` writes with Python's `json.dumps` defaults (`', '`, `': '`, non-ASCII escaped), which differ from the compact form used elsewhere. Of 14 breakages of the Rust code, 12 were caught at once, one needed the operations compared directly, and two cannot show (a pressure rule for a lane that has one slot, and `casefold` against `lower` on a word list that has no special letters). Still in Python: the worker loops, pause/resume/cancel, recovery, supervised children and the lifecycle watchdog, all of which drive engines. |
-| 2026-11-20 | 3 | First engine, chosen because it needs no Telegram: backups of `core/backup/manager.py` (`create_backup`, `inspect_backup`, `list_backups`, `apply_retention`, `stage_restore`, the `AXBK1` encrypted container) | `ax-backup` (new crate on `ax-core` vault and `ax-db`'s SQLite backup API) | done (not wired in) | `UPLOAD_LOCAL`, the engine proposed last, uploads to Telegram, so it waits for the Telegram client like the rest of the transfer family; backups are local only. The method here is interoperation, because a backup holds random salts, nonces and timestamps: Python's real `create_backup` made the committed fixtures (plain, configuration, encrypted with Argon2id and AES-256-GCM, a media-flagged one, a truncated one, a text file), and the Rust crate must inspect, list and stage them with Python's own answers (error texts included: `Backup archive is corrupted`, `This backup is encrypted; a backup password is required`, `Backup password is incorrect or the backup is corrupted`); the other way round, the backups the Rust test writes are opened by Python's `inspect_backup` and `stage_restore` in CI (`tools/parity/check_rust_backup.py`). Retention is compared with Python on 35 cases (five spreads of times across week, month and ISO-year boundaries, seven count settings): the same files are kept. Quirks kept: a stored retention count of 0 means the default (`int(value or default)`), the database goes into the archive through the SQLite backup API and the WAL/SHM sidecars are left out, a credentials file that is not vault-sealed is refused. Differences: the encrypted container is built in memory where Python streams 1 MiB blocks (a very large backup needs the memory), and the manifest lists files in sorted order, not in directory order. **Not done: running it.** The Python manager still runs `BACKUP_CREATE` through `backup_engine.run`; handing that call to the front door (an internal route that runs `ax_backup::create_backup` and reports progress through the job context) is the next step of the engine pattern and needs the job context's progress calls first. |
-| 2026-11-20 | 1 | `metadata/parser.py` (`clean_text`, `canonical_key`, `parse_scene_name`, `split_fused_quality_before_date`, `is_generic_scene_code`) and `metadata/fingerprint.py` (`oshash_from_parts`) | `ax-core::scene_parser` | done (not used yet) | The Phase 1 unit the plan listed and had not done. 1,670 names recorded from Python's parser (171 hand-made for the conventions it documents and for Python's own rules, 1,500 random mixes of 45 pieces from a fixed seed), every field compared, plus the generic-code check, the fused-quality split and OSHASH on 14 file sizes (up to 8 GiB, by formula) and 5 refusals. Differential testing found two ports of Python's rules that a straight translation gets wrong: (1) `re.IGNORECASE` lets U+0130 `İ` and U+0131 `ı` stand for `i`, U+017F `ſ` for `s` and U+212A `K` for `k`, so `İHD` is not a word boundary before `HD`; the `regex` crate folds `ſ` and `K` but not `İ` and `ı` (13 of the first 1,664 names differed, all with `İ`); every literal word written for `(?i)` now goes through a helper that spells those out; (2) Python reports positions as character indices and applies the ones found in the upper-cased text (`ß` becomes `SS`) to the original, which is kept. Also reproduced: `\w` as `isalnum` plus underscore, `\s` with U+001C to U+001F, `int()` on any Unicode decimal digit (a digit block is ten consecutive code points, so the value is the offset in the block), NFC and NFKD with combining classes, full case folding. The regexes use `fancy-regex` for the look-arounds. Not ported: the optional `ftfy` mojibake repair (not in `requirements.txt`; the script refuses to record if it is installed). Mutations: 17 tried, 15 caught, one needed a name of exactly 40 and 41 characters, one is equivalent (case of digits). |
-| 2026-11-20 | 3 | Start-up of `config.py` and `main.py`: choosing the data folder (environment, old environment name, control file, platform default), finishing a queued move (copy, check, remove the old folder), applying a staged restore, creating the folders, the manifest, legacy-data migration, the environment settings, the secrets file, the default settings file, removal of obsolete modules, the instance lock; and the small decisions of `core/desktop_mode.py` (landing path, flag, port, guard cookie, hand-off page) | `ax-config` (new crate on `ax-core`'s vault) | done (not wired in) | Importing `config.py` is Python's start-up, so each of 150 recorded cases (`tools/parity/gen_layout_vectors.py`, `tests/layout.rs`) runs in a fresh Python process with its own files, environment and working folder, and records what the import and each later call returned or raised and the whole file tree afterwards (names and contents, clock times and the restore folder's time stamp masked). The Rust start-up must give the same answers, the same error texts and the same tree: default and overridden folders, `~`, `..`, links, padded and empty variables, a bad control file, 17 queued-move situations (resume from a marker, unrelated target, inside itself, missing source, a failed copy check), 7 staged restores, 31 environment settings, 16 move requests, 10 legacy layouts, 8 obsolete-module cases, 31 desktop cases, the secrets file. The 77 fixed values of `config.py` are not copied by hand: `tools/parity/gen_config_constants.py` writes `constants.rs` from them (CI fails if it is out of date). The instance lock is tested against a real Python process in both directions (Python holds, Rust refused; Rust holds, Python refused with the same words). 49 deliberate breakages of the Rust code: 46 caught, 3 equal to the original (a repeated "settings file exists" check that the copy helper makes again, a dot test and a delete-character test that cannot change the answer). Found on the way: Python's `int()` and `float()` do not strip U+001C to U+001F although `str.strip()` does (a port number written with them is an error, a landing path with them is fine), and a Python bug now fixed: after a data-folder move `CLI_LOG_PATH` kept pointing into the deleted old folder, so the log bundle read no launcher log. Quirks kept: the folders `migrate_legacy_data` lists for certificates, caches, icons and fonts are already made by start-up, so those copies never happen (only the files do); a resumed half-copied move fails its check if the target has files the source lacks; a bad port or timeout stops start-up after the folders are made and before the manifest is written. Differences: `~user` paths and a non-zero float, list or object where the control file expects a path are refused instead of reproduced; `hmac.compare_digest` raises for a non-ASCII text, the port answers no. **Not done:** the Windows branches (the instance lock's `LockFileEx`, local time for the restore folder's name) compile and pass clippy for `x86_64-pc-windows-msvc`, and the lock's own tests run on the Windows runner, but the recorded cases are Unix paths and are not replayed there. Not ported from `main.py`: the uvicorn server and its shutdown, the parent-process watcher, the runtime-folder cleanup and the crash log. `app.py` (`create_app`) is wiring of Python services and routers; it moves with the services it wires. Nothing calls `ax-config` yet. |
-| 2026-11-25 | 3 | `ai/ai_safety.py`: what the assistant may see (`redact_text`, `redact`, `is_secret_name`) and what it may do only with permission (`PermissionBroker`: tiers, protected settings, typed confirmation, expiry, run-once, audit log) | `ax-ai::safety` (new crate) | done (not wired in) | Python's real module is recorded: `redact_text` over 1,957 strings (every pattern, near misses at each length limit, white space and letters that Python's `re` treats in its own way: U+0130, U+0131, U+017F, U+212A, U+001C to U+001F, other scripts' digits), `is_secret_name` over 700 names, `redact` over 190 nested values (falsy values kept, depth limit 12), and 10 scripted broker conversations with a fake clock, numbered ids and executors that succeed or fail, comparing every answer, every log line (message, level, event, details) and the whole state after each step. The patterns are rewritten with the helpers of `ax-core::scene_parser` (Python's `\w`, `\s`, `\b`, case folding). The recording keeps every text as short pieces so no fake key, token or private key sits in the file whole. 42 deliberate breakages: 36 caught at once; 3 equal to the original (a repeated `passwd` alternative, an ASCII-only digit look-ahead, a start-of-text test on names that cannot be secrets), 3 showed that results, a long-expired `expires_in` and separator characters in the typed confirmation were not compared; now they are, and caught. Not wired in: the assistant still runs in Python. |
-| 2026-11-25 | 3 | The assistant's notebook and knowledge index of `ai/ai_knowledge.py`: `Findings` (record, list, decide, counts) and `Knowledge` (index of CHANGELOG, README and docs, signature, ensure/rebuild, search with scoring) | `ax-ai::findings`, `ax-ai::knowledge` | done (not wired in) | Replayed on a real SQLite database made from the fresh schema (21 cases, 426 operations) over folders of files with fixed modification times: the same answers and the same `ai_findings`, `ai_knowledge` and `settings` rows. Kept from Python: the title key (ASCII only, cut after the strip), a rejected finding never written again, 200 open findings at most, `str.split()`/`splitlines()` and `strip()` as Python has them, the position of a match taken in the lower-cased text and applied to the original, 400 rows scored at most, an index with no pieces rebuilt on every `ensure`. 49 deliberate breakages: 47 caught; 2 equal to the original (a heading strip that the next strip repeats, a bonus for non-code pieces when there are none). **Not ported:** the pieces Python takes from the docstrings of the program's modules (`_chunks_code` uses Python's `ast`): once the Python backend is gone there are none to read. |
-| 2026-11-25 | 3 | `ai/ai_persistence.py` (`AIPersistence`): investigations, the active one, chat messages, observations, evidence history | `ax-ai::persistence` | done (not wired in) | 9 cases, 111 operations on the fresh schema: answers, error texts (`ValueError`, `int()` of a bad stored id) and every table compared. Quirks kept: a limit of 0 means the default, the first investigation takes the rows that had none, `json.dumps` with `", "` and `": "` and Python's float text (`1e-05`, `1e+16`), non-ASCII escaped in settings but not in the evidence summary. 37 breakages: all caught except one that cannot change anything. Not ported: `ensure_schema` and `migrate_legacy_schema` (the fresh schema has the tables; old databases wait for the migrations). Not yet ported from `ai/`: the tool registry (`ai_tools.py`: needs the rest of the database layer), the assistant loop and the local model runtime (`ai_assistant.py`, `local_ai_runtime.py`: a subprocess and HTTP), model setup and downloads (`local_ai_setup.py`, `local_models.py`, `model_hub.py`), the diagnostics evidence (`ai_evidence.py`). |
-| | 3 | Schema migrations of `core/database.py` (`_migrate_*`: added columns, backfills, renamed things, 40 or so steps) | - | deferred | Nothing needs them until the Python backend is about to be removed (Phase 6): Python creates and upgrades the database on every start today. Writing them without old databases to test against would be guessing. Method when it is time: take real databases from earlier releases (the owner can supply an anonymised copy of an old `archive.db`; none is in the repository, whose history here is shallow), run Python's upgrade and Rust's on copies, and compare the schema and every row; for steps no old database exercises, age a fresh database by removing what the step adds and compare the same way. |
+1. Phase 0.1, the Telegram spike. This needs a test account; I cannot sign in from a cloud session.
+2. Phase 0.3, route statistics in the log bundle. Small, and settles the 154 routes the text search could not find.
+3. Phase 1 in order: event bus, backups, `ax-config`, AI notebook routes.
