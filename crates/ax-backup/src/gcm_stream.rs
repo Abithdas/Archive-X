@@ -5,7 +5,7 @@
 //! GCM with a 96-bit nonce: `J0 = nonce ‖ 00000001`; the keystream is AES-CTR (32-bit big-endian counter) starting at `J0 + 1`; the tag is
 //! `GHASH_H(ciphertext, zero padded ‖ len(A)·8 ‖ len(C)·8) ⊕ AES_K(J0)` with `H = AES_K(0¹²⁸)`. No associated data is used here.
 
-use aes::cipher::{BlockEncrypt, KeyInit, KeyIvInit, StreamCipher};
+use aes::cipher::{BlockEncrypt, KeyInit, KeyIvInit, StreamCipher, StreamCipherSeek};
 use aes::{Aes256, Block};
 use ghash::universal_hash::UniversalHash;
 use ghash::GHash;
@@ -26,12 +26,12 @@ impl Gcm {
         // H = AES_K(0¹²⁸), the GHASH key.
         let mut h = Block::default();
         Aes256::new(key.into()).encrypt_block(&mut h);
-        // J0 = nonce ‖ 00000001 (the counter value GCM fixes for a 96-bit nonce).
-        let mut j0 = Block::default();
-        j0[..12].copy_from_slice(nonce);
-        j0[15] = 1;
-        // One counter stream from J0: its first block is AES_K(J0), which masks the tag; the data uses the rest, from J0 + 1.
-        let mut ctr = Ctr::new(key.into(), &j0);
+        // The counter stream starts at nonce ‖ 00000000; skipping its first block puts it at J0 = nonce ‖ 00000001, the start GCM fixes for a
+        // 96-bit nonce. Its next block is AES_K(J0), which masks the tag; the data uses the rest, from J0 + 1.
+        let mut iv = Block::default();
+        iv[..12].copy_from_slice(nonce);
+        let mut ctr = Ctr::new(key.into(), &iv);
+        ctr.seek(16u64);
         let mut ek_j0 = Block::default();
         ctr.apply_keystream(&mut ek_j0);
         Gcm { ctr, ghash: GHash::new(&h), ek_j0: ek_j0.into(), pending: Vec::with_capacity(16), len: 0 }
