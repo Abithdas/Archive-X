@@ -1,0 +1,121 @@
+//! `ax-server tool <name>`: one-shot work the Python backend hands to Rust while both exist (Phase 1 of docs/rust-migration-plan.md).
+//!
+//! The request is one JSON object on stdin, so passwords never appear on a command line; the answer is one JSON line on stdout:
+//! `{"ok": true, "result": ...}` or `{"ok": false, "error": "...", "kind": "value" | "vault" | "internal"}`.
+//! * `value`: the same refusal Python raises as `ValueError` (wrong password, corrupted archive, ...): the caller reports it as it is.
+//! * `vault`: the protected-storage key could not be used. The Windows key code in Rust has not been run against keys Python wrote, so the
+//!   caller falls back to its own implementation instead of failing.
+//! * `internal`: anything else; the caller falls back too.
+
+use std::cell::Cell;
+use std::io::{Read, Write};
+use std::path::{Path, PathBuf};
+
+use serde_json::{json, Value};
+
+/// Run a tool if the arguments ask for one; `None` when they do not (the front door starts as usual).
+pub fn run_from_args(args: &[String]) -> Option<i32> {
+    if args.first().map(String::as_str) != Some("tool") {
+        return None;
+    }
+    let name = args.get(1).map(String::as_str).unwrap_or("");
+    let mut input = String::new();
+    if let Err(e) = std::io::stdin().read_to_string(&mut input) {
+        return Some(answer(failure(&format!("cannot read the request: {e}"), "internal")));
+    }
+    let request: Value = match serde_json::from_str(&input) {
+        Ok(v) => v,
+        Err(e) => return Some(answer(failure(&format!("the request is not JSON: {e}"), "internal"))),
+    };
+    let out = match std::panic::catch_unwind(|| run(name, &request)) {
+        Ok(v) => v,
+        Err(_) => failure("the Rust tool stopped unexpectedly", "internal"),
+    };
+    Some(answer(out))
+}
+
+fn answer(v: Value) -> i32 {
+    let mut out = std::io::stdout().lock();
+    let _ = writeln!(out, "{v}");
+    let _ = out.flush();
+    0
+}
+
+fn failure(msg: &str, kind: &str) -> Value {
+    json!({"ok": false, "error": msg, "kind": kind})
+}
+
+/// The tool's answer for a request; public for tests.
+pub fn run(name: &str, request: &Value) -> Value {
+    match name {
+        "backup" => backup(request),
+        other => failure(&format!("unknown tool: {other}"), "internal"),
+    }
+}
+
+fn text<'a>(r: &'a Value, key: &str) -> &'a str {
+    r.get(key).and_then(Value::as_str).unwrap_or("")
+}
+
+fn opt_text<'a>(r: &'a Value, key: &str) -> Option<&'a str> {
+    r.get(key).and_then(Value::as_str).filter(|s| !s.is_empty())
+}
+
+fn path(r: &Value, key: &str) -> PathBuf {
+    PathBuf::from(text(r, key))
+}
+
+fn now_utc() -> String {
+    let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs() as i64).unwrap_or(0);
+    ax_db::jobs::iso_from_unix(secs)
+}
+
+fn backup(r: &Value) -> Value {
+    let vault = ax_core::vault::Vault {
+        secret: ax_core::vault::secret_from_env(),
+        key_dir: path(r, "key_dir"),
+        encrypted_user_files: r
+            .get("encrypted_user_files")
+            .and_then(Value::as_array)
+            .map(|a| a.iter().filter_map(Value::as_str).map(PathBuf::from).collect())
+            .unwrap_or_default(),
+    };
+    let vault_failed = Cell::new(false);
+    let unseal = |payload: &[u8], purpose: &str| -> Result<(), String> {
+        vault.unseal(payload, purpose).map(|_| ()).map_err(|e| {
+            vault_failed.set(true);
+            e.0
+        })
+    };
+    let stamp = text(r, "stamp").to_string();
+    let file_stamp = move || stamp.clone();
+    let env = ax_backup::Env {
+        app_version: text(r, "app_version"),
+        data_manifest_version: r.get("data_manifest_version").and_then(Value::as_i64).unwrap_or(1),
+        now_utc: &now_utc,
+        file_stamp: &file_stamp,
+        unseal: &unseal,
+    };
+    let password = opt_text(r, "password");
+    let outcome = match text(r, "op") {
+        "create" => {
+            if text(r, "stamp").is_empty() {
+                return failure("create needs the local time stamp for the file name", "internal");
+            }
+            ax_backup::create_backup(&path(r, "user_data_dir"), &path(r, "repository"), text(r, "backup_type"), password, &env)
+        }
+        "inspect" => ax_backup::inspect_backup(&path(r, "path"), password, &env),
+        "stage" => ax_backup::stage_restore(&path(r, "user_data_dir"), &path(r, "path"), password, &env),
+        "list" => {
+            let repo = path(r, "repository");
+            Ok(if repo.as_os_str().is_empty() || !Path::new(&repo).exists() { json!([]) } else { Value::Array(ax_backup::list_backups(&repo, &env)) })
+        }
+        other => return failure(&format!("unknown backup operation: {other}"), "internal"),
+    };
+    match outcome {
+        // a list entry whose check failed on the key would show a false error: let Python answer
+        Ok(_) if vault_failed.get() => failure("the protected-storage key could not be used", "vault"),
+        Ok(v) => json!({"ok": true, "result": v}),
+        Err(e) => failure(&e.0, if vault_failed.get() { "vault" } else { "value" }),
+    }
+}

@@ -172,7 +172,11 @@ mod fake {
     fn a_slow_start_that_keeps_reporting_is_not_killed() {
         // 2.4 s to get ready, one line every 0.3 s, against an idle limit of 1 s: it has been quiet for 0.3 s at most, so it lives.
         let dir = tempfile::tempdir().unwrap();
-        let exe = script(&dir, "slow.sh", r#"for i in 1 2 3 4 5 6 7 8; do echo "still starting $i"; sleep 0.3; done; echo "ARCHIVE_X_READY {\"port\": 4244, \"pid\": $$, \"version\": \"t\"}"; sleep 30"#);
+        let exe = script(
+            &dir,
+            "slow.sh",
+            r#"for i in 1 2 3 4 5 6 7 8; do echo "still starting $i"; sleep 0.3; done; echo "ARCHIVE_X_READY {\"port\": 4244, \"pid\": $$, \"version\": \"t\"}"; sleep 30"#,
+        );
         let mut b = spawn(&LaunchOptions { exe, ready_timeout: Some(Duration::from_secs(1)), ..Default::default() }).unwrap();
         assert_eq!(b.port(), 4244);
         b.shutdown(Duration::from_millis(300));

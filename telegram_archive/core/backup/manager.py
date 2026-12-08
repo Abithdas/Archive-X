@@ -55,6 +55,58 @@ SENSITIVE_PREFIXES = ("auth/",)
 
 
 # ==============================================================================
+# SECTION: The Rust implementation (ax-backup)
+# The desktop app bundles the Rust front door; its `tool backup` does the same work in 1 MiB blocks instead of reading whole archives into
+# memory. Python answers when the tool is not there (development, tests), is switched off (ARCHIVE_X_RUST_BACKUP=0), cannot use the
+# protected-storage key, or fails in any way that is not an ordinary refusal.
+# ==============================================================================
+
+def _rust_tool() -> str | None:
+    if os.environ.get("ARCHIVE_X_RUST_BACKUP", "1").strip() == "0":
+        return None
+    exe = os.environ.get("ARCHIVE_X_RUST_TOOL", "").strip()
+    return exe if exe and os.path.isfile(exe) else None
+
+
+def _rust_backup(op: str, **payload: Any) -> dict | list | None:
+    """The Rust tool's result; `None` to let Python do the work. Raises ValueError for the refusals Python itself raises."""
+    exe = _rust_tool()
+    if not exe:
+        return None
+    import subprocess
+    request = {"op": op, "key_dir": str(Path(config.DATA_LOCATION_FILE).parent),
+               "encrypted_user_files": [str(config.SECRETS_PATH), str(config.METADATA_KEYS_PATH), str(config.MEDIA_MANAGER_CONFIG_PATH)],
+               "app_version": config.APP_VERSION, "data_manifest_version": int(config.DATA_MANIFEST_VERSION)}
+    request.update({k: (str(v) if isinstance(v, Path) else v) for k, v in payload.items()})
+    try:
+        proc = subprocess.run([exe, "tool", "backup"], input=json.dumps(request).encode("utf-8"), capture_output=True,
+                              creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        lines = [ln for ln in proc.stdout.decode("utf-8", "replace").splitlines() if ln.strip().startswith("{")]
+        answer = json.loads(lines[-1]) if lines else None
+    except Exception as exc:
+        _rust_fallback(op, f"{type(exc).__name__}: {exc}")
+        return None
+    if not isinstance(answer, dict):
+        _rust_fallback(op, f"no answer (exit code {proc.returncode}): {proc.stderr.decode('utf-8', 'replace')[-300:]}")
+        return None
+    if answer.get("ok"):
+        return answer.get("result")
+    if answer.get("kind") == "value":
+        raise ValueError(str(answer.get("error") or "Backup failed"))
+    _rust_fallback(op, f"{answer.get('kind')}: {answer.get('error')}")
+    return None
+
+
+def _rust_fallback(op: str, why: str) -> None:
+    try:
+        from ..diagnostics import record_event
+        record_event(event="backup.rust_fallback", level="WARN", message=f"Backup {op} done by the Python code instead: {why}"[:600])
+    except Exception:
+        _swallowed_note("manager._rust_fallback")
+
+
+
+# ==============================================================================
 # SECTION: Settings and repository
 # Backup location and settings.
 # ==============================================================================
@@ -223,7 +275,9 @@ def _decrypt_file(src: Path, dst: Path, password: str) -> dict:
 # ==============================================================================
 
 def _open_archive(path: Path, password: str | None, temp_dir: Path):
-    if path.read_bytes()[:len(MAGIC)] == MAGIC:
+    with path.open("rb") as fh:
+        head = fh.read(len(MAGIC))
+    if head == MAGIC:
         if not password:
             raise ValueError("This backup is encrypted; a backup password is required")
         decrypted = temp_dir / "backup.zip"
@@ -232,10 +286,18 @@ def _open_archive(path: Path, password: str | None, temp_dir: Path):
     return path
 
 
+def _is_encrypted(path: Path) -> bool:
+    with path.open("rb") as fh:
+        return fh.read(len(MAGIC)) == MAGIC
+
+
 def inspect_backup(path: str | Path, password: str | None = None) -> dict:
     src = Path(path).expanduser().resolve()
     if not src.is_file():
         raise ValueError("Backup file does not exist")
+    info = _rust_backup("inspect", path=src, password=password or None)
+    if isinstance(info, dict):
+        return info
     with tempfile.TemporaryDirectory(prefix="archive_x_backup_inspect_") as td:
         archive = _open_archive(src, password, Path(td))
         try:
@@ -260,7 +322,7 @@ def inspect_backup(path: str | Path, password: str | None = None) -> dict:
                 missing = [x for x in manifest.get("files", []) if x.get("path") not in names]
                 if missing:
                     raise ValueError(f"Backup is missing {len(missing)} manifest file(s)")
-                return {"ok": True, "manifest": manifest, "size": src.stat().st_size, "encrypted": src.read_bytes()[:len(MAGIC)] == MAGIC}
+                return {"ok": True, "manifest": manifest, "size": src.stat().st_size, "encrypted": _is_encrypted(src)}
         except zipfile.BadZipFile as exc:
             raise ValueError("Backup archive is corrupted") from exc
 
@@ -308,11 +370,22 @@ def create_backup(db, *, backup_type: str = "full_application", password: str | 
     repo = Path(repository_path).expanduser().resolve() if repository_path else repository(db)
     if repo == root or root in repo.parents:
         raise ValueError("Backup repository cannot be inside Archive X data")
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    try:
+        made = _rust_backup("create", user_data_dir=root, repository=repo, backup_type=backup_type, password=password or None, stamp=timestamp)
+    except ValueError as exc:
+        db.set_setting("backup_last_error", f"{type(exc).__name__}: {exc}")
+        raise
+    if isinstance(made, dict):
+        verified_at = (made.get("manifest") or {}).get("verified_at") or _now()
+        db.set_setting("backup_last_success", verified_at)
+        db.set_setting("backup_last_error", "")
+        made["retention"] = apply_retention(db)
+        return made
     repo.mkdir(parents=True, exist_ok=True)
     if backup_type not in {"configuration", "full_application"}:
         raise ValueError("Unsupported backup type")
 
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     final = repo / f"Archive_X_Backup_{timestamp}.axbackup"
     tmp_zip = repo / f".{final.stem}.zip.tmp"
     manifest = {
@@ -399,6 +472,12 @@ def list_backups(db) -> list[dict]:
     repo = repository(db)
     if not repo.exists():
         return []
+    try:
+        listed = _rust_backup("list", repository=repo)
+    except ValueError:
+        listed = None
+    if isinstance(listed, list):
+        return listed
     out = []
     for p in sorted(repo.glob("*.axbackup"), key=lambda x: x.stat().st_mtime, reverse=True):
         try:
@@ -425,6 +504,9 @@ def list_backups(db) -> list[dict]:
 def stage_restore(db, backup_path: str, password: str | None = None) -> dict:
     """Validate a backup and stage it to be applied on next startup."""
     src = Path(backup_path).expanduser().resolve()
+    staged = _rust_backup("stage", user_data_dir=config.USER_DATA_DIR.resolve(), path=src, password=password or None)
+    if isinstance(staged, dict):
+        return staged
     info = inspect_backup(src, password)
     if info["manifest"].get("media_included"):
         raise ValueError("Media-inclusive restores are not supported by this staged restore yet")

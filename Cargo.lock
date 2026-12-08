@@ -303,11 +303,14 @@ dependencies = [
 name = "ax-backup"
 version = "0.1.0"
 dependencies = [
+ "aes",
  "aes-gcm",
  "argon2",
  "ax-core",
  "ax-db",
+ "ctr",
  "getrandom 0.2.17",
+ "ghash",
  "serde_json",
  "sha2",
  "tempfile",
@@ -392,6 +395,7 @@ dependencies = [
 name = "ax-server"
 version = "0.1.0"
 dependencies = [
+ "ax-backup",
  "ax-core",
  "ax-db",
  "ax-faces",

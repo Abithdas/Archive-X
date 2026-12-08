@@ -15,3 +15,4 @@ pub mod optimize;
 pub mod proxy;
 pub mod server;
 pub mod static_files;
+pub mod tool;

@@ -10,11 +10,11 @@ use std::fs::{self, File};
 use std::io::{Read, Write};
 use std::path::{Component, Path, PathBuf};
 
-use aes_gcm::aead::{AeadInPlace, KeyInit};
-use aes_gcm::{Aes256Gcm, Nonce};
 use ax_core::vault::{protected_purpose, MAGIC as VAULT_MAGIC};
 use serde_json::{json, Map, Value};
 use sha2::{Digest, Sha256};
+
+pub mod gcm_stream;
 
 pub const BACKUP_FORMAT: &str = "archive-x-backup";
 pub const BACKUP_FORMAT_VERSION: i64 = 1;
@@ -140,76 +140,135 @@ pub fn derive_key(password: &str, salt: &[u8]) -> R<[u8; 32]> {
     out.as_bytes().try_into().map_err(|_| BackupError("key derivation gave the wrong length".into()))
 }
 
-/// `_encrypt_file`: header, ciphertext, tag. (The whole file is held in memory, where Python streams it in 1 MiB blocks.)
+const BLOCK: usize = 1024 * 1024;
+
+/// `_encrypt_file`: header, ciphertext, tag, streamed in 1 MiB blocks like Python (a backup can be several GB).
 pub fn encrypt_file(src: &Path, dst: &Path, password: &str, salt: &[u8], nonce: &[u8; 12], created_at: &str) -> R<()> {
     let key = derive_key(password, salt)?;
-    let cipher = Aes256Gcm::new_from_slice(&key).map_err(|e| BackupError(e.to_string()))?;
-    let mut data = fs::read(src)?;
-    let tag = cipher.encrypt_in_place_detached(Nonce::from_slice(nonce), b"", &mut data).map_err(|_| BackupError("encryption failed".into()))?;
     if let Some(parent) = dst.parent() {
         fs::create_dir_all(parent)?;
     }
     let header = json!({"format": BACKUP_FORMAT, "version": BACKUP_FORMAT_VERSION, "encrypted": true, "kdf": "argon2id", "salt": to_hex(salt), "nonce": to_hex(nonce), "created_at": created_at});
     let raw = serde_json::to_vec(&header).unwrap(); // compact: separators (",", ":")
-    let mut out = File::create(dst)?;
+    let mut input = File::open(src)?;
+    let mut out = std::io::BufWriter::with_capacity(BLOCK, File::create(dst)?);
     out.write_all(MAGIC)?;
     out.write_all(&(raw.len() as u32).to_be_bytes())?;
     out.write_all(&raw)?;
-    out.write_all(&data)?;
-    out.write_all(&tag)?;
+    let mut gcm = gcm_stream::Gcm::new(&key, nonce);
+    let mut buf = vec![0u8; BLOCK];
+    loop {
+        let n = read_full(&mut input, &mut buf)?;
+        if n == 0 {
+            break;
+        }
+        gcm.encrypt(&mut buf[..n]);
+        out.write_all(&buf[..n])?;
+    }
+    out.write_all(&gcm.tag())?;
+    out.into_inner().map_err(|e| BackupError(e.to_string()))?.sync_all()?;
     Ok(())
 }
 
-/// `_decrypt_file`: the plain ZIP bytes and the header.
-pub fn decrypt_file(src: &Path, password: &str) -> R<(Vec<u8>, Value)> {
-    let bytes = fs::read(src)?;
-    if bytes.len() < MAGIC.len() + 4 || &bytes[..MAGIC.len()] != MAGIC {
-        return err("Invalid Archive X encrypted backup header");
+/// Fill `buf` as far as the input allows (a short read is not the end of a file).
+fn read_full(f: &mut impl Read, buf: &mut [u8]) -> std::io::Result<usize> {
+    let mut n = 0;
+    while n < buf.len() {
+        match f.read(&mut buf[n..]) {
+            Ok(0) => break,
+            Ok(k) => n += k,
+            Err(e) if e.kind() == std::io::ErrorKind::Interrupted => {}
+            Err(e) => return Err(e),
+        }
     }
-    let size = u32::from_be_bytes(bytes[MAGIC.len()..MAGIC.len() + 4].try_into().unwrap()) as usize;
-    let start = MAGIC.len() + 4;
-    let header: Value = bytes
-        .get(start..start + size)
-        .and_then(|h| serde_json::from_slice(h).ok())
-        .ok_or_else(|| BackupError("Invalid Archive X encrypted backup header".into()))?;
-    let salt = header
-        .get("salt")
-        .and_then(Value::as_str)
-        .and_then(from_hex)
-        .ok_or_else(|| BackupError("Invalid Archive X encrypted backup header".into()))?;
-    let nonce = header
-        .get("nonce")
-        .and_then(Value::as_str)
-        .and_then(from_hex)
-        .filter(|n| n.len() == 12)
-        .ok_or_else(|| BackupError("Invalid Archive X encrypted backup header".into()))?;
+    Ok(n)
+}
+
+/// `_decrypt_file`: decrypt the container into `dst` in 1 MiB blocks and return its header. The tag is checked at the end; on any failure
+/// `dst` is removed, so nothing unauthenticated is left behind.
+pub fn decrypt_file(src: &Path, dst: &Path, password: &str) -> R<Value> {
+    let bad_header = || BackupError("Invalid Archive X encrypted backup header".into());
+    let mut f = File::open(src)?;
+    let total = f.metadata()?.len();
+    let mut magic = vec![0u8; MAGIC.len()];
+    if read_full(&mut f, &mut magic)? != MAGIC.len() || magic != MAGIC {
+        return Err(bad_header());
+    }
+    let mut size = [0u8; 4];
+    if read_full(&mut f, &mut size)? != 4 {
+        return Err(bad_header());
+    }
+    let size = u32::from_be_bytes(size) as usize;
+    let mut raw = vec![0u8; size];
+    if read_full(&mut f, &mut raw)? != size {
+        return Err(bad_header());
+    }
+    let header: Value = serde_json::from_slice(&raw).map_err(|_| bad_header())?;
+    let salt = header.get("salt").and_then(Value::as_str).and_then(from_hex).ok_or_else(bad_header)?;
+    let nonce: [u8; 12] = header.get("nonce").and_then(Value::as_str).and_then(from_hex).and_then(|n| n.try_into().ok()).ok_or_else(bad_header)?;
     let key = derive_key(password, &salt)?;
-    let body = &bytes[start + size..];
-    if body.len() < 16 {
+    let body_start = (MAGIC.len() + 4 + size) as u64;
+    if total < body_start + 16 {
         return err("Encrypted backup is incomplete");
     }
-    let (cipher_text, tag) = body.split_at(body.len() - 16);
-    let mut buf = cipher_text.to_vec();
-    let cipher = Aes256Gcm::new_from_slice(&key).map_err(|e| BackupError(e.to_string()))?;
-    cipher
-        .decrypt_in_place_detached(Nonce::from_slice(&nonce), b"", &mut buf, aes_gcm::Tag::from_slice(tag))
-        .map_err(|_| BackupError("Backup password is incorrect or the backup is corrupted".into()))?;
-    Ok((buf, header))
+    let mut remaining = total - body_start - 16;
+    let result = (|| -> R<()> {
+        let mut out = std::io::BufWriter::with_capacity(BLOCK, File::create(dst)?);
+        let mut gcm = gcm_stream::Gcm::new(&key, &nonce);
+        let mut buf = vec![0u8; BLOCK];
+        while remaining > 0 {
+            let want = (remaining as usize).min(BLOCK);
+            if read_full(&mut f, &mut buf[..want])? != want {
+                return err("Encrypted backup is incomplete");
+            }
+            remaining -= want as u64;
+            gcm.decrypt(&mut buf[..want]);
+            out.write_all(&buf[..want])?;
+        }
+        let mut tag = [0u8; 16];
+        if read_full(&mut f, &mut tag)? != 16 || !gcm.verify(&tag) {
+            return err("Backup password is incorrect or the backup is corrupted");
+        }
+        out.flush()?;
+        Ok(())
+    })();
+    if result.is_err() {
+        let _ = fs::remove_file(dst);
+    }
+    result.map(|_| header)
 }
 
 fn is_encrypted(path: &Path) -> std::io::Result<bool> {
     let mut head = vec![0u8; MAGIC.len()];
-    let n = File::open(path)?.read(&mut head)?;
+    let n = read_full(&mut File::open(path)?, &mut head)?;
     Ok(&head[..n] == MAGIC)
 }
 
-/// The ZIP bytes of a backup file: itself, or what its encrypted container holds.
-fn open_archive(path: &Path, password: Option<&str>) -> R<Vec<u8>> {
+/// A backup's ZIP on disk: the file itself, or a temporary decrypted copy that is removed when this is dropped.
+enum Opened {
+    Plain(PathBuf),
+    Decrypted(tempfile::TempPath),
+}
+
+impl Opened {
+    fn zip(&self) -> R<zip::ZipArchive<std::io::BufReader<File>>> {
+        let path: &Path = match self {
+            Opened::Plain(p) => p,
+            Opened::Decrypted(t) => t,
+        };
+        zip::ZipArchive::new(std::io::BufReader::new(File::open(path)?)).map_err(|_| BackupError("Backup archive is corrupted".into()))
+    }
+}
+
+/// The ZIP of a backup file: itself, or what its encrypted container holds (decrypted to a temporary file, not into memory).
+fn open_archive(path: &Path, password: Option<&str>) -> R<Opened> {
     if is_encrypted(path)? {
         let Some(password) = password.filter(|p| !p.is_empty()) else { return err("This backup is encrypted; a backup password is required") };
-        return Ok(decrypt_file(path, password)?.0);
+        let tmp = tempfile::Builder::new().prefix("archive_x_decrypt_").suffix(".zip").tempfile()?.into_temp_path();
+        decrypt_file(path, &tmp, password)?;
+        return Ok(Opened::Decrypted(tmp));
     }
-    Ok(fs::read(path)?)
+    Ok(Opened::Plain(path.to_path_buf()))
 }
 
 /// `Path.resolve()` for a path that may not exist: absolute, `.` and `..` removed, symlinks of the existing part followed.
@@ -249,8 +308,8 @@ pub fn inspect_backup(path: &Path, password: Option<&str>, env: &Env) -> R<Value
         return err("Backup file does not exist");
     }
     let encrypted = is_encrypted(&src)?;
-    let bytes = open_archive(&src, password)?;
-    let mut zf = zip::ZipArchive::new(std::io::Cursor::new(bytes)).map_err(|_| BackupError("Backup archive is corrupted".into()))?;
+    let opened = open_archive(&src, password)?;
+    let mut zf = opened.zip()?;
     // `testzip`: every member must read to the end with a good checksum
     for i in 0..zf.len() {
         let mut member = zf.by_index(i).map_err(|_| BackupError("Backup archive is corrupted".into()))?;
@@ -509,8 +568,8 @@ pub fn apply_retention(repo: &Path, daily: usize, weekly: usize, monthly: usize,
     json!({"kept": keep.len(), "deleted": deleted})
 }
 
-fn extract(zip_bytes: Vec<u8>, stage: &Path) -> R<()> {
-    let mut zf = zip::ZipArchive::new(std::io::Cursor::new(zip_bytes)).map_err(|_| BackupError("Backup archive is corrupted".into()))?;
+fn extract(opened: Opened, stage: &Path) -> R<()> {
+    let mut zf = opened.zip()?;
     for i in 0..zf.len() {
         let mut member = zf.by_index(i).map_err(|e| BackupError(e.to_string()))?;
         let Some(rel) = member.enclosed_name() else { continue };

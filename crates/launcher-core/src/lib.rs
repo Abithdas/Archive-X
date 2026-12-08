@@ -224,6 +224,10 @@ impl Backend {
         if let Some(k) = &proxy_key {
             cmd.env("ARCHIVE_X_PROXY_KEY", k);
         }
+        // The same binary runs one-shot Rust work for the backend (`ax-server tool ...`, backups first).
+        if let Some(fd) = &opts.front_door {
+            cmd.env("ARCHIVE_X_RUST_TOOL", &fd.exe);
+        }
         if let Some(d) = &opts.data_dir {
             cmd.env("ARCHIVE_X_DATA_DIR", d);
         }
