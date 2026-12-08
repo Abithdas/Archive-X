@@ -294,11 +294,24 @@ pub fn absolute(p: &Path) -> PathBuf {
         }
         existing.pop();
     }
-    let mut real = fs::canonicalize(&existing).unwrap_or(existing);
+    let mut real = fs::canonicalize(&existing).map(without_verbatim_prefix).unwrap_or(existing);
     for t in tail.into_iter().rev() {
         real.push(t);
     }
     real
+}
+
+/// Windows' `canonicalize` gives `\\?\C:\x` and `\\?\UNC\server\share`; Python's `resolve()` gives `C:\x` and `\\server\share`, and the two
+/// must name a backup the same way (Python compares the paths Rust returns). Elsewhere the path is returned unchanged.
+fn without_verbatim_prefix(p: PathBuf) -> PathBuf {
+    let s = p.to_string_lossy();
+    if let Some(rest) = s.strip_prefix(r"\\?\UNC\") {
+        return PathBuf::from(format!(r"\\{rest}"));
+    }
+    match s.strip_prefix(r"\\?\") {
+        Some(rest) if rest.as_bytes().get(1) == Some(&b':') => PathBuf::from(rest),
+        _ => p,
+    }
 }
 
 /// `inspect_backup`: validate a backup and return `{ok, manifest, size, encrypted}`.
@@ -639,4 +652,18 @@ pub fn stage_restore(user_data_dir: &Path, backup_path: &Path, password: Option<
         let _ = fs::remove_dir_all(&stage);
     }
     result
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn windows_verbatim_paths_are_shown_as_python_shows_them() {
+        assert_eq!(without_verbatim_prefix(PathBuf::from(r"\\?\C:\Users\me\backups")), PathBuf::from(r"C:\Users\me\backups"));
+        assert_eq!(without_verbatim_prefix(PathBuf::from(r"\\?\UNC\server\share\b")), PathBuf::from(r"\\server\share\b"));
+        // a verbatim path that is not a drive path keeps its prefix, and other paths are unchanged
+        assert_eq!(without_verbatim_prefix(PathBuf::from(r"\\?\Volume{1}\b")), PathBuf::from(r"\\?\Volume{1}\b"));
+        assert_eq!(without_verbatim_prefix(PathBuf::from("/home/me/backups")), PathBuf::from("/home/me/backups"));
+    }
 }

@@ -6,7 +6,7 @@
 //! `GHASH_H(ciphertext, zero padded ‖ len(A)·8 ‖ len(C)·8) ⊕ AES_K(J0)` with `H = AES_K(0¹²⁸)`. No associated data is used here.
 
 use aes::cipher::{BlockEncrypt, KeyInit, KeyIvInit, StreamCipher};
-use aes::Aes256;
+use aes::{Aes256, Block};
 use ghash::universal_hash::UniversalHash;
 use ghash::GHash;
 
@@ -23,17 +23,18 @@ pub struct Gcm {
 
 impl Gcm {
     pub fn new(key: &[u8; 32], nonce: &[u8; 12]) -> Gcm {
-        let aes = Aes256::new(key.into());
-        let mut h = [0u8; 16].into();
-        aes.encrypt_block(&mut h);
-        let mut j0 = [0u8; 16];
+        // H = AES_K(0¹²⁸), the GHASH key.
+        let mut h = Block::default();
+        Aes256::new(key.into()).encrypt_block(&mut h);
+        // J0 = nonce ‖ 00000001 (the counter value GCM fixes for a 96-bit nonce).
+        let mut j0 = Block::default();
         j0[..12].copy_from_slice(nonce);
         j0[15] = 1;
-        let mut ek = j0.into();
-        aes.encrypt_block(&mut ek);
-        let mut start = j0;
-        start[15] = 2;
-        Gcm { ctr: Ctr::new(key.into(), &start.into()), ghash: GHash::new(&h), ek_j0: ek.into(), pending: Vec::with_capacity(16), len: 0 }
+        // One counter stream from J0: its first block is AES_K(J0), which masks the tag; the data uses the rest, from J0 + 1.
+        let mut ctr = Ctr::new(key.into(), &j0);
+        let mut ek_j0 = Block::default();
+        ctr.apply_keystream(&mut ek_j0);
+        Gcm { ctr, ghash: GHash::new(&h), ek_j0: ek_j0.into(), pending: Vec::with_capacity(16), len: 0 }
     }
 
     fn hash(&mut self, cipher_text: &[u8]) {
@@ -97,6 +98,15 @@ mod tests {
     use aes_gcm::aead::AeadInPlace;
     use aes_gcm::{Aes256Gcm, Nonce};
 
+    /// A fresh key and nonce from the OS for each test: the check is against `aes_gcm`, so no fixed value is needed.
+    fn key_and_nonce() -> ([u8; 32], [u8; 12]) {
+        let mut key = [0u8; 32];
+        let mut nonce = [0u8; 12];
+        getrandom::getrandom(&mut key).unwrap();
+        getrandom::getrandom(&mut nonce).unwrap();
+        (key, nonce)
+    }
+
     fn reference(key: &[u8; 32], nonce: &[u8; 12], data: &[u8]) -> (Vec<u8>, [u8; 16]) {
         let mut buf = data.to_vec();
         let tag = Aes256Gcm::new_from_slice(key).unwrap().encrypt_in_place_detached(Nonce::from_slice(nonce), b"", &mut buf).unwrap();
@@ -105,8 +115,7 @@ mod tests {
 
     #[test]
     fn matches_the_whole_message_cipher_for_every_length_and_split() {
-        let key = [7u8; 32];
-        let nonce = [9u8; 12];
+        let (key, nonce) = key_and_nonce();
         for len in [0usize, 1, 15, 16, 17, 31, 32, 33, 1000, 65_537] {
             let data: Vec<u8> = (0..len).map(|i| (i * 31 % 251) as u8).collect();
             let (want, want_tag) = reference(&key, &nonce, &data);
@@ -131,8 +140,7 @@ mod tests {
 
     #[test]
     fn a_changed_byte_or_tag_is_refused() {
-        let key = [1u8; 32];
-        let nonce = [2u8; 12];
+        let (key, nonce) = key_and_nonce();
         let (mut ct, tag) = reference(&key, &nonce, b"some backup bytes here");
         let mut d = Gcm::new(&key, &nonce);
         d.decrypt(&mut ct.clone());
