@@ -65,6 +65,7 @@ pub const ROUTES: &[&str] = &[
     "video_lookup",
     "mapping_locks",
     "mapping_history",
+    "library_summary",
 ];
 
 /// A request that belongs to an enabled native route.
@@ -282,6 +283,7 @@ impl Native {
             "/api/settings/weblogin" => ("settings_weblogin", None),
             "/api/videos/lookup" => ("video_lookup", None),
             "/api/mapping/locks" => ("mapping_locks", None),
+            "/api/operations/library-summary" => ("library_summary", None),
             _ => {
                 let rest = path.strip_prefix("/api/")?;
                 let (kind, tail) = rest.split_once('/')?;
@@ -422,6 +424,11 @@ impl Native {
             }
             "mapping_locks" => {
                 let resp = self.mapping_locks(query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "library_summary" => {
+                let resp = self.library_summary(headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }

@@ -2,7 +2,10 @@
 //!
 //! - `GET /api/videos/lookup?channel_id=&message_id=` (routes_library.py `lookup_video`): the catalogued media id of a Telegram message;
 //! - `GET /api/mapping/locks?media_ids=1,2` (`mapping_locks`): the locked mapping fields of those videos;
-//! - `GET /api/mapping/history/{media_id}` (`mapping_history`): the last 100 mapping changes of a video.
+//! - `GET /api/mapping/history/{media_id}` (`mapping_history`): the last 100 mapping changes of a video;
+//! - `GET /api/operations/library-summary` (routes_system.py, `library_health.library_catalogue_counts`): the Library's counts for the
+//!   Operations overview. `/api/operations` is a management page, which Python reads unfiltered (it counts both modes), so this one reads
+//!   the real tables (`main.`), not the mode's views; a view in `main` reads `main` tables too.
 //!
 //! Both prefixes are on Python's content-filtered list (app.py `ContentFilterMiddleware.CONTENT`), and the front door's read connection is
 //! the filtered one, so `media` here is what the current SFW / NSFW mode shows, as in Python. Input Python would fail on (a number `int()`
@@ -90,6 +93,29 @@ impl Native {
     pub(crate) async fn mapping_history(&self, media_id: i64, request: &HeaderMap) -> Option<Response<Body>> {
         let read = self.db.read(move |c| rows_with(c, "SELECT * FROM metadata_mapping_history WHERE video_id=? ORDER BY id DESC LIMIT 100", [media_id])).await;
         self.reply(read.map(|rows| Value::Array(rows.into_iter().map(Value::Object).collect())), request, "mapping history")
+    }
+
+    pub(crate) async fn library_summary(&self, request: &HeaderMap) -> Option<Response<Body>> {
+        const LIBRARY: &str = "SELECT id FROM main.archive_x_library_media";
+        let read = self
+            .db
+            .read(|c| {
+                let count = |sql: &str| c.query_row(sql, [], |r| r.get::<_, Option<i64>>(0)).map(|n| n.unwrap_or(0));
+                let videos = count("SELECT COUNT(*) FROM main.archive_x_library_media")?;
+                let performers = count(&format!(
+                    "SELECT COUNT(*) FROM (SELECT p.id FROM main.performers p LEFT JOIN (\
+                     SELECT performer_id,video_id FROM main.video_performers WHERE video_id IN ({LIBRARY}) UNION \
+                     SELECT performer_id,video_id FROM main.local_video_performers WHERE video_id IN ({LIBRARY})\
+                     ) linked ON linked.performer_id=p.id GROUP BY p.id HAVING COUNT(DISTINCT linked.video_id)>0 OR p.name='Unknown Performer')"
+                ))?;
+                let studios = count(&format!(
+                    "SELECT COUNT(*) FROM (SELECT s.id FROM main.studios s LEFT JOIN main.video_studios vs ON vs.studio_id=s.id \
+                     GROUP BY s.id HAVING COUNT(DISTINCT CASE WHEN vs.video_id IN ({LIBRARY}) THEN vs.video_id END)>0 OR s.name='Unknown Studio')"
+                ))?;
+                Ok(json!({"videos": videos, "performers": performers, "studios": studios}))
+            })
+            .await;
+        self.reply(read, request, "library summary")
     }
 
     fn reply(&self, read: Result<Value, ax_db::DbError>, request: &HeaderMap, what: &str) -> Option<Response<Body>> {
