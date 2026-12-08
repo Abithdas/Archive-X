@@ -447,6 +447,35 @@ def prepare_video(src: Path, ffmpeg: str, ffprobe: str) -> Optional[Path]:
 
 
 
+def mp4_index_is_first(path: Path) -> bool:
+    """True when the file's `moov` index comes before its `mdat` data (it already streams: nothing to rewrite). Reads only the top-level box headers, which are
+    at the start of the file; anything it cannot read as an MP4 gives False and the file is remuxed as before."""
+    import struct
+    try:
+        if Path(path).suffix.lower() not in (".mp4", ".m4v", ".mov"):
+            return False
+        with open(path, "rb") as fh:
+            offset, size_total = 0, os.fstat(fh.fileno()).st_size
+            for _ in range(64):
+                fh.seek(offset)
+                header = fh.read(16)
+                if len(header) < 8:
+                    return False
+                size, kind = struct.unpack(">I4s", header[:8])
+                if kind == b"moov":
+                    return True
+                if kind == b"mdat":
+                    return False
+                if size == 1 and len(header) >= 16:
+                    size = struct.unpack(">Q", header[8:16])[0]
+                if size < 8 or offset + size > size_total:
+                    return False
+                offset += size
+    except (OSError, struct.error):
+        return False
+    return False
+
+
 async def prepare_video_async(ctx: JobContext, src: Path, ffmpeg: str, ffprobe: str, item_index: int, total: int,
                               work_dir: Optional[Path] = None) -> Optional[Path]:
     """Prepare a streamable MP4 while reporting real FFmpeg progress."""
@@ -462,22 +491,67 @@ async def prepare_video_async(ctx: JobContext, src: Path, ffmpeg: str, ffprobe: 
     if direct_streamable:
         if not ffmpeg:
             raise RuntimeError("FFmpeg is required to place the MP4 index at the start before uploading")
+        if await asyncio.to_thread(mp4_index_is_first, src):
+            # Already laid out for streaming: copying 3 GB to say so took minutes on a hard disk and changed nothing.
+            ctx.report(completed=item_index, total=total, current_item=src.name, force=True,
+                       operation=f"Already ready to stream — {src.name}", progress=(100.0 * item_index / max(total, 1)))
+            return src
         if work_dir is not None:
             work_dir.mkdir(parents=True, exist_ok=True)
             out = work_dir / (src.stem + "_faststart.mp4")
         else:
             out = src.with_name(src.stem + "_faststart.mp4")
         cmd = [ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-i", str(src),
-               "-map", "0", "-c", "copy", "-movflags", "+faststart", str(out)]
+               # Only the pictures and the sound: `-map 0` also took data and unknown tracks (camera timecode, "mp4s" system streams), which an MP4 cannot
+               # hold ("Could not find tag for codec none in stream #2"), so those files could never be uploaded. Telegram plays video and audio only.
+               "-map", "0:v", "-map", "0:a?", "-dn", "-sn", "-c", "copy", "-movflags", "+faststart", str(out)]
+        remux_proc: list = []
+
         def _remux_faststart():
-            completed = subprocess.run(cmd, capture_output=True, text=True, timeout=900)
-            if completed.returncode != 0:
-                raise RuntimeError((completed.stderr or "FFmpeg faststart remux failed")[-1200:])
+            proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            remux_proc.append(proc)
+            try:
+                _stdout, stderr = proc.communicate(timeout=1800)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.communicate()
+                raise RuntimeError("FFmpeg faststart remux timed out")
+            if proc.returncode != 0:
+                raise RuntimeError((stderr or "FFmpeg faststart remux failed")[-1200:])
             if not out.is_file() or out.stat().st_size <= 0:
                 raise RuntimeError("FFmpeg faststart remux produced no output")
             return out
+
+        async def _remux_supervised():
+            """The copy of a 3 GB file takes minutes and printed nothing: the watchdog saw no sign of life and stopped the whole upload after 22 minutes
+            (heartbeat_lag, 8 Dec). The wait now reports how much of the file is copied, so the job is seen working and the page shows it."""
+            worker = asyncio.ensure_future(asyncio.to_thread(_remux_faststart))
+            try:
+                total_bytes = max(1, int(src.stat().st_size))
+            except OSError:
+                total_bytes = 1
+            try:
+                while True:
+                    done, _ = await asyncio.wait({worker}, timeout=2.0)
+                    if done:
+                        return await worker
+                    try:
+                        written = int(out.stat().st_size) if out.exists() else 0
+                    except OSError:
+                        written = 0
+                    pct = min(99.0, 100.0 * written / total_bytes)
+                    ctx.report(completed=item_index, total=total, current_item=src.name, progress=pct, force=True,
+                               operation=f"Preparing {src.name} for Telegram (moving its index to the front) · {pct:.0f}%")
+            except BaseException:
+                for proc in remux_proc:
+                    try:
+                        if proc.poll() is None:
+                            proc.kill()
+                    except Exception:
+                        pass
+                raise
         try:
-            out = await ctx.blocking(_remux_faststart)
+            out = await ctx.cancellable(_remux_supervised, activity=True)
         except Exception as exc:
             raise RuntimeError(f"Could not faststart-remux {src.name}: {exc}") from exc
         ctx.report(completed=item_index, total=total, current_item=src.name,

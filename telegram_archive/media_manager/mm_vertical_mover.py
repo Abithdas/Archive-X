@@ -1341,37 +1341,50 @@ def _transfer_duplicate_keys(message, oshash=""):
 
 
 def _transfer_saved_oshashes(db, channel_id):
-    """Read known OSHASH values for a channel in one short read-only query pass."""
+    """Read known OSHASH values for a channel in two short read-only queries, joined here.
+
+    The first version joined the channel's document locations to `media` on CAST(source_channel) = ... AND CAST(source_message_id) = ...: casts on
+    the table's own columns keep SQLite from using its index, so each of the ~12,000 locations scanned the whole media table, and the transfer sat
+    silent for minutes after its metadata pass (the watchdog stopped it twice). Plain comparisons use the index; the join is a dictionary."""
     if db is None:
         return {}
     result = {}
+
+    def clean(value):
+        text = str(value or "").strip().lower()
+        return text if len(text) == 16 and all(ch in "0123456789abcdef" for ch in text) else ""
+
+    def first_filled(*values):
+        for value in values:
+            text = str(value or "").strip().lower()
+            if text:
+                return text
+        return ""
     try:
         with db.reading() as conn:
-            rows = conn.execute(
-                "SELECT l.message_id AS message_id, "
-                "COALESCE(NULLIF(LOWER(TRIM(r.oshash)),''),NULLIF(LOWER(TRIM(m.uploaded_oshash)),''),"
-                "NULLIF(LOWER(TRIM(m.oshash)),''),'') AS oshash "
-                "FROM telegram_document_locations l "
+            media_by_message: dict[int, str] = {}
+            for row in conn.execute(
+                "SELECT source_message_id AS message_id, uploaded_oshash, oshash FROM media WHERE source_channel=?",
+                (str(channel_id),),
+            ):
+                try:
+                    media_by_message.setdefault(int(row["message_id"]), first_filled(row["uploaded_oshash"], row["oshash"]))
+                except (TypeError, ValueError):
+                    continue
+            for row in conn.execute(
+                "SELECT l.message_id AS message_id, r.oshash AS oshash FROM telegram_document_locations l "
                 "LEFT JOIN telegram_document_registry r ON r.registry_key=l.registry_key "
-                "LEFT JOIN media m ON CAST(m.source_channel AS TEXT)=l.channel_id "
-                "AND CAST(m.source_message_id AS INTEGER)=l.message_id "
                 "WHERE l.channel_id=? AND l.location_state='PRESENT'",
                 (str(channel_id),),
-            ).fetchall()
-            for row in rows:
-                fingerprint = str(row["oshash"] or "").strip().lower()
-                if len(fingerprint) == 16 and all(ch in "0123456789abcdef" for ch in fingerprint):
-                    result[int(row["message_id"])] = fingerprint
-            rows = conn.execute(
-                "SELECT CAST(source_message_id AS INTEGER) AS message_id, "
-                "COALESCE(NULLIF(LOWER(TRIM(uploaded_oshash)),''),NULLIF(LOWER(TRIM(oshash)),''),'') AS oshash "
-                "FROM media WHERE CAST(source_channel AS TEXT)=?",
-                (str(channel_id),),
-            ).fetchall()
-            for row in rows:
-                fingerprint = str(row["oshash"] or "").strip().lower()
-                if len(fingerprint) == 16 and all(ch in "0123456789abcdef" for ch in fingerprint):
-                    result.setdefault(int(row["message_id"]), fingerprint)
+            ):
+                mid = int(row["message_id"])
+                fingerprint = clean(first_filled(row["oshash"], media_by_message.get(mid)))
+                if fingerprint:
+                    result[mid] = fingerprint
+            for mid, value in media_by_message.items():
+                fingerprint = clean(value)
+                if fingerprint:
+                    result.setdefault(mid, fingerprint)
     except Exception as exc:
         try:
             db.log(f"Transfer duplicate OSHASH lookup failed for channel {channel_id}: {type(exc).__name__}: {exc}", "WARN")
@@ -1628,13 +1641,14 @@ async def transfer_prefetch_metadata(client, source, candidates, state, db=None)
     print(f"\n[PREFETCH COMPLETE] {len(candidates):,} item(s) | metadata ready: {ready:,} | elapsed: {elapsed:.1f}s")
 
 
-def _prefilter_known_ids(conn, source_key, ids, max_minutes, resolution_filter):
+def _prefilter_known_ids(conn, source_key, ids, max_minutes, resolution_filter, orientation="BOTH"):
     """Leave out of the Telegram read the videos the database already knows the length or resolution filter would drop.
 
     Only a stored, real duration or a stored short edge counts (a missing value keeps the video: the filters run again on the
     message itself afterwards), and the short edge does not change with rotation. Returns (ids to read, how many were left out).
     """
-    if not ids or (max_minutes is None and resolution_filter in (None, "", "ANY")):
+    orientation = str(orientation or "BOTH").upper()
+    if not ids or (max_minutes is None and resolution_filter in (None, "", "ANY") and orientation not in ("VERTICAL", "HORIZONTAL")):
         return ids, 0
     from ..core.duration_filter import known as duration_filter_known, within_limit as duration_filter_within
     from ..core.resolution_filter import resolution_tier_for_dimensions
@@ -1644,8 +1658,13 @@ def _prefilter_known_ids(conn, source_key, ids, max_minutes, resolution_filter):
         marks = ",".join("?" for _ in chunk)
         for row in conn.execute(
             f"SELECT CAST(source_message_id AS INTEGER) AS mid, duration, width, height FROM media "
-            f"WHERE CAST(source_channel AS TEXT)=? AND source_message_id IN ({marks})", (source_key, *chunk)):
-            if max_minutes is not None and duration_filter_known(row["duration"]) and not duration_filter_within(row["duration"], max_minutes):
+            f"WHERE source_channel=? AND source_message_id IN ({marks})", (source_key, *chunk)):
+            width, height = int(row["width"] or 0), int(row["height"] or 0)
+            if orientation in ("VERTICAL", "HORIZONTAL") and width > 0 and height > 0 and ("VERTICAL" if height > width else "HORIZONTAL") != orientation:
+                # The orientation is the stored width and height, the same two numbers the message would give: a video already known to be the
+                # other way round is not read from Telegram (a 12,000-message channel took 22 minutes to read for three vertical videos).
+                drop.add(int(row["mid"]))
+            elif max_minutes is not None and duration_filter_known(row["duration"]) and not duration_filter_within(row["duration"], max_minutes):
                 drop.add(int(row["mid"]))
             elif resolution_filter not in (None, "", "ANY"):
                 tier = resolution_tier_for_dimensions(row["width"], row["height"])
@@ -1712,13 +1731,13 @@ async def transfer_scan_candidates(client, source, source_mode, orientation, sta
                 if inventory_complete:
                     rows = conn.execute(
                         "SELECT CAST(source_message_id AS INTEGER) AS message_id FROM media "
-                        "WHERE CAST(source_channel AS TEXT)=? AND COALESCE(status,'')<>'SOURCE_DELETED' "
+                        "WHERE source_channel=? AND COALESCE(status,'')<>'SOURCE_DELETED' "
                         "UNION SELECT CAST(message_id AS INTEGER) AS message_id FROM telegram_document_locations "
                         "WHERE channel_id=? AND location_state='PRESENT' ORDER BY message_id",
                         (source_key, source_key),
                     ).fetchall()
                     known_ids = sorted({int(row["message_id"]) for row in rows if int(row["message_id"] or 0) > 0})
-                    known_ids, prefiltered = _prefilter_known_ids(conn, source_key, known_ids, max_minutes, resolution_filter)
+                    known_ids, prefiltered = _prefilter_known_ids(conn, source_key, known_ids, max_minutes, resolution_filter, orientation)
         except Exception as exc:
             try: inventory_db.log(f"Transfer completed-inventory lookup failed channel={source_key}: {type(exc).__name__}: {exc}", "WARN")
             except Exception: pass
@@ -1726,7 +1745,7 @@ async def transfer_scan_candidates(client, source, source_mode, orientation, sta
     if inventory_complete:
         print(f"Using completed Archive X inventory: {len(known_ids):,} known message ID(s); no Telegram history rescan.")
         if prefiltered:
-            print(f"[PREFILTER] {prefiltered:,} video(s) already known to fall outside the length / resolution choice are not read from Telegram.")
+            print(f"[PREFILTER] {prefiltered:,} video(s) already known to fall outside the orientation / length / resolution choice are not read from Telegram.")
         for offset in range(0, len(known_ids), 100):
             await transfer_control_checkpoint()
             batch_ids = known_ids[offset:offset + 100]

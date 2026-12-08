@@ -80,3 +80,41 @@ def test_known_length_and_resolution_choices_skip_the_telegram_read(tmp_path):
         want = t(1920, 1080)
         kept, dropped = mv._prefilter_known_ids(conn, "-100", ids, None, want)
         assert 1 in kept and 2 in kept and 3 in kept and 6 in kept and 5 not in kept
+
+
+def test_a_known_orientation_skips_the_telegram_read_and_unknown_is_still_read(tmp_path):
+    """A 12,000-message channel took 22 minutes to read, message by message, for three vertical videos: their stored width and height already say which ones are."""
+    from telegram_archive.core.database import Database
+    from telegram_archive.media_manager import telegram_media_manager as mv
+    db = Database(tmp_path / "o.db")
+    rows = [(1, 1080, 1920), (2, 1920, 1080), (3, 0, 0), (4, 720, 1280), (5, 640, 640)]
+    with db.lock:
+        for mid, w, h in rows:
+            db.conn.execute("INSERT INTO media(source_channel, source_message_id, filename, width, height, status) VALUES('-100', ?, 'v.mp4', ?, ?, 'SCANNED')", (mid, w, h))
+        db.conn.commit()
+    ids = [1, 2, 3, 4, 5, 6]
+    with db.reading() as conn:
+        assert mv._prefilter_known_ids(conn, "-100", ids, None, "ANY", "BOTH") == (ids, 0)
+        kept, dropped = mv._prefilter_known_ids(conn, "-100", ids, None, "ANY", "VERTICAL")
+        assert kept == [1, 3, 4, 6] and dropped == 2        # 2 (wide) and 5 (square counts as not vertical, as the message check does) are out; 3 and 6 are unknown
+        kept, dropped = mv._prefilter_known_ids(conn, "-100", ids, None, "ANY", "HORIZONTAL")
+        assert kept == [2, 3, 5, 6] and dropped == 2
+
+
+def test_the_saved_oshash_lookup_gives_the_same_answers_and_uses_the_index(tmp_path):
+    """Casting the media columns in the join made every location scan the whole table: minutes of silence after the metadata pass, then a watchdog stop."""
+    from telegram_archive.core.database import Database
+    from telegram_archive.media_manager import telegram_media_manager as mv
+    db = Database(tmp_path / "h.db")
+    good = "0123456789abcdef"
+    with db.lock:
+        db.conn.execute("INSERT INTO media(source_channel, source_message_id, filename, oshash, status) VALUES('-100', 1, 'a.mp4', ?, 'SCANNED')", (good,))
+        db.conn.execute("INSERT INTO media(source_channel, source_message_id, filename, oshash, uploaded_oshash, status) VALUES('-100', 2, 'b.mp4', 'ffffffffffffffff', ?, 'SCANNED')", (good.upper(),))
+        db.conn.execute("INSERT INTO media(source_channel, source_message_id, filename, oshash, status) VALUES('-100', 3, 'c.mp4', 'short', 'SCANNED')")
+        db.conn.execute("INSERT INTO media(source_channel, source_message_id, filename, oshash, status) VALUES('-200', 9, 'd.mp4', ?, 'SCANNED')", (good,))
+        db.conn.commit()
+    got = mv._transfer_saved_oshashes(db, "-100")
+    assert got == {1: good, 2: good}, got          # 2: the uploaded hash wins, lower-cased; 3 is not a hash; the other channel is not mixed in
+    with db.reading() as conn:
+        plan = " ".join(str(r[3]) for r in conn.execute("EXPLAIN QUERY PLAN SELECT source_message_id FROM media WHERE source_channel=?", ("-100",)))
+    assert "SCAN media" not in plan, plan
