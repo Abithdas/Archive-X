@@ -284,7 +284,7 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
 2. **Migrations:** the 42 `_migrate_*` / `ensure_*` steps, one test per step:
    - run each old database through Python and through Rust, then compare the schema and every row;
    - for a step no old database covers, "age" a fresh database by removing what that step adds.
-3. **Legacy repairs** (`run_legacy_repairs`), with a "done" marker so they stop running on every start (today `transfer_source_rows` costs about 30 s on each launch).
+3. ~~**Legacy repairs** with a "done" marker~~ Checked in Phase 2 and changed (see the log): the 30 s of `transfer_source_rows` is gone (0.3 s on a settled 40,000-video library). Its step is a safety net for moves an older build or an interruption left half done, so it keeps running, and a test makes sure a settled library is not written to. The other two repairs already have markers. It moves to Rust with the delivery ledger in Phase 4.
 4. **Settings and secrets:**
    - `/api/settings/*` and `/api/upload-policy`;
    - provider keys from the vault;
