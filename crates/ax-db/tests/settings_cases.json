@@ -1,0 +1,2062 @@
+{
+ "plain values": {
+  "setup": {},
+  "baseline": [
+   "ax_library_ready_v1",
+   "search_index_version",
+   "telegram_registry_stale_rows_removed_v1",
+   "v18.25_ambiguous_title_repair_done"
+  ],
+  "steps": [
+   {
+    "op": {
+     "op": "set",
+     "key": "theme",
+     "value": "dark"
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {
+      "theme": "\"dark\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "count",
+     "value": 3
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {
+      "count": "3",
+      "theme": "\"dark\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "ratio",
+     "value": 0.1
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {
+      "count": "3",
+      "ratio": "0.1",
+      "theme": "\"dark\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "big_float",
+     "value": 1e+16
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {
+      "big_float": "1e+16",
+      "count": "3",
+      "ratio": "0.1",
+      "theme": "\"dark\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "flag",
+     "value": true
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {
+      "big_float": "1e+16",
+      "count": "3",
+      "flag": "true",
+      "ratio": "0.1",
+      "theme": "\"dark\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "nothing",
+     "value": null
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {
+      "big_float": "1e+16",
+      "count": "3",
+      "flag": "true",
+      "nothing": "null",
+      "ratio": "0.1",
+      "theme": "\"dark\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "list",
+     "value": [
+      1,
+      "two",
+      3.5,
+      null,
+      false
+     ]
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {
+      "big_float": "1e+16",
+      "count": "3",
+      "flag": "true",
+      "list": "[1, \"two\", 3.5, null, false]",
+      "nothing": "null",
+      "ratio": "0.1",
+      "theme": "\"dark\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "obj",
+     "value": {
+      "b": 1,
+      "a": {
+       "é": "ü😀"
+      },
+      "c": []
+     }
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {
+      "big_float": "1e+16",
+      "count": "3",
+      "flag": "true",
+      "list": "[1, \"two\", 3.5, null, false]",
+      "nothing": "null",
+      "obj": "{\"b\": 1, \"a\": {\"\\u00e9\": \"\\u00fc\\ud83d\\ude00\"}, \"c\": []}",
+      "ratio": "0.1",
+      "theme": "\"dark\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "unicode",
+     "value": "naïve — 日本 😀\n\t\"q\""
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {
+      "big_float": "1e+16",
+      "count": "3",
+      "flag": "true",
+      "list": "[1, \"two\", 3.5, null, false]",
+      "nothing": "null",
+      "obj": "{\"b\": 1, \"a\": {\"\\u00e9\": \"\\u00fc\\ud83d\\ude00\"}, \"c\": []}",
+      "ratio": "0.1",
+      "theme": "\"dark\"",
+      "unicode": "\"na\\u00efve \\u2014 \\u65e5\\u672c \\ud83d\\ude00\\n\\t\\\"q\\\"\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "theme"
+    },
+    "result": "dark",
+    "error": null,
+    "state": {
+     "rows": {
+      "big_float": "1e+16",
+      "count": "3",
+      "flag": "true",
+      "list": "[1, \"two\", 3.5, null, false]",
+      "nothing": "null",
+      "obj": "{\"b\": 1, \"a\": {\"\\u00e9\": \"\\u00fc\\ud83d\\ude00\"}, \"c\": []}",
+      "ratio": "0.1",
+      "theme": "\"dark\"",
+      "unicode": "\"na\\u00efve \\u2014 \\u65e5\\u672c \\ud83d\\ude00\\n\\t\\\"q\\\"\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "count"
+    },
+    "result": 3,
+    "error": null,
+    "state": {
+     "rows": {
+      "big_float": "1e+16",
+      "count": "3",
+      "flag": "true",
+      "list": "[1, \"two\", 3.5, null, false]",
+      "nothing": "null",
+      "obj": "{\"b\": 1, \"a\": {\"\\u00e9\": \"\\u00fc\\ud83d\\ude00\"}, \"c\": []}",
+      "ratio": "0.1",
+      "theme": "\"dark\"",
+      "unicode": "\"na\\u00efve \\u2014 \\u65e5\\u672c \\ud83d\\ude00\\n\\t\\\"q\\\"\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "ratio"
+    },
+    "result": 0.1,
+    "error": null,
+    "state": {
+     "rows": {
+      "big_float": "1e+16",
+      "count": "3",
+      "flag": "true",
+      "list": "[1, \"two\", 3.5, null, false]",
+      "nothing": "null",
+      "obj": "{\"b\": 1, \"a\": {\"\\u00e9\": \"\\u00fc\\ud83d\\ude00\"}, \"c\": []}",
+      "ratio": "0.1",
+      "theme": "\"dark\"",
+      "unicode": "\"na\\u00efve \\u2014 \\u65e5\\u672c \\ud83d\\ude00\\n\\t\\\"q\\\"\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "big_float"
+    },
+    "result": 1e+16,
+    "error": null,
+    "state": {
+     "rows": {
+      "big_float": "1e+16",
+      "count": "3",
+      "flag": "true",
+      "list": "[1, \"two\", 3.5, null, false]",
+      "nothing": "null",
+      "obj": "{\"b\": 1, \"a\": {\"\\u00e9\": \"\\u00fc\\ud83d\\ude00\"}, \"c\": []}",
+      "ratio": "0.1",
+      "theme": "\"dark\"",
+      "unicode": "\"na\\u00efve \\u2014 \\u65e5\\u672c \\ud83d\\ude00\\n\\t\\\"q\\\"\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "flag"
+    },
+    "result": true,
+    "error": null,
+    "state": {
+     "rows": {
+      "big_float": "1e+16",
+      "count": "3",
+      "flag": "true",
+      "list": "[1, \"two\", 3.5, null, false]",
+      "nothing": "null",
+      "obj": "{\"b\": 1, \"a\": {\"\\u00e9\": \"\\u00fc\\ud83d\\ude00\"}, \"c\": []}",
+      "ratio": "0.1",
+      "theme": "\"dark\"",
+      "unicode": "\"na\\u00efve \\u2014 \\u65e5\\u672c \\ud83d\\ude00\\n\\t\\\"q\\\"\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "nothing",
+     "default": "fallback"
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {
+      "big_float": "1e+16",
+      "count": "3",
+      "flag": "true",
+      "list": "[1, \"two\", 3.5, null, false]",
+      "nothing": "null",
+      "obj": "{\"b\": 1, \"a\": {\"\\u00e9\": \"\\u00fc\\ud83d\\ude00\"}, \"c\": []}",
+      "ratio": "0.1",
+      "theme": "\"dark\"",
+      "unicode": "\"na\\u00efve \\u2014 \\u65e5\\u672c \\ud83d\\ude00\\n\\t\\\"q\\\"\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "list"
+    },
+    "result": [
+     1,
+     "two",
+     3.5,
+     null,
+     false
+    ],
+    "error": null,
+    "state": {
+     "rows": {
+      "big_float": "1e+16",
+      "count": "3",
+      "flag": "true",
+      "list": "[1, \"two\", 3.5, null, false]",
+      "nothing": "null",
+      "obj": "{\"b\": 1, \"a\": {\"\\u00e9\": \"\\u00fc\\ud83d\\ude00\"}, \"c\": []}",
+      "ratio": "0.1",
+      "theme": "\"dark\"",
+      "unicode": "\"na\\u00efve \\u2014 \\u65e5\\u672c \\ud83d\\ude00\\n\\t\\\"q\\\"\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "obj"
+    },
+    "result": {
+     "b": 1,
+     "a": {
+      "é": "ü😀"
+     },
+     "c": []
+    },
+    "error": null,
+    "state": {
+     "rows": {
+      "big_float": "1e+16",
+      "count": "3",
+      "flag": "true",
+      "list": "[1, \"two\", 3.5, null, false]",
+      "nothing": "null",
+      "obj": "{\"b\": 1, \"a\": {\"\\u00e9\": \"\\u00fc\\ud83d\\ude00\"}, \"c\": []}",
+      "ratio": "0.1",
+      "theme": "\"dark\"",
+      "unicode": "\"na\\u00efve \\u2014 \\u65e5\\u672c \\ud83d\\ude00\\n\\t\\\"q\\\"\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "unicode"
+    },
+    "result": "naïve — 日本 😀\n\t\"q\"",
+    "error": null,
+    "state": {
+     "rows": {
+      "big_float": "1e+16",
+      "count": "3",
+      "flag": "true",
+      "list": "[1, \"two\", 3.5, null, false]",
+      "nothing": "null",
+      "obj": "{\"b\": 1, \"a\": {\"\\u00e9\": \"\\u00fc\\ud83d\\ude00\"}, \"c\": []}",
+      "ratio": "0.1",
+      "theme": "\"dark\"",
+      "unicode": "\"na\\u00efve \\u2014 \\u65e5\\u672c \\ud83d\\ude00\\n\\t\\\"q\\\"\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "missing"
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {
+      "big_float": "1e+16",
+      "count": "3",
+      "flag": "true",
+      "list": "[1, \"two\", 3.5, null, false]",
+      "nothing": "null",
+      "obj": "{\"b\": 1, \"a\": {\"\\u00e9\": \"\\u00fc\\ud83d\\ude00\"}, \"c\": []}",
+      "ratio": "0.1",
+      "theme": "\"dark\"",
+      "unicode": "\"na\\u00efve \\u2014 \\u65e5\\u672c \\ud83d\\ude00\\n\\t\\\"q\\\"\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "missing",
+     "default": {
+      "d": 1
+     }
+    },
+    "result": {
+     "d": 1
+    },
+    "error": null,
+    "state": {
+     "rows": {
+      "big_float": "1e+16",
+      "count": "3",
+      "flag": "true",
+      "list": "[1, \"two\", 3.5, null, false]",
+      "nothing": "null",
+      "obj": "{\"b\": 1, \"a\": {\"\\u00e9\": \"\\u00fc\\ud83d\\ude00\"}, \"c\": []}",
+      "ratio": "0.1",
+      "theme": "\"dark\"",
+      "unicode": "\"na\\u00efve \\u2014 \\u65e5\\u672c \\ud83d\\ude00\\n\\t\\\"q\\\"\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "theme",
+     "value": "light"
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {
+      "big_float": "1e+16",
+      "count": "3",
+      "flag": "true",
+      "list": "[1, \"two\", 3.5, null, false]",
+      "nothing": "null",
+      "obj": "{\"b\": 1, \"a\": {\"\\u00e9\": \"\\u00fc\\ud83d\\ude00\"}, \"c\": []}",
+      "ratio": "0.1",
+      "theme": "\"light\"",
+      "unicode": "\"na\\u00efve \\u2014 \\u65e5\\u672c \\ud83d\\ude00\\n\\t\\\"q\\\"\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "theme",
+     "default": "x"
+    },
+    "result": "light",
+    "error": null,
+    "state": {
+     "rows": {
+      "big_float": "1e+16",
+      "count": "3",
+      "flag": "true",
+      "list": "[1, \"two\", 3.5, null, false]",
+      "nothing": "null",
+      "obj": "{\"b\": 1, \"a\": {\"\\u00e9\": \"\\u00fc\\ud83d\\ude00\"}, \"c\": []}",
+      "ratio": "0.1",
+      "theme": "\"light\"",
+      "unicode": "\"na\\u00efve \\u2014 \\u65e5\\u672c \\ud83d\\ude00\\n\\t\\\"q\\\"\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "",
+     "value": "empty key"
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {
+      "": "\"empty key\"",
+      "big_float": "1e+16",
+      "count": "3",
+      "flag": "true",
+      "list": "[1, \"two\", 3.5, null, false]",
+      "nothing": "null",
+      "obj": "{\"b\": 1, \"a\": {\"\\u00e9\": \"\\u00fc\\ud83d\\ude00\"}, \"c\": []}",
+      "ratio": "0.1",
+      "theme": "\"light\"",
+      "unicode": "\"na\\u00efve \\u2014 \\u65e5\\u672c \\ud83d\\ude00\\n\\t\\\"q\\\"\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": ""
+    },
+    "result": "empty key",
+    "error": null,
+    "state": {
+     "rows": {
+      "": "\"empty key\"",
+      "big_float": "1e+16",
+      "count": "3",
+      "flag": "true",
+      "list": "[1, \"two\", 3.5, null, false]",
+      "nothing": "null",
+      "obj": "{\"b\": 1, \"a\": {\"\\u00e9\": \"\\u00fc\\ud83d\\ude00\"}, \"c\": []}",
+      "ratio": "0.1",
+      "theme": "\"light\"",
+      "unicode": "\"na\\u00efve \\u2014 \\u65e5\\u672c \\ud83d\\ude00\\n\\t\\\"q\\\"\""
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   }
+  ]
+ },
+ "rows that are not JSON": {
+  "setup": {
+   "rows": {
+    "word": "hello",
+    "empty": "",
+    "space": "  ",
+    "half": "{\"a\": ",
+    "nested": "{\"a\": [1, {\"b\": null}]}",
+    "num": "42",
+    "neg": "-0.0",
+    "exp": "1E5",
+    "str": "\"\\u00e9\""
+   }
+  },
+  "baseline": [
+   "ax_library_ready_v1",
+   "search_index_version",
+   "telegram_registry_stale_rows_removed_v1",
+   "v18.25_ambiguous_title_repair_done"
+  ],
+  "steps": [
+   {
+    "op": {
+     "op": "get",
+     "key": "word"
+    },
+    "result": "hello",
+    "error": null,
+    "state": {
+     "rows": {
+      "empty": "",
+      "exp": "1E5",
+      "half": "{\"a\": ",
+      "neg": "-0.0",
+      "nested": "{\"a\": [1, {\"b\": null}]}",
+      "num": "42",
+      "space": "  ",
+      "str": "\"\\u00e9\"",
+      "word": "hello"
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "empty",
+     "default": "d"
+    },
+    "result": "",
+    "error": null,
+    "state": {
+     "rows": {
+      "empty": "",
+      "exp": "1E5",
+      "half": "{\"a\": ",
+      "neg": "-0.0",
+      "nested": "{\"a\": [1, {\"b\": null}]}",
+      "num": "42",
+      "space": "  ",
+      "str": "\"\\u00e9\"",
+      "word": "hello"
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "space"
+    },
+    "result": "  ",
+    "error": null,
+    "state": {
+     "rows": {
+      "empty": "",
+      "exp": "1E5",
+      "half": "{\"a\": ",
+      "neg": "-0.0",
+      "nested": "{\"a\": [1, {\"b\": null}]}",
+      "num": "42",
+      "space": "  ",
+      "str": "\"\\u00e9\"",
+      "word": "hello"
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "half"
+    },
+    "result": "{\"a\": ",
+    "error": null,
+    "state": {
+     "rows": {
+      "empty": "",
+      "exp": "1E5",
+      "half": "{\"a\": ",
+      "neg": "-0.0",
+      "nested": "{\"a\": [1, {\"b\": null}]}",
+      "num": "42",
+      "space": "  ",
+      "str": "\"\\u00e9\"",
+      "word": "hello"
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "nested"
+    },
+    "result": {
+     "a": [
+      1,
+      {
+       "b": null
+      }
+     ]
+    },
+    "error": null,
+    "state": {
+     "rows": {
+      "empty": "",
+      "exp": "1E5",
+      "half": "{\"a\": ",
+      "neg": "-0.0",
+      "nested": "{\"a\": [1, {\"b\": null}]}",
+      "num": "42",
+      "space": "  ",
+      "str": "\"\\u00e9\"",
+      "word": "hello"
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "num"
+    },
+    "result": 42,
+    "error": null,
+    "state": {
+     "rows": {
+      "empty": "",
+      "exp": "1E5",
+      "half": "{\"a\": ",
+      "neg": "-0.0",
+      "nested": "{\"a\": [1, {\"b\": null}]}",
+      "num": "42",
+      "space": "  ",
+      "str": "\"\\u00e9\"",
+      "word": "hello"
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "neg"
+    },
+    "result": -0.0,
+    "error": null,
+    "state": {
+     "rows": {
+      "empty": "",
+      "exp": "1E5",
+      "half": "{\"a\": ",
+      "neg": "-0.0",
+      "nested": "{\"a\": [1, {\"b\": null}]}",
+      "num": "42",
+      "space": "  ",
+      "str": "\"\\u00e9\"",
+      "word": "hello"
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "exp"
+    },
+    "result": 100000.0,
+    "error": null,
+    "state": {
+     "rows": {
+      "empty": "",
+      "exp": "1E5",
+      "half": "{\"a\": ",
+      "neg": "-0.0",
+      "nested": "{\"a\": [1, {\"b\": null}]}",
+      "num": "42",
+      "space": "  ",
+      "str": "\"\\u00e9\"",
+      "word": "hello"
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "str"
+    },
+    "result": "é",
+    "error": null,
+    "state": {
+     "rows": {
+      "empty": "",
+      "exp": "1E5",
+      "half": "{\"a\": ",
+      "neg": "-0.0",
+      "nested": "{\"a\": [1, {\"b\": null}]}",
+      "num": "42",
+      "space": "  ",
+      "str": "\"\\u00e9\"",
+      "word": "hello"
+     },
+     "secrets": null,
+     "provider_keys": null
+    }
+   }
+  ]
+ },
+ "secrets": {
+  "setup": {
+   "secrets": {
+    "telegram_api_hash": "h",
+    "qbittorrent_username": 0
+   }
+  },
+  "baseline": [
+   "ax_library_ready_v1",
+   "search_index_version",
+   "telegram_registry_stale_rows_removed_v1",
+   "v18.25_ambiguous_title_repair_done"
+  ],
+  "steps": [
+   {
+    "op": {
+     "op": "get",
+     "key": "telegram_api_hash"
+    },
+    "result": "h",
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "telegram_api_hash": "h",
+       "qbittorrent_username": 0
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "qbittorrent_username",
+     "default": "d"
+    },
+    "result": 0,
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "telegram_api_hash": "h",
+       "qbittorrent_username": 0
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "telegram_api_id",
+     "value": 12345
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "telegram_api_hash": "h",
+       "qbittorrent_username": 0,
+       "telegram_api_id": 12345
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "telegram_api_id"
+    },
+    "result": 12345,
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "telegram_api_hash": "h",
+       "qbittorrent_username": 0,
+       "telegram_api_id": 12345
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "telegram_phone",
+     "value": "+1 555"
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "telegram_api_hash": "h",
+       "qbittorrent_username": 0,
+       "telegram_api_id": 12345,
+       "telegram_phone": "+1 555"
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "telegram_phone",
+     "value": ""
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "telegram_api_hash": "h",
+       "qbittorrent_username": 0,
+       "telegram_api_id": 12345
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "telegram_phone",
+     "default": "none"
+    },
+    "result": "none",
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "telegram_api_hash": "h",
+       "qbittorrent_username": 0,
+       "telegram_api_id": 12345
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "web_password_hash",
+     "value": null
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "telegram_api_hash": "h",
+       "qbittorrent_username": 0,
+       "telegram_api_id": 12345
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "telegram_proxy_settings",
+     "value": {
+      "host": "h",
+      "port": 1080
+     }
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "telegram_api_hash": "h",
+       "qbittorrent_username": 0,
+       "telegram_api_id": 12345,
+       "telegram_proxy_settings": {
+        "host": "h",
+        "port": 1080
+       }
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "telegram_proxy_settings"
+    },
+    "result": {
+     "host": "h",
+     "port": 1080
+    },
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "telegram_api_hash": "h",
+       "qbittorrent_username": 0,
+       "telegram_api_id": 12345,
+       "telegram_proxy_settings": {
+        "host": "h",
+        "port": 1080
+       }
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "qbittorrent_password",
+     "value": false
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "telegram_api_hash": "h",
+       "qbittorrent_username": 0,
+       "telegram_api_id": 12345,
+       "telegram_proxy_settings": {
+        "host": "h",
+        "port": 1080
+       },
+       "qbittorrent_password": false
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "qbittorrent_password",
+     "default": "d"
+    },
+    "result": false,
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "telegram_api_hash": "h",
+       "qbittorrent_username": 0,
+       "telegram_api_id": 12345,
+       "telegram_proxy_settings": {
+        "host": "h",
+        "port": 1080
+       },
+       "qbittorrent_password": false
+      }
+     },
+     "provider_keys": null
+    }
+   }
+  ]
+ },
+ "secret rows left by an old version": {
+  "setup": {
+   "rows": {
+    "telegram_api_hash": "\"old-hash\"",
+    "web_username": "\"\"",
+    "telegram_api_id": "not json",
+    "qbittorrent_api_key": "null",
+    "stream_token_secret": "\"s\""
+   },
+   "secrets": {
+    "stream_token_secret": "kept"
+   }
+  },
+  "baseline": [
+   "ax_library_ready_v1",
+   "search_index_version",
+   "telegram_registry_stale_rows_removed_v1",
+   "v18.25_ambiguous_title_repair_done"
+  ],
+  "steps": [
+   {
+    "op": {
+     "op": "get",
+     "key": "telegram_api_hash"
+    },
+    "result": "old-hash",
+    "error": null,
+    "state": {
+     "rows": {
+      "qbittorrent_api_key": "null",
+      "stream_token_secret": "\"s\"",
+      "telegram_api_id": "not json",
+      "web_username": "\"\""
+     },
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "stream_token_secret": "kept",
+       "telegram_api_hash": "old-hash"
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "web_username",
+     "default": "anon"
+    },
+    "result": "anon",
+    "error": null,
+    "state": {
+     "rows": {
+      "qbittorrent_api_key": "null",
+      "stream_token_secret": "\"s\"",
+      "telegram_api_id": "not json",
+      "web_username": "\"\""
+     },
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "stream_token_secret": "kept",
+       "telegram_api_hash": "old-hash"
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "telegram_api_id"
+    },
+    "result": "not json",
+    "error": null,
+    "state": {
+     "rows": {
+      "qbittorrent_api_key": "null",
+      "stream_token_secret": "\"s\"",
+      "web_username": "\"\""
+     },
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "stream_token_secret": "kept",
+       "telegram_api_hash": "old-hash",
+       "telegram_api_id": "not json"
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "qbittorrent_api_key",
+     "default": "d"
+    },
+    "result": "d",
+    "error": null,
+    "state": {
+     "rows": {
+      "qbittorrent_api_key": "null",
+      "stream_token_secret": "\"s\"",
+      "web_username": "\"\""
+     },
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "stream_token_secret": "kept",
+       "telegram_api_hash": "old-hash",
+       "telegram_api_id": "not json"
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "stream_token_secret"
+    },
+    "result": "kept",
+    "error": null,
+    "state": {
+     "rows": {
+      "qbittorrent_api_key": "null",
+      "stream_token_secret": "\"s\"",
+      "web_username": "\"\""
+     },
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "stream_token_secret": "kept",
+       "telegram_api_hash": "old-hash",
+       "telegram_api_id": "not json"
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "web_username",
+     "value": "admin"
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {
+      "qbittorrent_api_key": "null",
+      "stream_token_secret": "\"s\""
+     },
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "stream_token_secret": "kept",
+       "telegram_api_hash": "old-hash",
+       "telegram_api_id": "not json",
+       "web_username": "admin"
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "web_username"
+    },
+    "result": "admin",
+    "error": null,
+    "state": {
+     "rows": {
+      "qbittorrent_api_key": "null",
+      "stream_token_secret": "\"s\""
+     },
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "stream_token_secret": "kept",
+       "telegram_api_hash": "old-hash",
+       "telegram_api_id": "not json",
+       "web_username": "admin"
+      }
+     },
+     "provider_keys": null
+    }
+   }
+  ]
+ },
+ "ThePornDB token under its old name": {
+  "setup": {
+   "secrets": {
+    "tpdb_token": "legacy"
+   }
+  },
+  "baseline": [
+   "ax_library_ready_v1",
+   "search_index_version",
+   "telegram_registry_stale_rows_removed_v1",
+   "v18.25_ambiguous_title_repair_done"
+  ],
+  "steps": [
+   {
+    "op": {
+     "op": "get",
+     "key": "tpdb_api_token"
+    },
+    "result": "legacy",
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "tpdb_token": "legacy"
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "tpdb_api_token",
+     "default": "d"
+    },
+    "result": "legacy",
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "tpdb_token": "legacy"
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "tpdb_token"
+    },
+    "result": "legacy",
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "tpdb_token": "legacy"
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "tpdb_api_token",
+     "value": "new"
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "tpdb_token": "legacy",
+       "tpdb_api_token": "new"
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "tpdb_api_token"
+    },
+    "result": "new",
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "tpdb_token": "legacy",
+       "tpdb_api_token": "new"
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "tpdb_api_token",
+     "value": "d"
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "tpdb_token": "legacy",
+       "tpdb_api_token": "d"
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "tpdb_api_token",
+     "default": "d"
+    },
+    "result": "legacy",
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "tpdb_token": "legacy",
+       "tpdb_api_token": "d"
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "tpdb_api_token",
+     "value": false
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "tpdb_token": "legacy",
+       "tpdb_api_token": false
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "tpdb_api_token",
+     "default": 0
+    },
+    "result": "legacy",
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "tpdb_token": "legacy",
+       "tpdb_api_token": false
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "tpdb_api_token",
+     "default": 1
+    },
+    "result": false,
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "tpdb_token": "legacy",
+       "tpdb_api_token": false
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "tpdb_token",
+     "value": ""
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "tpdb_api_token": false
+      }
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "tpdb_api_token",
+     "value": ""
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {}
+     },
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "tpdb_api_token",
+     "default": "none"
+    },
+    "result": "none",
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {}
+     },
+     "provider_keys": null
+    }
+   }
+  ]
+ },
+ "old provider-keys file moved on first read": {
+  "setup": {
+   "rows": {
+    "anthropic_api_key": "\"gone\"",
+    "opensubtitles_api_key": "\"os-row\"",
+    "omdb_api_key": "\"\""
+   },
+   "secrets": {
+    "stashdb_api_key": "already"
+   },
+   "provider_keys": {
+    "tmdb_api_key": "  tm  ",
+    "omdb_api_key": "om",
+    "stashdb_api_key": "file",
+    "tpdb_api_token": "tp",
+    "tpdb_token": "",
+    "opensubtitles_api_key": "os-file",
+    "other": "x"
+   }
+  },
+  "baseline": [
+   "ax_library_ready_v1",
+   "search_index_version",
+   "telegram_registry_stale_rows_removed_v1",
+   "v18.25_ambiguous_title_repair_done"
+  ],
+  "steps": [
+   {
+    "op": {
+     "op": "get",
+     "key": "tmdb_api_key",
+     "default": "d"
+    },
+    "result": "d",
+    "error": null,
+    "state": {
+     "rows": {
+      "omdb_api_key": "\"\"",
+      "opensubtitles_api_key": "\"os-row\""
+     },
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "stashdb_api_key": "already",
+       "tpdb_api_token": "tp",
+       "tmdb_api_key": "tm",
+       "omdb_api_key": "om",
+       "opensubtitles_api_key": "os-row"
+      }
+     },
+     "provider_keys": {
+      "sealed": true,
+      "value": {}
+     }
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "tmdb_api_key"
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {
+      "omdb_api_key": "\"\"",
+      "opensubtitles_api_key": "\"os-row\""
+     },
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "stashdb_api_key": "already",
+       "tpdb_api_token": "tp",
+       "tmdb_api_key": "tm",
+       "omdb_api_key": "om",
+       "opensubtitles_api_key": "os-row"
+      }
+     },
+     "provider_keys": {
+      "sealed": true,
+      "value": {}
+     }
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "omdb_api_key",
+     "default": "d"
+    },
+    "result": "",
+    "error": null,
+    "state": {
+     "rows": {
+      "omdb_api_key": "\"\"",
+      "opensubtitles_api_key": "\"os-row\""
+     },
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "stashdb_api_key": "already",
+       "tpdb_api_token": "tp",
+       "tmdb_api_key": "tm",
+       "omdb_api_key": "om",
+       "opensubtitles_api_key": "os-row"
+      }
+     },
+     "provider_keys": {
+      "sealed": true,
+      "value": {}
+     }
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "opensubtitles_api_key"
+    },
+    "result": "os-row",
+    "error": null,
+    "state": {
+     "rows": {
+      "omdb_api_key": "\"\"",
+      "opensubtitles_api_key": "\"os-row\""
+     },
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "stashdb_api_key": "already",
+       "tpdb_api_token": "tp",
+       "tmdb_api_key": "tm",
+       "omdb_api_key": "om",
+       "opensubtitles_api_key": "os-row"
+      }
+     },
+     "provider_keys": {
+      "sealed": true,
+      "value": {}
+     }
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "tpdb_api_token"
+    },
+    "result": "tp",
+    "error": null,
+    "state": {
+     "rows": {
+      "omdb_api_key": "\"\"",
+      "opensubtitles_api_key": "\"os-row\""
+     },
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "stashdb_api_key": "already",
+       "tpdb_api_token": "tp",
+       "tmdb_api_key": "tm",
+       "omdb_api_key": "om",
+       "opensubtitles_api_key": "os-row"
+      }
+     },
+     "provider_keys": {
+      "sealed": true,
+      "value": {}
+     }
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "tmdb_api_key",
+     "value": "set-later"
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {
+      "omdb_api_key": "\"\"",
+      "opensubtitles_api_key": "\"os-row\"",
+      "tmdb_api_key": "\"set-later\""
+     },
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "stashdb_api_key": "already",
+       "tpdb_api_token": "tp",
+       "tmdb_api_key": "set-later",
+       "omdb_api_key": "om",
+       "opensubtitles_api_key": "os-row"
+      }
+     },
+     "provider_keys": {
+      "sealed": true,
+      "value": {}
+     }
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "tmdb_api_key"
+    },
+    "result": "set-later",
+    "error": null,
+    "state": {
+     "rows": {
+      "omdb_api_key": "\"\"",
+      "opensubtitles_api_key": "\"os-row\"",
+      "tmdb_api_key": "\"set-later\""
+     },
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "stashdb_api_key": "already",
+       "tpdb_api_token": "tp",
+       "tmdb_api_key": "set-later",
+       "omdb_api_key": "om",
+       "opensubtitles_api_key": "os-row"
+      }
+     },
+     "provider_keys": {
+      "sealed": true,
+      "value": {}
+     }
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "omdb_api_key",
+     "value": ""
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {
+      "omdb_api_key": "\"\"",
+      "opensubtitles_api_key": "\"os-row\"",
+      "tmdb_api_key": "\"set-later\""
+     },
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "stashdb_api_key": "already",
+       "tpdb_api_token": "tp",
+       "tmdb_api_key": "set-later",
+       "omdb_api_key": "om",
+       "opensubtitles_api_key": "os-row"
+      }
+     },
+     "provider_keys": {
+      "sealed": true,
+      "value": {}
+     }
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "opensubtitles_api_key",
+     "value": 0
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {
+      "omdb_api_key": "\"\"",
+      "opensubtitles_api_key": "0",
+      "tmdb_api_key": "\"set-later\""
+     },
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "stashdb_api_key": "already",
+       "tpdb_api_token": "tp",
+       "tmdb_api_key": "set-later",
+       "omdb_api_key": "om",
+       "opensubtitles_api_key": "os-row"
+      }
+     },
+     "provider_keys": {
+      "sealed": true,
+      "value": {}
+     }
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "opensubtitles_api_key"
+    },
+    "result": 0,
+    "error": null,
+    "state": {
+     "rows": {
+      "omdb_api_key": "\"\"",
+      "opensubtitles_api_key": "0",
+      "tmdb_api_key": "\"set-later\""
+     },
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "stashdb_api_key": "already",
+       "tpdb_api_token": "tp",
+       "tmdb_api_key": "set-later",
+       "omdb_api_key": "om",
+       "opensubtitles_api_key": "os-row"
+      }
+     },
+     "provider_keys": {
+      "sealed": true,
+      "value": {}
+     }
+    }
+   }
+  ]
+ },
+ "provider-keys file not encrypted yet": {
+  "setup": {
+   "provider_keys_plain": "{\"tmdb_api_key\": 123, \"omdb_api_key\": null}"
+  },
+  "baseline": [
+   "ax_library_ready_v1",
+   "search_index_version",
+   "telegram_registry_stale_rows_removed_v1",
+   "v18.25_ambiguous_title_repair_done"
+  ],
+  "steps": [
+   {
+    "op": {
+     "op": "get",
+     "key": "omdb_api_key",
+     "default": "d"
+    },
+    "result": "d",
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "tmdb_api_key": "123"
+      }
+     },
+     "provider_keys": {
+      "sealed": true,
+      "value": {}
+     }
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "tmdb_api_key",
+     "default": "d"
+    },
+    "result": "d",
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "tmdb_api_key": "123"
+      }
+     },
+     "provider_keys": {
+      "sealed": true,
+      "value": {}
+     }
+    }
+   }
+  ]
+ },
+ "no provider-keys file": {
+  "setup": {
+   "rows": {
+    "anthropic_api_key": "\"gone\""
+   }
+  },
+  "baseline": [
+   "ax_library_ready_v1",
+   "search_index_version",
+   "telegram_registry_stale_rows_removed_v1",
+   "v18.25_ambiguous_title_repair_done"
+  ],
+  "steps": [
+   {
+    "op": {
+     "op": "get",
+     "key": "tmdb_api_key",
+     "default": "d"
+    },
+    "result": "d",
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": null,
+     "provider_keys": null
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "theme",
+     "default": "d"
+    },
+    "result": "d",
+    "error": null,
+    "state": {
+     "rows": {},
+     "secrets": null,
+     "provider_keys": null
+    }
+   }
+  ]
+ },
+ "broken provider-keys file": {
+  "setup": {
+   "rows": {
+    "anthropic_api_key": "\"gone\""
+   },
+   "provider_keys_plain": "[1, 2]"
+  },
+  "baseline": [
+   "ax_library_ready_v1",
+   "search_index_version",
+   "telegram_registry_stale_rows_removed_v1",
+   "v18.25_ambiguous_title_repair_done"
+  ],
+  "steps": [
+   {
+    "op": {
+     "op": "get",
+     "key": "omdb_api_key",
+     "default": "d"
+    },
+    "result": null,
+    "error": "VaultError: Protected JSON data is invalid; no data was overwritten.",
+    "state": {
+     "rows": {},
+     "secrets": null,
+     "provider_keys": {
+      "sealed": false,
+      "value": [
+       1,
+       2
+      ]
+     }
+    }
+   },
+   {
+    "op": {
+     "op": "set",
+     "key": "omdb_api_key",
+     "value": "after"
+    },
+    "result": null,
+    "error": null,
+    "state": {
+     "rows": {
+      "omdb_api_key": "\"after\""
+     },
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "omdb_api_key": "after"
+      }
+     },
+     "provider_keys": {
+      "sealed": false,
+      "value": [
+       1,
+       2
+      ]
+     }
+    }
+   },
+   {
+    "op": {
+     "op": "get",
+     "key": "omdb_api_key"
+    },
+    "result": "after",
+    "error": null,
+    "state": {
+     "rows": {
+      "omdb_api_key": "\"after\""
+     },
+     "secrets": {
+      "sealed": true,
+      "value": {
+       "omdb_api_key": "after"
+      }
+     },
+     "provider_keys": {
+      "sealed": false,
+      "value": [
+       1,
+       2
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

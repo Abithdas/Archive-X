@@ -43,6 +43,6 @@ These crates are ports of Python code. They were replayed against Python on a te
 | `ai_evidence_history` | `archive.db` | Python | `crates/ax-ai/src/persistence.rs` | Phase 5 |
 | `ai_findings` | `archive.db` | Python | `crates/ax-ai/src/findings.rs` | Phase 5 |
 | `ai_knowledge` | `archive.db` | Python | `crates/ax-ai/src/knowledge.rs` | Phase 5 |
-| `settings` | `archive.db` | Python | `crates/ax-ai/src/settings.rs` | Phase 2 (settings) |
+| `settings` | `archive.db` | Python | `crates/ax-ai/src/settings.rs`, `crates/ax-db/src/settings.rs` | Phase 2 (settings routes) |
 
 The read-only functions of these libraries may be used by the app now. The test keeps the list of the ones it may call (`READ_ONLY`): for example `ax_ai::persistence::list_chat_messages` with an investigation id given, and `ax_db::jobs::iso_from_unix`, which only formats a time.

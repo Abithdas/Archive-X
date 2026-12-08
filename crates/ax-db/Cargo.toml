@@ -6,6 +6,8 @@ license = "GPL-3.0-or-later"
 description = "Access to the Archive X SQLite database: read-only for everything, plus one writer for the tables Rust owns"
 
 [dependencies]
+ax-core = { path = "../ax-core" }
+ax-config = { path = "../ax-config" }
 rusqlite = { version = "0.42", features = ["bundled", "backup"] }
 tokio = { version = "1", features = ["rt", "sync", "time"] }
 serde_json = { version = "1", features = ["preserve_order"] }

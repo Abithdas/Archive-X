@@ -355,6 +355,8 @@ dependencies = [
 name = "ax-db"
 version = "0.1.0"
 dependencies = [
+ "ax-config",
+ "ax-core",
  "getrandom 0.2.17",
  "rusqlite",
  "serde_json",
