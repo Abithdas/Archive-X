@@ -263,6 +263,10 @@ class Database:
             CREATE INDEX IF NOT EXISTS idx_watch_history_completed ON watch_history(completed, last_played_at DESC);
             CREATE INDEX IF NOT EXISTS idx_entity_favorites_type_created ON entity_favorites(entity_type, created_at DESC, entity_id);
             CREATE INDEX IF NOT EXISTS idx_jobs_status_updated ON jobs(status, updated_at DESC, created_at DESC);
+            -- Jobs are kept, so these two reads would otherwise read every job ever run: the newest jobs (jobs(limit)) and the
+            -- running count in the orchestration snapshot (crates/ax-db/tests/hot_query_plans.rs checks both).
+            CREATE INDEX IF NOT EXISTS idx_jobs_created ON jobs(created_at DESC);
+            CREATE INDEX IF NOT EXISTS idx_jobs_with_execution ON jobs(id) WHERE execution_id IS NOT NULL;
             CREATE INDEX IF NOT EXISTS idx_events_created_id ON events(created_at DESC, id DESC);
             CREATE INDEX IF NOT EXISTS idx_provider_sync_updated ON provider_sync_state(provider, updated_at DESC);
             """)

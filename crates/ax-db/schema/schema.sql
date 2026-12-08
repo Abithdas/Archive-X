@@ -1630,6 +1630,10 @@ CREATE INDEX idx_entity_favorites_type_created ON entity_favorites(entity_type, 
 
 CREATE INDEX idx_jobs_status_updated ON jobs(status, updated_at DESC, created_at DESC);
 
+CREATE INDEX idx_jobs_created ON jobs(created_at DESC);
+
+CREATE INDEX idx_jobs_with_execution ON jobs(id) WHERE execution_id IS NOT NULL;
+
 CREATE INDEX idx_events_created_id ON events(created_at DESC, id DESC);
 
 CREATE INDEX idx_provider_sync_updated ON provider_sync_state(provider, updated_at DESC);
