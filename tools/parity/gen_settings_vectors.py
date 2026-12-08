@@ -139,7 +139,7 @@ SCENARIOS = {
         ],
     },
     "secrets file not encrypted yet": {
-        "setup": {"secrets_plain": "{\"telegram_api_hash\": \"plain\", \"web_username\": \"\"}", "rows": {"web_username": "\"old\""}},
+        "setup": {"unsealed_file": "{\"telegram_api_hash\": \"plain\", \"web_username\": \"\"}", "rows": {"web_username": "\"old\""}},
         "ops": [
             {"op": "get", "key": "theme", "default": "d"},
             {"op": "get", "key": "telegram_api_hash"},
@@ -193,8 +193,8 @@ def run(setup, ops, tmp: Path):
     db.conn.commit()
     if setup.get("secrets"):
         ef.write_json(config.SECRETS_PATH, setup["secrets"], "archive-x-credentials-v1")
-    if "secrets_plain" in setup:
-        config.SECRETS_PATH.write_text(setup["secrets_plain"], encoding="utf-8")
+    if "unsealed_file" in setup:
+        config.SECRETS_PATH.write_text(setup["unsealed_file"], encoding="utf-8")
     if "provider_keys" in setup:
         ef.write_json(config.METADATA_KEYS_PATH, setup["provider_keys"], "archive-x-provider-keys-v1")
     if "provider_keys_plain" in setup:

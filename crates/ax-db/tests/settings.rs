@@ -59,7 +59,7 @@ fn every_recorded_get_and_set_gives_the_same_answer_rows_and_files() {
         if let Some(s) = setup.get("secrets").and_then(Value::as_object) {
             vault.write_json(&stores.secrets.path, s, PURPOSE).unwrap();
         }
-        if let Some(t) = setup.get("secrets_plain").and_then(Value::as_str) {
+        if let Some(t) = setup.get("unsealed_file").and_then(Value::as_str) {
             fs::write(&stores.secrets.path, t).unwrap();
         }
         if let Some(p) = setup.get("provider_keys").and_then(Value::as_object) {

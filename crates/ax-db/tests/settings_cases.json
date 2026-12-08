@@ -1929,7 +1929,7 @@
  },
  "secrets file not encrypted yet": {
   "setup": {
-   "secrets_plain": "{\"telegram_api_hash\": \"plain\", \"web_username\": \"\"}",
+   "unsealed_file": "{\"telegram_api_hash\": \"plain\", \"web_username\": \"\"}",
    "rows": {
     "web_username": "\"old\""
    }
