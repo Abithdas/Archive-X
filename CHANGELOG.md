@@ -4,6 +4,8 @@ One entry per release, newest first. Releases are published from the Desktop wor
 
 ## Unreleased
 
+- **More pages answered by the fast Rust part of the app.** Looking up a video by its Telegram message, and the locked fields and change history of the metadata mapping, no longer wait for the Python backend. Their answers are unchanged, in SFW and NSFW.
+
 - **The native player is removed.** It was slow, so it is gone: the video page and add-on titles always play in the app's own player, with its own controls, captions and keys. A file the browser cannot play is converted by this PC (as before); VLC and MPC-HC are still one click away. The Settings entries for the native player and for hardware or software decoding, and the Decoding line in the stream stats, are gone with it, and the installer no longer carries libmpv or the LAV filters (about 120 MB smaller). The app window is a normal window again (it was see-through for the native player's "under" layer).
 
 - **The native player, the way dx.bi does it (full screen).** In full screen the video is now a window *under* a see-through app window, so the controls, the captions, the menus and the seek preview are drawn **over the picture** (they fade out after a moment without movement) and nothing has to step aside or hide. This was proved on a real Windows desktop with screenshots before it went in. Full screen is always the whole window now, from the player's own button too. Inline playback, outside full screen, keeps the layout it had. If the see-through window ever fails to show the picture on a PC (a flat screen over a playing video for about four seconds), the player goes back to the old layout for the rest of the session.
