@@ -26,6 +26,7 @@ ax-names = { path = "../ax-names" }
 ax-faces = { path = "../ax-faces" }
 ax-backup = { path = "../ax-backup" }
 ax-config = { path = "../ax-config" }
+ax-ai = { path = "../ax-ai" }
 serde_json = { version = "1", features = ["preserve_order"] }
 tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
 

@@ -54,10 +54,29 @@ def snapshot(path):
     return out
 
 
+def _versions(rows):
+    """data_versions rows as {scope: version}."""
+    out = {}
+    for row in rows.elements():
+        if len(row) >= 2:
+            out[row[0]] = row[1]
+    return out
+
+
 def delta(before, after):
-    """Per table: the rows that appeared and the rows that went away."""
+    """Per table: the rows that appeared and the rows that went away.
+
+    `data_versions` holds change counters that SQLite triggers bump on every write, background work included, so the two databases'
+    counters drift apart while the servers run. What a request must do is bump the same scopes by the same amount: that is compared."""
     d = {}
     for t in after:
+        if t == "data_versions":
+            old, new = _versions(before.get(t, collections.Counter())), _versions(after[t])
+            steps = sorted(f"{scope} +{(new.get(scope) or 0) - (old.get(scope) or 0)}" for scope in set(old) | set(new)
+                           if (new.get(scope) or 0) != (old.get(scope) or 0))
+            if steps:
+                d[t] = (steps, [])
+            continue
         added = after[t] - before.get(t, collections.Counter())
         removed = before.get(t, collections.Counter()) - after[t]
         if added or removed:

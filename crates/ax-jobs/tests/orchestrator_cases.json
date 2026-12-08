@@ -37627,12 +37627,12 @@
        "upload": 1
       },
       "media_policy": {
-       "thumbnail_workers": 2,
-       "preview_workers": 1,
+       "thumbnail_workers": 3,
+       "preview_workers": 3,
        "snapshot_video_concurrency": 1,
        "snapshot_frame_workers": 2,
        "snapshot_range_concurrency": 2,
-       "conversion_workers": 2,
+       "conversion_workers": 3,
        "metadata_workers": 1,
        "upload_workers": 1,
        "hardware_acceleration": {}
@@ -37660,9 +37660,9 @@
         "upload": 1
        },
        "effective_limits": {
-        "conversion": 2,
-        "thumbnail": 2,
-        "preview": 1,
+        "conversion": 3,
+        "thumbnail": 3,
+        "preview": 3,
         "metadata": 1,
         "upload": 1
        },

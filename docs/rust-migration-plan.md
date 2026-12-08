@@ -241,7 +241,7 @@ Decisions still open or changed:
 | D2 | Telegram client | **Spike both `grammers` and TDLib (via `tdlib-rs`) for one week; pick on evidence.** | This is the largest risk in the plan. Archive X needs a lot from the client: 4 GB Premium uploads in parallel parts, ranged downloads from the right DC with file-reference refresh, CDN files, FloodWait with the governor, edits with a new cover, proxies and QR login. `grammers` is pure Rust and fits the governor, but less is proven at this scale. TDLib is very mature but is C++, keeps its own database and does its own scheduling, which works against `TransferGovernor` being the only gate. The spike checklist is in section 5, Phase 0. |
 | D6 | Video and image work | ffmpeg and ffprobe as child processes (section 2.3); `image` + `fast_image_resize` for derivatives | Same as today (Python already shells out 43 times). No linking risk. |
 | D10 | Folder and file pickers | Tauri dialog, called from the web app | The backend should not open windows (tkinter today). |
-| D11 | Event bus during the migration | `ax-server` owns `/ws`. Python publishes to it through an internal POST until its engines are gone. | Lets engines move one at a time while the web app keeps a single live connection. |
+| D11 | Live status during the migration | `/ws` stays with Python until the jobs and transfers move (Phase 3); then `ax-server` serves it from the Rust engines' state. No event bus between the two. | Checked in Phase 1: `/ws` is not an event stream. It sends a snapshot of job and transfer status, built from Python's in-memory state on a timer. A bus fed by Python would only copy that state across. It moves with the engines that own the state. |
 | D12 | Write ownership while both run | Per-table owner list in `ax-db` (`OWNERSHIP.md` plus a test) | Prevents two writers on one table (rule 5). |
 | D13 | Speech-to-text captions | `whisper-rs`, with the model downloaded on first use like today | Keeps captions without Python. If the spike shows quality or speed problems, ship captions as an optional download. |
 
@@ -272,8 +272,8 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
 1. **`ax-config` in `ax-server`.** Rust chooses the data folder and creates the layout. Python still does it as well; the two are compared at start, and a difference goes to the log.
 2. **Backups.** `BACKUP_CREATE` runs `ax_backup::create_backup` through an internal route. Progress is reported back to the Python job through its context. Restore and inspect are ported as routes.
 3. **AI notebook routes** (`ai_findings`, knowledge search, investigations) served by `ax-ai`. The assistant loop stays in Python.
-4. **Event bus (D11).** `ax-server` owns `/ws`. Python posts its events to `/internal/events`. The web app sees no change.
-5. **Ownership list (D12)** with the tables Rust already writes (`play_progress`, favourites, markers).
+4. ~~**Event bus (D11).**~~ Dropped from Phase 1 (see D11): `/ws` is a status snapshot from Python's state, so it moves with the jobs in Phase 3.
+5. **Ownership list (D12)** with the tables Rust already writes (`crates/ax-db/OWNERSHIP.md`, checked by `crates/ax-db/tests/ownership.rs`).
 
 ### Phase 2: database layer and settings (3–4 weeks)
 
@@ -427,7 +427,7 @@ While Python still owns a table, Rust only reads it. While Rust owns a table, Py
 
 ### 6.4 Live events
 
-`ax-server` owns `/ws` and a broadcast channel. Python's event writer posts batches to `/internal/events` (Phase 1). Rust engines publish directly. Event names and payloads are kept, and the web app's event tests cover them.
+`/ws` sends a status snapshot (jobs, transfers, playback) built from the engines' in-memory state, not a stream of events. It stays in Python until the jobs and transfers move (Phase 3). Then `ax-server` builds the same snapshot from the Rust engines through a `tokio::sync::watch` channel. The message shapes are kept, and the web app's tests cover them.
 
 ---
 
@@ -460,4 +460,4 @@ While Python still owns a table, Rust only reads it. While Rust owns a table, Py
 
 1. Phase 0.1, the Telegram spike. This needs a test account; I cannot sign in from a cloud session.
 2. Phase 0.3, route statistics in the log bundle. Small, and settles the 154 routes the text search could not find.
-3. Phase 1 in order: event bus, backups, `ax-config`, AI notebook routes.
+3. Phase 1 is done on the dev branch: backups, the `ax-config` comparison, the AI notebook reads, and the ownership list (see the log).

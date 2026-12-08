@@ -78,10 +78,10 @@ fn the_starting_rows_are_the_ones_python_leaves() {
     assert_eq!(
         settings,
         [
-            ("archive_x_delivery_reconcile_v168".to_string(), "1".to_string()),
-            ("archive_x_peer_identity_snapshots_v197".to_string(), "1".to_string()),
+            // the delivery and peer-identity repairs now run beside the start (`run_legacy_repairs`), so a new database has no marker for them
             ("ax_library_ready_v1".to_string(), "1".to_string()),
             ("search_index_version".to_string(), "\"search-index-v2\"".to_string()),
+            ("telegram_registry_stale_rows_removed_v1".to_string(), "\"1\"".to_string()),
             ("v18.25_ambiguous_title_repair_done".to_string(), "1".to_string()),
         ]
     );
@@ -92,7 +92,7 @@ fn the_starting_rows_are_the_ones_python_leaves() {
         .unwrap()
         .map(|r| r.unwrap())
         .collect();
-    assert_eq!(versions, [("channels".to_string(), 0), ("entities".to_string(), 0), ("settings".to_string(), 2), ("videos".to_string(), 0)]);
+    assert_eq!(versions, [("channels".to_string(), 0), ("entities".to_string(), 0), ("settings".to_string(), 1), ("videos".to_string(), 0)]);
 }
 
 #[test]

@@ -34,8 +34,8 @@ impl Settings {
         let host = env.get("TELEGRAM_ARCHIVE_HOST").unwrap_or("0.0.0.0").to_string();
         let port = int_var(env, "TELEGRAM_ARCHIVE_PORT", "8443")?;
         let local_player_port = int_var(env, "TELEGRAM_ARCHIVE_PLAYER_PORT", "8444")?;
-        let local_player_host = env.get("TELEGRAM_ARCHIVE_PLAYER_HOST").unwrap_or("0.0.0.0").to_string();
-        // Python's max(a, b) keeps `a` unless `b` is greater, so a NaN gives `a`.
+        let local_player_host = env.get("TELEGRAM_ARCHIVE_PLAYER_HOST").unwrap_or("127.0.0.1").to_string(); // the player port is for this computer only
+                                                                                                            // Python's max(a, b) keeps `a` unless `b` is greater, so a NaN gives `a`.
         let ttl = float_var(env, "ARCHIVE_X_METADATA_CACHE_TTL_SECONDS", &(90 * 86400).to_string())?;
         let timeout = float_var(env, "ARCHIVE_X_TELEGRAM_CONNECT_TIMEOUT_SECONDS", "20")?;
         Ok(Settings {

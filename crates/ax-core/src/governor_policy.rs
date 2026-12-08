@@ -382,6 +382,11 @@ impl Governor {
         self.lane_pause_until.insert(lane, until);
         let reduced = self.lane_reduced_until[lane].max(now + 300.0);
         self.lane_reduced_until.insert(lane, reduced);
+        if lane == "playback" {
+            // A free account's download limit is one allowance for the whole account: the background downloads wait out the same time.
+            let range = self.lane_pause_until["range"].max(now + seconds);
+            self.lane_pause_until.insert("range", range);
+        }
         let max_reduction = match lane {
             "range" => 0.max(self.telegram_global_range_limit - 1),
             "playback" => 0.max(self.playback_range_limit - 1),
@@ -398,7 +403,13 @@ impl Governor {
             None => format!("{lane} lane"),
         };
         let location = if channel_id != 0 { format!(", channel {channel_id} message {message_id}") } else { String::new() };
-        self.log(format!("Telegram asked to slow down — resuming in {seconds:.0}s ({source}{location}); only this download lane paused"), "WARN");
+        self.log(
+            format!(
+                "Telegram asked to slow down — resuming in {seconds:.0}s ({source}{location}); {}",
+                if lane == "playback" { "the video's lane and the background downloads pause" } else { "only this download lane paused" }
+            ),
+            "WARN",
+        );
     }
 
     /// Seconds `wait_download_lane_async` would still wait for this lane (0 or less: none).

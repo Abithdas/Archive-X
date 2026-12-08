@@ -395,6 +395,7 @@ dependencies = [
 name = "ax-server"
 version = "0.1.0"
 dependencies = [
+ "ax-ai",
  "ax-backup",
  "ax-config",
  "ax-core",

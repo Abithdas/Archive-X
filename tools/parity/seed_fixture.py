@@ -34,12 +34,17 @@ def iso(days: int) -> str:
     return (BASE - datetime.timedelta(days=days)).isoformat()
 
 
-def seed_videos(c):
-    random.seed(7)
+def library_views(c):
+    """Every fixture video is in the library (the server's own views would hide them until they are scanned)."""
     c.execute("DROP VIEW IF EXISTS archive_x_library_media")
     c.execute("DROP VIEW IF EXISTS archive_x_published_media")
     c.execute("CREATE VIEW archive_x_library_media AS SELECT m.*, 1 AS library_ready FROM media m")
     c.execute("CREATE VIEW archive_x_published_media AS SELECT m.* FROM media m")
+
+
+def seed_videos(c):
+    random.seed(7)
+    library_views(c)
     chs = [("-1001", "Main Archive", "main"), ("-1002", "Vertical Clips", "vertical"), ("-1003", "A Very Long Channel Name That Should Truncate Nicely", "main"), ("-1004", "Misc", "main")]
     for i, (tid, t, role) in enumerate(chs, 1):
         c.execute("INSERT OR REPLACE INTO channels(id,telegram_id,title,username,role,updated_at) VALUES(?,?,?,?,?,?)", (i, tid, t, "ch%d" % i, role, iso(0)))
@@ -179,6 +184,48 @@ def seed_photos(c, data_dir: Path):
     return n
 
 
+def seed_ai(c):
+    """The assistant's notebook: two investigations (the second one active), messages, observations and evidence, so the front door's
+    /api/ai/history and /api/ai/investigations answer instead of handing the request to Python (which repairs an empty notebook)."""
+    for t in ("ai_evidence_history", "ai_observations", "ai_chat_messages", "ai_investigations"):
+        c.execute(f"DELETE FROM {t}")
+    c.execute("DELETE FROM sqlite_sequence WHERE name LIKE 'ai_%'")
+    c.executemany("INSERT INTO ai_investigations(id,title,status,stage,local_session_id,summary,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?)", [
+        (1, "General", "ACTIVE", "OBSERVE", "", "", iso(30), iso(30)),
+        (2, "Uploads stop — “Lola & Leo” ü", "ACTIVE", "DIAGNOSE", "sess-1", "Remux was silent", iso(10), iso(2)),
+        (3, "Old one", "DONE", "DONE", "", "", iso(60), iso(2)),
+    ])
+    c.execute("INSERT INTO settings(key,value) VALUES('ai_active_investigation_id','2') ON CONFLICT(key) DO UPDATE SET value=excluded.value")
+    for i in range(1, 8):
+        c.execute("INSERT INTO ai_chat_messages(conversation_id,role,content,response_id,created_at,investigation_id) VALUES(?,?,?,?,?,?)",
+                  (f"conv-{i % 2}", "user" if i % 2 else "assistant", f"message {i} with ünïcode and \"quotes\"", f"r{i}" if i % 2 == 0 else "", iso(9 - i), 2 if i < 6 else 1))
+    for i, kind in enumerate(("OBSERVATION", "PROBLEM", "SUGGESTION"), 1):
+        c.execute("INSERT INTO ai_observations(kind,content,created_at,investigation_id) VALUES(?,?,?,?)", (kind, f"note {i}", iso(8 - i), 2))
+    c.executemany("INSERT INTO ai_evidence_history(evidence_id,investigation_id,kind,reason,scope,source_page,source,status,sha256,summary_json,created_at,updated_at) "
+                  "VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", [
+        ("ev-1", 2, "logs", "why it stopped", "last hour", "/jobs", "user", "SENT", "ab" * 32, json.dumps({"lines": 120, "errors": ["x", 1.5]}), iso(5), iso(4)),
+        ("ev-2", 2, "screenshot", "", "", "", "", "STAGED", "", "{}", iso(3), iso(3)),
+        ("ev-3", 2, "state", "", "", "", "", "DISCARDED", "", "not json", iso(2), iso(2)),
+    ])
+
+
+def settle_background_sweeps(db_path):
+    """Do now what the server's background sweep does 20 s after it starts (link names found in file names, then list what is left under
+    Unknown Performer / Unknown Studio). Otherwise each server makes those rows at its own moment during the comparison, and one answers with
+    an Unknown Performer the other does not have yet. Run on the fixture, the sweep finds nothing left to do."""
+    from telegram_archive.core.database import Database
+    from telegram_archive.core.resource_registry import link_known_for_unmapped, link_unmapped_to_unknown
+    db = Database(db_path)
+    try:
+        while link_known_for_unmapped(db):
+            pass
+        link_unmapped_to_unknown(db, pause=0)
+    finally:
+        close = getattr(db, "close", None)
+        if callable(close):
+            close()
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data-dir", required=True, help="the Archive X data folder (ARCHIVE_X_DATA_DIR)")
@@ -191,6 +238,12 @@ def main():
     c = sqlite3.connect(db_path, timeout=30)
     seed_videos(c)
     photos = seed_photos(c, data)
+    seed_ai(c)
+    c.commit()
+    c.close()
+    settle_background_sweeps(db_path)
+    c = sqlite3.connect(db_path, timeout=30)
+    library_views(c)      # opening a Database above re-created the server's views
     c.commit()
     n = c.execute("SELECT COUNT(*) FROM media").fetchone()[0]
     print(f"seeded {db_path}: {n} videos, {photos} photos")

@@ -1836,7 +1836,7 @@
     "logs": [
      [
       "WARN",
-      "Telegram asked to slow down \u2014 resuming in 1s (playback lane, channel 55 message 1); only this download lane paused"
+      "Telegram asked to slow down \u2014 resuming in 1s (playback lane, channel 55 message 1); the video's lane and the background downloads pause"
      ]
     ],
     "message": 1,
@@ -62619,7 +62619,7 @@
     "logs": [
      [
       "WARN",
-      "Telegram asked to slow down \u2014 resuming in 60s (playback lane); only this download lane paused"
+      "Telegram asked to slow down \u2014 resuming in 60s (playback lane); the video's lane and the background downloads pause"
      ]
     ],
     "message": 0,

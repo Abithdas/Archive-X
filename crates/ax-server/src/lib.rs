@@ -6,6 +6,7 @@ pub mod guard;
 pub mod learning;
 pub mod names;
 pub mod native;
+mod native_ai;
 mod native_library;
 mod native_media;
 mod native_photos;

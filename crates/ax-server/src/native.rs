@@ -56,6 +56,8 @@ pub const ROUTES: &[&str] = &[
     "library_bulk_favorite",
     "local_stream",
     "cached_stream",
+    "ai_history",
+    "ai_investigations",
 ];
 
 /// A request that belongs to an enabled native route.
@@ -253,6 +255,8 @@ impl Native {
             "/api/library" => ("library_list", None),
             "/api/tags" => ("tags_list", None),
             "/api/photos" => ("photos_list", None),
+            "/api/ai/history" => ("ai_history", None),
+            "/api/ai/investigations" => ("ai_investigations", None),
             _ => {
                 let rest = path.strip_prefix("/api/")?;
                 let (kind, tail) = rest.split_once('/')?;
@@ -373,6 +377,16 @@ impl Native {
             }
             "photos_list" => {
                 let resp = self.photos_list(query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "ai_history" => {
+                let resp = self.ai_history(headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "ai_investigations" => {
+                let resp = self.ai_investigations(headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }

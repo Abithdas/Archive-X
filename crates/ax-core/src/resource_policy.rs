@@ -14,6 +14,8 @@ use std::collections::BTreeMap;
 use std::sync::Arc;
 
 pub const CONTROL_MODES: [&str; 5] = ["automatic", "playback", "balanced", "background", "manual"];
+/// What every lane of Manual mode starts at until the operator sets it (`DEFAULT_MANUAL_LIMIT`).
+pub const DEFAULT_MANUAL_LIMIT: i64 = 3;
 pub const CATEGORIES: [&str; 5] = ["conversion", "thumbnail", "preview", "metadata", "upload"];
 
 /// `(time.time(), time.monotonic())`.
@@ -225,7 +227,7 @@ impl ResourcePolicy {
         if self.effective_mode() != "manual" {
             return self.category_limit_auto(&category);
         }
-        self.manual_limits.get(&category).copied().unwrap_or_else(|| self.category_limit_auto(&category))
+        self.manual_limits.get(&category).copied().unwrap_or(DEFAULT_MANUAL_LIMIT)
     }
 
     pub fn status(&mut self) -> Value {
