@@ -145,7 +145,8 @@ pub fn string_literals(source: &str) -> Vec<String> {
                     i += 1;
                     match b.get(i) {
                         // a backslash at the end of a line continues the literal without the newline and the next line's indent
-                        Some('\n') => {
+                        // (`\r\n` too: a Windows checkout has CRLF line ends, which rustc reads the same way)
+                        Some('\n') | Some('\r') => {
                             i += 1;
                             while i < b.len() && b[i].is_whitespace() {
                                 i += 1;

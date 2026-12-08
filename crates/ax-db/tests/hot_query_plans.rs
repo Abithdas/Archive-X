@@ -181,7 +181,8 @@ fn queries_on_the_big_tables_use_an_index() {
                 used_not_queries.insert(*key);
                 continue;
             }
-            let sql = fill(&literal);
+            // one space for each run of white space, so line ends (LF or CRLF) and indents do not matter
+            let sql = fill(&literal).split_whitespace().collect::<Vec<_>>().join(" ");
             match full_scans(&c, &sql, &names) {
                 Err(e) => problems.push(format!("{shown}: cannot plan ({e}): {sql}")),
                 Ok(scans) if scans.is_empty() => checked += 1,
