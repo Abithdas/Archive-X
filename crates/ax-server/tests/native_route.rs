@@ -431,3 +431,122 @@ async fn python_answers_first_where_its_own_checks_come_before_the_content_check
     let r = send(door.addr, "POST /api/channels/-502 HTTP/1.1\r\nOrigin: http://archive.test\r\n").await;
     assert_eq!((r.status, r.headers["x-served-by"].as_str()), (404, "rust"));
 }
+
+#[tokio::test]
+async fn the_missing_gender_count_covers_both_modes_like_python() {
+    let (door, _) = start_door(&["performer_gender_missing"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    let c = Connection::open(&door.db).unwrap();
+    for (id, name, gender) in [(21, "A", Some("")), (22, "B", None), (23, " unknown PERFORMER ", Some("")), (24, "C", Some("female"))] {
+        c.execute("INSERT INTO performers(id,name,gender,content_rating) VALUES (?1,?2,?3,'sfw')", (id, name, gender)).unwrap();
+    }
+    // performers 11 (sfw) and 12 (nsfw) from add_both_modes have no gender either: Python counts the whole table
+    let r = get(door.addr, "/api/performer-gender/missing", AUTH).await;
+    assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+    assert_eq!(String::from_utf8(r.body).unwrap(), r#"{"ok":true,"count":4}"#);
+    assert_eq!(get(door.addr, "/api/performer-gender/missing", "").await.status, 401);
+}
+
+#[tokio::test]
+async fn the_library_health_report_lists_only_this_modes_previews() {
+    let (door, _) = start_door(&["library_health"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    let files = tempfile::tempdir().unwrap();
+    let sheet = files.path().join("sheet.jpg");
+    std::fs::write(&sheet, vec![0u8; 5000]).unwrap();
+    let frames = files.path().join("frames");
+    std::fs::create_dir(&frames).unwrap();
+    for i in 0..36 {
+        std::fs::write(frames.join(format!("frame_{i}.jpg")), b"x").unwrap();
+    }
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    for t in ["thumbnail_cache", "timeline_preview_cache", "performer_image_cache", "studio_image_cache", "jobs"] {
+        create_table(&c, &snapshot, t);
+    }
+    c.execute("INSERT INTO media(source_channel,source_message_id,status) VALUES ('-501',9,'SOURCE_DELETED')", []).unwrap();
+    c.execute(
+        "INSERT INTO thumbnail_cache(source_channel,video_message_id,data,source,mime,updated_at) VALUES ('-501',7,x'ff','playback-snapshot','image/jpeg','x')",
+        [],
+    )
+    .unwrap();
+    c.execute(
+        "INSERT INTO thumbnail_cache(source_channel,video_message_id,data,source,mime,updated_at) VALUES ('-502',7,x'','playback-snapshot','image/jpeg','x')",
+        [],
+    )
+    .unwrap();
+    let (s, f) = (sheet.to_str().unwrap(), frames.to_str().unwrap());
+    for (ch, msg, path, frames_path, count, at) in
+        [("-501", 1, s, f, 36, "3"), ("-501", 2, s, "", 0, "2"), ("-501", 3, "/nowhere.jpg", f, 4, "1"), ("-502", 4, "", "", 0, "4"), ("-999", 5, "", "", 0, "5")]
+    {
+        c.execute(
+            "INSERT INTO timeline_preview_cache(source_channel,video_message_id,path,frames_path,frame_count,status,updated_at) VALUES (?1,?2,?3,?4,?5,'READY',?6)",
+            (ch, msg, path, frames_path, count, at),
+        )
+        .unwrap();
+    }
+    c.execute(
+        "INSERT INTO performer_image_cache(performer_id,url,data,updated_at) VALUES (1,'http://x',NULL,'x'),(2,'',NULL,'x'),(3,'http://y',x'01','x')",
+        [],
+    )
+    .unwrap();
+    c.execute("INSERT INTO studio_image_cache(studio_id,url,data,updated_at) VALUES (1,'http://x',x'','x')", []).unwrap();
+
+    let read = |r: Reply| -> serde_json::Value {
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+        let mut v: serde_json::Value = serde_json::from_slice(&r.body).unwrap();
+        let at = v.as_object_mut().unwrap().shift_remove("checked_at").unwrap();
+        assert!(at.as_str().unwrap().ends_with("+00:00") && at.as_str().unwrap().len() == 25, "{at}");
+        v
+    };
+    let v = read(get(door.addr, "/api/operations/library-health?limit=100&stale_job_hours=24", AUTH).await);
+    let expected = serde_json::json!({
+        "schema": 1,
+        "summary": {"active_media": 2, "missing_snapshot_cache": 1, "empty_snapshot_blobs": 1, "ready_preview_rows_checked": 3, "missing_preview_files": 2,
+                    "artwork_cache_missing_bytes": {"performer_image_cache": 1, "studio_image_cache": 1}, "stale_jobs": 0, "finding_count": 5},
+        "findings": [
+            {"code": "SNAPSHOT_CACHE_MISSING", "severity": "warning", "count": 1, "message": "Active media items missing an Archive X representative snapshot."},
+            {"code": "SNAPSHOT_CACHE_EMPTY", "severity": "error", "count": 1, "message": "Snapshot cache rows exist but contain no image bytes."},
+            {"code": "PREVIEW_FILES_MISSING", "severity": "warning", "count": 2, "message": "Ready preview manifest entries have missing or incomplete local files."},
+            {"code": "ARTWORK_CACHE_BYTES_MISSING", "severity": "warning", "count": 1, "table": "performer_image_cache", "message": "Artwork cache has a URL but no cached bytes; local artwork recovery may be possible."},
+            {"code": "ARTWORK_CACHE_BYTES_MISSING", "severity": "warning", "count": 1, "table": "studio_image_cache", "message": "Artwork cache has a URL but no cached bytes; local artwork recovery may be possible."},
+        ],
+        "details": {"missing_preview_files": [
+            {"channel_id": "-501", "message_id": 2, "sheet_missing": false, "frames_missing_or_incomplete": true, "frame_count_recorded": 0},
+            {"channel_id": "-501", "message_id": 3, "sheet_missing": true, "frames_missing_or_incomplete": false, "frame_count_recorded": 4},
+        ], "stale_jobs": []},
+        "repair_policy": "Only local artwork cache recovery is automatic; no Telegram message/channel is modified.",
+    });
+    assert_eq!(v, expected);
+    assert_eq!(serde_json::to_string(&v).unwrap(), serde_json::to_string(&expected).unwrap(), "keys in Python's order");
+    let one = read(get(door.addr, "/api/operations/library-health?limit=1", AUTH).await);
+    assert_eq!(one["details"]["missing_preview_files"].as_array().unwrap().len(), 1);
+    assert_eq!(one["summary"]["ready_preview_rows_checked"], 3, "limit*5 rows are read");
+
+    // in NSFW the other channel's row and the unknown channel's are listed instead
+    c.execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    let v = read(get(door.addr, "/api/operations/library-health", AUTH).await);
+    let listed: Vec<(String, i64)> = v["details"]["missing_preview_files"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|p| (p["channel_id"].as_str().unwrap().to_string(), p["message_id"].as_i64().unwrap()))
+        .collect();
+    assert_eq!(listed, vec![("-999".to_string(), 5), ("-502".to_string(), 4)]);
+
+    // what only Python can answer: other spellings of a number, a relative stored path, a stale job (its mode is job_mode.py's reading)
+    for q in ["limit=abc", "limit=%2B5", "limit=1&limit=2"] {
+        assert_eq!(get(door.addr, &format!("/api/operations/library-health?{q}"), AUTH).await.headers["x-served-by"], "python", "{q}");
+    }
+    c.execute(
+        "INSERT INTO timeline_preview_cache(source_channel,video_message_id,path,status,updated_at) VALUES ('-502',6,'relative/sheet.jpg','READY','9')",
+        [],
+    )
+    .unwrap();
+    assert_eq!(get(door.addr, "/api/operations/library-health", AUTH).await.headers["x-served-by"], "python");
+    c.execute("DELETE FROM timeline_preview_cache WHERE video_message_id=6", []).unwrap();
+    c.execute("INSERT INTO jobs(id,job_type,status,created_at,updated_at) VALUES ('j','X','PAUSED','2020-01-01','2020-01-01')", []).unwrap();
+    assert_eq!(get(door.addr, "/api/operations/library-health", AUTH).await.headers["x-served-by"], "python");
+    c.execute("UPDATE jobs SET updated_at=datetime('now')", []).unwrap();
+    assert_eq!(get(door.addr, "/api/operations/library-health", AUTH).await.headers["x-served-by"], "rust", "a job updated recently is not stale");
+}

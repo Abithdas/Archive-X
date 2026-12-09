@@ -183,7 +183,8 @@ def register_system_routes(
         except ValueError:
             raise HTTPException(400, "stale_job_hours must be an integer")
         from ..core.library_health import diagnose
-        return await asyncio.to_thread(diagnose, db, limit=limit, stale_job_hours=stale_hours)
+        from ..core import content_mode as _cm_health
+        return await asyncio.to_thread(diagnose, db, limit=limit, stale_job_hours=stale_hours, mode=_cm_health.get_mode(db))
 
     @router.get("/api/operations/library-summary")
     async def library_catalogue_summary(request: Request):

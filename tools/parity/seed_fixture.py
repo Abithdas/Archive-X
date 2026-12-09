@@ -128,6 +128,14 @@ def seed_videos(c):
         c.execute("INSERT OR REPLACE INTO metadata_mapping_locks(video_id,field,locked,reason,updated_at) VALUES(?,?,?,?,?)", (vid, field, locked, "manual", iso(1)))
     for n, (vid, field, old_v, new_v) in enumerate([(1, "performers", "[]", '["Ava"]'), (1, "studio", None, "Studio A"), (2, "tags", "[1]", "[1, 2]")], 1):
         c.execute("INSERT OR REPLACE INTO metadata_mapping_history(id,video_id,field,old_value,new_value,action,created_at) VALUES(?,?,?,?,?,?,?)", (n, vid, field, old_v, new_v, "set", iso(n)))
+    # What the management reads count (GET /api/performer-gender/missing, /api/operations/library-health): two performers with no gender (one
+    # NSFW, one SFW), an empty snapshot, and ready previews whose files are not there on an NSFW, an SFW and an unknown channel
+    # (artwork cache rows are left out: a URL there could send Python to fetch it). The counts cover both modes; the preview list only the current mode's channels.
+    c.execute("UPDATE performers SET gender='' WHERE id IN (4,8)")
+    c.execute("INSERT OR REPLACE INTO thumbnail_cache(source_channel,video_message_id,mime,data,source,updated_at) VALUES('-1001',1004,'image/jpeg',x'','playback-snapshot',?)", (iso(1),))
+    for ch, msg, days in [("-1001", 1004, 1), ("-1003", 1003, 2), ("-1007777", 8000, 3)]:
+        c.execute("INSERT OR REPLACE INTO timeline_preview_cache(source_channel,video_message_id,path,frames_path,frame_count,status,updated_at) "
+                  "VALUES(?,?,'/nonexistent/ax-parity/sheet.jpg','/nonexistent/ax-parity/frames',12,'READY',?)", (ch, msg, iso(days)))
 
 
 def vec(rng):

@@ -168,5 +168,13 @@
 /api/mapping/history/2
 /api/mapping/history/999
 /api/mapping/history/abc
+# Management reads (crates/ax-server/src/native_health.rs): counts of both modes, previews of the current mode only.
+/api/performer-gender/missing
+/api/operations/library-health?limit=100&stale_job_hours=24
+/api/operations/library-health
+/api/operations/library-health?limit=1&stale_job_hours=0
+/api/operations/library-health?limit=abc
+/api/operations/library-health?limit=%2B5
+/api/operations/library-health?stale_job_hours=x
 /api/settings/folder-preference?key=transfer_source
 /api/settings/folder-preference?key=other

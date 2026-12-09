@@ -66,6 +66,8 @@ pub const ROUTES: &[&str] = &[
     "mapping_locks",
     "mapping_history",
     "library_summary",
+    "performer_gender_missing",
+    "library_health",
     "desktop_session",
     "auth_login",
     "auth_logout",
@@ -324,6 +326,8 @@ impl Native {
             "/api/videos/lookup" => ("video_lookup", None),
             "/api/mapping/locks" => ("mapping_locks", None),
             "/api/operations/library-summary" => ("library_summary", None),
+            "/api/performer-gender/missing" => ("performer_gender_missing", None),
+            "/api/operations/library-health" => ("library_health", None),
             "/desktop/session" => ("desktop_session", None),
             _ => {
                 let rest = path.strip_prefix("/api/")?;
@@ -481,6 +485,16 @@ impl Native {
             }
             "library_summary" => {
                 let resp = self.library_summary(headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "performer_gender_missing" => {
+                let resp = self.performer_gender_missing(headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "library_health" => {
+                let resp = self.library_health(query, headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }

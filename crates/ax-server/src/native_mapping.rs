@@ -22,7 +22,7 @@ use crate::optimize::json_response;
 use crate::proxy::Body;
 
 /// A plain decimal integer that fits SQLite's 64 bits, as `int()` reads it (`None`: Python answers).
-fn plain_int(s: &str) -> Option<i64> {
+pub(crate) fn plain_int(s: &str) -> Option<i64> {
     let digits = s.strip_prefix('-').unwrap_or(s);
     if digits.is_empty() || digits.len() > 18 || !digits.bytes().all(|b| b.is_ascii_digit()) {
         return None;
@@ -118,7 +118,7 @@ impl Native {
         self.reply(read, request, "library summary")
     }
 
-    fn reply(&self, read: Result<Value, ax_db::DbError>, request: &HeaderMap, what: &str) -> Option<Response<Body>> {
+    pub(crate) fn reply(&self, read: Result<Value, ax_db::DbError>, request: &HeaderMap, what: &str) -> Option<Response<Body>> {
         match read {
             Ok(v) => Some(json_response(request, serde_json::to_vec(&v).unwrap_or_default())),
             Err(e) => {
