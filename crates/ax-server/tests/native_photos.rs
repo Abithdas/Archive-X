@@ -147,7 +147,7 @@ async fn door(extra: impl FnOnce(&World, &Connection)) -> Door {
         print_ready: false,
         limits: Limits::default(),
         db: Some(dbpath),
-        native_routes: vec!["photo_thumbnail".into(), "photo_preview".into(), "photo_image".into()],
+        native_routes: vec!["photo_thumbnail".into(), "photo_preview".into(), "photo_image".into(), "face_crop".into(), "photo_scan_status".into()],
         launch_secret: None,
         session_touch_interval: Duration::from_secs(300),
     });
@@ -284,4 +284,114 @@ async fn a_login_is_required() {
     let mut raw = String::new();
     s.read_to_string(&mut raw).await.unwrap();
     assert!(raw.starts_with("HTTP/1.1 401"), "{raw}");
+}
+
+/// Face crops: detection 1 on the NSFW photo with a crop in the crop folder, 2 with no crop, 3 pointing outside the crop folder, 4 at a
+/// missing file, 5 at a relative path; 6 on a photo of an SFW channel.
+fn faces(w: &World, c: &Connection) {
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    create_table(c, &snapshot, "photo_face_detections");
+    let crops = w.data.path().join("cache").join("photo_face_groups").join("crops");
+    std::fs::create_dir_all(&crops).unwrap();
+    std::fs::write(crops.join("1.jpg"), vec![9u8; 1234]).unwrap();
+    std::fs::write(crops.join("6.jpg"), vec![6u8; 10]).unwrap();
+    let outside = w.data.path().join("cache").join("elsewhere.jpg");
+    std::fs::write(&outside, b"x").unwrap();
+    c.execute("UPDATE photo_library_items SET id=message_id", []).unwrap();
+    c.execute("INSERT INTO channels(telegram_id,title,in_library,content_rating,holds) VALUES ('-1002','Films',1,'sfw','both')", []).unwrap();
+    c.execute("INSERT INTO photo_library_items(id,channel_id,message_id,filename,mime_type) VALUES (60,'-1002',60,'f.jpg','image/jpeg')", [])
+        .unwrap();
+    let p = |name: &str| crops.join(name).to_str().unwrap().to_string();
+    for (id, photo, crop) in [
+        (1, 1, Some(p("1.jpg"))),
+        (2, 1, None),
+        (3, 1, Some(outside.to_str().unwrap().to_string())),
+        (4, 1, Some(p("missing.jpg"))),
+        (5, 1, Some("relative/1.jpg".to_string())),
+        (6, 60, Some(p("6.jpg"))),
+    ] {
+        c.execute("INSERT INTO photo_face_detections(id,photo_id,crop_path) VALUES (?1,?2,?3)", (id, photo, crop)).unwrap();
+    }
+}
+
+#[tokio::test]
+async fn a_face_crop_is_sent_from_the_crop_folder_only() {
+    let d = door(faces).await;
+    let r = get(d.addr, "/api/photos/faces/crops/1", "").await;
+    assert_eq!((r.status, served(&r)), (200, "rust"));
+    assert_eq!(r.body, vec![9u8; 1234]);
+    assert_eq!(r.headers["content-type"], "image/jpeg");
+    assert_eq!(r.headers["cache-control"], "private, max-age=3600");
+    assert_eq!(r.headers["x-content-type-options"], "nosniff");
+    assert!(!r.headers.contains_key("content-disposition"));
+    for (path, text) in [
+        ("/api/photos/faces/crops/2", "Face crop not found"),
+        ("/api/photos/faces/crops/99", "Face crop not found"),
+        ("/api/photos/faces/crops/3", "Face crop is not available"),
+        ("/api/photos/faces/crops/4", "Face crop is not available"),
+    ] {
+        let r = get(d.addr, path, "").await;
+        assert_eq!((r.status, served(&r)), (404, "rust"), "{path}");
+        assert_eq!(String::from_utf8(r.body).unwrap(), format!(r#"{{"detail":"{text}"}}"#), "{path}");
+    }
+    for path in ["/api/photos/faces/crops/5", "/api/photos/faces/crops/%2B1", "/api/photos/faces/crops/x"] {
+        assert_eq!(served(&get(d.addr, path, "").await), "python", "{path}");
+    }
+    assert_eq!(served(&get(d.addr, "/api/photos/faces/crops/1", "Range: bytes=0-1\r\n").await), "python");
+    // NSFW mode shows the SFW photo's face too? No: each mode shows only its own photos
+    assert_eq!(get(d.addr, "/api/photos/faces/crops/6", "").await.status, 404);
+    let d = door(|w, c| {
+        faces(w, c);
+        c.execute("UPDATE settings SET value='\"sfw\"' WHERE key='content_mode'", []).unwrap();
+    })
+    .await;
+    let r = get(d.addr, "/api/photos/faces/crops/1", "").await;
+    assert_eq!((r.status, served(&r)), (404, "rust"), "a face on an NSFW photo is not found in SFW");
+    assert_eq!(String::from_utf8(r.body).unwrap(), r#"{"detail":"Face crop not found"}"#);
+    assert_eq!(get(d.addr, "/api/photos/faces/crops/6", "").await.body, vec![6u8; 10]);
+}
+
+#[tokio::test]
+async fn a_photo_job_status_reads_the_job_like_python() {
+    let d = door(|_, c| {
+        let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+        create_table(c, &snapshot, "jobs");
+        c.execute(
+            "INSERT INTO jobs(id,job_type,status,progress,current_item,error,current_operation,updated_at) VALUES \
+             ('job a/b','TELEGRAM_TRANSFER','RUNNING',80,'photo 3 of 4',NULL,'Matching faces','2026-01-01T00:00:00'), \
+             ('empty',NULL,NULL,NULL,NULL,NULL,NULL,NULL), ('odd','X','DONE',1e-05,'','','','')",
+            [],
+        )
+        .unwrap();
+    })
+    .await;
+    let body = |r: Reply| {
+        assert_eq!((r.status, served(&r)), (200, "rust"));
+        String::from_utf8(r.body).unwrap()
+    };
+    assert_eq!(
+        body(get(d.addr, "/api/photos/scan-status/empty", "").await),
+        r#"{"ok":true,"id":"empty","status":"UNKNOWN","progress":0.0,"current_item":"","error":"","job_type":"","operation":"","updated_at":""}"#
+    );
+    let r = get(d.addr, "/api/photos/scan-status/nope", "").await;
+    assert_eq!((r.status, served(&r)), (404, "rust"));
+    assert_eq!(String::from_utf8(r.body).unwrap(), r#"{"detail":"Photo job not found"}"#);
+    // a decoded "/" is another route; 1e-05 is spelled differently by Python's json
+    assert_eq!(served(&get(d.addr, "/api/photos/scan-status/job%20a%2Fb", "").await), "python");
+    assert_eq!(served(&get(d.addr, "/api/photos/scan-status/odd", "").await), "python");
+    let d2 = door(|_, c| {
+        let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+        create_table(c, &snapshot, "jobs");
+        c.execute(
+            "INSERT INTO jobs(id,job_type,status,progress,current_item,current_operation,updated_at) VALUES ('j 1','PHOTO','RUNNING',80,'photo 3',\
+                   'Matching faces','2026-01-01T00:00:00')",
+            [],
+        )
+        .unwrap();
+    })
+    .await;
+    assert_eq!(
+        body(get(d2.addr, "/api/photos/scan-status/j%201", "").await),
+        r#"{"ok":true,"id":"j 1","status":"RUNNING","progress":80.0,"current_item":"photo 3","error":"","job_type":"PHOTO","operation":"Matching faces","updated_at":"2026-01-01T00:00:00"}"#
+    );
 }

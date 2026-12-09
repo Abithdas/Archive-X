@@ -195,3 +195,12 @@
 /api/photos/faces/performers?q=%2C%2C%2C
 /api/settings/folder-preference?key=transfer_source
 /api/settings/folder-preference?key=other
+/api/photos/faces/crops/1
+/api/photos/faces/crops/8
+/api/photos/faces/crops/50
+/api/photos/faces/crops/51
+/api/photos/faces/crops/999
+/api/photos/faces/crops/abc
+/api/photos/scan-status/photo-scan-1
+/api/photos/scan-status/photo-scan%202
+/api/photos/scan-status/missing-job

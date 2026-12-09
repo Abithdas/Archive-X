@@ -189,6 +189,15 @@ def seed_photos(c, data_dir: Path):
             emb = [x + rng.gauss(0, 0.03) for x in base_vec] if gid == 1 else vec(rng)
             c.execute("INSERT INTO photo_face_detections(photo_id,face_index,group_id,bbox_json,embedding_json,crop_path,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?)",
                       (pid, 0, gid, "[0,0,10,10]", json.dumps(emb), str(crop), ts, ts))
+    # a crop outside the crop folder (the front door and Python both refuse it) and a detection with no crop
+    c.execute("INSERT INTO photo_face_detections(id,photo_id,face_index,group_id,bbox_json,embedding_json,crop_path,created_at,updated_at) VALUES(50,?,1,3,'[0,0,10,10]','[]',?,?,?)",
+              (ids[0], str(sorted((cache / "originals").iterdir())[0]), ts, ts))
+    c.execute("INSERT INTO photo_face_detections(id,photo_id,face_index,group_id,bbox_json,embedding_json,crop_path,created_at,updated_at) VALUES(51,?,2,3,'[0,0,10,10]','[]','',?,?)", (ids[0], ts, ts))
+    # finished photo jobs for /api/photos/scan-status/{job_id}
+    c.execute("DELETE FROM jobs WHERE id LIKE 'photo-scan-%'")
+    c.execute("INSERT INTO jobs(id,job_type,status,progress,current_item,current_operation,created_at,updated_at) VALUES"
+              "('photo-scan-1','PHOTO_LIBRARY_SCAN','COMPLETED',42.5,'Films','Scanning photos',?,?),"
+              "('photo-scan 2','PHOTO_LIBRARY_SCAN','FAILED',100,'','',?,?)", (ts, ts, ts, ts))
     for pid in ids[:9]:
         c.execute("INSERT INTO photo_face_analysis(photo_id,status,face_count,analyzed_at,updated_at) VALUES(?,?,?,?,?)", (pid, "COMPLETE", 1, ts, ts))
     c.execute("UPDATE photo_library_items SET caption='Mia Rivera shoot' WHERE id=?", (ids[4],))

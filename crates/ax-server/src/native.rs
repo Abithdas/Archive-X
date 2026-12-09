@@ -70,6 +70,8 @@ pub const ROUTES: &[&str] = &[
     "library_health",
     "face_performer_search",
     "faces_of_photo",
+    "photo_scan_status",
+    "face_crop",
     "desktop_session",
     "auth_login",
     "auth_logout",
@@ -88,6 +90,8 @@ pub struct Match {
     pub needs_body: bool,
     /// A request that changes data: the cross-site guard applies.
     pub mutating: bool,
+    /// A text value from the path (the job id of `/api/photos/scan-status/{job_id}`), percent-decoded.
+    pub text: Option<String>,
 }
 
 /// What a request carries besides its path and query.
@@ -191,7 +195,10 @@ impl Native {
                 let name = if kind == crate::native_stream::FileKind::Local { "local_stream" } else { "cached_stream" };
                 // `kind` carries "head" for a HEAD request (headers only, no body).
                 let head = (*method == Method::HEAD).then_some("head");
-                return self.enabled.get(name).map(|n| Match { name: n, id: None, pair: Some((channel, message)), kind: head, needs_body: false, mutating: false });
+                return self
+                    .enabled
+                    .get(name)
+                    .map(|n| Match { name: n, id: None, pair: Some((channel, message)), kind: head, needs_body: false, mutating: false, text: None });
             }
         }
         if let Some(rest) = path.strip_prefix("/api/media/") {
@@ -211,7 +218,10 @@ impl Native {
                 (Method::DELETE, Some(mk)) if digits(mk) => ("marker_delete", Some((id, mk.parse::<i64>().ok()?)), false),
                 _ => return None, // /markers/sync and the rest stay in Python
             };
-            return self.enabled.get(name).map(|n| Match { name: n, id: Some(id), pair, kind: None, needs_body: body, mutating: *method != Method::GET });
+            return self
+                .enabled
+                .get(name)
+                .map(|n| Match { name: n, id: Some(id), pair, kind: None, needs_body: body, mutating: *method != Method::GET, text: None });
         }
         if let Some(rest) = path.strip_prefix("/api/entities/") {
             let name = match *method {
@@ -238,6 +248,7 @@ impl Native {
                 kind: Some(kind),
                 needs_body: *method == Method::POST,
                 mutating: *method == Method::POST,
+                text: None,
             });
         }
         if *method == Method::POST {
@@ -248,25 +259,33 @@ impl Native {
                 _ => None,
             };
             if let Some((name, body)) = sign_in {
-                return self.enabled.get(name).map(|n| Match { name: n, id: None, pair: None, kind: None, needs_body: body, mutating: true });
+                return self.enabled.get(name).map(|n| Match { name: n, id: None, pair: None, kind: None, needs_body: body, mutating: true, text: None });
             }
             if path == "/api/library/bulk-favorite" {
-                return self.enabled.get("library_bulk_favorite").map(|n| Match { name: n, id: None, pair: None, kind: None, needs_body: true, mutating: true });
+                return self
+                    .enabled
+                    .get("library_bulk_favorite")
+                    .map(|n| Match { name: n, id: None, pair: None, kind: None, needs_body: true, mutating: true, text: None });
             }
             if let Some(id) = path.strip_prefix("/api/library/").and_then(|r| r.strip_suffix("/favorite")) {
                 let digits = id.strip_prefix('-').unwrap_or(id);
                 if !digits.is_empty() && digits.len() <= 18 && digits.bytes().all(|b| b.is_ascii_digit()) {
                     let id = id.parse::<i64>().ok()?;
-                    return self
-                        .enabled
-                        .get("library_favorite_toggle")
-                        .map(|n| Match { name: n, id: Some(id), pair: None, kind: None, needs_body: false, mutating: true });
+                    return self.enabled.get("library_favorite_toggle").map(|n| Match {
+                        name: n,
+                        id: Some(id),
+                        pair: None,
+                        kind: None,
+                        needs_body: false,
+                        mutating: true,
+                        text: None,
+                    });
                 }
                 return None;
             }
         }
         if method == Method::POST && path == "/api/play/progress" {
-            return self.enabled.get("play_progress").map(|n| Match { name: n, id: None, pair: None, kind: None, needs_body: true, mutating: true });
+            return self.enabled.get("play_progress").map(|n| Match { name: n, id: None, pair: None, kind: None, needs_body: true, mutating: true, text: None });
         }
         if method != Method::GET {
             return None;
@@ -278,7 +297,10 @@ impl Native {
                 (!digits.is_empty() && digits.len() <= 18 && digits.bytes().all(|b| b.is_ascii_digit())).then(|| v.parse::<i64>().ok()).flatten()
             };
             let pair = (int(c)?, int(m)?);
-            return self.enabled.get("play_history").map(|n| Match { name: n, id: None, pair: Some(pair), kind: None, needs_body: false, mutating: false });
+            return self
+                .enabled
+                .get("play_history")
+                .map(|n| Match { name: n, id: None, pair: Some(pair), kind: None, needs_body: false, mutating: false, text: None });
         }
         if let Some(rest) = path.strip_prefix("/api/photos/") {
             let mut it = rest.split('/');
@@ -291,11 +313,42 @@ impl Native {
                         crate::native_photos::PhotoFile::Preview => ("photo_preview", "preview"),
                         crate::native_photos::PhotoFile::Image => ("photo_image", "image"),
                     };
-                    return self
-                        .enabled
-                        .get(name)
-                        .map(|n| Match { name: n, id: None, pair: Some((channel, message)), kind: Some(kind), needs_body: false, mutating: false });
+                    return self.enabled.get(name).map(|n| Match {
+                        name: n,
+                        id: None,
+                        pair: Some((channel, message)),
+                        kind: Some(kind),
+                        needs_body: false,
+                        mutating: false,
+                        text: None,
+                    });
                 }
+            }
+        }
+        if *method == Method::GET {
+            // FastAPI's `str` path value is the percent-decoded segment (a decoded "/" is another route)
+            if let Some(raw) = path.strip_prefix("/api/photos/scan-status/") {
+                let id = percent_encoding::percent_decode_str(raw).decode_utf8().ok()?;
+                if raw.is_empty() || raw.contains('/') || id.contains('/') {
+                    return None;
+                }
+                return self.enabled.get("photo_scan_status").map(|n| Match {
+                    name: n,
+                    id: None,
+                    pair: None,
+                    kind: None,
+                    needs_body: false,
+                    mutating: false,
+                    text: Some(id.into_owned()),
+                });
+            }
+            if let Some(raw) = path.strip_prefix("/api/photos/faces/crops/") {
+                // FastAPI's `int` takes more spellings; only a plain integer is answered here
+                let id = crate::native_mapping::plain_int(raw)?;
+                return self
+                    .enabled
+                    .get("face_crop")
+                    .map(|n| Match { name: n, id: Some(id), pair: None, kind: None, needs_body: false, mutating: false, text: None });
             }
         }
         if let Some(id) = path.strip_prefix("/api/mapping/history/") {
@@ -305,7 +358,10 @@ impl Native {
                 return None;
             }
             let id = id.parse::<i64>().ok()?;
-            return self.enabled.get("mapping_history").map(|n| Match { name: n, id: Some(id), pair: None, kind: None, needs_body: false, mutating: false });
+            return self
+                .enabled
+                .get("mapping_history")
+                .map(|n| Match { name: n, id: Some(id), pair: None, kind: None, needs_body: false, mutating: false, text: None });
         }
         let (name, id) = match path {
             "/api/photos/channels" => ("photos_channels", None),
@@ -362,7 +418,7 @@ impl Native {
                 (name, Some(number))
             }
         };
-        self.enabled.get(name).map(|n| Match { name: n, id, pair: None, kind: None, needs_body: false, mutating: false })
+        self.enabled.get(name).map(|n| Match { name: n, id, pair: None, kind: None, needs_body: false, mutating: false, text: None })
     }
 
     /// `None` means "not for me, ask Python": the route is on, but this particular request is one the Rust version does not
@@ -509,6 +565,16 @@ impl Native {
             }
             "faces_of_photo" => {
                 let resp = self.faces_of_photo(query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "photo_scan_status" => {
+                let resp = self.photo_scan_status(m.text.clone()?, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "face_crop" => {
+                let resp = self.face_crop(m.id?, headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }

@@ -5,9 +5,18 @@
 //! - `GET /api/photos/faces/of-photo?channel_id=&message_id=` (`photo_faces_of_photo`): the faces found in one photo and who each is named
 //!   after, the choices for "Add to a person".
 //!
+//! Batch 4:
+//!
+//! - `GET /api/photos/scan-status/{job_id}` (`photo_library_scan_status`): the progress of a photo scan, upload or tagging job, polled
+//!   by the People and Content tags panels;
+//! - `GET /api/photos/faces/crops/{detection_id}` (`photo_face_crop`): a face picture from the app's crop cache, as Starlette's
+//!   `FileResponse` sends it. The detection is looked up on the filtered connection, so a face on a photo of the other mode is "not found".
+//!
 //! `/api/photos` is on Python's content-filtered list, and the front door's read connection is the filtered one, so both see only what the
 //! current SFW / NSFW mode shows, with Python's own SQL. Input Python would read differently goes to Python: a repeated query name, a number
 //! in a spelling `int()` (or FastAPI) reads its own way, and a search made only of separators (Python's query then fails).
+
+use std::path::{Path, PathBuf};
 
 use ax_config::pyfmt::{is_py_space, py_str_or_empty, py_strip};
 use ax_db::rusqlite::types::Value as Sql;
@@ -19,6 +28,45 @@ use crate::native::{query_params, rows_with, Native};
 use crate::native_mapping::plain_int;
 use crate::optimize::json_response;
 use crate::proxy::Body;
+
+/// `str(x or default)` for a text column; `None` for a value whose text only Python knows (a float, a blob).
+fn text_or(v: Option<&Value>, default: &str) -> Option<String> {
+    match v {
+        None | Some(Value::Null) => Some(default.to_string()),
+        Some(Value::String(s)) if s.is_empty() => Some(default.to_string()),
+        Some(Value::String(s)) => Some(s.clone()),
+        Some(Value::Number(n)) if n.is_i64() && n.as_i64() == Some(0) => Some(default.to_string()),
+        Some(Value::Number(n)) if n.is_i64() => Some(n.to_string()),
+        _ => None,
+    }
+}
+
+/// `float(x or 0)` written as Python's `json.dumps` writes it; `None` where its spelling is not serde's (exponents, NaN) or the value is
+/// not a number.
+fn progress_of(v: Option<&Value>) -> Option<Value> {
+    let f = match v {
+        None | Some(Value::Null) => 0.0,
+        Some(Value::Number(n)) => n.as_f64()?,
+        _ => return None,
+    };
+    // repr() switches to an exponent below 1e-4 and from 1e16 on; serde_json's spelling differs there
+    if !f.is_finite() || (f != 0.0 && (f.abs() < 1e-4 || f.abs() >= 1e16)) {
+        return None;
+    }
+    Some(json!(f))
+}
+
+/// The face crop answer: `Ok(path)` to send, `Err(text)` for one of Python's two 404s.
+fn crop_file(crop_path: &str, cache_root: &Path) -> Option<Result<PathBuf, &'static str>> {
+    let p = Path::new(crop_path);
+    if !p.is_absolute() {
+        return None; // Python resolves it against its own working folder
+    }
+    let root = ax_core::safe_paths::realpath(&cache_root.join("photo_face_groups").join("crops")).ok()?;
+    let resolved = ax_core::safe_paths::realpath(p).ok()?;
+    let ok = resolved.starts_with(&root) && std::fs::metadata(&resolved).map(|m| m.is_file()).unwrap_or(false);
+    Some(if ok { Ok(resolved) } else { Err("Face crop is not available") })
+}
 
 /// The search's inputs: the words (at most 6), the whole query for the "starts with" order, and the limit. `Some(None)`: fewer than two
 /// characters, an empty answer. `None`: Python answers.
@@ -60,6 +108,56 @@ pub(crate) fn photo_args(query: Option<&str>) -> Option<Result<(String, i64), ()
 }
 
 impl Native {
+    pub(crate) async fn photo_scan_status(&self, job_id: String, request: &HeaderMap) -> Option<Response<Body>> {
+        let id = job_id.clone();
+        let read = self
+            .db
+            .read(move |c| rows_with(c, "SELECT id,status,progress,current_item,error,job_type,current_operation,updated_at FROM jobs WHERE id=?", [id]))
+            .await;
+        let rows = match read {
+            Ok(rows) => rows,
+            Err(e) => return self.reply(Err(e), request, "photo job status"),
+        };
+        let Some(j) = rows.into_iter().next() else {
+            return Some(json_error(StatusCode::NOT_FOUND, "Photo job not found"));
+        };
+        let v = json!({
+            "ok": true,
+            "id": text_or(j.get("id"), &job_id)?,
+            "status": text_or(j.get("status"), "UNKNOWN")?,
+            "progress": progress_of(j.get("progress"))?,
+            "current_item": text_or(j.get("current_item"), "")?,
+            "error": text_or(j.get("error"), "")?,
+            "job_type": text_or(j.get("job_type"), "")?,
+            "operation": text_or(j.get("current_operation"), "")?,
+            "updated_at": text_or(j.get("updated_at"), "")?,
+        });
+        self.reply(Ok(v), request, "photo job status")
+    }
+
+    pub(crate) async fn face_crop(&self, detection_id: i64, request: &HeaderMap) -> Option<Response<Body>> {
+        if request.contains_key(hyper::header::RANGE) || request.contains_key(hyper::header::IF_RANGE) {
+            return None;
+        }
+        let (_, cache_root) = self.photo_roots().await?;
+        let read = self.db.read(move |c| rows_with(c, "SELECT crop_path FROM photo_face_detections WHERE id=?", [detection_id])).await;
+        let rows = match read {
+            Ok(rows) => rows,
+            Err(e) => return self.reply(Err(e), request, "face crop"),
+        };
+        let crop = match rows.into_iter().next().and_then(|r| r.get("crop_path").cloned()) {
+            None | Some(Value::Null) => return Some(json_error(StatusCode::NOT_FOUND, "Face crop not found")),
+            Some(Value::String(s)) if s.is_empty() => return Some(json_error(StatusCode::NOT_FOUND, "Face crop not found")),
+            Some(Value::String(s)) => s,
+            Some(_) => return None,
+        };
+        let found = tokio::task::spawn_blocking(move || crop_file(&crop, &cache_root)).await.ok()??;
+        match found {
+            Ok(path) => crate::native_photos::send_photo(&path, "image/jpeg", "private, max-age=3600", false).await,
+            Err(text) => Some(json_error(StatusCode::NOT_FOUND, text)),
+        }
+    }
+
     pub(crate) async fn face_performer_search(&self, query: Option<&str>, request: &HeaderMap) -> Option<Response<Body>> {
         let Some((words, text, limit)) = search_args(query)? else {
             return Some(json_response(request, br#"{"ok":true,"items":[]}"#.to_vec()));
@@ -136,6 +234,40 @@ impl Native {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn job_fields_like_python() {
+        assert_eq!(text_or(None, "UNKNOWN"), Some("UNKNOWN".into()));
+        assert_eq!(text_or(Some(&json!("")), "x"), Some("x".into()));
+        assert_eq!(text_or(Some(&json!(0)), "x"), Some("x".into()), "0 is falsy");
+        assert_eq!(text_or(Some(&json!(7)), ""), Some("7".into()));
+        assert_eq!(text_or(Some(&json!(1.5)), ""), None);
+        assert_eq!(progress_of(None), Some(json!(0.0)));
+        assert_eq!(serde_json::to_string(&progress_of(Some(&json!(80))).unwrap()).unwrap(), "80.0", "float(80) is written 80.0");
+        assert_eq!(serde_json::to_string(&progress_of(Some(&json!(12.5))).unwrap()).unwrap(), "12.5");
+        assert_eq!(progress_of(Some(&json!(0.00001))), None, "Python writes 1e-05");
+        assert_eq!(progress_of(Some(&json!(1e16))), None);
+        assert_eq!(progress_of(Some(&json!("5"))), None);
+    }
+
+    #[test]
+    fn crops_only_from_the_crop_folder() {
+        let dir = tempfile::tempdir().unwrap();
+        let crops = dir.path().join("photo_face_groups").join("crops");
+        std::fs::create_dir_all(&crops).unwrap();
+        let face = crops.join("1.jpg");
+        std::fs::write(&face, b"jpg").unwrap();
+        let outside = dir.path().join("other.jpg");
+        std::fs::write(&outside, b"jpg").unwrap();
+        let root = ax_core::safe_paths::realpath(dir.path()).unwrap();
+        assert_eq!(crop_file(face.to_str().unwrap(), dir.path()), Some(Ok(root.join("photo_face_groups").join("crops").join("1.jpg"))));
+        assert_eq!(crop_file(outside.to_str().unwrap(), dir.path()), Some(Err("Face crop is not available")));
+        let sneaky = crops.join("..").join("..").join("other.jpg");
+        assert_eq!(crop_file(sneaky.to_str().unwrap(), dir.path()), Some(Err("Face crop is not available")), "`..` is resolved first");
+        assert_eq!(crop_file(crops.join("missing.jpg").to_str().unwrap(), dir.path()), Some(Err("Face crop is not available")));
+        assert_eq!(crop_file(crops.to_str().unwrap(), dir.path()), Some(Err("Face crop is not available")), "a folder is not a file");
+        assert_eq!(crop_file("relative/1.jpg", dir.path()), None);
+    }
 
     #[test]
     fn search_inputs_like_python() {
