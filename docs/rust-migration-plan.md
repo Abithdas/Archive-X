@@ -292,7 +292,7 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
 5. **Auth:** Rust issues the desktop session cookie as well as checking it; `content_guard` and content mode are fully in Rust. In steps, because `web_sessions` gets one writer (rule 5) and Python must still run on its own (its tests, and without the front door):
    1. ~~Python's `SessionStore` treats the table as the authority on every lookup, so a session another process ends ends in Python too (its memory copy used to keep it alive).~~ Done (see the log).
    2. ~~Rust issues the desktop start-up session (`/desktop/session`, the launch-secret handoff).~~ Done (see the log).
-   3. Rust answers `/login`, `/logout` and `/api/auth/open`, with its own failed-attempt limiter and the same cookie attributes.
+   3. ~~Rust answers `/login`, `/logout` and `/api/auth/open`, with its own failed-attempt limiter and the same cookie attributes.~~ Done (see the log).
    4. Session refresh (the front door's touch) and the password-change cases (`/api/auth/setup`, `POST /api/settings/weblogin` end every session); then `web_sessions` moves to Rust in the ownership list, and Python's session writes run only without the front door.
    5. The SFW / NSFW mode is read from `settings` by Rust, and the "Not found" guard for the other mode's items runs in the front door for every path, so `/internal/content-mode` is no longer needed.
 6. **Remaining read routes** with no engine behind them: the rest of `routes_library`, `routes_entities`, `routes_entity_pages`, `routes_tags_logs`, `routes_experience`, and the read parts of `routes_system`. Batch 1 done (video lookup, mapping locks and history, the library summary; see the log).

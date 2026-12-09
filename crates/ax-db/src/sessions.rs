@@ -1,6 +1,6 @@
 //! Login sessions, read the way the Python backend stores them (telegram_archive/core/auth.py): the `web_sessions` table
 //! holds the SHA-256 hash of each token, never the token. Python creates and ends sessions. Rust looks them up, and creates the one the
-//! desktop app opens at start (`/desktop/session`, see `Writer::create_session`).
+//! desktop app opens at start and the ones of the sign-in page (`Writer::create_session`, `Writer::end_session`).
 //!
 //! One difference to keep in mind: Python slides a session's expiry forward on every use but writes the new value to the
 //! database at most every 10 minutes, so the stored expiry can be up to 10 minutes behind. A session is therefore never
@@ -71,6 +71,12 @@ impl Writer {
         })
         .await?;
         Ok(token)
+    }
+
+    /// End the session behind `token` (`SessionStore.destroy`): its row goes. Python drops its memory copy on the next lookup.
+    pub async fn end_session(&self, token: &str) -> Result<(), DbError> {
+        let hash = token_hash(token);
+        self.write(move |c| c.execute("DELETE FROM web_sessions WHERE token_hash=?1", [hash]).map(|_| ())).await
     }
 }
 

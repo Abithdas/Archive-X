@@ -67,6 +67,9 @@ pub const ROUTES: &[&str] = &[
     "mapping_history",
     "library_summary",
     "desktop_session",
+    "auth_login",
+    "auth_logout",
+    "auth_open",
 ];
 
 /// A request that belongs to an enabled native route.
@@ -109,6 +112,8 @@ pub struct Native {
     pub(crate) settings_stores: Mutex<Option<Arc<ax_db::settings::Stores>>>,
     /// The desktop app's landing page (native_desktop.rs), asked of the backend once.
     pub(crate) desktop_landing: Mutex<Option<String>>,
+    /// Failed sign-ins per client address (native_login.rs).
+    pub(crate) limiter: crate::native_login::Limiter,
 }
 
 impl Native {
@@ -143,6 +148,7 @@ impl Native {
             photo_roots: Mutex::new(None),
             settings_stores: Mutex::new(None),
             desktop_landing: Mutex::new(None),
+            limiter: Default::default(),
         }))
     }
 
@@ -214,6 +220,15 @@ impl Native {
             });
         }
         if *method == Method::POST {
+            let sign_in = match path {
+                "/login" => Some(("auth_login", true)),
+                "/logout" => Some(("auth_logout", false)),
+                "/api/auth/open" => Some(("auth_open", false)),
+                _ => None,
+            };
+            if let Some((name, body)) = sign_in {
+                return self.enabled.get(name).map(|n| Match { name: n, id: None, pair: None, kind: None, needs_body: body, mutating: true });
+            }
             if path == "/api/library/bulk-favorite" {
                 return self.enabled.get("library_bulk_favorite").map(|n| Match { name: n, id: None, pair: None, kind: None, needs_body: true, mutating: true });
             }
@@ -335,6 +350,13 @@ impl Native {
         }
         if m.mutating && !crate::guard::allowed("POST", "/api/", headers.get(hyper::header::ORIGIN).and_then(|v| v.to_str().ok()), ctx.host) {
             return Some(json_error(StatusCode::FORBIDDEN, "Cross-origin mutation rejected"));
+        }
+        // Signing in and out needs no session.
+        match route {
+            "auth_login" => return self.login(ctx.body, headers, peer, ctx.tls).await,
+            "auth_open" => return self.open_without_login(headers, peer, ctx.tls).await,
+            "auth_logout" => return self.logout(headers, ctx.tls).await,
+            _ => {}
         }
         let session = match self.auth.require(headers).await {
             Ok(s) => s,

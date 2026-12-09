@@ -9,6 +9,7 @@ pub mod native;
 mod native_ai;
 mod native_desktop;
 mod native_library;
+mod native_login;
 mod native_mapping;
 mod native_media;
 mod native_photos;

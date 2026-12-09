@@ -498,6 +498,22 @@ def register_system_routes(
                              "desktop_landing": _desktop.landing() if _desktop.enabled() else None},
                             headers={"Cache-Control": "no-store"})
 
+    @router.post("/internal/log")
+    async def internal_log(request: Request):
+        """One line in the event log from the front door (it answers the sign-in itself, and the log stays this process's to write)."""
+        import hmac
+        expected = os.getenv("ARCHIVE_X_PROXY_KEY", "").strip().encode()
+        presented = request.headers.get("x-archive-x-internal", "").encode()
+        host = request.client.host if request.client else ""
+        if not expected or not presented or not hmac.compare_digest(presented, expected) or host not in ("127.0.0.1", "::1"):
+            raise HTTPException(404, "Not Found")
+        level = request.query_params.get("level", "INFO")
+        message = request.query_params.get("message", "")
+        if level not in ("INFO", "WARN") or not message or len(message) > 500:
+            raise HTTPException(400, "A level of INFO or WARN and a message of up to 500 characters")
+        db.log(message, level)
+        return JSONResponse({"ok": True}, headers={"Cache-Control": "no-store"})
+
     @router.get("/api/app/ping")
     async def app_ping(request: Request):
         """Lightweight authenticated liveness probe used by the Exit app status screen."""
