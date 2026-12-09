@@ -23,9 +23,6 @@ use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
 
 const KEY: &str = "0123456789abcdef0123456789abcdef";
-const PASSWORD: &str = "correct horse battery";
-// python3 -c "from telegram_archive.core.auth import hash_password;print(hash_password('correct horse battery', 1000))"
-const HASH: &str = "pbkdf2_sha256$1000$4620720a2bfe8fbeb21cb84851796b91$81db2292347719f1e936d3ff7d0868df28f9e6501b2a6c71f8d3a7948fcc94cc";
 const SETUP_DONE: (&str, &str) = ("web_login_setup_complete_v28_9", "\"2026-01-01T00:00:00+00:00\"");
 type B = BoxBody<Bytes, Infallible>;
 /// sealed settings, body, why Python answers.
@@ -176,18 +173,33 @@ async fn send(addr: SocketAddr, method: &str, path: &str, body: &str, extra: &st
     Reply { status, headers, body: String::from_utf8_lossy(&raw[split + 4..]).to_string() }
 }
 
-fn creds(user: &str, password: &str) -> String {
-    json!({"username": user, "password": password}).to_string()
+/// The test account, recorded from Python by tools/parity/gen_login_vectors.py (so no password is written in this file).
+struct Account {
+    password: String,
+    stored_hash: String,
+    wrong: Vec<String>,
+}
+
+fn account() -> Account {
+    let all: Value = serde_json::from_str(&std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/login_cases.json")).unwrap()).unwrap();
+    let a = &all["account"];
+    let text = |v: &Value| v.as_str().unwrap().to_string();
+    Account { password: text(&a["password"]), stored_hash: text(&a["stored_hash"]), wrong: a["wrong_passwords"].as_array().unwrap().iter().map(text).collect() }
+}
+
+fn creds(user: &str, secret: &str) -> String {
+    json!({"username": user, "password": secret}).to_string()
 }
 
 fn signed_in() -> Vec<(&'static str, Value)> {
-    vec![("web_username", json!("me")), ("web_password_hash", json!(HASH))]
+    vec![("web_username", json!("me")), ("web_password_hash", json!(account().stored_hash))]
 }
 
 #[tokio::test]
 async fn the_right_password_signs_in_and_the_session_works() {
+    let a = account();
     let d = door(&signed_in(), &[SETUP_DONE]).await;
-    let r = send(d.addr, "POST", "/login", &creds("  me \t", PASSWORD), "").await;
+    let r = send(d.addr, "POST", "/login", &creds("  me \t", &a.password), "").await;
     assert_eq!((r.status, r.served_by(), r.body.as_str()), (200, "rust", r#"{"ok":true}"#));
     let token = r.session_cookie();
     assert_eq!(r.header("set-cookie").unwrap(), format!("session={token}; HttpOnly; Max-Age=2592000; Path=/; SameSite=strict"));
@@ -199,11 +211,14 @@ async fn the_right_password_signs_in_and_the_session_works() {
 
 #[tokio::test]
 async fn wrong_details_are_refused_and_counted_until_the_limit() {
+    let a = account();
     let d = door(&signed_in(), &[SETUP_DONE]).await;
-    for (i, body) in
-        [creds("me", "wrong"), creds("you", PASSWORD), creds("ME", PASSWORD), creds("me", ""), json!({}).to_string(), creds("me", "x"), creds("me", "y"), creds("me", "z")]
-            .iter()
-            .enumerate()
+    for (i, body) in [creds("you", &a.password), creds("ME", &a.password), json!({}).to_string()]
+        .into_iter()
+        .chain(a.wrong[..5].iter().map(|w| creds("me", w)))
+        .collect::<Vec<_>>()
+        .iter()
+        .enumerate()
     {
         let r = send(d.addr, "POST", "/login", body, "").await;
         assert_eq!((r.status, r.served_by(), r.body.as_str()), (401, "rust", r#"{"detail":"Invalid username or password"}"#), "attempt {i}: {body}");
@@ -213,7 +228,7 @@ async fn wrong_details_are_refused_and_counted_until_the_limit() {
     assert_eq!(logged.len(), 8);
     assert!(logged.iter().all(|l| l == "level=WARN&message=Failed%20web%20login%20attempt%20from%20127%2E0%2E0%2E1"), "{logged:?}");
     // the ninth, even with the right password, waits out the window
-    let r = send(d.addr, "POST", "/login", &creds("me", PASSWORD), "").await;
+    let r = send(d.addr, "POST", "/login", &creds("me", &a.password), "").await;
     assert_eq!((r.status, r.served_by()), (429, "rust"));
     assert!(r.body.starts_with(r#"{"detail":"Too many login attempts. Try again in 29"#), "{}", r.body);
     // so does a body Python would read differently: the limit comes first, as in Python
@@ -224,29 +239,31 @@ async fn wrong_details_are_refused_and_counted_until_the_limit() {
 
 #[tokio::test]
 async fn sign_in_waits_for_the_first_run_setup() {
+    let a = account();
     let d = door(&signed_in(), &[]).await;
-    let r = send(d.addr, "POST", "/login", &creds("me", PASSWORD), "").await;
+    let r = send(d.addr, "POST", "/login", &creds("me", &a.password), "").await;
     assert_eq!((r.status, r.served_by(), r.body.as_str()), (428, "rust", r#"{"detail":"Administrator credential setup is required"}"#));
-    let d = door(&[("web_password_hash", json!(HASH))], &[SETUP_DONE]).await;
-    let r = send(d.addr, "POST", "/login", &creds("admin", PASSWORD), "").await;
+    let d = door(&[("web_password_hash", json!(a.stored_hash))], &[SETUP_DONE]).await;
+    let r = send(d.addr, "POST", "/login", &creds("admin", &a.password), "").await;
     assert_eq!((r.status, r.served_by()), (200, "rust"), "no stored name: Python's default admin");
     let d = door(&[("web_username", json!("me"))], &[SETUP_DONE]).await;
-    let r = send(d.addr, "POST", "/login", &creds("me", PASSWORD), "").await;
+    let r = send(d.addr, "POST", "/login", &creds("me", &a.password), "").await;
     assert_eq!((r.status, r.served_by()), (401, "rust"), "no stored password: nobody signs in");
 }
 
 #[tokio::test]
 async fn python_answers_what_it_could_read_differently() {
-    let odd_hash = "pbkdf2_sha256$ 1000$4620720a2bfe8fbeb21cb84851796b91$81db2292347719f1e936d3ff7d0868df28f9e6501b2a6c71f8d3a7948fcc94cc";
+    let a = account();
+    let odd_hash = a.stored_hash.replacen("$1000$", "$ 1000$", 1);
     let cases: Vec<Case> = vec![
         (signed_in(), "not json".into(), "a body that is not JSON"),
         (signed_in(), "[1]".into(), "a body that is not an object"),
-        (signed_in(), json!({"username": null, "password": PASSWORD}).to_string(), "a name that is not text"),
+        (signed_in(), json!({"username": null, "password": a.password}).to_string(), "a name that is not text"),
         (signed_in(), json!({"username": "me", "password": 5}).to_string(), "a password that is not text"),
-        (signed_in(), creds("mé", PASSWORD), "a non-ASCII name"),
-        (vec![("web_username", json!("mé")), ("web_password_hash", json!(HASH))], creds("me", PASSWORD), "a non-ASCII stored name"),
-        (vec![("web_username", json!(7)), ("web_password_hash", json!(HASH))], creds("7", PASSWORD), "a stored name that is not text"),
-        (vec![("web_username", json!("me")), ("web_password_hash", json!(odd_hash))], creds("me", PASSWORD), "an unusual hash spelling"),
+        (signed_in(), creds("mé", &a.password), "a non-ASCII name"),
+        (vec![("web_username", json!("mé")), ("web_password_hash", json!(a.stored_hash))], creds("me", &a.password), "a non-ASCII stored name"),
+        (vec![("web_username", json!(7)), ("web_password_hash", json!(a.stored_hash))], creds("7", &a.password), "a stored name that is not text"),
+        (vec![("web_username", json!("me")), ("web_password_hash", json!(odd_hash))], creds("me", &a.password), "an unusual hash spelling"),
     ];
     for (secrets, body, why) in cases {
         let d = door(&secrets, &[SETUP_DONE]).await;
@@ -258,9 +275,10 @@ async fn python_answers_what_it_could_read_differently() {
 
 #[tokio::test]
 async fn a_cross_site_sign_in_is_refused() {
+    let a = account();
     let d = door(&signed_in(), &[SETUP_DONE]).await;
     for path in ["/login", "/logout", "/api/auth/open"] {
-        let r = send(d.addr, "POST", path, &creds("me", PASSWORD), "Origin: https://evil.example\r\n").await;
+        let r = send(d.addr, "POST", path, &creds("me", &a.password), "Origin: https://evil.example\r\n").await;
         assert_eq!((r.status, r.served_by(), r.body.as_str()), (403, "rust", r#"{"detail":"Cross-origin mutation rejected"}"#), "{path}");
     }
     assert!(d.sessions().is_empty());
@@ -268,9 +286,10 @@ async fn a_cross_site_sign_in_is_refused() {
 
 #[tokio::test]
 async fn sign_out_ends_the_session_and_clears_the_cookie() {
+    let a = account();
     let d = door(&signed_in(), &[SETUP_DONE]).await;
-    let token = send(d.addr, "POST", "/login", &creds("me", PASSWORD), "").await.session_cookie();
-    let other = send(d.addr, "POST", "/login", &creds("me", PASSWORD), "").await.session_cookie();
+    let token = send(d.addr, "POST", "/login", &creds("me", &a.password), "").await.session_cookie();
+    let other = send(d.addr, "POST", "/login", &creds("me", &a.password), "").await.session_cookie();
     assert_eq!(d.sessions().len(), 2);
     let r = send(d.addr, "POST", "/logout", "", &format!("Cookie: session={token}\r\n")).await;
     assert_eq!((r.status, r.served_by(), r.body.as_str()), (200, "rust", r#"{"ok":true}"#));

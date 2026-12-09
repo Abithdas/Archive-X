@@ -15,7 +15,6 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use hyper::header::{HeaderValue, SET_COOKIE};
 use hyper::{HeaderMap, Response, StatusCode};
 use serde_json::Value;
-use sha2::{Digest, Sha256};
 
 use crate::auth::json_error;
 use crate::native::Native;
@@ -66,25 +65,8 @@ impl Limiter {
 
 /// PBKDF2-HMAC-SHA256 with one 32-byte block, as `hashlib.pbkdf2_hmac("sha256", ...)` gives it.
 pub fn pbkdf2_sha256(password: &[u8], salt: &[u8], rounds: u32) -> [u8; 32] {
-    let mut key = [0u8; 64];
-    if password.len() > 64 {
-        key[..32].copy_from_slice(&Sha256::digest(password));
-    } else {
-        key[..password.len()].copy_from_slice(password);
-    }
-    let (mut ipad, mut opad) = (Sha256::new(), Sha256::new());
-    ipad.update(key.map(|b| b ^ 0x36));
-    opad.update(key.map(|b| b ^ 0x5c));
-    let mac = |msg: &[u8]| -> [u8; 32] {
-        let inner = ipad.clone().chain_update(msg).finalize();
-        opad.clone().chain_update(inner).finalize().into()
-    };
-    let mut u = mac(&[salt, &1u32.to_be_bytes()].concat());
-    let mut out = u;
-    for _ in 1..rounds {
-        u = mac(&u);
-        out.iter_mut().zip(u.iter()).for_each(|(o, x)| *o ^= x);
-    }
+    let mut out = [0u8; 32];
+    pbkdf2::pbkdf2_hmac::<sha2::Sha256>(password, salt, rounds, &mut out);
     out
 }
 
@@ -299,15 +281,40 @@ pub fn cleared_cookie(at: SystemTime, secure: bool) -> String {
 mod tests {
     use super::*;
 
+    /// Recorded from Python by tools/parity/gen_login_vectors.py.
+    fn cases() -> Value {
+        serde_json::from_str(&std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/login_cases.json")).unwrap()).unwrap()
+    }
+
     #[test]
     fn pbkdf2_matches_hashlib() {
-        // python3 -c "import hashlib;print(hashlib.pbkdf2_hmac('sha256',b'password',bytes.fromhex('73616c74'),1000).hex())"
-        assert_eq!(hex(&pbkdf2_sha256(b"password", b"salt", 1000)), "632c2812e46d4604102ba7618e9d6d7d2f8128f6266b4a03264d2a0460b7dcb3");
-        // RFC 7914 section 11 (one block of the 64-byte answer)
-        assert_eq!(&hex(&pbkdf2_sha256(b"passwd", b"salt", 1))[..64], "55ac046e56e3089fec1691c22544b605f94185216dde0465e68b9d57c20dacbc");
-        let long = [b'k'; 100];
-        // python3 -c "import hashlib;print(hashlib.pbkdf2_hmac('sha256',b'k'*100,b'',3).hex())"
-        assert_eq!(hex(&pbkdf2_sha256(&long, b"", 3)), "593d3303be41b1ff04423a60798c560215814a1cccb915d2e480c61dd4cdfb35");
+        let all = cases();
+        let list = all["pbkdf2"].as_array().unwrap();
+        assert!(list.len() >= 6);
+        for c in list {
+            let (password, salt) = (unhex(c["password"].as_str().unwrap()).unwrap(), unhex(c["salt"].as_str().unwrap()).unwrap());
+            assert_eq!(hex(&pbkdf2_sha256(&password, &salt, c["rounds"].as_u64().unwrap() as u32)), c["digest"].as_str().unwrap(), "{c}");
+        }
+    }
+
+    #[test]
+    fn the_check_agrees_with_verify_password_whenever_it_answers() {
+        let all = cases();
+        let (mut answered, mut left) = (0, 0);
+        for c in all["verify"].as_array().unwrap() {
+            let (stored, password, python) = (c["stored"].as_str().unwrap(), c["password"].as_str().unwrap(), c["python"].as_bool().unwrap());
+            let ours = match parse_hash(stored) {
+                Err(()) => {
+                    left += 1;
+                    continue;
+                }
+                Ok(None) => false,
+                Ok(Some((rounds, salt, digest))) => same(&hex(&pbkdf2_sha256(password.as_bytes(), &salt, rounds)), &digest),
+            };
+            assert_eq!(ours, python, "{c}");
+            answered += 1;
+        }
+        assert!(answered >= 30 && left >= 4, "{answered} answered here, {left} left to Python");
     }
 
     #[test]

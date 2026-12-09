@@ -1,8 +1,12 @@
 """Sign-in and sign-out as Python answers them, for the cases crates/ax-server/tests/native_login.rs holds the front door to
 (crates/ax-server/src/native_login.rs): the same statuses, texts and cookies, so both sides are held to one answer."""
 
-PASSWORD = "correct horse battery"
-HASH = "pbkdf2_sha256$1000$4620720a2bfe8fbeb21cb84851796b91$81db2292347719f1e936d3ff7d0868df28f9e6501b2a6c71f8d3a7948fcc94cc"
+import json
+from pathlib import Path
+
+# The account the Rust tests use, recorded by tools/parity/gen_login_vectors.py.
+_ACCOUNT = json.loads((Path(__file__).resolve().parents[2] / "crates" / "ax-server" / "tests" / "login_cases.json").read_text(encoding="utf-8"))["account"]
+PASSWORD, HASH, WRONG = _ACCOUNT["password"], _ACCOUNT["stored_hash"], _ACCOUNT["wrong_passwords"]
 
 
 def test_sign_in_answers_match_the_front_door_test(monkeypatch, tmp_path):
@@ -53,9 +57,8 @@ def _check(db, config, create_app, TestClient):
     assert c.post("/login", json={"username": "me", "password": PASSWORD}, headers={"Origin": "https://evil.example"}).json() == \
         {"detail": "Cross-origin mutation rejected"}
 
-    wrong = [{"username": "me", "password": "wrong"}, {"username": "you", "password": PASSWORD}, {"username": "ME", "password": PASSWORD},
-             {"username": "me", "password": ""}, {}, {"username": "me", "password": "x"}, {"username": "me", "password": "y"},
-             {"username": "me", "password": "z"}]
+    wrong = [{"username": "you", "password": PASSWORD}, {"username": "ME", "password": PASSWORD}, {}] + \
+        [{"username": "me", "password": w} for w in WRONG[:5]]
     c2 = TestClient(create_app(db=db), base_url="http://archive.test", client=("127.0.0.1", 5001))
     for body in wrong:
         r = c2.post("/login", json=body)

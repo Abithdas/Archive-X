@@ -47,6 +47,8 @@ jobs:
       - run: python tools/parity/gen_lease_op_vectors.py --check
       - run: python tools/parity/gen_job_read_vectors.py --check
       - run: python tools/parity/gen_settings_vectors.py --check
+      # The Rust sign-in (crates/ax-server/src/native_login.rs) checks passwords the way auth.verify_password does
+      - run: python tools/parity/gen_login_vectors.py --check
       - run: python tools/parity/gen_resource_policy_vectors.py --check
       - run: python tools/parity/gen_governor_vectors.py --check
       - run: python tools/parity/gen_orchestrator_vectors.py --check
