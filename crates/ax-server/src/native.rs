@@ -152,6 +152,23 @@ impl Native {
         }))
     }
 
+    /// Does this path name an item that exists but belongs to the other SFW / NSFW mode (ax_db::content_guard)? `false` when only
+    /// Python can tell, or the database cannot be read: the request then goes on, and Python's own guard decides.
+    pub async fn hides(&self, raw_path: &str) -> bool {
+        let Ok(path) = percent_encoding::percent_decode_str(raw_path).decode_utf8() else { return false };
+        if !matches!(ax_db::content_guard::target(&path), Ok(Some(_))) {
+            return false;
+        }
+        let path = path.into_owned();
+        match self.db.read(move |c| ax_db::content_guard::hidden(c, &path)).await {
+            Ok(found) => found == Some(true),
+            Err(e) => {
+                tracing::warn!("content guard: {e}");
+                false
+            }
+        }
+    }
+
     /// The session check, for the other routes answered by the front door.
     pub fn auth(&self) -> Auth {
         self.auth.clone()
@@ -1142,9 +1159,7 @@ impl Native {
         let read = self
             .db
             .read(|c| {
-                let raw: Option<String> = c.query_row("SELECT json_extract(value,'$') FROM main.settings WHERE key='content_mode'", [], |r| r.get(0)).ok().flatten();
-                // content_mode.get_mode: trimmed, lower-cased, and anything but "nsfw" is SFW
-                let sfw = raw.map(|v| v.trim().to_lowercase()).as_deref() != Some("nsfw");
+                let sfw = !ax_db::content_guard::nsfw(c)?;
                 rows_with(c, "SELECT * FROM main.channels WHERE NOT (?1 AND COALESCE(content_rating,'nsfw')='nsfw') ORDER BY title", ax_db::rusqlite::params![sfw])
             })
             .await;
@@ -1328,8 +1343,7 @@ impl Native {
         let read = self
             .db
             .read(|c| {
-                let raw: Option<String> = c.query_row("SELECT json_extract(value,'$') FROM main.settings WHERE key='content_mode'", [], |r| r.get(0)).ok().flatten();
-                let nsfw = raw.map(|v| v.trim().to_lowercase()).as_deref() == Some("nsfw");
+                let nsfw = ax_db::content_guard::nsfw(c)?;
                 let known: std::collections::HashSet<String> = rows_with(c, "SELECT telegram_id FROM main.channels", [])?.into_iter().map(|r| py_str_or_empty(r.get("telegram_id"))).collect();
                 let folders: std::collections::HashMap<i64, String> =
                     rows_with(c, "SELECT id,path FROM main.local_sources", [])?.into_iter().filter_map(|r| Some((r.get("id")?.as_i64()?, py_str_or_empty(r.get("path"))))).collect();

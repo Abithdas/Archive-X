@@ -88,17 +88,6 @@ def test_a_cast_member_never_takes_over_an_adult_record_that_the_matcher_would_p
     assert studio == again                                              # the SFW record is found again, not duplicated
 
 
-def test_the_front_door_can_ask_which_mode_is_on_but_a_browser_cannot(tmp_path, monkeypatch):
-    db = _db(tmp_path)
-    c, H = _client(db)
-    monkeypatch.setenv("ARCHIVE_X_PROXY_KEY", "p" * 32)
-    assert c.get("/internal/content-mode").status_code == 404                                       # no secret
-    assert c.get("/internal/content-mode", headers={"x-archive-x-internal": "wrong"}).status_code == 404
-    assert c.get("/internal/content-mode", headers={"x-archive-x-internal": "p" * 32}).json() == {"mode": "sfw"}
-    _nsfw(c, H)
-    assert c.get("/internal/content-mode", headers={"x-archive-x-internal": "p" * 32}).json() == {"mode": "nsfw"}
-
-
 def test_an_empty_sfw_performer_list_does_not_fall_back_to_the_adult_ones(tmp_path):
     """The performer list retried an empty answer through an unfiltered connection (for a stale snapshot): in SFW with no movie cast yet, that returned every adult performer."""
     db = _db(tmp_path)

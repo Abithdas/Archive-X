@@ -351,3 +351,83 @@ fn an_unknown_route_name_is_refused_at_start() {
     let e = native::Native::new(&["nonsense".to_string()], None, proxy, Duration::from_secs(1)).err().unwrap();
     assert!(e.contains("unknown native route") && e.contains("photos_channels"), "{e}");
 }
+
+/// One channel of each rating, a video and a photo in each, a performer and a studio of each, and the mode stored the way Python stores it.
+fn add_both_modes(db: &std::path::Path, mode: &str) {
+    let c = Connection::open(db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    for t in ["settings", "media", "performers", "studios", "video_performers", "video_studios"] {
+        create_table(&c, &snapshot, t);
+    }
+    c.execute("INSERT INTO settings(key,value) VALUES ('content_mode', ?1)", [format!("\"{mode}\"")]).unwrap();
+    for (ch, rating) in [("-501", "sfw"), ("-502", "nsfw")] {
+        c.execute("INSERT INTO channels(telegram_id,title,content_rating) VALUES (?1,?1,?2)", (ch, rating)).unwrap();
+        c.execute("INSERT INTO media(source_channel,source_message_id) VALUES (?1,7)", [ch]).unwrap();
+        c.execute("INSERT INTO photo_library_items(channel_id,message_id) VALUES (?1,8)", [ch]).unwrap();
+    }
+    for (id, rating) in [(11, "sfw"), (12, "nsfw")] {
+        c.execute("INSERT INTO performers(id,name,content_rating) VALUES (?1,'p',?2)", (id, rating)).unwrap();
+        c.execute("INSERT INTO studios(id,name,content_rating) VALUES (?1,'s',?2)", (id, rating)).unwrap();
+    }
+}
+
+async fn send(addr: SocketAddr, head: &str) -> Reply {
+    let mut s = TcpStream::connect(addr).await.unwrap();
+    s.write_all(format!("{head}Host: archive.test\r\nConnection: close\r\nContent-Length: 0\r\n\r\n").as_bytes()).await.unwrap();
+    let mut raw = Vec::new();
+    s.read_to_end(&mut raw).await.unwrap();
+    let split = raw.windows(4).position(|w| w == b"\r\n\r\n").unwrap();
+    let head = String::from_utf8_lossy(&raw[..split]).to_string();
+    let mut lines = head.lines();
+    let status = lines.next().unwrap().split(' ').nth(1).unwrap().parse().unwrap();
+    let headers = lines.filter_map(|l| l.split_once(": ")).map(|(k, v)| (k.to_ascii_lowercase(), v.to_string())).collect();
+    Reply { status, headers, body: raw[split + 4..].to_vec() }
+}
+
+#[tokio::test]
+async fn an_item_of_the_other_mode_is_not_found_whatever_the_address() {
+    let (door, _) = start_door(&["photos_channels"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    let other = [
+        "/stream/-502/7",
+        "/hls/-502/7.m3u8",
+        "/api/thumb/-502/7",
+        "/api/play/progress-x/-502/7",
+        "/api/photos/-502/8/preview",
+        "/api/channels/-502",
+        "/api/channels/%2D502/videos",
+        "/api/performers/12",
+        "/api/studios/12",
+    ];
+    for path in other {
+        let r = get(door.addr, path, AUTH).await;
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (404, "rust"), "{path}");
+        assert_eq!(String::from_utf8(r.body).unwrap(), r#"{"detail":"Not found"}"#, "{path}");
+        assert_eq!(r.headers["x-content-type-options"], "nosniff");
+    }
+    // the same addresses for this mode's items, items that do not exist, and other paths are Python's to answer
+    for path in
+        ["/stream/-501/7", "/api/photos/-501/8/preview", "/api/channels/-501", "/api/performers/11", "/api/studios/11", "/stream/-502/99", "/api/performers/99", "/api/library"]
+    {
+        let r = get(door.addr, path, AUTH).await;
+        assert_eq!(r.headers["x-served-by"], "python", "{path}");
+    }
+    // switching the mode switches which side is hidden, with no restart
+    Connection::open(&door.db).unwrap().execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    assert_eq!(get(door.addr, "/stream/-502/7", AUTH).await.headers["x-served-by"], "python");
+    assert_eq!(get(door.addr, "/stream/-501/7", AUTH).await.status, 404);
+}
+
+#[tokio::test]
+async fn python_answers_first_where_its_own_checks_come_before_the_content_check() {
+    let (door, _) = start_door(&["photos_channels"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    // a cross-site write gets Python's 403, not this 404; a websocket upgrade is passed straight through
+    let r = send(door.addr, "POST /api/channels/-502 HTTP/1.1\r\nOrigin: https://evil.test\r\n").await;
+    assert_eq!(r.headers["x-served-by"], "python");
+    let r = send(door.addr, "GET /stream/-502/7 HTTP/1.1\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n").await;
+    assert_ne!(r.headers.get("x-served-by").map(String::as_str), Some("rust"));
+    // a same-site write to a hidden item is the 404
+    let r = send(door.addr, "POST /api/channels/-502 HTTP/1.1\r\nOrigin: http://archive.test\r\n").await;
+    assert_eq!((r.status, r.headers["x-served-by"].as_str()), (404, "rust"));
+}

@@ -26,10 +26,18 @@ type B = BoxBody<Bytes, Infallible>;
 struct Backend {
     data_dir: String,
     keys: Mutex<(String, String)>,
-    /// What the backend says about the content mode: "nsfw" (the default here, so the stored name list is used) or "sfw".
-    mode: Mutex<String>,
+    /// The archive database: the front door reads the content mode from its settings ("nsfw" here, so the stored name list is used).
+    archive: std::path::PathBuf,
     /// Like the desktop app's backend: every request must carry this launch secret.
     desktop_secret: Option<String>,
+}
+
+impl Backend {
+    /// Switch the mode the way Python stores it (a JSON string in `settings`).
+    fn set_mode(&self, mode: &str) {
+        let c = ax_db::rusqlite::Connection::open(&self.archive).unwrap();
+        c.execute("UPDATE settings SET value=?1 WHERE key='content_mode'", [format!("\"{mode}\"")]).unwrap();
+    }
 }
 
 fn reply(status: u16, body: &str) -> Response<B> {
@@ -60,14 +68,7 @@ async fn backend_handler(b: Arc<Backend>, req: Request<Incoming>) -> Result<Resp
                 reply(404, r#"{"detail":"Not Found"}"#)
             } else {
                 let k = b.keys.lock().unwrap().clone();
-                reply(200, &json!({ "stashdb": k.0, "tpdb": k.1, "data_dir": b.data_dir }).to_string())
-            }
-        }
-        "/internal/content-mode" => {
-            if h("x-archive-x-internal") != KEY {
-                reply(404, r#"{"detail":"Not Found"}"#)
-            } else {
-                reply(200, &json!({ "mode": b.mode.lock().unwrap().clone() }).to_string())
+                reply(200, &json!({ "stashdb": k.0, "tpdb": k.1, "data_dir": b.data_dir, "db_path": b.archive }).to_string())
             }
         }
         _ => reply(200, r#"{"from":"python"}"#),
@@ -110,7 +111,13 @@ async fn start_with(keys: (&str, &str), desktop_secret: Option<&str>) -> Door {
     let backend = Arc::new(Backend {
         data_dir: dir.path().to_string_lossy().into_owned(),
         keys: Mutex::new((keys.0.into(), keys.1.into())),
-        mode: Mutex::new("nsfw".into()),
+        archive: {
+            let p = dir.path().join("archive.db");
+            let c = ax_db::rusqlite::Connection::open(&p).unwrap();
+            c.execute_batch("CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT); INSERT INTO settings VALUES ('content_mode', '\"nsfw\"');")
+                .unwrap();
+            p
+        },
         desktop_secret: desktop_secret.map(String::from),
     });
     let bl = TcpListener::bind("127.0.0.1:0").await.unwrap();
@@ -245,7 +252,7 @@ async fn in_sfw_the_stored_adult_name_list_is_not_used_and_the_request_goes_to_t
     filled(&d).await;
     let nsfw = send(d.addr, "GET", "/api/photos/faces/performers/provider-search?q=stacy", IN).await;
     assert_eq!(nsfw.headers.get("x-served-by").map(String::as_str), Some("rust"), "NSFW: the stored list answers");
-    *d.backend.mode.lock().unwrap() = "sfw".into();
+    d.backend.set_mode("sfw");
     for (m, p) in [
         ("GET", "/api/photos/faces/performers/provider-search?q=stacy"),
         ("GET", "/api/photos/faces/performers/name-list"),
@@ -255,7 +262,7 @@ async fn in_sfw_the_stored_adult_name_list_is_not_used_and_the_request_goes_to_t
         assert_eq!(r.headers.get("x-served-by").map(String::as_str), Some("python"), "SFW: {m} {p} is not answered from the adult list");
         assert!(!r.body.contains("Stacy"), "{}", r.body);
     }
-    *d.backend.mode.lock().unwrap() = "nsfw".into();
+    d.backend.set_mode("nsfw");
     let again = send(d.addr, "GET", "/api/photos/faces/performers/provider-search?q=stacy", IN).await;
     assert_eq!(again.headers.get("x-served-by").map(String::as_str), Some("rust"), "switching back takes effect at once");
 }
