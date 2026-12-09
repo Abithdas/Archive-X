@@ -19,7 +19,7 @@ use std::collections::BTreeSet;
 use std::fs;
 
 /// SQL (a distinctive part of it) whose whole-table step is fine, and why.
-const ALLOWED: [(&str, &str); 4] = [
+const ALLOWED: [(&str, &str); 5] = [
     (
         "AND NOT EXISTS (SELECT 1 FROM main.video_studios vs WHERE vs.video_id=m.id) LIMIT 1",
         "the missing-studio-links probe before each studio list (Python's own, routes_entity_pages): it stops at the first video with work; \
@@ -40,6 +40,12 @@ const ALLOWED: [(&str, &str); 4] = [
         "AND t.source='playback-snapshot' WHERE COALESCE(m.status,'') <> 'SOURCE_DELETED' AND (t.video_message_id IS NULL",
         "the library health report's count of videos without a snapshot (Python's own, library_health.diagnose): it has to look at every \
          video once; read only when the health check is opened or refreshed by hand, over the channel/message index, one lookup per row",
+    ),
+    (
+        "AND UPPER(COALESCE(m.status,'')) NOT IN ('SOURCE_DELETED','DELETED_BY_ARCHIVE_X') ORDER BY CAST(m.source_channel AS TEXT)",
+        "the cross-channel duplicate review (Python's own, channel_duplicate_audit.load_indexed_video_rows): it compares every saved video, so \
+         it reads each once, with one index lookup per row for the registry; read only when the Operations page's duplicate review is opened \
+         or refreshed by hand, measured at 270 ms for 40,000 videos with their rows fetched",
     ),
 ];
 

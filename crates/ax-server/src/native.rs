@@ -78,6 +78,7 @@ pub const ROUTES: &[&str] = &[
     "settings_experience",
     "media_recommendations",
     "performer_similar",
+    "duplicates_all",
     "desktop_session",
     "auth_login",
     "auth_logout",
@@ -407,6 +408,7 @@ impl Native {
             "/api/operations/library-summary" => ("library_summary", None),
             "/api/performer-gender/missing" => ("performer_gender_missing", None),
             "/api/operations/library-health" => ("library_health", None),
+            "/api/channel-maintenance/duplicates/all" => ("duplicates_all", None),
             "/api/photos/faces/performers" => ("face_performer_search", None),
             "/api/photos/faces/of-photo" => ("faces_of_photo", None),
             "/desktop/session" => ("desktop_session", None),
@@ -584,6 +586,11 @@ impl Native {
             }
             "mapping_locks" => {
                 let resp = self.mapping_locks(query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "duplicates_all" => {
+                let resp = self.duplicates_all(headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }

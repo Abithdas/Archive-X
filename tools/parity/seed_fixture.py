@@ -140,6 +140,23 @@ def seed_videos(c):
     for channel, status, mark in [("-1001", "OK", 9001), ("-1007777", "OK", 5)]:
         c.execute("INSERT INTO telegram_channel_registry_state(channel_id,high_water_mark,last_scan_at,last_scan_status,last_scan_detail,updated_at) VALUES(?,?,?,?,?,?)", (channel, mark, iso(1), status, "", iso(1)))
     c.execute("INSERT INTO local_sources(id,path,recursive,excluded,created_at,last_status,last_error,photos,videos) VALUES(1,'/data/Films/Local Folder/',1,'[]',?,'OK','',0,1)", (iso(0),))
+    # Saved videos sharing an identity (GET /api/channel-maintenance/duplicates/all). Videos 4k+1 are on -1002 and 4k on -1001 (NSFW), 4k+2 on
+    # -1003 and 4k+3 on -1004 (SFW). An OSHASH group in each mode with one video of the other mode on the same hash and size, a document id
+    # group with one video of the other mode, a "doc:" key with no registry row, a "doc:0" key (no identity), a deleted video on a shared
+    # hash, a thumbnail only the registry has, and a complete scan spelled loosely.
+    for vid, size, own, uploaded in [(4, 500_000_000, "aaaaaaaaaaaaaaaa", None), (8, 500_000_000, None, " AAAAAAAAAAAAAAAA"),
+                                     (2, 700_000_000, "bbbbbbbbbbbbbbbb", None), (6, 700_000_000, "bbbbbbbbbbbbbbbb", None),
+                                     (3, 700_000_000, None, " BBBBBBBBBBBBBBBB "), (5, 700_000_000, "bbbbbbbbbbbbbbbb", None),
+                                     (18, 700_000_000, "bbbbbbbbbbbbbbbb", None), (22, 700_000_001, "bbbbbbbbbbbbbbbb", None)]:
+        c.execute("UPDATE media SET size=?,oshash=?,uploaded_oshash=? WHERE id=?", (size, own, uploaded, vid))
+    c.execute("UPDATE media SET status='deleted_by_archive_x' WHERE id=18")
+    c.execute("UPDATE media SET thumbnail_message_id=NULL WHERE id=14")
+    c.execute("INSERT INTO telegram_document_registry(registry_key,document_id,identity_kind,known_state,prepared_state,created_at,updated_at) VALUES('dupdoc',' D77 ','document','KNOWN','PENDING',?,?)", (iso(0), iso(0)))
+    for vid, key, thumb in [(10, "dupdoc", None), (14, "dupdoc", 7777), (9, "dupdoc", None), (12, "doc:999", None), (16, "doc:999", None), (20, "doc:0", None), (24, "doc:0", None)]:
+        channel = ("-1001", "-1002", "-1003", "-1004")[vid % 4]
+        c.execute("INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,thumbnail_message_id,location_state,last_seen_at) VALUES(?,?,?,?,'PRESENT',?)",
+                  (channel, 1000 + vid, key, thumb, iso(0)))
+    c.execute("INSERT INTO telegram_channel_registry_state(channel_id,high_water_mark,last_scan_at,last_scan_status,last_scan_detail,updated_at) VALUES('-1003',1,?,' complete ','',?)", (iso(2), iso(2)))
     for channel, base, how_many in [("-1007777", 8000, 2), ("-9000000000001", 8100, 2), ("-9000000000002", 8200, 1)]:
         for i in range(how_many):
             d = iso(100 + base % 50 + i)

@@ -933,3 +933,100 @@ async fn similar_performers_are_ranked_like_python_and_stay_in_this_mode() {
     assert_eq!(get(door.addr, "/api/performers/31/similar", AUTH).await.headers["x-served-by"], "python", "a second StashDB row");
     assert_eq!(get(door.addr, "/api/performers/31/similar", "").await.status, 401);
 }
+
+#[tokio::test]
+async fn the_duplicate_review_groups_saved_identities_of_this_mode_only() {
+    use serde_json::json;
+    let (door, _) = start_door(&["duplicates_all"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    for t in ["telegram_document_locations", "telegram_document_registry", "telegram_channel_registry_state"] {
+        create_table(&c, &snapshot, t);
+    }
+    let answer = |r: Reply| -> serde_json::Value {
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+        serde_json::from_slice(&r.body).unwrap()
+    };
+    // one video a mode, no shared identity yet
+    let got = answer(get(door.addr, "/api/channel-maintenance/duplicates/all", AUTH).await);
+    assert_eq!((got["indexed_video_count"].clone(), got["groups"].clone(), got["inventory_complete"].clone()), (json!(1), json!([]), json!(false)));
+    assert_eq!(
+        got["warning"],
+        "Only saved indexed videos are included. 1 of 1 indexed channel(s) do not have a recorded complete scan; newer or unindexed posts may be missing."
+    );
+    // SFW: 2 and 3 share an OSHASH and size, 4, 5 and 9 a document id (5's thumbnail from the registry); the NSFW 6 has the same OSHASH and
+    // size and the NSFW 7 the same document id; 8 is deleted
+    c.execute("DELETE FROM media", []).unwrap();
+    for (id, ch, msg, title, size, hash, status, thumb) in [
+        (2, "-501", 20, "Two", 900, Some("abcdef0123456789"), "ACTIVE", Some(21)),
+        (3, "-501", 30, "", 900, Some(" ABCDEF0123456789 "), "ACTIVE", None),
+        (4, "-501", 40, "Four", 100, None, "ACTIVE", None),
+        (5, "-501", 50, "Five", 200, None, "ACTIVE", None),
+        (6, "-502", 60, "Six", 900, Some("abcdef0123456789"), "ACTIVE", None),
+        (7, "-502", 70, "Seven", 300, None, "ACTIVE", None),
+        (8, "-501", 80, "Gone", 900, Some("abcdef0123456789"), "source_deleted", None),
+        (9, "-501", 90, "Nine", 400, None, "ACTIVE", None),
+    ] {
+        c.execute(
+            "INSERT INTO media(id,source_channel,source_message_id,title,filename,size,oshash,status,thumbnail_message_id,duration,fps) VALUES (?1,?2,?3,?4,'f.mp4',?5,?6,?7,?8,61.5,0)",
+            (id, ch, msg, title, size, hash, status, thumb),
+        )
+        .unwrap();
+    }
+    c.execute("INSERT INTO telegram_document_registry(registry_key,document_id) VALUES ('k','D9')", []).unwrap();
+    for (ch, msg, thumb) in [("-501", 40, None), ("-501", 50, Some(55)), ("-502", 70, None), ("-501", 90, None)] {
+        c.execute("INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,thumbnail_message_id) VALUES (?1,?2,'k',?3)", (ch, msg, thumb))
+            .unwrap();
+    }
+    c.execute("INSERT INTO telegram_channel_registry_state(channel_id,last_scan_at,last_scan_status) VALUES (' -501','2026-01-02',' complete ')", [])
+        .unwrap();
+    let got = answer(get(door.addr, "/api/channel-maintenance/duplicates/all", AUTH).await);
+    assert_eq!(
+        (got["indexed_video_count"].clone(), got["complete_channel_count"].clone(), got["inventory_complete"].clone(), got["last_scan_at"].clone()),
+        (json!(5), json!(1), json!(true), json!("2026-01-02"))
+    );
+    assert_eq!(got["warning"], "This local review uses saved identities only; no Telegram messages were changed.");
+    assert_eq!((got["duplicate_group_count"].clone(), got["duplicate_video_count"].clone()), (json!(2), json!(5)));
+    let groups = got["groups"].as_array().unwrap();
+    assert_eq!(
+        groups.iter().map(|g| (g["group_id"].clone(), g["proof"].clone(), g["fingerprint"].clone())).collect::<Vec<_>>(),
+        vec![
+            (json!("-501:40|-501:50|-501:90"), json!(["Same Telegram document ID"]), json!("")),
+            (json!("-501:20|-501:30"), json!(["Matching OSHASH content fingerprint"]), json!("abcdef0123456789")),
+        ],
+        "the larger group first, then by its first video"
+    );
+    assert_eq!(
+        groups[1]["candidates"][1],
+        json!({"media_id":3,"channel_id":"-501","channel_title":"-501","message_id":30,"title":"f.mp4","filename":"f.mp4","size":900,"duration":61.5,
+               "width":0,"height":0,"bitrate":0,"fps":0.0,"codec":"","upload_date":"","thumbnail_message_id":null,"document_id":null,"oshash":"abcdef0123456789"})
+    );
+    assert_eq!((groups[0]["candidates"][1]["thumbnail_message_id"].clone(), groups[0]["candidates"][1]["document_id"].clone()), (json!(55), json!("D9")));
+    let keys: Vec<&str> = got.as_object().unwrap().keys().map(String::as_str).collect();
+    assert_eq!(keys[..3], ["ok", "scope", "channel_title"]);
+    // NSFW: 6 and 7 have no partner of their own mode
+    c.execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    let got = answer(get(door.addr, "/api/channel-maintenance/duplicates/all", AUTH).await);
+    assert_eq!((got["indexed_video_count"].clone(), got["groups"].clone()), (json!(2), json!([])), "the SFW partners stay hidden in NSFW");
+    c.execute("UPDATE settings SET value='\"sfw\"' WHERE key='content_mode'", []).unwrap();
+    // what Python reads its own way: a group with two OSHASHes (its pick follows the string hash), a size int() refuses, a float written with
+    // an exponent, two scan rows for one channel
+    let addr = door.addr;
+    let python = |why: &'static str| async move {
+        assert_eq!(get(addr, "/api/channel-maintenance/duplicates/all", AUTH).await.headers["x-served-by"], "python", "{why}");
+    };
+    c.execute("UPDATE media SET oshash='1111111111111111', size=200 WHERE id=4", []).unwrap();
+    c.execute("UPDATE media SET oshash='2222222222222222', size=200 WHERE id=5", []).unwrap();
+    python("two OSHASHes in one group").await;
+    c.execute("UPDATE media SET oshash=NULL WHERE id IN (4,5)", []).unwrap();
+    c.execute("UPDATE media SET size='9 MB' WHERE id=2", []).unwrap();
+    python("a size int() refuses").await;
+    c.execute("UPDATE media SET size=900, duration=1e-05 WHERE id=2", []).unwrap();
+    python("an exponent float").await;
+    c.execute("UPDATE media SET duration=61.5 WHERE id=2", []).unwrap();
+    c.execute("INSERT INTO telegram_channel_registry_state(channel_id,last_scan_at,last_scan_status) VALUES ('-501','2026-01-03','OK')", [])
+        .unwrap();
+    python("two scan rows for one channel").await;
+    assert_eq!(get(door.addr, "/api/channel-maintenance/duplicates/all", "").await.status, 401);
+}

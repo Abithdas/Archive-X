@@ -9,6 +9,7 @@ pub mod native;
 mod native_ai;
 mod native_career;
 mod native_desktop;
+mod native_duplicates;
 mod native_faces;
 mod native_health;
 mod native_library;
