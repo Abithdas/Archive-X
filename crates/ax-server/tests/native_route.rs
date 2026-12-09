@@ -551,3 +551,85 @@ async fn the_library_health_report_lists_only_this_modes_previews() {
     c.execute("UPDATE jobs SET updated_at=datetime('now')", []).unwrap();
     assert_eq!(get(door.addr, "/api/operations/library-health", AUTH).await.headers["x-served-by"], "rust", "a job updated recently is not stale");
 }
+
+#[tokio::test]
+async fn the_people_page_reads_see_only_this_modes_performers_and_photos() {
+    let (door, _) = start_door(&["face_performer_search", "faces_of_photo"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    for t in ["photo_face_detections", "photo_face_groups"] {
+        create_table(&c, &snapshot, t);
+    }
+    for (id, name, aliases, rating) in [
+        (31, "Ava Stone", None, "sfw"),
+        (32, "Avalon", Some("Stone Cold"), "sfw"),
+        (33, "Zed Stone-Ava", None, "sfw"),
+        (34, "Ava Stoner", None, "nsfw"),
+        (35, "ava 50%", None, "sfw"),
+        (36, "Stone Age", None, "sfw"),
+    ] {
+        c.execute("INSERT INTO performers(id,name,aliases,content_rating) VALUES (?1,?2,?3,?4)", (id, name, aliases, rating)).unwrap();
+    }
+    let body = |r: Reply| {
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+        String::from_utf8(r.body).unwrap()
+    };
+    // every word somewhere in the name or the aliases, in any order (none starts with the whole query, so by name); the NSFW one hidden in SFW
+    assert_eq!(
+        body(get(door.addr, "/api/photos/faces/performers?q=stone%20ava", AUTH).await),
+        r#"{"ok":true,"items":[{"id":31,"name":"Ava Stone","image_url":"/api/performers/31/image"},{"id":32,"name":"Avalon","image_url":"/api/performers/32/image"},{"id":33,"name":"Zed Stone-Ava","image_url":"/api/performers/33/image"}]}"#
+    );
+    assert_eq!(
+        body(get(door.addr, "/api/photos/faces/performers?q=ava%20st&limit=1", AUTH).await),
+        r#"{"ok":true,"items":[{"id":31,"name":"Ava Stone","image_url":"/api/performers/31/image"}]}"#
+    );
+    assert_eq!(body(get(door.addr, "/api/photos/faces/performers?q=a", AUTH).await), r#"{"ok":true,"items":[]}"#);
+    let ids = |b: String| -> Vec<i64> { serde_json::from_str::<serde_json::Value>(&b).unwrap()["items"].as_array().unwrap().iter().map(|i| i["id"].as_i64().unwrap()).collect() };
+    assert_eq!(
+        ids(body(get(door.addr, "/api/photos/faces/performers?q=STONE", AUTH).await)),
+        vec![36, 31, 32, 33],
+        "names starting with the query first, then by name"
+    );
+    assert_eq!(
+        body(get(door.addr, "/api/photos/faces/performers?q=50%25", AUTH).await),
+        r#"{"ok":true,"items":[{"id":35,"name":"ava 50%","image_url":"/api/performers/35/image"}]}"#
+    );
+    c.execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    assert!(body(get(door.addr, "/api/photos/faces/performers?q=stoner", AUTH).await).contains(r#""id":34"#));
+    c.execute("UPDATE settings SET value='\"sfw\"' WHERE key='content_mode'", []).unwrap();
+    assert_eq!(body(get(door.addr, "/api/photos/faces/performers?q=stoner", AUTH).await), r#"{"ok":true,"items":[]}"#);
+
+    // faces of one photo: an SFW photo with a named and an unnamed face, an NSFW photo whose faces stay hidden in SFW
+    c.execute("INSERT INTO photo_library_items(id,channel_id,message_id) VALUES (501,'-501',20),(502,'-502',20)", []).unwrap();
+    c.execute("INSERT INTO photo_face_groups(id,performer_id) VALUES (1,31),(2,NULL),(3,34)", []).unwrap();
+    c.execute("INSERT INTO photo_face_detections(id,photo_id,group_id) VALUES (72,501,2),(71,501,1),(73,501,NULL),(81,502,3)", []).unwrap();
+    assert_eq!(
+        body(get(door.addr, "/api/photos/faces/of-photo?channel_id=-501&message_id=20", AUTH).await),
+        concat!(
+            r#"{"ok":true,"faces":[{"detection_id":71,"crop_url":"/api/photos/faces/crops/71","group_id":1,"performer_id":31,"performer_name":"Ava Stone"},"#,
+            r#"{"detection_id":72,"crop_url":"/api/photos/faces/crops/72","group_id":2,"performer_id":null,"performer_name":""},"#,
+            r#"{"detection_id":73,"crop_url":"/api/photos/faces/crops/73","group_id":null,"performer_id":null,"performer_name":""}]}"#
+        )
+    );
+    // the NSFW photo's address is "Not found" in SFW (the content guard); the same photo in NSFW lists its face
+    assert_eq!(get(door.addr, "/api/photos/faces/of-photo?channel_id=-502&message_id=20", AUTH).await.status, 200, "the guard reads paths, not queries");
+    assert_eq!(body(get(door.addr, "/api/photos/faces/of-photo?channel_id=-502&message_id=20", AUTH).await), r#"{"ok":true,"faces":[]}"#);
+    c.execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    assert!(body(get(door.addr, "/api/photos/faces/of-photo?channel_id=-502&message_id=20", AUTH).await).contains(r#""performer_name":"Ava Stoner""#));
+    let r = get(door.addr, "/api/photos/faces/of-photo?channel_id=-501", AUTH).await;
+    assert_eq!((r.status, r.headers["x-served-by"].as_str()), (400, "rust"));
+    assert_eq!(String::from_utf8(r.body).unwrap(), r#"{"detail":"A photo (channel_id and message_id) is required"}"#);
+
+    // what only Python can answer
+    for path in [
+        "/api/photos/faces/performers?q=ab&limit=%2B3",
+        "/api/photos/faces/performers?q=,,,",
+        "/api/photos/faces/performers?q=ab&q=cd",
+        "/api/photos/faces/of-photo?channel_id=-501&message_id=",
+        "/api/photos/faces/of-photo?channel_id=-501&message_id=2.0",
+    ] {
+        assert_eq!(get(door.addr, path, AUTH).await.headers["x-served-by"], "python", "{path}");
+    }
+    assert_eq!(get(door.addr, "/api/photos/faces/performers?q=ava", "").await.status, 401);
+}

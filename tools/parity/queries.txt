@@ -176,5 +176,22 @@
 /api/operations/library-health?limit=abc
 /api/operations/library-health?limit=%2B5
 /api/operations/library-health?stale_job_hours=x
+# People page reads (crates/ax-server/src/native_faces.rs): the faces are on NSFW photos (-1001), so SFW lists none; the search sees the mode's performers.
+/api/photos/faces/of-photo?channel_id=-1001&message_id=8
+/api/photos/faces/of-photo?channel_id=-1001&message_id=1
+/api/photos/faces/of-photo?channel_id=-1003&message_id=1
+/api/photos/faces/of-photo?channel_id=-1001&message_id=999
+/api/photos/faces/of-photo?channel_id=-1001
+/api/photos/faces/of-photo?message_id=8
+/api/photos/faces/of-photo?channel_id=-1001&message_id=abc
+/api/photos/faces/performers?q=ava
+/api/photos/faces/performers?q=stone%20ava
+/api/photos/faces/performers?q=i&limit=3
+/api/photos/faces/performers?q=in&limit=2
+/api/photos/faces/performers?q=a
+/api/photos/faces/performers?q=ruby&limit=x
+/api/photos/faces/performers?q=li&limit=99
+/api/photos/faces/performers?q=%E2%80%83zo%C3%AB%2C%20
+/api/photos/faces/performers?q=%2C%2C%2C
 /api/settings/folder-preference?key=transfer_source
 /api/settings/folder-preference?key=other

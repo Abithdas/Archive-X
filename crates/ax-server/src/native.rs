@@ -68,6 +68,8 @@ pub const ROUTES: &[&str] = &[
     "library_summary",
     "performer_gender_missing",
     "library_health",
+    "face_performer_search",
+    "faces_of_photo",
     "desktop_session",
     "auth_login",
     "auth_logout",
@@ -328,6 +330,8 @@ impl Native {
             "/api/operations/library-summary" => ("library_summary", None),
             "/api/performer-gender/missing" => ("performer_gender_missing", None),
             "/api/operations/library-health" => ("library_health", None),
+            "/api/photos/faces/performers" => ("face_performer_search", None),
+            "/api/photos/faces/of-photo" => ("faces_of_photo", None),
             "/desktop/session" => ("desktop_session", None),
             _ => {
                 let rest = path.strip_prefix("/api/")?;
@@ -495,6 +499,16 @@ impl Native {
             }
             "library_health" => {
                 let resp = self.library_health(query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "face_performer_search" => {
+                let resp = self.face_performer_search(query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "faces_of_photo" => {
+                let resp = self.faces_of_photo(query, headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }
