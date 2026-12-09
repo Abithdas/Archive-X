@@ -818,3 +818,118 @@ async fn recommendations_share_a_name_and_stay_in_this_mode() {
     }
     assert_eq!(get(door.addr, "/api/media/2/recommendations", "").await.status, 401);
 }
+
+#[tokio::test]
+async fn similar_performers_are_ranked_like_python_and_stay_in_this_mode() {
+    use serde_json::json;
+    let (door, _) = start_door(&["performer_similar"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    create_table(&c, &snapshot, "entity_metadata");
+    create_table(&c, &snapshot, "local_video_performers");
+    c.execute_batch("CREATE VIEW archive_x_library_media AS SELECT * FROM media;").unwrap();
+    // media 1 is SFW, 2 NSFW (add_both_modes; ids given here as create_table makes no primary key)
+    c.execute("UPDATE media SET id=CASE source_channel WHEN '-501' THEN 1 ELSE 2 END", []).unwrap();
+    for (id, name, gender, rating) in [
+        (21, "Ava", "Female", "sfw"),
+        (22, "Bea", "female", "sfw"),
+        (23, "Cid", "male", "sfw"),
+        (24, "Dee", "", "sfw"),
+        (25, "Eve", "female", "sfw"),
+        (26, "Fay", "nonbinary", "sfw"),
+        (31, "Nia", "female", "nsfw"),
+        (32, "Ola", "f", "nsfw"),
+    ] {
+        c.execute("INSERT INTO performers(id,name,gender,content_rating) VALUES (?1,?2,?3,?4)", (id, name, gender, rating)).unwrap();
+    }
+    // Eve has no video, so she is never a candidate; Dee comes in through a local link
+    for (video, performer) in [(1, 21), (1, 22), (1, 23), (2, 31), (2, 32)] {
+        c.execute("INSERT INTO video_performers(video_id,performer_id) VALUES (?1,?2)", (video, performer)).unwrap();
+    }
+    c.execute("INSERT INTO local_video_performers(video_id,performer_id) VALUES (1,24)", []).unwrap();
+    let meta = |id: i64, provider: &str, normalized: &str| {
+        c.execute(
+            "INSERT INTO entity_metadata(entity_type,entity_id,provider,provider_id,normalized,fetched_at,updated_at) VALUES ('performer',?1,?2,'x',?3,'','')",
+            (id, provider, normalized),
+        )
+        .unwrap();
+    };
+    meta(21, "stashdb", r#"{"details":{"gender":"Female","country":"Italy","age":"30","hair_color":"Blonde","ethnicity":"Caucasian"}}"#);
+    meta(22, "stashdb", r#"{"country":"Italy","hairColor":"blonde","ethnicity":"Caucasian","age":"31"}"#);
+    meta(24, "tpdb", r#"{"gender":"female","country":"France","hair_color":"Blonde Hair"}"#);
+    meta(25, "stashdb", r#"{"country":"Italy","age":"30"}"#);
+    meta(31, "stashdb", r#"{"country":"Italy","age":"30"}"#);
+    meta(32, "stashdb", r#"{"country":"Italy"}"#);
+    let answer = |r: Reply| -> serde_json::Value {
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+        serde_json::from_slice(&r.body).unwrap()
+    };
+    let got = answer(get(door.addr, "/api/performers/21/similar", AUTH).await);
+    assert_eq!((got["gender"].clone(), got["performer"]["name"].clone()), (json!("female"), json!("Ava")));
+    assert_eq!(got["algorithm"], "same-gender-country-age-ethnicity-hair-breast-cup-v2");
+    let items = got["items"].as_array().unwrap();
+    // performer_similarity.py on the same details: Bea 0.9821428571428572 (coverage 1.0), Dee 0.625 (coverage 0.5)
+    let brief: Vec<_> = items
+        .iter()
+        .map(|d| (d["id"].clone(), d["gender"].clone(), d["similarity_score"].clone(), d["metadata_coverage"].clone(), d["video_count"].clone()))
+        .collect();
+    assert_eq!(
+        brief,
+        vec![(json!(22), json!("female"), json!(0.982), json!(1.0), json!(1)), (json!(24), json!("female"), json!(0.625), json!(0.5), json!(1))]
+    );
+    assert_eq!(items[0]["matched_fields"], json!(["Gender", "Country", "Age", "Ethnicity", "Hair color"]));
+    assert_eq!(
+        (items[1]["matched_fields"].clone(), items[1]["compared_fields"].clone()),
+        (json!(["Gender", "Hair color"]), json!(["Gender", "Country", "Hair color"]))
+    );
+    assert_eq!((items[1]["matched_detail_count"].clone(), items[1]["compared_detail_count"].clone()), (json!(1), json!(2)));
+    let keys: Vec<&str> = items[0].as_object().unwrap().keys().map(String::as_str).collect();
+    assert_eq!(keys[0], "id");
+    assert_eq!(
+        &keys[keys.len() - 7..],
+        ["video_count", "similarity_score", "matched_detail_count", "compared_detail_count", "metadata_coverage", "matched_fields", "compared_fields"]
+    );
+    let limited = answer(get(door.addr, "/api/performers/21/similar?limit=1", AUTH).await);
+    assert_eq!(limited["items"].as_array().unwrap().len(), 1);
+    for q in ["limit=0", "limit=abc", "limit=-5"] {
+        assert_eq!(
+            answer(get(door.addr, &format!("/api/performers/21/similar?{q}"), AUTH).await)["items"].as_array().unwrap().len(),
+            if q == "limit=abc" { 2 } else { 1 },
+            "{q}"
+        );
+    }
+    // a male target has no female candidates; an unusable gender is Python's early answer
+    assert_eq!(answer(get(door.addr, "/api/performers/23/similar", AUTH).await)["items"], json!([]));
+    let r = answer(get(door.addr, "/api/performers/26/similar", AUTH).await);
+    assert_eq!((r["reason"].clone(), r["items"].clone(), r.get("gender").is_none()), (json!("gender_required"), json!([]), true));
+    // missing, the other mode's
+    let r = get(door.addr, "/api/performers/999/similar", AUTH).await;
+    assert_eq!((r.status, String::from_utf8(r.body).unwrap()), (404, r#"{"detail":"Performer not found"}"#.to_string()));
+    assert_eq!(get(door.addr, "/api/performers/31/similar", AUTH).await.status, 404, "an NSFW performer in SFW");
+    c.execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    let got = answer(get(door.addr, "/api/performers/31/similar", AUTH).await);
+    assert_eq!(
+        got["items"].as_array().unwrap().iter().map(|d| d["id"].clone()).collect::<Vec<_>>(),
+        vec![json!(32)],
+        "the SFW Ava and Bea are not candidates in NSFW"
+    );
+    assert_eq!(get(door.addr, "/api/performers/21/similar", AUTH).await.status, 404, "an SFW performer in NSFW");
+    // what Python reads its own way: an int() spelling, a non-ASCII name to fold, a float in the details, a provider row that is not JSON text
+    assert_eq!(get(door.addr, "/api/performers/31/similar?limit=1_0", AUTH).await.headers["x-served-by"], "python");
+    c.execute("UPDATE performers SET name='Ωla' WHERE id=32", []).unwrap();
+    assert_eq!(get(door.addr, "/api/performers/31/similar", AUTH).await.headers["x-served-by"], "python");
+    c.execute("UPDATE performers SET name='Ola' WHERE id=32", []).unwrap();
+    c.execute(r#"UPDATE entity_metadata SET normalized='{"country":"Italy","age":30.5}' WHERE entity_id=32"#, []).unwrap();
+    assert_eq!(get(door.addr, "/api/performers/31/similar", AUTH).await.headers["x-served-by"], "python");
+    c.execute("UPDATE entity_metadata SET normalized=X'7B7D' WHERE entity_id=32", []).unwrap();
+    assert_eq!(get(door.addr, "/api/performers/31/similar", AUTH).await.headers["x-served-by"], "python");
+    c.execute("UPDATE entity_metadata SET normalized='not json' WHERE entity_id=32", []).unwrap();
+    assert_eq!(get(door.addr, "/api/performers/31/similar", AUTH).await.headers["x-served-by"], "python", "text serde_json refuses");
+    // two rows of one provider for one performer come in no set order, so which wins is Python's to say
+    c.execute(r#"UPDATE entity_metadata SET normalized='{"country":"Italy"}' WHERE entity_id=32"#, []).unwrap();
+    assert_eq!(answer(get(door.addr, "/api/performers/31/similar", AUTH).await)["items"].as_array().unwrap().len(), 1);
+    meta(32, "StashDB ", r#"{"country":"Spain"}"#);
+    assert_eq!(get(door.addr, "/api/performers/31/similar", AUTH).await.headers["x-served-by"], "python", "a second StashDB row");
+    assert_eq!(get(door.addr, "/api/performers/31/similar", "").await.status, 401);
+}

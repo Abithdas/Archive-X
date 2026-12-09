@@ -102,6 +102,24 @@ def seed_videos(c):
         (1, "tpdb", "", {"scenes_count": 88.0}),
         (2, "StashDB", "s2", {"details": {"scene_count": 3.0}, "scene_count": 9}),
         (3, "theporndb", "t3", {}),
+        # Profiles for /api/performers/{id}/similar (ids 4, 8 and 12 are male, the rest female), in the shapes the scoring reads: camelCase
+        # keys, a cup inside measurements, "34DD", year-only and full birth dates, "29 years", country and hair aliases, a list and an
+        # object as values, details at the top instead of under "details", and a second provider filling StashDB's gaps.
+        (1, "freeones", "f1", {"details": {"country": "USA", "birthDate": "1995-04-12", "ethnicity": "Caucasian", "hairColor": "Blond hair",
+                                           "breastType": "Fake", "measurements": {"cup": "34DD"}}}),
+        (2, "freeones", "f2", {"country": "United States", "birth_date": "1994", "ethnicity": ["Caucasian"], "hair": "blonde", "breasts": "implants",
+                               "cup_size": "DD"}),
+        (3, "freeones", "f3", {"details": {"nationality": "Spain", "age": "29 years", "ethnicity": {"name": "Latin"}, "hair_colour": "Brunette"}}),
+        (5, "stashdb", "s5", {"details": {"country": "India", "birth_date": "1996-02-29", "ethnicity": "Asian", "hair_color": "Black", "cup_size": "C"}}),
+        (6, "stashdb", "s6", {"details": {"country": "US", "age": 31, "hair_color": "Brown", "breast_type": "Natural"}}),
+        (7, "stashdb", "s7", {"details": {"country": "Italy", "birth_date": "1993-07-01", "hair_color": "brown hair", "breast_type": "real", "cup_size": "32 c"}}),
+        (7, "tpdb", "t7", {"details": {"ethnicity": "Caucasian", "cupsize": "D"}}),
+        (9, "stashdb", "s9", {"details": {"country": "France", "birth_date": "1998", "ethnicity": "Caucasian", "hair_color": "Red hair", "cup_size": "B"}}),
+        (10, "stashdb", "s10", {"details": {"country": "South Korea", "birth_date": "1997-11-30", "ethnicity": "Asian", "hair_color": "Black"}}),
+        (11, "stashdb", "s11", {"details": {"country": "Spain", "age": "27", "ethnicity": "Latin", "hair_color": "Brunette", "breast_type": "Natural"}}),
+        (4, "stashdb", "s4", {"details": {"country": "UK", "birth_date": "1990-01-15", "ethnicity": "Caucasian", "hair_color": "Brown"}}),
+        (8, "stashdb", "s8", {"details": {"country": "England", "age": "33", "hair_color": "brown"}}),
+        (12, "stashdb", "s12", {"details": {"country": "Russia", "birth_date": "1991-06-01", "ethnicity": "Caucasian", "hair_color": "Blond"}}),
     ]:
         c.execute("INSERT INTO entity_metadata(entity_type,entity_id,provider,provider_id,payload,normalized,fetched_at,updated_at) VALUES('performer',?,?,?,?,?,?,?)",
                   (performer_id, provider, provider_id, "{}", json.dumps(normalized), 1.0, iso(0)))

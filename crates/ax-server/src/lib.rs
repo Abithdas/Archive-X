@@ -18,6 +18,7 @@ mod native_media;
 mod native_photos;
 mod native_play;
 mod native_settings;
+mod native_similar;
 mod native_stream;
 pub mod optimize;
 pub mod proxy;

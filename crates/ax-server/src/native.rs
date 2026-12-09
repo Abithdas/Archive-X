@@ -77,6 +77,7 @@ pub const ROUTES: &[&str] = &[
     "metadata_provenance",
     "settings_experience",
     "media_recommendations",
+    "performer_similar",
     "desktop_session",
     "auth_login",
     "auth_logout",
@@ -424,6 +425,7 @@ impl Native {
                     ("tags", "videos") => "tag_videos",
                     ("studios", "metadata") => "studio_metadata",
                     ("performers", "career-counts") => "performer_career_counts",
+                    ("performers", "similar") => "performer_similar",
                     ("studios", "career-counts") => "studio_career_counts",
                     _ => return None,
                 };
@@ -487,6 +489,11 @@ impl Native {
             }
             "face_groups_fast" => {
                 let resp = self.face_groups_fast(query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "performer_similar" => {
+                let resp = self.performer_similar(m.id?, query, headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }

@@ -226,3 +226,10 @@
 /api/media/999999/recommendations
 /api/media/-1/recommendations
 /api/media/abc/recommendations
+/api/performers/1/similar
+/api/performers/2/similar?limit=3
+/api/performers/7/similar
+/api/performers/8/similar?limit=0
+/api/performers/11/similar?limit=abc
+/api/performers/3/similar
+/api/performers/999/similar
