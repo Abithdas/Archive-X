@@ -128,7 +128,7 @@ pub(crate) fn answer(page: Page, query: Option<&str>, mut setting: impl FnMut(&s
 
 impl Native {
     /// Where the sealed settings live, asked of the backend once.
-    async fn settings_stores(&self) -> Option<Arc<ax_db::settings::Stores>> {
+    pub(crate) async fn settings_stores(&self) -> Option<Arc<ax_db::settings::Stores>> {
         if let Some(s) = self.settings_stores.lock().unwrap().clone() {
             return Some(s);
         }

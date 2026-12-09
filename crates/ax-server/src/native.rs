@@ -66,6 +66,7 @@ pub const ROUTES: &[&str] = &[
     "mapping_locks",
     "mapping_history",
     "library_summary",
+    "desktop_session",
 ];
 
 /// A request that belongs to an enabled native route.
@@ -86,6 +87,10 @@ pub struct Match {
 pub struct Ctx<'a> {
     pub body: &'a [u8],
     pub host: &'a str,
+    /// The desktop app's launch secret, when there is one.
+    pub secret: Option<&'a str>,
+    /// The request came in over https.
+    pub tls: bool,
 }
 
 pub struct Native {
@@ -102,6 +107,8 @@ pub struct Native {
     pub(crate) photo_roots: Mutex<Option<(std::path::PathBuf, std::path::PathBuf)>>,
     /// Where the sealed settings live (native_settings.rs), asked of the backend once.
     pub(crate) settings_stores: Mutex<Option<Arc<ax_db::settings::Stores>>>,
+    /// The desktop app's landing page (native_desktop.rs), asked of the backend once.
+    pub(crate) desktop_landing: Mutex<Option<String>>,
 }
 
 impl Native {
@@ -135,6 +142,7 @@ impl Native {
             asset_dir: Mutex::new(None),
             photo_roots: Mutex::new(None),
             settings_stores: Mutex::new(None),
+            desktop_landing: Mutex::new(None),
         }))
     }
 
@@ -284,6 +292,7 @@ impl Native {
             "/api/videos/lookup" => ("video_lookup", None),
             "/api/mapping/locks" => ("mapping_locks", None),
             "/api/operations/library-summary" => ("library_summary", None),
+            "/desktop/session" => ("desktop_session", None),
             _ => {
                 let rest = path.strip_prefix("/api/")?;
                 let (kind, tail) = rest.split_once('/')?;
@@ -320,6 +329,10 @@ impl Native {
     /// handle (a search, an unusual parameter, a case where Python writes to the database), so it is forwarded as if the route were off.
     pub async fn handle(&self, m: &Match, query: Option<&str>, headers: &HeaderMap, peer: SocketAddr, ctx: &Ctx<'_>) -> Option<Response<Body>> {
         let route = m.name;
+        if route == "desktop_session" {
+            // No session yet, and no guard cookie: the launch secret in the address is the check.
+            return self.desktop_session(query, ctx.secret, ctx.tls).await;
+        }
         if m.mutating && !crate::guard::allowed("POST", "/api/", headers.get(hyper::header::ORIGIN).and_then(|v| v.to_str().ok()), ctx.host) {
             return Some(json_error(StatusCode::FORBIDDEN, "Cross-origin mutation rejected"));
         }

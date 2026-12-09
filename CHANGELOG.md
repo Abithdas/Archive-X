@@ -4,7 +4,7 @@ One entry per release, newest first. Releases are published from the Desktop wor
 
 ## Unreleased
 
-- **More pages answered by the fast Rust part of the app.** Looking up a video by its Telegram message, the locked fields and change history of the metadata mapping, and the Library counts on the Operations page no longer wait for the Python backend. Their answers are unchanged, in SFW and NSFW.
+- **More pages answered by the fast Rust part of the app.** Looking up a video by its Telegram message, the locked fields and change history of the metadata mapping, and the Library counts on the Operations page no longer wait for the Python backend. Their answers are unchanged, in SFW and NSFW. The desktop app's start-up sign-in is now done by the Rust part as well, with the same cookies and the same page.
 
 - **The native player is removed.** It was slow, so it is gone: the video page and add-on titles always play in the app's own player, with its own controls, captions and keys. A file the browser cannot play is converted by this PC (as before); VLC and MPC-HC are still one click away. The Settings entries for the native player and for hardware or software decoding, and the Decoding line in the stream stats, are gone with it, and the installer no longer carries libmpv or the LAV filters (about 120 MB smaller). The app window is a normal window again (it was see-through for the native player's "under" layer).
 

@@ -23,6 +23,7 @@ The rows marked *shared* break the one-writer rule on purpose, and only for a sh
 | `entity_favorites` | `archive.db` | Python, shared | `crates/ax-server/src/native_play.rs` | heart or un-heart a performer, studio or tag | Phase 2 |
 | `scene_markers` | `archive.db` | Python, shared | `crates/ax-server/src/native_play.rs` | add or remove a marker on one video | Phase 2 |
 | `provider_sync_state` | `archive.db` | Python, shared | `crates/ax-server/src/native_play.rs` | the "removed on purpose" note, kept when a provider marker is deleted, so the automatic repair does not bring it back | Phase 2 |
+| `web_sessions` | `archive.db` | Python, shared | `crates/ax-db/src/sessions.rs` | a new session row when the desktop app starts (`/desktop/session`); Python ends sessions and slides their expiry | Phase 2.5 (sessions) |
 
 ## Library writers not in the app
 

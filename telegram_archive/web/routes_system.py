@@ -483,6 +483,7 @@ def register_system_routes(
         host = request.client.host if request.client else ""
         if not expected or not presented or not hmac.compare_digest(presented, expected) or host not in ("127.0.0.1", "::1"):
             raise HTTPException(404, "Not Found")
+        from ..core import desktop_mode as _desktop
         return JSONResponse({"stashdb": str(db.setting("stashdb_api_key") or ""), "tpdb": str(db.setting("tpdb_api_token") or ""),
                              "data_dir": str(config.DATABASE_DIR), "db_path": str(config.DB_PATH),
                              "playback_asset_dir": str(config.PLAYBACK_ASSET_DIR),
@@ -492,7 +493,9 @@ def register_system_routes(
                                        "secrets_path": str(config.SECRETS_PATH),
                                        "metadata_keys_path": str(config.METADATA_KEYS_PATH),
                                        "encrypted_user_files": [str(config.SECRETS_PATH), str(config.METADATA_KEYS_PATH),
-                                                                str(config.MEDIA_MANAGER_CONFIG_PATH)]}},
+                                                                str(config.MEDIA_MANAGER_CONFIG_PATH)]},
+                             # The page /desktop/session moves the desktop window on to; None outside desktop mode (the route does not exist).
+                             "desktop_landing": _desktop.landing() if _desktop.enabled() else None},
                             headers={"Cache-Control": "no-store"})
 
     @router.get("/api/app/ping")

@@ -35,6 +35,7 @@ class Client:
             self.cookie = "; ".join(v.split(";")[0] for k, v in headers if k.lower() == "set-cookie")
             if not self.cookie:
                 sys.exit(f"the launch hand-off at {base} gave no session cookie (status {status})")
+            print(f"session hand-off at {base}: {status}, served by {dict((k.lower(), v) for k, v in headers).get('x-served-by', 'python')}")
         elif user:
             body = json.dumps({"username": user, "password": password})
             status, headers, _ = self.request("POST", "/login", body, {"Content-Type": "application/json", "Origin": base})
