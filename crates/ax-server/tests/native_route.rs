@@ -94,6 +94,8 @@ struct Seen {
     pings: AtomicUsize,
     ping_cookies: Mutex<Vec<String>>,
     ping_peers: Mutex<Vec<String>>,
+    /// The ThePornDB token `/internal/provider-keys` gives (empty: none).
+    tpdb: Mutex<String>,
 }
 
 async fn backend_handler(seen: Arc<Seen>, req: Request<Incoming>) -> Result<Response<B>, Infallible> {
@@ -102,6 +104,10 @@ async fn backend_handler(seen: Arc<Seen>, req: Request<Incoming>) -> Result<Resp
         seen.ping_cookies.lock().unwrap().push(req.headers().get("cookie").and_then(|v| v.to_str().ok()).unwrap_or("").to_string());
         seen.ping_peers.lock().unwrap().push(req.headers().get("x-archive-x-peer").and_then(|v| v.to_str().ok()).unwrap_or("").to_string());
         return Ok(Response::builder().header("content-type", "application/json").body(Full::new(Bytes::from(r#"{"ok":true}"#)).boxed()).unwrap());
+    }
+    if req.uri().path() == "/internal/provider-keys" {
+        let body = serde_json::json!({ "tpdb": *seen.tpdb.lock().unwrap() }).to_string();
+        return Ok(Response::builder().header("content-type", "application/json").body(Full::new(Bytes::from(body)).boxed()).unwrap());
     }
     Ok(Response::builder()
         .status(200)
@@ -632,4 +638,67 @@ async fn the_people_page_reads_see_only_this_modes_performers_and_photos() {
         assert_eq!(get(door.addr, path, AUTH).await.headers["x-served-by"], "python", "{path}");
     }
     assert_eq!(get(door.addr, "/api/photos/faces/performers?q=ava", "").await.status, 401);
+}
+
+#[tokio::test]
+async fn career_counts_come_from_the_saved_provider_data_and_python_asks_theporndb() {
+    let (door, seen) = start_door(&["performer_career_counts", "studio_career_counts"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    create_table(&c, &snapshot, "entity_metadata");
+    c.execute(
+        "INSERT INTO performers(id,name,provider_ids,content_rating) VALUES (21,'Ava',NULL,'sfw'),(22,' unknown Performer ',NULL,'sfw'),(23,'Linked','{\"tpdb\":\"abc\"}','sfw')",
+        [],
+    )
+    .unwrap();
+    c.execute("INSERT INTO studios(id,name,content_rating) VALUES (21,'Films','sfw')", []).unwrap();
+    let meta = |kind: &str, id: i64, provider: &str, pid: &str, normalized: &str| {
+        c.execute(
+            "INSERT INTO entity_metadata(entity_type,entity_id,provider,provider_id,normalized,fetched_at,updated_at) VALUES (?1,?2,?3,?4,?5,'','')",
+            (kind, id, provider, pid, normalized),
+        )
+        .unwrap();
+    };
+    meta("performer", 21, "stashdb", "s1", r#"{"details":{"scene_count":"1,204"}}"#);
+    meta("performer", 21, "tpdb", "", r#"{"scenes_count":88.0}"#);
+    meta("performer", 22, "stashdb", "s2", r#"{"scene_count":5}"#);
+    meta("performer", 23, "theporndb", "", "{}");
+    meta("performer", 12, "stashdb", "s3", r#"{"scene_count":5}"#);
+    meta("studio", 21, "stashdb", "s4", r#"{"scene_count":5}"#);
+    meta("studio", 21, "ThePornDB", "site-9", r#"{"details":{}}"#);
+    let body = |r: Reply| {
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+        String::from_utf8(r.body).unwrap()
+    };
+    assert_eq!(
+        body(get(door.addr, "/api/performers/21/career-counts", AUTH).await),
+        r#"{"entity_type":"performer","career_counts":[{"provider":"StashDB","count":1204},{"provider":"ThePornDB","count":88}]}"#
+    );
+    assert_eq!(body(get(door.addr, "/api/performers/22/career-counts", AUTH).await), r#"{"entity_type":"performer","career_counts":[]}"#);
+    // no token: Python would not ask ThePornDB either; StashDB's count is for performers only
+    assert_eq!(body(get(door.addr, "/api/performers/23/career-counts", AUTH).await), r#"{"entity_type":"performer","career_counts":[]}"#);
+    assert_eq!(body(get(door.addr, "/api/studios/21/career-counts", AUTH).await), r#"{"entity_type":"studio","career_counts":[]}"#);
+    // with a token, the linked ones are Python's (it asks ThePornDB); one with a saved count is still answered here
+    *seen.tpdb.lock().unwrap() = "token".into();
+    for path in ["/api/performers/23/career-counts", "/api/studios/21/career-counts"] {
+        assert_eq!(get(door.addr, path, AUTH).await.headers["x-served-by"], "python", "{path}");
+    }
+    assert!(body(get(door.addr, "/api/performers/21/career-counts", AUTH).await).contains("ThePornDB"));
+    // not found, the other mode's, a bad id, odd spellings
+    let r = get(door.addr, "/api/performers/99/career-counts", AUTH).await;
+    assert_eq!((r.status, String::from_utf8(r.body).unwrap()), (404, r#"{"detail":"Performer not found"}"#.to_string()));
+    let r = get(door.addr, "/api/studios/99/career-counts", AUTH).await;
+    assert_eq!((r.status, String::from_utf8(r.body).unwrap()), (404, r#"{"detail":"Studio not found"}"#.to_string()));
+    assert_eq!(get(door.addr, "/api/performers/12/career-counts", AUTH).await.status, 404, "an NSFW performer in SFW");
+    let r = get(door.addr, "/api/performers/0/career-counts", AUTH).await;
+    assert_eq!((r.status, String::from_utf8(r.body).unwrap()), (400, r#"{"detail":"Invalid entity"}"#.to_string()));
+    assert_eq!(get(door.addr, "/api/performers/%2B21/career-counts", AUTH).await.headers["x-served-by"], "python");
+    c.execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    assert_eq!(
+        body(get(door.addr, "/api/performers/12/career-counts", AUTH).await),
+        r#"{"entity_type":"performer","career_counts":[{"provider":"StashDB","count":5}]}"#
+    );
+    assert_eq!(get(door.addr, "/api/performers/21/career-counts", AUTH).await.status, 404, "an SFW performer in NSFW");
+    assert_eq!(get(door.addr, "/api/performers/12/career-counts", "").await.status, 401);
 }

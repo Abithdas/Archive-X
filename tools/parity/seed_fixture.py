@@ -93,6 +93,18 @@ def seed_videos(c):
         text = normalized if isinstance(normalized, str) else json.dumps(normalized)
         c.execute("INSERT INTO entity_metadata(entity_type,entity_id,provider,provider_id,payload,normalized,fetched_at,updated_at) VALUES('studio',?,?,?,?,?,?,?)",
                   (studio_id, provider, provider_id, "{}", text, 1.0, iso(0)))
+    # What providers told us about three performers, for /api/performers/{id}/career-counts: StashDB's count as text with a comma and
+    # ThePornDB's as a whole float; a StashDB count of 3.0 under details beside a different one at the top; a ThePornDB link with no count
+    # (with no token set, neither side asks ThePornDB).
+    c.execute("DELETE FROM entity_metadata WHERE entity_type='performer'")
+    for performer_id, provider, provider_id, normalized in [
+        (1, "stashdb", "s1", {"details": {"scene_count": "1,204"}}),
+        (1, "tpdb", "", {"scenes_count": 88.0}),
+        (2, "StashDB", "s2", {"details": {"scene_count": 3.0}, "scene_count": 9}),
+        (3, "theporndb", "t3", {}),
+    ]:
+        c.execute("INSERT INTO entity_metadata(entity_type,entity_id,provider,provider_id,payload,normalized,fetched_at,updated_at) VALUES('performer',?,?,?,?,?,?,?)",
+                  (performer_id, provider, provider_id, "{}", json.dumps(normalized), 1.0, iso(0)))
     # What the Library's channel list reads besides the channels themselves: the registry of what each channel holds (some present and
     # prepared, some present and pending, one moved away), a Telegram channel with videos but no channel row, a local folder with videos, and
     # a channel known only from history.

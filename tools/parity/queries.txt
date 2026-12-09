@@ -98,6 +98,14 @@
 /api/performers/1/metadata
 /api/performers/1/similar
 /api/performers/1/career-counts
+/api/performers/2/career-counts
+/api/performers/3/career-counts
+/api/performers/999/career-counts
+/api/performers/0/career-counts
+/api/studios/1/career-counts
+/api/studios/4/career-counts
+/api/studios/6/career-counts
+/api/studios/999/career-counts
 /api/performers/999/edit
 /api/performers/999/metadata
 /api/studios/1/videos

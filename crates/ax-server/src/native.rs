@@ -72,6 +72,8 @@ pub const ROUTES: &[&str] = &[
     "faces_of_photo",
     "photo_scan_status",
     "face_crop",
+    "performer_career_counts",
+    "studio_career_counts",
     "desktop_session",
     "auth_login",
     "auth_logout",
@@ -403,6 +405,8 @@ impl Native {
                     ("studios", "videos") => "studio_videos",
                     ("tags", "videos") => "tag_videos",
                     ("studios", "metadata") => "studio_metadata",
+                    ("performers", "career-counts") => "performer_career_counts",
+                    ("studios", "career-counts") => "studio_career_counts",
                     _ => return None,
                 };
                 // FastAPI's `int` accepts more forms (signs, spaces, other digits); only plain integers are handled here, the rest goes to Python.
@@ -510,6 +514,11 @@ impl Native {
             }
             "play_history" => {
                 let resp = self.play_history(m.pair?, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "performer_career_counts" | "studio_career_counts" => {
+                let resp = self.career_counts(route == "performer_career_counts", m.id?, headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }
