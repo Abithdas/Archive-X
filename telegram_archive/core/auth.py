@@ -86,23 +86,34 @@ class SessionStore:
         self._db_write(token, username, expires)
         return token
 
+    def _db_row(self, token: str):
+        """The stored row of this session, None when there is none, or False when the table cannot be read."""
+        try:
+            with self.db.reading() as conn:
+                return conn.execute("SELECT username,expires FROM web_sessions WHERE token_hash=?", (self._hash(token),)).fetchone()
+        except Exception:
+            return False
+
     def get(self, token: Optional[str]) -> Optional[dict]:
         if not token:
             return None
         now = time.time()
+        # The table is the authority: another process (the Rust front door) can end a session, and then it must end here too. The
+        # memory copy only carries what the table is behind on: the expiry slid forward since the last write (written every 10 minutes).
+        row = self._db_row(token) if self.db is not None else False
         with self.lock:
             entry = self.sessions.get(token)
-            if entry is None and self.db is not None:
-                try:
-                    with self.db.lock:
-                        row = self.db.conn.execute(
-                            "SELECT username,expires FROM web_sessions WHERE token_hash=?",
-                            (self._hash(token),)).fetchone()
-                except Exception:
-                    row = None
-                if row:
-                    entry = {"username": row["username"], "expires": float(row["expires"]), "saved": now}
+            if row is None:
+                self.sessions.pop(token, None)
+                return None
+            if row:
+                stored = float(row["expires"])
+                if entry is None:
+                    entry = {"username": row["username"], "expires": stored, "saved": now}
                     self.sessions[token] = entry
+                elif stored > entry["expires"]:
+                    entry["expires"] = stored   # slid forward by another process
+            # row is False (no database, or it cannot be read): the memory copy decides, as before
             if not entry:
                 return None
             if entry["expires"] < now:
