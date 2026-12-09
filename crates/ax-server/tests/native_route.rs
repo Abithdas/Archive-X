@@ -475,9 +475,10 @@ async fn the_library_health_report_lists_only_this_modes_previews() {
         [],
     )
     .unwrap();
-    let (s, f) = (sheet.to_str().unwrap(), frames.to_str().unwrap());
+    let nowhere = files.path().join("nowhere.jpg");
+    let (s, f, n) = (sheet.to_str().unwrap(), frames.to_str().unwrap(), nowhere.to_str().unwrap());
     for (ch, msg, path, frames_path, count, at) in
-        [("-501", 1, s, f, 36, "3"), ("-501", 2, s, "", 0, "2"), ("-501", 3, "/nowhere.jpg", f, 4, "1"), ("-502", 4, "", "", 0, "4"), ("-999", 5, "", "", 0, "5")]
+        [("-501", 1, s, f, 36, "3"), ("-501", 2, s, "", 0, "2"), ("-501", 3, n, f, 4, "1"), ("-502", 4, "", "", 0, "4"), ("-999", 5, "", "", 0, "5")]
     {
         c.execute(
             "INSERT INTO timeline_preview_cache(source_channel,video_message_id,path,frames_path,frame_count,status,updated_at) VALUES (?1,?2,?3,?4,?5,'READY',?6)",
