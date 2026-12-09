@@ -76,6 +76,7 @@ pub const ROUTES: &[&str] = &[
     "studio_career_counts",
     "metadata_provenance",
     "settings_experience",
+    "media_recommendations",
     "desktop_session",
     "auth_login",
     "auth_logout",
@@ -212,6 +213,13 @@ impl Native {
                 let d = v.strip_prefix('-').unwrap_or(v);
                 !d.is_empty() && d.len() <= 18 && d.bytes().all(|b| b.is_ascii_digit())
             };
+            if tail == "recommendations" && marker.is_none() && *method == Method::GET && digits(id) {
+                let id = id.parse::<i64>().ok()?;
+                return self
+                    .enabled
+                    .get("media_recommendations")
+                    .map(|n| Match { name: n, id: Some(id), pair: None, kind: None, needs_body: false, mutating: false, text: None });
+            }
             if tail != "markers" || it.next().is_some() || !digits(id) {
                 return None;
             }
@@ -479,6 +487,11 @@ impl Native {
             }
             "face_groups_fast" => {
                 let resp = self.face_groups_fast(query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "media_recommendations" => {
+                let resp = self.media_recommendations(m.id?, headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }

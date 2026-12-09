@@ -745,3 +745,76 @@ async fn metadata_provenance_lists_only_this_modes_videos() {
     }
     assert_eq!(get(door.addr, "/api/metadata/provenance/1", "").await.status, 401);
 }
+
+#[tokio::test]
+async fn recommendations_share_a_name_and_stay_in_this_mode() {
+    use serde_json::json;
+    let (door, _) = start_door(&["media_recommendations"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    create_table(&c, &snapshot, "tags");
+    create_table(&c, &snapshot, "video_tags");
+    c.execute_batch("CREATE VIEW archive_x_published_media AS SELECT * FROM media;").unwrap();
+    // media 1 SFW and 2 NSFW (add_both_modes); 3, 4, 6 SFW and 5 NSFW
+    c.execute("UPDATE media SET id=CASE source_channel WHEN '-501' THEN 1 ELSE 2 END", []).unwrap();
+    for (id, ch, msg, title, filename, thumb, date) in [
+        (3, "-501", 30, "Third", "c.mp4", None, "2026-03-01"),
+        (4, "-501", 40, "", "d.mp4", Some(41), "2026-04-01"),
+        (5, "-502", 50, "Adult", "e.mp4", None, "2026-05-01"),
+        (6, "-501", 60, "", "", None, "2026-02-01"),
+        (7, "-501", 70, "Alone", "g.mp4", None, "2026-01-01"),
+    ] {
+        c.execute(
+            "INSERT INTO media(id,source_channel,source_message_id,title,filename,thumbnail_message_id,upload_date) VALUES (?1,?2,?3,?4,?5,?6,?7)",
+            (id, ch, msg, title, filename, thumb, date),
+        )
+        .unwrap();
+    }
+    c.execute("UPDATE performers SET name=CASE id WHEN 11 THEN 'Sunny' ELSE 'Night' END", []).unwrap();
+    c.execute("INSERT INTO studios(id,name,content_rating) VALUES (21,'Films, Inc','sfw')", []).unwrap();
+    c.execute("INSERT INTO tags(id,name,content_rating) VALUES (31,'Drama','sfw')", []).unwrap();
+    // 1 shares performer 11 with 3 and 5, studio 21 with 4, tag 31 with 6; 5 also has the NSFW performer 12, which 2 has too; 7 shares nothing
+    for (video, performer) in [(1, 11), (3, 11), (5, 11), (5, 12), (2, 12)] {
+        c.execute("INSERT INTO video_performers(video_id,performer_id) VALUES (?1,?2)", (video, performer)).unwrap();
+    }
+    for (video, studio) in [(1, 21), (4, 21)] {
+        c.execute("INSERT INTO video_studios(video_id,studio_id) VALUES (?1,?2)", (video, studio)).unwrap();
+    }
+    for (video, tag) in [(1, 31), (6, 31)] {
+        c.execute("INSERT INTO video_tags(video_id,tag_id) VALUES (?1,?2)", (video, tag)).unwrap();
+    }
+    let items = |r: Reply| -> Vec<serde_json::Value> {
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+        let v: serde_json::Value = serde_json::from_slice(&r.body).unwrap();
+        v["items"].as_array().unwrap().clone()
+    };
+    let got = items(get(door.addr, "/api/media/1/recommendations", AUTH).await);
+    // newest first; the NSFW video 5 is hidden in SFW; id is the message number and the names are lists
+    let brief: Vec<_> = got.iter().map(|d| (d["id"].clone(), d["name"].clone(), d["thumbnail_id"].clone(), d["studio"].clone())).collect();
+    assert_eq!(
+        brief,
+        vec![(json!(40), json!("d.mp4"), json!(41), json!("Films")), (json!(30), json!("Third"), json!(30), json!("")), (json!(60), json!("video 60"), json!(60), json!("")),]
+    );
+    assert_eq!(got[0]["studios"], json!(["Films", " Inc"]), "GROUP_CONCAT's text split on commas, as Python does");
+    assert_eq!((got[1]["performers"].clone(), got[2]["tags"].clone(), got[0]["_cid"].clone()), (json!(["Sunny"]), json!(["Drama"]), json!("-501")));
+    let keys: Vec<&str> = got[0].as_object().unwrap().keys().map(String::as_str).collect();
+    assert_eq!(keys[0], "id", "m.* first, with id overwritten in place");
+    assert_eq!(&keys[keys.len() - 7..], ["performers", "studios", "tags", "studio", "_cid", "name", "thumbnail_id"]);
+    // the NSFW video is "Media not found" in SFW; a video sharing nothing has none; a missing one is Python's 404
+    let r = get(door.addr, "/api/media/2/recommendations", AUTH).await;
+    assert_eq!((r.status, String::from_utf8(r.body).unwrap()), (404, r#"{"detail":"Media not found"}"#.to_string()));
+    assert_eq!(get(door.addr, "/api/media/999/recommendations", AUTH).await.status, 404);
+    assert_eq!(items(get(door.addr, "/api/media/7/recommendations", AUTH).await), Vec::<serde_json::Value>::new());
+    c.execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    assert_eq!(get(door.addr, "/api/media/3/recommendations", AUTH).await.status, 404, "an SFW video in NSFW");
+    let got = items(get(door.addr, "/api/media/2/recommendations", AUTH).await);
+    assert_eq!(got.iter().map(|d| d["id"].clone()).collect::<Vec<_>>(), vec![json!(50)], "in NSFW only the NSFW video shares performer 12");
+    assert_eq!(got[0]["performers"], json!(["Night"]), "5 has performers 11 and 12; the SFW one's name is hidden in NSFW");
+    // a message number that is not an integer, odd spellings: Python's
+    c.execute("UPDATE media SET source_message_id='m50' WHERE id=5", []).unwrap();
+    for path in ["/api/media/2/recommendations", "/api/media/%2B2/recommendations"] {
+        assert_eq!(get(door.addr, path, AUTH).await.headers["x-served-by"], "python", "{path}");
+    }
+    assert_eq!(get(door.addr, "/api/media/2/recommendations", "").await.status, 401);
+}

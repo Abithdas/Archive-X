@@ -218,3 +218,11 @@
 /api/metadata/provenance/-1
 /api/metadata/provenance/abc
 /api/settings/experience
+/api/media/1/recommendations
+/api/media/2/recommendations
+/api/media/3/recommendations
+/api/media/5/recommendations
+/api/media/8000/recommendations
+/api/media/999999/recommendations
+/api/media/-1/recommendations
+/api/media/abc/recommendations
