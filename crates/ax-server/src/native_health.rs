@@ -104,12 +104,12 @@ struct Read {
 
 fn read(c: &ax_db::rusqlite::Connection, limit: i64, stale_hours: i64) -> ax_db::rusqlite::Result<Option<Read>> {
     let count = |sql: &str| c.query_row(sql, [], |r| r.get::<_, Option<i64>>(0)).map(|n| n.unwrap_or(0));
-    const ACTIVE: &str = "COALESCE(m.status,'') <> 'SOURCE_DELETED'";
-    let active = count(&format!("SELECT COUNT(*) FROM main.media m WHERE {ACTIVE}"))?;
-    let missing_snapshots = count(&format!(
+    // whole-library counts, as Python's (allowed in crates/ax-db/tests/hot_query_plans.rs)
+    let active = count("SELECT COUNT(*) FROM main.media m WHERE COALESCE(m.status,'') <> 'SOURCE_DELETED'")?;
+    let missing_snapshots = count(
         "SELECT COUNT(*) FROM main.media m LEFT JOIN main.thumbnail_cache t ON t.source_channel=m.source_channel AND t.video_message_id=m.source_message_id \
-         AND t.source='playback-snapshot' WHERE {ACTIVE} AND (t.video_message_id IS NULL OR t.data IS NULL OR length(t.data)=0)"
-    ))?;
+         AND t.source='playback-snapshot' WHERE COALESCE(m.status,'') <> 'SOURCE_DELETED' AND (t.video_message_id IS NULL OR t.data IS NULL OR length(t.data)=0)",
+    )?;
     // a stale job: only Python can tell which mode it belongs to
     let stale = count(&format!(
         "SELECT COUNT(*) FROM main.jobs WHERE status IN ('RUNNING','PAUSING','PAUSED','CANCEL_REQUESTED','INTERRUPTED','RECOVERING') \
