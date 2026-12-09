@@ -212,3 +212,9 @@
 /api/photos/scan-status/photo-scan-1
 /api/photos/scan-status/photo-scan%202
 /api/photos/scan-status/missing-job
+/api/metadata/provenance/1
+/api/metadata/provenance/2
+/api/metadata/provenance/999
+/api/metadata/provenance/-1
+/api/metadata/provenance/abc
+/api/settings/experience

@@ -174,3 +174,23 @@ def test_library_health_lists_only_the_current_modes_jobs_and_previews(tmp_path)
     assert sorted(p["message_id"] for p in nsfw["details"]["missing_preview_files"]) == [1, 3]
     assert list(nsfw["details"]["stale_jobs"][0]) == ["id", "job_type", "status", "updated_at", "current_item", "error"]
     assert nsfw["summary"]["active_media"] == sfw["summary"]["active_media"]      # the counts are of the whole library, as before
+
+
+def test_metadata_provenance_shows_only_the_current_modes_videos(tmp_path):
+    db = _db(tmp_path)
+    with db.lock:
+        for mid, ch in ((1, "-1001"), (2, "-1002")):
+            db.conn.execute("INSERT INTO media(id,source_channel,source_message_id,filename,title,status) VALUES(?,?,10,'v.mp4','V','ACTIVE')", (mid, ch))
+            db.conn.execute("INSERT INTO provider_field_sources(media_id,field,provider,provider_record_id,value_hash,confidence,is_effective,updated_at) "
+                            "VALUES(?,'title','tpdb',?,'h',1.0,1,'2026-01-01')", (mid, M + str(mid)))
+        db.conn.commit()
+    c, H = _client(db)
+
+    def records(mid):
+        r = c.get(f"/api/metadata/provenance/{mid}", headers=H)
+        assert r.status_code == 200, r.text
+        return [x["provider_record_id"] for x in r.json()]
+
+    assert records(1) == [] and records(2) == [M + "2"]       # the adult video's provider ids are not shown in SFW
+    _nsfw(c, H)
+    assert records(1) == [M + "1"] and records(2) == []

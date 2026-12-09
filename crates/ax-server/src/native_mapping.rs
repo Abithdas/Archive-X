@@ -129,6 +129,47 @@ impl Native {
     }
 }
 
+/// A column as Python's `json` would write it, or `None` where it writes something else (a blob it cannot write at all, a float it spells
+/// with an exponent where serde_json's spelling differs, text that is not UTF-8) and the request goes to Python.
+pub(crate) fn python_json_value(v: ax_db::rusqlite::types::ValueRef<'_>) -> Option<Value> {
+    use ax_db::rusqlite::types::ValueRef;
+    Some(match v {
+        ValueRef::Null => Value::Null,
+        ValueRef::Integer(i) => Value::from(i),
+        // repr() switches to an exponent below 1e-4 and from 1e16 on
+        ValueRef::Real(f) if f.is_finite() && (f == 0.0 || (f.abs() >= 1e-4 && f.abs() < 1e16)) => json!(f),
+        ValueRef::Real(_) | ValueRef::Blob(_) => return None,
+        ValueRef::Text(t) => Value::String(std::str::from_utf8(t).ok()?.to_string()),
+    })
+}
+
+impl Native {
+    /// `GET /api/metadata/provenance/{media_id}` (routes_experience `metadata_provenance`): which provider gave each field of a video. On the
+    /// filtered `provider_field_sources` view, so another mode's video has none, as in Python.
+    pub(crate) async fn metadata_provenance(&self, media_id: i64, request: &HeaderMap) -> Option<Response<Body>> {
+        let read = self
+            .db
+            .read(move |c| {
+                let mut stmt = c.prepare("SELECT * FROM provider_field_sources WHERE media_id=? ORDER BY field,provider")?;
+                let names: Vec<String> = stmt.column_names().map(|s| s.to_string()).collect();
+                let rows = stmt.query_map([media_id], |row| {
+                    let mut m = serde_json::Map::new();
+                    for (i, name) in names.iter().enumerate() {
+                        let Some(v) = python_json_value(row.get_ref(i)?) else { return Ok(None) };
+                        m.insert(name.clone(), v);
+                    }
+                    Ok(Some(Value::Object(m)))
+                })?;
+                rows.collect::<Result<Option<Vec<Value>>, _>>()
+            })
+            .await;
+        match read {
+            Ok(rows) => self.reply(Ok(Value::Array(rows?)), request, "metadata provenance"),
+            Err(e) => self.reply(Err(e), request, "metadata provenance"),
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

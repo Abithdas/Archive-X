@@ -702,3 +702,46 @@ async fn career_counts_come_from_the_saved_provider_data_and_python_asks_theporn
     assert_eq!(get(door.addr, "/api/performers/21/career-counts", AUTH).await.status, 404, "an SFW performer in NSFW");
     assert_eq!(get(door.addr, "/api/performers/12/career-counts", "").await.status, 401);
 }
+
+#[tokio::test]
+async fn metadata_provenance_lists_only_this_modes_videos() {
+    let (door, _) = start_door(&["metadata_provenance"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    create_table(&c, &snapshot, "provider_field_sources");
+    // media 1 is on the SFW channel, media 2 on the NSFW one (add_both_modes; create_table makes no primary key, so the ids are given here)
+    c.execute("UPDATE media SET id=CASE source_channel WHEN '-501' THEN 1 ELSE 2 END", []).unwrap();
+    for (mid, field, provider, record, confidence) in
+        [(1, "title", "tpdb", "t-1", 1.0), (1, "date", "stashdb", "s-1", 0.75), (1, "date", "tpdb", "t-1", 0.5), (2, "title", "tpdb", "t-2", 1.0)]
+    {
+        c.execute(
+            "INSERT INTO provider_field_sources(media_id,field,provider,provider_record_id,value_hash,confidence,is_effective,updated_at) VALUES (?1,?2,?3,?4,'h',?5,1,'2026-01-01')",
+            (mid, field, provider, record, confidence),
+        )
+        .unwrap();
+    }
+    let body = |r: Reply| {
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+        String::from_utf8(r.body).unwrap()
+    };
+    assert_eq!(
+        body(get(door.addr, "/api/metadata/provenance/1", AUTH).await),
+        concat!(
+            r#"[{"media_id":1,"field":"date","provider":"stashdb","provider_record_id":"s-1","value_hash":"h","confidence":0.75,"is_effective":1,"updated_at":"2026-01-01"},"#,
+            r#"{"media_id":1,"field":"date","provider":"tpdb","provider_record_id":"t-1","value_hash":"h","confidence":0.5,"is_effective":1,"updated_at":"2026-01-01"},"#,
+            r#"{"media_id":1,"field":"title","provider":"tpdb","provider_record_id":"t-1","value_hash":"h","confidence":1.0,"is_effective":1,"updated_at":"2026-01-01"}]"#
+        )
+    );
+    assert_eq!(body(get(door.addr, "/api/metadata/provenance/2", AUTH).await), "[]", "the NSFW video's provider ids are not shown in SFW");
+    assert_eq!(body(get(door.addr, "/api/metadata/provenance/-5", AUTH).await), "[]");
+    c.execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    assert!(body(get(door.addr, "/api/metadata/provenance/2", AUTH).await).contains("t-2"));
+    assert_eq!(body(get(door.addr, "/api/metadata/provenance/1", AUTH).await), "[]");
+    // a float Python writes with an exponent, odd id spellings: Python's
+    c.execute("UPDATE provider_field_sources SET confidence=1e-05 WHERE media_id=2", []).unwrap();
+    for path in ["/api/metadata/provenance/2", "/api/metadata/provenance/%2B2", "/api/metadata/provenance/x"] {
+        assert_eq!(get(door.addr, path, AUTH).await.headers["x-served-by"], "python", "{path}");
+    }
+    assert_eq!(get(door.addr, "/api/metadata/provenance/1", "").await.status, 401);
+}

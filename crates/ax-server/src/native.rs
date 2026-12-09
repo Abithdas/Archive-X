@@ -74,6 +74,8 @@ pub const ROUTES: &[&str] = &[
     "face_crop",
     "performer_career_counts",
     "studio_career_counts",
+    "metadata_provenance",
+    "settings_experience",
     "desktop_session",
     "auth_login",
     "auth_logout",
@@ -344,6 +346,13 @@ impl Native {
                     text: Some(id.into_owned()),
                 });
             }
+            if let Some(raw) = path.strip_prefix("/api/metadata/provenance/") {
+                let id = crate::native_mapping::plain_int(raw)?;
+                return self
+                    .enabled
+                    .get("metadata_provenance")
+                    .map(|n| Match { name: n, id: Some(id), pair: None, kind: None, needs_body: false, mutating: false, text: None });
+            }
             if let Some(raw) = path.strip_prefix("/api/photos/faces/crops/") {
                 // FastAPI's `int` takes more spellings; only a plain integer is answered here
                 let id = crate::native_mapping::plain_int(raw)?;
@@ -383,6 +392,7 @@ impl Native {
             "/api/settings/metadata" => ("settings_metadata", None),
             "/api/settings/folder-preference" => ("settings_folder_preference", None),
             "/api/settings/weblogin" => ("settings_weblogin", None),
+            "/api/settings/experience" => ("settings_experience", None),
             "/api/videos/lookup" => ("video_lookup", None),
             "/api/mapping/locks" => ("mapping_locks", None),
             "/api/operations/library-summary" => ("library_summary", None),
@@ -517,6 +527,11 @@ impl Native {
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }
+            "metadata_provenance" => {
+                let resp = self.metadata_provenance(m.id?, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
             "performer_career_counts" | "studio_career_counts" => {
                 let resp = self.career_counts(route == "performer_career_counts", m.id?, headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
@@ -592,7 +607,7 @@ impl Native {
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }
-            "settings_scan_schedule" | "settings_metadata" | "settings_folder_preference" | "settings_weblogin" => {
+            "settings_scan_schedule" | "settings_metadata" | "settings_folder_preference" | "settings_weblogin" | "settings_experience" => {
                 let page = crate::native_settings::Page::from_route(route)?;
                 let resp = self.settings_page(page, query, headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);

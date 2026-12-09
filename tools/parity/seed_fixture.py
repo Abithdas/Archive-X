@@ -135,6 +135,15 @@ def seed_videos(c):
     c.execute("UPDATE performers SET content_rating='sfw' WHERE id IN (7,8,11,12)")
     c.execute("UPDATE studios SET content_rating='sfw' WHERE id IN (5,6)")
     c.execute("UPDATE tags SET content_rating='sfw' WHERE id IN (7,8)")
+    # Which provider gave each field (GET /api/metadata/provenance/{id}): video 1 is NSFW, video 2 SFW; each mode sees only its own.
+    c.execute("DELETE FROM provider_field_sources")
+    for vid, field, provider, record, confidence in [(1, "title", "tpdb", "t-1", 1.0), (1, "date", "stashdb", "s-1", 0.75), (2, "title", "tpdb", "t-2", 0.5)]:
+        c.execute("INSERT INTO provider_field_sources(media_id,field,provider,provider_record_id,value_hash,confidence,is_effective,updated_at) VALUES(?,?,?,?,?,?,1,?)",
+                  (vid, field, provider, record, "h" + record, confidence, iso(1)))
+    # The look and behaviour settings (GET /api/settings/experience), each in a shape Python reads its own way.
+    for key, value in [("ta_autoplay", "0"), ("ta_autonext", 0), ("ax_theme_mode", "auto-time"), ("ax_theme_preset", " Golden-NOIR "),
+                       ("ax_ui_scale", " 120 "), ("ta_pages_sfw", "/ai, /photos,/nope"), ("ax_grid_density", "Spacious")]:
+        c.execute("INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", (key, json.dumps(value)))
     # Mapping locks and history (GET /api/mapping/locks and /history): video 1 is NSFW, video 2 SFW; one lock is switched off.
     for vid, field, locked in [(1, "performers", 1), (1, "studio", 0), (2, "tags", 1), (3, "title", 1)]:
         c.execute("INSERT OR REPLACE INTO metadata_mapping_locks(video_id,field,locked,reason,updated_at) VALUES(?,?,?,?,?)", (vid, field, locked, "manual", iso(1)))
