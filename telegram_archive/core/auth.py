@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import os
 import secrets
 import threading
 import time
@@ -55,10 +56,39 @@ class SessionStore:
                     db.conn.execute(
                         "CREATE TABLE IF NOT EXISTS web_sessions ("
                         " token_hash TEXT PRIMARY KEY, username TEXT NOT NULL, expires REAL NOT NULL)")
-                    db.conn.execute("DELETE FROM web_sessions WHERE expires < ?", (time.time(),))
                     db.conn.commit()
+                self._write("prune", "DELETE FROM web_sessions WHERE expires < ?", (time.time(),), now=time.time())
             except Exception:
                 self.db = None
+
+    @staticmethod
+    def _front_door_tool() -> str | None:
+        """The Rust tool, when the front door runs in front of this server: `web_sessions` then has one writer, Rust (rule 5)."""
+        if not os.getenv("ARCHIVE_X_PROXY_KEY", "").strip():
+            return None
+        from .rust_shadow import rust_tool
+        return rust_tool()
+
+    def _write(self, op: str, sql: str, params: tuple, **change: Any) -> None:
+        """One write to `web_sessions`: through `ax-server tool sessions` while the front door runs, here otherwise. If the tool cannot
+        be run, this process writes it after all (a sign-out or a password change must not be lost) and says so in the log."""
+        if self._front_door_tool():
+            try:
+                from .rust_shadow import run_tool
+                answer = run_tool("sessions", {"db": str(self.db.path), "op": op, **change})
+                if isinstance(answer, dict) and answer.get("ok"):
+                    return
+                why = f"{(answer or {}).get('kind')}: {(answer or {}).get('error')}" if answer else "no answer"
+            except Exception as exc:
+                why = f"{type(exc).__name__}: {exc}"
+            try:
+                from .diagnostics import record_event
+                record_event(event="sessions.rust_fallback", level="WARN", message=f"Session {op} written by the Python code instead: {why}"[:600])
+            except Exception:
+                pass
+        with self.db.lock:
+            self.db.conn.execute(sql, params)
+            self.db.conn.commit()
 
     @staticmethod
     def _hash(token: str) -> str:
@@ -68,11 +98,9 @@ class SessionStore:
         if self.db is None:
             return
         try:
-            with self.db.lock:
-                self.db.conn.execute(
-                    "INSERT OR REPLACE INTO web_sessions(token_hash,username,expires) VALUES(?,?,?)",
-                    (self._hash(token), username, expires))
-                self.db.conn.commit()
+            h = self._hash(token)
+            self._write("insert", "INSERT OR REPLACE INTO web_sessions(token_hash,username,expires) VALUES(?,?,?)", (h, username, expires),
+                        token_hash=h, username=username, expires=expires)
         except Exception as exc:
             # The in-memory session still works; only persistence across a
             # restart is lost, so record why.
@@ -86,23 +114,34 @@ class SessionStore:
         self._db_write(token, username, expires)
         return token
 
+    def _db_row(self, token: str):
+        """The stored row of this session, None when there is none, or False when the table cannot be read."""
+        try:
+            with self.db.reading() as conn:
+                return conn.execute("SELECT username,expires FROM web_sessions WHERE token_hash=?", (self._hash(token),)).fetchone()
+        except Exception:
+            return False
+
     def get(self, token: Optional[str]) -> Optional[dict]:
         if not token:
             return None
         now = time.time()
+        # The table is the authority: another process (the Rust front door) can end a session, and then it must end here too. The
+        # memory copy only carries what the table is behind on: the expiry slid forward since the last write (written every 10 minutes).
+        row = self._db_row(token) if self.db is not None else False
         with self.lock:
             entry = self.sessions.get(token)
-            if entry is None and self.db is not None:
-                try:
-                    with self.db.lock:
-                        row = self.db.conn.execute(
-                            "SELECT username,expires FROM web_sessions WHERE token_hash=?",
-                            (self._hash(token),)).fetchone()
-                except Exception:
-                    row = None
-                if row:
-                    entry = {"username": row["username"], "expires": float(row["expires"]), "saved": now}
+            if row is None:
+                self.sessions.pop(token, None)
+                return None
+            if row:
+                stored = float(row["expires"])
+                if entry is None:
+                    entry = {"username": row["username"], "expires": stored, "saved": now}
                     self.sessions[token] = entry
+                elif stored > entry["expires"]:
+                    entry["expires"] = stored   # slid forward by another process
+            # row is False (no database, or it cannot be read): the memory copy decides, as before
             if not entry:
                 return None
             if entry["expires"] < now:
@@ -113,8 +152,21 @@ class SessionStore:
             if refresh:
                 entry["saved"] = now
         if refresh:
-            self._db_write(token, entry["username"], entry["expires"])
+            if self._front_door_tool():
+                # Only slides a stored row forward (a session ended meanwhile stays ended), off the request's thread: the tool is a
+                # short process, and nothing waits for this write.
+                threading.Thread(target=self._slide, args=(token, entry["expires"]), name="archive-x-session-slide", daemon=True).start()
+            else:
+                self._db_write(token, entry["username"], entry["expires"])
         return entry
+
+    def _slide(self, token: str, expires: float) -> None:
+        try:
+            h = self._hash(token)
+            self._write("slide", "UPDATE web_sessions SET expires=? WHERE token_hash=? AND expires<?", (expires, h, expires),
+                        token_hash=h, expires=expires)
+        except Exception as exc:
+            self.db.log(f"Web session expiry could not be persisted: {type(exc).__name__}: {exc}", "WARN")
 
     def destroy(self, token: Optional[str]):
         if not token:
@@ -123,9 +175,8 @@ class SessionStore:
             self.sessions.pop(token, None)
         if self.db is not None:
             try:
-                with self.db.lock:
-                    self.db.conn.execute("DELETE FROM web_sessions WHERE token_hash=?", (self._hash(token),))
-                    self.db.conn.commit()
+                h = self._hash(token)
+                self._write("delete", "DELETE FROM web_sessions WHERE token_hash=?", (h,), token_hash=h)
             except Exception as exc:
                 self.db.log(f"Web session logout could not be persisted: {type(exc).__name__}: {exc}", "WARN")
 
@@ -136,9 +187,7 @@ class SessionStore:
         if self.db is not None:
             # Must not fail silently: a surviving persisted session would keep
             # an old device logged in after a credential change and restart.
-            with self.db.lock:
-                self.db.conn.execute("DELETE FROM web_sessions")
-                self.db.conn.commit()
+            self._write("delete_all", "DELETE FROM web_sessions", ())
 
 
 class LoginRateLimiter:

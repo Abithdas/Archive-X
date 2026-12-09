@@ -11,6 +11,7 @@ ax-config = { path = "../ax-config" }
 rusqlite = { version = "0.42", features = ["bundled", "backup"] }
 tokio = { version = "1", features = ["rt", "sync", "time"] }
 serde_json = { version = "1", features = ["preserve_order"] }
+serde = { version = "1", features = ["derive"] }
 getrandom = "0.2"
 sha2 = "0.10"
 

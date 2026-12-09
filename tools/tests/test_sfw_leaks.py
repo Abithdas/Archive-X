@@ -88,17 +88,6 @@ def test_a_cast_member_never_takes_over_an_adult_record_that_the_matcher_would_p
     assert studio == again                                              # the SFW record is found again, not duplicated
 
 
-def test_the_front_door_can_ask_which_mode_is_on_but_a_browser_cannot(tmp_path, monkeypatch):
-    db = _db(tmp_path)
-    c, H = _client(db)
-    monkeypatch.setenv("ARCHIVE_X_PROXY_KEY", "p" * 32)
-    assert c.get("/internal/content-mode").status_code == 404                                       # no secret
-    assert c.get("/internal/content-mode", headers={"x-archive-x-internal": "wrong"}).status_code == 404
-    assert c.get("/internal/content-mode", headers={"x-archive-x-internal": "p" * 32}).json() == {"mode": "sfw"}
-    _nsfw(c, H)
-    assert c.get("/internal/content-mode", headers={"x-archive-x-internal": "p" * 32}).json() == {"mode": "nsfw"}
-
-
 def test_an_empty_sfw_performer_list_does_not_fall_back_to_the_adult_ones(tmp_path):
     """The performer list retried an empty answer through an unfiltered connection (for a stale snapshot): in SFW with no movie cast yet, that returned every adult performer."""
     db = _db(tmp_path)
@@ -150,3 +139,58 @@ def test_a_channel_marked_nsfw_is_listed_nowhere_in_sfw_whether_or_not_it_is_in_
     _nsfw(c, H)
     every = ["ZZ-NSFW-IN", "ZZ-NSFW-OUT", "ZZ-SFW-IN", "ZZ-SFW-OUT"]
     assert named() == {"source-channels": every, "channel-marks": every}                                                  # NSFW mode manages them all
+
+
+def test_library_health_lists_only_the_current_modes_jobs_and_previews(tmp_path):
+    db = _db(tmp_path)
+    with db.lock:
+        for ch, rating in (("-1005551", "nsfw"), ("-1006661", "sfw")):
+            db.conn.execute("INSERT INTO channels(telegram_id,title,role,in_library,content_rating,holds,updated_at) VALUES(?,?,'available',1,?,'both','2026-01-01')", (ch, ch, rating))
+        rows = [("-1005551", 1), ("-1006661", 2), ("-1777777", 3)]       # the last one names a channel the library does not know: NSFW
+        for ch, msg in rows:
+            db.conn.execute("INSERT INTO timeline_preview_cache(source_channel,video_message_id,path,status,updated_at,frames_path,frame_count) "
+                            "VALUES(?,?,'/nowhere/sheet.jpg','READY','2026-01-01','',0)", (ch, msg))
+        jobs = [("j-adult", "-1005551", M + " file.mp4"), ("j-films", "-1006661", "film.mp4"), ("j-backup", None, "backup")]
+        for jid, ch, item in jobs:
+            db.conn.execute("INSERT INTO jobs(id,job_type,source_channel,status,current_item,error,created_at,updated_at,admission_state,admission_reason,"
+                            "priority,attempt,worker_state,retry_count,max_retries,failure_class,resource_requirements) "
+                            "VALUES(?,'TELEGRAM_TRANSFER',?,'PAUSED',?,'','2020-01-01','2020-01-01','ADMITTED','',0,0,'IDLE',0,0,'','{}')", (jid, ch, item))
+        db.conn.commit()
+    c, H = _client(db)
+
+    def report():
+        r = c.get("/api/operations/library-health?limit=100&stale_job_hours=24", headers=H)
+        assert r.status_code == 200, r.text
+        return r.json()
+
+    sfw = report()
+    assert M not in str(sfw)
+    assert [j["id"] for j in sfw["details"]["stale_jobs"]] == ["j-films", "j-backup"]
+    assert [(p["channel_id"], p["message_id"]) for p in sfw["details"]["missing_preview_files"]] == [("-1006661", 2)]
+    assert sfw["summary"]["stale_jobs"] == 2 and sfw["summary"]["ready_preview_rows_checked"] == 1
+    _nsfw(c, H)
+    nsfw = report()
+    assert sorted(j["id"] for j in nsfw["details"]["stale_jobs"]) == ["j-adult", "j-backup"]
+    assert sorted(p["message_id"] for p in nsfw["details"]["missing_preview_files"]) == [1, 3]
+    assert list(nsfw["details"]["stale_jobs"][0]) == ["id", "job_type", "status", "updated_at", "current_item", "error"]
+    assert nsfw["summary"]["active_media"] == sfw["summary"]["active_media"]      # the counts are of the whole library, as before
+
+
+def test_metadata_provenance_shows_only_the_current_modes_videos(tmp_path):
+    db = _db(tmp_path)
+    with db.lock:
+        for mid, ch in ((1, "-1001"), (2, "-1002")):
+            db.conn.execute("INSERT INTO media(id,source_channel,source_message_id,filename,title,status) VALUES(?,?,10,'v.mp4','V','ACTIVE')", (mid, ch))
+            db.conn.execute("INSERT INTO provider_field_sources(media_id,field,provider,provider_record_id,value_hash,confidence,is_effective,updated_at) "
+                            "VALUES(?,'title','tpdb',?,'h',1.0,1,'2026-01-01')", (mid, M + str(mid)))
+        db.conn.commit()
+    c, H = _client(db)
+
+    def records(mid):
+        r = c.get(f"/api/metadata/provenance/{mid}", headers=H)
+        assert r.status_code == 200, r.text
+        return [x["provider_record_id"] for x in r.json()]
+
+    assert records(1) == [] and records(2) == [M + "2"]       # the adult video's provider ids are not shown in SFW
+    _nsfw(c, H)
+    assert records(1) == [M + "1"] and records(2) == []

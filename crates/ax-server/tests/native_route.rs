@@ -94,6 +94,8 @@ struct Seen {
     pings: AtomicUsize,
     ping_cookies: Mutex<Vec<String>>,
     ping_peers: Mutex<Vec<String>>,
+    /// The ThePornDB token `/internal/provider-keys` gives (empty: none).
+    tpdb: Mutex<String>,
 }
 
 async fn backend_handler(seen: Arc<Seen>, req: Request<Incoming>) -> Result<Response<B>, Infallible> {
@@ -102,6 +104,10 @@ async fn backend_handler(seen: Arc<Seen>, req: Request<Incoming>) -> Result<Resp
         seen.ping_cookies.lock().unwrap().push(req.headers().get("cookie").and_then(|v| v.to_str().ok()).unwrap_or("").to_string());
         seen.ping_peers.lock().unwrap().push(req.headers().get("x-archive-x-peer").and_then(|v| v.to_str().ok()).unwrap_or("").to_string());
         return Ok(Response::builder().header("content-type", "application/json").body(Full::new(Bytes::from(r#"{"ok":true}"#)).boxed()).unwrap());
+    }
+    if req.uri().path() == "/internal/provider-keys" {
+        let body = serde_json::json!({ "tpdb": *seen.tpdb.lock().unwrap() }).to_string();
+        return Ok(Response::builder().header("content-type", "application/json").body(Full::new(Bytes::from(body)).boxed()).unwrap());
     }
     Ok(Response::builder()
         .status(200)
@@ -129,6 +135,7 @@ async fn start_backend() -> (SocketAddr, Arc<Seen>) {
 
 struct Door {
     addr: SocketAddr,
+    db: std::path::PathBuf,
     _keep: Vec<tempfile::TempDir>,
 }
 
@@ -149,7 +156,7 @@ async fn start_door(routes: &[&str], with_channels: bool, touch: Duration) -> (D
         proxy_key: KEY.into(),
         print_ready: false,
         limits: Limits::default(),
-        db: Some(dbpath),
+        db: Some(dbpath.clone()),
         native_routes: routes.iter().map(|s| s.to_string()).collect(),
         launch_secret: None,
         session_touch_interval: touch,
@@ -157,7 +164,7 @@ async fn start_door(routes: &[&str], with_channels: bool, touch: Duration) -> (D
     tokio::spawn(async move {
         let _ = server::serve(l, cfg, std::future::pending()).await;
     });
-    (Door { addr, _keep: vec![dist, dbdir] }, seen)
+    (Door { addr, db: dbpath, _keep: vec![dist, dbdir] }, seen)
 }
 
 struct Reply {
@@ -267,23 +274,32 @@ async fn an_empty_library_is_an_empty_list() {
 }
 
 #[tokio::test]
-async fn the_backend_is_told_now_and_then_that_the_session_is_in_use() {
+async fn a_session_in_use_here_slides_its_expiry_now_and_then() {
     let (door, seen) = start_door(&["photos_channels"], true, Duration::from_millis(400)).await;
+    let c = Connection::open(&door.db).unwrap();
+    let soon = || far() - 86_000.0; // 400 s from now
+    let set = |v: f64| c.execute("UPDATE web_sessions SET expires=?1", [v]).unwrap();
+    let expires = || -> f64 { c.query_row("SELECT expires FROM web_sessions", [], |r| r.get(0)).unwrap() };
+    let month = 29.0 * 24.0 * 3600.0;
+    set(soon());
     for _ in 0..4 {
         assert_eq!(get(door.addr, "/api/photos/channels", AUTH).await.status, 200);
     }
     tokio::time::sleep(Duration::from_millis(150)).await;
-    assert_eq!(seen.pings.load(Ordering::SeqCst), 1, "four requests inside the interval need one report");
-    assert_eq!(seen.ping_cookies.lock().unwrap()[0], "session=tok", "the report carries the session cookie");
-    assert_eq!(seen.ping_peers.lock().unwrap()[0], "127.0.0.1", "and the signed client address");
+    assert!(expires() > soon() + month, "slid to 30 days from now by the front door itself");
+    set(soon());
+    assert_eq!(get(door.addr, "/api/photos/channels", AUTH).await.status, 200);
+    tokio::time::sleep(Duration::from_millis(100)).await;
+    assert!(expires() < soon() + 10.0, "inside the interval nothing more is written");
     tokio::time::sleep(Duration::from_millis(450)).await;
     assert_eq!(get(door.addr, "/api/photos/channels", AUTH).await.status, 200);
     tokio::time::sleep(Duration::from_millis(150)).await;
-    assert_eq!(seen.pings.load(Ordering::SeqCst), 2, "after the interval it reports again");
-    // a refused session is not reported
+    assert!(expires() > soon() + month, "after the interval it is written again");
+    // a refused session writes nothing, and the backend is never asked
     get(door.addr, "/api/photos/channels", "Cookie: session=nope\r\n").await;
     tokio::time::sleep(Duration::from_millis(100)).await;
-    assert_eq!(seen.pings.load(Ordering::SeqCst), 2);
+    assert_eq!(c.query_row("SELECT COUNT(*) FROM web_sessions", [], |r| r.get::<_, i64>(0)).unwrap(), 1);
+    assert_eq!(seen.pings.load(Ordering::SeqCst), 0, "Python is no longer pinged to keep it alive");
 }
 
 #[tokio::test]
@@ -340,4 +356,677 @@ fn an_unknown_route_name_is_refused_at_start() {
     });
     let e = native::Native::new(&["nonsense".to_string()], None, proxy, Duration::from_secs(1)).err().unwrap();
     assert!(e.contains("unknown native route") && e.contains("photos_channels"), "{e}");
+}
+
+/// One channel of each rating, a video and a photo in each, a performer and a studio of each, and the mode stored the way Python stores it.
+fn add_both_modes(db: &std::path::Path, mode: &str) {
+    let c = Connection::open(db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    for t in ["settings", "media", "performers", "studios", "video_performers", "video_studios"] {
+        create_table(&c, &snapshot, t);
+    }
+    c.execute("INSERT INTO settings(key,value) VALUES ('content_mode', ?1)", [format!("\"{mode}\"")]).unwrap();
+    for (ch, rating) in [("-501", "sfw"), ("-502", "nsfw")] {
+        c.execute("INSERT INTO channels(telegram_id,title,content_rating) VALUES (?1,?1,?2)", (ch, rating)).unwrap();
+        c.execute("INSERT INTO media(source_channel,source_message_id) VALUES (?1,7)", [ch]).unwrap();
+        c.execute("INSERT INTO photo_library_items(channel_id,message_id) VALUES (?1,8)", [ch]).unwrap();
+    }
+    for (id, rating) in [(11, "sfw"), (12, "nsfw")] {
+        c.execute("INSERT INTO performers(id,name,content_rating) VALUES (?1,'p',?2)", (id, rating)).unwrap();
+        c.execute("INSERT INTO studios(id,name,content_rating) VALUES (?1,'s',?2)", (id, rating)).unwrap();
+    }
+}
+
+async fn send(addr: SocketAddr, head: &str) -> Reply {
+    let mut s = TcpStream::connect(addr).await.unwrap();
+    s.write_all(format!("{head}Host: archive.test\r\nConnection: close\r\nContent-Length: 0\r\n\r\n").as_bytes()).await.unwrap();
+    let mut raw = Vec::new();
+    s.read_to_end(&mut raw).await.unwrap();
+    let split = raw.windows(4).position(|w| w == b"\r\n\r\n").unwrap();
+    let head = String::from_utf8_lossy(&raw[..split]).to_string();
+    let mut lines = head.lines();
+    let status = lines.next().unwrap().split(' ').nth(1).unwrap().parse().unwrap();
+    let headers = lines.filter_map(|l| l.split_once(": ")).map(|(k, v)| (k.to_ascii_lowercase(), v.to_string())).collect();
+    Reply { status, headers, body: raw[split + 4..].to_vec() }
+}
+
+#[tokio::test]
+async fn an_item_of_the_other_mode_is_not_found_whatever_the_address() {
+    let (door, _) = start_door(&["photos_channels"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    let other = [
+        "/stream/-502/7",
+        "/hls/-502/7.m3u8",
+        "/api/thumb/-502/7",
+        "/api/play/progress-x/-502/7",
+        "/api/photos/-502/8/preview",
+        "/api/channels/-502",
+        "/api/channels/%2D502/videos",
+        "/api/performers/12",
+        "/api/studios/12",
+    ];
+    for path in other {
+        let r = get(door.addr, path, AUTH).await;
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (404, "rust"), "{path}");
+        assert_eq!(String::from_utf8(r.body).unwrap(), r#"{"detail":"Not found"}"#, "{path}");
+        assert_eq!(r.headers["x-content-type-options"], "nosniff");
+    }
+    // the same addresses for this mode's items, items that do not exist, and other paths are Python's to answer
+    for path in
+        ["/stream/-501/7", "/api/photos/-501/8/preview", "/api/channels/-501", "/api/performers/11", "/api/studios/11", "/stream/-502/99", "/api/performers/99", "/api/library"]
+    {
+        let r = get(door.addr, path, AUTH).await;
+        assert_eq!(r.headers["x-served-by"], "python", "{path}");
+    }
+    // switching the mode switches which side is hidden, with no restart
+    Connection::open(&door.db).unwrap().execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    assert_eq!(get(door.addr, "/stream/-502/7", AUTH).await.headers["x-served-by"], "python");
+    assert_eq!(get(door.addr, "/stream/-501/7", AUTH).await.status, 404);
+}
+
+#[tokio::test]
+async fn python_answers_first_where_its_own_checks_come_before_the_content_check() {
+    let (door, _) = start_door(&["photos_channels"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    // a cross-site write gets Python's 403, not this 404; a websocket upgrade is passed straight through
+    let r = send(door.addr, "POST /api/channels/-502 HTTP/1.1\r\nOrigin: https://evil.test\r\n").await;
+    assert_eq!(r.headers["x-served-by"], "python");
+    let r = send(door.addr, "GET /stream/-502/7 HTTP/1.1\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n").await;
+    assert_ne!(r.headers.get("x-served-by").map(String::as_str), Some("rust"));
+    // a same-site write to a hidden item is the 404
+    let r = send(door.addr, "POST /api/channels/-502 HTTP/1.1\r\nOrigin: http://archive.test\r\n").await;
+    assert_eq!((r.status, r.headers["x-served-by"].as_str()), (404, "rust"));
+}
+
+#[tokio::test]
+async fn the_missing_gender_count_covers_both_modes_like_python() {
+    let (door, _) = start_door(&["performer_gender_missing"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    let c = Connection::open(&door.db).unwrap();
+    for (id, name, gender) in [(21, "A", Some("")), (22, "B", None), (23, " unknown PERFORMER ", Some("")), (24, "C", Some("female"))] {
+        c.execute("INSERT INTO performers(id,name,gender,content_rating) VALUES (?1,?2,?3,'sfw')", (id, name, gender)).unwrap();
+    }
+    // performers 11 (sfw) and 12 (nsfw) from add_both_modes have no gender either: Python counts the whole table
+    let r = get(door.addr, "/api/performer-gender/missing", AUTH).await;
+    assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+    assert_eq!(String::from_utf8(r.body).unwrap(), r#"{"ok":true,"count":4}"#);
+    assert_eq!(get(door.addr, "/api/performer-gender/missing", "").await.status, 401);
+}
+
+#[tokio::test]
+async fn the_library_health_report_lists_only_this_modes_previews() {
+    let (door, _) = start_door(&["library_health"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    let files = tempfile::tempdir().unwrap();
+    let sheet = files.path().join("sheet.jpg");
+    std::fs::write(&sheet, vec![0u8; 5000]).unwrap();
+    let frames = files.path().join("frames");
+    std::fs::create_dir(&frames).unwrap();
+    for i in 0..36 {
+        std::fs::write(frames.join(format!("frame_{i}.jpg")), b"x").unwrap();
+    }
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    for t in ["thumbnail_cache", "timeline_preview_cache", "performer_image_cache", "studio_image_cache", "jobs"] {
+        create_table(&c, &snapshot, t);
+    }
+    c.execute("INSERT INTO media(source_channel,source_message_id,status) VALUES ('-501',9,'SOURCE_DELETED')", []).unwrap();
+    c.execute(
+        "INSERT INTO thumbnail_cache(source_channel,video_message_id,data,source,mime,updated_at) VALUES ('-501',7,x'ff','playback-snapshot','image/jpeg','x')",
+        [],
+    )
+    .unwrap();
+    c.execute(
+        "INSERT INTO thumbnail_cache(source_channel,video_message_id,data,source,mime,updated_at) VALUES ('-502',7,x'','playback-snapshot','image/jpeg','x')",
+        [],
+    )
+    .unwrap();
+    let nowhere = files.path().join("nowhere.jpg");
+    let (s, f, n) = (sheet.to_str().unwrap(), frames.to_str().unwrap(), nowhere.to_str().unwrap());
+    for (ch, msg, path, frames_path, count, at) in
+        [("-501", 1, s, f, 36, "3"), ("-501", 2, s, "", 0, "2"), ("-501", 3, n, f, 4, "1"), ("-502", 4, "", "", 0, "4"), ("-999", 5, "", "", 0, "5")]
+    {
+        c.execute(
+            "INSERT INTO timeline_preview_cache(source_channel,video_message_id,path,frames_path,frame_count,status,updated_at) VALUES (?1,?2,?3,?4,?5,'READY',?6)",
+            (ch, msg, path, frames_path, count, at),
+        )
+        .unwrap();
+    }
+    c.execute(
+        "INSERT INTO performer_image_cache(performer_id,url,data,updated_at) VALUES (1,'http://x',NULL,'x'),(2,'',NULL,'x'),(3,'http://y',x'01','x')",
+        [],
+    )
+    .unwrap();
+    c.execute("INSERT INTO studio_image_cache(studio_id,url,data,updated_at) VALUES (1,'http://x',x'','x')", []).unwrap();
+
+    let read = |r: Reply| -> serde_json::Value {
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+        let mut v: serde_json::Value = serde_json::from_slice(&r.body).unwrap();
+        let at = v.as_object_mut().unwrap().shift_remove("checked_at").unwrap();
+        assert!(at.as_str().unwrap().ends_with("+00:00") && at.as_str().unwrap().len() == 25, "{at}");
+        v
+    };
+    let v = read(get(door.addr, "/api/operations/library-health?limit=100&stale_job_hours=24", AUTH).await);
+    let expected = serde_json::json!({
+        "schema": 1,
+        "summary": {"active_media": 2, "missing_snapshot_cache": 1, "empty_snapshot_blobs": 1, "ready_preview_rows_checked": 3, "missing_preview_files": 2,
+                    "artwork_cache_missing_bytes": {"performer_image_cache": 1, "studio_image_cache": 1}, "stale_jobs": 0, "finding_count": 5},
+        "findings": [
+            {"code": "SNAPSHOT_CACHE_MISSING", "severity": "warning", "count": 1, "message": "Active media items missing an Archive X representative snapshot."},
+            {"code": "SNAPSHOT_CACHE_EMPTY", "severity": "error", "count": 1, "message": "Snapshot cache rows exist but contain no image bytes."},
+            {"code": "PREVIEW_FILES_MISSING", "severity": "warning", "count": 2, "message": "Ready preview manifest entries have missing or incomplete local files."},
+            {"code": "ARTWORK_CACHE_BYTES_MISSING", "severity": "warning", "count": 1, "table": "performer_image_cache", "message": "Artwork cache has a URL but no cached bytes; local artwork recovery may be possible."},
+            {"code": "ARTWORK_CACHE_BYTES_MISSING", "severity": "warning", "count": 1, "table": "studio_image_cache", "message": "Artwork cache has a URL but no cached bytes; local artwork recovery may be possible."},
+        ],
+        "details": {"missing_preview_files": [
+            {"channel_id": "-501", "message_id": 2, "sheet_missing": false, "frames_missing_or_incomplete": true, "frame_count_recorded": 0},
+            {"channel_id": "-501", "message_id": 3, "sheet_missing": true, "frames_missing_or_incomplete": false, "frame_count_recorded": 4},
+        ], "stale_jobs": []},
+        "repair_policy": "Only local artwork cache recovery is automatic; no Telegram message/channel is modified.",
+    });
+    assert_eq!(v, expected);
+    assert_eq!(serde_json::to_string(&v).unwrap(), serde_json::to_string(&expected).unwrap(), "keys in Python's order");
+    let one = read(get(door.addr, "/api/operations/library-health?limit=1", AUTH).await);
+    assert_eq!(one["details"]["missing_preview_files"].as_array().unwrap().len(), 1);
+    assert_eq!(one["summary"]["ready_preview_rows_checked"], 3, "limit*5 rows are read");
+
+    // in NSFW the other channel's row and the unknown channel's are listed instead
+    c.execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    let v = read(get(door.addr, "/api/operations/library-health", AUTH).await);
+    let listed: Vec<(String, i64)> = v["details"]["missing_preview_files"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|p| (p["channel_id"].as_str().unwrap().to_string(), p["message_id"].as_i64().unwrap()))
+        .collect();
+    assert_eq!(listed, vec![("-999".to_string(), 5), ("-502".to_string(), 4)]);
+
+    // what only Python can answer: other spellings of a number, a relative stored path, a stale job (its mode is job_mode.py's reading)
+    for q in ["limit=abc", "limit=%2B5", "limit=1&limit=2"] {
+        assert_eq!(get(door.addr, &format!("/api/operations/library-health?{q}"), AUTH).await.headers["x-served-by"], "python", "{q}");
+    }
+    c.execute(
+        "INSERT INTO timeline_preview_cache(source_channel,video_message_id,path,status,updated_at) VALUES ('-502',6,'relative/sheet.jpg','READY','9')",
+        [],
+    )
+    .unwrap();
+    assert_eq!(get(door.addr, "/api/operations/library-health", AUTH).await.headers["x-served-by"], "python");
+    c.execute("DELETE FROM timeline_preview_cache WHERE video_message_id=6", []).unwrap();
+    c.execute("INSERT INTO jobs(id,job_type,status,created_at,updated_at) VALUES ('j','X','PAUSED','2020-01-01','2020-01-01')", []).unwrap();
+    assert_eq!(get(door.addr, "/api/operations/library-health", AUTH).await.headers["x-served-by"], "python");
+    c.execute("UPDATE jobs SET updated_at=datetime('now')", []).unwrap();
+    assert_eq!(get(door.addr, "/api/operations/library-health", AUTH).await.headers["x-served-by"], "rust", "a job updated recently is not stale");
+}
+
+#[tokio::test]
+async fn the_people_page_reads_see_only_this_modes_performers_and_photos() {
+    let (door, _) = start_door(&["face_performer_search", "faces_of_photo"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    for t in ["photo_face_detections", "photo_face_groups"] {
+        create_table(&c, &snapshot, t);
+    }
+    for (id, name, aliases, rating) in [
+        (31, "Ava Stone", None, "sfw"),
+        (32, "Avalon", Some("Stone Cold"), "sfw"),
+        (33, "Zed Stone-Ava", None, "sfw"),
+        (34, "Ava Stoner", None, "nsfw"),
+        (35, "ava 50%", None, "sfw"),
+        (36, "Stone Age", None, "sfw"),
+    ] {
+        c.execute("INSERT INTO performers(id,name,aliases,content_rating) VALUES (?1,?2,?3,?4)", (id, name, aliases, rating)).unwrap();
+    }
+    let body = |r: Reply| {
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+        String::from_utf8(r.body).unwrap()
+    };
+    // every word somewhere in the name or the aliases, in any order (none starts with the whole query, so by name); the NSFW one hidden in SFW
+    assert_eq!(
+        body(get(door.addr, "/api/photos/faces/performers?q=stone%20ava", AUTH).await),
+        r#"{"ok":true,"items":[{"id":31,"name":"Ava Stone","image_url":"/api/performers/31/image"},{"id":32,"name":"Avalon","image_url":"/api/performers/32/image"},{"id":33,"name":"Zed Stone-Ava","image_url":"/api/performers/33/image"}]}"#
+    );
+    assert_eq!(
+        body(get(door.addr, "/api/photos/faces/performers?q=ava%20st&limit=1", AUTH).await),
+        r#"{"ok":true,"items":[{"id":31,"name":"Ava Stone","image_url":"/api/performers/31/image"}]}"#
+    );
+    assert_eq!(body(get(door.addr, "/api/photos/faces/performers?q=a", AUTH).await), r#"{"ok":true,"items":[]}"#);
+    let ids = |b: String| -> Vec<i64> { serde_json::from_str::<serde_json::Value>(&b).unwrap()["items"].as_array().unwrap().iter().map(|i| i["id"].as_i64().unwrap()).collect() };
+    assert_eq!(
+        ids(body(get(door.addr, "/api/photos/faces/performers?q=STONE", AUTH).await)),
+        vec![36, 31, 32, 33],
+        "names starting with the query first, then by name"
+    );
+    assert_eq!(
+        body(get(door.addr, "/api/photos/faces/performers?q=50%25", AUTH).await),
+        r#"{"ok":true,"items":[{"id":35,"name":"ava 50%","image_url":"/api/performers/35/image"}]}"#
+    );
+    c.execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    assert!(body(get(door.addr, "/api/photos/faces/performers?q=stoner", AUTH).await).contains(r#""id":34"#));
+    c.execute("UPDATE settings SET value='\"sfw\"' WHERE key='content_mode'", []).unwrap();
+    assert_eq!(body(get(door.addr, "/api/photos/faces/performers?q=stoner", AUTH).await), r#"{"ok":true,"items":[]}"#);
+
+    // faces of one photo: an SFW photo with a named and an unnamed face, an NSFW photo whose faces stay hidden in SFW
+    c.execute("INSERT INTO photo_library_items(id,channel_id,message_id) VALUES (501,'-501',20),(502,'-502',20)", []).unwrap();
+    c.execute("INSERT INTO photo_face_groups(id,performer_id) VALUES (1,31),(2,NULL),(3,34)", []).unwrap();
+    c.execute("INSERT INTO photo_face_detections(id,photo_id,group_id) VALUES (72,501,2),(71,501,1),(73,501,NULL),(81,502,3)", []).unwrap();
+    assert_eq!(
+        body(get(door.addr, "/api/photos/faces/of-photo?channel_id=-501&message_id=20", AUTH).await),
+        concat!(
+            r#"{"ok":true,"faces":[{"detection_id":71,"crop_url":"/api/photos/faces/crops/71","group_id":1,"performer_id":31,"performer_name":"Ava Stone"},"#,
+            r#"{"detection_id":72,"crop_url":"/api/photos/faces/crops/72","group_id":2,"performer_id":null,"performer_name":""},"#,
+            r#"{"detection_id":73,"crop_url":"/api/photos/faces/crops/73","group_id":null,"performer_id":null,"performer_name":""}]}"#
+        )
+    );
+    // the NSFW photo's address is "Not found" in SFW (the content guard); the same photo in NSFW lists its face
+    assert_eq!(get(door.addr, "/api/photos/faces/of-photo?channel_id=-502&message_id=20", AUTH).await.status, 200, "the guard reads paths, not queries");
+    assert_eq!(body(get(door.addr, "/api/photos/faces/of-photo?channel_id=-502&message_id=20", AUTH).await), r#"{"ok":true,"faces":[]}"#);
+    c.execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    assert!(body(get(door.addr, "/api/photos/faces/of-photo?channel_id=-502&message_id=20", AUTH).await).contains(r#""performer_name":"Ava Stoner""#));
+    let r = get(door.addr, "/api/photos/faces/of-photo?channel_id=-501", AUTH).await;
+    assert_eq!((r.status, r.headers["x-served-by"].as_str()), (400, "rust"));
+    assert_eq!(String::from_utf8(r.body).unwrap(), r#"{"detail":"A photo (channel_id and message_id) is required"}"#);
+
+    // what only Python can answer
+    for path in [
+        "/api/photos/faces/performers?q=ab&limit=%2B3",
+        "/api/photos/faces/performers?q=,,,",
+        "/api/photos/faces/performers?q=ab&q=cd",
+        "/api/photos/faces/of-photo?channel_id=-501&message_id=",
+        "/api/photos/faces/of-photo?channel_id=-501&message_id=2.0",
+    ] {
+        assert_eq!(get(door.addr, path, AUTH).await.headers["x-served-by"], "python", "{path}");
+    }
+    assert_eq!(get(door.addr, "/api/photos/faces/performers?q=ava", "").await.status, 401);
+}
+
+#[tokio::test]
+async fn career_counts_come_from_the_saved_provider_data_and_python_asks_theporndb() {
+    let (door, seen) = start_door(&["performer_career_counts", "studio_career_counts"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    create_table(&c, &snapshot, "entity_metadata");
+    c.execute(
+        "INSERT INTO performers(id,name,provider_ids,content_rating) VALUES (21,'Ava',NULL,'sfw'),(22,' unknown Performer ',NULL,'sfw'),(23,'Linked','{\"tpdb\":\"abc\"}','sfw')",
+        [],
+    )
+    .unwrap();
+    c.execute("INSERT INTO studios(id,name,content_rating) VALUES (21,'Films','sfw')", []).unwrap();
+    let meta = |kind: &str, id: i64, provider: &str, pid: &str, normalized: &str| {
+        c.execute(
+            "INSERT INTO entity_metadata(entity_type,entity_id,provider,provider_id,normalized,fetched_at,updated_at) VALUES (?1,?2,?3,?4,?5,'','')",
+            (kind, id, provider, pid, normalized),
+        )
+        .unwrap();
+    };
+    meta("performer", 21, "stashdb", "s1", r#"{"details":{"scene_count":"1,204"}}"#);
+    meta("performer", 21, "tpdb", "", r#"{"scenes_count":88.0}"#);
+    meta("performer", 22, "stashdb", "s2", r#"{"scene_count":5}"#);
+    meta("performer", 23, "theporndb", "", "{}");
+    meta("performer", 12, "stashdb", "s3", r#"{"scene_count":5}"#);
+    meta("studio", 21, "stashdb", "s4", r#"{"scene_count":5}"#);
+    meta("studio", 21, "ThePornDB", "site-9", r#"{"details":{}}"#);
+    let body = |r: Reply| {
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+        String::from_utf8(r.body).unwrap()
+    };
+    assert_eq!(
+        body(get(door.addr, "/api/performers/21/career-counts", AUTH).await),
+        r#"{"entity_type":"performer","career_counts":[{"provider":"StashDB","count":1204},{"provider":"ThePornDB","count":88}]}"#
+    );
+    assert_eq!(body(get(door.addr, "/api/performers/22/career-counts", AUTH).await), r#"{"entity_type":"performer","career_counts":[]}"#);
+    // no token: Python would not ask ThePornDB either; StashDB's count is for performers only
+    assert_eq!(body(get(door.addr, "/api/performers/23/career-counts", AUTH).await), r#"{"entity_type":"performer","career_counts":[]}"#);
+    assert_eq!(body(get(door.addr, "/api/studios/21/career-counts", AUTH).await), r#"{"entity_type":"studio","career_counts":[]}"#);
+    // with a token, the linked ones are Python's (it asks ThePornDB); one with a saved count is still answered here
+    *seen.tpdb.lock().unwrap() = "token".into();
+    for path in ["/api/performers/23/career-counts", "/api/studios/21/career-counts"] {
+        assert_eq!(get(door.addr, path, AUTH).await.headers["x-served-by"], "python", "{path}");
+    }
+    assert!(body(get(door.addr, "/api/performers/21/career-counts", AUTH).await).contains("ThePornDB"));
+    // not found, the other mode's, a bad id, odd spellings
+    let r = get(door.addr, "/api/performers/99/career-counts", AUTH).await;
+    assert_eq!((r.status, String::from_utf8(r.body).unwrap()), (404, r#"{"detail":"Performer not found"}"#.to_string()));
+    let r = get(door.addr, "/api/studios/99/career-counts", AUTH).await;
+    assert_eq!((r.status, String::from_utf8(r.body).unwrap()), (404, r#"{"detail":"Studio not found"}"#.to_string()));
+    assert_eq!(get(door.addr, "/api/performers/12/career-counts", AUTH).await.status, 404, "an NSFW performer in SFW");
+    let r = get(door.addr, "/api/performers/0/career-counts", AUTH).await;
+    assert_eq!((r.status, String::from_utf8(r.body).unwrap()), (400, r#"{"detail":"Invalid entity"}"#.to_string()));
+    assert_eq!(get(door.addr, "/api/performers/%2B21/career-counts", AUTH).await.headers["x-served-by"], "python");
+    c.execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    assert_eq!(
+        body(get(door.addr, "/api/performers/12/career-counts", AUTH).await),
+        r#"{"entity_type":"performer","career_counts":[{"provider":"StashDB","count":5}]}"#
+    );
+    assert_eq!(get(door.addr, "/api/performers/21/career-counts", AUTH).await.status, 404, "an SFW performer in NSFW");
+    assert_eq!(get(door.addr, "/api/performers/12/career-counts", "").await.status, 401);
+}
+
+#[tokio::test]
+async fn metadata_provenance_lists_only_this_modes_videos() {
+    let (door, _) = start_door(&["metadata_provenance"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    create_table(&c, &snapshot, "provider_field_sources");
+    // media 1 is on the SFW channel, media 2 on the NSFW one (add_both_modes; create_table makes no primary key, so the ids are given here)
+    c.execute("UPDATE media SET id=CASE source_channel WHEN '-501' THEN 1 ELSE 2 END", []).unwrap();
+    for (mid, field, provider, record, confidence) in
+        [(1, "title", "tpdb", "t-1", 1.0), (1, "date", "stashdb", "s-1", 0.75), (1, "date", "tpdb", "t-1", 0.5), (2, "title", "tpdb", "t-2", 1.0)]
+    {
+        c.execute(
+            "INSERT INTO provider_field_sources(media_id,field,provider,provider_record_id,value_hash,confidence,is_effective,updated_at) VALUES (?1,?2,?3,?4,'h',?5,1,'2026-01-01')",
+            (mid, field, provider, record, confidence),
+        )
+        .unwrap();
+    }
+    let body = |r: Reply| {
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+        String::from_utf8(r.body).unwrap()
+    };
+    assert_eq!(
+        body(get(door.addr, "/api/metadata/provenance/1", AUTH).await),
+        concat!(
+            r#"[{"media_id":1,"field":"date","provider":"stashdb","provider_record_id":"s-1","value_hash":"h","confidence":0.75,"is_effective":1,"updated_at":"2026-01-01"},"#,
+            r#"{"media_id":1,"field":"date","provider":"tpdb","provider_record_id":"t-1","value_hash":"h","confidence":0.5,"is_effective":1,"updated_at":"2026-01-01"},"#,
+            r#"{"media_id":1,"field":"title","provider":"tpdb","provider_record_id":"t-1","value_hash":"h","confidence":1.0,"is_effective":1,"updated_at":"2026-01-01"}]"#
+        )
+    );
+    assert_eq!(body(get(door.addr, "/api/metadata/provenance/2", AUTH).await), "[]", "the NSFW video's provider ids are not shown in SFW");
+    assert_eq!(body(get(door.addr, "/api/metadata/provenance/-5", AUTH).await), "[]");
+    c.execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    assert!(body(get(door.addr, "/api/metadata/provenance/2", AUTH).await).contains("t-2"));
+    assert_eq!(body(get(door.addr, "/api/metadata/provenance/1", AUTH).await), "[]");
+    // a float Python writes with an exponent, odd id spellings: Python's
+    c.execute("UPDATE provider_field_sources SET confidence=1e-05 WHERE media_id=2", []).unwrap();
+    for path in ["/api/metadata/provenance/2", "/api/metadata/provenance/%2B2", "/api/metadata/provenance/x"] {
+        assert_eq!(get(door.addr, path, AUTH).await.headers["x-served-by"], "python", "{path}");
+    }
+    assert_eq!(get(door.addr, "/api/metadata/provenance/1", "").await.status, 401);
+}
+
+#[tokio::test]
+async fn recommendations_share_a_name_and_stay_in_this_mode() {
+    use serde_json::json;
+    let (door, _) = start_door(&["media_recommendations"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    create_table(&c, &snapshot, "tags");
+    create_table(&c, &snapshot, "video_tags");
+    c.execute_batch("CREATE VIEW archive_x_published_media AS SELECT * FROM media;").unwrap();
+    // media 1 SFW and 2 NSFW (add_both_modes); 3, 4, 6 SFW and 5 NSFW
+    c.execute("UPDATE media SET id=CASE source_channel WHEN '-501' THEN 1 ELSE 2 END", []).unwrap();
+    for (id, ch, msg, title, filename, thumb, date) in [
+        (3, "-501", 30, "Third", "c.mp4", None, "2026-03-01"),
+        (4, "-501", 40, "", "d.mp4", Some(41), "2026-04-01"),
+        (5, "-502", 50, "Adult", "e.mp4", None, "2026-05-01"),
+        (6, "-501", 60, "", "", None, "2026-02-01"),
+        (7, "-501", 70, "Alone", "g.mp4", None, "2026-01-01"),
+    ] {
+        c.execute(
+            "INSERT INTO media(id,source_channel,source_message_id,title,filename,thumbnail_message_id,upload_date) VALUES (?1,?2,?3,?4,?5,?6,?7)",
+            (id, ch, msg, title, filename, thumb, date),
+        )
+        .unwrap();
+    }
+    c.execute("UPDATE performers SET name=CASE id WHEN 11 THEN 'Sunny' ELSE 'Night' END", []).unwrap();
+    c.execute("INSERT INTO studios(id,name,content_rating) VALUES (21,'Films, Inc','sfw')", []).unwrap();
+    c.execute("INSERT INTO tags(id,name,content_rating) VALUES (31,'Drama','sfw')", []).unwrap();
+    // 1 shares performer 11 with 3 and 5, studio 21 with 4, tag 31 with 6; 5 also has the NSFW performer 12, which 2 has too; 7 shares nothing
+    for (video, performer) in [(1, 11), (3, 11), (5, 11), (5, 12), (2, 12)] {
+        c.execute("INSERT INTO video_performers(video_id,performer_id) VALUES (?1,?2)", (video, performer)).unwrap();
+    }
+    for (video, studio) in [(1, 21), (4, 21)] {
+        c.execute("INSERT INTO video_studios(video_id,studio_id) VALUES (?1,?2)", (video, studio)).unwrap();
+    }
+    for (video, tag) in [(1, 31), (6, 31)] {
+        c.execute("INSERT INTO video_tags(video_id,tag_id) VALUES (?1,?2)", (video, tag)).unwrap();
+    }
+    let items = |r: Reply| -> Vec<serde_json::Value> {
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+        let v: serde_json::Value = serde_json::from_slice(&r.body).unwrap();
+        v["items"].as_array().unwrap().clone()
+    };
+    let got = items(get(door.addr, "/api/media/1/recommendations", AUTH).await);
+    // newest first; the NSFW video 5 is hidden in SFW; id is the message number and the names are lists
+    let brief: Vec<_> = got.iter().map(|d| (d["id"].clone(), d["name"].clone(), d["thumbnail_id"].clone(), d["studio"].clone())).collect();
+    assert_eq!(
+        brief,
+        vec![(json!(40), json!("d.mp4"), json!(41), json!("Films")), (json!(30), json!("Third"), json!(30), json!("")), (json!(60), json!("video 60"), json!(60), json!("")),]
+    );
+    assert_eq!(got[0]["studios"], json!(["Films", " Inc"]), "GROUP_CONCAT's text split on commas, as Python does");
+    assert_eq!((got[1]["performers"].clone(), got[2]["tags"].clone(), got[0]["_cid"].clone()), (json!(["Sunny"]), json!(["Drama"]), json!("-501")));
+    let keys: Vec<&str> = got[0].as_object().unwrap().keys().map(String::as_str).collect();
+    assert_eq!(keys[0], "id", "m.* first, with id overwritten in place");
+    assert_eq!(&keys[keys.len() - 7..], ["performers", "studios", "tags", "studio", "_cid", "name", "thumbnail_id"]);
+    // the NSFW video is "Media not found" in SFW; a video sharing nothing has none; a missing one is Python's 404
+    let r = get(door.addr, "/api/media/2/recommendations", AUTH).await;
+    assert_eq!((r.status, String::from_utf8(r.body).unwrap()), (404, r#"{"detail":"Media not found"}"#.to_string()));
+    assert_eq!(get(door.addr, "/api/media/999/recommendations", AUTH).await.status, 404);
+    assert_eq!(items(get(door.addr, "/api/media/7/recommendations", AUTH).await), Vec::<serde_json::Value>::new());
+    c.execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    assert_eq!(get(door.addr, "/api/media/3/recommendations", AUTH).await.status, 404, "an SFW video in NSFW");
+    let got = items(get(door.addr, "/api/media/2/recommendations", AUTH).await);
+    assert_eq!(got.iter().map(|d| d["id"].clone()).collect::<Vec<_>>(), vec![json!(50)], "in NSFW only the NSFW video shares performer 12");
+    assert_eq!(got[0]["performers"], json!(["Night"]), "5 has performers 11 and 12; the SFW one's name is hidden in NSFW");
+    // a message number that is not an integer, odd spellings: Python's
+    c.execute("UPDATE media SET source_message_id='m50' WHERE id=5", []).unwrap();
+    for path in ["/api/media/2/recommendations", "/api/media/%2B2/recommendations"] {
+        assert_eq!(get(door.addr, path, AUTH).await.headers["x-served-by"], "python", "{path}");
+    }
+    assert_eq!(get(door.addr, "/api/media/2/recommendations", "").await.status, 401);
+}
+
+#[tokio::test]
+async fn similar_performers_are_ranked_like_python_and_stay_in_this_mode() {
+    use serde_json::json;
+    let (door, _) = start_door(&["performer_similar"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    create_table(&c, &snapshot, "entity_metadata");
+    create_table(&c, &snapshot, "local_video_performers");
+    c.execute_batch("CREATE VIEW archive_x_library_media AS SELECT * FROM media;").unwrap();
+    // media 1 is SFW, 2 NSFW (add_both_modes; ids given here as create_table makes no primary key)
+    c.execute("UPDATE media SET id=CASE source_channel WHEN '-501' THEN 1 ELSE 2 END", []).unwrap();
+    for (id, name, gender, rating) in [
+        (21, "Ava", "Female", "sfw"),
+        (22, "Bea", "female", "sfw"),
+        (23, "Cid", "male", "sfw"),
+        (24, "Dee", "", "sfw"),
+        (25, "Eve", "female", "sfw"),
+        (26, "Fay", "nonbinary", "sfw"),
+        (31, "Nia", "female", "nsfw"),
+        (32, "Ola", "f", "nsfw"),
+    ] {
+        c.execute("INSERT INTO performers(id,name,gender,content_rating) VALUES (?1,?2,?3,?4)", (id, name, gender, rating)).unwrap();
+    }
+    // Eve has no video, so she is never a candidate; Dee comes in through a local link
+    for (video, performer) in [(1, 21), (1, 22), (1, 23), (2, 31), (2, 32)] {
+        c.execute("INSERT INTO video_performers(video_id,performer_id) VALUES (?1,?2)", (video, performer)).unwrap();
+    }
+    c.execute("INSERT INTO local_video_performers(video_id,performer_id) VALUES (1,24)", []).unwrap();
+    let meta = |id: i64, provider: &str, normalized: &str| {
+        c.execute(
+            "INSERT INTO entity_metadata(entity_type,entity_id,provider,provider_id,normalized,fetched_at,updated_at) VALUES ('performer',?1,?2,'x',?3,'','')",
+            (id, provider, normalized),
+        )
+        .unwrap();
+    };
+    meta(21, "stashdb", r#"{"details":{"gender":"Female","country":"Italy","age":"30","hair_color":"Blonde","ethnicity":"Caucasian"}}"#);
+    meta(22, "stashdb", r#"{"country":"Italy","hairColor":"blonde","ethnicity":"Caucasian","age":"31"}"#);
+    meta(24, "tpdb", r#"{"gender":"female","country":"France","hair_color":"Blonde Hair"}"#);
+    meta(25, "stashdb", r#"{"country":"Italy","age":"30"}"#);
+    meta(31, "stashdb", r#"{"country":"Italy","age":"30"}"#);
+    meta(32, "stashdb", r#"{"country":"Italy"}"#);
+    let answer = |r: Reply| -> serde_json::Value {
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+        serde_json::from_slice(&r.body).unwrap()
+    };
+    let got = answer(get(door.addr, "/api/performers/21/similar", AUTH).await);
+    assert_eq!((got["gender"].clone(), got["performer"]["name"].clone()), (json!("female"), json!("Ava")));
+    assert_eq!(got["algorithm"], "same-gender-country-age-ethnicity-hair-breast-cup-v2");
+    let items = got["items"].as_array().unwrap();
+    // performer_similarity.py on the same details: Bea 0.9821428571428572 (coverage 1.0), Dee 0.625 (coverage 0.5)
+    let brief: Vec<_> = items
+        .iter()
+        .map(|d| (d["id"].clone(), d["gender"].clone(), d["similarity_score"].clone(), d["metadata_coverage"].clone(), d["video_count"].clone()))
+        .collect();
+    assert_eq!(
+        brief,
+        vec![(json!(22), json!("female"), json!(0.982), json!(1.0), json!(1)), (json!(24), json!("female"), json!(0.625), json!(0.5), json!(1))]
+    );
+    assert_eq!(items[0]["matched_fields"], json!(["Gender", "Country", "Age", "Ethnicity", "Hair color"]));
+    assert_eq!(
+        (items[1]["matched_fields"].clone(), items[1]["compared_fields"].clone()),
+        (json!(["Gender", "Hair color"]), json!(["Gender", "Country", "Hair color"]))
+    );
+    assert_eq!((items[1]["matched_detail_count"].clone(), items[1]["compared_detail_count"].clone()), (json!(1), json!(2)));
+    let keys: Vec<&str> = items[0].as_object().unwrap().keys().map(String::as_str).collect();
+    assert_eq!(keys[0], "id");
+    assert_eq!(
+        &keys[keys.len() - 7..],
+        ["video_count", "similarity_score", "matched_detail_count", "compared_detail_count", "metadata_coverage", "matched_fields", "compared_fields"]
+    );
+    let limited = answer(get(door.addr, "/api/performers/21/similar?limit=1", AUTH).await);
+    assert_eq!(limited["items"].as_array().unwrap().len(), 1);
+    for q in ["limit=0", "limit=abc", "limit=-5"] {
+        assert_eq!(
+            answer(get(door.addr, &format!("/api/performers/21/similar?{q}"), AUTH).await)["items"].as_array().unwrap().len(),
+            if q == "limit=abc" { 2 } else { 1 },
+            "{q}"
+        );
+    }
+    // a male target has no female candidates; an unusable gender is Python's early answer
+    assert_eq!(answer(get(door.addr, "/api/performers/23/similar", AUTH).await)["items"], json!([]));
+    let r = answer(get(door.addr, "/api/performers/26/similar", AUTH).await);
+    assert_eq!((r["reason"].clone(), r["items"].clone(), r.get("gender").is_none()), (json!("gender_required"), json!([]), true));
+    // missing, the other mode's
+    let r = get(door.addr, "/api/performers/999/similar", AUTH).await;
+    assert_eq!((r.status, String::from_utf8(r.body).unwrap()), (404, r#"{"detail":"Performer not found"}"#.to_string()));
+    assert_eq!(get(door.addr, "/api/performers/31/similar", AUTH).await.status, 404, "an NSFW performer in SFW");
+    c.execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    let got = answer(get(door.addr, "/api/performers/31/similar", AUTH).await);
+    assert_eq!(
+        got["items"].as_array().unwrap().iter().map(|d| d["id"].clone()).collect::<Vec<_>>(),
+        vec![json!(32)],
+        "the SFW Ava and Bea are not candidates in NSFW"
+    );
+    assert_eq!(get(door.addr, "/api/performers/21/similar", AUTH).await.status, 404, "an SFW performer in NSFW");
+    // what Python reads its own way: an int() spelling, a non-ASCII name to fold, a float in the details, a provider row that is not JSON text
+    assert_eq!(get(door.addr, "/api/performers/31/similar?limit=1_0", AUTH).await.headers["x-served-by"], "python");
+    c.execute("UPDATE performers SET name='Ωla' WHERE id=32", []).unwrap();
+    assert_eq!(get(door.addr, "/api/performers/31/similar", AUTH).await.headers["x-served-by"], "python");
+    c.execute("UPDATE performers SET name='Ola' WHERE id=32", []).unwrap();
+    c.execute(r#"UPDATE entity_metadata SET normalized='{"country":"Italy","age":30.5}' WHERE entity_id=32"#, []).unwrap();
+    assert_eq!(get(door.addr, "/api/performers/31/similar", AUTH).await.headers["x-served-by"], "python");
+    c.execute("UPDATE entity_metadata SET normalized=X'7B7D' WHERE entity_id=32", []).unwrap();
+    assert_eq!(get(door.addr, "/api/performers/31/similar", AUTH).await.headers["x-served-by"], "python");
+    c.execute("UPDATE entity_metadata SET normalized='not json' WHERE entity_id=32", []).unwrap();
+    assert_eq!(get(door.addr, "/api/performers/31/similar", AUTH).await.headers["x-served-by"], "python", "text serde_json refuses");
+    // two rows of one provider for one performer come in no set order, so which wins is Python's to say
+    c.execute(r#"UPDATE entity_metadata SET normalized='{"country":"Italy"}' WHERE entity_id=32"#, []).unwrap();
+    assert_eq!(answer(get(door.addr, "/api/performers/31/similar", AUTH).await)["items"].as_array().unwrap().len(), 1);
+    meta(32, "StashDB ", r#"{"country":"Spain"}"#);
+    assert_eq!(get(door.addr, "/api/performers/31/similar", AUTH).await.headers["x-served-by"], "python", "a second StashDB row");
+    assert_eq!(get(door.addr, "/api/performers/31/similar", "").await.status, 401);
+}
+
+#[tokio::test]
+async fn the_duplicate_review_groups_saved_identities_of_this_mode_only() {
+    use serde_json::json;
+    let (door, _) = start_door(&["duplicates_all"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    for t in ["telegram_document_locations", "telegram_document_registry", "telegram_channel_registry_state"] {
+        create_table(&c, &snapshot, t);
+    }
+    let answer = |r: Reply| -> serde_json::Value {
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+        serde_json::from_slice(&r.body).unwrap()
+    };
+    // one video a mode, no shared identity yet
+    let got = answer(get(door.addr, "/api/channel-maintenance/duplicates/all", AUTH).await);
+    assert_eq!((got["indexed_video_count"].clone(), got["groups"].clone(), got["inventory_complete"].clone()), (json!(1), json!([]), json!(false)));
+    assert_eq!(
+        got["warning"],
+        "Only saved indexed videos are included. 1 of 1 indexed channel(s) do not have a recorded complete scan; newer or unindexed posts may be missing."
+    );
+    // SFW: 2 and 3 share an OSHASH and size, 4, 5 and 9 a document id (5's thumbnail from the registry); the NSFW 6 has the same OSHASH and
+    // size and the NSFW 7 the same document id; 8 is deleted
+    c.execute("DELETE FROM media", []).unwrap();
+    for (id, ch, msg, title, size, hash, status, thumb) in [
+        (2, "-501", 20, "Two", 900, Some("abcdef0123456789"), "ACTIVE", Some(21)),
+        (3, "-501", 30, "", 900, Some(" ABCDEF0123456789 "), "ACTIVE", None),
+        (4, "-501", 40, "Four", 100, None, "ACTIVE", None),
+        (5, "-501", 50, "Five", 200, None, "ACTIVE", None),
+        (6, "-502", 60, "Six", 900, Some("abcdef0123456789"), "ACTIVE", None),
+        (7, "-502", 70, "Seven", 300, None, "ACTIVE", None),
+        (8, "-501", 80, "Gone", 900, Some("abcdef0123456789"), "source_deleted", None),
+        (9, "-501", 90, "Nine", 400, None, "ACTIVE", None),
+    ] {
+        c.execute(
+            "INSERT INTO media(id,source_channel,source_message_id,title,filename,size,oshash,status,thumbnail_message_id,duration,fps) VALUES (?1,?2,?3,?4,'f.mp4',?5,?6,?7,?8,61.5,0)",
+            (id, ch, msg, title, size, hash, status, thumb),
+        )
+        .unwrap();
+    }
+    c.execute("INSERT INTO telegram_document_registry(registry_key,document_id) VALUES ('k','D9')", []).unwrap();
+    for (ch, msg, thumb) in [("-501", 40, None), ("-501", 50, Some(55)), ("-502", 70, None), ("-501", 90, None)] {
+        c.execute("INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,thumbnail_message_id) VALUES (?1,?2,'k',?3)", (ch, msg, thumb))
+            .unwrap();
+    }
+    c.execute("INSERT INTO telegram_channel_registry_state(channel_id,last_scan_at,last_scan_status) VALUES (' -501','2026-01-02',' complete ')", [])
+        .unwrap();
+    let got = answer(get(door.addr, "/api/channel-maintenance/duplicates/all", AUTH).await);
+    assert_eq!(
+        (got["indexed_video_count"].clone(), got["complete_channel_count"].clone(), got["inventory_complete"].clone(), got["last_scan_at"].clone()),
+        (json!(5), json!(1), json!(true), json!("2026-01-02"))
+    );
+    assert_eq!(got["warning"], "This local review uses saved identities only; no Telegram messages were changed.");
+    assert_eq!((got["duplicate_group_count"].clone(), got["duplicate_video_count"].clone()), (json!(2), json!(5)));
+    let groups = got["groups"].as_array().unwrap();
+    assert_eq!(
+        groups.iter().map(|g| (g["group_id"].clone(), g["proof"].clone(), g["fingerprint"].clone())).collect::<Vec<_>>(),
+        vec![
+            (json!("-501:40|-501:50|-501:90"), json!(["Same Telegram document ID"]), json!("")),
+            (json!("-501:20|-501:30"), json!(["Matching OSHASH content fingerprint"]), json!("abcdef0123456789")),
+        ],
+        "the larger group first, then by its first video"
+    );
+    assert_eq!(
+        groups[1]["candidates"][1],
+        json!({"media_id":3,"channel_id":"-501","channel_title":"-501","message_id":30,"title":"f.mp4","filename":"f.mp4","size":900,"duration":61.5,
+               "width":0,"height":0,"bitrate":0,"fps":0.0,"codec":"","upload_date":"","thumbnail_message_id":null,"document_id":null,"oshash":"abcdef0123456789"})
+    );
+    assert_eq!((groups[0]["candidates"][1]["thumbnail_message_id"].clone(), groups[0]["candidates"][1]["document_id"].clone()), (json!(55), json!("D9")));
+    let keys: Vec<&str> = got.as_object().unwrap().keys().map(String::as_str).collect();
+    assert_eq!(keys[..3], ["ok", "scope", "channel_title"]);
+    // NSFW: 6 and 7 have no partner of their own mode
+    c.execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    let got = answer(get(door.addr, "/api/channel-maintenance/duplicates/all", AUTH).await);
+    assert_eq!((got["indexed_video_count"].clone(), got["groups"].clone()), (json!(2), json!([])), "the SFW partners stay hidden in NSFW");
+    c.execute("UPDATE settings SET value='\"sfw\"' WHERE key='content_mode'", []).unwrap();
+    // what Python reads its own way: a group with two OSHASHes (its pick follows the string hash), a size int() refuses, a float written with
+    // an exponent, two scan rows for one channel
+    let addr = door.addr;
+    let python = |why: &'static str| async move {
+        assert_eq!(get(addr, "/api/channel-maintenance/duplicates/all", AUTH).await.headers["x-served-by"], "python", "{why}");
+    };
+    c.execute("UPDATE media SET oshash='1111111111111111', size=200 WHERE id=4", []).unwrap();
+    c.execute("UPDATE media SET oshash='2222222222222222', size=200 WHERE id=5", []).unwrap();
+    python("two OSHASHes in one group").await;
+    c.execute("UPDATE media SET oshash=NULL WHERE id IN (4,5)", []).unwrap();
+    c.execute("UPDATE media SET size='9 MB' WHERE id=2", []).unwrap();
+    python("a size int() refuses").await;
+    c.execute("UPDATE media SET size=900, duration=1e-05 WHERE id=2", []).unwrap();
+    python("an exponent float").await;
+    c.execute("UPDATE media SET duration=61.5 WHERE id=2", []).unwrap();
+    c.execute("INSERT INTO telegram_channel_registry_state(channel_id,last_scan_at,last_scan_status) VALUES ('-501','2026-01-03','OK')", [])
+        .unwrap();
+    python("two scan rows for one channel").await;
+    assert_eq!(get(door.addr, "/api/channel-maintenance/duplicates/all", "").await.status, 401);
 }

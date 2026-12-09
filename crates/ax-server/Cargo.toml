@@ -21,6 +21,7 @@ tracing = "0.1"
 ax-core = { path = "../ax-core" }
 md5 = "0.7"
 sha2 = "0.10"
+pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
 ax-db = { path = "../ax-db" }
 ax-names = { path = "../ax-names" }
 ax-faces = { path = "../ax-faces" }

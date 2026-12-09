@@ -155,17 +155,6 @@ impl Proxy {
         sender.map(|s| (s, false)).map_err(|e| error_response(StatusCode::BAD_GATEWAY, &format!("The Archive X backend failed: {e}")))
     }
 
-    /// One cheap authenticated call to the backend with the client's session cookie, so the backend sees the session as in
-    /// use (see native.rs). The answer is read and thrown away.
-    pub async fn touch(self: &Arc<Self>, cookie: &str, peer: SocketAddr) -> Result<(), String> {
-        let (status, _) = self.call(hyper::Method::GET, "/api/app/ping", Some(cookie), Some(peer.ip().to_string()), false).await?;
-        if status.is_success() {
-            Ok(())
-        } else {
-            Err(format!("the backend answered {status}"))
-        }
-    }
-
     /// Is this cookie a signed-in session? Asks the backend (which also counts it as use), so routes that need no database of their own
     /// still honour exactly the backend's login rules.
     pub async fn signed_in(self: &Arc<Self>, cookie: &str, peer: SocketAddr) -> Result<bool, String> {
@@ -178,6 +167,18 @@ impl Proxy {
     }
 
     /// What only the front door may ask the backend for (`/internal/...`): proved by the secret they share, from this PC.
+    /// One line in the backend's event log (`/internal/log`): the backend owns the log.
+    pub async fn internal_log(self: &Arc<Self>, message: &str, level: &str) -> Result<(), String> {
+        let enc = |s: &str| percent_encoding::utf8_percent_encode(s, percent_encoding::NON_ALPHANUMERIC).to_string();
+        let path = format!("/internal/log?level={}&message={}", enc(level), enc(message));
+        let (status, _) = self.call(hyper::Method::POST, &path, None, Some("127.0.0.1".into()), true).await?;
+        if status.is_success() {
+            Ok(())
+        } else {
+            Err(format!("the backend answered {status}"))
+        }
+    }
+
     pub async fn internal_json(self: &Arc<Self>, path: &str) -> Result<serde_json::Value, String> {
         let (status, body) = self.call(hyper::Method::GET, path, None, Some("127.0.0.1".into()), true).await?;
         if !status.is_success() {

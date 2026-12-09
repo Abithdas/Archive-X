@@ -98,6 +98,10 @@ def test_a_folder_with_no_provider_key_still_shows_its_videos_under_unknown_perf
     if not shutil.which("ffmpeg"):
         pytest.skip("ffmpeg is not installed")
     db = Database(tmp_path / "k.db")
+    # Provider keys live in the data folder every test of this process shares (not in the test's database): one saved by an earlier test
+    # (test_local_folders saves a StashDB key) would make this folder's scan ask StashDB. This test is about having none.
+    for key in ("stashdb_api_key", "tpdb_api_token", "tpdb_token"):
+        db.set_setting(key, "")
     c, H = _client(db)
     assert c.post("/api/content-mode", json={"mode": "nsfw", "new_pin": "2468"}, headers=H).status_code == 200
     folder = tmp_path / "Real"

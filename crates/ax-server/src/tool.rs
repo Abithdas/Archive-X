@@ -50,6 +50,7 @@ pub fn run(name: &str, request: &Value) -> Value {
     match name {
         "backup" => backup(request),
         "layout" => layout(request),
+        "sessions" => sessions(request),
         other => failure(&format!("unknown tool: {other}"), "internal"),
     }
 }
@@ -118,6 +119,24 @@ fn backup(r: &Value) -> Value {
         Ok(_) if vault_failed.get() => failure("the protected-storage key could not be used", "vault"),
         Ok(v) => json!({"ok": true, "result": v}),
         Err(e) => failure(&e.0, if vault_failed.get() { "vault" } else { "value" }),
+    }
+}
+
+/// `sessions`: one write to the login sessions table, for Python's `SessionStore` while the front door runs (the table then has one
+/// writer: Rust). The request is `{"db": <path>, "op": "insert" | "slide" | "delete" | "delete_all" | "prune", ...}` with the fields of
+/// `ax_db::sessions::Change`; only token hashes travel, never a token. The result is the number of rows changed.
+fn sessions(r: &Value) -> Value {
+    let change: ax_db::sessions::Change = match serde_json::from_value(r.clone()) {
+        Ok(c) => c,
+        Err(e) => return failure(&format!("not a sessions change: {e}"), "internal"),
+    };
+    let db = path(r, "db");
+    if db.as_os_str().is_empty() {
+        return failure("sessions needs the database path", "internal");
+    }
+    match change.apply_to(&db) {
+        Ok(n) => json!({"ok": true, "result": n}),
+        Err(e) => failure(&e.to_string(), "internal"),
     }
 }
 

@@ -183,7 +183,8 @@ def register_system_routes(
         except ValueError:
             raise HTTPException(400, "stale_job_hours must be an integer")
         from ..core.library_health import diagnose
-        return await asyncio.to_thread(diagnose, db, limit=limit, stale_job_hours=stale_hours)
+        from ..core import content_mode as _cm_health
+        return await asyncio.to_thread(diagnose, db, limit=limit, stale_job_hours=stale_hours, mode=_cm_health.get_mode(db))
 
     @router.get("/api/operations/library-summary")
     async def library_catalogue_summary(request: Request):
@@ -463,18 +464,6 @@ def register_system_routes(
 
     # Read by the Rust front door (never by a browser; the front door refuses /internal/ from clients): the provider keys it needs to keep the
     # local performer name list fresh, and where the data lives. Needs the secret shared at launch and a loopback caller.
-    @router.get("/internal/content-mode")
-    async def internal_content_mode(request: Request):
-        """The front door asks which mode is on before it answers from its own stored lists (same shared secret and loopback rule as the provider keys)."""
-        import hmac
-        from ..core import content_mode as _cm
-        expected = os.getenv("ARCHIVE_X_PROXY_KEY", "").strip().encode()
-        presented = request.headers.get("x-archive-x-internal", "").encode()
-        host = request.client.host if request.client else ""
-        if not expected or not presented or not hmac.compare_digest(presented, expected) or host not in ("127.0.0.1", "::1"):
-            raise HTTPException(404, "Not Found")
-        return JSONResponse({"mode": _cm.get_mode(db)}, headers={"Cache-Control": "no-store"})
-
     @router.get("/internal/provider-keys")
     async def internal_provider_keys(request: Request):
         import hmac
@@ -483,6 +472,7 @@ def register_system_routes(
         host = request.client.host if request.client else ""
         if not expected or not presented or not hmac.compare_digest(presented, expected) or host not in ("127.0.0.1", "::1"):
             raise HTTPException(404, "Not Found")
+        from ..core import desktop_mode as _desktop
         return JSONResponse({"stashdb": str(db.setting("stashdb_api_key") or ""), "tpdb": str(db.setting("tpdb_api_token") or ""),
                              "data_dir": str(config.DATABASE_DIR), "db_path": str(config.DB_PATH),
                              "playback_asset_dir": str(config.PLAYBACK_ASSET_DIR),
@@ -492,8 +482,26 @@ def register_system_routes(
                                        "secrets_path": str(config.SECRETS_PATH),
                                        "metadata_keys_path": str(config.METADATA_KEYS_PATH),
                                        "encrypted_user_files": [str(config.SECRETS_PATH), str(config.METADATA_KEYS_PATH),
-                                                                str(config.MEDIA_MANAGER_CONFIG_PATH)]}},
+                                                                str(config.MEDIA_MANAGER_CONFIG_PATH)]},
+                             # The page /desktop/session moves the desktop window on to; None outside desktop mode (the route does not exist).
+                             "desktop_landing": _desktop.landing() if _desktop.enabled() else None},
                             headers={"Cache-Control": "no-store"})
+
+    @router.post("/internal/log")
+    async def internal_log(request: Request):
+        """One line in the event log from the front door (it answers the sign-in itself, and the log stays this process's to write)."""
+        import hmac
+        expected = os.getenv("ARCHIVE_X_PROXY_KEY", "").strip().encode()
+        presented = request.headers.get("x-archive-x-internal", "").encode()
+        host = request.client.host if request.client else ""
+        if not expected or not presented or not hmac.compare_digest(presented, expected) or host not in ("127.0.0.1", "::1"):
+            raise HTTPException(404, "Not Found")
+        level = request.query_params.get("level", "INFO")
+        message = request.query_params.get("message", "")
+        if level not in ("INFO", "WARN") or not message or len(message) > 500:
+            raise HTTPException(400, "A level of INFO or WARN and a message of up to 500 characters")
+        db.log(message, level)
+        return JSONResponse({"ok": True}, headers={"Cache-Control": "no-store"})
 
     @router.get("/api/app/ping")
     async def app_ping(request: Request):

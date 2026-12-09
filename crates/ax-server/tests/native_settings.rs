@@ -110,7 +110,13 @@ async fn door(rows: &[(&str, &str)], vault: bool) -> Door {
         print_ready: false,
         limits: Limits::default(),
         db: Some(db.clone()),
-        native_routes: vec!["settings_scan_schedule".into(), "settings_metadata".into(), "settings_folder_preference".into(), "settings_weblogin".into()],
+        native_routes: vec![
+            "settings_scan_schedule".into(),
+            "settings_metadata".into(),
+            "settings_folder_preference".into(),
+            "settings_weblogin".into(),
+            "settings_experience".into(),
+        ],
         launch_secret: None,
         session_touch_interval: Duration::from_secs(300),
     });
@@ -255,4 +261,45 @@ async fn a_login_is_required() {
     let mut raw = String::new();
     s.read_to_string(&mut raw).await.unwrap();
     assert!(raw.starts_with("HTTP/1.1 401"), "{raw}");
+}
+
+#[tokio::test]
+async fn the_experience_settings_read_like_python() {
+    let d = door(&[], true).await;
+    let r = get(d.addr, "/api/settings/experience", "").await;
+    assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+    assert_eq!(
+        String::from_utf8(r.body).unwrap(),
+        concat!(
+            r#"{"autoplay":true,"autonext":true,"autonext_mode":"context","theme_mode":"system","theme_preset":"nord","grid_density":"default","#,
+            r#""ui_scale":100,"live_seek_preview":true,"hover_trailers":true,"pages_sfw":[],"pages_nsfw":[],"resume_prompt":true,"partial_cache_prompt":false}"#
+        )
+    );
+    let rows = [
+        ("ta_autoplay", "\"0\""),
+        ("ta_autonext_mode", "\"channel\""),
+        ("ax_theme_mode", "\"auto-time\""),
+        ("ax_theme_preset", "\"Teal-Coral\""),
+        ("ax_ui_scale", "\"85\""),
+        ("ta_pages_nsfw", "\"/ai,/photos\""),
+        ("ta_partial_cache_prompt", "\"1\""),
+    ];
+    let d = door(&rows, true).await;
+    let before = d.settings();
+    let r = get(d.addr, "/api/settings/experience", "").await;
+    assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+    assert_eq!(
+        String::from_utf8(r.body).unwrap(),
+        concat!(
+            r#"{"autoplay":false,"autonext":true,"autonext_mode":"channel","theme_mode":"system","theme_preset":"teal-coral","grid_density":"default","#,
+            r#""ui_scale":85,"live_seek_preview":true,"hover_trailers":true,"pages_sfw":[],"pages_nsfw":["/photos","/ai"],"resume_prompt":true,"partial_cache_prompt":true}"#
+        )
+    );
+    assert_eq!(d.settings(), before, "nothing written");
+    // a value Python fails on (a list cannot be looked up in a set) or reads its own way goes to Python
+    for value in ["[\"0\"]", "\"1_00\""] {
+        let key = if value.starts_with('[') { "ta_autoplay" } else { "ax_ui_scale" };
+        let d = door(&[(key, value)], true).await;
+        assert_eq!(get(d.addr, "/api/settings/experience", "").await.headers["x-served-by"], "python", "{key}={value}");
+    }
 }

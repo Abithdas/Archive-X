@@ -29,3 +29,41 @@ fn ordinary_refusals_are_values_with_python_s_text() {
 fn a_repository_that_does_not_exist_lists_nothing() {
     assert_eq!(run("backup", &json!({"op": "list", "repository": "/no/such/folder"})), json!({"ok": true, "result": []}));
 }
+
+#[test]
+fn sessions_writes_one_change_and_refuses_anything_else() {
+    use ax_db::rusqlite::Connection;
+    use serde_json::json;
+    let dir = tempfile::tempdir().unwrap();
+    let db = dir.path().join("archive.db");
+    let c = Connection::open(&db).unwrap();
+    c.execute_batch("CREATE TABLE web_sessions (token_hash TEXT PRIMARY KEY, username TEXT NOT NULL, expires REAL NOT NULL)").unwrap();
+    let path = db.to_str().unwrap();
+    let ok = |v: serde_json::Value| assert_eq!(v["ok"], true, "{v}");
+    ok(run("sessions", &json!({"db": path, "op": "insert", "token_hash": "h1", "username": "me", "expires": 100.0})));
+    ok(run("sessions", &json!({"db": path, "op": "insert", "token_hash": "h2", "username": "you", "expires": 50.0})));
+    assert_eq!(run("sessions", &json!({"db": path, "op": "slide", "token_hash": "h1", "expires": 90.0}))["result"], 0, "never backward");
+    assert_eq!(run("sessions", &json!({"db": path, "op": "slide", "token_hash": "h1", "expires": 200.0}))["result"], 1);
+    assert_eq!(run("sessions", &json!({"db": path, "op": "slide", "token_hash": "gone", "expires": 200.0}))["result"], 0, "nothing brought back");
+    assert_eq!(run("sessions", &json!({"db": path, "op": "prune", "now": 60.0}))["result"], 1);
+    let rows: Vec<(String, f64)> = c
+        .prepare("SELECT token_hash, expires FROM web_sessions")
+        .unwrap()
+        .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))
+        .unwrap()
+        .map(Result::unwrap)
+        .collect();
+    assert_eq!(rows, [("h1".to_string(), 200.0)]);
+    assert_eq!(run("sessions", &json!({"db": path, "op": "delete", "token_hash": "h1"}))["result"], 1);
+    ok(run("sessions", &json!({"db": path, "op": "insert", "token_hash": "h3", "username": "me", "expires": 100.0})));
+    assert_eq!(run("sessions", &json!({"db": path, "op": "delete_all"}))["result"], 1);
+    for bad in [
+        json!({"db": path, "op": "drop"}),
+        json!({"db": path, "op": "insert", "token_hash": "h"}),
+        json!({"op": "delete_all"}),
+        json!({"db": dir.path().join("none/x.db").to_str().unwrap(), "op": "delete_all"}),
+    ] {
+        let v = run("sessions", &bad);
+        assert_eq!((v["ok"].clone(), v["kind"].clone()), (json!(false), json!("internal")), "{bad}: Python writes it then");
+    }
+}

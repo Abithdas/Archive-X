@@ -62,6 +62,27 @@ pub const ROUTES: &[&str] = &[
     "settings_metadata",
     "settings_folder_preference",
     "settings_weblogin",
+    "video_lookup",
+    "mapping_locks",
+    "mapping_history",
+    "library_summary",
+    "performer_gender_missing",
+    "library_health",
+    "face_performer_search",
+    "faces_of_photo",
+    "photo_scan_status",
+    "face_crop",
+    "performer_career_counts",
+    "studio_career_counts",
+    "metadata_provenance",
+    "settings_experience",
+    "media_recommendations",
+    "performer_similar",
+    "duplicates_all",
+    "desktop_session",
+    "auth_login",
+    "auth_logout",
+    "auth_open",
 ];
 
 /// A request that belongs to an enabled native route.
@@ -76,12 +97,18 @@ pub struct Match {
     pub needs_body: bool,
     /// A request that changes data: the cross-site guard applies.
     pub mutating: bool,
+    /// A text value from the path (the job id of `/api/photos/scan-status/{job_id}`), percent-decoded.
+    pub text: Option<String>,
 }
 
 /// What a request carries besides its path and query.
 pub struct Ctx<'a> {
     pub body: &'a [u8],
     pub host: &'a str,
+    /// The desktop app's launch secret, when there is one.
+    pub secret: Option<&'a str>,
+    /// The request came in over https.
+    pub tls: bool,
 }
 
 pub struct Native {
@@ -98,6 +125,10 @@ pub struct Native {
     pub(crate) photo_roots: Mutex<Option<(std::path::PathBuf, std::path::PathBuf)>>,
     /// Where the sealed settings live (native_settings.rs), asked of the backend once.
     pub(crate) settings_stores: Mutex<Option<Arc<ax_db::settings::Stores>>>,
+    /// The desktop app's landing page (native_desktop.rs), asked of the backend once.
+    pub(crate) desktop_landing: Mutex<Option<String>>,
+    /// Failed sign-ins per client address (native_login.rs).
+    pub(crate) limiter: crate::native_login::Limiter,
 }
 
 impl Native {
@@ -131,7 +162,26 @@ impl Native {
             asset_dir: Mutex::new(None),
             photo_roots: Mutex::new(None),
             settings_stores: Mutex::new(None),
+            desktop_landing: Mutex::new(None),
+            limiter: Default::default(),
         }))
+    }
+
+    /// Does this path name an item that exists but belongs to the other SFW / NSFW mode (ax_db::content_guard)? `false` when only
+    /// Python can tell, or the database cannot be read: the request then goes on, and Python's own guard decides.
+    pub async fn hides(&self, raw_path: &str) -> bool {
+        let Ok(path) = percent_encoding::percent_decode_str(raw_path).decode_utf8() else { return false };
+        if !matches!(ax_db::content_guard::target(&path), Ok(Some(_))) {
+            return false;
+        }
+        let path = path.into_owned();
+        match self.db.read(move |c| ax_db::content_guard::hidden(c, &path)).await {
+            Ok(found) => found == Some(true),
+            Err(e) => {
+                tracing::warn!("content guard: {e}");
+                false
+            }
+        }
     }
 
     /// The session check, for the other routes answered by the front door.
@@ -152,7 +202,10 @@ impl Native {
                 let name = if kind == crate::native_stream::FileKind::Local { "local_stream" } else { "cached_stream" };
                 // `kind` carries "head" for a HEAD request (headers only, no body).
                 let head = (*method == Method::HEAD).then_some("head");
-                return self.enabled.get(name).map(|n| Match { name: n, id: None, pair: Some((channel, message)), kind: head, needs_body: false, mutating: false });
+                return self
+                    .enabled
+                    .get(name)
+                    .map(|n| Match { name: n, id: None, pair: Some((channel, message)), kind: head, needs_body: false, mutating: false, text: None });
             }
         }
         if let Some(rest) = path.strip_prefix("/api/media/") {
@@ -162,6 +215,13 @@ impl Native {
                 let d = v.strip_prefix('-').unwrap_or(v);
                 !d.is_empty() && d.len() <= 18 && d.bytes().all(|b| b.is_ascii_digit())
             };
+            if tail == "recommendations" && marker.is_none() && *method == Method::GET && digits(id) {
+                let id = id.parse::<i64>().ok()?;
+                return self
+                    .enabled
+                    .get("media_recommendations")
+                    .map(|n| Match { name: n, id: Some(id), pair: None, kind: None, needs_body: false, mutating: false, text: None });
+            }
             if tail != "markers" || it.next().is_some() || !digits(id) {
                 return None;
             }
@@ -172,7 +232,10 @@ impl Native {
                 (Method::DELETE, Some(mk)) if digits(mk) => ("marker_delete", Some((id, mk.parse::<i64>().ok()?)), false),
                 _ => return None, // /markers/sync and the rest stay in Python
             };
-            return self.enabled.get(name).map(|n| Match { name: n, id: Some(id), pair, kind: None, needs_body: body, mutating: *method != Method::GET });
+            return self
+                .enabled
+                .get(name)
+                .map(|n| Match { name: n, id: Some(id), pair, kind: None, needs_body: body, mutating: *method != Method::GET, text: None });
         }
         if let Some(rest) = path.strip_prefix("/api/entities/") {
             let name = match *method {
@@ -199,26 +262,44 @@ impl Native {
                 kind: Some(kind),
                 needs_body: *method == Method::POST,
                 mutating: *method == Method::POST,
+                text: None,
             });
         }
         if *method == Method::POST {
+            let sign_in = match path {
+                "/login" => Some(("auth_login", true)),
+                "/logout" => Some(("auth_logout", false)),
+                "/api/auth/open" => Some(("auth_open", false)),
+                _ => None,
+            };
+            if let Some((name, body)) = sign_in {
+                return self.enabled.get(name).map(|n| Match { name: n, id: None, pair: None, kind: None, needs_body: body, mutating: true, text: None });
+            }
             if path == "/api/library/bulk-favorite" {
-                return self.enabled.get("library_bulk_favorite").map(|n| Match { name: n, id: None, pair: None, kind: None, needs_body: true, mutating: true });
+                return self
+                    .enabled
+                    .get("library_bulk_favorite")
+                    .map(|n| Match { name: n, id: None, pair: None, kind: None, needs_body: true, mutating: true, text: None });
             }
             if let Some(id) = path.strip_prefix("/api/library/").and_then(|r| r.strip_suffix("/favorite")) {
                 let digits = id.strip_prefix('-').unwrap_or(id);
                 if !digits.is_empty() && digits.len() <= 18 && digits.bytes().all(|b| b.is_ascii_digit()) {
                     let id = id.parse::<i64>().ok()?;
-                    return self
-                        .enabled
-                        .get("library_favorite_toggle")
-                        .map(|n| Match { name: n, id: Some(id), pair: None, kind: None, needs_body: false, mutating: true });
+                    return self.enabled.get("library_favorite_toggle").map(|n| Match {
+                        name: n,
+                        id: Some(id),
+                        pair: None,
+                        kind: None,
+                        needs_body: false,
+                        mutating: true,
+                        text: None,
+                    });
                 }
                 return None;
             }
         }
         if method == Method::POST && path == "/api/play/progress" {
-            return self.enabled.get("play_progress").map(|n| Match { name: n, id: None, pair: None, kind: None, needs_body: true, mutating: true });
+            return self.enabled.get("play_progress").map(|n| Match { name: n, id: None, pair: None, kind: None, needs_body: true, mutating: true, text: None });
         }
         if method != Method::GET {
             return None;
@@ -230,7 +311,10 @@ impl Native {
                 (!digits.is_empty() && digits.len() <= 18 && digits.bytes().all(|b| b.is_ascii_digit())).then(|| v.parse::<i64>().ok()).flatten()
             };
             let pair = (int(c)?, int(m)?);
-            return self.enabled.get("play_history").map(|n| Match { name: n, id: None, pair: Some(pair), kind: None, needs_body: false, mutating: false });
+            return self
+                .enabled
+                .get("play_history")
+                .map(|n| Match { name: n, id: None, pair: Some(pair), kind: None, needs_body: false, mutating: false, text: None });
         }
         if let Some(rest) = path.strip_prefix("/api/photos/") {
             let mut it = rest.split('/');
@@ -243,12 +327,62 @@ impl Native {
                         crate::native_photos::PhotoFile::Preview => ("photo_preview", "preview"),
                         crate::native_photos::PhotoFile::Image => ("photo_image", "image"),
                     };
-                    return self
-                        .enabled
-                        .get(name)
-                        .map(|n| Match { name: n, id: None, pair: Some((channel, message)), kind: Some(kind), needs_body: false, mutating: false });
+                    return self.enabled.get(name).map(|n| Match {
+                        name: n,
+                        id: None,
+                        pair: Some((channel, message)),
+                        kind: Some(kind),
+                        needs_body: false,
+                        mutating: false,
+                        text: None,
+                    });
                 }
             }
+        }
+        if *method == Method::GET {
+            // FastAPI's `str` path value is the percent-decoded segment (a decoded "/" is another route)
+            if let Some(raw) = path.strip_prefix("/api/photos/scan-status/") {
+                let id = percent_encoding::percent_decode_str(raw).decode_utf8().ok()?;
+                if raw.is_empty() || raw.contains('/') || id.contains('/') {
+                    return None;
+                }
+                return self.enabled.get("photo_scan_status").map(|n| Match {
+                    name: n,
+                    id: None,
+                    pair: None,
+                    kind: None,
+                    needs_body: false,
+                    mutating: false,
+                    text: Some(id.into_owned()),
+                });
+            }
+            if let Some(raw) = path.strip_prefix("/api/metadata/provenance/") {
+                let id = crate::native_mapping::plain_int(raw)?;
+                return self
+                    .enabled
+                    .get("metadata_provenance")
+                    .map(|n| Match { name: n, id: Some(id), pair: None, kind: None, needs_body: false, mutating: false, text: None });
+            }
+            if let Some(raw) = path.strip_prefix("/api/photos/faces/crops/") {
+                // FastAPI's `int` takes more spellings; only a plain integer is answered here
+                let id = crate::native_mapping::plain_int(raw)?;
+                return self
+                    .enabled
+                    .get("face_crop")
+                    .map(|n| Match { name: n, id: Some(id), pair: None, kind: None, needs_body: false, mutating: false, text: None });
+            }
+        }
+        if let Some(id) = path.strip_prefix("/api/mapping/history/") {
+            // FastAPI's `int` takes more spellings; only a plain integer is answered here
+            let digits = id.strip_prefix('-').unwrap_or(id);
+            if digits.is_empty() || digits.len() > 18 || !digits.bytes().all(|b| b.is_ascii_digit()) {
+                return None;
+            }
+            let id = id.parse::<i64>().ok()?;
+            return self
+                .enabled
+                .get("mapping_history")
+                .map(|n| Match { name: n, id: Some(id), pair: None, kind: None, needs_body: false, mutating: false, text: None });
         }
         let (name, id) = match path {
             "/api/photos/channels" => ("photos_channels", None),
@@ -268,6 +402,16 @@ impl Native {
             "/api/settings/metadata" => ("settings_metadata", None),
             "/api/settings/folder-preference" => ("settings_folder_preference", None),
             "/api/settings/weblogin" => ("settings_weblogin", None),
+            "/api/settings/experience" => ("settings_experience", None),
+            "/api/videos/lookup" => ("video_lookup", None),
+            "/api/mapping/locks" => ("mapping_locks", None),
+            "/api/operations/library-summary" => ("library_summary", None),
+            "/api/performer-gender/missing" => ("performer_gender_missing", None),
+            "/api/operations/library-health" => ("library_health", None),
+            "/api/channel-maintenance/duplicates/all" => ("duplicates_all", None),
+            "/api/photos/faces/performers" => ("face_performer_search", None),
+            "/api/photos/faces/of-photo" => ("faces_of_photo", None),
+            "/desktop/session" => ("desktop_session", None),
             _ => {
                 let rest = path.strip_prefix("/api/")?;
                 let (kind, tail) = rest.split_once('/')?;
@@ -282,6 +426,9 @@ impl Native {
                     ("studios", "videos") => "studio_videos",
                     ("tags", "videos") => "tag_videos",
                     ("studios", "metadata") => "studio_metadata",
+                    ("performers", "career-counts") => "performer_career_counts",
+                    ("performers", "similar") => "performer_similar",
+                    ("studios", "career-counts") => "studio_career_counts",
                     _ => return None,
                 };
                 // FastAPI's `int` accepts more forms (signs, spaces, other digits); only plain integers are handled here, the rest goes to Python.
@@ -297,15 +444,26 @@ impl Native {
                 (name, Some(number))
             }
         };
-        self.enabled.get(name).map(|n| Match { name: n, id, pair: None, kind: None, needs_body: false, mutating: false })
+        self.enabled.get(name).map(|n| Match { name: n, id, pair: None, kind: None, needs_body: false, mutating: false, text: None })
     }
 
     /// `None` means "not for me, ask Python": the route is on, but this particular request is one the Rust version does not
     /// handle (a search, an unusual parameter, a case where Python writes to the database), so it is forwarded as if the route were off.
     pub async fn handle(&self, m: &Match, query: Option<&str>, headers: &HeaderMap, peer: SocketAddr, ctx: &Ctx<'_>) -> Option<Response<Body>> {
         let route = m.name;
+        if route == "desktop_session" {
+            // No session yet, and no guard cookie: the launch secret in the address is the check.
+            return self.desktop_session(query, ctx.secret, ctx.tls).await;
+        }
         if m.mutating && !crate::guard::allowed("POST", "/api/", headers.get(hyper::header::ORIGIN).and_then(|v| v.to_str().ok()), ctx.host) {
             return Some(json_error(StatusCode::FORBIDDEN, "Cross-origin mutation rejected"));
+        }
+        // Signing in and out needs no session.
+        match route {
+            "auth_login" => return self.login(ctx.body, headers, peer, ctx.tls).await,
+            "auth_open" => return self.open_without_login(headers, peer, ctx.tls).await,
+            "auth_logout" => return self.logout(headers, ctx.tls).await,
+            _ => {}
         }
         let session = match self.auth.require(headers).await {
             Ok(s) => s,
@@ -333,6 +491,16 @@ impl Native {
             }
             "face_groups_fast" => {
                 let resp = self.face_groups_fast(query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "performer_similar" => {
+                let resp = self.performer_similar(m.id?, query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "media_recommendations" => {
+                let resp = self.media_recommendations(m.id?, headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }
@@ -381,6 +549,16 @@ impl Native {
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }
+            "metadata_provenance" => {
+                let resp = self.metadata_provenance(m.id?, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "performer_career_counts" | "studio_career_counts" => {
+                let resp = self.career_counts(route == "performer_career_counts", m.id?, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
             "studio_metadata" => {
                 let resp = self.studio_metadata(m.id?, headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
@@ -401,7 +579,62 @@ impl Native {
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }
-            "settings_scan_schedule" | "settings_metadata" | "settings_folder_preference" | "settings_weblogin" => {
+            "video_lookup" => {
+                let resp = self.video_lookup(query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "mapping_locks" => {
+                let resp = self.mapping_locks(query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "duplicates_all" => {
+                let resp = self.duplicates_all(headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "library_summary" => {
+                let resp = self.library_summary(headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "performer_gender_missing" => {
+                let resp = self.performer_gender_missing(headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "library_health" => {
+                let resp = self.library_health(query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "face_performer_search" => {
+                let resp = self.face_performer_search(query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "faces_of_photo" => {
+                let resp = self.faces_of_photo(query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "photo_scan_status" => {
+                let resp = self.photo_scan_status(m.text.clone()?, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "face_crop" => {
+                let resp = self.face_crop(m.id?, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "mapping_history" => {
+                let resp = self.mapping_history(m.id?, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "settings_scan_schedule" | "settings_metadata" | "settings_folder_preference" | "settings_weblogin" | "settings_experience" => {
                 let page = crate::native_settings::Page::from_route(route)?;
                 let resp = self.settings_page(page, query, headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
@@ -476,9 +709,9 @@ impl Native {
         }
     }
 
-    /// Python slides a session's expiry on every request it answers. Requests answered here do not reach it, so now and then
-    /// one cheap authenticated call tells it the session is still in use (it writes the new expiry to the database itself).
-    pub(crate) fn keep_session_alive(&self, headers: &HeaderMap, peer: SocketAddr, _user: &str) {
+    /// A session in use stays signed in: its expiry slides to 30 days from now. Python slides the sessions it sees; requests answered
+    /// here do not reach it, so the front door writes the new expiry itself (at most once per `touch_interval` for each session).
+    pub(crate) fn keep_session_alive(&self, headers: &HeaderMap, _peer: SocketAddr, _user: &str) {
         let cookie = headers.get_all(hyper::header::COOKIE).iter().filter_map(|v| v.to_str().ok()).collect::<Vec<_>>().join("; ");
         let Some(token) = cookie_value(&cookie, SESSION_COOKIE).map(str::to_string) else { return };
         {
@@ -490,12 +723,14 @@ impl Native {
             if seen.len() > 2048 {
                 seen.retain(|_, t| now.duration_since(*t) < self.touch_interval);
             }
-            seen.insert(token, now);
+            seen.insert(token.clone(), now);
         }
-        let proxy = self.proxy.clone();
+        let writer = self.writer.clone();
+        let expires =
+            std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs_f64()).unwrap_or(0.0) + crate::native_desktop::SESSION_TTL_SECONDS as f64;
         tokio::spawn(async move {
-            if let Err(e) = proxy.touch(&cookie, peer).await {
-                tracing::debug!("could not tell the backend a session is active: {e}");
+            if let Err(e) = writer.slide_session(&token, expires).await {
+                tracing::warn!("could not keep a session signed in: {e}");
             }
         });
     }
@@ -1069,9 +1304,7 @@ impl Native {
         let read = self
             .db
             .read(|c| {
-                let raw: Option<String> = c.query_row("SELECT json_extract(value,'$') FROM main.settings WHERE key='content_mode'", [], |r| r.get(0)).ok().flatten();
-                // content_mode.get_mode: trimmed, lower-cased, and anything but "nsfw" is SFW
-                let sfw = raw.map(|v| v.trim().to_lowercase()).as_deref() != Some("nsfw");
+                let sfw = !ax_db::content_guard::nsfw(c)?;
                 rows_with(c, "SELECT * FROM main.channels WHERE NOT (?1 AND COALESCE(content_rating,'nsfw')='nsfw') ORDER BY title", ax_db::rusqlite::params![sfw])
             })
             .await;
@@ -1255,8 +1488,7 @@ impl Native {
         let read = self
             .db
             .read(|c| {
-                let raw: Option<String> = c.query_row("SELECT json_extract(value,'$') FROM main.settings WHERE key='content_mode'", [], |r| r.get(0)).ok().flatten();
-                let nsfw = raw.map(|v| v.trim().to_lowercase()).as_deref() == Some("nsfw");
+                let nsfw = ax_db::content_guard::nsfw(c)?;
                 let known: std::collections::HashSet<String> = rows_with(c, "SELECT telegram_id FROM main.channels", [])?.into_iter().map(|r| py_str_or_empty(r.get("telegram_id"))).collect();
                 let folders: std::collections::HashMap<i64, String> =
                     rows_with(c, "SELECT id,path FROM main.local_sources", [])?.into_iter().filter_map(|r| Some((r.get("id")?.as_i64()?, py_str_or_empty(r.get("path"))))).collect();

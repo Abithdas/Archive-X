@@ -73,6 +73,22 @@ pub async fn handle(req: Request<hyper::body::Incoming>, peer: SocketAddr, tls: 
     if req.uri().path().starts_with("/internal/") {
         return Ok(served_by(crate::auth::json_error(hyper::StatusCode::NOT_FOUND, "Not Found"), "rust"));
     }
+    // An address of one item the current SFW / NSFW mode does not show is "Not found", whoever would answer it (content_guard.py runs
+    // the same check in Python, for the backend's own use without the front door). After the desktop guard: without the launch secret
+    // Python's 403 comes first, so nothing tells another program on the PC that such an item exists.
+    if let Some(native) = &state.native {
+        let host = req.headers().get(hyper::header::HOST).and_then(|v| v.to_str().ok()).unwrap_or("");
+        let origin = req.headers().get(hyper::header::ORIGIN).and_then(|v| v.to_str().ok());
+        // Python's cross-site check runs before its content check: a refused cross-site write gets that 403, not this 404
+        let cross_site_ok = crate::guard::allowed(req.method().as_str(), req.uri().path(), origin, host);
+        if cross_site_ok
+            && !req.headers().contains_key(hyper::header::UPGRADE)
+            && crate::desktop_guard::allowed(state.launch_secret.as_deref(), req.headers())
+            && native.hides(req.uri().path()).await
+        {
+            return Ok(served_by(crate::static_files::with_security_headers(crate::auth::json_error(hyper::StatusCode::NOT_FOUND, "Not found"), tls), "rust"));
+        }
+    }
     // The performer name list (see names.rs).
     if let Some(names) = &state.names {
         if let Some(route) = names.route_for(req.method(), req.uri().path()) {
@@ -93,7 +109,7 @@ pub async fn handle(req: Request<hyper::body::Incoming>, peer: SocketAddr, tls: 
     // Routes switched on in --native-routes are answered here (see native.rs).
     if let Some(native) = &state.native {
         let guarded = crate::desktop_guard::allowed(state.launch_secret.as_deref(), req.headers());
-        if let Some(route) = native.route_for(req.method(), req.uri().path()).filter(|_| guarded) {
+        if let Some(route) = native.route_for(req.method(), req.uri().path()).filter(|r| guarded || r.name == "desktop_session") {
             let host = req.headers().get(hyper::header::HOST).and_then(|v| v.to_str().ok()).unwrap_or("").to_string();
             if route.needs_body {
                 // A POST: read the (small) body first; if the route declines it, the same body goes on to Python.
@@ -102,14 +118,14 @@ pub async fn handle(req: Request<hyper::body::Incoming>, peer: SocketAddr, tls: 
                     Ok(c) => c.to_bytes(),
                     Err(_) => return Ok(served_by(crate::auth::json_error(hyper::StatusCode::PAYLOAD_TOO_LARGE, "Request body too large"), "rust")),
                 };
-                let ctx = crate::native::Ctx { body: &bytes, host: &host };
+                let ctx = crate::native::Ctx { body: &bytes, host: &host, secret: state.launch_secret.as_deref(), tls };
                 if let Some(resp) = native.handle(&route, parts.uri.query(), &parts.headers, peer, &ctx).await {
                     return Ok(served_by(crate::static_files::with_security_headers(resp, tls), "rust"));
                 }
                 let again = Request::from_parts(parts, http_body_util::Full::new(bytes));
                 return Ok(served_by(state.proxy.forward(again, peer).await, "python"));
             }
-            let ctx = crate::native::Ctx { body: &[], host: &host };
+            let ctx = crate::native::Ctx { body: &[], host: &host, secret: state.launch_secret.as_deref(), tls };
             if let Some(resp) = native.handle(&route, req.uri().query(), req.headers(), peer, &ctx).await {
                 return Ok(served_by(crate::static_files::with_security_headers(resp, tls), "rust"));
             }
