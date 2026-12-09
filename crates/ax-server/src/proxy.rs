@@ -155,17 +155,6 @@ impl Proxy {
         sender.map(|s| (s, false)).map_err(|e| error_response(StatusCode::BAD_GATEWAY, &format!("The Archive X backend failed: {e}")))
     }
 
-    /// One cheap authenticated call to the backend with the client's session cookie, so the backend sees the session as in
-    /// use (see native.rs). The answer is read and thrown away.
-    pub async fn touch(self: &Arc<Self>, cookie: &str, peer: SocketAddr) -> Result<(), String> {
-        let (status, _) = self.call(hyper::Method::GET, "/api/app/ping", Some(cookie), Some(peer.ip().to_string()), false).await?;
-        if status.is_success() {
-            Ok(())
-        } else {
-            Err(format!("the backend answered {status}"))
-        }
-    }
-
     /// Is this cookie a signed-in session? Asks the backend (which also counts it as use), so routes that need no database of their own
     /// still honour exactly the backend's login rules.
     pub async fn signed_in(self: &Arc<Self>, cookie: &str, peer: SocketAddr) -> Result<bool, String> {

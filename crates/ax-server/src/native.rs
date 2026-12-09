@@ -547,9 +547,9 @@ impl Native {
         }
     }
 
-    /// Python slides a session's expiry on every request it answers. Requests answered here do not reach it, so now and then
-    /// one cheap authenticated call tells it the session is still in use (it writes the new expiry to the database itself).
-    pub(crate) fn keep_session_alive(&self, headers: &HeaderMap, peer: SocketAddr, _user: &str) {
+    /// A session in use stays signed in: its expiry slides to 30 days from now. Python slides the sessions it sees; requests answered
+    /// here do not reach it, so the front door writes the new expiry itself (at most once per `touch_interval` for each session).
+    pub(crate) fn keep_session_alive(&self, headers: &HeaderMap, _peer: SocketAddr, _user: &str) {
         let cookie = headers.get_all(hyper::header::COOKIE).iter().filter_map(|v| v.to_str().ok()).collect::<Vec<_>>().join("; ");
         let Some(token) = cookie_value(&cookie, SESSION_COOKIE).map(str::to_string) else { return };
         {
@@ -561,12 +561,14 @@ impl Native {
             if seen.len() > 2048 {
                 seen.retain(|_, t| now.duration_since(*t) < self.touch_interval);
             }
-            seen.insert(token, now);
+            seen.insert(token.clone(), now);
         }
-        let proxy = self.proxy.clone();
+        let writer = self.writer.clone();
+        let expires =
+            std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs_f64()).unwrap_or(0.0) + crate::native_desktop::SESSION_TTL_SECONDS as f64;
         tokio::spawn(async move {
-            if let Err(e) = proxy.touch(&cookie, peer).await {
-                tracing::debug!("could not tell the backend a session is active: {e}");
+            if let Err(e) = writer.slide_session(&token, expires).await {
+                tracing::warn!("could not keep a session signed in: {e}");
             }
         });
     }

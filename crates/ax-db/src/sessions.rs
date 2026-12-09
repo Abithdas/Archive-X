@@ -1,6 +1,6 @@
 //! Login sessions, read the way the Python backend stores them (telegram_archive/core/auth.py): the `web_sessions` table
-//! holds the SHA-256 hash of each token, never the token. Python creates and ends sessions. Rust looks them up, and creates the one the
-//! desktop app opens at start and the ones of the sign-in page (`Writer::create_session`, `Writer::end_session`).
+//! holds the SHA-256 hash of each token, never the token. Rust is the table's one writer (`Change`): the front door's own sign-in, sign-out
+//! and expiry sliding, and Python's `SessionStore`, which hands its writes to `ax-server tool sessions` whenever the front door runs.
 //!
 //! One difference to keep in mind: Python slides a session's expiry forward on every use but writes the new value to the
 //! database at most every 10 minutes, so the stored expiry can be up to 10 minutes behind. A session is therefore never
@@ -58,25 +58,70 @@ fn base64_url(bytes: &[u8]) -> String {
     out
 }
 
+/// One change to `web_sessions`. Every write to the table is one of these, from the front door or, through `ax-server tool sessions`,
+/// from Python's `SessionStore` (which hands its writes over whenever the front door runs).
+#[derive(Debug, Clone, PartialEq, serde::Deserialize)]
+#[serde(tag = "op", rename_all = "snake_case")]
+pub enum Change {
+    /// A new session, or a stored one rewritten (`INSERT OR REPLACE`, as `SessionStore._db_write`).
+    Insert { token_hash: String, username: String, expires: f64 },
+    /// The expiry slid forward; never backward, and a removed session is not brought back.
+    Slide { token_hash: String, expires: f64 },
+    /// One session ended (sign-out).
+    Delete { token_hash: String },
+    /// Every session ended (a new password).
+    DeleteAll,
+    /// The sessions that ran out before `now` cleared away (at start).
+    Prune { now: f64 },
+}
+
+impl Change {
+    /// Apply it inside the caller's transaction. Returns the rows changed.
+    pub fn apply(&self, c: &rusqlite::Connection) -> rusqlite::Result<usize> {
+        match self {
+            Change::Insert { token_hash, username, expires } => {
+                c.execute("INSERT OR REPLACE INTO web_sessions(token_hash,username,expires) VALUES(?1,?2,?3)", rusqlite::params![token_hash, username, expires])
+            }
+            Change::Slide { token_hash, expires } => c.execute("UPDATE web_sessions SET expires=?2 WHERE token_hash=?1 AND expires<?2", rusqlite::params![token_hash, expires]),
+            Change::Delete { token_hash } => c.execute("DELETE FROM web_sessions WHERE token_hash=?1", [token_hash]),
+            Change::DeleteAll => c.execute("DELETE FROM web_sessions", []),
+            Change::Prune { now } => c.execute("DELETE FROM web_sessions WHERE expires<?1", [now]),
+        }
+    }
+
+    /// Apply it on its own connection, in one `BEGIN IMMEDIATE` transaction (for `ax-server tool sessions`, which has no runtime).
+    pub fn apply_to(&self, db: &std::path::Path) -> Result<usize, DbError> {
+        let mut c = rusqlite::Connection::open_with_flags(db, rusqlite::OpenFlags::SQLITE_OPEN_READ_WRITE | rusqlite::OpenFlags::SQLITE_OPEN_NO_MUTEX)
+            .map_err(|e| DbError::Open(format!("{}: {e}", db.display())))?;
+        c.busy_timeout(crate::BUSY_TIMEOUT)?;
+        let tx = c.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+        let n = self.apply(&tx)?;
+        tx.commit()?;
+        Ok(n)
+    }
+}
+
 impl Writer {
     /// Start a session for `username` that lasts `ttl` seconds from `now`, stored the way `SessionStore.create` stores it. Returns the
     /// token, which goes in the cookie; only its hash is written. Python finds the new row on the session's first request (it reads
     /// the table on every lookup).
     pub async fn create_session(&self, username: &str, ttl: f64, now: f64) -> Result<String, DbError> {
         let token = new_token()?;
-        let (hash, username, expires) = (token_hash(&token), username.to_string(), now + ttl);
-        self.write(move |c| {
-            c.execute("INSERT OR REPLACE INTO web_sessions(token_hash,username,expires) VALUES(?1,?2,?3)", rusqlite::params![hash, username, expires])
-                .map(|_| ())
-        })
-        .await?;
+        let change = Change::Insert { token_hash: token_hash(&token), username: username.to_string(), expires: now + ttl };
+        self.write(move |c| change.apply(c)).await?;
         Ok(token)
     }
 
     /// End the session behind `token` (`SessionStore.destroy`): its row goes. Python drops its memory copy on the next lookup.
     pub async fn end_session(&self, token: &str) -> Result<(), DbError> {
-        let hash = token_hash(token);
-        self.write(move |c| c.execute("DELETE FROM web_sessions WHERE token_hash=?1", [hash]).map(|_| ())).await
+        let change = Change::Delete { token_hash: token_hash(token) };
+        self.write(move |c| change.apply(c).map(|_| ())).await
+    }
+
+    /// Slide the session behind `token` to `expires` (a session in use stays signed in).
+    pub async fn slide_session(&self, token: &str, expires: f64) -> Result<(), DbError> {
+        let change = Change::Slide { token_hash: token_hash(token), expires };
+        self.write(move |c| change.apply(c).map(|_| ())).await
     }
 }
 

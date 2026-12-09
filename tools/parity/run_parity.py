@@ -44,9 +44,13 @@ SKIP = ("/api/exit,/openapi.json,/api/diagnostics/metrics,/api/diagnostics/metri
 VOLATILE = "available_bytes,available_gb,free_bytes,launch_id,data_versions,bytes,first,last,recent_degraded,playback_log_tail,recent_playback_events,free_gb,events,free,used"
 
 
-def start_python_backend(data_dir: Path, log_path: Path) -> tuple[subprocess.Popen, int]:
+def start_python_backend(data_dir: Path, log_path: Path, tool: Path | None = None) -> tuple[subprocess.Popen, int]:
     env = dict(os.environ, ARCHIVE_X_DESKTOP="1", ARCHIVE_X_LAUNCH_SECRET=SECRET, ARCHIVE_X_DATA_DIR=str(data_dir),
                ARCHIVE_X_DESKTOP_PORT="0", ARCHIVE_X_PARENT_PID=str(os.getpid()), PYTHONUNBUFFERED="1", ARCHIVE_X_AUTO_OPEN_BROWSER="0", ARCHIVE_X_PROXY_KEY=PROXY_KEY)
+    env.pop("ARCHIVE_X_RUST_TOOL", None)
+    if tool is not None:
+        # as the desktop launcher arranges it: the backend behind the front door hands its one-shot work (and its session writes) to it
+        env["ARCHIVE_X_RUST_TOOL"] = str(tool)
     log = open(log_path, "w")
     proc = subprocess.Popen([sys.executable, "-m", "telegram_archive"], cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     deadline = time.time() + 90
@@ -107,7 +111,8 @@ def main() -> None:
         for name in ("a", "b"):
             data = scratch / name
             data.mkdir()
-            proc, port = start_python_backend(data, scratch / f"{name}.log")
+            tool = Path(args.ax_server).resolve() if name == "b" and not args.self_check and args.ax_server else None
+            proc, port = start_python_backend(data, scratch / f"{name}.log", tool)
             procs.append(proc)
             code = run([sys.executable, str(HERE / "seed_fixture.py"), "--data-dir", str(data)])
             if code:

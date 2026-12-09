@@ -129,6 +129,7 @@ async fn start_backend() -> (SocketAddr, Arc<Seen>) {
 
 struct Door {
     addr: SocketAddr,
+    db: std::path::PathBuf,
     _keep: Vec<tempfile::TempDir>,
 }
 
@@ -149,7 +150,7 @@ async fn start_door(routes: &[&str], with_channels: bool, touch: Duration) -> (D
         proxy_key: KEY.into(),
         print_ready: false,
         limits: Limits::default(),
-        db: Some(dbpath),
+        db: Some(dbpath.clone()),
         native_routes: routes.iter().map(|s| s.to_string()).collect(),
         launch_secret: None,
         session_touch_interval: touch,
@@ -157,7 +158,7 @@ async fn start_door(routes: &[&str], with_channels: bool, touch: Duration) -> (D
     tokio::spawn(async move {
         let _ = server::serve(l, cfg, std::future::pending()).await;
     });
-    (Door { addr, _keep: vec![dist, dbdir] }, seen)
+    (Door { addr, db: dbpath, _keep: vec![dist, dbdir] }, seen)
 }
 
 struct Reply {
@@ -267,23 +268,32 @@ async fn an_empty_library_is_an_empty_list() {
 }
 
 #[tokio::test]
-async fn the_backend_is_told_now_and_then_that_the_session_is_in_use() {
+async fn a_session_in_use_here_slides_its_expiry_now_and_then() {
     let (door, seen) = start_door(&["photos_channels"], true, Duration::from_millis(400)).await;
+    let c = Connection::open(&door.db).unwrap();
+    let soon = || far() - 86_000.0; // 400 s from now
+    let set = |v: f64| c.execute("UPDATE web_sessions SET expires=?1", [v]).unwrap();
+    let expires = || -> f64 { c.query_row("SELECT expires FROM web_sessions", [], |r| r.get(0)).unwrap() };
+    let month = 29.0 * 24.0 * 3600.0;
+    set(soon());
     for _ in 0..4 {
         assert_eq!(get(door.addr, "/api/photos/channels", AUTH).await.status, 200);
     }
     tokio::time::sleep(Duration::from_millis(150)).await;
-    assert_eq!(seen.pings.load(Ordering::SeqCst), 1, "four requests inside the interval need one report");
-    assert_eq!(seen.ping_cookies.lock().unwrap()[0], "session=tok", "the report carries the session cookie");
-    assert_eq!(seen.ping_peers.lock().unwrap()[0], "127.0.0.1", "and the signed client address");
+    assert!(expires() > soon() + month, "slid to 30 days from now by the front door itself");
+    set(soon());
+    assert_eq!(get(door.addr, "/api/photos/channels", AUTH).await.status, 200);
+    tokio::time::sleep(Duration::from_millis(100)).await;
+    assert!(expires() < soon() + 10.0, "inside the interval nothing more is written");
     tokio::time::sleep(Duration::from_millis(450)).await;
     assert_eq!(get(door.addr, "/api/photos/channels", AUTH).await.status, 200);
     tokio::time::sleep(Duration::from_millis(150)).await;
-    assert_eq!(seen.pings.load(Ordering::SeqCst), 2, "after the interval it reports again");
-    // a refused session is not reported
+    assert!(expires() > soon() + month, "after the interval it is written again");
+    // a refused session writes nothing, and the backend is never asked
     get(door.addr, "/api/photos/channels", "Cookie: session=nope\r\n").await;
     tokio::time::sleep(Duration::from_millis(100)).await;
-    assert_eq!(seen.pings.load(Ordering::SeqCst), 2);
+    assert_eq!(c.query_row("SELECT COUNT(*) FROM web_sessions", [], |r| r.get::<_, i64>(0)).unwrap(), 1);
+    assert_eq!(seen.pings.load(Ordering::SeqCst), 0, "Python is no longer pinged to keep it alive");
 }
 
 #[tokio::test]

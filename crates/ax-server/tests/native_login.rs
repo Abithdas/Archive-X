@@ -321,3 +321,26 @@ async fn this_pc_opens_without_a_login_only_when_it_is_switched_off() {
     assert_eq!(d.sessions(), [(token_hash(&r.session_cookie()), "me".to_string())]);
     assert!(d.logged(0).await.is_empty(), "Python logs nothing here either");
 }
+
+#[tokio::test]
+async fn a_session_in_use_on_the_front_door_slides_its_own_expiry() {
+    let a = account();
+    let d = door(&signed_in(), &[SETUP_DONE]).await;
+    let token = send(d.addr, "POST", "/login", &creds("me", &a.password), "").await.session_cookie();
+    let soon = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() + 100.0;
+    let c = Connection::open(&d.db).unwrap();
+    c.execute("UPDATE web_sessions SET expires=?1", [soon]).unwrap();
+    let expires = || -> f64 { c.query_row("SELECT expires FROM web_sessions", [], |r| r.get(0)).unwrap() };
+    let w = send(d.addr, "GET", "/api/settings/weblogin", "", &format!("Cookie: session={token}\r\n")).await;
+    assert_eq!((w.status, w.served_by()), (200, "rust"));
+    for _ in 0..100 {
+        if expires() > soon {
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(20)).await;
+    }
+    assert!(expires() > soon + 29.0 * 24.0 * 3600.0, "written by the front door itself, 30 days from now: {}", expires() - soon);
+    // signed out meanwhile: a later use does not bring the session back
+    send(d.addr, "POST", "/logout", "", &format!("Cookie: session={token}\r\n")).await;
+    assert_eq!(c.query_row("SELECT COUNT(*) FROM web_sessions", [], |r| r.get::<_, i64>(0)).unwrap(), 0);
+}
