@@ -27,7 +27,7 @@ use crate::native_performer_audit::plain;
 use crate::proxy::Body;
 
 /// Python's truth of a JSON value.
-fn truthy(v: Option<&Value>) -> bool {
+pub(crate) fn truthy(v: Option<&Value>) -> bool {
     match v {
         None | Some(Value::Null) | Some(Value::Bool(false)) => false,
         Some(Value::Number(n)) => n.as_f64() != Some(0.0),
@@ -39,12 +39,12 @@ fn truthy(v: Option<&Value>) -> bool {
 }
 
 /// `a or b or c` over JSON values.
-fn first<'a>(payload: &'a Map<String, Value>, keys: &[&str]) -> Option<&'a Value> {
+pub(crate) fn first<'a>(payload: &'a Map<String, Value>, keys: &[&str]) -> Option<&'a Value> {
     keys.iter().map(|k| payload.get(*k)).find(|v| truthy(*v)).flatten()
 }
 
 /// `str(v)` of a JSON value, or `None` where this port does not spell it as Python does (a float, a list or an object).
-fn py_str(v: &Value) -> Option<String> {
+pub(crate) fn py_str(v: &Value) -> Option<String> {
     Some(match v {
         Value::Null => "None".into(),
         Value::Bool(true) => "True".into(),
@@ -60,7 +60,7 @@ fn py_str(v: &Value) -> Option<String> {
 }
 
 /// `str(v or "")`.
-fn text_or_empty(v: Option<&Value>) -> Option<String> {
+pub(crate) fn text_or_empty(v: Option<&Value>) -> Option<String> {
     if !truthy(v) {
         return Some(String::new());
     }
@@ -75,7 +75,7 @@ fn stripped_or_none(v: Option<&Value>) -> Option<Value> {
 }
 
 /// `str(v or "")` of a column; `None` for a float or blob, whose spelling is not checked here.
-fn column_text(v: ValueRef<'_>) -> Option<String> {
+pub(crate) fn column_text(v: ValueRef<'_>) -> Option<String> {
     match v {
         ValueRef::Null | ValueRef::Integer(0) => Some(String::new()),
         ValueRef::Integer(i) => Some(i.to_string()),
@@ -94,7 +94,7 @@ fn json_column(v: ValueRef<'_>) -> Option<Value> {
 }
 
 /// `list_for_site`'s `norm`: NFKD, casefold, the combining marks dropped, white space made single spaces. Plain text only (see `plain`).
-fn norm(s: &str) -> Option<String> {
+pub(crate) fn norm(s: &str) -> Option<String> {
     if !plain(s) {
         return None;
     }

@@ -21,6 +21,7 @@ mod native_media;
 mod native_performer_audit;
 mod native_photos;
 mod native_play;
+mod native_scene_review;
 mod native_settings;
 mod native_similar;
 mod native_stream;

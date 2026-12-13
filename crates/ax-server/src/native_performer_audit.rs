@@ -38,7 +38,7 @@ pub(crate) fn canonical_key(s: &str) -> String {
 }
 
 /// `entity_identity.display_name`: Python's white space runs made one space, the ends trimmed.
-fn display_name(s: &str) -> String {
+pub(crate) fn display_name(s: &str) -> String {
     s.split(is_py_space).filter(|w| !w.is_empty()).collect::<Vec<_>>().join(" ")
 }
 

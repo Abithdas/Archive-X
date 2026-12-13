@@ -383,7 +383,7 @@ fn comma_values(params: &HashMap<String, String>, key: &str) -> Vec<String> {
 
 /// `int(v)` where `v` is plain ASCII digits with an optional minus; `None` for the other forms `int()` reads (a plus, an underscore, other
 /// digits), which go to Python, and `Some(Err(()))` for text `int()` refuses outright.
-fn py_int(v: &str) -> Option<Result<i64, ()>> {
+pub(crate) fn py_int(v: &str) -> Option<Result<i64, ()>> {
     if let Some(n) = plain_int(v) {
         return Some(Ok(n));
     }

@@ -1553,3 +1553,86 @@ async fn the_photo_filters_are_pythons_and_keep_to_this_mode() {
     assert_eq!(ids("face_group_id=2").await, Vec::<i64>::new());
     assert_eq!(get(door.addr, "/api/photos?face_scope=named", "").await.status, 401);
 }
+
+#[tokio::test]
+async fn the_scene_match_review_is_pythons_and_keeps_to_this_mode() {
+    let (door, _) = start_door(&["scene_match_review"], false, Duration::from_secs(300)).await;
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    for t in ["settings", "media", "performers", "studios", "video_performers", "local_video_performers", "video_studios", "metadata_suggestions"] {
+        create_table(&c, &snapshot, t);
+    }
+    c.execute_batch(include_str!("scene_review.sql")).unwrap();
+    // Python's own route over the same rows, in each mode (tools/tests/test_rust_scene_review.py keeps the file Python's)
+    let expected: serde_json::Value = serde_json::from_str(include_str!("scene_review_expected.json")).unwrap();
+    const PATH: &str = "/api/metadata/scene-match-review";
+    for mode in ["sfw", "nsfw"] {
+        c.execute("UPDATE settings SET value=?1 WHERE key='content_mode'", [format!("\"{mode}\"")]).unwrap();
+        for (q, body) in expected[mode].as_object().unwrap() {
+            let path = if q.is_empty() { PATH.to_string() } else { format!("{PATH}?{q}") };
+            let r = get(door.addr, &path, AUTH).await;
+            assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"), "{mode} {q}");
+            assert_eq!(String::from_utf8(r.body).unwrap(), body.as_str().unwrap(), "{mode} {q}");
+        }
+    }
+    c.execute("UPDATE settings SET value='\"sfw\"' WHERE key='content_mode'", []).unwrap();
+    let addr = door.addr;
+    let python = |path: String, why: &'static str| async move {
+        assert_eq!(get(addr, &path, AUTH).await.headers["x-served-by"], "python", "{why}");
+    };
+    for (q, why) in [("limit=%2B3", "a plus"), ("limit=1_0", "an underscore"), ("offset=%203", "white space"), ("limit=1&limit=2", "a repeated parameter")] {
+        python(format!("{PATH}?{q}"), why).await;
+    }
+    // what Python reads or fails on its own way; each is put back before the next
+    for (table, set, undo, why) in [
+        (
+            "metadata_suggestions",
+            "payload='{\"performers\": NaN}' WHERE id=3",
+            "payload='{\"performers\": [\"Mia\"]}' WHERE id=3",
+            "NaN, which Python's json reads",
+        ),
+        ("metadata_suggestions", "payload=x'7b7d' WHERE id=3", "payload='{\"performers\": [\"Mia\"]}' WHERE id=3", "a blob payload"),
+        (
+            "metadata_suggestions",
+            "payload='{\"performers\": [\"Ωmega\"]}' WHERE id=3",
+            "payload='{\"performers\": [\"Mia\"]}' WHERE id=3",
+            "a name beyond the characters checked here",
+        ),
+        ("metadata_suggestions", "payload='{\"performers\": [1.5]}' WHERE id=3", "payload='{\"performers\": [\"Mia\"]}' WHERE id=3", "a float name"),
+        (
+            "metadata_suggestions",
+            "payload='{\"performers\": 5}' WHERE id=1",
+            "payload='{}' WHERE id=1",
+            "a number for the performers, which Python fails on",
+        ),
+        (
+            "metadata_suggestions",
+            "payload='{\"_archive_match\": {\"evidence\": 5}}' WHERE id=1",
+            "payload='{}' WHERE id=1",
+            "evidence Python fails to join",
+        ),
+        (
+            "metadata_suggestions",
+            "payload='{\"_archive_match\": {\"evidence\": [\"a\", 1]}}' WHERE id=1",
+            "payload='{}' WHERE id=1",
+            "evidence that is not all text",
+        ),
+        ("metadata_suggestions", "payload='{\"title\": 1e-7}' WHERE id=1", "payload='{}' WHERE id=1", "a float Python spells with an exponent"),
+        ("metadata_suggestions", "payload='{\"id\": 1.5}' WHERE id=18", "payload='{}' WHERE id=18", "a float record id"),
+        ("metadata_suggestions", "score='high' WHERE id=1", "score=0.92 WHERE id=1", "a score float() refuses"),
+        ("media", "source_message_id='x7' WHERE id=1", "source_message_id=101 WHERE id=1", "a message id int() refuses"),
+        ("performers", "name='Σίσυφος' WHERE id=21", "name='Ava Stone' WHERE id=21", "a known name beyond the characters checked here"),
+        ("performers", "aliases='[\"Ωmega\"]' WHERE id=21", "aliases=NULL WHERE id=21", "a known alias beyond the characters checked here"),
+        ("performers", "provider_ids='{\"stashdb\": [1.5]}' WHERE id=23", "provider_ids=NULL WHERE id=23", "a float provider id"),
+        ("studios", "provider_ids='{\"tpdb\": NaN}' WHERE id=21", "provider_ids=NULL WHERE id=21", "NaN among a studio's ids"),
+    ] {
+        c.execute(&format!("UPDATE {table} SET {set}"), []).unwrap();
+        python(PATH.to_string(), why).await;
+        c.execute(&format!("UPDATE {table} SET {undo}"), []).unwrap();
+    }
+    // a page never builds the other rows, so what Python would fail on there does not matter
+    c.execute("UPDATE metadata_suggestions SET payload='{\"performers\": 5}' WHERE id=14", []).unwrap();
+    let r = get(door.addr, &format!("{PATH}?limit=1"), AUTH).await;
+    assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+    assert_eq!(get(door.addr, PATH, "").await.status, 401);
+}

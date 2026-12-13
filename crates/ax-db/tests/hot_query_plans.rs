@@ -2,8 +2,8 @@
 //! docs/rust-migration-plan.md: a full scan of these tables at every request is what made 30.12.3x slow on large libraries).
 //!
 //! The SQL is read from the string literals in `crates/*/src`, as the ownership test does, so a new query is checked without being listed.
-//! A `format!` template is filled in first (`{marks}` becomes `?`, `{ACTIVE_STATUSES}` its value, `{}` after `SET` a column, other `{}` a
-//! `NULL`). Each query is planned on a database made from `schema.sql`, Python's own schema with its indexes. A step that reads a whole hot
+//! A `format!` template is filled in first (`{marks}` becomes `?`, `{ACTIVE_STATUSES}` its value, `{NAME}` the value of a `const NAME: &str`
+//! of the same file, `{}` after `SET` a column, other `{}` a `NULL`). Each query is planned on a database made from `schema.sql`, Python's own schema with its indexes. A step that reads a whole hot
 //! table (`SCAN media`, also under an alias, or a walk over a whole index; see `full_scans`) fails unless it is listed in `ALLOWED` with the
 //! reason it is fine.
 //! A literal that names a hot table but cannot be planned fails too, so nothing slips through as "not SQL".
@@ -19,7 +19,7 @@ use std::collections::BTreeSet;
 use std::fs;
 
 /// SQL (a distinctive part of it) whose whole-table step is fine, and why.
-const ALLOWED: [(&str, &str); 5] = [
+const ALLOWED: [(&str, &str); 8] = [
     (
         "AND NOT EXISTS (SELECT 1 FROM main.video_studios vs WHERE vs.video_id=m.id) LIMIT 1",
         "the missing-studio-links probe before each studio list (Python's own, routes_entity_pages): it stops at the first video with work; \
@@ -47,10 +47,44 @@ const ALLOWED: [(&str, &str); 5] = [
          it reads each once, with one index lookup per row for the registry; read only when the Operations page's duplicate review is opened \
          or refreshed by hand, measured at 270 ms for 40,000 videos with their rows fetched",
     ),
+    (
+        "SELECT COUNT(*) FROM media m JOIN media_field_status fs ON fs.id=m.id WHERE",
+        "the count of the scene match review's unresolved videos (Python's own, routes._scene_match_review_unresolved_catalog): no performer, \
+         no studio or an unresolved state is worked out for each video, which no index holds; read only when the review page is opened or \
+         paged by hand. The count, the page and the channel list (the next two) measured at 225 ms together for 40,000 videos",
+    ),
+    (
+        "fs.missing_performer,fs.missing_studio,fs.unresolved_state FROM media m JOIN media_field_status fs ON fs.id=m.id",
+        "the page of the scene match review's unresolved videos (Python's own, as above): the same per-video test, then sorted by state",
+    ),
+    (
+        "SELECT DISTINCT CAST(m.source_channel AS TEXT) AS channel_id, COALESCE(NULLIF(TRIM(c.title),''),'Unknown channel') AS title FROM media m",
+        "the channels of the scene match review's unresolved videos (Python's own, as above), for its channel filter",
+    ),
 ];
 
 /// Literals that mention a hot table but are not a query on their own (a fragment joined to others at run time), and what they are.
-const NOT_QUERIES: [(&str, &str); 0] = [];
+const NOT_QUERIES: [(&str, &str); 1] = [(
+    "WITH media_field_status AS (",
+    "Python's SCENE_MATCH_FIELD_STATUS_CTE, put in front of the scene match review's queries (native_scene_review.rs); planned as part of each",
+)];
+
+/// The `const NAME: &str = "...";` of a source file, by name.
+fn str_consts(source: &str) -> std::collections::HashMap<String, String> {
+    let mut out = std::collections::HashMap::new();
+    let mut rest = source;
+    while let Some(at) = rest.find("const ") {
+        rest = &rest[at + 6..];
+        let Some((name, after)) = rest.split_once(": &str = ") else { continue };
+        if name.is_empty() || !name.bytes().all(|b| b.is_ascii_uppercase() || b.is_ascii_digit() || b == b'_') {
+            continue;
+        }
+        if let Some(value) = string_literals(after).into_iter().next() {
+            out.insert(name.to_string(), value);
+        }
+    }
+    out
+}
 
 fn is_hot(name: &str) -> bool {
     name == "media" || name == "jobs" || name.starts_with("telegram_document_")
@@ -115,7 +149,7 @@ fn hot_names(sql: &str) -> BTreeSet<String> {
 }
 
 /// The SQL a `format!` template stands for, as far as planning goes.
-fn fill(sql: &str) -> String {
+fn fill(sql: &str, consts: &std::collections::HashMap<String, String>) -> String {
     let mut out = String::new();
     let mut rest = sql;
     while let Some(open) = rest.find('{') {
@@ -127,6 +161,7 @@ fn fill(sql: &str) -> String {
             "marks" => "?",
             "ACTIVE_STATUSES" => ax_db::job_reads::ACTIVE_STATUSES,
             "" if before.ends_with(" SET") => "updated_at=?",
+            name if consts.contains_key(name) => consts[name].as_str(),
             _ => "NULL",
         });
         rest = &rest[open + close + 1..];
@@ -188,7 +223,9 @@ fn queries_on_the_big_tables_use_an_index() {
     let mut used_not_queries = BTreeSet::new();
     for file in &files {
         let shown = file.strip_prefix(&root).unwrap_or(file).display().to_string();
-        for literal in string_literals(&fs::read_to_string(file).unwrap()) {
+        let source = fs::read_to_string(file).unwrap();
+        let consts = str_consts(&source);
+        for literal in string_literals(&source) {
             let names = hot_names(&literal);
             if names.is_empty() {
                 continue;
@@ -198,7 +235,7 @@ fn queries_on_the_big_tables_use_an_index() {
                 continue;
             }
             // one space for each run of white space, so line ends (LF or CRLF) and indents do not matter
-            let sql = fill(&literal).split_whitespace().collect::<Vec<_>>().join(" ");
+            let sql = fill(&literal, &consts).split_whitespace().collect::<Vec<_>>().join(" ");
             match full_scans(&c, &sql, &names) {
                 Err(e) => problems.push(format!("{shown}: cannot plan ({e}): {sql}")),
                 Ok(scans) if scans.is_empty() => checked += 1,
@@ -247,5 +284,10 @@ fn a_full_scan_and_an_alias_are_seen() {
     // a limit does not help when the rows must be sorted first
     let sql = "SELECT * FROM media ORDER BY title LIMIT 20";
     assert_eq!(full_scans(&c, sql, &hot_names(sql)).unwrap(), ["SCAN media"]);
-    assert_eq!(fill("UPDATE jobs SET {} WHERE id IN ({marks})"), "UPDATE jobs SET updated_at=? WHERE id IN (?)");
+    let none = std::collections::HashMap::new();
+    assert_eq!(fill("UPDATE jobs SET {} WHERE id IN ({marks})", &none), "UPDATE jobs SET updated_at=? WHERE id IN (?)");
+    // a constant of the same file is filled in; a name that is not one is a NULL
+    let consts = str_consts("const PART: &str = \"FROM media m\";\nconst lower: &str = \"x\";");
+    assert_eq!(consts.len(), 1);
+    assert_eq!(fill("SELECT m.id {PART} WHERE {other}", &consts), "SELECT m.id FROM media m WHERE NULL");
 }
