@@ -275,7 +275,8 @@ async fn an_empty_library_is_an_empty_list() {
 
 #[tokio::test]
 async fn a_session_in_use_here_slides_its_expiry_now_and_then() {
-    let (door, seen) = start_door(&["photos_channels"], true, Duration::from_millis(400)).await;
+    // the interval is wide enough that a slow runner stays inside it between the first write and the check below
+    let (door, seen) = start_door(&["photos_channels"], true, Duration::from_millis(1500)).await;
     let c = Connection::open(&door.db).unwrap();
     let soon = || far() - 86_000.0; // 400 s from now
     let set = |v: f64| c.execute("UPDATE web_sessions SET expires=?1", [v]).unwrap();
@@ -291,7 +292,7 @@ async fn a_session_in_use_here_slides_its_expiry_now_and_then() {
     assert_eq!(get(door.addr, "/api/photos/channels", AUTH).await.status, 200);
     tokio::time::sleep(Duration::from_millis(100)).await;
     assert!(expires() < soon() + 10.0, "inside the interval nothing more is written");
-    tokio::time::sleep(Duration::from_millis(450)).await;
+    tokio::time::sleep(Duration::from_millis(1600)).await;
     assert_eq!(get(door.addr, "/api/photos/channels", AUTH).await.status, 200);
     tokio::time::sleep(Duration::from_millis(150)).await;
     assert!(expires() > soon() + month, "after the interval it is written again");
