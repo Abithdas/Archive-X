@@ -7,6 +7,7 @@ pub mod learning;
 pub mod names;
 pub mod native;
 mod native_ai;
+mod native_auto_match;
 mod native_career;
 mod native_desktop;
 mod native_duplicates;

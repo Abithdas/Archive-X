@@ -1213,3 +1213,105 @@ async fn the_entity_lookup_is_pythons_and_keeps_to_this_mode() {
     assert_eq!(body(get(door.addr, &performers, AUTH).await), SFW_PERFORMERS, "back to the same rows, the same answer");
     assert_eq!(get(door.addr, &performers, "").await.status, 401);
 }
+
+#[tokio::test]
+async fn the_auto_match_review_is_pythons_and_keeps_to_this_mode() {
+    let (door, _) = start_door(&["auto_match_review"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    create_table(&c, &snapshot, "metadata_mapping_locks");
+    // the rows of the Python run that gave the answers below (auto_match_review.candidates): a match today's rule would only suggest,
+    // one it would still apply (42), a locked one (43), a mark in another case (44, LIKE finds it, Python's `in` does not), a deleted
+    // and a verified video, a low one with nothing applied, two performers named in a fused filename, and an adult one (49)
+    let rows: serde_json::Value = serde_json::from_str(
+        r#"[
+ [41, "-501", 1, "Riley Reid Pool Party.mp4", "Pool Party", "Brazzle", {"confidence": "filename search — please confirm", "title": "Office Affair", "performers": ["Riley Reid"], "source": "tpdb"}, "MATCHED", null],
+ [42, "-501", 2, "Riley Reid Office Affair.mp4", "Office Affair", null, {"confidence": "filename search — please confirm", "title": "Office Affair", "performers": ["Riley Reid"], "source": "tpdb"}, "MATCHED", null],
+ [43, "-501", 3, "Riley Reid Pool Party 2.mp4", null, null, {"confidence": "filename search", "title": "Office Affair", "performers": ["Riley Reid"]}, "MATCHED", null],
+ [44, "-501", 4, "clip4.mp4", null, null, {"confidence": "Filename Search", "title": "X"}, "MATCHED", null],
+ [45, "-501", 5, "clip5.mp4", null, null, {"confidence": "filename search", "title": "X"}, "MATCHED", "SOURCE_DELETED"],
+ [46, "-501", 6, "clip6.mp4", null, null, {"confidence": "filename search", "title": "X"}, "VERIFIED", null],
+ [47, "-501", 7, "clip.mp4", null, null, {"confidence": "filename search", "title": "Something Else", "performers": [], "source": null}, "MATCHED", "ACTIVE"],
+ [48, "-501", 8, "AvaStone MiaRivera 2023.mp4", "Beach Day", "Velvet", {"confidence": "filename search", "title": "Beach Day", "performer_details": [{"name": "Ava Stone"}, {"name": "Mia Rivera"}, {"name": "Li Na"}, "Zed Q"], "source": "stashdb"}, "MATCHED", null],
+ [49, "-502", 9, "Riley Reid Pool Party.mp4", "Adult", null, {"confidence": "filename search", "title": "Office Affair", "performers": ["Riley Reid"], "source": "tpdb"}, "MATCHED", null]
+]"#,
+    )
+    .unwrap();
+    for r in rows.as_array().unwrap() {
+        let text = |i: usize| r[i].as_str().map(str::to_string);
+        c.execute(
+            "INSERT INTO media(id,source_channel,source_message_id,filename,title,site_name,provider_payload,identification_state,status) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9)",
+            (r[0].as_i64(), text(1), r[2].as_i64(), text(3), text(4), text(5), r[6].to_string(), text(7), text(8)),
+        )
+        .unwrap();
+    }
+    c.execute_batch(
+        "INSERT INTO metadata_mapping_locks(video_id,locked) VALUES (43,1),(41,0);
+         INSERT INTO performers(id,name,content_rating) VALUES (1,'Riley Reid','sfw'),(2,'Ana','sfw'),(3,'Adult Star','nsfw');
+         INSERT INTO video_performers(video_id,performer_id) VALUES (41,1),(41,2),(41,3),(49,3);",
+    )
+    .unwrap();
+    const SFW: &str = r#"{"count":3,"items":[{"video_id":48,"channel_id":"-501","message_id":8,"filename":"AvaStone MiaRivera 2023.mp4","applied_title":"Beach Day","applied_studio":"Velvet","applied_performers":[],"provider":"stashdb","current_rule":"MEDIUM","reason":"filename/provider agreement: performer name matched (Ava Stone, Mia Rivera); confirmation recommended"},{"video_id":47,"channel_id":"-501","message_id":7,"filename":"clip.mp4","applied_title":"","applied_studio":"","applied_performers":[],"provider":"","current_rule":"LOW","reason":"filename heuristic only — please confirm"},{"video_id":41,"channel_id":"-501","message_id":1,"filename":"Riley Reid Pool Party.mp4","applied_title":"Pool Party","applied_studio":"Brazzle","applied_performers":["Ana","Riley Reid"],"provider":"tpdb","current_rule":"MEDIUM","reason":"filename/provider agreement: performer name matched (Riley Reid); confirmation recommended"}]}"#;
+    let path = "/api/metadata/auto-match-review";
+    let body = |r: Reply| {
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+        String::from_utf8(r.body).unwrap()
+    };
+    assert_eq!(body(get(door.addr, path, AUTH).await), SFW, "Python's answer, with no adult video or performer in it");
+    c.execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    assert_eq!(
+        body(get(door.addr, path, AUTH).await),
+        r#"{"count":1,"items":[{"video_id":49,"channel_id":"-502","message_id":9,"filename":"Riley Reid Pool Party.mp4","applied_title":"Adult","applied_studio":"","applied_performers":["Adult Star"],"provider":"tpdb","current_rule":"MEDIUM","reason":"filename/provider agreement: performer name matched (Riley Reid); confirmation recommended"}]}"#
+    );
+    c.execute("UPDATE settings SET value='\"sfw\"' WHERE key='content_mode'", []).unwrap();
+    // what Python reads its own way; each is put back before the next
+    let addr = door.addr;
+    let python = |why: &'static str| async move {
+        assert_eq!(get(addr, path, AUTH).await.headers["x-served-by"], "python", "{why}");
+    };
+    for (set, undo, why) in [
+        ("filename='Zoë Pool.mp4'", "filename='clip.mp4'", "an accent in a filename"),
+        ("filename='clip\t.mp4'", "filename='clip.mp4'", "a tab in a filename"),
+        (
+            "provider_payload='{\"confidence\": \"filename search\", \"title\": NaN}'",
+            "provider_payload='{\"confidence\": \"filename search\", \"title\": \"Something Else\", \"performers\": [], \"source\": null}'",
+            "NaN, which Python's json reads",
+        ),
+        (
+            "provider_payload=CAST('{\"confidence\": \"filename search\"}' AS BLOB)",
+            "provider_payload='{\"confidence\": \"filename search\", \"title\": \"Something Else\", \"performers\": [], \"source\": null}'",
+            "a blob payload",
+        ),
+        (
+            "provider_payload='{\"confidence\": \"filename search\", \"title\": 5}'",
+            "provider_payload='{\"confidence\": \"filename search\", \"title\": \"Something Else\", \"performers\": [], \"source\": null}'",
+            "a number for a title",
+        ),
+        (
+            "provider_payload='{\"confidence\": \"filename search\", \"performers\": \"Riley\"}'",
+            "provider_payload='{\"confidence\": \"filename search\", \"title\": \"Something Else\", \"performers\": [], \"source\": null}'",
+            "a string of performers",
+        ),
+        (
+            "provider_payload='{\"confidence\": \"filename search\", \"source\": 7}'",
+            "provider_payload='{\"confidence\": \"filename search\", \"title\": \"Something Else\", \"performers\": [], \"source\": null}'",
+            "a number for a source",
+        ),
+        ("source_message_id='7a'", "source_message_id=7", "a message id Python's int() refuses"),
+    ] {
+        c.execute(&format!("UPDATE media SET {set} WHERE id=47"), []).unwrap();
+        python(why).await;
+        c.execute(&format!("UPDATE media SET {undo} WHERE id=47"), []).unwrap();
+    }
+    // an applied title or studio is only shown, not compared word by word: any text is answered here
+    c.execute("UPDATE media SET title='Évènement — 完整版', site_name='Ünïon' WHERE id=47", []).unwrap();
+    let got = body(get(door.addr, path, AUTH).await);
+    assert!(got.contains(r#""applied_title":"Évènement — 完整版","applied_studio":"Ünïon""#), "{got}");
+    c.execute("UPDATE media SET title=NULL, site_name=NULL WHERE id=47", []).unwrap();
+    c.execute("UPDATE media SET provider_payload='{\"confidence\": [\"filename search\"], \"title\": \"X\"}' WHERE id=44", []).unwrap();
+    python("a list for the confidence (Python's str() of it holds the mark)").await;
+    c.execute("UPDATE media SET provider_payload='{\"confidence\": \"Filename Search\", \"title\": \"X\"}' WHERE id=44", []).unwrap();
+    assert_eq!(body(get(door.addr, path, AUTH).await), SFW, "back to the same rows, the same answer");
+    assert_eq!(get(door.addr, path, "").await.status, 401);
+}

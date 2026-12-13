@@ -170,6 +170,14 @@ def seed_videos(c):
     c.execute("UPDATE performers SET content_rating='sfw' WHERE id IN (7,8,11,12)")
     c.execute("UPDATE studios SET content_rating='sfw' WHERE id IN (5,6)")
     c.execute("UPDATE tags SET content_rating='sfw' WHERE id IN (7,8)")
+    # earlier filename auto-matches for /api/metadata/auto-match-review: SFW 6 and 7, NSFW 4, and 5 whose mark is in another case
+    for vid, payload in [
+        (6, {"confidence": "filename search — please confirm", "title": "File Party", "performers": ["Sofia Marchetti"], "source": "tpdb"}),
+        (7, {"confidence": "filename search", "title": "Other", "performer_details": [{"name": "Nina Volkov"}], "source": "stashdb"}),
+        (4, {"confidence": "filename search", "title": "File", "performers": ["Ava Stone"], "source": "tpdb"}),
+        (5, {"confidence": "Filename Search", "title": "X"}),
+    ]:
+        c.execute("UPDATE media SET provider_payload=? WHERE id=?", (json.dumps(payload, ensure_ascii=False), vid))
     # Performer records that may be one person (GET /api/performers/duplicate-audit), in each mode: the same name spelled twice, a shared
     # provider id, an alias, a conflicting provider id, a similar name, title fragments, and an SFW and an NSFW record with one name, which
     # must never be paired in either mode. canonical_key is unique, so the records that share a name carry a stored key of an older version

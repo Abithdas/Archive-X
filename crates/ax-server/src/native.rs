@@ -81,6 +81,7 @@ pub const ROUTES: &[&str] = &[
     "duplicates_all",
     "performer_duplicate_audit",
     "entity_lookup",
+    "auto_match_review",
     "desktop_session",
     "auth_login",
     "auth_logout",
@@ -413,6 +414,7 @@ impl Native {
             "/api/channel-maintenance/duplicates/all" => ("duplicates_all", None),
             "/api/performers/duplicate-audit" => ("performer_duplicate_audit", None),
             "/api/entity-lookup" => ("entity_lookup", None),
+            "/api/metadata/auto-match-review" => ("auto_match_review", None),
             "/api/photos/faces/performers" => ("face_performer_search", None),
             "/api/photos/faces/of-photo" => ("faces_of_photo", None),
             "/desktop/session" => ("desktop_session", None),
@@ -590,6 +592,11 @@ impl Native {
             }
             "mapping_locks" => {
                 let resp = self.mapping_locks(query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "auto_match_review" => {
+                let resp = self.auto_match_review(headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }
