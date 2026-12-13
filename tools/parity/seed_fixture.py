@@ -299,6 +299,18 @@ def seed_photos(c, data_dir: Path):
     for pid in ids[:9]:
         c.execute("INSERT INTO photo_face_analysis(photo_id,status,face_count,analyzed_at,updated_at) VALUES(?,?,?,?,?)", (pid, "COMPLETE", 1, ts, ts))
     c.execute("UPDATE photo_library_items SET caption='Mia Rivera shoot' WHERE id=?", (ids[4],))
+    # SFW faces and the content tags of both modes, for the photo filters: photos 25 to 32 are in the SFW channel -1003. Group 4 is named
+    # (performer 7), group 5 is not; 25 to 28 are analysed (27 and 28 with no face found), 29 to 32 not yet
+    sfw = ids[24:32]
+    for gid, label, perf in [(4, "Face group 4", 7), (5, "Face group 5", None)]:
+        c.execute("INSERT INTO photo_face_groups(id,label,performer_id,created_at,updated_at) VALUES(?,?,?,?,?)", (gid, label, perf, ts, ts))
+    for pid, index, gid in [(sfw[0], 0, 4), (sfw[1], 0, 5), (sfw[1], 1, 4)]:
+        c.execute("INSERT INTO photo_face_detections(photo_id,face_index,group_id,bbox_json,embedding_json,crop_path,created_at,updated_at) VALUES(?,?,?,'[0,0,10,10]','[]','',?,?)",
+                  (pid, index, gid, ts, ts))
+    for pid in sfw[:4]:
+        c.execute("INSERT INTO photo_face_analysis(photo_id,status,face_count,analyzed_at,updated_at) VALUES(?,?,?,?,?)", (pid, "COMPLETE", 1, ts, ts))
+    for pid, tag in [(ids[0], "breasts"), (ids[1], "breasts"), (ids[1], "hair_blonde"), (sfw[0], "hair_blonde"), (sfw[1], "feet"), (sfw[1], "hair_blonde")]:
+        c.execute("INSERT INTO photo_content_tags(photo_id,tag) VALUES(?,?)", (pid, tag))
     c.execute("INSERT INTO performer_face_embeddings VALUES(?,?,?,?)", (1, "k", json.dumps([x + rng.gauss(0, 0.03) for x in base_vec]), ts))
     c.execute("INSERT INTO performer_face_embeddings VALUES(?,?,?,?)", (2, "k", json.dumps(vec(rng)), ts))
     return n

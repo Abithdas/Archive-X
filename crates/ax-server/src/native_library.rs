@@ -6,6 +6,7 @@
 
 use std::collections::HashMap;
 
+use ax_config::pyfmt::py_strip;
 use ax_db::rusqlite::types::Value as Sql;
 use ax_db::rusqlite::Connection;
 use hyper::{HeaderMap, Response, StatusCode};
@@ -337,17 +338,65 @@ impl Native {
     }
 }
 
-/// `GET /api/photos` for the plain cases: channels, the four sort orders and paging. A search, favourites, face or content filters, or a
-/// number Python would read differently all go on to Python.
-fn photos_request(params: &HashMap<String, String>) -> Option<(i64, i64, Vec<String>, &'static str)> {
-    for (k, v) in params {
-        let known = matches!(k.as_str(), "page" | "per" | "channels" | "sort");
-        if !known && !v.trim().is_empty() {
-            return None; // q, favorites, face_*, content_tags ... (an empty value changes nothing)
-        }
-        if !known && !matches!(k.as_str(), "q" | "favorites" | "favorite_ids" | "face_group_id" | "face_performer_id" | "face_group_ids" | "content_tags" | "face_scope") {
-            return None;
-        }
+/// `photo_content_tags.TAG_LABELS` and `photo_look_tags.LOOK_LABELS`: the tags a photo can be filtered by (`test_rust_photo_tags.py`
+/// keeps this list equal to Python's).
+const PHOTO_TAGS: [&str; 20] = [
+    "breasts",
+    "buttocks",
+    "genitals_female",
+    "genitals_male",
+    "anus",
+    "chest_male",
+    "belly",
+    "armpits",
+    "feet",
+    "hair_blonde",
+    "hair_brunette",
+    "hair_black",
+    "hair_red",
+    "hair_gray",
+    "hair_dyed",
+    "hair_long",
+    "hair_medium",
+    "hair_short",
+    "hair_bob",
+    "hair_bald",
+];
+
+const NAMED_FACE: &str = "EXISTS (SELECT 1 FROM photo_face_detections fd JOIN photo_face_groups fg ON fg.id=fd.group_id WHERE fd.photo_id=p.id AND fg.performer_id IS NOT NULL)";
+const ANY_FACE: &str = "EXISTS (SELECT 1 FROM photo_face_detections fd WHERE fd.photo_id=p.id)";
+const ANALYSED: &str = "EXISTS (SELECT 1 FROM photo_face_analysis a WHERE a.photo_id=p.id AND a.status='COMPLETE')";
+
+/// A photo page request as `photo_library_list` reads it: page, per, sort, and `_photo_filters`' WHERE parts with their parameters.
+struct PhotosRequest {
+    page: i64,
+    per: i64,
+    sort: &'static str,
+    clauses: Vec<String>,
+    params: Vec<Sql>,
+}
+
+/// The comma-separated values of a parameter, stripped, the empty ones dropped (`[v.strip() for v in s.split(",") if v.strip()]`).
+fn comma_values(params: &HashMap<String, String>, key: &str) -> Vec<String> {
+    params.get(key).map(String::as_str).unwrap_or("").split(',').map(py_strip).filter(|v| !v.is_empty()).map(str::to_string).collect()
+}
+
+/// `int(v)` where `v` is plain ASCII digits with an optional minus; `None` for the other forms `int()` reads (a plus, an underscore, other
+/// digits), which go to Python, and `Some(Err(()))` for text `int()` refuses outright.
+fn py_int(v: &str) -> Option<Result<i64, ()>> {
+    if let Some(n) = plain_int(v) {
+        return Some(Ok(n));
+    }
+    let refused = v.bytes().all(|b| b.is_ascii_alphabetic() || matches!(b, b'.' | b'-' | b'/' | b':' | b',' | b'#' | b'%' | b'*'));
+    refused.then_some(Err(()))
+}
+
+/// `GET /api/photos`: what Python reads its own way goes on to Python (`None`); a request Python refuses is its 400 (`Some(Err(..))`).
+fn photos_request(params: &HashMap<String, String>) -> Option<Result<PhotosRequest, &'static str>> {
+    const KNOWN: [&str; 12] =
+        ["page", "per", "channels", "sort", "q", "favorites", "favorite_ids", "face_group_id", "face_performer_id", "face_group_ids", "content_tags", "face_scope"];
+    if params.keys().any(|k| !KNOWN.contains(&k.as_str())) {
+        return None;
     }
     let number = |k: &str, default: i64| -> Option<i64> {
         match params.get(k).map(String::as_str) {
@@ -357,37 +406,112 @@ fn photos_request(params: &HashMap<String, String>) -> Option<(i64, i64, Vec<Str
     };
     let page = number("page", 0)?.max(0);
     let per = number("per", 48)?.clamp(1, 1000);
-    let raw = params.get("channels").map(String::as_str).unwrap_or("");
-    if !raw.is_ascii() {
-        return None;
-    }
-    let mut channels: Vec<String> = Vec::new();
-    for c in raw.split(',').map(str::trim).filter(|c| !c.is_empty()) {
-        if !channels.iter().any(|x| x == c) {
-            channels.push(c.to_string());
-        }
-    }
-    channels.truncate(250);
     let sort = match params.get("sort").map(String::as_str).unwrap_or("date_desc") {
         "date_asc" => "date_asc",
         "name_asc" => "name_asc",
         "size_desc" => "size_desc",
         _ => "date_desc",
     };
-    Some((page, per, channels, sort))
+    let text = |k: &str| py_strip(params.get(k).map(String::as_str).unwrap_or("")).to_string();
+    // _photo_filters, in its order (its 400s come in this order too)
+    let mut channels: Vec<String> = Vec::new();
+    for c in comma_values(params, "channels") {
+        if !channels.contains(&c) {
+            channels.push(c);
+        }
+    }
+    channels.truncate(250);
+    let search: String = text("q").chars().take(200).collect();
+    let positive = |k: &str, refusal: &'static str| -> Option<Result<Option<i64>, &'static str>> {
+        let raw = text(k);
+        if raw.is_empty() {
+            return Some(Ok(None));
+        }
+        Some(match py_int(&raw)? {
+            Ok(n) if n > 0 => Ok(Some(n)),
+            _ => Err(refusal),
+        })
+    };
+    let group = match positive("face_group_id", "face_group_id must be a positive integer")? {
+        Ok(g) => g,
+        Err(e) => return Some(Err(e)),
+    };
+    let performer = match positive("face_performer_id", "face_performer_id must be a positive integer")? {
+        Ok(p) => p,
+        Err(e) => return Some(Err(e)),
+    };
+    let mut groups: Vec<i64> = Vec::new();
+    for v in comma_values(params, "face_group_ids").iter().take(300) {
+        match py_int(v)? {
+            Ok(n) if n > 0 && !groups.contains(&n) => groups.push(n),
+            Ok(_) => {}
+            Err(()) => return Some(Err("face_group_ids must be comma-separated positive integers")),
+        }
+    }
+    let mut clauses = vec!["1=1".to_string()];
+    let mut values: Vec<Sql> = Vec::new();
+    let marks = |n: usize| vec!["?"; n].join(",");
+    if !channels.is_empty() {
+        clauses.push(format!("p.channel_id IN ({})", marks(channels.len())));
+        values.extend(channels.into_iter().map(Sql::Text));
+    }
+    if !search.is_empty() {
+        clauses.push("(p.filename LIKE ? OR p.caption LIKE ? OR c.title LIKE ?)".into());
+        values.extend(std::iter::repeat_n(Sql::Text(format!("%{search}%")), 3));
+    }
+    if matches!(text("favorites").to_lowercase().as_str(), "1" | "true" | "yes") {
+        let mut favorites: Vec<i64> = Vec::new();
+        for v in comma_values(params, "favorite_ids").iter().take(900) {
+            match py_int(v)? {
+                Ok(n) if n > 0 && !favorites.contains(&n) => favorites.push(n),
+                _ => {} // not a number: skipped, as in Python
+            }
+        }
+        if favorites.is_empty() {
+            clauses.push("0=1".into());
+        } else {
+            clauses.push(format!("p.id IN ({})", marks(favorites.len())));
+            values.extend(favorites.into_iter().map(Sql::Integer));
+        }
+    }
+    if let Some(p) = performer {
+        clauses.push("EXISTS (SELECT 1 FROM photo_face_detections fd JOIN photo_face_groups fg ON fg.id=fd.group_id WHERE fd.photo_id=p.id AND fg.performer_id=?)".into());
+        values.push(Sql::Integer(p));
+    } else if !groups.is_empty() {
+        clauses.push(format!("EXISTS (SELECT 1 FROM photo_face_detections fd WHERE fd.photo_id=p.id AND fd.group_id IN ({}))", marks(groups.len())));
+        values.extend(groups.into_iter().map(Sql::Integer));
+    } else if let Some(g) = group {
+        clauses.push("EXISTS (SELECT 1 FROM photo_face_detections fd WHERE fd.photo_id=p.id AND fd.group_id=?)".into());
+        values.push(Sql::Integer(g));
+    }
+    match text("face_scope").to_lowercase().as_str() {
+        "named" => clauses.push(NAMED_FACE.into()),
+        "unnamed" => clauses.push(format!("({ANY_FACE} AND NOT {NAMED_FACE})")),
+        "no_face" => clauses.push(format!("({ANALYSED} AND NOT {ANY_FACE})")),
+        "pending" => clauses.push(format!("(NOT {ANALYSED})")),
+        _ => {}
+    }
+    let mut ticked: Vec<String> = Vec::new();
+    for t in comma_values(params, "content_tags") {
+        if !ticked.contains(&t) {
+            ticked.push(t);
+        }
+    }
+    for t in ticked.into_iter().filter(|t| PHOTO_TAGS.contains(&t.as_str())).take(9) {
+        clauses.push("EXISTS (SELECT 1 FROM photo_content_tags ct WHERE ct.photo_id=p.id AND ct.tag=?)".into());
+        values.push(Sql::Text(t));
+    }
+    Some(Ok(PhotosRequest { page, per, sort, clauses, params: values }))
 }
 
-fn photos_payload(c: &Connection, page: i64, per: i64, channels: &[String], sort: &'static str) -> ax_db::rusqlite::Result<Value> {
+fn photos_payload(c: &Connection, r: PhotosRequest) -> ax_db::rusqlite::Result<Value> {
+    let PhotosRequest { page, per, sort, clauses, mut params } = r;
+    let w = clauses.join(" AND ");
     let order = match sort {
         "date_asc" => "COALESCE(NULLIF(p.message_date,''),p.created_at) ASC,p.message_id ASC",
         "name_asc" => "p.filename COLLATE NOCASE ASC,p.message_id DESC",
         "size_desc" => "p.size DESC,p.message_id DESC",
         _ => "COALESCE(NULLIF(p.message_date,''),p.created_at) DESC,p.message_id DESC",
-    };
-    let (w, mut params): (String, Vec<Sql>) = if channels.is_empty() {
-        ("1=1".into(), Vec::new())
-    } else {
-        (format!("1=1 AND p.channel_id IN ({})", vec!["?"; channels.len()].join(",")), channels.iter().map(|c| Sql::Text(c.clone())).collect())
     };
     let total: i64 = c.query_row(
         &format!("SELECT COUNT(*) AS n FROM photo_library_items p LEFT JOIN channels c ON c.telegram_id=p.channel_id WHERE {w}"),
@@ -426,8 +550,11 @@ fn photos_payload(c: &Connection, page: i64, per: i64, channels: &[String], sort
 
 impl Native {
     pub(crate) async fn photos_list(&self, query: Option<&str>, request: &HeaderMap) -> Option<Response<Body>> {
-        let (page, per, channels, sort) = photos_request(&query_params(query)?)?;
-        match self.db.read(move |c| photos_payload(c, page, per, &channels, sort)).await {
+        let r = match photos_request(&query_params(query)?)? {
+            Ok(r) => r,
+            Err(refusal) => return Some(json_error(StatusCode::BAD_REQUEST, refusal)),
+        };
+        match self.db.read(move |c| photos_payload(c, r)).await {
             Ok(v) => Some(json_response(request, serde_json::to_vec(&v).unwrap_or_default())),
             Err(e) => {
                 tracing::error!("photos: {e}");

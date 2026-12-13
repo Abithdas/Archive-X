@@ -1457,3 +1457,93 @@ async fn suggested_videos_are_pythons_and_keep_to_this_mode() {
     assert_eq!(body(get(door.addr, "/api/performers/21/suggested", AUTH).await), PERFORMER);
     assert_eq!(get(door.addr, "/api/performers/21/suggested", "").await.status, 401);
 }
+
+#[tokio::test]
+async fn the_photo_filters_are_pythons_and_keep_to_this_mode() {
+    let (door, _) = start_door(&["photos_list"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    for t in ["photo_face_groups", "photo_face_detections", "photo_face_analysis", "photo_content_tags"] {
+        create_table(&c, &snapshot, t);
+    }
+    // photo 2 is NSFW, the rest SFW; newest first is the highest id. Group 1 is named (performer 21), group 2 is not. 1, 3, 4, 5 and the
+    // NSFW 2 are analysed, 6 is not; 5 has no face. (Each filter's SQL is Python's; tools/parity checks the answers against Python.)
+    c.execute("UPDATE photo_library_items SET id=CASE channel_id WHEN '-501' THEN 1 ELSE 2 END", []).unwrap();
+    for id in [3, 4, 5, 6] {
+        c.execute("INSERT INTO photo_library_items(id,channel_id,message_id) VALUES (?1,'-501',?1)", [id]).unwrap();
+    }
+    c.execute_batch(
+        "UPDATE photo_library_items SET message_date='2025-01-0'||id, filename='p'||id||'.jpg', caption=CASE id WHEN 5 THEN 'beach day' END;
+         INSERT INTO photo_face_groups(id,label,performer_id) VALUES (1,'g1',21),(2,'g2',NULL);
+         INSERT INTO photo_face_detections(photo_id,face_index,group_id) VALUES (1,0,1),(3,0,2),(2,0,1),(4,0,2),(4,1,1);
+         INSERT INTO photo_face_analysis(photo_id,status) VALUES (1,'COMPLETE'),(3,'COMPLETE'),(4,'COMPLETE'),(5,'COMPLETE'),(2,'COMPLETE'),(6,'PENDING');
+         INSERT INTO photo_content_tags(photo_id,tag) VALUES (1,'feet'),(3,'feet'),(3,'hair_red'),(2,'feet');",
+    )
+    .unwrap();
+    let addr = door.addr;
+    let ids = |query: &'static str| async move {
+        let r = get(addr, &format!("/api/photos?{query}"), AUTH).await;
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"), "{query}");
+        let v: serde_json::Value = serde_json::from_slice(&r.body).unwrap();
+        let got: Vec<i64> = v["items"].as_array().unwrap().iter().map(|x| x["id"].as_i64().unwrap()).collect();
+        assert_eq!(v["total"].as_u64(), Some(got.len() as u64), "{query}");
+        got
+    };
+    assert_eq!(ids("").await, [6, 5, 4, 3, 1], "no adult photo");
+    for (query, want) in [
+        ("face_scope=named", vec![4, 1]),
+        ("face_scope=%20UNNAMED%20", vec![3]),
+        ("face_scope=no_face", vec![5]),
+        ("face_scope=pending", vec![6]),
+        ("face_scope=other", vec![6, 5, 4, 3, 1]),
+        ("face_group_id=2", vec![4, 3]),
+        ("face_performer_id=21", vec![4, 1]),
+        ("face_group_ids=2,1,-4,2", vec![4, 3, 1]),
+        ("face_group_ids=-4,0", vec![6, 5, 4, 3, 1]), // no positive id: no group filter at all
+        ("face_performer_id=21&face_group_ids=2", vec![4, 1]),
+        ("face_group_ids=2&face_group_id=1", vec![4, 3]),
+        ("favorites=1&favorite_ids=5,x,2,-1", vec![5]),
+        ("favorites=%20Yes%20&favorite_ids=", vec![]),
+        ("favorites=0&favorite_ids=5", vec![6, 5, 4, 3, 1]),
+        ("content_tags=feet,hair_red", vec![3]),
+        ("content_tags=feet,nope,feet", vec![3, 1]),
+        ("content_tags=nope1,nope2,nope3,nope4,nope5,nope6,nope7,nope8,nope9,feet", vec![3, 1]),
+        ("q=%20beach%20", vec![5]),
+        ("q=P3", vec![3]),
+        ("q=%25", vec![6, 5, 4, 3, 1]),
+        ("channels=-502", vec![]),
+    ] {
+        assert_eq!(ids(query).await, want, "{query}");
+    }
+    // a tenth known tag is not used: Python keeps the first nine, which photo 6 has, so it is listed although it has no feet tag
+    for tag in ["hair_blonde", "hair_black", "hair_gray", "hair_dyed", "hair_long", "hair_medium", "hair_short", "hair_bob", "hair_bald"] {
+        c.execute("INSERT INTO photo_content_tags(photo_id,tag) VALUES (6,?1)", [tag]).unwrap();
+    }
+    assert_eq!(ids("content_tags=hair_blonde,hair_black,hair_gray,hair_dyed,hair_long,hair_medium,hair_short,hair_bob,hair_bald,feet").await, [6]);
+    // a repeated tag counts once towards the nine: here the second tag is used, and no photo has both
+    assert_eq!(
+        ids("content_tags=hair_blonde,hair_blonde,hair_blonde,hair_blonde,hair_blonde,hair_blonde,hair_blonde,hair_blonde,hair_blonde,feet").await,
+        Vec::<i64>::new()
+    );
+    for (query, detail) in [
+        ("face_group_id=0", "face_group_id must be a positive integer"),
+        ("face_group_id=abc", "face_group_id must be a positive integer"),
+        ("face_performer_id=-2", "face_performer_id must be a positive integer"),
+        ("face_group_ids=1,x", "face_group_ids must be comma-separated positive integers"),
+        ("face_group_id=0&face_performer_id=x", "face_group_id must be a positive integer"),
+    ] {
+        let r = get(door.addr, &format!("/api/photos?{query}"), AUTH).await;
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (400, "rust"), "{query}");
+        assert_eq!(String::from_utf8(r.body).unwrap(), format!("{{\"detail\":\"{detail}\"}}"));
+    }
+    for query in ["face_group_id=%2B1", "face_group_ids=1_0", "favorites=1&favorite_ids=%D9%A3", "face_scope=named&face_scope=pending"] {
+        assert_eq!(get(door.addr, &format!("/api/photos?{query}"), AUTH).await.headers["x-served-by"], "python", "{query}");
+    }
+    // NSFW: the adult photo's face and tag, and none of SFW's
+    c.execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    assert_eq!(ids("face_scope=named").await, [2]);
+    assert_eq!(ids("content_tags=feet").await, [2]);
+    assert_eq!(ids("face_group_id=2").await, Vec::<i64>::new());
+    assert_eq!(get(door.addr, "/api/photos?face_scope=named", "").await.status, 401);
+}

@@ -271,7 +271,7 @@ async fn a_studios_metadata_has_the_row_and_its_providers() {
 }
 
 #[tokio::test]
-async fn photos_are_listed_with_their_urls_and_filters_go_to_python() {
+async fn photos_are_listed_with_their_urls_and_odd_numbers_go_to_python() {
     let d = door(|c| {
         c.execute("INSERT INTO photo_library_items(id,channel_id,message_id,filename,size,message_date,updated_at,created_at) VALUES (1,'-1001',5,'b.jpg',10,'2025-01-01','2025-02-02T10:11:12','x'),(2,'-1001',6,'a.jpg',30,'2025-03-01',NULL,'x'),(3,'-1009',7,'c.jpg',20,'','','2025-02-01')", []).unwrap();
     })
@@ -288,7 +288,8 @@ async fn photos_are_listed_with_their_urls_and_filters_go_to_python() {
     let by_size = json(&get(d.addr, "/api/photos?sort=size_desc&channels=-1001,-1001", "").await);
     let ids: Vec<i64> = by_size["items"].as_array().unwrap().iter().map(|x| x["id"].as_i64().unwrap()).collect();
     assert_eq!((by_size["total"].as_i64(), ids), (Some(2), vec![2, 1]));
-    for q in ["q=a", "favorites=1", "face_group_id=3", "per=x", "content_tags=x"] {
+    // the filters are answered here too (native_route.rs checks them against Python); what int() reads its own way is Python's
+    for q in ["per=x", "face_group_id=%2B3", "face_group_ids=1,1_0", "favorites=1&favorite_ids=%D9%A3", "other=1", "q=a&q=b"] {
         assert_eq!(json(&get(d.addr, &format!("/api/photos?{q}"), "").await)["from"], "python", "{q}");
     }
 }
