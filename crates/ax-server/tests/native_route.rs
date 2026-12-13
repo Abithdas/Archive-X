@@ -282,20 +282,26 @@ async fn a_session_in_use_here_slides_its_expiry_now_and_then() {
     let set = |v: f64| c.execute("UPDATE web_sessions SET expires=?1", [v]).unwrap();
     let expires = || -> f64 { c.query_row("SELECT expires FROM web_sessions", [], |r| r.get(0)).unwrap() };
     let month = 29.0 * 24.0 * 3600.0;
+    // the write is a spawned task, so wait for it (up to 10 s on a slow runner) instead of a fixed sleep
+    let slid = || async {
+        let until = std::time::Instant::now() + Duration::from_secs(10);
+        while expires() <= soon() + month && std::time::Instant::now() < until {
+            tokio::time::sleep(Duration::from_millis(20)).await;
+        }
+        expires() > soon() + month
+    };
     set(soon());
     for _ in 0..4 {
         assert_eq!(get(door.addr, "/api/photos/channels", AUTH).await.status, 200);
     }
-    tokio::time::sleep(Duration::from_millis(150)).await;
-    assert!(expires() > soon() + month, "slid to 30 days from now by the front door itself");
+    assert!(slid().await, "slid to 30 days from now by the front door itself");
     set(soon());
     assert_eq!(get(door.addr, "/api/photos/channels", AUTH).await.status, 200);
     tokio::time::sleep(Duration::from_millis(100)).await;
     assert!(expires() < soon() + 10.0, "inside the interval nothing more is written");
     tokio::time::sleep(Duration::from_millis(1600)).await;
     assert_eq!(get(door.addr, "/api/photos/channels", AUTH).await.status, 200);
-    tokio::time::sleep(Duration::from_millis(150)).await;
-    assert!(expires() > soon() + month, "after the interval it is written again");
+    assert!(slid().await, "after the interval it is written again");
     // a refused session writes nothing, and the backend is never asked
     get(door.addr, "/api/photos/channels", "Cookie: session=nope\r\n").await;
     tokio::time::sleep(Duration::from_millis(100)).await;
