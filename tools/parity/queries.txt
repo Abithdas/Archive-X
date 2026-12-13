@@ -89,6 +89,9 @@
 /api/entity-lookup?kind=performers&names=Ava%20Stone,Mia%20Rivera
 /api/entity-lookup?kind=studios&names=Northlight
 /api/entity-lookup?kind=performers&names=
+/api/entity-lookup?kind=performers&names=%5B%22Ava%20Stone%22%2C%20%22sofia%20marchetti%22%2C%20%22NINA%20VOLKOV%22%2C%20%22Zo%C3%AB%20Castellanos-Whitfield%22%2C%20%22nobody%22%2C%20%22Ava%20Stone%22%5D
+/api/entity-lookup?kind=studios&names=%5B%22Northlight%22%2C%20%22velvet%20house%22%2C%20%22SUNRISE%20MEDIA%22%5D
+/api/entity-lookup?kind=performers&names=%5B%5D
 /api/status
 /api/storage
 /api/tag-taxonomy?refresh=1

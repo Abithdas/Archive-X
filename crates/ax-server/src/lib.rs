@@ -10,6 +10,7 @@ mod native_ai;
 mod native_career;
 mod native_desktop;
 mod native_duplicates;
+mod native_entity_lookup;
 mod native_faces;
 mod native_health;
 mod native_library;

@@ -1121,3 +1121,95 @@ async fn the_performer_duplicate_review_is_pythons_and_keeps_to_this_mode() {
     assert_eq!(body(get(door.addr, "/api/performers/duplicate-audit", AUTH).await), EXPECTED, "back to the same rows, the same answer");
     assert_eq!(get(door.addr, "/api/performers/duplicate-audit", "").await.status, 401);
 }
+
+#[tokio::test]
+async fn the_entity_lookup_is_pythons_and_keeps_to_this_mode() {
+    let (door, _) = start_door(&["entity_lookup"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    for t in ["local_video_performers", "performer_image_cache", "studio_image_cache"] {
+        create_table(&c, &snapshot, t);
+    }
+    // video 3 is not in the library yet (no snapshot, say): its links do not count
+    c.execute_batch("CREATE VIEW archive_x_library_media AS SELECT * FROM media WHERE id<>3;").unwrap();
+    // media 1, 3 and 4 SFW, 2 NSFW (create_table makes no primary key, so the ids are set here)
+    c.execute("UPDATE media SET id=CASE source_channel WHEN '-501' THEN 1 ELSE 2 END", []).unwrap();
+    c.execute("INSERT INTO media(id,source_channel,source_message_id) VALUES (3,'-501',9),(4,'-501',10)", []).unwrap();
+    // the rows of the Python run that gave the answers below (performer_catalogue.lookup_entities_sync); 31 is an adult namesake of 21
+    for (id, name, image, gender, rating) in [
+        (21, "Ava Stone", Some("a.jpg"), Some(" Female "), "sfw"),
+        (22, "Zoë Lane", None, Some("Trans woman"), "sfw"),
+        (23, "MIA", Some(""), Some("nonbinary"), "sfw"),
+        (24, "mia", None, None, "sfw"),
+        (25, "Ana", None, Some("5"), "sfw"),
+        (26, "True", None, Some("MALE"), "sfw"),
+        (27, "0", None, None, "sfw"), // the 0 and the empty names asked for are dropped, so neither of these is found
+        (28, "", None, None, "sfw"),
+        (31, "Ava Stone", Some("n.jpg"), Some("female"), "nsfw"),
+        (32, "Nsfw Star", None, Some("male"), "nsfw"),
+    ] {
+        c.execute("INSERT INTO performers(id,name,image,gender,content_rating) VALUES (?1,?2,?3,?4,?5)", (id, name, image, gender, rating)).unwrap();
+    }
+    for (id, name, image, rating) in [(21, "Brazzle", Some("b.png"), "sfw"), (22, "Indie Co", None, "sfw"), (31, "Adult Co", Some("c.png"), "nsfw")] {
+        c.execute("INSERT INTO studios(id,name,image,content_rating) VALUES (?1,?2,?3,?4)", (id, name, image, rating)).unwrap();
+    }
+    c.execute_batch(
+        "INSERT INTO video_performers(video_id,performer_id) VALUES (1,21),(3,21),(2,21),(2,31),(1,22);
+         INSERT INTO local_video_performers(video_id,performer_id) VALUES (1,21),(3,23),(4,23);
+         INSERT INTO video_studios(video_id,studio_id) VALUES (1,21),(2,21),(3,22),(2,31);
+         INSERT INTO performer_image_cache(performer_id,url,data,updated_at) VALUES (21,'u',x'01','t'),(22,'u',x'','t');
+         INSERT INTO studio_image_cache(studio_id,url,data,updated_at) VALUES (21,'b.png',x'01','2026-01-01'),(21,'other',x'01','2026-02-01'),(22,'z',x'01','t'),(31,'c.png',x'01','x');",
+    )
+    .unwrap();
+    let url = |kind: &str, names: &str| format!("/api/entity-lookup?kind={kind}&names={}", percent_encoding::utf8_percent_encode(names, percent_encoding::NON_ALPHANUMERIC));
+    let performers = url("performers", r#"["ava stone", "  ZOË LANE ", "mia", 0, true, "Nsfw Star", "ava stone", null, "ana"]"#);
+    let studios = url("studios", r#"["brazzle", "Indie Co", "adult co"]"#);
+    let body = |r: Reply| {
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+        String::from_utf8(r.body).unwrap()
+    };
+    const SFW_PERFORMERS: &str = r#"[{"id":21,"name":"Ava Stone","image":"a.jpg","gender":"female","video_count":1,"has_cached_image":1},{"id":22,"name":"Zoë Lane","image":null,"gender":"trans","video_count":1,"has_cached_image":0},{"id":23,"name":"MIA","image":"","gender":"","video_count":1,"has_cached_image":0},{"id":24,"name":"mia","image":null,"gender":"","video_count":0,"has_cached_image":0},{"id":25,"name":"Ana","image":null,"gender":"","video_count":0,"has_cached_image":0},{"id":26,"name":"True","image":null,"gender":"male","video_count":0,"has_cached_image":0}]"#;
+    const SFW_STUDIOS: &str = r#"[{"id":21,"name":"Brazzle","image":"b.png","video_count":1,"image_cache_updated_at":"2026-02-01","has_cached_image":1},{"id":22,"name":"Indie Co","image":null,"video_count":0,"image_cache_updated_at":"t","has_cached_image":1}]"#;
+    assert_eq!(body(get(door.addr, &performers, AUTH).await), SFW_PERFORMERS, "Python's answer, with no adult record or adult video in it");
+    assert_eq!(body(get(door.addr, &studios, AUTH).await), SFW_STUDIOS);
+    assert_eq!(body(get(door.addr, "/api/entity-lookup?kind=studios", AUTH).await), "[]");
+    assert_eq!(body(get(door.addr, &url("performers", r#"["", " ", false]"#), AUTH).await), "[]");
+    for bad in [url("people", "[]"), url("performers", r#"{"a": 1}"#), url("performers", r#""ava""#)] {
+        let r = get(door.addr, &bad, AUTH).await;
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (400, "rust"), "{bad}");
+        assert_eq!(String::from_utf8(r.body).unwrap(), r#"{"detail":"kind must be performers or studios, and names a JSON array"}"#);
+    }
+    // NSFW: only the adult records, and their counts take in the adult video
+    c.execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    assert_eq!(
+        body(get(door.addr, &performers, AUTH).await),
+        r#"[{"id":31,"name":"Ava Stone","image":"n.jpg","gender":"female","video_count":1,"has_cached_image":0},{"id":32,"name":"Nsfw Star","image":null,"gender":"male","video_count":0,"has_cached_image":0}]"#
+    );
+    assert_eq!(
+        body(get(door.addr, &studios, AUTH).await),
+        r#"[{"id":31,"name":"Adult Co","image":"c.png","video_count":1,"image_cache_updated_at":"x","has_cached_image":1}]"#
+    );
+    c.execute("UPDATE settings SET value='\"sfw\"' WHERE key='content_mode'", []).unwrap();
+    // what Python reads its own way
+    for (path, why) in [
+        (url("performers", "[\"ava"), "names Python's json refuses (its own message)"),
+        (url("performers", "[NaN]"), "NaN, which Python's json reads"),
+        (url("performers", "[1.5]"), "a float name"),
+        (url("performers", r#"[["ava"]]"#), "a list among the names"),
+        (url("performers", r#"["Σίσυφος"]"#), "a name beyond the characters lowered here"),
+        (url("performers", "[\"a\\tb\"]"), "a tab in a name"),
+        (format!("{performers}&kind=studios"), "a repeated parameter"),
+    ] {
+        assert_eq!(get(door.addr, &path, AUTH).await.headers["x-served-by"], "python", "{why}");
+    }
+    c.execute("UPDATE performers SET gender=x'7472616e73' WHERE id=24", []).unwrap();
+    assert_eq!(get(door.addr, &performers, AUTH).await.headers["x-served-by"], "python", "a blob gender");
+    c.execute("UPDATE performers SET gender='Männlich' WHERE id=24", []).unwrap();
+    assert_eq!(body(get(door.addr, &performers, AUTH).await).matches("\"gender\":\"\"").count(), 3, "a plain-Latin gender is read here");
+    c.execute("UPDATE performers SET gender='ΘΗΛΥ' WHERE id=24", []).unwrap();
+    assert_eq!(get(door.addr, &performers, AUTH).await.headers["x-served-by"], "python", "a gender beyond the characters lowered here");
+    c.execute("UPDATE performers SET gender=NULL WHERE id=24", []).unwrap();
+    assert_eq!(body(get(door.addr, &performers, AUTH).await), SFW_PERFORMERS, "back to the same rows, the same answer");
+    assert_eq!(get(door.addr, &performers, "").await.status, 401);
+}

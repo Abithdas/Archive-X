@@ -26,7 +26,7 @@ use crate::optimize::json_response;
 use crate::proxy::Body;
 
 /// The characters this port reads exactly as Python does (see the module comment).
-fn plain(s: &str) -> bool {
+pub(crate) fn plain(s: &str) -> bool {
     s.chars()
         .all(|c| matches!(c, ' '..='~') || (matches!(c, '\u{c0}'..='\u{17f}') && !matches!(c, '\u{d7}' | '\u{f7}' | '\u{130}' | '\u{131}' | '\u{17f}')))
 }
