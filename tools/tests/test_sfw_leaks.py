@@ -194,3 +194,35 @@ def test_metadata_provenance_shows_only_the_current_modes_videos(tmp_path):
     assert records(1) == [] and records(2) == [M + "2"]       # the adult video's provider ids are not shown in SFW
     _nsfw(c, H)
     assert records(1) == [M + "1"] and records(2) == []
+
+
+def test_the_performer_duplicate_review_and_its_cleanup_stay_in_the_current_mode(tmp_path):
+    db = _db(tmp_path)
+    with db.lock:
+        for pid, name, rating in ((1, "Ava Stone", "nsfw"), (2, "ava stone", "sfw"), (3, "Bea Lane", "sfw"), (4, "bea-lane", "sfw"),
+                                  (5, M + " Star", "nsfw"), (6, M.lower() + " star", "nsfw")):
+            db.conn.execute("INSERT INTO performers(id,name,normalized_name,content_rating) VALUES(?,?,?,?)", (pid, name, name.lower(), rating))
+        db.conn.commit()
+    c, H = _client(db)
+
+    def audit():
+        r = c.get("/api/performers/duplicate-audit", headers=H)
+        assert r.status_code == 200, r.text
+        body = r.json()
+        return body, sorted(sorted(p["id"] for p in g["performers"]) for g in body["groups"] if g["kind"] != "junk_fragment")
+
+    def remaining():
+        with db.lock:
+            return sorted(r[0] for r in db.conn.execute("SELECT id FROM performers WHERE id BETWEEN 1 AND 6"))
+
+    body, groups = audit()
+    assert groups == [[3, 4]] and M not in str(body) and M.lower() not in str(body), body   # the adult namesake of Ava is not paired with her in SFW
+    r = c.post("/api/performers/duplicate-audit/auto-cleanup", headers=H)
+    assert r.status_code == 200, r.text
+    assert M not in str(r.json()), r.json()
+    assert remaining() in ([1, 2, 4, 5, 6], [1, 2, 3, 5, 6]), (r.json(), remaining())   # only the two SFW Beas became one
+    _nsfw(c, H)
+    body, groups = audit()
+    assert groups == [[5, 6]], body                                                     # and the SFW Ava is not paired with the adult one in NSFW
+    assert c.post("/api/performers/duplicate-audit/auto-cleanup", headers=H).status_code == 200
+    assert {1, 2} <= set(remaining()) and len({5, 6} & set(remaining())) == 1          # one record each for the two Avas: never merged across modes

@@ -416,6 +416,7 @@ dependencies = [
  "pbkdf2",
  "percent-encoding",
  "rcgen",
+ "regex",
  "rustls",
  "serde_json",
  "sha2",
@@ -425,6 +426,7 @@ dependencies = [
  "tokio-stream",
  "tracing",
  "tracing-subscriber",
+ "unicode-normalization",
  "webpki-roots 0.26.11",
 ]
 

@@ -170,6 +170,29 @@ def seed_videos(c):
     c.execute("UPDATE performers SET content_rating='sfw' WHERE id IN (7,8,11,12)")
     c.execute("UPDATE studios SET content_rating='sfw' WHERE id IN (5,6)")
     c.execute("UPDATE tags SET content_rating='sfw' WHERE id IN (7,8)")
+    # Performer records that may be one person (GET /api/performers/duplicate-audit), in each mode: the same name spelled twice, a shared
+    # provider id, an alias, a conflicting provider id, a similar name, title fragments, and an SFW and an NSFW record with one name, which
+    # must never be paired in either mode. canonical_key is unique, so the records that share a name carry a stored key of an older version
+    # of the rules (the audit works the key out from the name again), as a library migrated from one would.
+    from telegram_archive.engines.entity_identity import canonical_key
+    for pid, name, rating, aliases, ids in [
+        (13, "sofia marchetti", "sfw", None, None),
+        (14, "Nina Volkova", "sfw", None, None),
+        (15, "Chloe.Park.1080p.WEB-DL", "sfw", None, None),
+        (16, "AVA-STONE", "nsfw", None, None),
+        (17, "Mia R.", "nsfw", None, '{"stashdb": "m-1"}'),
+        (18, "Li Na", "nsfw", '["Li", "  Li  Na ", 7]', None),
+        (19, "Priya Raman Sharma", "nsfw", '["Priya Raman"]', '{"TPDB": ["p-2"]}'),
+        (20, "isabella fernandez de la cruz", "nsfw", None, None),
+        (21, "hot teen scene compilation", "nsfw", None, None),
+        (22, "Ruby X264", "nsfw", None, None),
+    ]:
+        key = f"legacy-{pid}" if pid in (13, 16, 20) else canonical_key(name)
+        c.execute("INSERT OR REPLACE INTO performers(id,name,normalized_name,canonical_key,gender,image_crop_version,content_rating,aliases,provider_ids) VALUES(?,?,?,?,'female',0,?,?,?)",
+                  (pid, name, name.lower(), key, rating, aliases, ids))
+    c.execute("""UPDATE performers SET provider_ids='{"StashDB": ["m-1"], "tpdb": []}' WHERE id=2""")
+    c.execute("""UPDATE performers SET provider_ids='{"tpdb": "p-1"}', image='  ' WHERE id=5""")
+    c.execute("UPDATE performers SET name_locked=1, image='x.jpg' WHERE id=1")
     # Which provider gave each field (GET /api/metadata/provenance/{id}): video 1 is NSFW, video 2 SFW; each mode sees only its own.
     c.execute("DELETE FROM provider_field_sources")
     for vid, field, provider, record, confidence in [(1, "title", "tpdb", "t-1", 1.0), (1, "date", "stashdb", "s-1", 0.75), (2, "title", "tpdb", "t-2", 0.5)]:

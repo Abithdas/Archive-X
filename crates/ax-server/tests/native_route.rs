@@ -1030,3 +1030,94 @@ async fn the_duplicate_review_groups_saved_identities_of_this_mode_only() {
     python("two scan rows for one channel").await;
     assert_eq!(get(door.addr, "/api/channel-maintenance/duplicates/all", "").await.status, 401);
 }
+
+#[tokio::test]
+async fn the_performer_duplicate_review_is_pythons_and_keeps_to_this_mode() {
+    use serde_json::json;
+    let (door, _) = start_door(&["performer_duplicate_audit"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    create_table(&c, &snapshot, "entity_metadata");
+    create_table(&c, &snapshot, "local_video_performers");
+    // media 1 and 3 SFW, 2 NSFW (create_table makes no primary key, so the ids are set here)
+    c.execute("UPDATE media SET id=CASE source_channel WHEN '-501' THEN 1 ELSE 2 END", []).unwrap();
+    c.execute("INSERT INTO media(id,source_channel,source_message_id) VALUES (3,'-501',9)", []).unwrap();
+    // the same rows as the Python run that gave EXPECTED (performer_duplicate_audit.audit_performer_duplicates), plus the NSFW 31 and 32:
+    // an adult namesake of Ava and a third spelling of Nina, which SFW must never see or pair. 24 has more provider ids than 23 but fewer
+    // videos (videos order first); Sandra and Sandro are 0.818 alike, under the 0.84 of a suggestion
+    for (id, name, aliases, ids, image, locked, rating) in [
+        (21, "Ava Stone", Some(r#"["Ava S", "Ava  S", 7, null]"#), Some(r#"{"stashdb": "a1"}"#), Some("x.jpg"), Some(1), "sfw"),
+        (22, "ava-stone", None, None, Some("  "), Some(0), "sfw"),
+        (23, "Mia Rivera", None, Some(r#"{"StashDB": ["m1"], "tpdb": []}"#), None, None, "sfw"),
+        (24, "M. Rivera", None, Some(r#"{"stashdb": "m1", "iafd": ["r-9", " "]}"#), None, None, "sfw"),
+        (25, "Priya Raman", None, Some(r#"{"tpdb": "p1"}"#), None, None, "sfw"),
+        (26, "Priya R", Some(r#"["Priya Raman"]"#), Some(r#"{"TPDB": ["p2"]}"#), None, None, "sfw"),
+        (27, "Nina Volkov", None, None, None, None, "sfw"),
+        (28, "Nina Volkova", None, None, None, None, "sfw"),
+        (29, "Ava.Stone.1080p", None, None, None, None, "sfw"),
+        (30, "Sandra Klein", None, None, None, None, "sfw"),
+        (33, "Sandro Kleen", None, None, None, None, "sfw"),
+        (31, "AVA STONE!", None, Some(r#"{"stashdb": "a1"}"#), None, None, "nsfw"),
+        (32, "Nina Volkovaa", None, None, None, None, "nsfw"),
+    ] {
+        c.execute(
+            "INSERT INTO performers(id,name,aliases,provider_ids,image,name_locked,content_rating) VALUES (?1,?2,?3,?4,?5,?6,?7)",
+            (id, name, aliases, ids, image, locked, rating),
+        )
+        .unwrap();
+    }
+    for (video, performer) in [(1, 23), (1, 21), (3, 21), (2, 31), (2, 32)] {
+        c.execute("INSERT INTO video_performers(video_id,performer_id) VALUES (?1,?2)", (video, performer)).unwrap();
+    }
+    c.execute("INSERT INTO local_video_performers(video_id,performer_id) VALUES (1,21)", []).unwrap();
+    for (id, provider, pid) in [(27, " StashDB ", "n1"), (28, "tpdb", "n2"), (32, "stashdb", "n1")] {
+        c.execute(
+            "INSERT INTO entity_metadata(entity_type,entity_id,provider,provider_id,fetched_at,updated_at) VALUES ('performer',?1,?2,?3,'','')",
+            (id, provider, pid),
+        )
+        .unwrap();
+    }
+    c.execute("INSERT INTO entity_metadata(entity_type,entity_id,provider,provider_id,fetched_at,updated_at) VALUES ('performer',25,'tpdb',5,'','')", [])
+        .unwrap();
+    const EXPECTED: &str = r#"{"ok":true,"performer_count":12,"group_count":5,"strong_merge_groups":1,"candidate_merge_groups":1,"review_groups":1,"suggestion_groups":1,"suggestion_groups_returned":1,"junk_fragment_groups":1,"unmatched_performer_count":3,"suggestions_truncated":false,"groups":[{"kind":"strong_merge","title":"Same canonical name and compatible provider IDs","recommended_treatment":"Eligible for automatic high-confidence cleanup","reason":"The canonical names match after case, punctuation, spacing and diacritic normalization; no conflicting provider identity was found.","performers":[{"id":21,"name":"Ava Stone","aliases":["7","Ava S"],"provider_ids":{"stashdb":["a1"]},"video_count":2,"has_image":true,"name_locked":true},{"id":22,"name":"ava-stone","aliases":[],"provider_ids":{},"video_count":0,"has_image":false,"name_locked":false}],"pair_evidence":1,"auto_merge_eligible":true,"contains_unknown_performer":false,"evidence_types":["canonical_name"]},{"kind":"candidate_merge","title":"Shared alias or provider identity","recommended_treatment":"Eligible for automatic high-confidence cleanup","reason":"The names differ, but at least one namespaced provider ID is identical and no provider-ID conflict was found.","performers":[{"id":23,"name":"Mia Rivera","aliases":[],"provider_ids":{"stashdb":["m1"]},"video_count":1,"has_image":false,"name_locked":false},{"id":24,"name":"M. Rivera","aliases":[],"provider_ids":{"iafd":["r-9"],"stashdb":["m1"]},"video_count":0,"has_image":false,"name_locked":false}],"pair_evidence":1,"auto_merge_eligible":true,"contains_unknown_performer":false,"evidence_types":["provider_id"]},{"kind":"review","title":"Identity evidence conflicts","recommended_treatment":"Review before merging","reason":"The records share a name or alias, but have different confirmed IDs for tpdb. Keep separate until identity is verified.","performers":[{"id":26,"name":"Priya R","aliases":["Priya Raman"],"provider_ids":{"tpdb":["p2"]},"video_count":0,"has_image":false,"name_locked":false},{"id":25,"name":"Priya Raman","aliases":[],"provider_ids":{"tpdb":["5","p1"]},"video_count":0,"has_image":false,"name_locked":false}],"pair_evidence":1,"auto_merge_eligible":false,"contains_unknown_performer":false,"evidence_types":["provider_conflict"]},{"kind":"suggest_review","evidence":"fuzzy_name","auto_merge_eligible":false,"title":"Similar but not identical names","recommended_treatment":"Suggest for review only","reason":"Names are similar (95%) but there is no reliable identity evidence. Keep separate unless another source confirms the match.","similarity":0.952,"performers":[{"id":27,"name":"Nina Volkov","aliases":[],"provider_ids":{"stashdb":["n1"]},"video_count":0,"has_image":false,"name_locked":false},{"id":28,"name":"Nina Volkova","aliases":[],"provider_ids":{"tpdb":["n2"]},"video_count":0,"has_image":false,"name_locked":false}]},{"kind":"junk_fragment","title":"Likely filename/title fragment","recommended_treatment":"Merge into Ava Stone","reason":"Performer name contains a release/technical tag or likely title fragment. Possible keeper: Ava Stone (100% similarity after cleanup). No linked videos; deletion is available after confirmation if no merge target is appropriate.","performers":[{"id":29,"name":"Ava.Stone.1080p","aliases":[],"provider_ids":{},"video_count":0,"has_image":false,"name_locked":false}],"suggested_target":{"id":21,"name":"Ava Stone","aliases":["7","Ava S"],"provider_ids":{"stashdb":["a1"]},"video_count":2,"has_image":true,"name_locked":true},"junk_reason":"release_tag","auto_merge_eligible":false,"video_linked":false}]}"#;
+    let body = |r: Reply| {
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+        String::from_utf8(r.body).unwrap()
+    };
+    assert_eq!(body(get(door.addr, "/api/performers/duplicate-audit", AUTH).await), EXPECTED, "Python's answer, byte for byte, with no adult record in it");
+    // NSFW: Ava's and Nina's adult namesakes have no partner of their own mode, and nothing of SFW shows
+    c.execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    let got: serde_json::Value = serde_json::from_str(&body(get(door.addr, "/api/performers/duplicate-audit", AUTH).await)).unwrap();
+    assert_eq!((got["performer_count"].clone(), got["groups"].clone(), got["unmatched_performer_count"].clone()), (json!(3), json!([]), json!(3)));
+    c.execute("UPDATE settings SET value='\"sfw\"' WHERE key='content_mode'", []).unwrap();
+    // what Python reads its own way: a name beyond the characters folded here, JSON serde_json refuses, a float provider id, two alias
+    // spellings that fold alike (their order follows a set), a link with no performer id
+    let addr = door.addr;
+    let python = |why: &'static str| async move {
+        assert_eq!(get(addr, "/api/performers/duplicate-audit", AUTH).await.headers["x-served-by"], "python", "{why}");
+    };
+    c.execute("UPDATE performers SET name='Ωmega' WHERE id=27", []).unwrap();
+    python("a Greek name").await;
+    c.execute("UPDATE performers SET name='Nina Volkov', provider_ids='{\"stashdb\": NaN}' WHERE id=27", []).unwrap();
+    python("NaN in the provider ids").await;
+    c.execute("UPDATE performers SET provider_ids='{\"stashdb\": 1.5}' WHERE id=27", []).unwrap();
+    python("a float provider id").await;
+    c.execute("UPDATE performers SET provider_ids=NULL, aliases='[\"Nina V\", \"nina v\"]' WHERE id=27", []).unwrap();
+    python("two aliases that fold alike").await;
+    c.execute("UPDATE performers SET aliases=NULL WHERE id=27", []).unwrap();
+    // two reasons that only the provider-id and alias matches give: their order follows Python's sets
+    c.execute(
+        "INSERT INTO performers(id,name,provider_ids,content_rating) VALUES (40,'Lena Fox','{\"stashdb\": \"l1\"}','sfw'),(41,'Lena Foxx','{\"stashdb\": \"l1\"}','sfw')",
+        [],
+    )
+    .unwrap();
+    c.execute("INSERT INTO performers(id,name,aliases,content_rating) VALUES (42,'L. Fox','[\"Lena Foxx\"]','sfw')", []).unwrap();
+    python("two reasons in a set's order").await;
+    c.execute("DELETE FROM performers WHERE id IN (40,41,42)", []).unwrap();
+    c.execute("INSERT INTO video_performers(video_id,performer_id) VALUES (1,NULL)", []).unwrap();
+    python("a link with no performer").await;
+    c.execute("DELETE FROM video_performers WHERE performer_id IS NULL", []).unwrap();
+    assert_eq!(body(get(door.addr, "/api/performers/duplicate-audit", AUTH).await), EXPECTED, "back to the same rows, the same answer");
+    assert_eq!(get(door.addr, "/api/performers/duplicate-audit", "").await.status, 401);
+}

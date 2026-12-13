@@ -29,6 +29,8 @@ ax-backup = { path = "../ax-backup" }
 ax-config = { path = "../ax-config" }
 ax-ai = { path = "../ax-ai" }
 serde_json = { version = "1", features = ["preserve_order"] }
+regex = "1"
+unicode-normalization = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
 
 [dev-dependencies]
