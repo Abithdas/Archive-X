@@ -24,6 +24,7 @@ mod native_play;
 mod native_settings;
 mod native_similar;
 mod native_stream;
+mod native_suggested;
 pub mod optimize;
 pub mod proxy;
 pub mod server;

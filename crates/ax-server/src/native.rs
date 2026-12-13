@@ -78,6 +78,8 @@ pub const ROUTES: &[&str] = &[
     "settings_experience",
     "media_recommendations",
     "performer_similar",
+    "performer_suggested",
+    "studio_suggested",
     "duplicates_all",
     "performer_duplicate_audit",
     "entity_lookup",
@@ -434,6 +436,8 @@ impl Native {
                     ("studios", "metadata") => "studio_metadata",
                     ("performers", "career-counts") => "performer_career_counts",
                     ("performers", "similar") => "performer_similar",
+                    ("performers", "suggested") => "performer_suggested",
+                    ("studios", "suggested") => "studio_suggested",
                     ("studios", "career-counts") => "studio_career_counts",
                     _ => return None,
                 };
@@ -497,6 +501,11 @@ impl Native {
             }
             "face_groups_fast" => {
                 let resp = self.face_groups_fast(query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "performer_suggested" | "studio_suggested" => {
+                let resp = self.suggested_videos(route == "studio_suggested", m.id?, headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }

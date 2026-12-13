@@ -178,6 +178,17 @@ def seed_videos(c):
         (5, {"confidence": "Filename Search", "title": "X"}),
     ]:
         c.execute("UPDATE media SET provider_payload=? WHERE id=?", (json.dumps(payload, ensure_ascii=False), vid))
+    # pending provider suggestions for /api/performers/{id}/suggested and /api/studios/{id}/suggested: SFW videos 10 and 11 (performers 7
+    # and 8, studios 5 and 6 by name and provider id), NSFW videos 12 and 13 (performer 1, studios 1 and 2), and a rejected one
+    for sid, vid, provider, record, pid, conf, score, status, payload in [
+        (1, 10, "tpdb", "r-1", 7, "MEDIUM", 0.8, "PENDING", {"title": "Sofia Scene", "performers": ["Sofia Marchetti"], "studio": "Velvet House", "url": "https://x/1", "date": "2024-01-02"}),
+        (2, 11, "stashdb", None, 8, "LOW", 0.4, "PENDING", {"performer_details": [{"name": "Nina Volkov"}], "site": "sunrise  media", "id": "p-2"}),
+        (3, 12, "tpdb", "r-3", 1, "MEDIUM", 0.7, "PENDING", {"title": "Ava Scene", "performers": ["Ava Stone"], "studio": "Northlight"}),
+        (4, 13, "tpdb", "r-4", 1, "LOW", 0.2, "PENDING", {"studio": "aurora films", "links": {"scene": "http://y/4"}}),
+        (5, 10, "tpdb", "r-5", 7, "LOW", 0.9, "REJECTED", {}),
+    ]:
+        c.execute("INSERT INTO metadata_suggestions(id,video_id,provider,provider_record_id,suggested_performer_id,confidence,score,reason,payload,status,created_at,updated_at) "
+                  "VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", (sid, vid, provider, record, pid, conf, score, "fixture", json.dumps(payload), status, iso(1), iso(1)))
     # Performer records that may be one person (GET /api/performers/duplicate-audit), in each mode: the same name spelled twice, a shared
     # provider id, an alias, a conflicting provider id, a similar name, title fragments, and an SFW and an NSFW record with one name, which
     # must never be paired in either mode. canonical_key is unique, so the records that share a name carry a stored key of an older version

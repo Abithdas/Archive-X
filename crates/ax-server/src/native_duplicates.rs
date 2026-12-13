@@ -38,7 +38,7 @@ fn truthy(v: ValueRef<'_>) -> bool {
 }
 
 /// `int(v or 0)`; `None` for what `int()` refuses or reads its own way.
-fn int_or_zero(v: ValueRef<'_>) -> Option<i64> {
+pub(crate) fn int_or_zero(v: ValueRef<'_>) -> Option<i64> {
     match v {
         ValueRef::Null => Some(0),
         ValueRef::Integer(i) => Some(i),
@@ -57,7 +57,7 @@ fn int_or_zero(v: ValueRef<'_>) -> Option<i64> {
 }
 
 /// `float(v or 0)` as Python's `json` writes it; `None` for text, or a value it spells with an exponent.
-fn float_or_zero(v: ValueRef<'_>) -> Option<f64> {
+pub(crate) fn float_or_zero(v: ValueRef<'_>) -> Option<f64> {
     let f = match v {
         ValueRef::Null => 0.0,
         ValueRef::Integer(i) if i.unsigned_abs() < (1 << 53) => i as f64,

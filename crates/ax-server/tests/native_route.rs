@@ -1316,3 +1316,144 @@ async fn the_auto_match_review_is_pythons_and_keeps_to_this_mode() {
     assert_eq!(body(get(door.addr, path, AUTH).await), SFW, "back to the same rows, the same answer");
     assert_eq!(get(door.addr, path, "").await.status, 401);
 }
+
+#[tokio::test]
+async fn suggested_videos_are_pythons_and_keep_to_this_mode() {
+    let (door, _) = start_door(&["performer_suggested", "studio_suggested"], false, Duration::from_secs(300)).await;
+    add_both_modes(&door.db, "sfw");
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    for t in [
+        "metadata_suggestions",
+        "metadata_suggestion_performers",
+        "metadata_suggestion_studios",
+        "metadata_entity_suggestion_decisions",
+        "metadata_mapping_locks",
+        "local_video_performers",
+    ] {
+        create_table(&c, &snapshot, t);
+    }
+    // video 4 is not in the library yet; 2 is NSFW, the rest SFW (create_table makes no primary key, so the ids are set here)
+    c.execute_batch("CREATE VIEW archive_x_library_media AS SELECT * FROM media WHERE id<>4;").unwrap();
+    c.execute("UPDATE media SET id=CASE source_channel WHEN '-501' THEN 1 ELSE 2 END", []).unwrap();
+    for id in 3..=9 {
+        c.execute("INSERT INTO media(id,source_channel,source_message_id) VALUES (?1,'-501',7)", [id]).unwrap();
+    }
+    c.execute("UPDATE media SET source_message_id=100+id, filename='f'||id||'.mp4', title=CASE id WHEN 3 THEN NULL ELSE 'T'||id END, duration=CASE id WHEN 1 THEN 95 ELSE 12.5 END, size=1000*id", []).unwrap();
+    c.execute_batch(
+        "INSERT INTO performers(id,name,content_rating) VALUES (21,'Ava','sfw'),(31,'Adult','nsfw');
+         INSERT INTO studios(id,name,provider_ids,content_rating) VALUES (21,'Zoë Studios','{\"tpdb\": \"t-1\", \"stashdb\": \"s-9\", \"x\": null, \"n\": 5}','sfw'),(31,'Adult Co',NULL,'nsfw');",
+    )
+    .unwrap();
+    // the rows of the Python run that gave the answers below (suggestions.list_for_performer, list_for_site, candidate_display_fields and
+    // the route's own loop): the best of two for one video, a pending one of the other mode and one not in the library, a rejected
+    // status, a rejected decision, mapping locks, a linked video, a local link, and studio matches by link, provider id, id value and name
+    let data: serde_json::Value = serde_json::from_str(r#"{"sugg": [[1, 1, "PENDING", 21, "tpdb", "r1", "MEDIUM", 0.8, "name match", "{\"title\": \" Office \", \"performers\": [\"Ava\", \"ava \", {\"name\": \"Mia\"}, 5, \"\"], \"url\": \" HTTPS://x/1 \", \"studio\": \"Zoë  Studios\", \"date\": \"2020-01-01\", \"id\": \"p1\", \"_archive_website_variant_conflict\": 1}"], [2, 1, "PENDING", null, "tpdb", null, "MEDIUM", 0.9, null, "{\"performer_details\": [{\"name\": \"Ava\"}], \"links\": {\"scene\": \"http://s/2\"}, \"site\": \"Zoe Studios\", \"studio_id\": \"t-1\"}"], [3, 3, "PENDING", 21, " stashdb ", 7, "LOW", null, "weak", "{\"performers\": \"Solo Name\", \"url\": \"ftp://x\", \"site_url\": \" https://site \"}"], [4, 2, "PENDING", 21, "tpdb", "r4", "LOW", 0.5, null, "{\"studio\": \"zoe studios\"}"], [5, 4, "PENDING", 21, "tpdb", "r5", "LOW", 0.5, null, "{\"studio\": \"zoe studios\"}"], [6, 3, "REJECTED", 21, "tpdb", "r6", "LOW", 0.99, null, "{\"studio\": \"zoe studios\"}"], [7, 5, "PENDING", 21, "tpdb", "r7", "LOW", 0.4, null, "{\"site_id\": \"5\"}"], [10, 6, "PENDING", 21, "other", "r10", "LOW", 0.3, null, "{\"site_id\": \"s-9\"}"], [11, 7, "PENDING", 21, "tpdb", "r11", "LOW", 0.3, null, "{\"studio\": \"Zoë Studios\"}"], [15, 8, "PENDING", 21, "tpdb", "r15", "LOW", 0.2, null, "{}"], [17, 9, "PENDING", 21, "tpdb", null, "MEDIUM", 0.85, "name match", "{\"title\": \" Office \", \"performers\": [\"Ava\", \"ava \", {\"name\": \"Mia\"}, 5, \"\"], \"url\": \" HTTPS://x/1 \", \"studio\": \"Zoë  Studios\", \"site\": \"Zoe Site\", \"date\": \"2020-01-01\", \"id\": \"p1\", \"_archive_website_variant_conflict\": 1}"], [16, 2, "PENDING", 31, "tpdb", "r16", "HIGH", 0.7, null, "{\"title\": \"Adult\", \"studio\": \"Adult Co\"}"]], "msp": [[2, 21]], "mss": [[3, 21], [15, 21]], "dec": [[5, "performer", 21, "REJECTED"], [8, "studio", 21, "REJECTED"]], "locks": [[6, "performer", 1], [6, "site", 1], [7, "site", 0]], "vp": [[7, 21]], "lvp": [[8, 21]], "vs": [[7, 21]]}"#).unwrap();
+    for s in data["sugg"].as_array().unwrap() {
+        let v = |i: usize| match &s[i] {
+            serde_json::Value::Null => ax_db::rusqlite::types::Value::Null,
+            serde_json::Value::String(t) => ax_db::rusqlite::types::Value::Text(t.clone()),
+            n if n.is_i64() => ax_db::rusqlite::types::Value::Integer(n.as_i64().unwrap()),
+            n => ax_db::rusqlite::types::Value::Real(n.as_f64().unwrap()),
+        };
+        c.execute(
+            "INSERT INTO metadata_suggestions(id,video_id,status,suggested_performer_id,provider,provider_record_id,confidence,score,reason,payload) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)",
+            ax_db::rusqlite::params_from_iter((0..10).map(v)),
+        )
+        .unwrap();
+    }
+    for (key, sql) in [
+        ("msp", "INSERT INTO metadata_suggestion_performers(suggestion_id,performer_id) VALUES (?1,?2)"),
+        ("mss", "INSERT INTO metadata_suggestion_studios(suggestion_id,studio_id) VALUES (?1,?2)"),
+        ("vp", "INSERT INTO video_performers(video_id,performer_id) VALUES (?1,?2)"),
+        ("lvp", "INSERT INTO local_video_performers(video_id,performer_id) VALUES (?1,?2)"),
+        ("vs", "INSERT INTO video_studios(video_id,studio_id) VALUES (?1,?2)"),
+    ] {
+        for r in data[key].as_array().unwrap() {
+            c.execute(sql, (r[0].as_i64(), r[1].as_i64())).unwrap();
+        }
+    }
+    for r in data["dec"].as_array().unwrap() {
+        c.execute(
+            "INSERT INTO metadata_entity_suggestion_decisions(video_id,entity_type,entity_id,decision) VALUES (?1,?2,?3,?4)",
+            (r[0].as_i64(), r[1].as_str(), r[2].as_i64(), r[3].as_str()),
+        )
+        .unwrap();
+    }
+    for r in data["locks"].as_array().unwrap() {
+        c.execute("INSERT INTO metadata_mapping_locks(video_id,field,locked) VALUES (?1,?2,?3)", (r[0].as_i64(), r[1].as_str(), r[2].as_i64()))
+            .unwrap();
+    }
+    const PERFORMER: &str = r#"[{"suggestion_id":2,"media_id":1,"channel_id":"-501","message_id":101,"filename":"f1.mp4","title":"T1","duration":95.0,"size":1000,"confidence":"MEDIUM","score":0.9,"provider":"tpdb","reason":null,"candidate_title":null,"candidate_performers":["Ava"],"candidate_studio":"Zoe Studios","provider_site":"Zoe Studios","provider_site_url":null,"website_variant_conflict":false,"release_date":null,"provider_record_id":null,"provider_url":"http://s/2"},{"suggestion_id":17,"media_id":9,"channel_id":"-501","message_id":109,"filename":"f9.mp4","title":"T9","duration":12.5,"size":9000,"confidence":"MEDIUM","score":0.85,"provider":"tpdb","reason":"name match","candidate_title":"Office","candidate_performers":["Ava","Mia","5"],"candidate_studio":"Zoë  Studios","provider_site":"Zoe Site","provider_site_url":null,"website_variant_conflict":true,"release_date":"2020-01-01","provider_record_id":"p1","provider_url":"HTTPS://x/1"},{"suggestion_id":3,"media_id":3,"channel_id":"-501","message_id":103,"filename":"f3.mp4","title":null,"duration":12.5,"size":3000,"confidence":"LOW","score":null,"provider":" stashdb ","reason":"weak","candidate_title":null,"candidate_performers":["Solo Name"],"candidate_studio":null,"provider_site":null,"provider_site_url":"https://site","website_variant_conflict":false,"release_date":null,"provider_record_id":"7","provider_url":null}]"#;
+    const STUDIO: &str = r#"[{"suggestion_id":2,"media_id":1,"channel_id":"-501","message_id":101,"filename":"f1.mp4","title":"T1","duration":95.0,"size":1000,"confidence":"MEDIUM","score":0.9,"provider":"tpdb","reason":null,"candidate_title":null,"candidate_performers":["Ava"],"candidate_studio":"Zoe Studios","provider_site":"Zoe Studios","provider_site_url":null,"website_variant_conflict":false,"release_date":null,"provider_record_id":null,"provider_url":"http://s/2"},{"suggestion_id":17,"media_id":9,"channel_id":"-501","message_id":109,"filename":"f9.mp4","title":"T9","duration":12.5,"size":9000,"confidence":"MEDIUM","score":0.85,"provider":"tpdb","reason":"name match","candidate_title":"Office","candidate_performers":["Ava","Mia","5"],"candidate_studio":"Zoë  Studios","provider_site":"Zoe Site","provider_site_url":null,"website_variant_conflict":true,"release_date":"2020-01-01","provider_record_id":"p1","provider_url":"HTTPS://x/1"},{"suggestion_id":7,"media_id":5,"channel_id":"-501","message_id":105,"filename":"f5.mp4","title":"T5","duration":12.5,"size":5000,"confidence":"LOW","score":0.4,"provider":"tpdb","reason":null,"candidate_title":null,"candidate_performers":[],"candidate_studio":null,"provider_site":null,"provider_site_url":null,"website_variant_conflict":false,"release_date":null,"provider_record_id":"r7","provider_url":null},{"suggestion_id":3,"media_id":3,"channel_id":"-501","message_id":103,"filename":"f3.mp4","title":null,"duration":12.5,"size":3000,"confidence":"LOW","score":null,"provider":" stashdb ","reason":"weak","candidate_title":null,"candidate_performers":["Solo Name"],"candidate_studio":null,"provider_site":null,"provider_site_url":"https://site","website_variant_conflict":false,"release_date":null,"provider_record_id":"7","provider_url":null}]"#;
+    const ADULT: &str = r#"[{"suggestion_id":16,"media_id":2,"channel_id":"-502","message_id":102,"filename":"f2.mp4","title":"T2","duration":12.5,"size":2000,"confidence":"HIGH","score":0.7,"provider":"tpdb","reason":null,"candidate_title":"Adult","candidate_performers":[],"candidate_studio":"Adult Co","provider_site":"Adult Co","provider_site_url":null,"website_variant_conflict":false,"release_date":null,"provider_record_id":"r16","provider_url":null}]"#;
+    let body = |r: Reply| {
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+        String::from_utf8(r.body).unwrap()
+    };
+    assert_eq!(body(get(door.addr, "/api/performers/21/suggested", AUTH).await), PERFORMER, "Python's answer, with no adult video in it");
+    assert_eq!(body(get(door.addr, "/api/studios/21/suggested", AUTH).await), STUDIO, "Python's answer, with no adult video in it");
+    assert_eq!(body(get(door.addr, "/api/performers/9999/suggested", AUTH).await), "[]");
+    assert_eq!(body(get(door.addr, "/api/studios/9999/suggested", AUTH).await), "[]");
+    // another mode's performer or studio is not found at all: the content check answers before the route
+    for path in ["/api/performers/31/suggested", "/api/studios/31/suggested"] {
+        assert_eq!(get(door.addr, path, AUTH).await.status, 404, "{path}");
+    }
+    c.execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    assert_eq!(body(get(door.addr, "/api/performers/31/suggested", AUTH).await), ADULT);
+    assert_eq!(body(get(door.addr, "/api/studios/31/suggested", AUTH).await), ADULT, "the adult studio by its name");
+    c.execute("UPDATE settings SET value='\"sfw\"' WHERE key='content_mode'", []).unwrap();
+    // what Python reads its own way; each is put back before the next
+    let addr = door.addr;
+    let python = |path: &'static str, why: &'static str| async move {
+        assert_eq!(get(addr, path, AUTH).await.headers["x-served-by"], "python", "{why}");
+    };
+    for (set, undo, why) in [
+        (
+            "payload='{\"title\": NaN}'",
+            "payload='{\"performers\": \"Solo Name\", \"url\": \"ftp://x\", \"site_url\": \" https://site \"}'",
+            "NaN, which Python's json reads",
+        ),
+        (
+            "payload='{\"title\": 1.5}'",
+            "payload='{\"performers\": \"Solo Name\", \"url\": \"ftp://x\", \"site_url\": \" https://site \"}'",
+            "a float title",
+        ),
+        (
+            "payload='{\"performers\": [[\"a\"]]}'",
+            "payload='{\"performers\": \"Solo Name\", \"url\": \"ftp://x\", \"site_url\": \" https://site \"}'",
+            "a list among the names",
+        ),
+        (
+            "payload='{\"performers\": [\"Σίσυφος\"]}'",
+            "payload='{\"performers\": \"Solo Name\", \"url\": \"ftp://x\", \"site_url\": \" https://site \"}'",
+            "a name casefolded beyond the characters checked here",
+        ),
+        ("payload=x'7b7d'", "payload='{\"performers\": \"Solo Name\", \"url\": \"ftp://x\", \"site_url\": \" https://site \"}'", "a blob payload"),
+        ("video_id='x3'", "video_id=3", "a video id that is not an integer"),
+    ] {
+        c.execute(&format!("UPDATE metadata_suggestions SET {set} WHERE id=3"), []).unwrap();
+        python("/api/performers/21/suggested", why).await;
+        c.execute(&format!("UPDATE metadata_suggestions SET {undo} WHERE id=3"), []).unwrap();
+    }
+    c.execute("UPDATE media SET duration='12.5' WHERE id=3", []).unwrap();
+    assert_eq!(body(get(door.addr, "/api/performers/21/suggested", AUTH).await), PERFORMER, "a REAL column turns '12.5' into a number");
+    c.execute("UPDATE media SET size='big' WHERE id=3", []).unwrap();
+    python("/api/performers/21/suggested", "a size int() refuses").await;
+    c.execute("UPDATE media SET size=3000 WHERE id=3", []).unwrap();
+    // the studio's own reading
+    c.execute("UPDATE metadata_suggestions SET payload='[1]' WHERE id=15", []).unwrap();
+    python("/api/studios/21/suggested", "a payload that is a list (payload.get fails in Python)").await;
+    c.execute("UPDATE metadata_suggestions SET payload='{\"site\": \"Ωmega\"}' WHERE id=15", []).unwrap();
+    python("/api/studios/21/suggested", "a studio name beyond the characters checked here").await;
+    c.execute("UPDATE metadata_suggestions SET payload='{}' WHERE id=15", []).unwrap();
+    c.execute("UPDATE studios SET provider_ids='{\"tpdb\": [\"t-1\"]}' WHERE id=21", []).unwrap();
+    python("/api/studios/21/suggested", "a list among the studio's provider ids").await;
+    c.execute("UPDATE studios SET provider_ids='{\"tpdb\": \"t-1\", \"stashdb\": \"s-9\", \"x\": null, \"n\": 5}' WHERE id=21", []).unwrap();
+    c.execute("INSERT INTO metadata_suggestion_studios(suggestion_id,studio_id) VALUES (NULL,21)", []).unwrap();
+    python("/api/studios/21/suggested", "a linked suggestion with no id").await;
+    c.execute("DELETE FROM metadata_suggestion_studios WHERE suggestion_id IS NULL", []).unwrap();
+    assert_eq!(body(get(door.addr, "/api/studios/21/suggested", AUTH).await), STUDIO, "back to the same rows, the same answer");
+    assert_eq!(body(get(door.addr, "/api/performers/21/suggested", AUTH).await), PERFORMER);
+    assert_eq!(get(door.addr, "/api/performers/21/suggested", "").await.status, 401);
+}

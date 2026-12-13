@@ -92,6 +92,13 @@
 /api/entity-lookup?kind=performers&names=%5B%22Ava%20Stone%22%2C%20%22sofia%20marchetti%22%2C%20%22NINA%20VOLKOV%22%2C%20%22Zo%C3%AB%20Castellanos-Whitfield%22%2C%20%22nobody%22%2C%20%22Ava%20Stone%22%5D
 /api/entity-lookup?kind=studios&names=%5B%22Northlight%22%2C%20%22velvet%20house%22%2C%20%22SUNRISE%20MEDIA%22%5D
 /api/entity-lookup?kind=performers&names=%5B%5D
+/api/performers/7/suggested
+/api/performers/8/suggested
+/api/performers/1/suggested
+/api/studios/5/suggested
+/api/studios/6/suggested
+/api/studios/1/suggested
+/api/studios/2/suggested
 /api/status
 /api/storage
 /api/tag-taxonomy?refresh=1
