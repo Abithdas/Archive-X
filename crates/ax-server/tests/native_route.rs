@@ -1835,3 +1835,41 @@ async fn the_titles_of_videos_the_airing_calendar_and_the_review_list_are_python
         assert_eq!(get(door.addr, path, "").await.status, 401, "{path}");
     }
 }
+
+#[tokio::test]
+async fn the_thumbnail_indexer_status_is_pythons() {
+    let (door, _) = start_door(&["thumbnail_index_status"], false, Duration::from_secs(300)).await;
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    for t in ["settings", "jobs"] {
+        create_table(&c, &snapshot, t);
+    }
+    c.execute("INSERT INTO settings(key,value) VALUES ('content_mode','\"sfw\"')", []).unwrap();
+    // Python's own route over each set of jobs (tools/tests/test_rust_thumbnail_status.py keeps the file Python's)
+    let expected: serde_json::Value = serde_json::from_str(include_str!("thumbnail_status_expected.json")).unwrap();
+    for scenario in expected["scenarios"].as_array().unwrap() {
+        let sql = scenario["sql"].as_str().unwrap();
+        c.execute("DELETE FROM jobs", []).unwrap();
+        c.execute_batch(sql).unwrap();
+        for mode in ["sfw", "nsfw"] {
+            c.execute("UPDATE settings SET value=?1 WHERE key='content_mode'", [format!("\"{mode}\"")]).unwrap();
+            let r = get(door.addr, "/api/operations/thumbnails/status", AUTH).await;
+            let answer = &scenario[mode];
+            assert_eq!((r.status, r.headers["x-served-by"].as_str()), (answer[0].as_u64().unwrap() as u16, "rust"), "{mode} {sql}");
+            assert_eq!(String::from_utf8(r.body).unwrap(), answer[1].as_str().unwrap(), "{mode} {sql}");
+        }
+    }
+    let job = |set: &str| format!("DELETE FROM jobs; INSERT INTO jobs(id,job_type,status,created_at) VALUES ('j','THUMBNAIL_INDEXER','RUNNING','t'); UPDATE jobs SET {set};");
+    for (set, why) in [
+        ("completed='lots'", "a count int() fails on (Python's 500)"),
+        ("total=1e300", "a float int() turns into a number past 64 bits"),
+        ("error=x'ff'", "an error that is bytes"),
+        ("current_item=x'ff'", "a current item that is bytes"),
+        ("id=x'ff'", "an id that is bytes"),
+        ("error=CAST(x'ff' AS TEXT)", "an error that is text but not UTF-8"),
+    ] {
+        c.execute_batch(&job(set)).unwrap();
+        assert_eq!(get(door.addr, "/api/operations/thumbnails/status", AUTH).await.headers["x-served-by"], "python", "{why}");
+    }
+    assert_eq!(get(door.addr, "/api/operations/thumbnails/status", "").await.status, 401);
+}

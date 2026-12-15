@@ -19,6 +19,7 @@ mod native_login;
 mod native_mapping;
 mod native_marks;
 mod native_media;
+mod native_operations;
 mod native_performer_audit;
 mod native_photos;
 mod native_play;
