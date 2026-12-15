@@ -36,28 +36,30 @@ fn body(bytes: Bytes) -> Body {
 
 /// A `200` JSON answer for `payload`, or the `304` the client's `If-None-Match` earns.
 pub fn json_response(request: &HeaderMap, payload: Vec<u8>) -> Response<Body> {
+    typed_response(request, "application/json", &[], payload)
+}
+
+/// `json_response` for any text type Python's middleware tags and compresses (`text/…`, JSON, JavaScript, XML), with the route's own
+/// headers (`extra`), which Python keeps on the `304` and on an answer too big to buffer.
+pub fn typed_response(request: &HeaderMap, content_type: &str, extra: &[(&str, &str)], payload: Vec<u8>) -> Response<Body> {
+    let start = |status: StatusCode| {
+        let mut b = Response::builder().status(status).header(CONTENT_TYPE, content_type);
+        for (name, value) in extra {
+            b = b.header(*name, *value);
+        }
+        b
+    };
     if payload.len() > MAX_BUFFERED {
-        return Response::builder()
-            .status(StatusCode::OK)
-            .header(CONTENT_TYPE, "application/json")
-            .header(CONTENT_LENGTH, payload.len())
-            .body(body(Bytes::from(payload)))
-            .unwrap();
+        return start(StatusCode::OK).header(CONTENT_LENGTH, payload.len()).body(body(Bytes::from(payload))).unwrap();
     }
     let etag = format!("\"{:08x}\"", adler32(&payload));
     let sent = request.get(IF_NONE_MATCH).and_then(|v| v.to_str().ok()).unwrap_or("");
     if !sent.is_empty() && sent.trim() == etag {
-        return Response::builder()
-            .status(StatusCode::NOT_MODIFIED)
-            .header(CONTENT_TYPE, "application/json")
-            .header(ETAG, etag)
-            .header(CACHE_CONTROL, "private, no-cache")
-            .body(body(Bytes::new()))
-            .unwrap();
+        return start(StatusCode::NOT_MODIFIED).header(ETAG, etag).header(CACHE_CONTROL, "private, no-cache").body(body(Bytes::new())).unwrap();
     }
     // Python only looks for the word "gzip" anywhere in the header, case-insensitively.
     let wants_gzip = request.get(ACCEPT_ENCODING).and_then(|v| v.to_str().ok()).map(|v| v.to_ascii_lowercase().contains("gzip")).unwrap_or(false);
-    let mut builder = Response::builder().status(StatusCode::OK).header(CONTENT_TYPE, "application/json");
+    let mut builder = start(StatusCode::OK);
     let out = if wants_gzip && payload.len() >= MIN_COMPRESS {
         let mut enc = flate2::write::GzEncoder::new(Vec::with_capacity(payload.len() / 3), flate2::Compression::new(5));
         enc.write_all(&payload).ok();

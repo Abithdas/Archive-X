@@ -1758,3 +1758,63 @@ async fn the_channel_marks_edit_data_worker_setting_and_snapshot_suggestions_are
         assert_eq!(get(door.addr, path, "").await.status, 401, "{path}");
     }
 }
+
+#[tokio::test]
+async fn the_titles_of_videos_and_the_airing_calendar_are_pythons() {
+    let (door, _) = start_door(&["screen_of_media", "screen_calendar"], false, Duration::from_secs(300)).await;
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    for t in ["settings", "media", "screen_titles", "media_screen", "screen_episodes"] {
+        create_table(&c, &snapshot, t);
+    }
+    c.execute_batch("CREATE VIEW archive_x_library_media AS SELECT * FROM media;").unwrap();
+    c.execute_batch(include_str!("screen.sql")).unwrap();
+    // the fixture's air days, as tools/tests/test_rust_screen.py writes them
+    let days: Vec<(String, String)> = [-1, 0, 1, 2, 3, 4, 5, 6, 10, 20, 30, 60, 91, 200, 366]
+        .iter()
+        .map(|n: &i64| (c.query_row("SELECT strftime('%Y%m%d','now',?1)", [format!("{n:+} day")], |r| r.get(0)).unwrap(), format!("<D{n:+}>")))
+        .collect();
+    let expected: serde_json::Value = serde_json::from_str(include_str!("screen_expected.json")).unwrap();
+    for mode in ["sfw", "nsfw"] {
+        c.execute("UPDATE settings SET value=?1 WHERE key='content_mode'", [format!("\"{mode}\"")]).unwrap();
+        for (path, answer) in expected[mode].as_object().unwrap() {
+            let r = get(door.addr, path, AUTH).await;
+            assert_eq!((r.status, r.headers["x-served-by"].as_str()), (answer[0].as_u64().unwrap() as u16, "rust"), "{mode} {path}");
+            assert_eq!(r.headers["content-type"], answer[1].as_str().unwrap(), "{mode} {path}");
+            assert_eq!(r.headers.get("content-disposition").map(String::as_str).unwrap_or(""), answer[2].as_str().unwrap(), "{mode} {path}");
+            let mut text = String::from_utf8(r.body).unwrap();
+            for (day, token) in &days {
+                text = text.replace(day, token);
+            }
+            assert_eq!(text, answer[3].as_str().unwrap(), "{mode} {path}");
+        }
+    }
+    // the calendar is tagged and revalidated like Python's answers
+    let first = get(door.addr, "/api/screen/calendar.ics", AUTH).await;
+    let again = get(door.addr, "/api/screen/calendar.ics", &format!("{AUTH}If-None-Match: {}\r\n", first.headers["etag"])).await;
+    assert_eq!((again.status, again.headers["content-disposition"].as_str()), (304, "attachment; filename=\"archive-x-airing.ics\""));
+    let addr = door.addr;
+    let python = |path: &'static str, why: &'static str| async move {
+        assert_eq!(get(addr, path, AUTH).await.headers["x-served-by"], "python", "{why}");
+    };
+    c.execute("UPDATE settings SET value='\"sfw\"' WHERE key='content_mode'", []).unwrap();
+    python("/api/screen/of-media?ids=1,9", "a title whose lower case Python's tables decide (İ)").await;
+    python("/api/screen/of-media?ids=10", "a poster that is not text").await;
+    python("/api/screen/of-media?ids=1,%D9%A1", "digits of another script, which isdigit() accepts").await;
+    python("/api/screen/of-media?ids=1&ids=2", "a repeated parameter").await;
+    python("/api/screen/of-media?ids=99999999999999999999", "a number SQLite cannot take").await;
+    python("/api/screen/calendar.ics?days=%2B3", "a sign FastAPI's int reads").await;
+    python("/api/screen/calendar.ics?days=abc", "a number FastAPI refuses").await;
+    python("/api/screen/calendar.ics?days=1&days=2", "a repeated parameter").await;
+    c.execute("UPDATE screen_episodes SET season=1.5 WHERE name='Late'", []).unwrap();
+    python("/api/screen/calendar.ics?days=100", "a season that is not a whole number").await;
+    c.execute("UPDATE screen_episodes SET season=2 WHERE name='Late'", []).unwrap();
+    c.execute("UPDATE screen_episodes SET air_date=substr(date('now'),1,9) || '９' WHERE name='Far'", []).unwrap();
+    python("/api/screen/calendar.ics?days=365", "a full-width digit in the date, which isdigit() accepts").await;
+    c.execute("UPDATE screen_episodes SET air_date=date('now','+200 day') WHERE name='Far'", []).unwrap();
+    c.execute("UPDATE screen_titles SET title=x'ff' WHERE id=12", []).unwrap();
+    python("/api/screen/of-media?ids=4", "a title that is not UTF-8 text").await;
+    for path in ["/api/screen/of-media?ids=1", "/api/screen/calendar.ics"] {
+        assert_eq!(get(door.addr, path, "").await.status, 401, "{path}");
+    }
+}

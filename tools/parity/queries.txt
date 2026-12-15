@@ -283,3 +283,7 @@
 /api/media/snapshot-suggestions?channel_id=-1001&message_id=1001
 /api/media/snapshot-suggestions?channel_id=%20-1002%20&message_id=1005
 /api/media/snapshot-suggestions?channel_id=-1001&message_id=999999
+/api/screen/of-media?ids=1,2,3,4,5,6,7,8,9,10,999999
+/api/screen/of-media?ids=%201,2,2,x,007
+/api/screen/calendar.ics?days=365
+/api/screen/calendar.ics?days=0

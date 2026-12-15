@@ -89,6 +89,8 @@ pub const ROUTES: &[&str] = &[
     "channel_edit",
     "local_folder_settings",
     "snapshot_suggestions",
+    "screen_of_media",
+    "screen_calendar",
     "desktop_session",
     "auth_login",
     "auth_logout",
@@ -427,6 +429,8 @@ impl Native {
             "/api/telegram/channel-marks" => ("channel_marks", None),
             "/api/local-folders/settings" => ("local_folder_settings", None),
             "/api/media/snapshot-suggestions" => ("snapshot_suggestions", None),
+            "/api/screen/of-media" => ("screen_of_media", None),
+            "/api/screen/calendar.ics" => ("screen_calendar", None),
             "/api/photos/faces/performers" => ("face_performer_search", None),
             "/api/photos/faces/of-photo" => ("faces_of_photo", None),
             "/desktop/session" => ("desktop_session", None),
@@ -642,6 +646,16 @@ impl Native {
             }
             "snapshot_suggestions" => {
                 let resp = self.snapshot_suggestions(query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "screen_of_media" => {
+                let resp = self.screen_of_media(query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "screen_calendar" => {
+                let resp = self.screen_calendar(query, headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }
