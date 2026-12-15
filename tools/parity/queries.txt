@@ -280,3 +280,6 @@
 /api/studios?q=a&brief=1
 /api/studios?q=zzz-no-match
 /api/performers?q=-&limit=3
+/api/media/snapshot-suggestions?channel_id=-1001&message_id=1001
+/api/media/snapshot-suggestions?channel_id=%20-1002%20&message_id=1005
+/api/media/snapshot-suggestions?channel_id=-1001&message_id=999999

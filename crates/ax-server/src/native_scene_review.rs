@@ -127,7 +127,7 @@ fn parse(query: Option<&str>) -> Option<Request> {
 
 /// `json.loads(text)`: `Some(Some(v))` read, `Some(None)` refused by Python too (the caller's fallback), `None` where serde_json refuses
 /// what Python's `json` may read (NaN and Infinity, a `\u` escape serde_json refuses such as a lone surrogate, nesting past serde's limit).
-fn loads(text: &str) -> Option<Option<Value>> {
+pub(crate) fn loads(text: &str) -> Option<Option<Value>> {
     match serde_json::from_str(text) {
         Ok(v) => Some(Some(v)),
         Err(_) => {
@@ -167,7 +167,7 @@ fn load_json(v: ValueRef<'_>, want_list: bool) -> Option<Value> {
 
 /// A value shown as Python's `json` would write it: no float spelled otherwise by Python's `repr` (an exponent, `-0.0`, a big integer
 /// that serde_json read as a float).
-fn fits(v: &Value) -> bool {
+pub(crate) fn fits(v: &Value) -> bool {
     match v {
         Value::Number(n) if !(n.is_i64() || n.is_u64()) => {
             let f = n.as_f64().unwrap_or(f64::NAN);

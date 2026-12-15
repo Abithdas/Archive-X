@@ -1,0 +1,244 @@
+{
+ "sfw": {
+  "/api/telegram/channel-marks": [
+   200,
+   "{\"ok\":true,\"mode\":\"sfw\",\"channels\":[{\"telegram_id\":\"-704\",\"title\":null,\"username\":null,\"in_library\":1,\"content_rating\":\"sfw\",\"holds\":\"photos\",\"kind\":\"local\",\"videos\":0,\"photos\":2,\"unnamed\":true},{\"telegram_id\":\"-708\",\"title\":\"\",\"username\":\"\",\"in_library\":1,\"content_rating\":\"sfw\",\"holds\":\"both\",\"kind\":\"telegram\",\"videos\":0,\"photos\":0,\"unnamed\":true},{\"telegram_id\":\"-701\",\"title\":\"Safe Chan\",\"username\":\"safe\",\"in_library\":1,\"content_rating\":\"sfw\",\"holds\":\"both\",\"kind\":\"telegram\",\"videos\":2,\"photos\":1,\"unnamed\":false},{\"telegram_id\":\"-705\",\"title\":\"zed\",\"username\":\"z\",\"in_library\":0,\"content_rating\":\"sfw\",\"holds\":\"both\",\"kind\":\"telegram\",\"videos\":1,\"photos\":0,\"unnamed\":false},{\"telegram_id\":\"-707\",\"title\":\"Émile ☕\",\"username\":\"e\",\"in_library\":1,\"content_rating\":\"sfw\",\"holds\":\"both\",\"kind\":\"telegram\",\"videos\":0,\"photos\":0,\"unnamed\":false}],\"hidden\":3}"
+  ],
+  "/api/channels/-701/edit": [
+   200,
+   "{\"telegram_id\":\"-701\",\"title\":\"Safe Chan\",\"username\":\"safe\",\"image\":\"http://img/1.jpg\",\"image_source\":\"telegram\",\"title_locked\":0,\"image_locked\":1}"
+  ],
+  "/api/channels/-702/edit": [
+   404,
+   "{\"detail\":\"Not found\"}"
+  ],
+  "/api/channels/-703/edit": [
+   404,
+   "{\"detail\":\"Not found\"}"
+  ],
+  "/api/channels/-705/edit": [
+   404,
+   "{\"detail\":\"Not found\"}"
+  ],
+  "/api/channels/-799/edit": [
+   404,
+   "{\"detail\":\"Channel not found\"}"
+  ],
+  "/api/local-folders/settings": [
+   200,
+   "{\"ok\":true,\"workers\":2}"
+  ],
+  "/api/media/snapshot-suggestions?channel_id=-702&message_id=201": [
+   200,
+   "{\"suggestions\":[]}"
+  ],
+  "/api/media/snapshot-suggestions?channel_id=%20-702%20&message_id=201": [
+   200,
+   "{\"suggestions\":[]}"
+  ],
+  "/api/media/snapshot-suggestions?channel_id=-701&message_id=202": [
+   200,
+   "{\"suggestions\":[]}"
+  ],
+  "/api/media/snapshot-suggestions?channel_id=-701&message_id=203": [
+   200,
+   "{\"suggestions\":[]}"
+  ],
+  "/api/media/snapshot-suggestions?channel_id=-702&message_id=999": [
+   200,
+   "{\"suggestions\":[]}"
+  ],
+  "/api/media/snapshot-suggestions?message_id=201": [
+   200,
+   "{\"suggestions\":[]}"
+  ],
+  "/api/media/snapshot-suggestions?channel_id=-702&message_id=-0": [
+   200,
+   "{\"suggestions\":[]}"
+  ],
+  "/api/media/snapshot-suggestions": [
+   200,
+   "{\"suggestions\":[]}"
+  ],
+  "/api/media/snapshot-suggestions?channel_id=-702&message_id=0": [
+   200,
+   "{\"suggestions\":[]}"
+  ],
+  "/api/media/snapshot-suggestions?channel_id=-702": [
+   200,
+   "{\"suggestions\":[]}"
+  ],
+  "/api/media/snapshot-suggestions?channel_id=-702&message_id=205": [
+   200,
+   "{\"suggestions\":[]}"
+  ]
+ },
+ "nsfw": {
+  "/api/telegram/channel-marks": [
+   200,
+   "{\"ok\":true,\"mode\":\"nsfw\",\"channels\":[{\"telegram_id\":\"-704\",\"title\":null,\"username\":null,\"in_library\":1,\"content_rating\":\"sfw\",\"holds\":\"photos\",\"kind\":\"local\",\"videos\":0,\"photos\":2,\"unnamed\":true},{\"telegram_id\":\"-708\",\"title\":\"\",\"username\":\"\",\"in_library\":1,\"content_rating\":\"sfw\",\"holds\":\"both\",\"kind\":\"telegram\",\"videos\":0,\"photos\":0,\"unnamed\":true},{\"telegram_id\":\"-703\",\"title\":\"  Unknown \",\"username\":null,\"in_library\":1,\"content_rating\":\"nsfw\",\"holds\":\"both\",\"kind\":\"telegram\",\"videos\":0,\"photos\":0,\"unnamed\":true},{\"telegram_id\":\"-702\",\"title\":\"Adult Chan\",\"username\":\"adult\",\"in_library\":1,\"content_rating\":\"nsfw\",\"holds\":\"videos\",\"kind\":\"telegram\",\"videos\":3,\"photos\":1,\"unnamed\":false},{\"telegram_id\":\"-701\",\"title\":\"Safe Chan\",\"username\":\"safe\",\"in_library\":1,\"content_rating\":\"sfw\",\"holds\":\"both\",\"kind\":\"telegram\",\"videos\":2,\"photos\":1,\"unnamed\":false},{\"telegram_id\":\"-706\",\"title\":\"Unknown Channel\",\"username\":\"u\",\"in_library\":1,\"content_rating\":\"nsfw\",\"holds\":\"both\",\"kind\":\"telegram\",\"videos\":0,\"photos\":0,\"unnamed\":true},{\"telegram_id\":\"-705\",\"title\":\"zed\",\"username\":\"z\",\"in_library\":0,\"content_rating\":\"sfw\",\"holds\":\"both\",\"kind\":\"telegram\",\"videos\":1,\"photos\":0,\"unnamed\":false},{\"telegram_id\":\"-707\",\"title\":\"Émile ☕\",\"username\":\"e\",\"in_library\":1,\"content_rating\":\"sfw\",\"holds\":\"both\",\"kind\":\"telegram\",\"videos\":0,\"photos\":0,\"unnamed\":false}],\"hidden\":0}"
+  ],
+  "/api/channels/-701/edit": [
+   404,
+   "{\"detail\":\"Not found\"}"
+  ],
+  "/api/channels/-702/edit": [
+   200,
+   "{\"telegram_id\":\"-702\",\"title\":\"Adult Chan\",\"username\":\"adult\",\"image\":null,\"image_source\":null,\"title_locked\":0,\"image_locked\":0}"
+  ],
+  "/api/channels/-703/edit": [
+   200,
+   "{\"telegram_id\":\"-703\",\"title\":\"  Unknown \",\"username\":null,\"image\":null,\"image_source\":null,\"title_locked\":null,\"image_locked\":null}"
+  ],
+  "/api/channels/-705/edit": [
+   404,
+   "{\"detail\":\"Not found\"}"
+  ],
+  "/api/channels/-799/edit": [
+   404,
+   "{\"detail\":\"Channel not found\"}"
+  ],
+  "/api/local-folders/settings": [
+   200,
+   "{\"ok\":true,\"workers\":2}"
+  ],
+  "/api/media/snapshot-suggestions?channel_id=-702&message_id=201": [
+   200,
+   "{\"suggestions\":[{\"kind\":\"performer\",\"id\":1,\"name\":\"Ava Stone\",\"score\":0.91,\"evidence\":{\"matched\":3,\"best\":0.5}},{\"kind\":\"performer\",\"id\":9,\"name\":\"\",\"score\":0.7,\"evidence\":{}},{\"kind\":\"performer\",\"id\":2,\"name\":\"Mia\",\"score\":0.5,\"evidence\":{}},{\"kind\":\"studio\",\"id\":1,\"name\":\"Sun Media\",\"score\":1.0,\"evidence\":{\"watermark\":\"SUN\"}}]}"
+  ],
+  "/api/media/snapshot-suggestions?channel_id=%20-702%20&message_id=201": [
+   200,
+   "{\"suggestions\":[{\"kind\":\"performer\",\"id\":1,\"name\":\"Ava Stone\",\"score\":0.91,\"evidence\":{\"matched\":3,\"best\":0.5}},{\"kind\":\"performer\",\"id\":9,\"name\":\"\",\"score\":0.7,\"evidence\":{}},{\"kind\":\"performer\",\"id\":2,\"name\":\"Mia\",\"score\":0.5,\"evidence\":{}},{\"kind\":\"studio\",\"id\":1,\"name\":\"Sun Media\",\"score\":1.0,\"evidence\":{\"watermark\":\"SUN\"}}]}"
+  ],
+  "/api/media/snapshot-suggestions?channel_id=-701&message_id=202": [
+   200,
+   "{\"suggestions\":[{\"kind\":\"performer\",\"id\":2,\"name\":\"Mia\",\"score\":0.25,\"evidence\":{\"x\":[1.5,\"y\"]}}]}"
+  ],
+  "/api/media/snapshot-suggestions?channel_id=-701&message_id=203": [
+   200,
+   "{\"suggestions\":[]}"
+  ],
+  "/api/media/snapshot-suggestions?channel_id=-702&message_id=999": [
+   404,
+   "{\"detail\":\"Video not found\"}"
+  ],
+  "/api/media/snapshot-suggestions?message_id=201": [
+   404,
+   "{\"detail\":\"Video not found\"}"
+  ],
+  "/api/media/snapshot-suggestions?channel_id=-702&message_id=-0": [
+   404,
+   "{\"detail\":\"Video not found\"}"
+  ],
+  "/api/media/snapshot-suggestions": [
+   404,
+   "{\"detail\":\"Video not found\"}"
+  ],
+  "/api/media/snapshot-suggestions?channel_id=-702&message_id=0": [
+   404,
+   "{\"detail\":\"Video not found\"}"
+  ],
+  "/api/media/snapshot-suggestions?channel_id=-702": [
+   404,
+   "{\"detail\":\"Video not found\"}"
+  ],
+  "/api/media/snapshot-suggestions?channel_id=-702&message_id=205": [
+   200,
+   "{\"suggestions\":[{\"kind\":\"studio\",\"id\":1,\"name\":\"Sun Media\",\"score\":0.3,\"evidence\":{}}]}"
+  ]
+ },
+ "workers": {
+  "None": [
+   200,
+   "{\"ok\":true,\"workers\":2}"
+  ],
+  "'3'": [
+   200,
+   "{\"ok\":true,\"workers\":3}"
+  ],
+  "'\"3\"'": [
+   200,
+   "{\"ok\":true,\"workers\":3}"
+  ],
+  "'0'": [
+   200,
+   "{\"ok\":true,\"workers\":2}"
+  ],
+  "'\"0\"'": [
+   200,
+   "{\"ok\":true,\"workers\":1}"
+  ],
+  "'9'": [
+   200,
+   "{\"ok\":true,\"workers\":4}"
+  ],
+  "'-2'": [
+   200,
+   "{\"ok\":true,\"workers\":1}"
+  ],
+  "'\"abc\"'": [
+   200,
+   "{\"ok\":true,\"workers\":2}"
+  ],
+  "'true'": [
+   200,
+   "{\"ok\":true,\"workers\":1}"
+  ],
+  "'false'": [
+   200,
+   "{\"ok\":true,\"workers\":2}"
+  ],
+  "'null'": [
+   200,
+   "{\"ok\":true,\"workers\":2}"
+  ],
+  "'[]'": [
+   200,
+   "{\"ok\":true,\"workers\":2}"
+  ],
+  "'[1]'": [
+   200,
+   "{\"ok\":true,\"workers\":2}"
+  ],
+  "'{\"a\": 1}'": [
+   200,
+   "{\"ok\":true,\"workers\":2}"
+  ],
+  "'not json'": [
+   200,
+   "{\"ok\":true,\"workers\":2}"
+  ],
+  "'007'": [
+   200,
+   "{\"ok\":true,\"workers\":4}"
+  ],
+  "'02'": [
+   200,
+   "{\"ok\":true,\"workers\":2}"
+  ],
+  "'\"\"'": [
+   200,
+   "{\"ok\":true,\"workers\":2}"
+  ],
+  "''": [
+   200,
+   "{\"ok\":true,\"workers\":2}"
+  ],
+  "NULL": [
+   200,
+   "{\"ok\":true,\"workers\":2}"
+  ],
+  "3": [
+   200,
+   "{\"ok\":true,\"workers\":3}"
+  ],
+  "0": [
+   200,
+   "{\"ok\":true,\"workers\":2}"
+  ],
+  "'18446744073709551615'": [
+   200,
+   "{\"ok\":true,\"workers\":4}"
+  ]
+ }
+}

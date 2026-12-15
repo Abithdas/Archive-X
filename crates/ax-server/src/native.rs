@@ -85,6 +85,10 @@ pub const ROUTES: &[&str] = &[
     "entity_lookup",
     "auto_match_review",
     "scene_match_review",
+    "channel_marks",
+    "channel_edit",
+    "local_folder_settings",
+    "snapshot_suggestions",
     "desktop_session",
     "auth_login",
     "auth_logout",
@@ -214,7 +218,8 @@ impl Native {
                     .map(|n| Match { name: n, id: None, pair: Some((channel, message)), kind: head, needs_body: false, mutating: false, text: None });
             }
         }
-        if let Some(rest) = path.strip_prefix("/api/media/") {
+        // `/api/media/{id}/...` (one segment, such as /api/media/snapshot-suggestions, is a fixed path below)
+        if let Some(rest) = path.strip_prefix("/api/media/").filter(|r| r.contains('/')) {
             let mut it = rest.split('/');
             let (id, tail, marker) = (it.next()?, it.next()?, it.next());
             let digits = |v: &str| {
@@ -419,6 +424,9 @@ impl Native {
             "/api/entity-lookup" => ("entity_lookup", None),
             "/api/metadata/auto-match-review" => ("auto_match_review", None),
             "/api/metadata/scene-match-review" => ("scene_match_review", None),
+            "/api/telegram/channel-marks" => ("channel_marks", None),
+            "/api/local-folders/settings" => ("local_folder_settings", None),
+            "/api/media/snapshot-suggestions" => ("snapshot_suggestions", None),
             "/api/photos/faces/performers" => ("face_performer_search", None),
             "/api/photos/faces/of-photo" => ("faces_of_photo", None),
             "/desktop/session" => ("desktop_session", None),
@@ -428,6 +436,7 @@ impl Native {
                 let (id, tail) = tail.split_once('/')?;
                 let name = match (kind, tail) {
                     ("channels", "videos") => "channel_videos",
+                    ("channels", "edit") => "channel_edit",
                     ("performers", "videos") => "performer_videos",
                     ("performers", "edit") => "performer_edit",
                     ("studios", "family") => "studio_family",
@@ -450,7 +459,7 @@ impl Native {
                 }
                 let number = id.parse::<i64>().ok()?;
                 // content_guard looks a channel up by the address's own text, so `-001001` is not channel -1001 there: leave odd spellings to Python.
-                if name == "channel_videos" && number.to_string() != id {
+                if matches!(name, "channel_videos" | "channel_edit") && number.to_string() != id {
                     return None;
                 }
                 (name, Some(number))
@@ -613,6 +622,26 @@ impl Native {
             }
             "scene_match_review" => {
                 let resp = self.scene_match_review(query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "channel_marks" => {
+                let resp = self.channel_marks(headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "channel_edit" => {
+                let resp = self.channel_edit(m.id?, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "local_folder_settings" => {
+                let resp = self.local_folder_settings(headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "snapshot_suggestions" => {
+                let resp = self.snapshot_suggestions(query, headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }

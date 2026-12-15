@@ -37,11 +37,18 @@ PROXY_KEY = "proxy-" + "fedcba9876543210" * 2
 READY = "ARCHIVE_X_READY "
 # Routes whose answer is the app's own activity log or a report built from it: two servers never have the same log.
 SKIP = ("/api/exit,/openapi.json,/api/diagnostics/metrics,/api/diagnostics/metrics/export,/api/diagnostics/report,/api/diagnostics/summary,"
-        "/api/log/download,/api/diagnostics/logs,/api/diagnostics/report/html,"
+        "/api/log/download,/api/diagnostics/logs,/api/diagnostics/logs.zip,/api/diagnostics/report/html,/api/ai/digest,"
         # Python keeps this answer for 30 s and shares it between SFW and NSFW, so only the ?refresh=1 form in queries.txt is compared
-        "/api/tag-taxonomy")
+        "/api/tag-taxonomy,"
+        # opening these pages starts the background naming of SFW videos (routes_screen.wake_identify): the two servers then run it at
+        # their own pace, and the transfer lanes, database size and provider cache answered after them differ by a few items
+        "/api/screen/home,/api/screen/movies,/api/screen/series")
 # Values that differ between two healthy copies of the same fixture: memory and disk figures, per-launch ids, change counters, byte totals.
-VOLATILE = "available_bytes,available_gb,free_bytes,launch_id,data_versions,bytes,first,last,recent_degraded,playback_log_tail,recent_playback_events,free_gb,events,free,used"
+VOLATILE = ("available_bytes,available_gb,free_bytes,launch_id,data_versions,bytes,first,last,recent_degraded,playback_log_tail,recent_playback_events,free_gb,events,free,used,"
+            # when each server saw an issue or ran a pass: seconds apart between the two
+            "first_seen,last_seen,started,finished,"
+            # the database file's size on disk
+            "wal_bytes,file_bytes,compact_needs_bytes")
 
 
 def start_python_backend(data_dir: Path, log_path: Path, tool: Path | None = None) -> tuple[subprocess.Popen, int]:

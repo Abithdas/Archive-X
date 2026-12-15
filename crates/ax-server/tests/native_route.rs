@@ -1692,3 +1692,69 @@ async fn the_list_searches_are_pythons_with_and_without_the_index() {
         assert_eq!(get(door.addr, path, "").await.status, 401, "{path}");
     }
 }
+
+#[tokio::test]
+async fn the_channel_marks_edit_data_worker_setting_and_snapshot_suggestions_are_pythons() {
+    let (door, _) = start_door(&["channel_marks", "channel_edit", "local_folder_settings", "snapshot_suggestions"], false, Duration::from_secs(300)).await;
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    for t in ["settings", "media", "performers", "studios", "video_snapshot_suggestions"] {
+        create_table(&c, &snapshot, t);
+    }
+    c.execute_batch("CREATE VIEW archive_x_library_media AS SELECT * FROM media;").unwrap();
+    c.execute_batch(include_str!("marks.sql")).unwrap();
+    // Python's own routes behind its own content filter (tools/tests/test_rust_marks.py keeps the file Python's)
+    let expected: serde_json::Value = serde_json::from_str(include_str!("marks_expected.json")).unwrap();
+    for mode in ["sfw", "nsfw"] {
+        c.execute("UPDATE settings SET value=?1 WHERE key='content_mode'", [format!("\"{mode}\"")]).unwrap();
+        for (path, answer) in expected[mode].as_object().unwrap() {
+            let r = get(door.addr, path, AUTH).await;
+            assert_eq!((r.status, r.headers["x-served-by"].as_str()), (answer[0].as_u64().unwrap() as u16, "rust"), "{mode} {path}");
+            assert_eq!(String::from_utf8(r.body).unwrap(), answer[1].as_str().unwrap(), "{mode} {path}");
+        }
+    }
+    c.execute("UPDATE settings SET value='\"sfw\"' WHERE key='content_mode'", []).unwrap();
+    for (literal, answer) in expected["workers"].as_object().unwrap() {
+        c.execute("DELETE FROM settings WHERE key='local_prepare_workers'", []).unwrap();
+        if literal != "None" {
+            c.execute(&format!("INSERT INTO settings(key,value) VALUES ('local_prepare_workers',{literal})"), []).unwrap();
+        }
+        let r = get(door.addr, "/api/local-folders/settings", AUTH).await;
+        assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"), "{literal}");
+        assert_eq!(String::from_utf8(r.body).unwrap(), answer[1].as_str().unwrap(), "{literal}");
+    }
+    let addr = door.addr;
+    let python = |path: &'static str, why: &'static str| async move {
+        assert_eq!(get(addr, path, AUTH).await.headers["x-served-by"], "python", "{why}");
+    };
+    for (value, why) in [("'3.5'", "a float int() truncates"), ("'\" 3\"'", "a number with spaces"), ("'\"+3\"'", "a sign"), ("2.0", "a REAL value")] {
+        c.execute("DELETE FROM settings WHERE key='local_prepare_workers'", []).unwrap();
+        c.execute(&format!("INSERT INTO settings(key,value) VALUES ('local_prepare_workers',{value})"), []).unwrap();
+        python("/api/local-folders/settings", why).await;
+    }
+    python("/api/channels/-0701/edit", "a channel id spelled its own way").await;
+    python("/api/channels/abc/edit", "a channel id that is not a number").await;
+    python("/api/media/snapshot-suggestions?message_id=abc", "a message id FastAPI refuses").await;
+    python("/api/media/snapshot-suggestions?message_id=%2B201&channel_id=-702", "a message id with a sign").await;
+    python("/api/media/snapshot-suggestions?message_id=0201&channel_id=-702", "leading zeros").await;
+    python("/api/media/snapshot-suggestions?message_id=201&message_id=202", "a repeated parameter").await;
+    c.execute("UPDATE channels SET title=x'ff' WHERE telegram_id='-701'", []).unwrap();
+    python("/api/telegram/channel-marks", "a title that is not UTF-8").await;
+    c.execute("UPDATE channels SET title='Safe Chan' WHERE telegram_id='-701'", []).unwrap();
+    c.execute("UPDATE settings SET value='\"nsfw\"' WHERE key='content_mode'", []).unwrap();
+    for (set, undo, why) in [
+        ("evidence_json='[1]' WHERE id=1", "evidence_json='{}' WHERE id=1", "evidence that is a list, which Python fails on"),
+        ("evidence_json='{\"a\": NaN}' WHERE id=1", "evidence_json='{}' WHERE id=1", "NaN, which Python's json reads"),
+        ("evidence_json='{\"a\": 1e-7}' WHERE id=1", "evidence_json='{}' WHERE id=1", "a float Python spells with an exponent"),
+        ("score=NULL WHERE id=1", "score=0.91 WHERE id=1", "no score, which float() fails on"),
+        ("score='high' WHERE id=1", "score=0.91 WHERE id=1", "a score that is text"),
+        ("entity_id='x1' WHERE id=1", "entity_id=1 WHERE id=1", "an id that is text"),
+    ] {
+        c.execute(&format!("UPDATE video_snapshot_suggestions SET {set}"), []).unwrap();
+        python("/api/media/snapshot-suggestions?channel_id=-702&message_id=201", why).await;
+        c.execute(&format!("UPDATE video_snapshot_suggestions SET {undo}"), []).unwrap();
+    }
+    for path in ["/api/telegram/channel-marks", "/api/channels/-702/edit", "/api/local-folders/settings", "/api/media/snapshot-suggestions"] {
+        assert_eq!(get(door.addr, path, "").await.status, 401, "{path}");
+    }
+}

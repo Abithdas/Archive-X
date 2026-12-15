@@ -17,6 +17,7 @@ mod native_health;
 mod native_library;
 mod native_login;
 mod native_mapping;
+mod native_marks;
 mod native_media;
 mod native_performer_audit;
 mod native_photos;
