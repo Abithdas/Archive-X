@@ -1,10 +1,12 @@
-//! Two Movies & Shows reads answered by the front door (routes_screen.py). `/api/screen` is a library prefix, so the request's `media`
+//! Three Movies & Shows reads answered by the front door (routes_screen.py). `/api/screen` is a library prefix, so the request's `media`
 //! is the mode's view; `media_screen`, `screen_titles` and `screen_episodes` are the real tables, as in Python.
 //!
 //! - `GET /api/screen/of-media?ids=` (`titles_of_media`): the movies and shows a set of videos belong to, one entry for each title, and the
 //!   ids that have none (`loose`). Only the mode's videos are looked at (the join with `media`), so an id of the other mode is never named.
 //! - `GET /api/screen/calendar.ics?days=` (`screen_calendar` with `ics_calendar`): the coming episodes of the shows in the library, as an
 //!   iCalendar file.
+//! - `GET /api/screen/review` (`screen_review`): the mode's videos the providers could not settle, with their candidates and what the
+//!   file's name says (`ax_core::screen_names::parse_name`).
 
 use std::collections::{HashMap, HashSet};
 
@@ -16,6 +18,7 @@ use serde_json::{json, Map, Value};
 use crate::auth::json_error;
 use crate::native::{query_params, Native};
 use crate::native_mapping::python_json_value;
+use crate::native_scene_review::{fits, loads};
 use crate::optimize::{json_response, typed_response};
 use crate::proxy::Body;
 
@@ -222,7 +225,59 @@ fn calendar(c: &ax_db::rusqlite::Connection, days: i64) -> ax_db::rusqlite::Resu
     Ok(Some(lines.iter().map(|l| ics_fold(l)).collect::<Vec<_>>().join("\r\n") + "\r\n"))
 }
 
+const REVIEW: &str = "SELECT m.id, m.filename, m.title, s.state, s.season, s.episode, s.candidates FROM media_screen s JOIN media m ON m.id=s.media_id \
+    WHERE s.state IN ('REVIEW','UNMATCHED') ORDER BY s.state, m.filename LIMIT 500";
+
+/// `json.loads(candidates or "[]")`; `None` where Python's `json` reads it otherwise, refuses it (its 500), or writes a number differently.
+fn candidates_of(v: ValueRef<'_>) -> Option<Value> {
+    let text = match v {
+        ValueRef::Null => "[]",
+        ValueRef::Text(t) => std::str::from_utf8(t).ok()?,
+        _ => return None, // a number is a TypeError, a blob is read as bytes
+    };
+    let value = loads(if text.is_empty() { "[]" } else { text })??;
+    fits(&value).then_some(value)
+}
+
+/// The review list, or `None` for Python.
+fn review(c: &ax_db::rusqlite::Connection) -> ax_db::rusqlite::Result<Option<Value>> {
+    let mut stmt = c.prepare(REVIEW)?;
+    let mut rows = stmt.query([])?;
+    let mut items = Vec::new();
+    while let Some(row) = rows.next()? {
+        let mut d = Map::new();
+        for (i, name) in ["id", "filename", "title", "state", "season", "episode"].iter().enumerate() {
+            let Some(v) = python_json_value(row.get_ref(i)?) else { return Ok(None) };
+            d.insert((*name).into(), v);
+        }
+        let Some(candidates) = candidates_of(row.get_ref(6)?) else { return Ok(None) };
+        d.insert("candidates".into(), candidates);
+        // si.parse_name(filename or "")
+        let name = match &d["filename"] {
+            Value::String(s) => s.clone(),
+            Value::Null => String::new(),
+            _ => return Ok(None),
+        };
+        let Some(parsed) = ax_core::screen_names::parse_name(&name) else { return Ok(None) };
+        d.insert("parsed".into(), parsed);
+        items.push(Value::Object(d));
+    }
+    Ok(Some(json!({"items": items})))
+}
+
 impl Native {
+    /// GET /api/screen/review
+    pub(crate) async fn screen_review(&self, request: &HeaderMap) -> Option<Response<Body>> {
+        match self.db.read(review).await {
+            Ok(Some(v)) => Some(json_response(request, serde_json::to_vec(&v).unwrap_or_default())),
+            Ok(None) => None,
+            Err(e) => {
+                tracing::error!("Movies & Shows review: {e}");
+                Some(json_error(StatusCode::SERVICE_UNAVAILABLE, "The library could not be read"))
+            }
+        }
+    }
+
     /// GET /api/screen/of-media
     pub(crate) async fn screen_of_media(&self, query: Option<&str>, request: &HeaderMap) -> Option<Response<Body>> {
         let params = query_params(query)?;

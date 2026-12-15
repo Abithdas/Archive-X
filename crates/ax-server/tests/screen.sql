@@ -1,4 +1,4 @@
--- The rows behind GET /api/screen/of-media and /api/screen/calendar.ics, read by crates/ax-server/tests/native_route.rs and by
+-- The rows behind GET /api/screen/of-media, /api/screen/calendar.ics and /api/screen/review, read by crates/ax-server/tests/native_route.rs and by
 -- tools/tests/test_rust_screen.py, which runs Python's own routes over it and keeps screen_expected.json (the answers the Rust test compares
 -- with) up to date. Tables are made from crates/ax-db/schema/schema.json by both, with no defaults. Air dates are relative to SQLite's
 -- date('now'); both tests write each of those days as <D+n> before comparing.
@@ -45,3 +45,19 @@ Bag',date('now','+3 day')),
   (20,1,1,'Untitled',date('now','+4 day')),
   (10,1,1,'A movie has no episodes',date('now','+4 day')),
   (15,1,1,'Ep' || char(13) || char(10) || 'x\y',date('now','+2 day'));
+-- GET /api/screen/review: the videos the providers could not settle, in both modes
+INSERT INTO media(id,source_channel,source_message_id,filename,title) VALUES
+  (16,'-801',16,'Breaking.Bad.S01E05.720p.HDTV.x264.mkv','BB 5'),(17,'-801',17,'Show Name/Season 2/07.mkv',NULL),
+  (18,'-801',18,'Amélie (2001) {tmdb-194}.mkv','Amélie'),(19,'-801',19,NULL,'no file'),(20,'-801',20,'İstanbul S01E02 [Group].mkv','İ'),
+  (21,'-801',21,'Movie.2020.mkv','matched'),(22,'-801',22,'C:\Films\Heat (1995)\Heat.1995.tt0113277.mkv','Heat'),
+  (23,'-801',23,'a','short'),(25,'-802',25,'Adult.Show.S01E01.mkv','adult');
+INSERT INTO media_screen(media_id,title_id,season,episode,state,candidates) VALUES
+  (16,NULL,1,5,'REVIEW','[{"id": 1396, "title": "Breaking Bad", "score": 0.7, "year": 2008}, {"id": 2, "title": "Bad", "score": 0.56}]'),
+  (17,NULL,2,7,'UNMATCHED',NULL),
+  (18,NULL,NULL,NULL,'REVIEW',''),
+  (19,NULL,NULL,NULL,'UNMATCHED','[]'),
+  (20,NULL,1,2,'REVIEW','[1.5, "x", null, true, {"a": {"b": [1e3, -0.25]}, "a": 2}]'),
+  (21,10,NULL,NULL,'MATCHED','[]'),
+  (22,NULL,NULL,NULL,'REVIEW','{"not": "a list"}'),
+  (23,NULL,NULL,NULL,'UNMATCHED','"text"'),
+  (25,NULL,1,1,'REVIEW','[{"id": 9, "title": "Adult Show"}]');

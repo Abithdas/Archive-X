@@ -91,6 +91,7 @@ pub const ROUTES: &[&str] = &[
     "snapshot_suggestions",
     "screen_of_media",
     "screen_calendar",
+    "screen_review",
     "desktop_session",
     "auth_login",
     "auth_logout",
@@ -431,6 +432,7 @@ impl Native {
             "/api/media/snapshot-suggestions" => ("snapshot_suggestions", None),
             "/api/screen/of-media" => ("screen_of_media", None),
             "/api/screen/calendar.ics" => ("screen_calendar", None),
+            "/api/screen/review" => ("screen_review", None),
             "/api/photos/faces/performers" => ("face_performer_search", None),
             "/api/photos/faces/of-photo" => ("faces_of_photo", None),
             "/desktop/session" => ("desktop_session", None),
@@ -651,6 +653,11 @@ impl Native {
             }
             "screen_of_media" => {
                 let resp = self.screen_of_media(query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "screen_review" => {
+                let resp = self.screen_review(headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }

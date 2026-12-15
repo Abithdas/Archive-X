@@ -348,9 +348,10 @@ def seed_screen(c):
     titles = [(i, kind, i, title, year, poster) for i, kind, title, year, poster in titles]
     c.executemany("INSERT OR REPLACE INTO screen_titles(id,kind,tmdb_id,title,year,poster,updated_at) VALUES(?,?,?,?,?,?,'2026-01-01')", titles)
     for media_id, title_id, state in ((1, 901, "MATCHED"), (2, 902, "MATCHED"), (3, 902, "MATCHED"), (4, 903, "MATCHED"), (5, 904, "MATCHED"),
-                                      (6, 902, "PENDING"), (7, 903, "MATCHED")):
+                                      (6, 902, "PENDING"), (7, 903, "MATCHED"), (8, None, "REVIEW"), (9, None, "UNMATCHED"), (10, None, "REVIEW")):
         c.execute("INSERT OR REPLACE INTO media_screen(media_id,title_id,season,episode,state,confidence,updated_at) VALUES(?,?,1,?,?,1,'2026-01-01')",
                   (media_id, title_id, media_id, state))
+    c.execute("UPDATE media_screen SET candidates=? WHERE media_id=8", (json.dumps([{"id": 902, "title": "harbour Lights", "score": 0.71}, {"id": 5, "title": "Harbor", "score": 0.6}]),))
     for title_id, season, episode, name, offset in ((902, 1, 8, "Low Tide, Part 1", 2), (902, 1, 9, "", 40), (903, 2, 1, "Retour; encore", 0),
                                                     (903, 2, 2, "Plus tard", 120), (901, 1, 1, "Not a show", 5)):
         c.execute("INSERT INTO screen_episodes(title_id,season,episode,name,air_date) VALUES(?,?,?,?,date('now',?))", (title_id, season, episode, name, f"+{offset} day"))

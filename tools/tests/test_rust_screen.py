@@ -1,4 +1,4 @@
-"""Python's answers to GET /api/screen/of-media and /api/screen/calendar.ics, which the Rust front door also gives.
+"""Python's answers to GET /api/screen/of-media, /api/screen/calendar.ics and /api/screen/review, which the Rust front door also gives.
 
 `crates/ax-server/src/native_screen.rs` answers these routes itself. Its end-to-end test (`native_route.rs`) loads `crates/ax-server/tests/screen.sql`
 and compares every answer (status, type, attachment name and body) with `screen_expected.json`. This test runs Python's own routes over the same
@@ -48,6 +48,7 @@ PATHS = [
     "/api/screen/calendar.ics?days=365",
     "/api/screen/calendar.ics?days=4000",
     "/api/screen/calendar.ics?days=007",
+    "/api/screen/review",
 ]
 
 
@@ -137,6 +138,8 @@ def test_the_modes_are_kept_apart():
     cal = {m: answers[m]["/api/screen/calendar.ics"][3] for m in ("sfw", "nsfw")}
     assert "Adult" not in cal["sfw"] and "SUMMARY:Adult Show S1E1" in cal["nsfw"] and "Too far" not in cal["sfw"] and "Past" not in cal["sfw"]
     assert all(len(line.encode()) <= 75 for line in cal["sfw"].split("\r\n"))
+    review = {m: [i["id"] for i in json.loads(answers[m]["/api/screen/review"][3])["items"]] for m in ("sfw", "nsfw")}
+    assert review == {"sfw": [18, 16, 22, 20, 19, 17, 23], "nsfw": [25]}   # REVIEW before UNMATCHED, then by file name (NULL first)
 
 
 if __name__ == "__main__":

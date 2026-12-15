@@ -1760,8 +1760,8 @@ async fn the_channel_marks_edit_data_worker_setting_and_snapshot_suggestions_are
 }
 
 #[tokio::test]
-async fn the_titles_of_videos_and_the_airing_calendar_are_pythons() {
-    let (door, _) = start_door(&["screen_of_media", "screen_calendar"], false, Duration::from_secs(300)).await;
+async fn the_titles_of_videos_the_airing_calendar_and_the_review_list_are_pythons() {
+    let (door, _) = start_door(&["screen_of_media", "screen_calendar", "screen_review"], false, Duration::from_secs(300)).await;
     let c = Connection::open(&door.db).unwrap();
     let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
     for t in ["settings", "media", "screen_titles", "media_screen", "screen_episodes"] {
@@ -1814,7 +1814,24 @@ async fn the_titles_of_videos_and_the_airing_calendar_are_pythons() {
     c.execute("UPDATE screen_episodes SET air_date=date('now','+200 day') WHERE name='Far'", []).unwrap();
     c.execute("UPDATE screen_titles SET title=x'ff' WHERE id=12", []).unwrap();
     python("/api/screen/of-media?ids=4", "a title that is not UTF-8 text").await;
-    for path in ["/api/screen/of-media?ids=1", "/api/screen/calendar.ics"] {
+    for (set, undo, why) in [
+        ("candidates='not json' WHERE media_id=16", "candidates='[]' WHERE media_id=16", "candidates Python's json refuses (its 500)"),
+        ("candidates='[NaN]' WHERE media_id=16", "candidates='[]' WHERE media_id=16", "NaN, which Python's json reads"),
+        ("candidates='[1e-7]' WHERE media_id=16", "candidates='[]' WHERE media_id=16", "a float Python writes with an exponent"),
+        ("candidates='[123456789012345678901234]' WHERE media_id=16", "candidates='[]' WHERE media_id=16", "an integer past 64 bits"),
+        ("candidates=x'5b5d' WHERE media_id=16", "candidates='[]' WHERE media_id=16", "candidates stored as bytes"),
+    ] {
+        c.execute(&format!("UPDATE media_screen SET {set}"), []).unwrap();
+        python("/api/screen/review", why).await;
+        c.execute(&format!("UPDATE media_screen SET {undo}"), []).unwrap();
+    }
+    c.execute("UPDATE media SET filename='Line\nbreak.mkv' WHERE id=23", []).unwrap();
+    python("/api/screen/review", "a file name with a line break, where Python's $ also matches").await;
+    c.execute("UPDATE media SET filename=x'ff' WHERE id=23", []).unwrap();
+    python("/api/screen/review", "a file name that is not UTF-8 text").await;
+    c.execute("UPDATE media SET filename='a' WHERE id=23", []).unwrap();
+    assert_eq!(get(addr, "/api/screen/review", AUTH).await.headers["x-served-by"], "rust");
+    for path in ["/api/screen/of-media?ids=1", "/api/screen/calendar.ics", "/api/screen/review"] {
         assert_eq!(get(door.addr, path, "").await.status, 401, "{path}");
     }
 }

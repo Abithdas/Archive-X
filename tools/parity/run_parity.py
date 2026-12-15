@@ -48,7 +48,7 @@ VOLATILE = ("available_bytes,available_gb,free_bytes,launch_id,data_versions,byt
             # when each server saw an issue or ran a pass: seconds apart between the two
             "first_seen,last_seen,started,finished,"
             # the database file's size on disk
-            "wal_bytes,file_bytes,compact_needs_bytes")
+            "wal_bytes,file_bytes,compact_needs_bytes,disk_free_bytes")
 
 
 def start_python_backend(data_dir: Path, log_path: Path, tool: Path | None = None) -> tuple[subprocess.Popen, int]:
