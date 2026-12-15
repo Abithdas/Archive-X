@@ -37,6 +37,12 @@ pub(crate) fn canonical_key(s: &str) -> String {
     casefold(&nfkd).chars().filter(|&c| canonical_combining_class(c) == 0 && is_word_char(c) && c != '_').collect()
 }
 
+/// `Database._norm_search`: NFKD, what is not ASCII dropped, lower case, white space runs made one space. Plain text only (see `plain`).
+pub(crate) fn norm_search(s: &str) -> String {
+    let ascii: String = s.nfkd().filter(char::is_ascii).collect::<String>().to_ascii_lowercase();
+    ascii.split_ascii_whitespace().collect::<Vec<_>>().join(" ")
+}
+
 /// `entity_identity.display_name`: Python's white space runs made one space, the ends trimmed.
 pub(crate) fn display_name(s: &str) -> String {
     s.split(is_py_space).filter(|w| !w.is_empty()).collect::<Vec<_>>().join(" ")

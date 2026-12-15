@@ -1636,3 +1636,59 @@ async fn the_scene_match_review_is_pythons_and_keeps_to_this_mode() {
     assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
     assert_eq!(get(door.addr, PATH, "").await.status, 401);
 }
+
+#[tokio::test]
+async fn the_list_searches_are_pythons_with_and_without_the_index() {
+    let (door, _) = start_door(&["library_list", "performers_list", "studios_list", "tags_list"], false, Duration::from_secs(300)).await;
+    let c = Connection::open(&door.db).unwrap();
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    for t in [
+        "settings",
+        "media",
+        "performers",
+        "studios",
+        "tags",
+        "video_performers",
+        "local_video_performers",
+        "video_studios",
+        "video_tags",
+        "performer_image_cache",
+        "studio_image_cache",
+    ] {
+        create_table(&c, &snapshot, t);
+    }
+    c.execute_batch("CREATE VIEW archive_x_library_media AS SELECT * FROM media;").unwrap();
+    c.execute_batch(include_str!("list_search.sql")).unwrap();
+    // Python's own routes over the same rows (tools/tests/test_rust_list_search.py keeps the file Python's); "like" is without studio_fts
+    let expected: serde_json::Value = serde_json::from_str(include_str!("list_search_expected.json")).unwrap();
+    for index in ["fts", "like"] {
+        if index == "like" {
+            c.execute_batch("DROP TABLE studio_fts;").unwrap();
+        }
+        for mode in ["sfw", "nsfw"] {
+            c.execute("UPDATE settings SET value=?1 WHERE key='content_mode'", [format!("\"{mode}\"")]).unwrap();
+            for (path, body) in expected[index][mode].as_object().unwrap() {
+                let r = get(door.addr, path, AUTH).await;
+                assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"), "{index} {mode} {path}");
+                assert_eq!(String::from_utf8(r.body).unwrap(), body.as_str().unwrap(), "{index} {mode} {path}");
+            }
+        }
+    }
+    c.execute("UPDATE settings SET value='\"sfw\"' WHERE key='content_mode'", []).unwrap();
+    for (path, why) in [
+        ("/api/performers?q=%CE%A9mega", "a name folded by Unicode tables this side does not share"),
+        ("/api/studios?q=%CE%A9mega", "the same for a studio"),
+        ("/api/library?q=%E1%B2%89", "a letter newer than Python's Unicode"),
+        ("/api/tags?q=%F0%9F%98%80", "a character beyond the settled scripts"),
+        ("/api/library?q=a&q=b", "a repeated search"),
+        ("/api/performers?q=ava&limit=%2B3", "a limit int() reads its own way"),
+    ] {
+        assert_eq!(get(door.addr, path, AUTH).await.headers["x-served-by"], "python", "{why}");
+    }
+    // the studio backfill still goes first: a video with a site and no studio link is Python's to repair
+    c.execute("UPDATE media SET site_name='Velvet' WHERE id=7", []).unwrap();
+    assert_eq!(get(door.addr, "/api/studios?q=sun", AUTH).await.headers["x-served-by"], "python");
+    for path in ["/api/library?q=beach", "/api/performers?q=ava", "/api/studios?q=sun", "/api/tags?q=out"] {
+        assert_eq!(get(door.addr, path, "").await.status, 401, "{path}");
+    }
+}

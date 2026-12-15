@@ -898,12 +898,15 @@ const PERFORMER_COLUMNS: &str = "SELECT p.*, COUNT(DISTINCT combined.video_id) v
     ON combined.performer_id=p.id ";
 
 impl Native {
-    /// GET /api/performers (performer_catalogue.list_performers_sync), the plain catalogue: no search text, a limit that is a plain
-    /// number. Anything else, an empty catalogue (Python then fills it in), or an empty answer is left to Python.
+    /// GET /api/performers (performer_catalogue.list_performers_sync): the catalogue, or the performers matching a search text (plain text
+    /// only), with a limit that is a plain number. Anything else, an empty catalogue (Python then fills it in), or an empty answer without a
+    /// search is left to Python.
     async fn performers_list(&self, query: Option<&str>, request: &HeaderMap) -> Option<Response<Body>> {
+        use crate::native_performer_audit::{canonical_key, norm_search, plain};
         let params = query_params(query)?;
-        if !params.get("q").map(|q| q.trim().is_empty()).unwrap_or(true) {
-            return None; // searching: FTS and LIKE fallbacks stay in Python for now
+        let q = ax_config::pyfmt::py_strip(params.get("q").map(String::as_str).unwrap_or("")).to_string();
+        if !plain(&q) {
+            return None; // `_norm_search` and `canonical_key` fold other text by Unicode tables this side does not share
         }
         let limit = match params.get("limit") {
             None => 5000,
@@ -915,14 +918,38 @@ impl Native {
         let rows = self
             .db
             .read(move |c| {
+                use ax_db::rusqlite::params;
                 let total: i64 = c.query_row("SELECT COUNT(*) FROM performers", [], |r| r.get(0))?;
                 if total == 0 {
                     return Ok(None);
                 }
+                let counts = || title_counts(c, "SELECT performer_id AS eid, video_id FROM video_performers UNION SELECT performer_id, video_id FROM local_video_performers");
+                if !q.is_empty() {
+                    // the words as full-text prefixes first; no row (or a failing index) falls back to LIKE on the names, aliases and keys
+                    let matcher = fts_prefix(&q);
+                    let mut rows = Vec::new();
+                    if !matcher.is_empty() && fts_ready(c)? {
+                        let sql = format!(
+                            "{PERFORMER_COLUMNS}WHERE p.id IN (SELECT rowid FROM performer_fts WHERE performer_fts MATCH ?) GROUP BY p.id HAVING video_count > 0 OR p.name='Unknown Performer' \
+                             ORDER BY (p.name='Unknown Performer') DESC, (lower(p.name) LIKE lower(?)) DESC, video_count DESC, p.name LIMIT ?"
+                        );
+                        rows = rows_with(c, &sql, params![matcher, format!("{q}%"), limit]).unwrap_or_default();
+                    }
+                    if rows.is_empty() {
+                        let like = format!("%{q}%");
+                        let sql = format!(
+                            "{PERFORMER_COLUMNS}WHERE p.name LIKE ? OR COALESCE(p.aliases,'') LIKE ? OR COALESCE(p.normalized_name,'') LIKE ? OR COALESCE(p.canonical_key,'') LIKE ? \
+                             GROUP BY p.id HAVING video_count > 0 OR p.name='Unknown Performer' ORDER BY (p.name='Unknown Performer') DESC, (lower(p.name) LIKE lower(?)) DESC, video_count DESC, p.name LIMIT ?"
+                        );
+                        let normal = format!("%{}%", norm_search(&q));
+                        let canon = format!("%{}%", canonical_key(&q));
+                        rows = rows_with(c, &sql, params![like, like, normal, canon, format!("{q}%"), limit])?;
+                    }
+                    return Ok(Some((rows, counts()))); // with a search an empty answer is just that
+                }
                 let sql = format!("{PERFORMER_COLUMNS}GROUP BY p.id HAVING video_count > 0 OR p.name='Unknown Performer' ORDER BY (p.name='Unknown Performer') DESC, video_count DESC,p.name LIMIT {limit}");
                 let rows = rows_as_maps(c, &sql)?;
-                let counts = title_counts(c, "SELECT performer_id AS eid, video_id FROM video_performers UNION SELECT performer_id, video_id FROM local_video_performers");
-                Ok(if rows.is_empty() { None } else { Some((rows, counts)) })
+                Ok(if rows.is_empty() { None } else { Some((rows, counts())) })
             })
             .await;
         let (rows, counts) = match rows {
@@ -976,12 +1003,13 @@ const STUDIO_LINKS_MISSING: &str = "SELECT 1 FROM main.media m WHERE ((m.site_na
     AND NOT EXISTS (SELECT 1 FROM main.video_studios vs WHERE vs.video_id=m.id) LIMIT 1";
 
 impl Native {
-    /// GET /api/studios (routes_entity_pages.list_studios), the plain list: no search text, a plain limit, nothing for the backfill to
-    /// repair. Anything else, an empty list or an empty answer is left to Python.
+    /// GET /api/studios (routes_entity_pages.list_studios): the list, or the studios matching a search text (plain text only), with a plain
+    /// limit and nothing for the backfill to repair. Anything else, or an empty answer without a search, is left to Python.
     async fn studios_list(&self, query: Option<&str>, request: &HeaderMap) -> Option<Response<Body>> {
         let params = query_params(query)?;
-        if !params.get("q").map(|q| q.trim().is_empty()).unwrap_or(true) {
-            return None;
+        let q = ax_config::pyfmt::py_strip(params.get("q").map(String::as_str).unwrap_or("")).to_string();
+        if !crate::native_performer_audit::plain(&q) {
+            return None; // `_norm_search` folds other text by Unicode tables this side does not share
         }
         let limit = match params.get("limit") {
             None => 5000,
@@ -996,10 +1024,19 @@ impl Native {
                 if c.query_row(STUDIO_LINKS_MISSING, [], |_| Ok(())).is_ok() {
                     return Ok(None);
                 }
+                let counts = || title_counts(c, "SELECT studio_id AS eid, video_id FROM video_studios");
+                if !q.is_empty() {
+                    let sql = format!(
+                        "{STUDIO_COLUMNS}WHERE s.name LIKE ? OR COALESCE(s.normalized_name,'') LIKE ? \
+                         GROUP BY s.id HAVING video_count > 0 OR s.name='Unknown Studio' ORDER BY (s.name='Unknown Studio') DESC, video_count DESC, s.name LIMIT ?"
+                    );
+                    let normal = format!("%{}%", crate::native_performer_audit::norm_search(&q));
+                    let rows = rows_with(c, &sql, ax_db::rusqlite::params![format!("%{q}%"), normal, limit])?;
+                    return Ok(Some((rows, counts()))); // with a search an empty answer is just that
+                }
                 let sql = format!("{STUDIO_COLUMNS}GROUP BY s.id HAVING video_count > 0 OR s.name='Unknown Studio' ORDER BY (s.name='Unknown Studio') DESC, video_count DESC, s.name LIMIT {limit}");
                 let rows = rows_as_maps(c, &sql)?;
-                let counts = title_counts(c, "SELECT studio_id AS eid, video_id FROM video_studios");
-                Ok(if rows.is_empty() { None } else { Some((rows, counts)) })
+                Ok(if rows.is_empty() { None } else { Some((rows, counts())) })
             })
             .await;
         let (rows, counts) = match read {
@@ -1655,6 +1692,23 @@ fn py_str_or_empty(v: Option<&Value>) -> String {
     }
 }
 
+/// Python's `db.fts_available`: the four full-text tables were made.
+pub(crate) fn fts_ready(c: &Connection) -> ax_db::rusqlite::Result<bool> {
+    let n: i64 = c.query_row("SELECT COUNT(*) FROM main.sqlite_master WHERE name IN ('media_fts','performer_fts','tag_fts','studio_fts')", [], |r| r.get(0))?;
+    Ok(n == 4)
+}
+
+/// Text whose words Python's `\w` (Unicode 15.1 here) and `is_word_char` (a newer table) split alike: the scripts below U+0800, kana, the
+/// common CJK ideographs and Hangul syllables, none of which later Unicode versions changed. Other text is left to Python.
+pub(crate) fn settled_words(text: &str) -> bool {
+    text.chars().all(|c| (c as u32) < 0x800 || matches!(c, '\u{3040}'..='\u{30ff}' | '\u{4e00}'..='\u{9fff}' | '\u{ac00}'..='\u{d7a3}'))
+}
+
+/// `fts_prefix_query`: each of the first eight words as a quoted prefix ("" when there is no word, which means LIKE instead).
+pub(crate) fn fts_prefix(text: &str) -> String {
+    ax_core::text::word_tokens(text, 8).iter().map(|t| format!("\"{t}\"*")).collect::<Vec<_>>().join(" ")
+}
+
 impl Native {
     /// GET /api/search (routes_media.global_search): videos, performers, tags and studios matching a text. Words are matched as prefixes in the
     /// full-text index when the database has one, and as plain `LIKE` text otherwise or when the index finds no video. A `limit` that Python's
@@ -1672,21 +1726,13 @@ impl Native {
             let empty = serde_json::json!({ "videos": [], "performers": [], "tags": [], "studios": [] });
             return Some(json_response(request, serde_json::to_vec(&empty).unwrap_or_default()));
         }
-        let tokens = ax_core::text::word_tokens(&q, 8);
-        let matcher = tokens.iter().map(|t| format!("\"{t}\"*")).collect::<Vec<_>>().join(" ");
+        let matcher = fts_prefix(&q);
         let like = format!("%{q}%");
         let read = self
             .db
             .read(move |c| {
                 use ax_db::rusqlite::params;
-                let has_fts = !matcher.is_empty() && {
-                    let n: i64 = c.query_row(
-                        "SELECT COUNT(*) FROM main.sqlite_master WHERE name IN ('media_fts','performer_fts','tag_fts','studio_fts')",
-                        [],
-                        |r| r.get(0),
-                    )?;
-                    n == 4
-                };
+                let has_fts = !matcher.is_empty() && fts_ready(c)?;
                 let performers = rows_with(
                     c,
                     "SELECT p.*, COUNT(DISTINCT combined.video_id) video_count FROM performers p LEFT JOIN (SELECT performer_id, video_id FROM video_performers WHERE video_id IN (SELECT id FROM archive_x_library_media) UNION SELECT performer_id, video_id FROM local_video_performers WHERE video_id IN (SELECT id FROM archive_x_library_media)) combined \

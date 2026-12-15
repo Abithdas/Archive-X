@@ -270,3 +270,13 @@
 /api/metadata/scene-match-review?unresolved_channel_id=-1001
 /api/metadata/scene-match-review?unresolved_missing_field=performer
 /api/metadata/scene-match-review?unresolved_missing_field=STUDIO&limit=abc
+/api/library?q=ava
+/api/library?q=%25
+/api/library?q=caf%C3%A9&sort=name_asc
+/api/library?q=night&per=2&page=1
+/api/tags?q=a
+/api/tags?q=%25&brief=1
+/api/tags?q=zzz-no-match
+/api/studios?q=a&brief=1
+/api/studios?q=zzz-no-match
+/api/performers?q=-&limit=3

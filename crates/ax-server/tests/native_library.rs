@@ -227,16 +227,16 @@ async fn paging_sorting_and_filters() {
 }
 
 #[tokio::test]
-async fn searches_and_odd_numbers_go_to_python() {
+async fn odd_numbers_go_to_python() {
     let d = door(|_| {}).await;
-    for q in ["q=alpha", "per=abc", "page=1.5", "studio=%C3%A9"] {
+    for q in ["q=a&q=b", "per=abc", "page=1.5", "studio=%C3%A9"] {
         let r = get(d.addr, &format!("/api/library?{q}"), "").await;
         assert_eq!(json(&r)["from"], "python", "{q}");
     }
 }
 
 #[tokio::test]
-async fn tags_are_listed_by_use_and_a_search_goes_to_python() {
+async fn tags_are_listed_by_use_and_searched() {
     let d = door(|_| {}).await;
     let r = get(d.addr, "/api/tags", "").await;
     assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
@@ -246,7 +246,11 @@ async fn tags_are_listed_by_use_and_a_search_goes_to_python() {
     assert_eq!((v[0]["video_count"].as_i64(), v[1]["video_count"].as_i64()), (Some(4), Some(1)));
     let brief = json(&get(d.addr, "/api/tags?brief=1&limit=320", "").await);
     assert_eq!(keys(&brief[0]), ["id", "name", "video_count"]);
-    assert_eq!(json(&get(d.addr, "/api/tags?q=tag", "").await)["from"], "python");
+    // no full-text tables here, so LIKE (the searches themselves are compared with Python in native_route.rs)
+    let r = get(d.addr, "/api/tags?q=-b", "").await;
+    assert_eq!(r.headers["x-served-by"], "rust");
+    let names: Vec<String> = json(&r).as_array().unwrap().iter().map(|t| t["name"].as_str().unwrap().to_string()).collect();
+    assert_eq!(names, ["tag-b"]);
 }
 
 #[tokio::test]

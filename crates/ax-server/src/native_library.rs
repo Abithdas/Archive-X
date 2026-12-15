@@ -1,8 +1,8 @@
 //! `GET /api/library`: the Videos page's list, answered by the front door (a port of `library()` in telegram_archive/web/routes_settings.py).
 //!
-//! Handled here: the structured filters (channels, resolution, studio, performer, tag, dates, favourites, one message id), the eight sort
-//! orders and paging. Declined (the request goes on to Python): any search text (`q`, which uses the full-text index and its LIKE fallbacks) and
-//! any parameter written in a way Python's `int()` or `str` handling would read differently from the plain forms handled here.
+//! Handled here: the search text (`q`: its words as full-text prefixes, or LIKE when there is no index or no word), the structured filters
+//! (channels, resolution, studio, performer, tag, dates, favourites, one message id), the eight sort orders and paging. Declined (the request
+//! goes on to Python): any parameter written in a way Python's `int()` or `str` handling would read differently from the plain forms handled here.
 
 use std::collections::HashMap;
 
@@ -13,11 +13,12 @@ use hyper::{HeaderMap, Response, StatusCode};
 use serde_json::{Map, Value};
 
 use crate::auth::json_error;
-use crate::native::{csv_list, merged_performers, name_lists, query_params, rows_with, strings, truthy, Native};
+use crate::native::{csv_list, fts_prefix, fts_ready, merged_performers, name_lists, query_params, rows_with, settled_words, strings, truthy, Native};
 use crate::optimize::json_response;
 use crate::proxy::Body;
 
 struct Request {
+    search: String,
     page: i64,
     per: i64,
     channels: Vec<String>,
@@ -62,8 +63,9 @@ const SORTS: &[(&str, &str)] = &[
 ];
 
 fn parse(params: &HashMap<String, String>) -> Option<Request> {
-    if params.get("q").map(|q| !q.trim().is_empty()).unwrap_or(false) {
-        return None; // searching: the full-text index and the LIKE fallbacks stay in Python for now
+    let search = py_strip(params.get("q").map(String::as_str).unwrap_or("")).to_string();
+    if !settled_words(&search) {
+        return None;
     }
     let page = match params.get("page") {
         None => 0,
@@ -100,6 +102,7 @@ fn parse(params: &HashMap<String, String>) -> Option<Request> {
         }
     };
     Some(Request {
+        search,
         page,
         per,
         channels,
@@ -119,13 +122,40 @@ fn like(v: &str) -> Sql {
     Sql::Text(format!("%{v}%"))
 }
 
-/// The WHERE clause and its values, in the order the Python handler builds them.
-fn where_clause(r: &Request) -> (String, Vec<Sql>) {
+/// The search text's videos: their own text, or the text of a performer, studio or tag of theirs. `s` is the alias of the studio table:
+/// Python wrote `ss` in one of its two LIKE clauses and `s` in the other.
+fn search_like(s: &str) -> String {
+    format!(
+        "(m.title LIKE ? OR m.filename LIKE ? OR m.caption LIKE ? OR EXISTS (SELECT 1 FROM video_performers vp JOIN performers p ON p.id=vp.performer_id WHERE vp.video_id=m.id AND p.name LIKE ?) \
+         OR EXISTS (SELECT 1 FROM local_video_performers lvp JOIN performers p ON p.id=lvp.performer_id WHERE lvp.video_id=m.id AND p.name LIKE ?) \
+         OR EXISTS (SELECT 1 FROM video_studios vs JOIN studios {s} ON {s}.id=vs.studio_id WHERE vs.video_id=m.id AND {s}.name LIKE ?) \
+         OR EXISTS (SELECT 1 FROM video_tags vt JOIN tags t ON t.id=vt.tag_id WHERE vt.video_id=m.id AND t.name LIKE ?))"
+    )
+}
+
+const SEARCH_FTS: &str = "(m.id IN (SELECT rowid FROM media_fts WHERE media_fts MATCH ?) \
+    OR m.id IN (SELECT vp.video_id FROM video_performers vp WHERE vp.performer_id IN (SELECT rowid FROM performer_fts WHERE performer_fts MATCH ?)) \
+    OR m.id IN (SELECT lvp.video_id FROM local_video_performers lvp WHERE lvp.performer_id IN (SELECT rowid FROM performer_fts WHERE performer_fts MATCH ?)) \
+    OR m.id IN (SELECT vs.video_id FROM video_studios vs WHERE vs.studio_id IN (SELECT rowid FROM studio_fts WHERE studio_fts MATCH ?)) \
+    OR m.id IN (SELECT vt.video_id FROM video_tags vt WHERE vt.tag_id IN (SELECT rowid FROM tag_fts WHERE tag_fts MATCH ?)))";
+
+/// The WHERE clause and its values, in the order the Python handler builds them. `fts` is whether the full-text tables exist.
+fn where_clause(r: &Request, fts: bool) -> (String, Vec<Sql>) {
     let mut w: Vec<String> = vec!["1=1".into()];
     let mut p: Vec<Sql> = Vec::new();
     if !r.channels.is_empty() {
         w.push(format!("m.source_channel IN ({})", vec!["?"; r.channels.len()].join(",")));
         p.extend(r.channels.iter().map(|c| Sql::Text(c.clone())));
+    }
+    if !r.search.is_empty() {
+        let matcher = fts_prefix(&r.search);
+        if fts && !matcher.is_empty() {
+            w.push(SEARCH_FTS.into());
+            p.extend(std::iter::repeat_n(Sql::Text(matcher), 5));
+        } else {
+            w.push(search_like(if fts { "ss" } else { "s" }));
+            p.extend(std::iter::repeat_n(like(&r.search), 7));
+        }
     }
     let res = match r.resolution.as_str() {
         "2160" => Some("m.height>=2160"),
@@ -175,7 +205,8 @@ fn where_clause(r: &Request) -> (String, Vec<Sql>) {
 }
 
 fn library_payload(c: &Connection, r: &Request) -> ax_db::rusqlite::Result<Value> {
-    let (w, params) = where_clause(r);
+    let fts = !r.search.is_empty() && fts_ready(c)?;
+    let (w, params) = where_clause(r, fts);
     let order = SORTS.iter().find(|(n, _)| *n == r.sort).map(|(_, o)| *o).unwrap_or(SORTS[0].1);
     let total: i64 = c.query_row(&format!("SELECT COUNT(*) n FROM archive_x_library_media m WHERE {w}"), ax_db::rusqlite::params_from_iter(params.iter()), |row| row.get(0))?;
     // Page the media ids first, then add the name lists for just those (as the Python handler does).
@@ -271,21 +302,27 @@ impl Native {
 }
 
 impl Native {
-    /// `GET /api/tags` without a search text: every tag that has a video in the library, most used first (`brief=1` keeps three fields).
+    /// `GET /api/tags`: every tag that has a video in the library, most used first, or those matching a search text (its words as
+    /// full-text prefixes, or LIKE when there is no index or no word). `brief=1` keeps three fields.
     pub(crate) async fn tags_list(&self, query: Option<&str>, request: &HeaderMap) -> Option<Response<Body>> {
+        const COLUMNS: &str = "SELECT t.*, COUNT(DISTINCT CASE WHEN vt.video_id IN (SELECT id FROM archive_x_library_media) THEN vt.video_id END) video_count \
+             FROM tags t LEFT JOIN video_tags vt ON vt.tag_id=t.id ";
         let params = query_params(query)?;
-        if params.get("q").map(|q| !q.trim().is_empty()).unwrap_or(false) {
+        let q = py_strip(params.get("q").map(String::as_str).unwrap_or("")).to_string();
+        if !settled_words(&q) {
             return None;
         }
         let brief = params.get("brief").map(String::as_str) == Some("1");
         let read = self.db.read(move |c| {
-            let rows = rows_with(
-                c,
-                "SELECT t.*, COUNT(DISTINCT CASE WHEN vt.video_id IN (SELECT id FROM archive_x_library_media) THEN vt.video_id END) video_count \
-                 FROM tags t LEFT JOIN video_tags vt ON vt.tag_id=t.id GROUP BY t.id HAVING video_count > 0 ORDER BY video_count DESC,t.name",
-                [],
-            )?;
-            Ok(rows)
+            let matcher = fts_prefix(&q);
+            if q.is_empty() {
+                rows_with(c, &format!("{COLUMNS}GROUP BY t.id HAVING video_count > 0 ORDER BY video_count DESC,t.name"), [])
+            } else if !matcher.is_empty() && fts_ready(c)? {
+                let sql = format!("{COLUMNS}WHERE t.id IN (SELECT rowid FROM tag_fts WHERE tag_fts MATCH ?) GROUP BY t.id HAVING video_count > 0 ORDER BY video_count DESC,t.name");
+                rows_with(c, &sql, [matcher])
+            } else {
+                rows_with(c, &format!("{COLUMNS}WHERE t.name LIKE ? GROUP BY t.id HAVING video_count > 0 ORDER BY video_count DESC,t.name"), [format!("%{q}%")])
+            }
         });
         match read.await {
             Ok(rows) => {
