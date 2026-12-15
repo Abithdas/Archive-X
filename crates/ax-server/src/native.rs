@@ -93,6 +93,8 @@ pub const ROUTES: &[&str] = &[
     "screen_calendar",
     "screen_review",
     "thumbnail_index_status",
+    "performer_image",
+    "studio_image",
     "desktop_session",
     "auth_login",
     "auth_logout",
@@ -458,6 +460,8 @@ impl Native {
                     ("performers", "suggested") => "performer_suggested",
                     ("studios", "suggested") => "studio_suggested",
                     ("studios", "career-counts") => "studio_career_counts",
+                    ("performers", "image") => "performer_image",
+                    ("studios", "image") => "studio_image",
                     _ => return None,
                 };
                 // FastAPI's `int` accepts more forms (signs, spaces, other digits); only plain integers are handled here, the rest goes to Python.
@@ -655,6 +659,11 @@ impl Native {
             }
             "screen_of_media" => {
                 let resp = self.screen_of_media(query, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "performer_image" | "studio_image" => {
+                let resp = self.entity_image(route == "studio_image", m.id?, query).await?;
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }

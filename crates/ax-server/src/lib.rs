@@ -11,6 +11,7 @@ mod native_auto_match;
 mod native_career;
 mod native_desktop;
 mod native_duplicates;
+mod native_entity_images;
 mod native_entity_lookup;
 mod native_faces;
 mod native_health;

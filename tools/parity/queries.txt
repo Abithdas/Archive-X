@@ -287,3 +287,7 @@
 /api/screen/of-media?ids=%201,2,2,x,007
 /api/screen/calendar.ics?days=365
 /api/screen/calendar.ics?days=0
+/api/performers/6/image?w=240
+/api/performers/6/image?w=320
+/api/performers/12/image?w=96
+/api/studios/4/image?w=240

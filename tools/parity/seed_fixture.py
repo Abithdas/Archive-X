@@ -357,6 +357,23 @@ def seed_screen(c):
         c.execute("INSERT INTO screen_episodes(title_id,season,episode,name,air_date) VALUES(?,?,?,?,date('now',?))", (title_id, season, episode, name, f"+{offset} day"))
 
 
+def seed_entity_images(c, data_dir: Path):
+    """Stored pictures of two performers and a studio, and one smaller copy already made, for the picture routes. The bytes are not real
+    images, so a copy that is not made yet is never made (Python sends the stored picture): every answer is the same on both servers."""
+    import hashlib
+    pictures = ((6, b"\x89PNG parity performer six"), (12, b"\xff\xd8\xff parity performer twelve"))
+    for performer_id, data in pictures:
+        c.execute("UPDATE performers SET image='' WHERE id=?", (performer_id,))
+        c.execute("INSERT OR REPLACE INTO performer_image_cache(performer_id,url,mime,data,updated_at) VALUES(?,?,?,?,'2026-01-01')",
+                  (performer_id, "", "image/png" if data.startswith(b"\x89") else None, data))
+    c.execute("UPDATE studios SET image='' WHERE id=4")
+    c.execute("INSERT OR REPLACE INTO studio_image_cache(studio_id,url,mime,data,updated_at) VALUES(4,'','image/png',?,'2026-01-01')", (b"\x89PNG parity studio four",))
+    digest = hashlib.sha1(pictures[0][1]).hexdigest()
+    copy = data_dir / "cache" / "image_derivatives" / digest[:2] / f"{digest}.w240.jpg"
+    copy.parent.mkdir(parents=True, exist_ok=True)
+    copy.write_bytes(b"parity copy, 240 wide " * 8)
+
+
 def settle_background_sweeps(db_path):
     """Do now what the server's background sweep does 20 s after it starts (link names found in file names, then list what is left under
     Unknown Performer / Unknown Studio). Otherwise each server makes those rows at its own moment during the comparison, and one answers with
@@ -388,6 +405,7 @@ def main():
     photos = seed_photos(c, data)
     seed_ai(c)
     seed_screen(c)
+    seed_entity_images(c, data)
     c.commit()
     c.close()
     settle_background_sweeps(db_path)

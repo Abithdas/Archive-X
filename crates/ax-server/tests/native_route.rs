@@ -96,6 +96,8 @@ struct Seen {
     ping_peers: Mutex<Vec<String>>,
     /// The ThePornDB token `/internal/provider-keys` gives (empty: none).
     tpdb: Mutex<String>,
+    /// The cache folder `/internal/provider-keys` gives (empty: not given).
+    cache_dir: Mutex<String>,
 }
 
 async fn backend_handler(seen: Arc<Seen>, req: Request<Incoming>) -> Result<Response<B>, Infallible> {
@@ -106,7 +108,13 @@ async fn backend_handler(seen: Arc<Seen>, req: Request<Incoming>) -> Result<Resp
         return Ok(Response::builder().header("content-type", "application/json").body(Full::new(Bytes::from(r#"{"ok":true}"#)).boxed()).unwrap());
     }
     if req.uri().path() == "/internal/provider-keys" {
-        let body = serde_json::json!({ "tpdb": *seen.tpdb.lock().unwrap() }).to_string();
+        let mut body = serde_json::json!({ "tpdb": *seen.tpdb.lock().unwrap() });
+        let cache = seen.cache_dir.lock().unwrap().clone();
+        if !cache.is_empty() {
+            body["user_data_dir"] = serde_json::Value::from(cache.clone());
+            body["cache_dir"] = serde_json::Value::from(cache);
+        }
+        let body = body.to_string();
         return Ok(Response::builder().header("content-type", "application/json").body(Full::new(Bytes::from(body)).boxed()).unwrap());
     }
     Ok(Response::builder()
@@ -140,10 +148,17 @@ struct Door {
 }
 
 async fn start_door(routes: &[&str], with_channels: bool, touch: Duration) -> (Door, Arc<Seen>) {
+    start_door_over(routes, with_channels, touch, |_| {}).await
+}
+
+/// `start_door` over a database `setup` has filled first: the door's first read connection is opened at start, and the mode's views are
+/// only installed on a connection that opens over a set-up database (as the backend always leaves it).
+async fn start_door_over(routes: &[&str], with_channels: bool, touch: Duration, setup: impl FnOnce(&Connection)) -> (Door, Arc<Seen>) {
     let (upstream, seen) = start_backend().await;
     let dist = tempfile::tempdir().unwrap();
     std::fs::write(dist.path().join("index.html"), "<html>shell</html>").unwrap();
     let (dbdir, dbpath) = database(with_channels);
+    setup(&Connection::open(&dbpath).unwrap());
     let l = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let addr = l.local_addr().unwrap();
     let cfg = Arc::new(Config {
@@ -1872,4 +1887,66 @@ async fn the_thumbnail_indexer_status_is_pythons() {
         assert_eq!(get(door.addr, "/api/operations/thumbnails/status", AUTH).await.headers["x-served-by"], "python", "{why}");
     }
     assert_eq!(get(door.addr, "/api/operations/thumbnails/status", "").await.status, 401);
+}
+
+#[tokio::test]
+async fn performer_and_studio_pictures_are_pythons() {
+    let (door, seen) = start_door_over(&["performer_image", "studio_image"], false, Duration::from_secs(300), |c| {
+        let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+        // every table, as the backend leaves the database
+        for t in snapshot.as_object().unwrap().keys().filter(|t| !t.contains("_fts")) {
+            if c.query_row("SELECT 1 FROM sqlite_master WHERE name=?1", [t], |_| Ok(())).is_err() {
+                create_table(c, &snapshot, t);
+            }
+        }
+        c.execute("INSERT INTO settings(key,value) VALUES ('content_mode','\"sfw\"')", []).unwrap();
+        c.execute_batch(include_str!("entity_images.sql")).unwrap();
+    })
+    .await;
+    let c = Connection::open(&door.db).unwrap();
+    // Python's answers and the smaller copies it keeps (tools/tests/test_rust_entity_images.py keeps the file Python's)
+    let expected: serde_json::Value = serde_json::from_str(include_str!("entity_images_expected.json")).unwrap();
+    let hex = |s: &str| (0..s.len()).step_by(2).map(|i| u8::from_str_radix(&s[i..i + 2], 16).unwrap()).collect::<Vec<u8>>();
+    let cache = tempfile::tempdir().unwrap();
+    for (rel, data) in expected["copies"].as_object().unwrap() {
+        let path = cache.path().join(rel);
+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+        std::fs::write(path, hex(data.as_str().unwrap())).unwrap();
+    }
+    *seen.cache_dir.lock().unwrap() = cache.path().display().to_string();
+    let (mut answered, mut guarded) = (0, 0);
+    for mode in ["sfw", "nsfw"] {
+        c.execute("UPDATE settings SET value=?1 WHERE key='content_mode'", [format!("\"{mode}\"")]).unwrap();
+        for case in expected["requests"].as_array().unwrap() {
+            let (path, want) = (case["request"].as_str().unwrap(), &case[mode]);
+            let r = get(door.addr, path, AUTH).await;
+            // the route's own answers, and the front door's content guard ("Not found" for the other mode's entity, as Python's guard)
+            if r.headers["x-served-by"] == "python" {
+                assert!(!want["rust"].as_bool().unwrap(), "{mode} {path} went to Python");
+                continue;
+            }
+            if want["rust"].as_bool().unwrap() {
+                answered += 1;
+            } else {
+                guarded += 1;
+                assert_eq!((r.status, String::from_utf8_lossy(&r.body).as_ref()), (404, r#"{"detail":"Not found"}"#), "{mode} {path}");
+            }
+            assert_eq!(r.status as u64, want["status"].as_u64().unwrap(), "{mode} {path}");
+            assert_eq!(r.headers.get("content-type").map(String::as_str), want["type"].as_str(), "{mode} {path}");
+            assert_eq!(r.headers.get("cache-control").map(String::as_str), want["cache"].as_str(), "{mode} {path}");
+            assert_eq!(r.body, hex(want["body"].as_str().unwrap()), "{mode} {path}");
+        }
+    }
+    assert_eq!((answered, guarded), (18, 28));
+    c.execute("UPDATE settings SET value='\"sfw\"' WHERE key='content_mode'", []).unwrap();
+    // a copy Python has not made yet, after the copies are gone: Python makes it
+    std::fs::remove_dir_all(cache.path().join("image_derivatives")).unwrap();
+    assert_eq!(get(door.addr, "/api/performers/10/image?w=240", AUTH).await.headers["x-served-by"], "python");
+    assert_eq!(get(door.addr, "/api/performers/10/image", AUTH).await.headers["x-served-by"], "rust");
+    // odd spellings of the id are FastAPI's
+    for path in ["/api/performers/+1/image", "/api/performers/1/image/x", "/api/performers/1.0/image"] {
+        assert_eq!(get(door.addr, path, AUTH).await.headers["x-served-by"], "python", "{path}");
+    }
+    assert_eq!(get(door.addr, "/api/performers/1/image", "").await.status, 401);
+    assert_eq!(get(door.addr, "/api/studios/1/image", "").await.status, 401);
 }
