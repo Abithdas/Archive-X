@@ -2254,9 +2254,10 @@ class Database:
                             )
                         merged_provider = _merge_provider_maps(survivor["provider_ids"], row["provider_ids"])
                         merged_aliases = _merge_alias_list(survivor["aliases"], row["name"])
-                        survivor_locked_image = bool(survivor.get("image_locked", 0))
-                        survivor_locked_name = bool(survivor.get("name_locked", 0))
-                        survivor_locked_profile = bool(survivor.get("profile_locked", 0)) if table == "performers" else False
+                        # a sqlite3.Row has no .get: reading the locks from it stopped an old database with such duplicates from opening at all
+                        survivor_fields = dict(survivor)
+                        survivor_locked_image = bool(survivor_fields.get("image_locked", 0))
+                        survivor_locked_profile = bool(survivor_fields.get("profile_locked", 0)) if table == "performers" else False
                         fields = ["provider_ids=?", "aliases=?"]
                         vals = [merged_provider, merged_aliases]
                         if not survivor_locked_image:

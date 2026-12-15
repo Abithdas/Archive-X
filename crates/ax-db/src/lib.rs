@@ -10,6 +10,7 @@ pub mod leases;
 pub mod schema;
 pub mod sessions;
 pub mod settings;
+pub mod upgrade;
 
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};

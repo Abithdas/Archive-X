@@ -39,6 +39,8 @@ jobs:
       # The Rust side reads this database and copies this guard: they must not drift apart unnoticed.
       - run: python tools/parity/dump_schema.py --check
       - run: python tools/parity/dump_schema_sql.py --check
+      # The Rust upgrade of old databases runs the statements of Python's opening steps, read out of these functions
+      - run: python tools/parity/dump_upgrade_sql.py --check
       - run: python tools/parity/gen_origin_vectors.py --check
       # The Rust tag taxonomy is tested against what this Python module returns
       - run: python tools/parity/gen_taxonomy_vectors.py --check
@@ -119,6 +121,8 @@ jobs:
       # Backups as the desktop app runs them: Python's backup code hands the work to `ax-server tool backup`
       - run: python tools/parity/check_backup_tool.py target/release/ax-server
       - run: python tools/parity/check_backup_tool.py target/release/ax-server --local-key
+      # Old databases (each opening step aged out of a fresh one) upgraded by Python and by `ax-server tool db-upgrade` must come out the same
+      - run: python tools/parity/check_db_upgrade.py target/release/ax-server
 
   front-door-windows:
     # The front door ships in the Windows installer: make sure it builds there.
@@ -135,6 +139,7 @@ jobs:
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt pytest
       - run: python tools/parity/check_backup_tool.py target/release/ax-server.exe --local-key
+      - run: python tools/parity/check_db_upgrade.py target/release/ax-server.exe
       # The Rust start-up must choose the same data folder and paths as Python on Windows
       - run: python -m pytest tools/tests/test_rust_layout_shadow.py -q -p no:cacheprovider
 

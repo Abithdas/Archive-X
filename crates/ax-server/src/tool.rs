@@ -6,6 +6,7 @@
 //! * `vault`: the protected-storage key could not be used. The Windows key code in Rust has not been run against keys Python wrote, so the
 //!   caller falls back to its own implementation instead of failing.
 //! * `internal`: anything else; the caller falls back too.
+//! * `not_ported` (`db-upgrade` only): the database needs a step Rust does not do yet; nothing was written.
 
 use std::cell::Cell;
 use std::io::{Read, Write};
@@ -51,6 +52,7 @@ pub fn run(name: &str, request: &Value) -> Value {
         "backup" => backup(request),
         "layout" => layout(request),
         "sessions" => sessions(request),
+        "db-upgrade" => db_upgrade(request),
         other => failure(&format!("unknown tool: {other}"), "internal"),
     }
 }
@@ -119,6 +121,46 @@ fn backup(r: &Value) -> Value {
         Ok(_) if vault_failed.get() => failure("the protected-storage key could not be used", "vault"),
         Ok(v) => json!({"ok": true, "result": v}),
         Err(e) => failure(&e.0, if vault_failed.get() { "vault" } else { "value" }),
+    }
+}
+
+/// `db-upgrade`: open an existing database the way Python's `Database()` does (`ax_db::upgrade`). The request is
+/// `{"db": <path>, "key_dir", "encrypted_user_files", "secrets_path", "metadata_keys_path", "player_cache_dir"}` (the paths of
+/// `config`). Kinds: `not_ported` when the database needs a step Rust does not do yet (nothing was written), `vault` when the secrets file
+/// could not be used, `internal` otherwise; the caller then lets Python open it.
+fn db_upgrade(r: &Value) -> Value {
+    let db = path(r, "db");
+    if db.as_os_str().is_empty() {
+        return failure("db-upgrade needs the database path", "internal");
+    }
+    let vault = ax_core::vault::Vault {
+        secret: ax_core::vault::secret_from_env(),
+        key_dir: path(r, "key_dir"),
+        encrypted_user_files: r
+            .get("encrypted_user_files")
+            .and_then(Value::as_array)
+            .map(|a| a.iter().filter_map(Value::as_str).map(PathBuf::from).collect())
+            .unwrap_or_default(),
+    };
+    let ctx = ax_db::upgrade::Context {
+        stores: ax_db::settings::Stores {
+            secrets: ax_config::secrets::SecretsStore::new(vault, path(r, "secrets_path")),
+            provider_keys: path(r, "metadata_keys_path"),
+        },
+        player_cache_dir: path(r, "player_cache_dir"),
+    };
+    let conn = match ax_db::rusqlite::Connection::open(&db) {
+        Ok(c) => c,
+        Err(e) => return failure(&format!("cannot open the database: {e}"), "internal"),
+    };
+    if let Err(e) = conn.busy_timeout(ax_db::BUSY_TIMEOUT) {
+        return failure(&e.to_string(), "internal");
+    }
+    match ax_db::upgrade::upgrade(&conn, &ctx) {
+        Ok(()) => json!({"ok": true, "result": null}),
+        Err(ax_db::upgrade::UpgradeError::NotPorted(e)) => failure(&e, "not_ported"),
+        Err(ax_db::upgrade::UpgradeError::Settings(ax_db::settings::SettingsError::Vault(e))) => failure(&e.0, "vault"),
+        Err(e) => failure(&e.to_string(), "internal"),
     }
 }
 

@@ -19,7 +19,7 @@ use std::collections::BTreeSet;
 use std::fs;
 
 /// SQL (a distinctive part of it) whose whole-table step is fine, and why.
-const ALLOWED: [(&str, &str); 8] = [
+const ALLOWED: [(&str, &str); 14] = [
     (
         "AND NOT EXISTS (SELECT 1 FROM main.video_studios vs WHERE vs.video_id=m.id) LIMIT 1",
         "the missing-studio-links probe before each studio list (Python's own, routes_entity_pages): it stops at the first video with work; \
@@ -60,6 +60,35 @@ const ALLOWED: [(&str, &str); 8] = [
     (
         "SELECT DISTINCT CAST(m.source_channel AS TEXT) AS channel_id, COALESCE(NULLIF(TRIM(c.title),''),'Unknown channel') AS title FROM media m",
         "the channels of the scene match review's unresolved videos (Python's own, as above), for its channel filter",
+    ),
+    // The upgrade of an old database (ax_db::upgrade) runs Python's opening steps as they are, so it reads what they read.
+    (
+        "OR lower(filename) LIKE '%.png.mp4' OR lower(filename) LIKE '%.webp.mp4'",
+        "the removal of pictures early scans took for videos (Python's own, _repair_legacy_catalogue_ids, at every opening): a match on the \
+         end of the name, which no index holds; Python reads it at every start too",
+    ),
+    (
+        "FROM media WHERE TRIM(COALESCE(title,''))<>'' ORDER BY id",
+        "the ambiguous-title repair (Python's own, _repair_ambiguous_title_mappings): it groups every titled video, once; a marker in settings \
+         keeps it from running again",
+    ),
+    (
+        "INSERT INTO media_fts(rowid,title,filename,caption) SELECT",
+        "the search index rebuild (Python's own, _rebuild_search_indexes): it indexes every video, and runs only when the index is out of step",
+    ),
+    (
+        "INSERT OR IGNORE INTO resource_state(media_id,updated_at) SELECT id,? FROM media",
+        "the resource state row of every video (Python's own, _ensure_resource_schema, at every opening): over a covering index, each row an \
+         index lookup that finds its row already there",
+    ),
+    (
+        "FROM telegram_document_locations WHERE channel_id GLOB '*[^0-9-]*'",
+        "the removal of staging rows an old version listed as channels (Python's own, ensure_telegram_registry): once, remembered in settings",
+    ),
+    (
+        "AND CAST(m.source_channel AS TEXT) NOT GLOB '*[^0-9-]*' AND NOT EXISTS(SELECT 1 FROM telegram_document_locations l",
+        "the registry rows of videos that have none (Python's own, ensure_telegram_registry, at every opening): every video once, each an \
+         index lookup in the locations",
     ),
 ];
 
