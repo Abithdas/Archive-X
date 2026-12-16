@@ -86,7 +86,10 @@ async fn door(rows: &[(&str, &str)], vault: bool) -> Door {
             .as_array()
             .unwrap()
             .iter()
-            .map(|col| format!("\"{}\" {}", col["name"].as_str().unwrap(), col["type"].as_str().unwrap()))
+            .map(|col| {
+                let pk = if col["pk"] == json!(true) { " PRIMARY KEY" } else { "" };
+                format!("\"{}\" {}{pk}", col["name"].as_str().unwrap(), col["type"].as_str().unwrap())
+            })
             .collect();
         c.execute_batch(&format!("CREATE TABLE \"{table}\" ({});", cols.join(", "))).unwrap();
     }
@@ -116,6 +119,7 @@ async fn door(rows: &[(&str, &str)], vault: bool) -> Door {
             "settings_folder_preference".into(),
             "settings_weblogin".into(),
             "settings_experience".into(),
+            "settings_experience_save".into(),
         ],
         launch_secret: None,
         session_touch_interval: Duration::from_secs(300),
@@ -142,8 +146,18 @@ struct Reply {
 }
 
 async fn get(addr: SocketAddr, path: &str, extra: &str) -> Reply {
+    send(addr, "GET", path, extra, "").await
+}
+
+async fn post(addr: SocketAddr, path: &str, body: &str) -> Reply {
+    send(addr, "POST", path, &format!("Content-Type: application/json\r\nContent-Length: {}\r\n", body.len()), body).await
+}
+
+async fn send(addr: SocketAddr, method: &str, path: &str, extra: &str, body: &str) -> Reply {
     let mut s = TcpStream::connect(addr).await.unwrap();
-    s.write_all(format!("GET {path} HTTP/1.1\r\nHost: archive.test\r\nConnection: close\r\n{AUTH}{extra}\r\n").as_bytes()).await.unwrap();
+    s.write_all(format!("{method} {path} HTTP/1.1\r\nHost: archive.test\r\nConnection: close\r\n{AUTH}{extra}\r\n{body}").as_bytes())
+        .await
+        .unwrap();
     let mut raw = Vec::new();
     s.read_to_end(&mut raw).await.unwrap();
     let split = raw.windows(4).position(|w| w == b"\r\n\r\n").unwrap();
@@ -301,5 +315,62 @@ async fn the_experience_settings_read_like_python() {
         let key = if value.starts_with('[') { "ta_autoplay" } else { "ax_ui_scale" };
         let d = door(&[(key, value)], true).await;
         assert_eq!(get(d.addr, "/api/settings/experience", "").await.headers["x-served-by"], "python", "{key}={value}");
+    }
+}
+
+#[tokio::test]
+async fn the_experience_settings_are_saved_like_python() {
+    let d = door(&[("ax_theme_mode", "\"dark\""), ("ta_autoplay", "\"1\"")], true).await;
+    let body = json!({
+        "autoplay": false, "autonext": 1, "autonext_mode": "studio", "theme_mode": " Auto-Time ", "theme_preset": "Golden-Noir",
+        "grid_density": "SPACIOUS", "ui_scale": 115, "live_seek_preview": "", "resume_prompt": [], "partial_cache_prompt": "no",
+        "hover_trailers": null, "pages_sfw": ["/ai", " /photos", "/nope", "/ai,/studios"], "pages_nsfw": "not a list", "unknown": 3,
+    });
+    let r = post(d.addr, "/api/settings/experience", &body.to_string()).await;
+    assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
+    assert_eq!(
+        String::from_utf8(r.body).unwrap(),
+        concat!(
+            r#"{"autoplay":false,"autonext":true,"autonext_mode":"studio","theme_mode":"system","theme_preset":"golden-noir","grid_density":"spacious","#,
+            r#""ui_scale":115,"live_seek_preview":false,"hover_trailers":false,"pages_sfw":["/photos","/studios","/ai"],"pages_nsfw":[],"resume_prompt":false,"partial_cache_prompt":true}"#
+        )
+    );
+    let stored: HashMap<String, String> = d.settings().into_iter().collect();
+    let want = [
+        ("ax_grid_density", "\"spacious\""),
+        ("ax_theme_mode", "\"system\""),
+        ("ax_theme_preset", "\"golden-noir\""),
+        ("ax_ui_scale", "\"115\""),
+        ("ta_autonext", "\"1\""),
+        ("ta_autonext_mode", "\"studio\""),
+        ("ta_autoplay", "\"0\""),
+        ("ta_hover_trailers", "\"0\""),
+        ("ta_live_seek_preview", "\"0\""),
+        ("ta_pages_nsfw", "\"\""),
+        ("ta_pages_sfw", "\"/photos,/studios,/ai\""),
+        ("ta_partial_cache_prompt", "\"1\""),
+        ("ta_resume_prompt", "\"0\""),
+    ];
+    assert_eq!(stored, want.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect::<HashMap<_, _>>(), "Python's json.dumps of each value");
+}
+
+#[tokio::test]
+async fn experience_saves_python_reads_its_own_way_go_to_python() {
+    for body in [
+        r#"{"ui_scale": "90"}"#,
+        r#"{"ui_scale": 140, "autoplay": true}"#,
+        r#"{"ui_scale": 99.5}"#,
+        r#"{"theme_preset": "nobuf-dark"}"#,
+        r#"{"theme_mode": 3}"#,
+        r#"{"autonext_mode": "channel"}"#,
+        r#"{"pages_nsfw": [1, "/ai"]}"#,
+        r#"["autoplay"]"#,
+        "not json",
+    ] {
+        let d = door(&[], true).await;
+        let before = d.settings();
+        let r = post(d.addr, "/api/settings/experience", body).await;
+        assert_eq!(json(&r)["from"], "python", "{body}");
+        assert_eq!(d.settings(), before, "nothing written for {body}");
     }
 }

@@ -212,6 +212,59 @@ pub(crate) fn answer(page: Page, query: Option<&str>, mut setting: impl FnMut(&s
     })
 }
 
+fn one_of(v: String, allowed: &[&str]) -> Option<String> {
+    allowed.contains(&v.as_str()).then_some(v)
+}
+
+/// The rows `POST /api/settings/experience` (routes_experience.py `save_experience_settings`) stores, as (key, stored text), when the
+/// body is one Rust can save exactly as Python would: a JSON object whose every known key holds a valid value. `None` sends it to Python:
+/// a body that is not an object, a value Python reads its own way (`str()` of a number, `int()` of a text or a float) or rejects with a 400.
+/// Python writes the keys one by one in its set's order and stops at the first bad one, so a body with a bad value is left to it whole.
+pub(crate) fn experience_changes(body: &[u8]) -> Option<Vec<(String, String)>> {
+    let data: Value = serde_json::from_slice(body).ok()?;
+    let data = data.as_object()?;
+    let text = |v: &Value| -> Option<String> {
+        // Python's `str(v).strip().lower()` for text. Only ASCII letters are lowered: a value with another letter (some lower-case to
+        // ASCII ones in Python, like the Kelvin sign) then matches nothing here and goes to Python.
+        Some(py_strip(v.as_str()?).to_ascii_lowercase())
+    };
+    let mut rows = Vec::new();
+    for (k, v) in data {
+        let (key, value) = match k.as_str() {
+            "autoplay" | "autonext" | "live_seek_preview" | "resume_prompt" | "partial_cache_prompt" | "hover_trailers" => {
+                (format!("ta_{k}"), if py_truthy(v) { "1" } else { "0" }.to_string())
+            }
+            "pages_sfw" | "pages_nsfw" => {
+                let joined = match v {
+                    Value::Array(items) => items.iter().map(|x| x.as_str()).collect::<Option<Vec<_>>>()?.join(","),
+                    _ => String::new(),
+                };
+                let have: Vec<&str> = joined.split(',').map(py_strip).collect();
+                let kept: Vec<&str> = OPTIONAL_PAGES.iter().copied().filter(|p| have.contains(p)).collect();
+                (format!("ta_{k}"), kept.join(","))
+            }
+            "theme_mode" => {
+                let mode = text(v)?;
+                let mode = if mode == "auto-time" { "system".to_string() } else { mode };
+                ("ax_theme_mode".to_string(), one_of(mode, &["dark", "light", "system"])?)
+            }
+            "theme_preset" => {
+                // the aliases (routes_experience.py `_AX_THEME_ALIASES`) name themes that are not presets, so Python's 400 for them stays
+                ("ax_theme_preset".to_string(), one_of(text(v)?, &THEME_PRESETS)?)
+            }
+            "grid_density" => ("ax_grid_density".to_string(), one_of(text(v)?, &["compact", "default", "spacious"])?),
+            "ui_scale" => {
+                let scale = v.as_i64().filter(|s| (70..=130).contains(s))?;
+                ("ax_ui_scale".to_string(), scale.to_string())
+            }
+            "autonext_mode" => ("ta_autonext_mode".to_string(), one_of(v.as_str()?.to_string(), &["context", "collection", "performer", "studio", "recommended"])?),
+            _ => continue, // Python leaves other keys alone
+        };
+        rows.push((key, ax_core::pyjson::dumps(&Value::String(value), true)));
+    }
+    Some(rows)
+}
+
 impl Native {
     /// Where the sealed settings live, asked of the backend once.
     pub(crate) async fn settings_stores(&self) -> Option<Arc<ax_db::settings::Stores>> {
@@ -231,6 +284,19 @@ impl Native {
         });
         *self.settings_stores.lock().unwrap() = Some(stores.clone());
         Some(stores)
+    }
+
+    /// `POST /api/settings/experience`: the rows are stored through the table's writer, then the page is answered as the GET does.
+    pub(crate) async fn settings_experience_save(&self, body: &[u8], request: &HeaderMap) -> Option<Response<Body>> {
+        let rows = experience_changes(body)?;
+        for (key, text) in rows {
+            if let Err(e) = self.writer.settings_row(ax_db::settings_rows::Change::Put { key, text }).await {
+                tracing::error!("experience settings: {e}");
+                return Some(json_error(StatusCode::SERVICE_UNAVAILABLE, "The settings could not be saved"));
+            }
+        }
+        // `None` here (a stored value the page leaves to Python) sends the save to Python, which writes the same rows again and answers
+        self.settings_page(Page::Experience, None, request).await
     }
 
     /// `None`: Python answers this request.
@@ -382,5 +448,31 @@ mod tests {
             assert_eq!(answer(page, None, |_, _| None), None);
         }
         assert_eq!(answer(Page::FolderPreference, Some("key=transfer_source"), |_, _| None), None);
+    }
+
+    #[test]
+    fn experience_saves_only_what_python_would_save_the_same_way() {
+        let rows = |b: &str| experience_changes(b.as_bytes());
+        assert_eq!(rows("{}"), Some(vec![]));
+        assert_eq!(rows(r#"{"other": 1}"#), Some(vec![]));
+        assert_eq!(rows(r#"{"theme_mode": "auto-time"}"#), Some(vec![("ax_theme_mode".into(), "\"system\"".into())]));
+        assert_eq!(rows(r#"{"ui_scale": 70}"#), Some(vec![("ax_ui_scale".into(), "\"70\"".into())]));
+        assert_eq!(rows(r#"{"ui_scale": 130}"#), Some(vec![("ax_ui_scale".into(), "\"130\"".into())]));
+        assert_eq!(rows(r#"{"autoplay": "0"}"#), Some(vec![("ta_autoplay".into(), "\"1\"".into())]), "bool('0') is True");
+        assert_eq!(rows(r#"{"pages_sfw": []}"#), Some(vec![("ta_pages_sfw".into(), "\"\"".into())]));
+        assert_eq!(rows(r#"{"pages_sfw": ["/aix", "/photos/x", "x/ai"]}"#), Some(vec![("ta_pages_sfw".into(), "\"\"".into())]), "whole names only");
+        for bad in [
+            r#"{"ui_scale": 69}"#,
+            r#"{"ui_scale": 131}"#,
+            r#"{"ui_scale": true}"#,
+            r#"{"theme_preset": "solarized-light"}"#,
+            r#"{"theme_preset": "blac\u212a-essence"}"#, // the Kelvin sign lower-cases to k in Python
+            r#"{"grid_density": null}"#,
+            r#"{"autonext_mode": " studio"}"#,
+            "[]",
+            "",
+        ] {
+            assert_eq!(rows(bad), None, "{bad}");
+        }
     }
 }

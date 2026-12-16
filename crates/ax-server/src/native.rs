@@ -76,6 +76,7 @@ pub const ROUTES: &[&str] = &[
     "studio_career_counts",
     "metadata_provenance",
     "settings_experience",
+    "settings_experience_save",
     "media_recommendations",
     "performer_similar",
     "performer_suggested",
@@ -314,6 +315,12 @@ impl Native {
                 }
                 return None;
             }
+        }
+        if method == Method::POST && path == "/api/settings/experience" {
+            return self
+                .enabled
+                .get("settings_experience_save")
+                .map(|n| Match { name: n, id: None, pair: None, kind: None, needs_body: true, mutating: true, text: None });
         }
         if method == Method::POST && path == "/api/play/progress" {
             return self.enabled.get("play_progress").map(|n| Match { name: n, id: None, pair: None, kind: None, needs_body: true, mutating: true, text: None });
@@ -579,6 +586,11 @@ impl Native {
             }
             "play_progress" => {
                 let resp = self.play_progress(ctx.body, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "settings_experience_save" => {
+                let resp = self.settings_experience_save(ctx.body, headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }

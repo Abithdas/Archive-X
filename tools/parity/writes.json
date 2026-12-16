@@ -112,6 +112,92 @@
   "body": {}
  },
  {
+  "name": "settings: experience, every key",
+  "method": "POST",
+  "path": "/api/settings/experience",
+  "body": {
+   "autoplay": false,
+   "autonext": 1,
+   "autonext_mode": "studio",
+   "theme_mode": " Auto-Time ",
+   "theme_preset": "Golden-Noir",
+   "grid_density": "SPACIOUS",
+   "ui_scale": 115,
+   "live_seek_preview": "",
+   "resume_prompt": [],
+   "partial_cache_prompt": "no",
+   "hover_trailers": null,
+   "pages_sfw": [
+    "/ai",
+    " /photos",
+    "/nope",
+    "/ai,/studios"
+   ],
+   "pages_nsfw": "not a list",
+   "unknown": 3
+  }
+ },
+ {
+  "name": "settings: experience, one key",
+  "method": "POST",
+  "path": "/api/settings/experience",
+  "body": {
+   "theme_mode": "light"
+  }
+ },
+ {
+  "name": "settings: experience, zoom as text (Python reads it)",
+  "method": "POST",
+  "path": "/api/settings/experience",
+  "body": {
+   "ui_scale": "90"
+  }
+ },
+ {
+  "name": "settings: experience, zoom out of range",
+  "method": "POST",
+  "path": "/api/settings/experience",
+  "body": {
+   "ui_scale": 140,
+   "autoplay": true
+  }
+ },
+ {
+  "name": "settings: experience, an old theme alias",
+  "method": "POST",
+  "path": "/api/settings/experience",
+  "body": {
+   "theme_preset": "nobuf-dark"
+  }
+ },
+ {
+  "name": "settings: experience, a bad autoplay-next mode",
+  "method": "POST",
+  "path": "/api/settings/experience",
+  "body": {
+   "autonext_mode": "channel"
+  }
+ },
+ {
+  "name": "settings: experience, pages of numbers",
+  "method": "POST",
+  "path": "/api/settings/experience",
+  "body": {
+   "pages_nsfw": [
+    1,
+    "/ai"
+   ]
+  }
+ },
+ {
+  "name": "settings: experience, not an object",
+  "method": "POST",
+  "path": "/api/settings/experience",
+  "body": [
+   "autoplay"
+  ]
+ },
+ {
   "name": "faces: merge two groups",
   "method": "POST",
   "path": "/api/photos/faces/groups/merge",
