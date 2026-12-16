@@ -1,7 +1,7 @@
 //! Replays `job_routes_cases.json` (recorded from Python's real routes by `tools/parity/gen_job_routes_vectors.py`) on
 //! `ax_jobs::job_routes`: the same status, the same body and the same calls to the manager, in order.
 
-use ax_jobs::job_routes::{self, JobRoutesHost, MediaManagerState, NewJob, Reply, ResourceChange, ResourceRoutesHost};
+use ax_jobs::job_routes::{self, JobRoutesHost, MediaManagerState, NewJob, Reply, ResourceChange, ResourceRoutesHost, ScanRoutesHost};
 use serde_json::{json, Map, Value};
 
 struct World {
@@ -169,10 +169,63 @@ impl ResourceRoutesHost for World {
     }
 }
 
+const LIVE: [&str; 7] = ["QUEUED", "RUNNING", "PAUSING", "PAUSED", "CANCEL_REQUESTED", "INTERRUPTED", "RECOVERING"];
+
+impl World {
+    fn catalog_ids(&self, table: &str) -> Vec<i64> {
+        self.world["catalog"][table].as_array().unwrap().iter().map(|v| v.as_i64().unwrap()).collect()
+    }
+}
+
+impl ScanRoutesHost for World {
+    fn active_jobs(&mut self, job_type: &str) -> Vec<Map<String, Value>> {
+        self.note(json!(["active_jobs", job_type]));
+        let mut rows: Vec<Map<String, Value>> = self.world["jobs"]
+            .as_object()
+            .unwrap()
+            .values()
+            .filter_map(|r| r.as_object().cloned())
+            .filter(|r| LIVE.contains(&r["status"].as_str().unwrap()) && r["job_type"] == job_type)
+            .collect();
+        // the recorder orders by `created_at`, then id
+        let key = |r: &Map<String, Value>| (r.get("created_at").and_then(Value::as_str).unwrap_or("").to_string(), r["id"].as_str().unwrap().to_string());
+        rows.sort_by_key(key);
+        rows
+    }
+    fn create_detail_job(&mut self, job_type: &str, source: &str, detail: &str) -> String {
+        self.note(json!(["create_job", job_type, source, "", false, {"detail": detail}]));
+        "new-job".into()
+    }
+    fn channels_present(&mut self, ids: &[String]) -> Vec<String> {
+        let known = self.world["catalog"]["channels"].as_array().unwrap();
+        ids.iter().filter(|c| known.iter().any(|k| k == c.as_str())).cloned().collect()
+    }
+    fn performers_present(&mut self, ids: &[i64]) -> Vec<i64> {
+        let known = self.catalog_ids("performers");
+        ids.iter().copied().filter(|i| known.contains(i)).collect()
+    }
+    fn studios_present(&mut self, ids: &[i64]) -> Vec<i64> {
+        let known = self.catalog_ids("studios");
+        ids.iter().copied().filter(|i| known.contains(i)).collect()
+    }
+    fn all_performer_ids(&mut self) -> Vec<i64> {
+        let mut ids = self.catalog_ids("performers");
+        ids.sort_unstable();
+        ids
+    }
+    fn all_studio_ids(&mut self) -> Vec<i64> {
+        let mut ids = self.catalog_ids("studios");
+        ids.sort_unstable();
+        ids
+    }
+}
+
 fn route(host: &mut World, method: &str, path: &str, body: &Value) -> Reply {
     let parts: Vec<&str> = path.trim_start_matches('/').split('/').collect();
     match (method, parts.as_slice()) {
         ("POST", ["api", "jobs"]) => job_routes::create_job(host, body),
+        ("POST", ["api", "suggestions", "scan"]) => job_routes::suggestion_scan(host, body),
+        ("POST", ["api", "metadata", "sync"]) => job_routes::metadata_sync(host, body),
         ("GET", ["api", "operations", "resources"]) => job_routes::resources_status(host),
         ("POST", ["api", "operations", "resources"]) => job_routes::resources_update(host, body),
         ("GET", ["api", "jobs", "recovery"]) => job_routes::recovery(host),
@@ -204,5 +257,5 @@ fn every_recorded_request_gets_the_recorded_answer_and_calls() {
         assert_eq!(reply.body, case["response"], "{name}: body");
         assert_eq!(Value::Array(host.calls), case["calls"], "{name}: calls");
     }
-    assert!(cases.len() >= 99, "{} cases", cases.len());
+    assert!(cases.len() >= 143, "{} cases", cases.len());
 }

@@ -5,7 +5,7 @@
 //! Recorded from the real routes over stub collaborators by `tools/parity/gen_job_routes_vectors.py` and replayed by
 //! `tests/job_routes.rs`, status codes, bodies and the calls made, in order.
 
-use crate::manager_policy::{py_int, py_str, truthy};
+use crate::manager_policy::{merge_metadata_detail, py_int, py_json_dumps, py_str, truthy};
 use serde_json::{json, Map, Value};
 
 /// What the routes need from the database and the job manager.
@@ -413,4 +413,201 @@ pub fn resources_update(host: &mut dyn ResourceRoutesHost, body: &Value) -> Repl
     let leases = host.resource_lease_snapshot();
     let governor = host.governor_status();
     ok(json!({"ok": true, "resources": resources, "resource_leases": leases, "governor": governor}))
+}
+
+/// What the scan starters (`/api/suggestions/scan`, `/api/metadata/sync`) need besides the job controls'.
+pub trait ScanRoutesHost: JobRoutesHost {
+    /// `db.active_jobs(job_type)`: the job rows still to do or in progress, oldest first.
+    fn active_jobs(&mut self, job_type: &str) -> Vec<Map<String, Value>>;
+    /// `db.create_job(job_type, source, "", False, detail=detail)`; returns the new id.
+    fn create_detail_job(&mut self, job_type: &str, source: &str, detail: &str) -> String;
+    /// Which of these channel ids are in `channels.telegram_id`.
+    fn channels_present(&mut self, ids: &[String]) -> Vec<String>;
+    /// Which of these ids are in `performers`.
+    fn performers_present(&mut self, ids: &[i64]) -> Vec<i64>;
+    /// Which of these ids are in `studios`.
+    fn studios_present(&mut self, ids: &[i64]) -> Vec<i64>;
+    /// Every performer id, in order.
+    fn all_performer_ids(&mut self) -> Vec<i64>;
+    /// Every studio id, in order.
+    fn all_studio_ids(&mut self) -> Vec<i64>;
+}
+
+/// `str(value or "").strip()`.
+fn clean_text(v: &Value) -> String {
+    py_str(&or_empty(v)).trim().to_string()
+}
+
+/// `data.get(key)`, then `[data.get(fallback)]` when it is null, then a list of it when it is not one.
+fn listed(data: &Map<String, Value>, key: &str, fallback: impl FnOnce() -> Value) -> Vec<Value> {
+    match data.get(key) {
+        None | Some(Value::Null) => vec![fallback()],
+        Some(Value::Array(items)) => items.clone(),
+        Some(other) => vec![other.clone()],
+    }
+}
+
+/// The distinct non-blank texts of a list, in order.
+fn distinct_texts(values: &[Value]) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    for t in values.iter().map(clean_text) {
+        if !t.is_empty() && !out.contains(&t) {
+            out.push(t);
+        }
+    }
+    out
+}
+
+/// `max(25, min(5000, int(data.get("limit", 50))))`, or 50 when it is not a number; 0 when `unbounded`.
+fn scan_limit(data: &Map<String, Value>) -> (i64, bool) {
+    let limit = py_int(data.get("limit").unwrap_or(&json!(50))).map_or(50, |n| n.clamp(25, 5000));
+    let unbounded = data.get("unbounded").is_some_and(truthy);
+    (if unbounded { 0 } else { limit }, unbounded)
+}
+
+/// The performer or site ids asked for: whether `all` was among them, and the distinct positive whole numbers.
+fn scan_ids(data: &Map<String, Value>, key: &str, singular: &str) -> (bool, Vec<i64>) {
+    let mut all = false;
+    let mut out = Vec::new();
+    for value in listed(data, key, || data.get(singular).cloned().unwrap_or(Value::Null)) {
+        if clean_text(&value).to_lowercase() == "all" {
+            all = true;
+            continue;
+        }
+        if let Ok(n) = py_int(&value) {
+            if n > 0 && !out.contains(&n) {
+                out.push(n);
+            }
+        }
+    }
+    (all, out)
+}
+
+fn scan_scopes(data: &Map<String, Value>) -> Vec<&'static str> {
+    let mut scopes = Vec::new();
+    if let Some(Value::Array(raw)) = data.get("scopes") {
+        for value in raw {
+            let mode = clean_text(value).to_lowercase();
+            if let Some(scope) = ["channel", "performer", "site"].into_iter().find(|s| *s == mode) {
+                if !scopes.contains(&scope) {
+                    scopes.push(scope);
+                }
+            }
+        }
+    }
+    if scopes.is_empty() {
+        // the single-operation payload of v18.44.34
+        let legacy = py_str(or(data.get("mode"), Some(&json!("channel"))).unwrap_or(&Value::Null)).trim().to_lowercase();
+        scopes.push(match legacy.as_str() {
+            "performer" | "performer_recheck" => "performer",
+            "site" | "site_recheck" => "site",
+            _ => "channel",
+        });
+    }
+    scopes
+}
+
+/// `ids or None`.
+fn or_null(ids: Value) -> Value {
+    if truthy(&ids) {
+        ids
+    } else {
+        Value::Null
+    }
+}
+
+/// `POST /api/suggestions/scan`: one job for any mix of channel suggestions, performer rechecks and site rechecks, each checked to exist.
+pub fn suggestion_scan(host: &mut dyn ScanRoutesHost, body: &Value) -> Reply {
+    let Some(data) = body.as_object() else { return server_error() };
+    let scopes = scan_scopes(data);
+    let (limit, unbounded) = scan_limit(data);
+    let force_recheck = data.get("force_recheck").is_some_and(truthy);
+    let channel_ids = distinct_texts(&listed(data, "channel_ids", || or(data.get("channel_id"), data.get("source_channel")).cloned().unwrap_or(Value::Null)));
+    let (all_performers, mut performer_ids) = scan_ids(data, "performer_ids", "performer_id");
+    let (all_sites, mut site_ids) = scan_ids(data, "site_ids", "site_id");
+    if all_performers {
+        performer_ids = host.all_performer_ids();
+    }
+    if all_sites {
+        site_ids = host.all_studio_ids();
+    }
+    if scopes.contains(&"channel") {
+        if channel_ids.is_empty() {
+            return error(400, "Select at least one source channel");
+        }
+        let present = host.channels_present(&channel_ids);
+        if channel_ids.iter().any(|c| !present.contains(c)) {
+            return error(404, "One or more selected channels are not available");
+        }
+    }
+    if scopes.contains(&"performer") {
+        if performer_ids.is_empty() {
+            return error(400, "Select at least one performer");
+        }
+        let present = host.performers_present(&performer_ids);
+        if performer_ids.iter().any(|p| !present.contains(p)) {
+            return error(404, "One or more selected performers were not found");
+        }
+    }
+    if scopes.contains(&"site") {
+        if site_ids.is_empty() {
+            return error(400, "Select at least one site");
+        }
+        let present = host.studios_present(&site_ids);
+        if site_ids.iter().any(|s| !present.contains(s)) {
+            return error(404, "One or more selected sites were not found");
+        }
+    }
+    let detail = py_json_dumps(&json!({
+        "mode": "unified", "scopes": scopes, "channel_ids": channel_ids, "performer_ids": performer_ids, "site_ids": site_ids,
+        "limit": limit, "unbounded": unbounded, "force_recheck": force_recheck,
+    }));
+    let source = if channel_ids.len() == 1 { channel_ids[0].as_str() } else { "" };
+    if host.is_active("SUGGESTION_SCAN") {
+        let active = host.active_jobs("SUGGESTION_SCAN");
+        let id = active.first().map_or(Value::Null, |j| field(j, "id").clone());
+        return ok(json!({"ok": true, "already_running": true, "id": id}));
+    }
+    let id = host.create_detail_job("SUGGESTION_SCAN", source, &detail);
+    host.submit(&id);
+    ok(json!({
+        "ok": true, "id": id, "scopes": scopes, "limit": limit, "channel_ids": or_null(json!(channel_ids)),
+        "performer_ids": or_null(json!(performer_ids)), "site_ids": or_null(json!(site_ids)),
+    }))
+}
+
+/// `POST /api/metadata/sync`: a sync of the channels asked for. Channels asked for while a sync waits join it; while one runs, one
+/// more waits behind it.
+pub fn metadata_sync(host: &mut dyn ScanRoutesHost, body: &Value) -> Reply {
+    let Some(data) = body.as_object() else { return server_error() };
+    let mut sources = match data.get("source_channels") {
+        Some(Value::Array(raw)) => distinct_texts(raw),
+        _ => Vec::new(),
+    };
+    if sources.is_empty() {
+        let source = clean_text(or(data.get("source_channel"), data.get("channel_id")).unwrap_or(&Value::Null));
+        if !source.is_empty() {
+            sources.push(source);
+        }
+    }
+    let (limit, unbounded) = scan_limit(data);
+    let force = data.get("force").is_some_and(truthy);
+    if sources.is_empty() {
+        return error(400, "Select at least one source channel");
+    }
+    let detail = py_json_dumps(&json!({"limit": limit, "unbounded": unbounded, "force": force, "source_channels": sources}));
+    let active = host.active_jobs("METADATA_SYNC");
+    if let Some(queued) = active.iter().find(|j| status_of(j) == Some("QUEUED")) {
+        let mut asked = Map::new();
+        asked.insert("detail".into(), json!(detail));
+        let Ok(merged) = merge_metadata_detail(queued, &[asked]) else { return server_error() };
+        let id = field(queued, "id").clone();
+        let channels = serde_json::from_str::<Value>(&merged).map_or(Value::Null, |m| m["source_channels"].clone());
+        host.update_job(&py_str(&id), Map::from_iter([("detail".to_string(), json!(merged))]));
+        return ok(json!({"ok": true, "id": id, "merged": true, "source_channels": channels}));
+    }
+    let running = !host.active_jobs("METADATA_SYNC").is_empty();
+    let id = host.create_detail_job("METADATA_SYNC", "", &detail);
+    host.submit(&id);
+    ok(json!({"ok": true, "id": id, "queued_behind_running": running, "limit": limit, "force": force, "source_channels": sources}))
 }

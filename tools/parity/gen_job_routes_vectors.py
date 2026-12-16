@@ -9,7 +9,7 @@ them. Recorded per case: the status code, the JSON body and the calls, in order.
 requests to `ax_jobs::job_routes` over a stub that answers from the same `world`.
 
 Covered: `POST /api/jobs`, `/api/jobs/{id}/retry`, `pause`, `resume`, `recover`, `skip-current`, `cancel`, `GET /api/jobs/recovery`,
-`/api/jobs/pipelines`, and `GET`/`POST /api/operations/resources` (its two-second cache is the server's, so every case starts cold).
+`/api/jobs/pipelines`, `POST /api/suggestions/scan`, `/api/metadata/sync`, and `GET`/`POST /api/operations/resources` (its two-second cache is the server's, so every case starts cold).
 """
 import copy
 import json
@@ -44,7 +44,19 @@ RES = {
     "status": {"mode": "automatic", "mode_label": "Automatic", "manual_limits": {"upload": 2}, "playback_gate": True},
 }
 EXTRA = {"leases": [{"key": "transfer", "holder": "j1"}], "lanes": {"transfer": 2, "metadata": 1}, "governor": {"traffic_mode": "normal"},
-         "processes": [{"pid": 41, "name": "ffmpeg"}]}
+         "processes": [{"pid": 41, "name": "ffmpeg"}],
+         "catalog": {"channels": ["-1001", "-1002", "Kanal \u00fc"], "performers": [1, 2, 3], "studios": [1, 10, 11]}}
+SCAN = "/api/suggestions/scan"
+SYNC = "/api/metadata/sync"
+NO_SYNC = {k: v for k, v in BASE["jobs"].items() if v["job_type"] != "METADATA_SYNC"}
+NO_SCAN = {k: v for k, v in BASE["jobs"].items() if v["job_type"] != "SUGGESTION_SCAN"}
+
+
+def queued_sync(*rows):
+    jobs = dict(NO_SYNC)
+    for jid, created, detail in rows:
+        jobs[jid] = job(jid, "METADATA_SYNC", "QUEUED", created_at=created, detail=detail)
+    return jobs
 
 
 def case(name, method, path, body=None, **world):
@@ -168,6 +180,60 @@ CASES = [
          resources=dict(RES, status=dict(RES["status"], mode_label=None))),
     case("a payload that is not an object", "POST", "/api/operations/resources", ["mode"], resources=RES),
     case("resource controls with no controller", "POST", "/api/operations/resources", {"mode": "balanced"}),
+    # scan starters
+    case("a scan with nothing chosen", "POST", SCAN, {}),
+    case("a channel scan", "POST", SCAN, {"channel_ids": ["-1001"]}),
+    case("a scan of two channels", "POST", SCAN, {"channel_ids": [" -1001 ", None, "", "-1002", "-1001", "Kanal \u00fc"], "limit": "300"}),
+    case("a scan of a channel that is not there", "POST", SCAN, {"channel_ids": ["-1001", "-1009"]}),
+    case("a scan of a channel given by number", "POST", SCAN, {"channel_ids": -1002}),
+    case("a scan of the channel_id", "POST", SCAN, {"channel_id": 0, "source_channel": "-1002"}),
+    case("null lists fall back to the single ids", "POST", SCAN,
+         {"scopes": ["channel", "performer"], "channel_ids": None, "channel_id": "-1001", "performer_ids": None, "performer_id": "3"}),
+    case("a scan of the source channel", "POST", SCAN, {"source_channel": "-1001", "unbounded": 1, "force_recheck": "yes"}),
+    case("performer and site scopes", "POST", SCAN,
+         {"scopes": ["Performer ", "SITE", "site", "bogus", None, 3], "performer_ids": "all", "site_ids": [10, "11", 0, -3, "x", 10.9, True]}),
+    case("scopes that are not a list", "POST", SCAN, {"scopes": "performer", "channel_ids": ["-1001"]}),
+    case("no known scope falls back to the mode", "POST", SCAN, {"scopes": ["bogus"], "mode": " Performer_Recheck", "performer_id": 2}),
+    case("the old site recheck", "POST", SCAN, {"mode": "site_recheck", "site_id": "ALL "}),
+    case("the old site mode", "POST", SCAN, {"mode": "site", "site_ids": [" 10 "]}),
+    case("the old performer mode", "POST", SCAN, {"mode": "PERFORMER", "performer_ids": ["2", 2, 3.7, "3"]}),
+    case("an unknown old mode", "POST", SCAN, {"mode": "whatever", "channel_ids": ["-1002"]}),
+    case("a performer scan with no performer", "POST", SCAN, {"scopes": ["performer"], "performer_ids": []}),
+    case("a performer that is not there", "POST", SCAN, {"scopes": ["performer"], "performer_ids": [2, 9]}),
+    case("all performers when there are none", "POST", SCAN, {"scopes": ["performer"], "performer_ids": ["all", 2]},
+         catalog={"channels": [], "performers": [], "studios": []}),
+    case("a site scan with no site", "POST", SCAN, {"scopes": ["site"], "site_id": None}),
+    case("a site that is not there", "POST", SCAN, {"scopes": ["site"], "site_ids": "12"}),
+    case("every scope at once", "POST", SCAN,
+         {"scopes": ["channel", "performer", "site"], "channel_ids": ["-1001", "-1002"], "performer_ids": [1], "site_ids": "all", "limit": 10}),
+    case("a scan with a channel missing among other scopes", "POST", SCAN, {"scopes": ["performer", "channel"], "performer_ids": [1]}),
+    case("a scan limit that is too large", "POST", SCAN, {"channel_ids": ["-1001"], "limit": 99999}),
+    case("a scan limit that is not a number", "POST", SCAN, {"channel_ids": ["-1001"], "limit": "lots"}),
+    case("a scan limit that is empty", "POST", SCAN, {"channel_ids": ["-1001"], "limit": None}),
+    case("a scan limit that is a decimal", "POST", SCAN, {"channel_ids": ["-1001"], "limit": 260.8}),
+    case("a scan limit that is true", "POST", SCAN, {"channel_ids": ["-1001"], "limit": True}),
+    case("a scan while one runs", "POST", SCAN, {"channel_ids": ["-1001"]}, active=["SUGGESTION_SCAN"]),
+    case("a scan said to run with no row", "POST", SCAN, {"channel_ids": ["-1001"]}, active=["SUGGESTION_SCAN"], jobs=NO_SCAN),
+    case("a refused scan while one runs", "POST", SCAN, {"channel_ids": ["-1009"]}, active=["SUGGESTION_SCAN"]),
+    case("a scan payload that is not an object", "POST", SCAN, ["channel"]),
+    case("a metadata sync with no channel", "POST", SYNC, {}),
+    case("a metadata sync", "POST", SYNC, {"source_channels": [" -1001", "", None, "-1001", -1002, "Kanal \u00fc"]}),
+    case("a metadata sync of the source channel", "POST", SYNC, {"source_channels": "-1001", "source_channel": " -1002 ", "force": 1}),
+    case("a metadata sync of the channel_id", "POST", SYNC, {"source_channel": "", "channel_id": 5, "limit": "1000", "unbounded": True}),
+    case("a metadata sync with blank channels only", "POST", SYNC, {"source_channels": ["  ", None], "channel_id": "  "}),
+    case("a metadata sync limit that is small", "POST", SYNC, {"source_channel": "-1001", "limit": 3}),
+    case("a metadata sync limit that is not a number", "POST", SYNC, {"source_channel": "-1001", "limit": [5]}),
+    case("a metadata sync with none running", "POST", SYNC, {"source_channel": "-1001"}, jobs=NO_SYNC),
+    case("a metadata sync joins the waiting one", "POST", SYNC, {"source_channels": ["-1002", "-1003"], "limit": 400},
+         jobs=queued_sync(("s2", "2026-01-02", json.dumps({"limit": 900, "unbounded": False, "force": False, "source_channels": ["-1009"]})),
+                          ("s1", "2026-01-01", json.dumps({"limit": 100, "unbounded": False, "force": False, "source_channels": ["-1001", "-1002"]})))),
+    case("a metadata sync joins an unbounded one", "POST", SYNC, {"source_channel": "-1001", "force": True},
+         jobs=queued_sync(("s1", "2026-01-01", json.dumps({"limit": 0, "unbounded": True, "force": False, "source_channels": ["-1002"]})))),
+    case("a metadata sync joins one with a broken detail", "POST", SYNC, {"source_channel": "-1001", "unbounded": True},
+         jobs=queued_sync(("s1", "2026-01-01", "{not json"))),
+    case("a metadata sync joins one whose limit is not a number", "POST", SYNC, {"source_channel": "-1001"},
+         jobs=queued_sync(("s1", "2026-01-01", json.dumps({"limit": "many", "source_channels": []})))),
+    case("a metadata sync payload that is not an object", "POST", SYNC, "sync"),
     # reads
     case("recovery", "GET", "/api/jobs/recovery", recovery_snapshot={"interrupted": 2, "events": [{"id": "i1"}]}),
     case("pipelines", "GET", "/api/jobs/pipelines", pipeline_snapshot={"channels": [{"id": "-1001", "stage": "metadata"}]}),
@@ -186,7 +252,28 @@ def run_case(spec):
     def note(*call):
         calls.append(json.loads(json.dumps(list(call), default=str)))
 
+    import sqlite3
+    import threading
+
+    conn = sqlite3.connect(":memory:", check_same_thread=False)
+    conn.executescript("CREATE TABLE channels (id INTEGER PRIMARY KEY, telegram_id TEXT UNIQUE);"
+                       "CREATE TABLE performers (id INTEGER PRIMARY KEY); CREATE TABLE studios (id INTEGER PRIMARY KEY);")
+    conn.executemany("INSERT INTO channels (telegram_id) VALUES (?)", [(c,) for c in world["catalog"]["channels"]])
+    conn.executemany("INSERT INTO performers (id) VALUES (?)", [(i,) for i in world["catalog"]["performers"]])
+    conn.executemany("INSERT INTO studios (id) VALUES (?)", [(i,) for i in world["catalog"]["studios"]])
+
     class Db:
+        lock = threading.RLock()
+
+        def __init__(self):
+            self.conn = conn
+
+        def active_jobs(self, job_type=None):
+            note("active_jobs", job_type)
+            live = ("QUEUED", "RUNNING", "PAUSING", "PAUSED", "CANCEL_REQUESTED", "INTERRUPTED", "RECOVERING")
+            rows = [r for r in world["jobs"].values() if r["status"] in live and (not job_type or r["job_type"] == job_type)]
+            return copy.deepcopy(sorted(rows, key=lambda r: (r.get("created_at", ""), r["id"])))
+
         def get_job(self, jid):
             row = world["jobs"].get(jid)
             return copy.deepcopy(row) if row is not None else None
