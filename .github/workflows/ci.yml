@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: "3.12", cache: pip }
-      - run: pip install -r requirements.txt websockets
+      - run: pip install -r requirements.txt websockets httpx  # httpx: FastAPI's test client (gen_job_routes_vectors.py)
       - run: python tools/tests/test_desktop_mode.py
       # The Rust side reads this database and copies this guard: they must not drift apart unnoticed.
       - run: python tools/parity/dump_schema.py --check
@@ -65,6 +65,7 @@ jobs:
       - run: python tools/parity/gen_queueing_vectors.py --check
       - run: python tools/parity/gen_watchdog_vectors.py --check
       - run: python tools/parity/gen_watchdog_supervisor_vectors.py --check
+      - run: python tools/parity/gen_job_routes_vectors.py --check
       - run: python tools/parity/gen_manager_policy_vectors.py --check
       - run: python tools/parity/gen_scene_parser_vectors.py --check
       - run: python tools/parity/gen_screen_names_vectors.py --check
