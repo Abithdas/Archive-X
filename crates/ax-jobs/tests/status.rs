@@ -2,7 +2,7 @@
 //! call to the database, the job manager and Telegram, in order.
 
 use ax_jobs::job_mode::Jobs;
-use ax_jobs::status_routes::{status, StatusHost};
+use ax_jobs::status_routes::{bootstrap, status, BootstrapHost, StatusHost};
 use serde_json::{Map, Value};
 use std::collections::{HashMap, VecDeque};
 
@@ -10,12 +10,13 @@ struct World {
     case: Value,
     seams: VecDeque<(String, Value)>,
     calls: Vec<String>,
+    settings_read: Vec<String>,
 }
 
 impl World {
     fn new(case: &Value) -> Self {
-        let seams = case["seams"].as_array().unwrap().iter().map(|s| (s[0].as_str().unwrap().to_string(), s[1].clone())).collect();
-        World { case: case.clone(), seams, calls: Vec::new() }
+        let seams = case["seams"].as_array().unwrap().iter().map(|s| (s[0].as_str().unwrap().to_string(), parse(&s[1]))).collect();
+        World { case: case.clone(), seams, calls: Vec::new(), settings_read: Vec::new() }
     }
 
     /// The next recorded answer, when the next recorded call is this one.
@@ -31,6 +32,11 @@ impl World {
         let next = self.seams.front().map(|(n, _)| n.clone());
         self.next(name).unwrap_or_else(|| panic!("{}: called {name}, Python called {next:?} next", self.case["name"]))
     }
+}
+
+/// A recorded answer, kept as its text so its keys stay in Python's order.
+fn parse(text: &Value) -> Value {
+    serde_json::from_str(text.as_str().unwrap()).unwrap()
 }
 
 fn rows(v: &Value) -> Jobs {
@@ -128,20 +134,74 @@ impl StatusHost for World {
     }
 }
 
+impl World {
+    fn side(&self, name: &str) -> Value {
+        self.case["side"].get(name).map(parse).unwrap_or_else(|| panic!("{}: Python did not call {name}", self.case["name"]))
+    }
+}
+
+impl BootstrapHost for World {
+    fn library_channels(&mut self) -> Vec<Value> {
+        // passed through as the host reads them: taken from the body Python sent, in its order (none when it answered 500)
+        let sent: Value = serde_json::from_str(self.case["text"].as_str().unwrap()).unwrap_or(Value::Null);
+        sent["channels"].as_array().cloned().unwrap_or_default()
+    }
+    fn media_preflight(&mut self) -> Value {
+        self.side("preflight")
+    }
+    fn telegram_config(&mut self) -> Value {
+        let c = parse(&self.case["tg_config"]);
+        if c.is_null() {
+            Value::Object(Map::new())
+        } else {
+            c
+        }
+    }
+    fn telegram_has_client(&mut self) -> bool {
+        self.case["client"].as_bool().unwrap()
+    }
+    fn setting(&mut self, key: &str, default: Value) -> Value {
+        self.settings_read.push(key.to_string());
+        let found = self.case["settings_read"].as_array().unwrap().iter().find(|r| r[0] == key && parse(&r[1]) == default).map(|r| parse(&r[2]));
+        found.unwrap_or_else(|| panic!("{}: Python did not read {key} with the default {default}", self.case["name"]))
+    }
+    fn send_settings(&mut self) -> Value {
+        self.side("send_settings")
+    }
+    fn is_default_login(&mut self) -> Value {
+        self.side("default_login")
+    }
+    fn automation_config_masked(&mut self) -> Value {
+        self.side("automation_config")
+    }
+}
+
 #[test]
 fn status_matches_python() {
     let text = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/status_cases.json")).unwrap();
     let file: Value = serde_json::from_str(&text).unwrap();
     let cases = file["cases"].as_array().unwrap();
-    assert!(cases.len() >= 37);
+    assert!(cases.len() >= 55);
     for case in cases {
         let mut world = World::new(case);
-        let got = status(&mut world);
+        let bootstrapping = case["route"] == "bootstrap";
+        let got = if bootstrapping { bootstrap(&mut world) } else { status(&mut world) };
         match case["status"].as_u64().unwrap() {
             200 => assert_eq!(got.as_deref().ok(), case["text"].as_str(), "{}", case["name"]),
             _ => assert!(got.is_err(), "{}: Python answered {}", case["name"], case["status"]),
         }
         let left: Vec<&String> = world.seams.iter().map(|(n, _)| n).collect();
         assert!(left.is_empty(), "{}: Python also called {left:?}", case["name"]);
+        if bootstrapping && got.is_ok() {
+            // every setting Python read, but the content mode, which the status reads as a mode
+            let mut python: Vec<String> = case["settings_read"].as_array().unwrap().iter().map(|r| r[0].as_str().unwrap().to_string()).filter(|k| k != "content_mode").collect();
+            python.sort();
+            python.dedup();
+            world.settings_read.sort();
+            world.settings_read.dedup();
+            assert_eq!(world.settings_read, python, "{}: the settings read", case["name"]);
+            let sides: Vec<&String> = case["side"].as_object().unwrap().keys().collect();
+            assert_eq!(sides.len(), 4, "{}: preflight, send settings, default login and automation", case["name"]);
+        }
     }
 }

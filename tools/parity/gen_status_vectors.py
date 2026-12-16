@@ -131,6 +131,51 @@ CASES = [
     case("a wait already over", governor={"download_flood_wait_remaining": -5, "download_flood_wait_message": "x"}),
 ]
 
+LONG_HASH = "0123456789abcdef0123456789abcdef"
+BOOT = {"route": "bootstrap", "tg_config": {}, "client": False, "settings": {}, "secrets": {}, "media": [], "preflight": {"ffmpeg": True, "ffprobe": False},
+        "send": {"target": "", "fixed": False, "template": "{title}"}, "automation_config": {"enabled": False, "qbittorrent_password": "set"},
+        "default_login": True}
+
+
+def boot(name, **world):
+    w = copy.deepcopy(BOOT)
+    w.update(world)
+    return case(name, **w)
+
+
+CASES += [
+    boot("bootstrap with nothing set"),
+    boot("bootstrap with everything set", tg_config={"api_id": 12345, "api_hash": LONG_HASH, "phone": "+100"}, client=True,
+         settings={"stashdb_api_key": "stash-key-0123456789", "tpdb_api_token": "tpdb-token-0123456789", "ta_autoplay": "false", "ta_autonext": "0",
+                   "ta_autonext_mode": "random", "ax_theme_mode": "auto-time", "ax_theme_preset": "teal-coral", "ax_grid_density": "spacious",
+                   "ta_live_seek_preview": "False", "ta_hover_trailers": "yes", "ta_pages_sfw": "/photos,/nope,,/ai,/photos",
+                   "ta_pages_nsfw": "/operations", "ta_resume_prompt": "0", "ta_partial_cache_prompt": "1"},
+         secrets={"web_username": "keeper"}, default_login=False,
+         media=[(1, SFW_C), (2, SFW_C), (3, NSFW_C)]),
+    boot("bootstrap with short keys and a Telegram error", tg_config={"api_id": "7", "api_hash": "abcd1234", "phone": None}, client=True,
+         status_text="ERROR: bad hash", settings={"stashdb_api_key": "abc", "tpdb_token": "legacy-token-123", "ax_theme_mode": "dark",
+                                                 "ax_theme_preset": "plain", "ax_grid_density": "huge", "ta_partial_cache_prompt": "false"}),
+    boot("bootstrap with a hash and no id, or no client", tg_config={"api_id": 0, "api_hash": "ü" * 9}, client=False, status_text=None,
+         settings={"tpdb_api_token": "", "tpdb_token": "", "stashdb_api_key": "123456789"}),
+    boot("bootstrap with an id and no client", tg_config={"api_id": 5, "api_hash": "h" * 12}, client=False),
+    boot("bootstrap in SFW", mode="sfw", media=[(4, SFW_C)]),
+    boot("bootstrap with values an older version left unquoted", raw_settings={"ta_autoplay": "0", "ta_autonext": "false", "ta_hover_trailers": "False",
+                                                                                "ta_resume_prompt": "1", "ta_partial_cache_prompt": "true", "ta_pages_sfw": "5",
+                                                                                "ax_theme_mode": "null", "ax_grid_density": "3"}),
+    boot("bootstrap with a numeric key", raw_settings={"stashdb_api_key": "123456789"}),
+    boot("bootstrap with keys that are lists", settings={"stashdb_api_key": [1, 2], "tpdb_api_token": {"a": 1}, "ax_theme_preset": "neon-lime"}),
+    boot("bootstrap with a long list for a key", settings={"stashdb_api_key": list(range(9))}),
+    boot("bootstrap with a list for a flag", settings={"ta_autoplay": ["0"]}),
+    boot("bootstrap with a list for a choice", settings={"ax_grid_density": ["compact"]}),
+    boot("bootstrap with a Telegram config that is a list", tg_config=[1]),
+    boot("bootstrap with an id and no hash", tg_config={"api_id": 5, "api_hash": ""}, client=True),
+    boot("bootstrap with an error later in the status", tg_config={"api_id": 5, "api_hash": LONG_HASH}, client=True, status_text="Connected (ERROR before)",
+         connected=False),
+    boot("bootstrap with a zero token and the older one", settings={"tpdb_api_token": 0, "tpdb_token": "legacy-token-xyz"}),
+    boot("bootstrap with text where a flag is", settings={"ta_autoplay": "off", "ta_resume_prompt": "", "ta_pages_nsfw": None}),
+    boot("bootstrap with a status that fails", jobs=JOBS + [job("l9", "UPLOAD_LOCAL", detail="[1]")]),
+]
+
 
 def run_case(spec):
     from fastapi import FastAPI
@@ -146,7 +191,7 @@ def run_case(spec):
     seams = []
 
     def seam(name, value):
-        seams.append([name, json.loads(json.dumps(value, default=str))])
+        seams.append([name, json.dumps(value, default=str)])   # as text: the case file is sorted, and the order of keys is what Python sends
         return value
 
     tmp = tempfile.TemporaryDirectory()
@@ -160,6 +205,29 @@ def run_case(spec):
             db.conn.execute(f"INSERT INTO jobs({cols},destructive) VALUES({','.join('?' for _ in j)},0)", list(j.values()))
         db.conn.commit()
     content_mode.set_mode(db, world["mode"])
+    route = world.get("route", "status")
+    if route == "bootstrap":
+        with db.lock:
+            # stored as `set_setting` stores them, JSON; `raw_settings` as an older version may have left them
+            rows = [(k, json.dumps(v)) for k, v in world["settings"].items()] + list(world.get("raw_settings", {}).items())
+            for key, value in rows:
+                db.conn.execute("INSERT OR REPLACE INTO settings(key, value) VALUES(?, ?)", (key, value))
+            for mid, channel in world["media"]:
+                db.conn.execute("INSERT INTO media(id, source_channel, source_message_id, filename) VALUES(?, ?, ?, ?)", (mid, channel, mid, f"{mid}.mp4"))
+                db.conn.execute("INSERT INTO ax_library_ready(media_id, source_channel) VALUES(?, ?)", (mid, channel))
+            db.conn.commit()
+    side = {}
+
+    def side_seam(name, value):
+        side[name] = json.dumps(value, default=str)
+        return value
+    real_setting = db.setting
+    settings_read = []
+
+    def setting(key, default=None):
+        value = real_setting(key, default)
+        settings_read.append([key, json.dumps(default), json.dumps(value)])
+        return value
 
     real_snapshot = db.job_dashboard_snapshot
     db.job_dashboard_snapshot = lambda: seam("job_dashboard_snapshot", real_snapshot())
@@ -170,6 +238,10 @@ def run_case(spec):
     class Telegram:
         connected = world["connected"]
         status_text = world["status_text"]
+        client = object() if world.get("client") else None
+
+        def config(self):
+            return copy.deepcopy(world.get("tg_config") or {})
     if world["performance"] is not None:
         Telegram.performance_status = lambda self: seam("telegram_performance", copy.deepcopy(world["performance"]))
 
@@ -217,6 +289,39 @@ def run_case(spec):
                 return e["snapshot_pending"]
         enricher = Enricher()
 
+    from telegram_archive.core import auth, media_deps
+    from telegram_archive.engines import telegram_sender
+    saved_boot = (config.load_secrets, media_deps.preflight, telegram_sender.settings, automation.get_config, auth.is_default_login)
+    secrets = dict(world.get("secrets") or {})
+    config.load_secrets = lambda: dict(secrets)
+    media_deps.preflight = lambda: side_seam("preflight", copy.deepcopy(world.get("preflight")))
+    telegram_sender.settings = lambda _db: side_seam("send_settings", copy.deepcopy(world.get("send")))
+    automation.get_config = lambda _db, masked=False: side_seam("automation_config", dict(copy.deepcopy(world.get("automation_config")), masked=masked))
+    auth.is_default_login = lambda _db: side_seam("default_login", world.get("default_login"))
+    # The route runs the status on its own thread pool and the rest with `asyncio.to_thread`; here each runs where it is called, in the
+    # order Python starts them, so the reads are the same every run (and no worker thread outlives the case's database).
+    import asyncio
+    import concurrent.futures
+
+    class Inline:
+        def __init__(self, *a, **k):
+            pass
+
+        def submit(self, fn, *args, **kwargs):
+            done = concurrent.futures.Future()
+            try:
+                done.set_result(fn(*args, **kwargs))
+            except BaseException as exc:   # handed to the awaiting route as the thread pool would
+                done.set_exception(exc)
+            return done
+
+        def shutdown(self, *a, **k):
+            pass
+
+    async def to_thread(fn, *args, **kwargs):
+        return fn(*args, **kwargs)
+    saved_threads = (routes.ThreadPoolExecutor, asyncio.to_thread)
+    routes.ThreadPoolExecutor, asyncio.to_thread = Inline, to_thread
     saved = (diagnostics.recent_structured_events, change_tracking.versions, change_tracking.ensure, automation.list_status,
              resource_registry.registry_stats, telegram_registry.recent_channel_scan_diagnostics, config.APP_VERSION)
     diagnostics.recent_structured_events = lambda limit=100: seam("recent_structured_events", copy.deepcopy(world["events"]))
@@ -238,8 +343,12 @@ def run_case(spec):
         app.include_router(router)
         client = TestClient(app, raise_server_exceptions=False, base_url="https://testserver")
         client.cookies.set(config.SESSION_COOKIE, "tok")
-        resp = client.get("/api/status")
+        if route == "bootstrap":
+            db.setting = setting      # after the sign-in, which reads its own settings
+        resp = client.get(f"/api/{route}")
     finally:
+        (config.load_secrets, media_deps.preflight, telegram_sender.settings, automation.get_config, auth.is_default_login) = saved_boot
+        routes.ThreadPoolExecutor, asyncio.to_thread = saved_threads
         (diagnostics.recent_structured_events, change_tracking.versions, change_tracking.ensure, automation.list_status,
          resource_registry.registry_stats, telegram_registry.recent_channel_scan_diagnostics, config.APP_VERSION) = saved
         db.close()
@@ -249,7 +358,8 @@ def run_case(spec):
     except ValueError:
         body = None
     return {"name": spec["name"], "mode": world["mode"], "catalog": [list(c) for c in CHANNELS], "paused": world["paused"], "world_enricher": world["enricher"],
-            "connected": world["connected"], "status_text": world["status_text"], "telethon_available": routes.TELETHON_AVAILABLE, "seams": seams, "status": resp.status_code, "response": body,
+            "connected": world["connected"], "status_text": world["status_text"], "telethon_available": routes.TELETHON_AVAILABLE, "seams": seams, "route": route, "side": side,
+            "settings_read": settings_read, "tg_config": json.dumps(world.get("tg_config")), "client": bool(world.get("client")), "status": resp.status_code, "response": body,
             "text": resp.text}
 
 

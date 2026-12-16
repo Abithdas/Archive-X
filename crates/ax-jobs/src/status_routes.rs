@@ -70,9 +70,14 @@ type R<T> = Result<T, ServerError>;
 
 /// `GET /api/status`: the body text, `json.dumps(..., sort_keys=True, separators=(",", ":"))` as Python sends it.
 pub fn status(host: &mut dyn StatusHost) -> R<String> {
+    status_payload(host).map(|out| py_json_dumps_sorted_compact(&out))
+}
+
+/// `status_payload`: the status, keys in Python's order, with the free text blanked in SFW.
+pub fn status_payload(host: &mut dyn StatusHost) -> R<Value> {
     let mut out = status_raw(host)?;
     if host.content_mode() != "sfw" {
-        return Ok(py_json_dumps_sorted_compact(&out));
+        return Ok(out);
     }
     let blank =
         |o: &Map<String, Value>| -> Value { Value::Object(o.iter().map(|(k, v)| (k.clone(), if JOB_TEXT.contains(&k.as_str()) { json!("") } else { v.clone() })).collect()) };
@@ -88,7 +93,7 @@ pub fn status(host: &mut dyn StatusHost) -> R<String> {
     if let Some(ca) = out.get_mut("content_automation").and_then(Value::as_object_mut) {
         ca.insert("items".into(), json!([]));
     }
-    Ok(py_json_dumps_sorted_compact(&out))
+    Ok(out)
 }
 
 /// `_jobs_of_this_mode`: (the jobs of the open mode, the other mode's).
@@ -288,4 +293,128 @@ fn active_jobs_view(host: &mut dyn StatusHost, active: &[Map<String, Value>], wa
         out.insert(0, playback);
     }
     Ok(out)
+}
+
+/// What `GET /api/bootstrap` needs besides the status.
+pub trait BootstrapHost: StatusHost {
+    /// The channels with videos in the library and their `video_count`, by title.
+    fn library_channels(&mut self) -> Vec<Value>;
+    /// `media_deps.preflight()`.
+    fn media_preflight(&mut self) -> Value;
+    /// `telegram.config()`.
+    fn telegram_config(&mut self) -> Value;
+    /// Whether `telegram.client` is set.
+    fn telegram_has_client(&mut self) -> bool;
+    /// `db.setting(key, default)`: the saved value, decoded from its JSON, or `default`.
+    fn setting(&mut self, key: &str, default: Value) -> Value;
+    /// `telegram_sender.settings(db)`.
+    fn send_settings(&mut self) -> Value;
+    /// `auth.is_default_login(db)`.
+    fn is_default_login(&mut self) -> Value;
+    /// `content_automation.get_config(db, masked=True)`.
+    fn automation_config_masked(&mut self) -> Value;
+}
+
+/// The theme presets the app has.
+const THEME_PRESETS: [&str; 11] =
+    ["nord", "nero-gold", "black-essence", "pastel-lavender", "pastel-mint", "minimal-slate", "minimal-sand", "teal-coral", "neon-lime", "golden-noir", "custom"];
+
+/// The pages a mode can hide.
+const PAGES: [&str; 6] = ["/photos", "/performers", "/studios", "/operations", "/transfers", "/ai"];
+
+/// `(v[:4] + "…" + v[-4:]) if len(v) > 8 else ("set" if v else "")`.
+fn mask(v: &Value) -> R<Value> {
+    let len = match v {
+        Value::String(s) => s.chars().count(),
+        Value::Array(a) => a.len(),
+        Value::Object(o) => o.len(),
+        _ => return Err(ServerError), // `len()` of a number raises
+    };
+    match v {
+        Value::String(s) if len > 8 => {
+            let chars: Vec<char> = s.chars().collect();
+            Ok(json!(format!("{}…{}", chars[..4].iter().collect::<String>(), chars[len - 4..].iter().collect::<String>())))
+        }
+        _ if len > 8 => Err(ServerError), // a list's slice plus text raises
+        _ => Ok(json!(if truthy(v) { "set" } else { "" })),
+    }
+}
+
+/// `x in {...}` over text: a list or an object cannot be looked up in a set.
+fn one_of(v: &Value, options: &[&str]) -> R<bool> {
+    match v {
+        Value::Array(_) | Value::Object(_) => Err(ServerError),
+        Value::String(s) => Ok(options.contains(&s.as_str())),
+        _ => Ok(false),
+    }
+}
+
+/// `db.setting(key, default) not in {"0", "false", "False"}`.
+fn flag(host: &mut dyn BootstrapHost, key: &str, default: &str) -> R<bool> {
+    let v = host.setting(key, json!(default));
+    one_of(&v, &["0", "false", "False"]).map(|off| !off)
+}
+
+/// `db.setting(key, default)` when it is one of `options`, else `default`.
+fn choice(host: &mut dyn BootstrapHost, key: &str, default: &str, options: &[&str]) -> R<Value> {
+    let v = host.setting(key, json!(default));
+    Ok(if one_of(&v, options)? { v } else { json!(default) })
+}
+
+/// The pages listed in a setting, those the app knows only, in the saved order.
+fn pages(host: &mut dyn BootstrapHost, key: &str) -> Value {
+    let v = host.setting(key, json!(""));
+    // `str(value or "")`: what a falsy value turns into never names a page, so `str()` alone gives the same list
+    json!(py_str(&v).split(',').filter(|x| PAGES.contains(x)).collect::<Vec<_>>())
+}
+
+/// `GET /api/bootstrap`: the status, the library's channels, the media tool check and the settings the app starts with, as one body
+/// (FastAPI's compact JSON in the keys' own order, which is what `serde_json` writes).
+pub fn bootstrap(host: &mut dyn BootstrapHost) -> R<String> {
+    let status = status_payload(host)?;
+    let channels = host.library_channels();
+    let preflight = host.media_preflight();
+    let cfg = host.telegram_config();
+    let cfg = cfg.as_object().ok_or(ServerError)?;
+    let at = |k: &str| cfg.get(k).cloned().unwrap_or(Value::Null);
+    let api_hash = if truthy(&at("api_hash")) { py_str(&at("api_hash")) } else { String::new() };
+    let configured = truthy(&at("api_id")) && !api_hash.is_empty();
+    let status_text = host.telegram_status_text();
+    let api_verified = configured && host.telegram_has_client() && !(if truthy(&status_text) { py_str(&status_text) } else { String::new() }).starts_with("ERROR");
+    let telegram = json!({
+        "configured": configured, "api_verified": api_verified, "api_id": or(cfg.get("api_id"), json!("")),
+        "api_hash_masked": mask(&json!(api_hash))?, "phone": or(cfg.get("phone"), json!("")),
+        "connected": host.telegram_connected(), "status": status_text,
+    });
+    let stash = or(Some(&host.setting("stashdb_api_key", Value::Null)), json!(""));
+    let mut tpdb = host.setting("tpdb_api_token", Value::Null);
+    if !truthy(&tpdb) {
+        tpdb = or(Some(&host.setting("tpdb_token", Value::Null)), json!(""));
+    }
+    let metadata = json!({"stashdb_api_key": mask(&stash)?, "stashdb_configured": truthy(&stash), "tpdb_token": mask(&tpdb)?, "tpdb_configured": truthy(&tpdb)});
+    let send = host.send_settings();
+    // each in Python's order: the first that raises ends the reading
+    let autoplay = flag(host, "ta_autoplay", "1")?;
+    let autonext = flag(host, "ta_autonext", "1")?;
+    let autonext_mode = host.setting("ta_autonext_mode", json!("context"));
+    let theme_mode = match host.setting("ax_theme_mode", json!("system")) {
+        Value::String(s) if s == "auto-time" => json!("system"),
+        other => other,
+    };
+    let experience = json!({
+        "autoplay": autoplay, "autonext": autonext, "autonext_mode": autonext_mode, "theme_mode": theme_mode,
+        "theme_preset": choice(host, "ax_theme_preset", "nord", &THEME_PRESETS)?,
+        "grid_density": choice(host, "ax_grid_density", "default", &["compact", "default", "spacious"])?,
+        "live_seek_preview": flag(host, "ta_live_seek_preview", "1")?, "hover_trailers": flag(host, "ta_hover_trailers", "1")?,
+        "pages_sfw": pages(host, "ta_pages_sfw"), "pages_nsfw": pages(host, "ta_pages_nsfw"),
+        "resume_prompt": flag(host, "ta_resume_prompt", "1")?, "partial_cache_prompt": flag(host, "ta_partial_cache_prompt", "0")?,
+    });
+    let weblogin = json!({"username": host.setting("web_username", json!("admin")), "default_login": host.is_default_login()});
+    let automation = host.automation_config_masked();
+    let body = json!({
+        "status": status, "channels": channels, "preflight": preflight,
+        "settings": {"telegram": telegram, "metadata": metadata, "send": send, "experience": experience, "weblogin": weblogin},
+        "automation": automation,
+    });
+    Ok(body.to_string())
 }
