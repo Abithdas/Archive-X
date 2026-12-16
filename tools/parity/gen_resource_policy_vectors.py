@@ -245,6 +245,36 @@ SCENARIOS = {
         {"op": "i_exit"},
         {"op": "snapshot"},
     ]}],
+    "interactive expiry and leaked slots": [{"hardware": MID, "cpu": 4, "ops": [
+        {"op": "expire"},
+        {"op": "i_enter"},
+        {"op": "advance", "wall": 8, "mono": 8},
+        {"op": "expire"},
+        {"op": "note"},
+        {"op": "advance", "wall": 0.5, "mono": 0.5},
+        {"op": "expire"},
+        {"op": "expire"},
+        {"op": "i_enter"},
+        {"op": "advance", "wall": 5, "mono": 5},
+        {"op": "i_heartbeat"},
+        {"op": "advance", "wall": 7, "mono": 7},
+        {"op": "expire"},
+        {"op": "p_enter"},
+        {"op": "advance", "wall": 2, "mono": 2},
+        {"op": "expire"},
+        {"op": "take", "category": "conversion"},
+        {"op": "p_exit"},
+        {"op": "take", "category": "conversion"},
+        {"op": "take", "category": "metadata"},
+        {"op": "take", "category": "Weird"},
+        {"op": "leaked"},
+        {"op": "leaked"},
+        {"op": "take", "category": "preview"},
+        {"op": "release", "category": "preview"},
+        {"op": "i_enter"},
+        {"op": "i_exit"},
+        {"op": "expire"},
+    ]}],
     "waiting counters": [{"hardware": MID, "cpu": 4, "ops": [
         {"op": "pause", "reason": "stop"},
         {"op": "park", "category": "metadata"},
@@ -268,6 +298,17 @@ def run_scenario(spec):
     # only the manager's own view of time is fake: asyncio keeps the real clock, or its timeouts would never fire
     module.time = types.SimpleNamespace(time=lambda: clock["wall"], monotonic=lambda: clock["mono"])
     module.os = types.SimpleNamespace(cpu_count=lambda: spec["cpu"])
+    skip = {"once": False}
+    real_sleep = asyncio.sleep
+
+    async def sleep(delay, *a, **k):
+        if skip["once"] and delay == 8.0:
+            skip["once"] = False
+            return await real_sleep(0)
+        return await real_sleep(delay, *a, **k)
+
+    module.asyncio = types.SimpleNamespace(**{k: getattr(asyncio, k) for k in dir(asyncio) if not k.startswith("__")})
+    module.asyncio.sleep = sleep
 
     async def go():
         rm = InteractiveResourceManager(hardware_profile=dict(spec["hardware"]))
@@ -299,6 +340,18 @@ def run_scenario(spec):
                     await rm.interactive_playback_exit()
                 elif name == "reconcile":
                     result = await rm.reconcile_playback(expected_streams=op["expected"])
+                elif name == "leaked":
+                    result = await rm.release_leaked_slots()
+                elif name == "expire":
+                    # one look of the expiry watch: its 8 s sleep is skipped once, and a watch that keeps watching is cut off (it swallows
+                    # the cancellation, so wait_for may return or raise depending on the Python version)
+                    skip["once"] = True
+                    try:
+                        await asyncio.wait_for(rm._interactive_expiry_watch(), 0.05)
+                    except asyncio.TimeoutError:
+                        pass
+                    skip["once"] = False
+                    result = "watching" if rm.interactive_playback else "ended"
                 elif name == "note":
                     rm.note_playback_activity()
                 elif name == "checkpoint":

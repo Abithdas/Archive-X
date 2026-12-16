@@ -9,6 +9,7 @@ pub mod manager_policy;
 pub mod orchestrator;
 pub mod queueing;
 pub mod recovery;
+pub mod resource_runtime;
 pub mod supervision;
 pub mod watchdog;
 pub mod watchdog_supervisor;
