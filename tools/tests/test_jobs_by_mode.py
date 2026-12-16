@@ -224,3 +224,56 @@ def test_watchdogs_list_only_the_open_modes_tasks_and_in_sfw_no_child_operations
     assert all(w["metadata"]["active_child_operations"] == [] and w["metadata"]["active_child_count"] == 1 for w in rows)
     for url in ("/api/status", "/api/diagnostics/summary", "/api/watchdogs"):
         assert "Adult" not in c.get(url).text and theirs not in json.dumps(c.get(url).json().get("watchdogs", c.get(url).json())), url
+
+
+def _failed_adult_job_and_log(db):
+    jid = job(db, "TELEGRAM_TRANSFER", source=NSFW, status="FAILED")
+    with db.lock:
+        db.conn.execute("UPDATE jobs SET error=? WHERE id=?", ("Could not copy /media/Adult/secret_clip.mp4", jid))
+        db.conn.commit()
+    db.log("Could not read /media/Adult/secret_clip.mp4 at byte 7", "WARN", event="transfer.read")
+    db.log("ffmpeg failed on Adult/secret_clip.mp4", "ERROR", event="media.probe")
+    return jid
+
+
+def test_the_issue_digest_in_sfw_names_no_file_and_counts_the_other_modes_failed_jobs(world):
+    from telegram_archive.core import issue_digest, swallowed
+    db, c = world
+    _failed_adult_job_and_log(db)
+    swallowed.reset()
+    mode(c, "nsfw")
+    nsfw = c.get("/api/ai/digest").json()
+    assert "secret_clip" in json.dumps(nsfw)                                  # NSFW reads the lines, as before
+    mode(c, "sfw")
+    sfw = c.get("/api/ai/digest").json()
+    assert "secret_clip" not in json.dumps(sfw) and "Adult" not in json.dumps(sfw)
+    d = sfw["digest"]
+    assert d["text_hidden"] is True and d["looked_at"]["other_mode_failed_jobs"] == 1
+    ids = {i["id"] for i in d["issues"]}
+    assert "ffmpeg" in ids and "log-warnings" in ids and not any(i["evidence"] for i in d["issues"])   # still named and counted
+    assert "the log lines are left out" in sfw["text"]
+    assert issue_digest.build(db, sfw=False)["looked_at"].get("other_mode_failed_jobs") is None
+
+
+def test_the_assistants_log_job_and_diagnostics_tools_in_sfw_name_no_adult_file(world):
+    from telegram_archive.ai.ai_tools import AIToolRegistry
+    db, c = world
+    adult = _failed_adult_job_and_log(db)
+    own = job(db, "TELEGRAM_TRANSFER", source=SFW, status="RUNNING")
+    with db.lock:
+        db.conn.execute("UPDATE jobs SET current_operation='Copying /media/Films/clip.mp4', error='x' WHERE id=?", (own,))
+        db.conn.commit()
+    tools = AIToolRegistry(db)
+    mode(c, "nsfw")
+    assert "secret_clip" in json.dumps(tools.execute("search_logs", {"query": "secret_clip"}))
+    assert tools.execute("get_job", {"job_id": adult})["found"] is True
+    mode(c, "sfw")
+    seen = json.dumps([tools.execute(name, args) for name, args in (("search_logs", {"query": "secret_clip"}), ("search_logs", {}), ("get_jobs", {}),
+                                                                    ("get_job", {"job_id": adult}), ("get_job", {"job_id": own}),
+                                                                    ("get_diagnostics_summary", {}), ("get_issue_digest", {}))])
+    assert "secret_clip" not in seen and "Adult" not in seen and "clip.mp4" not in seen
+    assert tools.execute("get_job", {"job_id": adult}) == {"found": False, "job_id": adult}       # not even that it exists
+    mine = tools.execute("get_job", {"job_id": own})
+    assert mine["found"] is True and mine["job"]["status"] == "RUNNING" and "events" not in mine["job"]
+    jobs = tools.execute("get_jobs")
+    assert [j["id"] for j in jobs["jobs"] if j.get("id")] == [own] and jobs["other_mode"]["count"] == 0     # the adult one has finished
