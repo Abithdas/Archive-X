@@ -158,8 +158,7 @@
   "method": "POST",
   "path": "/api/settings/experience",
   "body": {
-   "ui_scale": 140,
-   "autoplay": true
+   "ui_scale": 140
   }
  },
  {
