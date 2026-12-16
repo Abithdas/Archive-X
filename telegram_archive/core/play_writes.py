@@ -8,7 +8,6 @@ the same as the Rust port's and `tools/parity/gen_play_vectors.py` records it fo
 """
 from __future__ import annotations
 
-import os
 from typing import Any
 
 # The table a favourite points at, by the text of the route (performer or studio).
@@ -147,30 +146,7 @@ def apply_here(conn, change: dict) -> dict:
     raise ValueError(f"unknown play change: {op}")
 
 
-def _front_door_tool() -> str | None:
-    if not os.getenv("ARCHIVE_X_PROXY_KEY", "").strip():
-        return None
-    from .rust_shadow import rust_tool
-    return rust_tool()
-
-
 def write(db: Any, change: dict) -> dict:
     """One write: through `ax-server tool play` while the front door runs, here otherwise (or when the tool fails, logged)."""
-    if _front_door_tool():
-        try:
-            from .rust_shadow import run_tool
-            answer = run_tool("play", {"db": str(db.path), **change})
-            if isinstance(answer, dict) and answer.get("ok") and isinstance(answer.get("result"), dict):
-                return answer["result"]
-            why = f"{(answer or {}).get('kind')}: {(answer or {}).get('error')}" if answer else "no answer"
-        except Exception as exc:
-            why = f"{type(exc).__name__}: {exc}"
-        try:
-            from .diagnostics import record_event
-            record_event(event="play.rust_fallback", level="WARN", message=f"The {change.get('op')} write was made by the Python code instead: {why}"[:600])
-        except Exception:
-            pass
-    with db.lock:
-        out = apply_here(db.conn, change)
-        db.conn.commit()
-    return out
+    from .rust_writer import write as write_through_rust
+    return write_through_rust(db, "play", change, apply_here, "play.rust_fallback")

@@ -61,34 +61,16 @@ class SessionStore:
             except Exception:
                 self.db = None
 
-    @staticmethod
-    def _front_door_tool() -> str | None:
-        """The Rust tool, when the front door runs in front of this server: `web_sessions` then has one writer, Rust (rule 5)."""
-        if not os.getenv("ARCHIVE_X_PROXY_KEY", "").strip():
-            return None
-        from .rust_shadow import rust_tool
-        return rust_tool()
-
     def _write(self, op: str, sql: str, params: tuple, **change: Any) -> None:
-        """One write to `web_sessions`: through `ax-server tool sessions` while the front door runs, here otherwise. If the tool cannot
-        be run, this process writes it after all (a sign-out or a password change must not be lost) and says so in the log."""
-        if self._front_door_tool():
-            try:
-                from .rust_shadow import run_tool
-                answer = run_tool("sessions", {"db": str(self.db.path), "op": op, **change})
-                if isinstance(answer, dict) and answer.get("ok"):
-                    return
-                why = f"{(answer or {}).get('kind')}: {(answer or {}).get('error')}" if answer else "no answer"
-            except Exception as exc:
-                why = f"{type(exc).__name__}: {exc}"
-            try:
-                from .diagnostics import record_event
-                record_event(event="sessions.rust_fallback", level="WARN", message=f"Session {op} written by the Python code instead: {why}"[:600])
-            except Exception:
-                pass
-        with self.db.lock:
-            self.db.conn.execute(sql, params)
-            self.db.conn.commit()
+        """One write to `web_sessions`: through `ax-server tool sessions` while the front door runs (Rust owns the table, rule 5), here
+        otherwise. If the tool cannot answer, this process writes it after all (a sign-out or a password change must not be lost) and
+        says so in the log (`sessions.rust_fallback`)."""
+        from .rust_writer import write as write_through_rust
+
+        def here(conn, _change):
+            conn.execute(sql, params)
+
+        write_through_rust(self.db, "sessions", {"op": op, **change}, here, "sessions.rust_fallback")
 
     @staticmethod
     def _hash(token: str) -> str:
@@ -152,9 +134,10 @@ class SessionStore:
             if refresh:
                 entry["saved"] = now
         if refresh:
-            if self._front_door_tool():
-                # Only slides a stored row forward (a session ended meanwhile stays ended), off the request's thread: the tool is a
-                # short process, and nothing waits for this write.
+            from .rust_writer import front_door_tool
+            if front_door_tool():
+                # Only slides a stored row forward (a session ended meanwhile stays ended), off the request's thread: nothing waits
+                # for this write.
                 threading.Thread(target=self._slide, args=(token, entry["expires"]), name="archive-x-session-slide", daemon=True).start()
             else:
                 self._db_write(token, entry["username"], entry["expires"])

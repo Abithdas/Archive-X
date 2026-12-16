@@ -228,13 +228,8 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
         # Keep the MP4 moov/index segments and keyframe manifests intact; normal
         # playback range caching remains the only persistent video-byte cache.
         try:
-            with db.lock:
-                removed_setting = db.conn.execute(
-                    "DELETE FROM settings WHERE key=?",
-                    ("playback_first_seconds_cache_enabled",),
-                ).rowcount
-                if removed_setting:
-                    db.conn.commit()
+            from .core import settings_writes
+            settings_writes.remove(db, "playback_first_seconds_cache_enabled")
         except Exception as exc:
             db.log(f"Legacy playback-setting cleanup failed: {type(exc).__name__}: {exc}", "WARN")
 

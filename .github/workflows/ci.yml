@@ -50,6 +50,7 @@ jobs:
       - run: python tools/parity/gen_job_read_vectors.py --check
       - run: python tools/parity/gen_settings_vectors.py --check
       - run: python tools/parity/gen_play_vectors.py --check
+      - run: python tools/parity/gen_settings_rows_vectors.py --check
       # The Rust sign-in (crates/ax-server/src/native_login.rs) checks passwords the way auth.verify_password does
       - run: python tools/parity/gen_login_vectors.py --check
       - run: python tools/parity/gen_content_guard_vectors.py --check

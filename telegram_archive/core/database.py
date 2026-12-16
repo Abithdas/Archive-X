@@ -1273,9 +1273,8 @@ class Database:
                         "INFO" if not result.get("errors") else "WARN",
                     )
                     if not result.get("errors"):
-                        with self.lock:
-                            self.conn.execute("INSERT OR REPLACE INTO settings(key,value) VALUES('archive_x_delivery_reconcile_v168','1')")
-                            self.conn.commit()
+                        from . import settings_writes
+                        settings_writes.put(self, "archive_x_delivery_reconcile_v168", "1")
             except Exception as exc:
                 self.log(f"Verified delivery history reconcile was deferred: {type(exc).__name__}: {exc}", "WARN")
 
@@ -1300,9 +1299,8 @@ class Database:
                         "INFO" if not delivery_result.get("errors") else "WARN",
                     )
                     if not delivery_result.get("errors"):
-                        with self.lock:
-                            self.conn.execute("INSERT OR REPLACE INTO settings(key,value) VALUES('archive_x_peer_identity_snapshots_v197','1')")
-                            self.conn.commit()
+                        from . import settings_writes
+                        settings_writes.put(self, "archive_x_peer_identity_snapshots_v197", "1")
             except Exception as exc:
                 self.log(f"Channel identity/preview repair was deferred: {type(exc).__name__}: {exc}", "WARN")
 
@@ -2778,9 +2776,8 @@ class Database:
                     value = row["value"]
                 if value not in (None, ""):
                     config.set_secret(key, value)
-                    with self.lock:
-                        self.conn.execute("DELETE FROM settings WHERE key=?", (key,))
-                        self.conn.commit()
+                    from . import settings_writes
+                    settings_writes.remove(self, key)
                     return value
             return default
 
@@ -2803,19 +2800,14 @@ class Database:
             return row["value"]
 
     def set_setting(self, key: str, value: Any):
+        # The row is written by the table's owner, Rust, while the front door runs (core/settings_writes.py); a secret lives in the
+        # sealed secrets file, written here, and only its row's removal is handed over.
+        from . import settings_writes
         if config.is_secret_key(key):
             config.set_secret(key, value)
-            with self.lock:
-                self.conn.execute("DELETE FROM settings WHERE key=?", (key,))
-                self.conn.commit()
+            settings_writes.remove(self, key)
             return
-        with self.lock:
-            self.conn.execute(
-                "INSERT INTO settings(key,value) VALUES(?,?) "
-                "ON CONFLICT(key) DO UPDATE SET value=excluded.value",
-                (key, json.dumps(value)),
-            )
-            self.conn.commit()
+        settings_writes.put(self, key, json.dumps(value))
         if key in self._PERSISTENT_METADATA_KEYS and value:
             self._persist_metadata_key(key, value)
 

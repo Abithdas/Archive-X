@@ -19,6 +19,9 @@ pub fn run_from_args(args: &[String]) -> Option<i32> {
         return None;
     }
     let name = args.get(1).map(String::as_str).unwrap_or("");
+    if name == "serve" {
+        return Some(serve(std::io::stdin().lock(), &mut std::io::stdout().lock()));
+    }
     let mut input = String::new();
     if let Err(e) = std::io::stdin().read_to_string(&mut input) {
         return Some(answer(failure(&format!("cannot read the request: {e}"), "internal")));
@@ -32,6 +35,35 @@ pub fn run_from_args(args: &[String]) -> Option<i32> {
         Err(_) => failure("the Rust tool stopped unexpectedly", "internal"),
     };
     Some(answer(out))
+}
+
+/// `ax-server tool serve`: many requests over one process, for the writes Python hands over often (a setting, a play position), so each
+/// costs a line on a pipe instead of a process start. Each line in is `{"tool": <name>, "request": {...}}`; each line out is that tool's
+/// answer, in order. It ends when stdin closes (Python stopped or let it go). A line that cannot be read gets an `internal` answer, so
+/// the caller writes it itself, and the next line is served as usual.
+pub fn serve(input: impl std::io::BufRead, out: &mut impl Write) -> i32 {
+    for line in input.lines() {
+        let Ok(line) = line else { break };
+        if line.trim().is_empty() {
+            continue;
+        }
+        let v = match serde_json::from_str::<Value>(&line) {
+            Ok(v) => {
+                let name = v.get("tool").and_then(Value::as_str).unwrap_or("").to_string();
+                let request = v.get("request").cloned().unwrap_or(Value::Null);
+                if name == "serve" {
+                    failure("serve cannot be nested", "internal")
+                } else {
+                    std::panic::catch_unwind(|| run(&name, &request)).unwrap_or_else(|_| failure("the Rust tool stopped unexpectedly", "internal"))
+                }
+            }
+            Err(e) => failure(&format!("the request is not JSON: {e}"), "internal"),
+        };
+        if writeln!(out, "{v}").and_then(|_| out.flush()).is_err() {
+            break;
+        }
+    }
+    0
 }
 
 fn answer(v: Value) -> i32 {
@@ -52,6 +84,7 @@ pub fn run(name: &str, request: &Value) -> Value {
         "layout" => layout(request),
         "sessions" => sessions(request),
         "play" => play(request),
+        "settings" => settings_rows(request),
         "db-upgrade" => db_open(request, "db-upgrade", ax_db::upgrade::upgrade),
         "db-legacy-repairs" => db_open(request, "db-legacy-repairs", ax_db::upgrade::legacy_repairs),
         other => failure(&format!("unknown tool: {other}"), "internal"),
@@ -196,6 +229,24 @@ fn play(r: &Value) -> Value {
     }
     match change.apply_to(&db) {
         Ok(out) => json!({"ok": true, "result": out.to_json()}),
+        Err(e) => failure(&e.to_string(), "internal"),
+    }
+}
+
+/// `settings`: one write to the `settings` table, for Python's `Database.set_setting` and its other runtime writes of the table while the
+/// front door runs (Rust is the table's one writer). The request is `{"db": <path>, "op": "put" | "remove", ...}` with the fields of
+/// `ax_db::settings_rows::Change`; the result is the number of rows changed.
+fn settings_rows(r: &Value) -> Value {
+    let change: ax_db::settings_rows::Change = match serde_json::from_value(r.clone()) {
+        Ok(c) => c,
+        Err(e) => return failure(&format!("not a settings change: {e}"), "internal"),
+    };
+    let db = path(r, "db");
+    if db.as_os_str().is_empty() {
+        return failure("settings needs the database path", "internal");
+    }
+    match change.apply_to(&db) {
+        Ok(n) => json!({"ok": true, "result": n}),
         Err(e) => failure(&e.to_string(), "internal"),
     }
 }

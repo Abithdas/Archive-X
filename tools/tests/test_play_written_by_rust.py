@@ -71,7 +71,8 @@ def test_without_the_front_door_python_writes_as_before(tmp_path, monkeypatch):
 def test_when_the_tool_cannot_run_python_writes_and_says_so(tmp_path, monkeypatch):
     events = []
     import telegram_archive.core.diagnostics as diagnostics
-    monkeypatch.setattr(diagnostics, "record_event", lambda **kw: events.append(kw))
+    # only this table's hand-overs (the opening's own settings writes fall back too, with their own event)
+    monkeypatch.setattr(diagnostics, "record_event", lambda **kw: events.append(kw) if kw.get("event") == "play.rust_fallback" else None)
     broken = tmp_path / "not-a-tool"
     broken.write_text("")
     db, here = _db(tmp_path, monkeypatch, broken)

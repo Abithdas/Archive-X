@@ -101,3 +101,44 @@ fn play_writes_one_change_and_refuses_anything_else() {
         assert_eq!((v["ok"].clone(), v["kind"].clone()), (json!(false), json!("internal")), "{bad}: Python writes it then");
     }
 }
+
+#[test]
+fn serve_answers_each_line_in_order_and_survives_a_bad_one() {
+    let dir = tempfile::tempdir().unwrap();
+    let db = dir.path().join("archive.db");
+    let c = ax_db::rusqlite::Connection::open(&db).unwrap();
+    ax_db::schema::create_fresh(&c).unwrap();
+    c.execute_batch("INSERT INTO studios(id,name) VALUES(2,'S');").unwrap();
+    let fav = json!({"tool": "play", "request": {"db": db, "op": "favorite", "entity_type": "studio", "table": "studios", "entity_id": 2, "now": "t"}});
+    let input = format!("{fav}\nnot json\n\n{}\n{fav}\n", json!({"tool": "serve", "request": {}}));
+    let mut out = Vec::new();
+    assert_eq!(ax_server::tool::serve(input.as_bytes(), &mut out), 0);
+    let answers: Vec<serde_json::Value> = String::from_utf8(out).unwrap().lines().map(|l| serde_json::from_str(l).unwrap()).collect();
+    assert_eq!(answers.len(), 4, "{answers:?}");
+    assert_eq!(answers[0], json!({"ok": true, "result": {"found": true, "favorite": true}}));
+    assert_eq!(answers[1]["kind"], "internal");
+    assert_eq!(answers[2]["kind"], "internal");
+    assert_eq!(answers[3], json!({"ok": true, "result": {"found": true, "favorite": false}}));
+}
+
+#[test]
+fn settings_writes_one_row_change_and_refuses_anything_else() {
+    let dir = tempfile::tempdir().unwrap();
+    let db = dir.path().join("archive.db");
+    let c = ax_db::rusqlite::Connection::open(&db).unwrap();
+    ax_db::schema::create_fresh(&c).unwrap();
+    let path = db.to_str().unwrap();
+    assert_eq!(run("settings", &json!({"db": path, "op": "put", "key": "theme", "text": "\"dark\""})), json!({"ok": true, "result": 1}));
+    let stored: String = c.query_row("SELECT value FROM settings WHERE key='theme'", [], |r| r.get(0)).unwrap();
+    assert_eq!(stored, "\"dark\"", "the text is stored as given");
+    assert_eq!(run("settings", &json!({"db": path, "op": "remove", "keys": ["theme", "gone"]})), json!({"ok": true, "result": 1}));
+    for bad in [
+        json!({"db": path, "op": "put", "key": "k"}),
+        json!({"db": path, "op": "put", "key": "k", "text": 3}),
+        json!({"db": path, "op": "clear"}),
+        json!({"op": "remove", "keys": []}),
+    ] {
+        let v = run("settings", &bad);
+        assert_eq!((v["ok"].clone(), v["kind"].clone()), (json!(false), json!("internal")), "{bad}: Python writes it then");
+    }
+}

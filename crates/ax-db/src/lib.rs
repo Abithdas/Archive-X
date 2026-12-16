@@ -11,6 +11,7 @@ pub mod play;
 pub mod schema;
 pub mod sessions;
 pub mod settings;
+pub mod settings_rows;
 pub mod upgrade;
 
 use std::path::{Path, PathBuf};
