@@ -113,7 +113,7 @@ fn has_negative_zero(line: &str) -> bool {
 }
 
 /// `json.loads(line)`: `Ok(None)` when Python raises.
-fn loads(line: &str) -> Result<Option<Value>, Unsure> {
+pub(crate) fn loads(line: &str) -> Result<Option<Value>, Unsure> {
     if has_long_number(line) || has_negative_zero(line) {
         return Err(Unsure);
     }

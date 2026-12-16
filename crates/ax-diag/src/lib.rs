@@ -2,6 +2,7 @@
 //!
 //! Each module is a port of one Python module, pinned by cases recorded from the Python code under `tools/parity/`.
 
+pub mod areas;
 pub mod diagnostics;
 pub mod issue_digest;
 pub mod log_bundle;
