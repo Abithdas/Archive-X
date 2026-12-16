@@ -15,6 +15,7 @@
 
 mod catalogue;
 mod channels;
+mod delivery;
 mod frames;
 mod identity;
 pub mod py;
@@ -35,6 +36,8 @@ pub struct Context {
     pub stores: Stores,
     /// `config.PLAYER_CACHE_DIR`: the preview frames of the channel-id repair live under it.
     pub player_cache_dir: PathBuf,
+    /// `config.THUMBNAIL_DIR`: the repairs of older data write a delivered video's snapshot there.
+    pub thumbnail_dir: PathBuf,
 }
 
 #[derive(Debug)]
@@ -144,9 +147,20 @@ pub fn upgrade(conn: &Connection, ctx: &Context) -> R<()> {
     }
     let _: String = conn.query_row("PRAGMA journal_mode=WAL", [], |r| r.get(0))?;
     conn.execute_batch("PRAGMA synchronous=NORMAL")?;
+    in_transaction(conn, |files| steps(conn, ctx, files))
+}
+
+/// Run `Database.run_legacy_repairs` on `conn`'s database, which Python's `Database()` (or [`upgrade`]) opened: the repairs of delivery
+/// history older versions wrote ([`delivery`]). On an error the database, the player cache and the thumbnails are left as they were.
+pub fn legacy_repairs(conn: &Connection, ctx: &Context) -> R<()> {
+    in_transaction(conn, |files| delivery::run(conn, ctx, files))
+}
+
+/// `work` in one transaction, with its file moves undone when it fails and what it deleted removed once it has committed.
+fn in_transaction(conn: &Connection, work: impl FnOnce(&mut frames::Files) -> R<()>) -> R<()> {
     conn.execute_batch("BEGIN IMMEDIATE")?;
     let mut files = frames::Files::default();
-    match steps(conn, ctx, &mut files).and_then(|()| Ok(conn.execute_batch("COMMIT")?)) {
+    match work(&mut files).and_then(|()| Ok(conn.execute_batch("COMMIT")?)) {
         Ok(()) => {
             files.finish();
             Ok(())
@@ -155,7 +169,7 @@ pub fn upgrade(conn: &Connection, ctx: &Context) -> R<()> {
             let _ = conn.execute_batch("ROLLBACK");
             match files.undo() {
                 Ok(()) => Err(e),
-                Err(undo) => Err(UpgradeError::Data(format!("{e}; and a preview folder could not be put back: {undo}"))),
+                Err(undo) => Err(UpgradeError::Data(format!("{e}; and a file could not be put back: {undo}"))),
             }
         }
     }

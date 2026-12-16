@@ -139,7 +139,12 @@ fn shrink(picture: &image::RgbImage, out_w: usize, out_h: usize) -> Vec<u8> {
 
 enum Step {
     Created(PathBuf),
-    Moved { from: PathBuf, to: PathBuf },
+    /// A file or a folder tree written here, deleted again on undo.
+    Written(PathBuf),
+    Moved {
+        from: PathBuf,
+        to: PathBuf,
+    },
 }
 
 /// The moves made so far, to undo them if the upgrade fails, and the folders to delete once it has committed.
@@ -182,11 +187,35 @@ impl Files {
         if !is_dir {
             return Ok(());
         }
+        self.set_aside(path)
+    }
+
+    /// Set aside whatever is at `path` (file or folder), to delete after the commit.
+    fn set_aside(&mut self, path: &Path) -> io::Result<()> {
         let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
         let aside = path.with_file_name(format!("{name}.ax-upgrade-removed-{}-{}", std::process::id(), self.set_aside.len()));
         self.rename(path, &aside)?;
         self.set_aside.push(aside);
         Ok(())
+    }
+
+    /// `thumbnail_cache._write_bytes_atomic(path, data)` (its folder made first): a file already there is set aside, not overwritten.
+    pub fn write_file(&mut self, path: &Path, data: &[u8]) -> io::Result<()> {
+        if let Some(parent) = path.parent() {
+            self.make_dirs(parent)?;
+        }
+        if std::fs::symlink_metadata(path).is_ok() {
+            self.set_aside(path)?;
+        }
+        self.steps.push(Step::Written(path.to_path_buf()));
+        std::fs::write(path, data)
+    }
+
+    /// `shutil.copytree(source, target)`: `target` must not exist; links are followed, as copytree does by default.
+    pub fn copy_tree(&mut self, source: &Path, target: &Path) -> io::Result<()> {
+        std::fs::create_dir(target)?;
+        self.steps.push(Step::Written(target.to_path_buf()));
+        copy_into(source, target)
     }
 
     /// The upgrade failed: put every folder and file back where it was.
@@ -196,6 +225,8 @@ impl Files {
             let result = match step {
                 Step::Moved { from, to } => std::fs::rename(&to, &from),
                 Step::Created(p) => std::fs::remove_dir(&p),
+                Step::Written(p) if p.is_dir() => std::fs::remove_dir_all(&p),
+                Step::Written(p) => std::fs::remove_file(&p),
             };
             if let Err(e) = result {
                 first_error.get_or_insert(e);
@@ -207,9 +238,23 @@ impl Files {
     /// The upgrade committed: delete what was set aside (errors ignored, as rmtree's are).
     pub fn finish(self) {
         for p in self.set_aside {
-            let _ = std::fs::remove_dir_all(p);
+            let _ = if p.is_dir() { std::fs::remove_dir_all(p) } else { std::fs::remove_file(p) };
         }
     }
+}
+
+fn copy_into(source: &Path, target: &Path) -> io::Result<()> {
+    for entry in std::fs::read_dir(source)? {
+        let entry = entry?;
+        let to = target.join(entry.file_name());
+        if entry.path().is_dir() {
+            std::fs::create_dir(&to)?;
+            copy_into(&entry.path(), &to)?;
+        } else {
+            std::fs::copy(entry.path(), &to)?;
+        }
+    }
+    Ok(())
 }
 
 #[cfg(test)]

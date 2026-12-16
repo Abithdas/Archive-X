@@ -51,7 +51,8 @@ pub fn run(name: &str, request: &Value) -> Value {
         "backup" => backup(request),
         "layout" => layout(request),
         "sessions" => sessions(request),
-        "db-upgrade" => db_upgrade(request),
+        "db-upgrade" => db_open(request, "db-upgrade", ax_db::upgrade::upgrade),
+        "db-legacy-repairs" => db_open(request, "db-legacy-repairs", ax_db::upgrade::legacy_repairs),
         other => failure(&format!("unknown tool: {other}"), "internal"),
     }
 }
@@ -123,14 +124,16 @@ fn backup(r: &Value) -> Value {
     }
 }
 
-/// `db-upgrade`: open an existing database the way Python's `Database()` does (`ax_db::upgrade`). The request is
-/// `{"db": <path>, "key_dir", "encrypted_user_files", "secrets_path", "metadata_keys_path", "player_cache_dir"}` (the paths of
-/// `config`). Kinds: `vault` when the secrets file could not be used, `internal` otherwise; the database and the player cache are then as
-/// they were, and the caller lets Python open it.
-fn db_upgrade(r: &Value) -> Value {
+/// `db-upgrade`: open an existing database the way Python's `Database()` does (`ax_db::upgrade::upgrade`).
+/// `db-legacy-repairs`: then run `Database.run_legacy_repairs` on it (`ax_db::upgrade::legacy_repairs`).
+///
+/// The request is `{"db": <path>, "key_dir", "encrypted_user_files", "secrets_path", "metadata_keys_path", "player_cache_dir",
+/// "thumbnail_dir"}` (the paths of `config`). Kinds: `vault` when the secrets file could not be used, `internal` otherwise; the database,
+/// the player cache and the thumbnails are then as they were, and the caller lets Python do it.
+fn db_open(r: &Value, name: &str, work: fn(&ax_db::rusqlite::Connection, &ax_db::upgrade::Context) -> Result<(), ax_db::upgrade::UpgradeError>) -> Value {
     let db = path(r, "db");
     if db.as_os_str().is_empty() {
-        return failure("db-upgrade needs the database path", "internal");
+        return failure(&format!("{name} needs the database path"), "internal");
     }
     let vault = ax_core::vault::Vault {
         secret: ax_core::vault::secret_from_env(),
@@ -144,6 +147,7 @@ fn db_upgrade(r: &Value) -> Value {
     let ctx = ax_db::upgrade::Context {
         stores: ax_db::settings::Stores { secrets: ax_config::secrets::SecretsStore::new(vault, path(r, "secrets_path")), provider_keys: path(r, "metadata_keys_path") },
         player_cache_dir: path(r, "player_cache_dir"),
+        thumbnail_dir: path(r, "thumbnail_dir"),
     };
     let conn = match ax_db::rusqlite::Connection::open(&db) {
         Ok(c) => c,
@@ -152,7 +156,7 @@ fn db_upgrade(r: &Value) -> Value {
     if let Err(e) = conn.busy_timeout(ax_db::BUSY_TIMEOUT) {
         return failure(&e.to_string(), "internal");
     }
-    match ax_db::upgrade::upgrade(&conn, &ctx) {
+    match work(&conn, &ctx) {
         Ok(()) => json!({"ok": true, "result": null}),
         Err(ax_db::upgrade::UpgradeError::Settings(ax_db::settings::SettingsError::Vault(e))) => failure(&e.0, "vault"),
         Err(e) => failure(&e.to_string(), "internal"),

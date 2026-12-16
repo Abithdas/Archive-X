@@ -203,7 +203,7 @@ const READINESS_MEDIA: [&str; 21] = [
 ];
 
 /// `telegram_registry._json`: compact JSON, or the default when a value cannot be written.
-fn compact_json(pairs: Option<Json>) -> String {
+pub(super) fn compact_json(pairs: Option<Json>) -> String {
     match pairs {
         Some(v) => ax_core::pyjson::dumps_compact(&v, false),
         None => "{}".into(),

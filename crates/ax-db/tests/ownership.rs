@@ -177,10 +177,12 @@ fn the_opening_steps_are_run_only_by_the_upgrade_tool() {
     for krate in fs::read_dir(root.join("crates")).unwrap().flatten() {
         rust_files(&krate.path().join("src"), &mut files);
     }
-    let callers: Vec<String> = files
-        .iter()
-        .filter(|f| fs::read_to_string(f).unwrap().contains("ax_db::upgrade::upgrade("))
-        .map(|f| f.strip_prefix(&root).unwrap().to_string_lossy().replace('\\', "/"))
-        .collect();
-    assert_eq!(callers, ["crates/ax-server/src/tool.rs"], "only `ax-server tool db-upgrade` may run the opening steps");
+    for entry in ["ax_db::upgrade::upgrade", "ax_db::upgrade::legacy_repairs"] {
+        let callers: Vec<String> = files
+            .iter()
+            .filter(|f| fs::read_to_string(f).unwrap().contains(entry))
+            .map(|f| f.strip_prefix(&root).unwrap().to_string_lossy().replace('\\', "/"))
+            .collect();
+        assert_eq!(callers, ["crates/ax-server/src/tool.rs"], "only `ax-server tool db-upgrade` / `db-legacy-repairs` may call {entry}");
+    }
 }

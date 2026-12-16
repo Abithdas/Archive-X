@@ -74,7 +74,7 @@ fn int_or_zero_caught(v: &Value) -> R<i64> {
 // -------------------------------------------------------------------------------------------------------------------------------------
 
 /// `_copy_relationships(db, source, target, now)`.
-fn copy_relationships(conn: &Connection, source: i64, target: i64) -> R<()> {
+pub(super) fn copy_relationships(conn: &Connection, source: i64, target: i64) -> R<()> {
     if source == 0 || source == target {
         return Ok(());
     }
@@ -138,11 +138,20 @@ fn snapshot_state(conn: &Connection, canonical: &str, message_id: i64, q: Qualit
     Ok(())
 }
 
-/// `repair_legacy_channel_peer_ids(db)`, which runs at every opening.
-pub fn repair_peer_ids(conn: &Connection, player_cache: &Path, files: &mut Files) -> R<()> {
+/// What `repair_legacy_channel_peer_ids` returns: the channels mapped, the videos moved and the duplicates marked deleted.
+#[derive(Debug, Default, Clone, Copy)]
+pub struct PeerCounts {
+    pub channels: i64,
+    pub media_rows: i64,
+    pub duplicates: i64,
+}
+
+/// `repair_legacy_channel_peer_ids(db)`, which runs at every opening (and again in the repairs of older data).
+pub fn repair_peer_ids(conn: &Connection, player_cache: &Path, files: &mut Files) -> R<PeerCounts> {
+    let mut counts = PeerCounts::default();
     // ensure_resource_tables(db) ran already on this connection: a second call only adds state rows for new videos, of which there are none
     if !has_table(conn, "channels")? {
-        return Ok(());
+        return Ok(counts);
     }
     let mut mapping: Vec<(String, String)> = Vec::new();
     for row in rows(conn, "SELECT telegram_id FROM channels WHERE COALESCE(telegram_id,'')<>''", [])? {
@@ -161,6 +170,7 @@ pub fn repair_peer_ids(conn: &Connection, player_cache: &Path, files: &mut Files
             None => mapping.push((raw, canonical)),
         }
     }
+    counts.channels = mapping.len() as i64;
     for (raw, canonical) in &mapping {
         for row in rows(conn, "SELECT id,source_message_id FROM media WHERE source_channel=? ORDER BY id", [raw])? {
             let message_id = py::int_or_zero(row.get("source_message_id"))?;
@@ -175,10 +185,12 @@ pub fn repair_peer_ids(conn: &Connection, player_cache: &Path, files: &mut Files
             match target {
                 None => {
                     conn.execute("UPDATE media SET source_channel=?,updated_at=? WHERE id=? AND source_channel=?", params![canonical, now(), media_id, raw])?;
+                    counts.media_rows += 1;
                 }
                 Some(target_id) => {
                     copy_relationships(conn, media_id, target_id)?;
                     conn.execute("UPDATE media SET status='SOURCE_DELETED',updated_at=? WHERE id=?", params![now(), media_id])?;
+                    counts.duplicates += 1;
                 }
             }
             move_cache_keys(conn, raw, canonical, message_id)?;
@@ -326,7 +338,7 @@ pub fn repair_peer_ids(conn: &Connection, player_cache: &Path, files: &mut Files
             }
         }
     }
-    Ok(())
+    Ok(counts)
 }
 
 // -------------------------------------------------------------------------------------------------------------------------------------

@@ -19,7 +19,13 @@ use std::collections::BTreeSet;
 use std::fs;
 
 /// SQL (a distinctive part of it) whose whole-table step is fine, and why.
-const ALLOWED: [(&str, &str); 17] = [
+const ALLOWED: [(&str, &str); 18] = [
+    (
+        "SELECT * FROM media WHERE (oshash=? OR identity_key=?) AND COALESCE(status,'')<>'SOURCE_DELETED' ORDER BY CASE WHEN source_channel='content_automation'",
+        "the source of a delivery found by its hash (Python's own, delivery_ledger._find_source_media): only for a delivery whose source \
+         is not found by id or message, and only in the two reconciles of the repairs of older data, each behind its done marker \
+         (archive_x_delivery_reconcile_v168, archive_x_peer_identity_snapshots_v197), so once per library",
+    ),
     (
         "AND NOT EXISTS (SELECT 1 FROM main.video_studios vs WHERE vs.video_id=m.id) LIMIT 1",
         "the missing-studio-links probe before each studio list (Python's own, routes_entity_pages): it stops at the first video with work; \
@@ -107,10 +113,21 @@ const ALLOWED: [(&str, &str); 17] = [
 ];
 
 /// Literals that mention a hot table but are not a query on their own (a fragment joined to others at run time), and what they are.
-const NOT_QUERIES: [(&str, &str); 1] = [(
-    "WITH media_field_status AS (",
-    "Python's SCENE_MATCH_FIELD_STATUS_CTE, put in front of the scene match review's queries (native_scene_review.rs); planned as part of each",
-)];
+const NOT_QUERIES: [(&str, &str); 3] = [
+    (
+        "WITH media_field_status AS (",
+        "Python's SCENE_MATCH_FIELD_STATUS_CTE, put in front of the scene match review's queries (native_scene_review.rs); planned as part of each",
+    ),
+    (
+        "LEFT JOIN media sm ON sm.id=",
+        "the join the repairs of older data add to their read of the Content Automation ledger when its items have a media id \
+         (delivery_ledger.reconcile_verified_deliveries, upgrade/delivery.rs): one primary-key lookup per post",
+    ),
+    (
+        "INSERT OR IGNORE INTO media({}) VALUES({})",
+        "the insert of a delivered video with the columns its source row has (record_verified_delivery, upgrade/delivery.rs): one row",
+    ),
+];
 
 /// The `const NAME: &str = "...";` of a source file, by name.
 fn str_consts(source: &str) -> std::collections::HashMap<String, String> {
