@@ -84,6 +84,11 @@ CASES = [
         ev(1000.0, level="INFO", event="g", job_id="j", context="text", details=[]),
         snap(1001.0),
     ]},
+    {"name": "a kept error whose context cannot be read stops the snapshot", "ops": [
+        ev(1000.0, level="ERROR", event="h", job_id="j", context="text", error={"fingerprint": "late3"}),   # kept, then raises
+        ev(1000.5, level="INFO", event="i", message="fine"),
+        snap(1001.0),
+    ]},
     {"name": "incidents in time order", "ops": [
         ev(1000.0, ts="2026-01-01T00:00:05", level="ERROR", event="b", message="second", error={"fingerprint": "F2"}),
         ev(1000.1, ts="2026-01-01T00:00:01", level="WARN", event="a", message="first"),

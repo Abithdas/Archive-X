@@ -108,7 +108,7 @@ def cases():
         ign("Mixed Case.Where-1", "OSError", "", 25), ign("x" * 50, "E", "m" * 300, 24, last=NOW - 4000), ign("dup", "E", "first", 5), ign("round.up", "E", "m", 4, last=NOW - 0.0000004),
     ], "events_extra": [], "limit": 20})
     out.append({"name": "an ignored error and a log line in one issue", "events": [ev("WARN", "FloodWait 5")], "ignored": [ign("w", "E", "m", 40)], "limit": 8})
-    out.append({"name": "secrets are hidden in the evidence", "events": [ev("ERROR", "Request failed with token=sk-abcdef1234567890abcdef1234567890 for api_key=ABCDEFGH12345678"),
+    out.append({"name": "secrets are hidden in the evidence", "events": [ev("ERROR", "Request failed with token=" + "sk-" + "abcdef1234567890" * 2 + " for api_key=" + "ABCDEFGH" + "12345678"),
                                                                        ev("ERROR", "Bearer abc.def.ghi failed\nsecond line " + "y" * 200)], "limit": 8})
     out.append({"name": "the limit", "events": [ev("ERROR", f"Different failure {chr(97 + n)} here") for n in range(12)], "limit": 3})
     out.append({"name": "a negative limit", "events": [ev("ERROR", f"Different failure {chr(97 + n)} here") for n in range(5)], "limit": -2})

@@ -213,8 +213,10 @@ fn upper_str(v: Option<&Value>) -> String {
     str_or(v, "").to_uppercase()
 }
 
-/// `_incident_analysis`: incidents grouped by fingerprint (or event), from the events at hand.
-fn incident_analysis(events: &[Map<String, Value>], window: f64) -> Value {
+/// `_incident_analysis`: incidents grouped by fingerprint (or event), from the events at hand. Raises `AttributeError` where Python
+/// does: an error-class event whose `error` is set but not a dict, or an incident's first event with no `launch_id` and a context that
+/// is set but not a dict (the ledger can hold one: `ingest` keeps the event before its context is read).
+pub fn incident_analysis(events: &[Map<String, Value>], window: f64) -> R<Value> {
     let mut errors: Vec<&Map<String, Value>> = events
         .iter()
         .filter(|e| {
@@ -222,18 +224,20 @@ fn incident_analysis(events: &[Map<String, Value>], window: f64) -> Value {
         })
         .collect();
     errors.sort_by_key(|e| str_or(e.get("ts"), ""));
-    // ingest refuses an event whose error is not a dict, so reading the fingerprint cannot fail here
-    let key_of = |e: &Map<String, Value>| str_or(or(get_or_empty(e.get("error"), "fingerprint").ok().flatten(), e.get("event")), "unknown");
+    // every error-class event's key is read (the first loop and the grouping), so one that cannot be read raises
+    let keys: Vec<String> = errors.iter().map(|e| Ok(str_or(or(get_or_empty(e.get("error"), "fingerprint")?, e.get("event")), "unknown"))).collect::<R<_>>()?;
     let mut incidents = Vec::new();
     let mut seen = std::collections::HashSet::new();
-    for e in &errors {
-        let key = key_of(e);
+    for key in &keys {
         if !seen.insert(key.clone()) {
             continue;
         }
-        let group: Vec<&&Map<String, Value>> = errors.iter().filter(|x| key_of(x) == key).collect();
+        let group: Vec<&Map<String, Value>> = errors.iter().zip(&keys).filter(|(_, k)| *k == key).map(|(e, _)| *e).collect();
         let (first, last) = (group[0], group[group.len() - 1]);
-        let launch = or(first.get("launch_id"), get_or_empty(first.get("context"), "launch_id").ok().flatten());
+        let launch = match first.get("launch_id") {
+            Some(v) if truthy(v) => Some(v),
+            _ => get_or_empty(first.get("context"), "launch_id")?,
+        };
         let mut row = Map::new();
         row.insert("fingerprint".into(), json!(key));
         row.insert("event".into(), value_of(first.get("event")));
@@ -260,7 +264,7 @@ fn incident_analysis(events: &[Map<String, Value>], window: f64) -> Value {
     out.insert("incident_window_seconds".into(), json!(window));
     out.insert("incidents".into(), Value::Array(incidents));
     out.insert("active_incident_count".into(), json!(count));
-    Value::Object(out)
+    Ok(Value::Object(out))
 }
 
 impl Ledger {
@@ -436,7 +440,8 @@ impl Ledger {
     }
 
     /// `snapshot` (schema 1): the recent events and errors, the counters, the health, the incidents and the HTTP window.
-    pub fn snapshot(&self, recent_limit: i64, errors_limit: i64, now: f64) -> Value {
+    /// `snapshot`: raises where `_incident_analysis` does.
+    pub fn snapshot(&self, recent_limit: i64, errors_limit: i64, now: f64) -> R<Value> {
         let recent: Vec<Value> = tail(&self.recent, recent_limit, self.config.max_recent).into_iter().map(Value::Object).collect();
         let all: Vec<Map<String, Value>> = self.recent.iter().cloned().collect();
         let mut out = Map::new();
@@ -450,9 +455,9 @@ impl Ledger {
         out.insert("error_fingerprints".into(), Value::Object(self.error_fingerprints.most_common(50)));
         out.insert("duplicate_events".into(), json!(self.duplicates.total()));
         out.insert("diagnostic_health".into(), self.diagnostic_health());
-        out.insert("incident_analysis".into(), incident_analysis(&all, self.config.incident_window));
+        out.insert("incident_analysis".into(), incident_analysis(&all, self.config.incident_window)?);
         out.insert("http".into(), self.http_metrics_snapshot(now));
-        Value::Object(out)
+        Ok(Value::Object(out))
     }
 
     /// `recent`: the last `limit` events (at least one, at most the ledger's size).

@@ -45,7 +45,10 @@ fn the_ledger_answers_like_python() {
                     ledger.record_http_request(op["method"].as_str().unwrap(), op["path"].as_str().unwrap(), op["status"].as_i64().unwrap(), ms);
                     Value::Null
                 }
-                "snapshot" => ledger.snapshot(op["recent_limit"].as_i64().unwrap(), op["errors_limit"].as_i64().unwrap(), now),
+                "snapshot" => match ledger.snapshot(op["recent_limit"].as_i64().unwrap(), op["errors_limit"].as_i64().unwrap(), now) {
+                    Ok(v) => v,
+                    Err(e) => json!({"raises": e.type_name()}),
+                },
                 "recent" => Value::Array(ledger.recent(op["limit"].as_i64().unwrap())),
                 "health" => ledger.diagnostic_health(),
                 "http_snapshot" => ledger.http_metrics_snapshot(now),

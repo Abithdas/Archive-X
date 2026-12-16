@@ -16,9 +16,7 @@ use serde_json::{json, Map, Value};
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
-/// The digest cannot be made here the way Python makes it (an input this port does not read the same way): ask Python.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Unsure;
+pub use crate::py::Unsure;
 
 pub type R<T> = Result<T, Unsure>;
 

@@ -10,6 +10,10 @@ pub struct PyError(pub &'static str);
 
 pub type R<T> = Result<T, PyError>;
 
+/// The answer cannot be made here the way Python makes it (an input this port does not read the same way): ask Python.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Unsure;
+
 /// `bool(value)`.
 pub fn truthy(v: &Value) -> bool {
     match v {

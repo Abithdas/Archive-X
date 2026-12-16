@@ -100,6 +100,17 @@
   },
   {
    "answers": [
+    "{\"raises\": \"AttributeError\"}",
+    "{\"level\": \"INFO\", \"event\": \"i\", \"message\": \"fine\", \"context\": {\"request_id\": \"req-1\", \"trace_id\": \"-\", \"span_id\": \"-\", \"operation_id\": \"-\", \"job_id\": \"-\", \"component\": \"http\", \"launch_id\": \"launch-7\"}, \"caller\": {\"file\": \"routes.py\", \"line\": 42, \"function\": \"status\"}, \"mono_age_ms\": 500.0, \"schema_version\": 2, \"severity\": \"INFO\", \"outcome\": \"INFO\", \"event_key\": \"event:i|INFO|fine|-\", \"deduplicated\": false, \"repeat_count\": 1, \"_persist\": true}",
+    "{\"raises\": \"AttributeError\"}"
+   ],
+   "max_errors": 100,
+   "max_recent": 600,
+   "name": "a kept error whose context cannot be read stops the snapshot",
+   "ops": "[{\"op\": \"ingest\", \"at\": 1000.0, \"item\": {\"level\": \"ERROR\", \"event\": \"h\", \"job_id\": \"j\", \"context\": \"text\", \"error\": {\"fingerprint\": \"late3\"}}}, {\"op\": \"ingest\", \"at\": 1000.5, \"item\": {\"level\": \"INFO\", \"event\": \"i\", \"message\": \"fine\"}}, {\"op\": \"snapshot\", \"at\": 1001.0, \"recent_limit\": 80, \"errors_limit\": 40}]"
+  },
+  {
+   "answers": [
     "{\"ts\": \"2026-01-01T00:00:05\", \"level\": \"ERROR\", \"event\": \"b\", \"message\": \"second\", \"error\": {\"fingerprint\": \"F2\"}, \"context\": {\"request_id\": \"req-1\", \"trace_id\": \"-\", \"span_id\": \"-\", \"operation_id\": \"-\", \"job_id\": \"-\", \"component\": \"http\", \"launch_id\": \"launch-7\"}, \"caller\": {\"file\": \"routes.py\", \"line\": 42, \"function\": \"status\"}, \"mono_age_ms\": 0.0, \"schema_version\": 2, \"severity\": \"ERROR\", \"outcome\": \"FAILURE\", \"event_key\": \"error:F2\", \"deduplicated\": false, \"repeat_count\": 1, \"_persist\": true}",
     "{\"ts\": \"2026-01-01T00:00:01\", \"level\": \"WARN\", \"event\": \"a\", \"message\": \"first\", \"context\": {\"request_id\": \"req-1\", \"trace_id\": \"-\", \"span_id\": \"-\", \"operation_id\": \"-\", \"job_id\": \"-\", \"component\": \"http\", \"launch_id\": \"launch-7\"}, \"caller\": {\"file\": \"routes.py\", \"line\": 42, \"function\": \"status\"}, \"mono_age_ms\": 100.0, \"schema_version\": 2, \"severity\": \"WARN\", \"outcome\": \"DEGRADED\", \"event_key\": \"event:a|WARN|first|-\", \"deduplicated\": false, \"repeat_count\": 1, \"_persist\": true}",
     "{\"ts\": null, \"level\": \"WARN\", \"event\": \"c\", \"message\": \"no time\", \"context\": {\"request_id\": \"req-1\", \"trace_id\": \"-\", \"span_id\": \"-\", \"operation_id\": \"-\", \"job_id\": \"-\", \"component\": \"http\", \"launch_id\": \"launch-7\"}, \"caller\": {\"file\": \"routes.py\", \"line\": 42, \"function\": \"status\"}, \"mono_age_ms\": 200.0, \"schema_version\": 2, \"severity\": \"WARN\", \"outcome\": \"DEGRADED\", \"event_key\": \"event:c|WARN|no time|-\", \"deduplicated\": false, \"repeat_count\": 1, \"_persist\": true}",
