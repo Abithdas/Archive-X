@@ -208,10 +208,15 @@ fn the_bundle_route_answers_as_python_answers() {
         match answer {
             BundleAnswer::Json(code, body) => {
                 assert_eq!(code, status, "{name}");
+                // the saved bundle's path, with the Downloads folder named as the generator names it (any separator)
+                let mut body = body;
+                if let Some(path) = body.get("path").and_then(Value::as_str) {
+                    let inside = Path::new(path).strip_prefix(&downloads).expect("saved into Downloads");
+                    let shown = format!("DOWNLOADS/{}", inside.to_string_lossy().replace('\\', "/"));
+                    body["path"] = json!(shown);
+                }
                 let body = ax_core::pyjson::dumps_with(&body, false, (",", ":"));
-                let downloads_text = dumps(&json!(downloads.to_string_lossy()), false);
-                let body = body.replace(&downloads_text[1..downloads_text.len() - 1], "DOWNLOADS").replace('\\', "/");
-                assert_eq!(body, c["body"].as_str().unwrap().replace('\\', "/"), "{name}");
+                assert_eq!(body, c["body"].as_str().unwrap(), "{name}");
                 assert_eq!(c["headers"]["content-type"], "application/json", "{name}");
                 temp_left = host.calls.first() == Some(&json!(["mkdtemp", "archive-x-logs-"])) && !host.removed.contains(&temp);
             }
