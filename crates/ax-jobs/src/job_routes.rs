@@ -998,7 +998,7 @@ fn py_round(x: f64, digits: usize) -> f64 {
 }
 
 /// Python's `float(value)`; `None` for what it raises on.
-fn py_float(v: &Value) -> Option<f64> {
+pub(crate) fn py_float(v: &Value) -> Option<f64> {
     match v {
         Value::Bool(b) => Some(f64::from(u8::from(*b))),
         Value::Number(n) => n.as_f64(),
@@ -1013,7 +1013,7 @@ fn loose_int(v: &Value) -> i64 {
 }
 
 /// `metadata_channel_pipeline.stage_view`: a channel scan counted in stages shows one bar by stages.
-fn stage_view(job_type: &str, detail: &Map<String, Value>) -> Result<Option<(i64, i64, f64)>, Reply> {
+pub(crate) fn stage_view(job_type: &str, detail: &Map<String, Value>) -> Result<Option<(i64, i64, f64)>, Reply> {
     let Some(Value::Object(snap)) = detail.get("progress").filter(|_| job_type == "METADATA_CHANNEL_PIPELINE") else { return Ok(None) };
     let total = loose_int(snap.get("stages_total").unwrap_or(&Value::Null));
     if total <= 0 {

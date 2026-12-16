@@ -614,6 +614,8 @@ def build_router(*, db, governor, telegram, jobs, sessions, login_limiter, token
                     title = getattr(msg, "file", None) and (getattr(msg.file, "name", None) or "") or getattr(msg, "message", None) or title
                 elif key:
                     title = f"Video {key[1]}"
+                if sfw:
+                    title = ""     # switching to SFW does not close an open video: its name, an adult one maybe, is not shown
                 qos = st.get("playback_qos") or {}
                 state = str(qos.get("state") or "PLAYING").upper()
                 if state == "IDLE": state = "PLAYING"

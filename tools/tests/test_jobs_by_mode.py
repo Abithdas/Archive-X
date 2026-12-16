@@ -103,3 +103,28 @@ def test_with_nothing_running_in_the_other_mode_the_count_is_zero(world):
     mode(c, "sfw")
     assert c.get("/api/status").json()["other_mode_jobs"] == {"count": 0, "running": 0}
     assert c.get("/api/telegram-transfer/lanes").json()["other_mode_jobs"] == {"count": 0, "running": 0}
+
+
+class _OpenVideo:
+    """The shared playback engine with an adult video still open, as it is right after a switch to SFW (the switch does not close it)."""
+    running, active_http_requests, bytes_served = True, 1, 4096
+    current_key = (NSFW, 77)
+
+    def __init__(self):
+        file = type("F", (), {"name": "Adult.Scene.mp4"})()
+        self.messages = {self.current_key: type("M", (), {"file": file, "message": "Adult caption"})()}
+
+    def status(self):
+        return {"queued": 0, "active": 1, "http_streams": 1, "speed": "4 MB/s", "playback_qos": {"state": "PLAYING"}}
+
+
+def test_an_adult_video_still_open_after_the_switch_to_sfw_is_listed_without_its_name(world):
+    db, c = world
+    c.app.state._player_state["engine"] = _OpenVideo()
+    mode(c, "sfw")
+    rows = [j for j in c.get("/api/status").json()["jobs"] if j["id"] == "playback"]
+    assert rows and rows[0]["item"] == "" and rows[0]["playback"]["title"] == ""        # it can still be stopped from the list
+    assert "Adult" not in json.dumps(c.get("/api/status").json())
+    mode(c, "nsfw")
+    rows = [j for j in c.get("/api/status").json()["jobs"] if j["id"] == "playback"]
+    assert rows[0]["item"] == "Adult.Scene.mp4" and rows[0]["playback"]["title"] == "Adult.Scene.mp4"

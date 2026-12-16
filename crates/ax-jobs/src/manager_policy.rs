@@ -328,6 +328,15 @@ pub fn execution_lane_capacity(lane: &str, drain: bool, pressure: Option<&str>) 
 
 /// `json.dumps(value)` with Python's defaults: `", "` and `": "` separators, non-ASCII escaped.
 pub fn py_json_dumps(v: &Value) -> String {
+    py_json_dumps_as(v, ", ", ": ", false)
+}
+
+/// `json.dumps(value, sort_keys=True, separators=(",", ":"))`, non-ASCII escaped.
+pub fn py_json_dumps_sorted_compact(v: &Value) -> String {
+    py_json_dumps_as(v, ",", ":", true)
+}
+
+fn py_json_dumps_as(v: &Value, item_sep: &str, key_sep: &str, sort: bool) -> String {
     fn string(s: &str, out: &mut String) {
         out.push('"');
         for ch in s.chars() {
@@ -350,7 +359,7 @@ pub fn py_json_dumps(v: &Value) -> String {
         }
         out.push('"');
     }
-    fn go(v: &Value, out: &mut String) {
+    fn go(v: &Value, out: &mut String, item_sep: &str, key_sep: &str, sort: bool) {
         match v {
             Value::Null => out.push_str("null"),
             Value::Bool(b) => out.push_str(if *b { "true" } else { "false" }),
@@ -360,28 +369,32 @@ pub fn py_json_dumps(v: &Value) -> String {
                 out.push('[');
                 for (i, x) in a.iter().enumerate() {
                     if i > 0 {
-                        out.push_str(", ");
+                        out.push_str(item_sep);
                     }
-                    go(x, out);
+                    go(x, out, item_sep, key_sep, sort);
                 }
                 out.push(']');
             }
             Value::Object(o) => {
                 out.push('{');
-                for (i, (k, x)) in o.iter().enumerate() {
+                let mut entries: Vec<(&String, &Value)> = o.iter().collect();
+                if sort {
+                    entries.sort_by(|a, b| a.0.cmp(b.0)); // UTF-8 byte order is code point order, as Python sorts
+                }
+                for (i, (k, x)) in entries.into_iter().enumerate() {
                     if i > 0 {
-                        out.push_str(", ");
+                        out.push_str(item_sep);
                     }
                     string(k, out);
-                    out.push_str(": ");
-                    go(x, out);
+                    out.push_str(key_sep);
+                    go(x, out, item_sep, key_sep, sort);
                 }
                 out.push('}');
             }
         }
     }
     let mut out = String::new();
-    go(v, &mut out);
+    go(v, &mut out, item_sep, key_sep, sort);
     out
 }
 
