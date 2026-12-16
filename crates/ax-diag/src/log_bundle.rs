@@ -424,3 +424,230 @@ pub fn build_to_file(folder: &Path, log_dir: &Path, extras: &[(String, Value)], 
     }
     result.map(|m| (path, m))
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// What goes into `extras` (`collect_extras`), and the download route.
+
+/// An exception Python raised: its type and message.
+pub type Raised = (String, String);
+
+/// The facts `system_text` writes, as the host reads them.
+#[derive(Debug, Clone)]
+pub struct SystemFacts {
+    /// `config.APP_VERSION` (`?` when there is none) and `config.APP_COMMIT` (empty when there is none).
+    pub app_version: String,
+    pub app_commit: String,
+    /// `datetime.now().astimezone().isoformat(timespec="seconds")`.
+    pub time: String,
+    /// `platform.platform()` and `platform.machine()`.
+    pub platform: String,
+    pub machine: String,
+    /// What follows `python      : `: the runtime's version and its program (`sys.version.split()[0]  sys.executable` in Python).
+    pub runtime: String,
+    /// `os.cpu_count()`.
+    pub cpu_cores: Option<u64>,
+    pub data_folder: String,
+    pub log_folder: String,
+    /// The data folder's disk, `(total, free)` bytes; none when it cannot be read.
+    pub disk: Option<(f64, f64)>,
+    /// The memory, `(available, total)` bytes; none when it cannot be read.
+    pub memory: Option<(f64, f64)>,
+    /// ffmpeg's path; none or empty when it was not found.
+    pub ffmpeg: Option<String>,
+    /// What `ffmpeg -version` wrote to its output, or the name of the exception that stopped it.
+    pub ffmpeg_version: Result<String, String>,
+}
+
+/// `system_text`: the system's facts, one per line.
+pub fn system_text(f: &SystemFacts) -> String {
+    let commit = if f.app_commit.is_empty() { String::new() } else { format!(" ({})", f.app_commit) };
+    let cores = f.cpu_cores.map_or("None".to_string(), |n| n.to_string());
+    let mut lines = vec![
+        format!("app version : {}{commit}", f.app_version),
+        format!("time        : {}", f.time),
+        format!("os          : {}  ({})", f.platform, f.machine),
+        format!("python      : {}", f.runtime),
+        format!("cpu cores   : {cores}"),
+        format!("data folder : {}", f.data_folder),
+        format!("log folder  : {}", f.log_folder),
+    ];
+    if let Some((total, free)) = f.disk {
+        lines.push(format!("disk (data) : {:.1} GB free of {:.1} GB", free / 1e9, total / 1e9));
+    }
+    if let Some((available, total)) = f.memory {
+        lines.push(format!("memory      : {:.1} GB free of {:.1} GB", available / 1e9, total / 1e9));
+    }
+    let ffmpeg = f.ffmpeg.as_deref().filter(|s| !s.is_empty());
+    lines.push(format!("ffmpeg      : {}", ffmpeg.unwrap_or("not found")));
+    if ffmpeg.is_some() {
+        lines.push(match &f.ffmpeg_version {
+            Ok(out) if out.is_empty() => "ffmpeg ver  : ?".to_string(),
+            Ok(out) => format!("ffmpeg ver  : {}", crate::py::splitlines(out).first().copied().unwrap_or_default()),
+            Err(kind) => format!("ffmpeg ver  : could not run ({kind})"),
+        });
+    }
+    lines.join("\n") + "\n"
+}
+
+/// What `collect_extras` reads. Each read that fails is a line in `diagnostics/collection-errors.txt` instead of its part.
+pub trait ExtrasHost {
+    /// The system's facts for `system/system.txt` ([`system_text`]).
+    fn system_facts(&mut self) -> Result<SystemFacts, Raised>;
+    /// The process's environment, for `system/environment.txt` ([`environment_text`]).
+    fn environ(&mut self) -> Vec<(String, String)>;
+    /// `swallowed.snapshot(200)`.
+    fn ignored_errors(&mut self) -> Result<Value, Raised>;
+    /// `datetime.now().astimezone().isoformat(timespec="seconds")`.
+    fn now_iso(&mut self) -> String;
+    /// `browser_diagnostics_snapshot()`.
+    fn browser_snapshot(&mut self) -> Result<Value, Raised>;
+    /// `recent_structured_events(limit)`.
+    fn recent_structured_events(&mut self, limit: i64) -> Result<Value, Raised>;
+    /// `RouteUsage(config.LOG_DIR / "route-usage.json").snapshot()`.
+    fn route_usage(&mut self) -> Result<Value, Raised>;
+    /// `db_maintenance.health_snapshot(db)`.
+    fn database_health(&mut self) -> Result<Value, Raised>;
+    /// The canonical report's text, when the bundle holds one (`None`: no report asked for).
+    fn report(&mut self) -> Option<Result<String, Raised>>;
+    /// The latest `limit` rows of the events table, newest first: `(level, message, created_at)`.
+    fn latest_events(&mut self, limit: i64) -> Result<Vec<(Value, Value, Value)>, Raised>;
+}
+
+/// `collect_extras`: the diagnostic parts of the bundle by their path inside the zip, in Python's order.
+pub fn collect_extras(host: &mut dyn ExtrasHost) -> Vec<(String, Value)> {
+    let mut extras: Vec<(String, Value)> = Vec::new();
+    let mut errors: Vec<String> = Vec::new();
+    let mut part = |name: &str, got: Result<Value, Raised>| match got {
+        Ok(v) => extras.push((name.to_string(), v)),
+        Err((kind, message)) => errors.push(format!("{name}: {kind}: {message}")),
+    };
+    part("system/system.txt", host.system_facts().map(|f| Value::String(system_text(&f))));
+    let environ = host.environ();
+    part("system/environment.txt", Ok(Value::String(environment_text(&environ))));
+    part("diagnostics/ignored-errors.json", host.ignored_errors());
+    let playback = (|| {
+        let captured_at = host.now_iso();
+        let browser = host.browser_snapshot()?;
+        let recent = host.recent_structured_events(300)?;
+        Ok(json!({"captured_at": captured_at, "browser": browser, "recent_events": recent}))
+    })();
+    part("diagnostics/playback-and-events.json", playback);
+    part("diagnostics/route-usage.json", host.route_usage());
+    part("diagnostics/database.json", host.database_health());
+    if let Some(report) = host.report() {
+        part("diagnostics/report.txt", report.map(Value::String));
+    }
+    let events = host.latest_events(5000).map(|rows| {
+        let lines: Vec<String> = rows
+            .iter()
+            .rev()
+            .map(|(level, message, created)| format!("[{}] [{}] {}", crate::py::py_str(created), crate::py::py_str(level), crate::py::py_str(message)))
+            .collect();
+        Value::String(lines.join("\n") + "\n")
+    });
+    part("activity/events.txt", events);
+    if !errors.is_empty() {
+        extras.push(("diagnostics/collection-errors.txt".into(), Value::String(errors.join("\n") + "\n")));
+    }
+    extras
+}
+
+/// The message of the report part when the report takes longer than the bundle waits for it (25 s).
+pub const REPORT_TIMEOUT: &str = "the diagnostic report took longer than 25 s and was left out";
+
+/// What the `logs.zip` route needs.
+pub trait BundleRoutes {
+    /// `content_mode.get_mode(db) == "sfw"`.
+    fn is_sfw(&mut self) -> bool;
+    /// `log_bundle.downloads_dir(config)`: the person's Downloads folder, else the app's exports folder (made when missing).
+    fn downloads_dir(&mut self) -> std::io::Result<PathBuf>;
+    /// `tempfile.mkdtemp(prefix="archive-x-logs-")`.
+    fn temp_dir(&mut self) -> std::io::Result<PathBuf>;
+    /// Flushes the event stream, collects the extras ([`collect_extras`]) and writes the bundle into `folder` ([`build_to_file`]),
+    /// within 90 s; `Err` is the exception (a `TimeoutError` with no message when it took longer).
+    fn build(&mut self, folder: &Path) -> Result<(PathBuf, Value), Raised>;
+    /// `shutil.rmtree(folder, ignore_errors=True)`.
+    fn remove_dir(&mut self, folder: &Path);
+    /// The bundle's size in bytes.
+    fn file_size(&mut self, path: &Path) -> std::io::Result<u64>;
+}
+
+/// The answer of `GET /api/diagnostics/logs.zip`.
+#[derive(Debug, Clone, PartialEq)]
+pub enum BundleAnswer {
+    /// A JSON answer: the status and the body's value (`{"detail": ...}` for an error).
+    Json(u16, Value),
+    /// A 500 the framework answers with `Internal Server Error`: what Python raised outside the route's own handling.
+    ServerError,
+    /// The bundle as a download (`application/zip`, `Cache-Control: no-store`, the file's name as the attachment's); `folder` is
+    /// removed once it is sent.
+    File { path: PathBuf, filename: String, folder: PathBuf },
+}
+
+/// The client addresses that are this PC.
+const THIS_PC: [&str; 3] = ["127.0.0.1", "::1", "localhost"];
+
+/// `GET /api/diagnostics/logs.zip?save=N`: the support bundle. Refused in SFW, as the logs are. `save` (not 0), from this PC only,
+/// saves it into the Downloads folder and answers with where it went.
+pub fn logs_zip(host: &mut dyn BundleRoutes, save: i64, client_host: &str) -> BundleAnswer {
+    if host.is_sfw() {
+        return BundleAnswer::Json(403, json!({"detail": "Logs can mention adult file and channel names. Switch to NSFW to export them."}));
+    }
+    let save = save != 0;
+    if save && !THIS_PC.contains(&client_host) {
+        return BundleAnswer::Json(403, json!({"detail": "Saving to a folder is only available on the PC that runs Archive X"}));
+    }
+    let Ok(folder) = (if save { host.downloads_dir() } else { host.temp_dir() }) else {
+        return BundleAnswer::ServerError;
+    };
+    let (path, manifest) = match host.build(&folder) {
+        Ok(made) => made,
+        Err((kind, message)) => {
+            if !save {
+                host.remove_dir(&folder);
+            }
+            return BundleAnswer::Json(500, json!({"detail": format!("Could not make the log bundle: {kind}: {message}")}));
+        }
+    };
+    let filename = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    if save {
+        let Ok(bytes) = host.file_size(&path) else {
+            return BundleAnswer::ServerError;
+        };
+        let count = |key: &str| manifest[key].as_array().map_or(0, Vec::len);
+        return BundleAnswer::Json(
+            200,
+            json!({"ok": true, "name": filename, "path": path.to_string_lossy(), "bytes": bytes, "files": count("files"), "skipped": count("skipped")}),
+        );
+    }
+    BundleAnswer::File { path, filename, folder }
+}
+
+/// How long the route waits for the whole bundle, and for the report inside it.
+pub const BUNDLE_WAIT_SECONDS: u64 = 90;
+pub const REPORT_WAIT_SECONDS: u64 = 25;
+
+/// The report part from what became of `collect_diagnostics(launch_id=None, requested_items=report::REPORT_ITEMS,
+/// max_chars=report::REPORT_MAX_CHARS)` within [`REPORT_WAIT_SECONDS`]: `str(out.get("text") or "")`, or the timeout's error
+/// (`None`: it took longer).
+pub fn bundle_report_text(collected: Option<&Value>) -> Result<String, Raised> {
+    match collected {
+        None => Err(("TimeoutError".into(), REPORT_TIMEOUT.into())),
+        Some(out) => Ok(out.get("text").filter(|t| crate::py::truthy(t)).map(crate::py::py_str).unwrap_or_default()),
+    }
+}
+
+/// The headers of the bundle's download, as Starlette's `FileResponse` writes them: the media type, the attachment's name (quoted
+/// as `filename*=utf-8''...` when it needs quoting) and `Cache-Control: no-store`.
+pub fn file_headers(filename: &str) -> Vec<(String, String)> {
+    let mut quoted = String::new();
+    for b in filename.bytes() {
+        if b.is_ascii_alphanumeric() || b"_.-~/".contains(&b) {
+            quoted.push(b as char);
+        } else {
+            quoted.push_str(&format!("%{b:02X}"));
+        }
+    }
+    let disposition = if quoted == filename { format!("attachment; filename=\"{filename}\"") } else { format!("attachment; filename*=utf-8''{quoted}") };
+    vec![("content-type".into(), "application/zip".into()), ("content-disposition".into(), disposition), ("cache-control".into(), "no-store".into())]
+}
