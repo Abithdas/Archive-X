@@ -281,6 +281,7 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
    - a single writer actor;
    - typed methods for each table group (settings, media, channels, photos, entities, tags, watch history, sessions);
    - each method is recorded from Python's `Database` and replayed, like the job methods (the method in the log).
+   - Batch 1 done (see the log): watch history and favourites (`ax_db::play`). `watch_history` and `entity_favorites` are Rust's; Python's routes hand their writes to `ax-server tool play` while the front door runs. The single writer is `ax_db::Writer` (one connection, one `BEGIN IMMEDIATE` transaction per write, in order), already used by the front door.
 2. ~~**Migrations:** the 42 `_migrate_*` / `ensure_*` steps, one test per step:~~ Done (see the log, two batches):
    - run each old database through Python and through Rust, then compare the schema and every row;
    - for a step no old database covers, "age" a fresh database by removing what that step adds.

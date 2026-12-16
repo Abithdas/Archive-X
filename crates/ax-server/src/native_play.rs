@@ -1,9 +1,10 @@
 //! Watch progress: `POST /api/play/progress` (the player saves where you are every few seconds) and `GET /api/play/history/{channel}/{message}`.
 //!
-//! This is the first table Rust writes (`watch_history`, docs/adr/0007): a port of `save_play_progress` in routes_experience.py. Anything
+//! The writes are `ax_db::play` (Rust owns `watch_history` and `entity_favorites`; Python's routes hand theirs to `ax-server tool play`). Anything
 //! the Python handler would treat in a special way (a body that is not an object, a number written as text, a missing field) is declined,
 //! so Python answers it exactly as before.
 
+use ax_db::play::{EntityTable, Outcome};
 use ax_db::rusqlite::{params, OptionalExtension};
 use hyper::{HeaderMap, Response, StatusCode};
 use serde_json::{json, Value};
@@ -62,43 +63,11 @@ impl Native {
     pub(crate) async fn play_progress(&self, body: &[u8], request: &HeaderMap) -> Option<Response<Body>> {
         let p = parse(body)?;
         let now = now_iso();
-        let stored = self
-            .writer
-            .write(move |c| {
-                let Some(media_id) = c
-                    .query_row("SELECT id FROM media WHERE source_channel=? AND source_message_id=?", params![p.channel, p.message], |r| r.get::<_, i64>(0))
-                    .optional()?
-                else {
-                    return Ok(None);
-                };
-                let existing: Option<(i64, f64)> = c
-                    .query_row("SELECT COALESCE(play_count,0), COALESCE(total_watch_seconds,0) FROM watch_history WHERE media_id=?", [media_id], |r| {
-                        Ok((r.get(0)?, r.get(1)?))
-                    })
-                    .optional()?;
-                let (mut play_count, mut total) = existing.unwrap_or((0, 0.0));
-                // A small delta is supplied every few seconds; large jumps are ignored so a seek does not inflate the watch time.
-                if p.delta <= 20.0 {
-                    total += p.delta;
-                }
-                let completed = i64::from(p.duration != 0.0 && p.position >= (p.duration - 10.0).max(0.0));
-                if existing.is_none() {
-                    play_count = 1;
-                } else if p.position < 5.0 && p.delta > 0.0 {
-                    play_count += 1;
-                }
-                c.execute(
-                    "INSERT INTO watch_history(media_id,position,duration,play_count,total_watch_seconds,last_played_at,completed,updated_at) VALUES(?,?,?,?,?,?,?,?) \
-                     ON CONFLICT(media_id) DO UPDATE SET position=excluded.position,duration=excluded.duration,play_count=excluded.play_count,\
-                     total_watch_seconds=excluded.total_watch_seconds,last_played_at=excluded.last_played_at,completed=excluded.completed,updated_at=excluded.updated_at",
-                    params![media_id, p.position, p.duration, play_count, total, now, completed, now],
-                )?;
-                Ok(Some(completed != 0))
-            })
-            .await;
+        let change = ax_db::play::Change::Progress { channel: p.channel, message: p.message, position: p.position, duration: p.duration, delta: p.delta, now };
+        let stored = self.writer.play(change).await;
         let payload = match stored {
-            Ok(Some(completed)) => json!({ "ok": true, "stored": true, "completed": completed }),
-            Ok(None) => json!({ "ok": false, "stored": false }),
+            Ok(Outcome::Stored { completed }) => json!({ "ok": true, "stored": true, "completed": completed }),
+            Ok(_) => json!({ "ok": false, "stored": false }),
             Err(e) => {
                 tracing::error!("play progress: {e}");
                 return Some(json_error(StatusCode::SERVICE_UNAVAILABLE, "The watch progress could not be saved"));
@@ -138,28 +107,14 @@ impl Native {
     /// `POST /api/entities/{performer|studio}/{id}/favorite`: flip the favourite mark (`save` of routes_experience.py).
     pub(crate) async fn entity_favorite_toggle(&self, kind: &'static str, id: i64, request: &HeaderMap) -> Option<Response<Body>> {
         let now = now_iso();
-        let table = if kind == "performer" { "performers" } else { "studios" };
-        let result = self
-            .writer
-            .write(move |c| {
-                let exists = c.query_row("SELECT 1 FROM entity_favorites WHERE entity_type=? AND entity_id=?", params![kind, id], |_| Ok(())).optional()?.is_some();
-                if exists {
-                    c.execute("DELETE FROM entity_favorites WHERE entity_type=? AND entity_id=?", params![kind, id])?;
-                    return Ok(Some(false));
-                }
-                if c.query_row(&format!("SELECT 1 FROM {table} WHERE id=?"), [id], |_| Ok(())).optional()?.is_none() {
-                    return Ok(None);
-                }
-                c.execute("INSERT INTO entity_favorites(entity_type,entity_id,created_at) VALUES(?,?,?)", params![kind, id, now])?;
-                Ok(Some(true))
-            })
-            .await;
+        let table = if kind == "performer" { EntityTable::Performers } else { EntityTable::Studios };
+        let result = self.writer.play(ax_db::play::Change::Favorite { entity_type: kind.to_string(), table, entity_id: id, now }).await;
         match result {
-            Ok(Some(favorite)) => Some(json_response(
+            Ok(Outcome::Favorite(favorite)) => Some(json_response(
                 request,
                 serde_json::to_vec(&json!({ "ok": true, "favorite": favorite, "entity_type": kind, "entity_id": id })).unwrap_or_default(),
             )),
-            Ok(None) => Some(json_error(StatusCode::NOT_FOUND, "Entity not found")),
+            Ok(_) => Some(json_error(StatusCode::NOT_FOUND, "Entity not found")),
             Err(e) => {
                 tracing::error!("favourite: {e}");
                 Some(json_error(StatusCode::SERVICE_UNAVAILABLE, "The favourite could not be saved"))

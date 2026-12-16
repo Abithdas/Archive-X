@@ -7,6 +7,7 @@ pub mod content_guard;
 pub mod job_reads;
 pub mod jobs;
 pub mod leases;
+pub mod play;
 pub mod schema;
 pub mod sessions;
 pub mod settings;

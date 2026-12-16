@@ -67,3 +67,30 @@ fn sessions_writes_one_change_and_refuses_anything_else() {
         assert_eq!((v["ok"].clone(), v["kind"].clone()), (json!(false), json!("internal")), "{bad}: Python writes it then");
     }
 }
+
+#[test]
+fn play_writes_one_change_and_refuses_anything_else() {
+    use ax_db::rusqlite::Connection;
+    let dir = tempfile::tempdir().unwrap();
+    let db = dir.path().join("archive.db");
+    let c = Connection::open(&db).unwrap();
+    ax_db::schema::create_fresh(&c).unwrap();
+    c.execute_batch("INSERT INTO media(id,source_channel,source_message_id) VALUES(7,'-1001',5); INSERT INTO studios(id,name) VALUES(2,'S');")
+        .unwrap();
+    let path = db.to_str().unwrap();
+    let progress = json!({"db": path, "op": "progress", "channel": "-1001", "message": 5, "position": 1.0, "duration": 9.0, "delta": 1.0, "now": "t"});
+    assert_eq!(run("play", &progress), json!({"ok": true, "result": {"stored": true, "completed": true}}));
+    let fav = json!({"db": path, "op": "favorite", "entity_type": "studio", "table": "studios", "entity_id": 2, "now": "t"});
+    assert_eq!(run("play", &fav), json!({"ok": true, "result": {"found": true, "favorite": true}}));
+    assert_eq!(run("play", &fav), json!({"ok": true, "result": {"found": true, "favorite": false}}));
+    for bad in [
+        json!({"db": path, "op": "drop"}),
+        json!({"db": path, "op": "favorite", "entity_type": "x", "table": "media", "entity_id": 1, "now": "t"}),
+        json!({"db": path, "op": "progress", "channel": "-1001"}),
+        json!({"op": "progress", "channel": "-1001", "message": 5, "position": 1.0, "duration": 9.0, "delta": 1.0, "now": "t"}),
+        json!({"db": dir.path().join("none/x.db").to_str().unwrap(), "op": "favorite", "entity_type": "studio", "table": "studios", "entity_id": 2, "now": "t"}),
+    ] {
+        let v = run("play", &bad);
+        assert_eq!((v["ok"].clone(), v["kind"].clone()), (json!(false), json!("internal")), "{bad}: Python writes it then");
+    }
+}

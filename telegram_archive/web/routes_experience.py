@@ -142,30 +142,12 @@ def register(router, *, db, require_auth, resources=None, playback_state=None, p
                 playing_delta = max(0.0, float(data.get('watch_delta') or 0))
             except Exception:
                 raise HTTPException(400, 'channel_id, message_id, position and duration are required')
-            with db.lock:
-                row = db.conn.execute('SELECT id FROM media WHERE source_channel=? AND source_message_id=?', (channel_id, message_id)).fetchone()
-                if not row:
-                    return {'ok': False, 'stored': False}
-                media_id = int(row['id'])
-                now = _iso_now()
-                existing = db.conn.execute('SELECT play_count,total_watch_seconds FROM watch_history WHERE media_id=?', (media_id,)).fetchone()
-                play_count = int(existing['play_count'] or 0) if existing else 0
-                total = float(existing['total_watch_seconds'] or 0) if existing else 0.0
-                # A small delta is supplied every few seconds; large jumps are ignored to avoid inflating watch time during seeks.
-                total += playing_delta if playing_delta <= 20 else 0
-                completed = int(bool(duration and position >= max(0.0, duration - 10)))
-                if existing is None:
-                    play_count = 1
-                elif position < 5 and playing_delta > 0:
-                    play_count += 1
-                db.conn.execute(
-                    'INSERT INTO watch_history(media_id,position,duration,play_count,total_watch_seconds,last_played_at,completed,updated_at) '
-                    'VALUES(?,?,?,?,?,?,?,?) '
-                    'ON CONFLICT(media_id) DO UPDATE SET position=excluded.position,duration=excluded.duration,play_count=excluded.play_count,total_watch_seconds=excluded.total_watch_seconds,last_played_at=excluded.last_played_at,completed=excluded.completed,updated_at=excluded.updated_at',
-                    (media_id, position, duration, play_count, total, now, completed, now)
-                )
-                db.conn.commit()
-            return {'ok': True, 'stored': True, 'completed': bool(completed)}
+            from ..core import play_writes
+            out = play_writes.write(db, {'op': 'progress', 'channel': channel_id, 'message': message_id, 'position': position,
+                                         'duration': duration, 'delta': playing_delta, 'now': _iso_now()})
+            if not out.get('stored'):
+                return {'ok': False, 'stored': False}
+            return {'ok': True, 'stored': True, 'completed': bool(out.get('completed'))}
         return await asyncio.to_thread(_work)
 
     @router.get('/api/play/history/{channel_id}/{message_id}')
@@ -301,18 +283,12 @@ def register(router, *, db, require_auth, resources=None, playback_state=None, p
     @router.post('/api/entities/{kind}/{entity_id}/favorite')
     def toggle_entity_favorite(kind: str, entity_id: int, request: Request):
         require_auth(request)
-        _entity_table(kind)
-        with db.lock:
-            exists = db.conn.execute('SELECT 1 FROM entity_favorites WHERE entity_type=? AND entity_id=?', (kind, int(entity_id))).fetchone()
-            if exists:
-                db.conn.execute('DELETE FROM entity_favorites WHERE entity_type=? AND entity_id=?', (kind, int(entity_id)))
-                fav = False
-            else:
-                if not db.conn.execute(f'SELECT 1 FROM {_entity_table(kind)} WHERE id=?', (int(entity_id),)).fetchone():
-                    raise HTTPException(404, 'Entity not found')
-                db.conn.execute('INSERT INTO entity_favorites(entity_type,entity_id,created_at) VALUES(?,?,?)', (kind, int(entity_id), _iso_now()))
-                fav = True
-            db.conn.commit()
+        table = _entity_table(kind)
+        from ..core import play_writes
+        out = play_writes.write(db, {'op': 'favorite', 'entity_type': kind, 'table': table, 'entity_id': int(entity_id), 'now': _iso_now()})
+        if not out.get('found'):
+            raise HTTPException(404, 'Entity not found')
+        fav = bool(out.get('favorite'))
         return {'ok': True, 'favorite': fav, 'entity_type': kind, 'entity_id': int(entity_id)}
 
     @router.get('/api/entities/{kind}/{entity_id}/favorite')

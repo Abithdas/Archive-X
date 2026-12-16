@@ -51,6 +51,7 @@ pub fn run(name: &str, request: &Value) -> Value {
         "backup" => backup(request),
         "layout" => layout(request),
         "sessions" => sessions(request),
+        "play" => play(request),
         "db-upgrade" => db_open(request, "db-upgrade", ax_db::upgrade::upgrade),
         "db-legacy-repairs" => db_open(request, "db-legacy-repairs", ax_db::upgrade::legacy_repairs),
         other => failure(&format!("unknown tool: {other}"), "internal"),
@@ -177,6 +178,24 @@ fn sessions(r: &Value) -> Value {
     }
     match change.apply_to(&db) {
         Ok(n) => json!({"ok": true, "result": n}),
+        Err(e) => failure(&e.to_string(), "internal"),
+    }
+}
+
+/// `play`: one write to the watch-progress or favourites table, for Python's routes while the front door runs (Rust is the tables' one
+/// writer). The request is `{"db": <path>, "op": "progress" | "favorite", ...}` with the fields of `ax_db::play::Change`; the result is
+/// `ax_db::play::Outcome::to_json`.
+fn play(r: &Value) -> Value {
+    let change: ax_db::play::Change = match serde_json::from_value(r.clone()) {
+        Ok(c) => c,
+        Err(e) => return failure(&format!("not a play change: {e}"), "internal"),
+    };
+    let db = path(r, "db");
+    if db.as_os_str().is_empty() {
+        return failure("play needs the database path", "internal");
+    }
+    match change.apply_to(&db) {
+        Ok(out) => json!({"ok": true, "result": out.to_json()}),
         Err(e) => failure(&e.to_string(), "internal"),
     }
 }
