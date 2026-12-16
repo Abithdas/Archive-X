@@ -372,7 +372,9 @@ dependencies = [
 name = "ax-diag"
 version = "0.1.0"
 dependencies = [
+ "ax-ai",
  "ax-core",
+ "fancy-regex",
  "serde_json",
  "sha2",
 ]

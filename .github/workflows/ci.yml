@@ -68,6 +68,7 @@ jobs:
       - run: python tools/parity/gen_job_routes_vectors.py --check
       - run: python tools/parity/gen_status_vectors.py --check
       - run: python tools/parity/gen_observability_vectors.py --check
+      - run: python tools/parity/gen_issue_digest_vectors.py --check
       - run: python tools/parity/gen_manager_policy_vectors.py --check
       - run: python tools/parity/gen_scene_parser_vectors.py --check
       - run: python tools/parity/gen_screen_names_vectors.py --check

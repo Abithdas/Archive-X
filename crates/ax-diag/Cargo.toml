@@ -7,5 +7,7 @@ description = "Diagnostics ported from Python: the in-memory observability ledge
 
 [dependencies]
 ax-core = { path = "../ax-core" }
+ax-ai = { path = "../ax-ai" }
+fancy-regex = "0.14"
 sha2 = "0.10"
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
