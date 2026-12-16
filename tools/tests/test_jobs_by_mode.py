@@ -128,3 +128,99 @@ def test_an_adult_video_still_open_after_the_switch_to_sfw_is_listed_without_its
     mode(c, "nsfw")
     rows = [j for j in c.get("/api/status").json()["jobs"] if j["id"] == "playback"]
     assert rows[0]["item"] == "Adult.Scene.mp4" and rows[0]["playback"]["title"] == "Adult.Scene.mp4"
+
+
+def test_the_diagnostics_summary_in_sfw_names_no_adult_file_or_channel(world):
+    """The Operations page polls the diagnostics summary in either mode. Like the logs (refused in SFW), its job details and recent events
+    carry file and channel names, so in SFW none of the other mode's tasks may appear in it."""
+    db, c = world
+    adult = job(db, "TELEGRAM_TRANSFER", NSFW, detail={"destination_channel": NSFW, "source_channels": [NSFW]})
+    with db.lock:
+        db.conn.execute("UPDATE jobs SET current_item='Adult.Secret.Scene.mp4', error='Adult.Secret.Scene.mp4 failed' WHERE id=?", (adult,))
+        db.conn.commit()
+    mode(c, "nsfw")
+    assert "Adult.Secret.Scene" in c.get("/api/diagnostics/summary").text      # the NSFW mode shows it
+    mode(c, "sfw")
+    text = c.get("/api/diagnostics/summary").text
+    assert "Adult.Secret.Scene" not in text and adult not in text and NSFW not in text
+
+
+def test_the_diagnostics_summary_in_sfw_keeps_the_sfw_jobs_and_the_counts(world):
+    db, c = world
+    mine = job(db, "TELEGRAM_TRANSFER", SFW, detail={"destination_channel": SFW})
+    theirs = job(db, "TELEGRAM_TRANSFER", NSFW)
+    mode(c, "sfw")
+    body = c.get("/api/diagnostics/summary").json()
+    listed_ids = {x["job_id"] for x in body["telegram_transfer"]["active"] + body["telegram_transfer"]["recent"]}
+    assert mine in listed_ids and theirs not in listed_ids
+    assert all(x["current_item"] == "" and x["error"] == "" for x in body["telegram_transfer"]["active"])
+    assert body["recent"] == [] and body["recent_errors"] == [] and "levels" in body and "http" in body
+    assert theirs not in json.dumps(body["watchdogs"]) and theirs not in json.dumps(body["active_jobs"])
+
+
+class _OpenVideoStatus(_OpenVideo):
+    """The engine as it reports itself, with the open video's name."""
+
+    def status(self):
+        return {**super().status(), "running": True,
+                "current_video": {"channel_id": int(NSFW), "message_id": 77, "title": "Adult.Scene.mp4"}}
+
+
+def test_the_play_status_and_playback_diagnostics_in_sfw_do_not_name_the_open_video(world):
+    db, c = world
+    c.app.state._player_state["engine"] = _OpenVideoStatus()
+    from telegram_archive.core import diagnostics
+    diagnostics.record_event(event="playback.message", level="WARN", message="Range of Adult.Scene.mp4 stalled", details={"component": "playback"})
+    mode(c, "nsfw")
+    assert c.get("/api/play/status").json()["current_video"]["title"] == "Adult.Scene.mp4"
+    assert "Adult.Scene" in c.get("/api/diagnostics/playback").text
+    mode(c, "sfw")
+    status = c.get("/api/play/status").json()
+    assert status["current_video"] == {"channel_id": int(NSFW), "message_id": 77, "title": ""}   # still shown as open, so it can be stopped
+    assert "Adult" not in c.get("/api/diagnostics/playback").text
+    incident = c.post("/api/diagnostics/playback-incident", json={"reason": "stall"}, headers=H).json()
+    assert incident["ok"] and "Adult" not in json.dumps(incident)
+
+
+def test_ignored_errors_in_sfw_keep_where_and_how_often_but_not_the_text(world):
+    db, c = world
+    from telegram_archive.core import swallowed
+    try:
+        raise FileNotFoundError("/media/Adult.Scene.mp4")
+    except FileNotFoundError:
+        swallowed.note("tests.adult_file")
+    mode(c, "nsfw")
+    assert any("Adult.Scene" in r["message"] for r in c.get("/api/diagnostics/ignored-errors").json()["items"])
+    mode(c, "sfw")
+    rows = [r for r in c.get("/api/diagnostics/ignored-errors").json()["items"] if r["where"] == "tests.adult_file"]
+    assert rows and rows[0]["message"] == "" and rows[0]["error"] == "FileNotFoundError" and rows[0]["count"] >= 1
+    assert "Adult" not in c.get("/api/diagnostics/summary").text
+
+
+class _Watchdogs:
+    """The job watchdogs, with a row for each task and the operation a child reports."""
+
+    def __init__(self, *ids):
+        self.ids = ids
+
+    def snapshot(self):
+        return {"overall": "HEALTHY", "jobs": [{"name": i, "state": "HEALTHY", "reason": "ok",
+                                                "metadata": {"active_child_operations": [f"Uploading Adult.Scene.mp4 for {i}"], "active_child_count": 1}}
+                                               for i in self.ids]}
+
+
+def test_watchdogs_list_only_the_open_modes_tasks_and_in_sfw_no_child_operations(world):
+    db, c = world
+    mine = job(db, "TELEGRAM_TRANSFER", SFW, detail={"destination_channel": SFW})
+    theirs = job(db, "TELEGRAM_TRANSFER", NSFW)
+    both = job(db, "CONTENT_AUTOMATION")
+    c.app.state.jobs.watchdogs = _Watchdogs(mine, theirs, both)
+    mode(c, "nsfw")
+    names = {w["name"] for w in c.get("/api/watchdogs").json()["jobs"]}
+    assert names == {theirs, both} and "Adult.Scene" in c.get("/api/watchdogs").text
+    mode(c, "sfw")
+    rows = c.get("/api/watchdogs").json()["jobs"]
+    assert {w["name"] for w in rows} == {mine, both}
+    assert all(w["metadata"]["active_child_operations"] == [] and w["metadata"]["active_child_count"] == 1 for w in rows)
+    for url in ("/api/status", "/api/diagnostics/summary", "/api/watchdogs"):
+        assert "Adult" not in c.get(url).text and theirs not in json.dumps(c.get(url).json().get("watchdogs", c.get(url).json())), url

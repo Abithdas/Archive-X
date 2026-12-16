@@ -112,6 +112,23 @@ def get_mode(db) -> str:
     return normalise_mode(db.setting(SETTING_MODE, DEFAULT_MODE))
 
 
+def is_sfw(db) -> bool:
+    """Whether the SFW mode is open; when the mode cannot be read, it is taken as SFW, the side that shows less."""
+    try:
+        return get_mode(db) == "sfw"
+    except Exception:
+        return True
+
+
+def engine_status_for_mode(db, status):
+    """The playback engine's status as the open mode may show it: switching to SFW does not close an open video, so in SFW its title,
+    an adult one maybe, is blank."""
+    current = status.get("current_video") if isinstance(status, dict) else None
+    if isinstance(current, dict) and is_sfw(db):
+        status["current_video"] = {**current, "title": ""}
+    return status
+
+
 def hidden_channels(db) -> set[str]:
     """In SFW: every channel marked NSFW, whether or not it is in the library (a channel that is not sorted yet counts as NSFW too). Management lists
     leave them out, because a name alone says what a channel holds; they are managed from NSFW mode."""

@@ -11136,6 +11136,850 @@
    ],
    "client": false,
    "connected": true,
+   "mode": "sfw",
+   "name": "children's operations in SFW",
+   "paused": false,
+   "response": {
+    "background_pipeline": {
+     "active_stage": "catalogue",
+     "automatic_lane": "shared",
+     "catalogue_pending": 3,
+     "interactive_lanes": [
+      "authentication",
+      "playback",
+      "telegram_transfer"
+     ],
+     "metadata_pending": 1,
+     "queued_stages": [],
+     "snapshot_pending": 2
+    },
+    "channel_scans": [],
+    "content_automation": {
+     "active_ids": [
+      "s2",
+      "p3",
+      "b4"
+     ],
+     "counts": {
+      "active": 1
+     },
+     "enabled": true,
+     "items": []
+    },
+    "current_job": {
+     "admission_reason": "",
+     "admission_state": "READY",
+     "admission_updated_at": null,
+     "attempt": 0,
+     "completed": 7,
+     "created_at": "2026-01-01T00:00:03",
+     "current_item": "",
+     "current_operation": "",
+     "deadline_at": null,
+     "destination_channel": "",
+     "destructive": 0,
+     "detail": "",
+     "dry_run": null,
+     "error": "",
+     "execution_id": null,
+     "failure_class": "",
+     "id": "p3",
+     "job_type": "METADATA_CHANNEL_PIPELINE",
+     "last_heartbeat_at": null,
+     "lease_expires_at": null,
+     "lease_id": null,
+     "max_retries": 3,
+     "next_run_at": null,
+     "priority": 50,
+     "progress": 12.0,
+     "resource_requirements": "{}",
+     "retry_count": 0,
+     "source_channel": "",
+     "status": "PAUSED",
+     "total": 9,
+     "updated_at": "2026-01-02T00:00:03",
+     "worker_id": null,
+     "worker_state": "IDLE"
+    },
+    "data_versions": {
+     "settings": 1,
+     "videos": 3
+    },
+    "events": [],
+    "execution_lanes": {
+     "transfer": 2
+    },
+    "governor": {
+     "download_flood_wait_message": "Telegram asked to wait",
+     "download_flood_wait_remaining": 12.5,
+     "download_floodwaits_by_channel": {
+      "-1009000000001": 4,
+      "-1009000000002": "x"
+     },
+     "traffic_mode": "normal"
+    },
+    "job_orchestration": {
+     "lanes": 3
+    },
+    "jobs": [
+     {
+      "admission_reason": "",
+      "admission_state": "READY",
+      "attempt": 0,
+      "completed": 0,
+      "deadline_at": null,
+      "dependencies": [
+       "t1"
+      ],
+      "error": "",
+      "execution_id": null,
+      "failure_class": "",
+      "id": "s2",
+      "item": "",
+      "last_heartbeat_at": null,
+      "lease_expires_at": null,
+      "lease_id": null,
+      "max_retries": 3,
+      "name": "Metadata & Assets Manager \u00b7 Metadata Match",
+      "next_run_at": null,
+      "operation": "",
+      "parent_automation_item": "",
+      "parent_job_id": "",
+      "pending": 4,
+      "priority": 50,
+      "progress": 0,
+      "rate_limit_message": "",
+      "retry_count": 0,
+      "stage": null,
+      "started": "2026-01-01T00:00:02",
+      "status": "QUEUED",
+      "total": 4,
+      "type": "METADATA_SYNC",
+      "updated_at": "2026-01-02T00:00:02",
+      "watchdog_activity_age": null,
+      "watchdog_heartbeat_age": null,
+      "watchdog_progress_age": null,
+      "watchdog_reason": "",
+      "watchdog_recovery_generation": null,
+      "watchdog_state": "UNKNOWN",
+      "worker_id": null,
+      "worker_state": "IDLE"
+     },
+     {
+      "admission_reason": "",
+      "admission_state": "READY",
+      "attempt": 0,
+      "completed": 1,
+      "deadline_at": null,
+      "dependencies": [],
+      "error": "",
+      "execution_id": null,
+      "failure_class": "",
+      "id": "p3",
+      "item": "",
+      "last_heartbeat_at": null,
+      "lease_expires_at": null,
+      "lease_id": null,
+      "max_retries": 3,
+      "name": "Metadata & Assets Manager",
+      "next_run_at": null,
+      "operation": "",
+      "parent_automation_item": "item-7",
+      "parent_job_id": "x9",
+      "pending": 2,
+      "priority": 50,
+      "progress": 41.5,
+      "rate_limit_message": "",
+      "retry_count": 0,
+      "stage": {
+       "completed": 7,
+       "total": 9
+      },
+      "started": "2026-01-01T00:00:03",
+      "status": "PAUSED",
+      "total": 3,
+      "type": "METADATA_CHANNEL_PIPELINE",
+      "updated_at": "2026-01-02T00:00:03",
+      "watchdog_activity_age": null,
+      "watchdog_heartbeat_age": null,
+      "watchdog_progress_age": null,
+      "watchdog_reason": "",
+      "watchdog_recovery_generation": null,
+      "watchdog_state": "UNKNOWN",
+      "worker_id": null,
+      "worker_state": "IDLE"
+     },
+     {
+      "admission_reason": "",
+      "admission_state": "READY",
+      "attempt": 0,
+      "completed": null,
+      "deadline_at": null,
+      "dependencies": [],
+      "error": "",
+      "execution_id": null,
+      "failure_class": "",
+      "id": "b4",
+      "item": "",
+      "last_heartbeat_at": null,
+      "lease_expires_at": null,
+      "lease_id": null,
+      "max_retries": 3,
+      "name": "Backup & Restore \u00b7 Backup",
+      "next_run_at": null,
+      "operation": "",
+      "parent_automation_item": "",
+      "parent_job_id": "",
+      "pending": null,
+      "priority": 50,
+      "progress": 0,
+      "rate_limit_message": "Telegram asked to wait",
+      "retry_count": 0,
+      "stage": null,
+      "started": "2026-01-01T00:00:04",
+      "status": "RUNNING",
+      "total": null,
+      "type": "BACKUP_CREATE",
+      "updated_at": "2026-01-02T00:00:04",
+      "watchdog_activity_age": null,
+      "watchdog_heartbeat_age": null,
+      "watchdog_progress_age": null,
+      "watchdog_reason": "",
+      "watchdog_recovery_generation": null,
+      "watchdog_state": "UNKNOWN",
+      "worker_id": null,
+      "worker_state": "IDLE"
+     }
+    ],
+    "last_jobs": {},
+    "other_mode_jobs": {
+     "count": 0,
+     "running": 0
+    },
+    "paused": false,
+    "resource_leases": [
+     {
+      "holder": "t1",
+      "key": "transfer"
+     }
+    ],
+    "resource_registry": {
+     "resources": 2
+    },
+    "stats": {
+     "channels": 4,
+     "videos": 12
+    },
+    "telegram": {
+     "available": true,
+     "connected": true,
+     "status": "Connected as @archive"
+    },
+    "telegram_connected": true,
+    "telegram_performance": {
+     "rpc_ms": 120
+    },
+    "telegram_status": "Connected as @archive",
+    "version": "30.0.0",
+    "watchdogs": {
+     "jobs": [
+      {
+       "metadata": {
+        "active_child_count": 1,
+        "active_child_operations": []
+       },
+       "name": "p3",
+       "state": "HEALTHY"
+      },
+      {
+       "metadata": "not an object",
+       "name": "b4"
+      },
+      {
+       "metadata": {
+        "active_child_count": 0
+       },
+       "name": "x"
+      },
+      "not a row"
+     ],
+     "overall": "OK"
+    }
+   },
+   "route": "status",
+   "seams": [
+    [
+     "job_dashboard_snapshot",
+     "[[{\"id\": \"s2\", \"job_type\": \"METADATA_SYNC\", \"source_channel\": \"\", \"destination_channel\": \"\", \"status\": \"QUEUED\", \"progress\": 0.0, \"current_item\": \"Film.mkv\", \"detail\": \"{\\\"source_channels\\\": [\\\"-1009000000001\\\"]}\", \"error\": \"\", \"destructive\": 0, \"created_at\": \"2026-01-01T00:00:02\", \"updated_at\": \"2026-01-02T00:00:02\", \"admission_state\": \"READY\", \"admission_reason\": \"\", \"next_run_at\": null, \"priority\": 50, \"attempt\": 0, \"admission_updated_at\": null, \"execution_id\": null, \"worker_id\": null, \"lease_id\": null, \"lease_expires_at\": null, \"last_heartbeat_at\": null, \"worker_state\": \"IDLE\", \"retry_count\": 0, \"max_retries\": 3, \"failure_class\": \"\", \"deadline_at\": null, \"resource_requirements\": \"{}\", \"dry_run\": null, \"completed\": 0, \"total\": 4, \"current_operation\": \"\"}, {\"id\": \"p3\", \"job_type\": \"METADATA_CHANNEL_PIPELINE\", \"source_channel\": \"-1009000000001\", \"destination_channel\": \"\", \"status\": \"PAUSED\", \"progress\": 12.0, \"current_item\": \"\", \"detail\": \"{\\\"progress\\\": {\\\"stages_total\\\": 3, \\\"stages_done\\\": 1, \\\"stage_progress\\\": 41.5}, \\\"parent_job_id\\\": \\\"x9\\\", \\\"automation_item\\\": \\\"item-7\\\"}\", \"error\": \"\", \"destructive\": 0, \"created_at\": \"2026-01-01T00:00:03\", \"updated_at\": \"2026-01-02T00:00:03\", \"admission_state\": \"READY\", \"admission_reason\": \"\", \"next_run_at\": null, \"priority\": 50, \"attempt\": 0, \"admission_updated_at\": null, \"execution_id\": null, \"worker_id\": null, \"lease_id\": null, \"lease_expires_at\": null, \"last_heartbeat_at\": null, \"worker_state\": \"IDLE\", \"retry_count\": 0, \"max_retries\": 3, \"failure_class\": \"\", \"deadline_at\": null, \"resource_requirements\": \"{}\", \"dry_run\": null, \"completed\": 7, \"total\": 9, \"current_operation\": \"\"}, {\"id\": \"b4\", \"job_type\": \"BACKUP_CREATE\", \"source_channel\": \"\", \"destination_channel\": \"\", \"status\": \"RUNNING\", \"progress\": null, \"current_item\": \"archive.db\", \"detail\": \"{}\", \"error\": \"\", \"destructive\": 0, \"created_at\": \"2026-01-01T00:00:04\", \"updated_at\": \"2026-01-02T00:00:04\", \"admission_state\": \"READY\", \"admission_reason\": \"\", \"next_run_at\": null, \"priority\": 50, \"attempt\": 0, \"admission_updated_at\": null, \"execution_id\": null, \"worker_id\": null, \"lease_id\": null, \"lease_expires_at\": null, \"last_heartbeat_at\": null, \"worker_state\": \"IDLE\", \"retry_count\": 0, \"max_retries\": 3, \"failure_class\": \"\", \"deadline_at\": null, \"resource_requirements\": \"{}\", \"dry_run\": null, \"completed\": null, \"total\": null, \"current_operation\": \"Copying\"}], {}]"
+    ],
+    [
+     "watchdogs",
+     "{\"overall\": \"OK\", \"jobs\": [{\"name\": \"p3\", \"state\": \"HEALTHY\", \"metadata\": {\"active_child_count\": 1, \"active_child_operations\": [\"Uploading Film.mkv\"]}}, {\"name\": \"b4\", \"metadata\": \"not an object\"}, {\"name\": \"x\", \"metadata\": {\"active_child_count\": 0}}, \"not a row\"]}"
+    ],
+    [
+     "governor_status",
+     "{\"traffic_mode\": \"normal\", \"download_flood_wait_remaining\": 12.5, \"download_flood_wait_message\": \"Telegram asked to wait\", \"download_floodwaits_by_channel\": {\"-1009000000001\": 4, \"-1009000000002\": \"x\"}}"
+    ],
+    [
+     "channel_scans",
+     "[{\"channel_id\": \"-1009000000001\", \"name\": \"Films\", \"floodwaits\": 2}, {\"channel_id\": \"-1009000000002\", \"name\": \"Adult\", \"floodwaits\": null}, {\"channel_id\": \"\", \"name\": \"?\", \"floodwaits\": \"many\"}]"
+    ],
+    [
+     "dashboard_stats",
+     "{\"videos\": 12, \"channels\": 4}"
+    ],
+    [
+     "telegram_performance",
+     "{\"rpc_ms\": 120}"
+    ],
+    [
+     "governor_status",
+     "{\"traffic_mode\": \"normal\", \"download_flood_wait_remaining\": 12.5, \"download_flood_wait_message\": \"Telegram asked to wait\", \"download_floodwaits_by_channel\": {\"-1009000000001\": 4, \"-1009000000002\": \"x\"}}"
+    ],
+    [
+     "job_dependencies",
+     "[\"t1\"]"
+    ],
+    [
+     "job_dependencies",
+     "[]"
+    ],
+    [
+     "job_dependencies",
+     "[]"
+    ],
+    [
+     "recent_structured_events",
+     "[{\"ts\": \"2026-01-02T00:00:00\", \"event\": \"job.started\", \"component\": \"jobs\", \"message\": \"\", \"outcome\": \"ok\", \"severity\": \"INFO\"}, {\"ts\": \"2026-01-02T00:00:01\", \"message\": \"Moved Adult.Scene.mp4\", \"event\": \"transfer.item\"}]"
+    ],
+    [
+     "data_versions",
+     "{\"videos\": 3, \"settings\": 1}"
+    ],
+    [
+     "content_automation",
+     "{\"enabled\": true, \"items\": [{\"title\": \"Adult release\", \"state\": \"DOWNLOADING\"}], \"counts\": {\"active\": 1}, \"active_ids\": [\"s2\", \"p3\", \"b4\"]}"
+    ],
+    [
+     "resource_registry",
+     "{\"resources\": 2}"
+    ],
+    [
+     "orchestration",
+     "{\"lanes\": 3}"
+    ],
+    [
+     "resource_lease_snapshot",
+     "[{\"key\": \"transfer\", \"holder\": \"t1\"}]"
+    ],
+    [
+     "execution_lanes",
+     "{\"transfer\": 2}"
+    ],
+    [
+     "background_priority",
+     "{\"active_stage\": \"catalogue\", \"queued_stages\": []}"
+    ]
+   ],
+   "settings_read": [],
+   "side": {},
+   "status": 200,
+   "status_text": "Connected as @archive",
+   "telethon_available": true,
+   "text": "{\"background_pipeline\":{\"active_stage\":\"catalogue\",\"automatic_lane\":\"shared\",\"catalogue_pending\":3,\"interactive_lanes\":[\"authentication\",\"playback\",\"telegram_transfer\"],\"metadata_pending\":1,\"queued_stages\":[],\"snapshot_pending\":2},\"channel_scans\":[],\"content_automation\":{\"active_ids\":[\"s2\",\"p3\",\"b4\"],\"counts\":{\"active\":1},\"enabled\":true,\"items\":[]},\"current_job\":{\"admission_reason\":\"\",\"admission_state\":\"READY\",\"admission_updated_at\":null,\"attempt\":0,\"completed\":7,\"created_at\":\"2026-01-01T00:00:03\",\"current_item\":\"\",\"current_operation\":\"\",\"deadline_at\":null,\"destination_channel\":\"\",\"destructive\":0,\"detail\":\"\",\"dry_run\":null,\"error\":\"\",\"execution_id\":null,\"failure_class\":\"\",\"id\":\"p3\",\"job_type\":\"METADATA_CHANNEL_PIPELINE\",\"last_heartbeat_at\":null,\"lease_expires_at\":null,\"lease_id\":null,\"max_retries\":3,\"next_run_at\":null,\"priority\":50,\"progress\":12.0,\"resource_requirements\":\"{}\",\"retry_count\":0,\"source_channel\":\"\",\"status\":\"PAUSED\",\"total\":9,\"updated_at\":\"2026-01-02T00:00:03\",\"worker_id\":null,\"worker_state\":\"IDLE\"},\"data_versions\":{\"settings\":1,\"videos\":3},\"events\":[],\"execution_lanes\":{\"transfer\":2},\"governor\":{\"download_flood_wait_message\":\"Telegram asked to wait\",\"download_flood_wait_remaining\":12.5,\"download_floodwaits_by_channel\":{\"-1009000000001\":4,\"-1009000000002\":\"x\"},\"traffic_mode\":\"normal\"},\"job_orchestration\":{\"lanes\":3},\"jobs\":[{\"admission_reason\":\"\",\"admission_state\":\"READY\",\"attempt\":0,\"completed\":0,\"deadline_at\":null,\"dependencies\":[\"t1\"],\"error\":\"\",\"execution_id\":null,\"failure_class\":\"\",\"id\":\"s2\",\"item\":\"\",\"last_heartbeat_at\":null,\"lease_expires_at\":null,\"lease_id\":null,\"max_retries\":3,\"name\":\"Metadata & Assets Manager \\u00b7 Metadata Match\",\"next_run_at\":null,\"operation\":\"\",\"parent_automation_item\":\"\",\"parent_job_id\":\"\",\"pending\":4,\"priority\":50,\"progress\":0,\"rate_limit_message\":\"\",\"retry_count\":0,\"stage\":null,\"started\":\"2026-01-01T00:00:02\",\"status\":\"QUEUED\",\"total\":4,\"type\":\"METADATA_SYNC\",\"updated_at\":\"2026-01-02T00:00:02\",\"watchdog_activity_age\":null,\"watchdog_heartbeat_age\":null,\"watchdog_progress_age\":null,\"watchdog_reason\":\"\",\"watchdog_recovery_generation\":null,\"watchdog_state\":\"UNKNOWN\",\"worker_id\":null,\"worker_state\":\"IDLE\"},{\"admission_reason\":\"\",\"admission_state\":\"READY\",\"attempt\":0,\"completed\":1,\"deadline_at\":null,\"dependencies\":[],\"error\":\"\",\"execution_id\":null,\"failure_class\":\"\",\"id\":\"p3\",\"item\":\"\",\"last_heartbeat_at\":null,\"lease_expires_at\":null,\"lease_id\":null,\"max_retries\":3,\"name\":\"Metadata & Assets Manager\",\"next_run_at\":null,\"operation\":\"\",\"parent_automation_item\":\"item-7\",\"parent_job_id\":\"x9\",\"pending\":2,\"priority\":50,\"progress\":41.5,\"rate_limit_message\":\"\",\"retry_count\":0,\"stage\":{\"completed\":7,\"total\":9},\"started\":\"2026-01-01T00:00:03\",\"status\":\"PAUSED\",\"total\":3,\"type\":\"METADATA_CHANNEL_PIPELINE\",\"updated_at\":\"2026-01-02T00:00:03\",\"watchdog_activity_age\":null,\"watchdog_heartbeat_age\":null,\"watchdog_progress_age\":null,\"watchdog_reason\":\"\",\"watchdog_recovery_generation\":null,\"watchdog_state\":\"UNKNOWN\",\"worker_id\":null,\"worker_state\":\"IDLE\"},{\"admission_reason\":\"\",\"admission_state\":\"READY\",\"attempt\":0,\"completed\":null,\"deadline_at\":null,\"dependencies\":[],\"error\":\"\",\"execution_id\":null,\"failure_class\":\"\",\"id\":\"b4\",\"item\":\"\",\"last_heartbeat_at\":null,\"lease_expires_at\":null,\"lease_id\":null,\"max_retries\":3,\"name\":\"Backup & Restore \\u00b7 Backup\",\"next_run_at\":null,\"operation\":\"\",\"parent_automation_item\":\"\",\"parent_job_id\":\"\",\"pending\":null,\"priority\":50,\"progress\":0,\"rate_limit_message\":\"Telegram asked to wait\",\"retry_count\":0,\"stage\":null,\"started\":\"2026-01-01T00:00:04\",\"status\":\"RUNNING\",\"total\":null,\"type\":\"BACKUP_CREATE\",\"updated_at\":\"2026-01-02T00:00:04\",\"watchdog_activity_age\":null,\"watchdog_heartbeat_age\":null,\"watchdog_progress_age\":null,\"watchdog_reason\":\"\",\"watchdog_recovery_generation\":null,\"watchdog_state\":\"UNKNOWN\",\"worker_id\":null,\"worker_state\":\"IDLE\"}],\"last_jobs\":{},\"other_mode_jobs\":{\"count\":0,\"running\":0},\"paused\":false,\"resource_leases\":[{\"holder\":\"t1\",\"key\":\"transfer\"}],\"resource_registry\":{\"resources\":2},\"stats\":{\"channels\":4,\"videos\":12},\"telegram\":{\"available\":true,\"connected\":true,\"status\":\"Connected as @archive\"},\"telegram_connected\":true,\"telegram_performance\":{\"rpc_ms\":120},\"telegram_status\":\"Connected as @archive\",\"version\":\"30.0.0\",\"watchdogs\":{\"jobs\":[{\"metadata\":{\"active_child_count\":1,\"active_child_operations\":[]},\"name\":\"p3\",\"state\":\"HEALTHY\"},{\"metadata\":\"not an object\",\"name\":\"b4\"},{\"metadata\":{\"active_child_count\":0},\"name\":\"x\"},\"not a row\"],\"overall\":\"OK\"}}",
+   "tg_config": "null",
+   "world_enricher": {
+    "metadata_queue": 1,
+    "queue": 3,
+    "snapshot_pending": 2
+   }
+  },
+  {
+   "catalog": [
+    [
+     "-1009000000001",
+     "Films",
+     "sfw"
+    ],
+    [
+     "-1009000000002",
+     "Adult",
+     "nsfw"
+    ],
+    [
+     "-1009000000003",
+     "Odd",
+     "mixed"
+    ]
+   ],
+   "client": false,
+   "connected": true,
+   "mode": "nsfw",
+   "name": "children's operations in NSFW",
+   "paused": false,
+   "response": {
+    "background_pipeline": {
+     "active_stage": "catalogue",
+     "automatic_lane": "shared",
+     "catalogue_pending": 3,
+     "interactive_lanes": [
+      "authentication",
+      "playback",
+      "telegram_transfer"
+     ],
+     "metadata_pending": 1,
+     "queued_stages": [],
+     "snapshot_pending": 2
+    },
+    "channel_scans": [
+     {
+      "channel_id": "-1009000000001",
+      "floodwaits": 4,
+      "name": "Films"
+     },
+     {
+      "channel_id": "-1009000000002",
+      "floodwaits": null,
+      "name": "Adult"
+     },
+     {
+      "channel_id": "",
+      "floodwaits": "many",
+      "name": "?"
+     }
+    ],
+    "content_automation": {
+     "active_ids": [
+      "t1",
+      "b4",
+      "o5",
+      "u6"
+     ],
+     "counts": {
+      "active": 1
+     },
+     "enabled": true,
+     "items": [
+      {
+       "state": "DOWNLOADING",
+       "title": "Adult release"
+      }
+     ]
+    },
+    "current_job": {
+     "admission_reason": "",
+     "admission_state": "READY",
+     "admission_updated_at": null,
+     "attempt": 0,
+     "completed": 3,
+     "created_at": "2026-01-01T00:00:01",
+     "current_item": "Adult.Scene.mp4",
+     "current_operation": "Moving",
+     "deadline_at": null,
+     "destination_channel": "-1009000000001",
+     "destructive": 0,
+     "detail": "{}",
+     "dry_run": null,
+     "error": "FloodWait on Adult",
+     "execution_id": null,
+     "failure_class": "",
+     "id": "t1",
+     "job_type": "TELEGRAM_TRANSFER",
+     "last_heartbeat_at": null,
+     "lease_expires_at": null,
+     "lease_id": null,
+     "max_retries": 3,
+     "next_run_at": null,
+     "priority": 50,
+     "progress": 30.0,
+     "resource_requirements": "{}",
+     "retry_count": 0,
+     "source_channel": "-1009000000002",
+     "status": "RUNNING",
+     "total": 10,
+     "updated_at": "2026-01-02T00:00:01",
+     "worker_id": null,
+     "worker_state": "IDLE"
+    },
+    "data_versions": {
+     "settings": 1,
+     "videos": 3
+    },
+    "events": [
+     {
+      "component": "jobs",
+      "created_at": "2026-01-02T00:00:00",
+      "event": "job.started",
+      "message": "job.started",
+      "module": "jobs",
+      "outcome": "ok",
+      "severity": "INFO",
+      "ts": "2026-01-02T00:00:00"
+     },
+     {
+      "created_at": "2026-01-02T00:00:01",
+      "event": "transfer.item",
+      "message": "Moved Adult.Scene.mp4",
+      "module": "",
+      "outcome": null,
+      "severity": null,
+      "ts": "2026-01-02T00:00:01"
+     }
+    ],
+    "execution_lanes": {
+     "transfer": 2
+    },
+    "governor": {
+     "download_flood_wait_message": "Telegram asked to wait",
+     "download_flood_wait_remaining": 12.5,
+     "download_floodwaits_by_channel": {
+      "-1009000000001": 4,
+      "-1009000000002": "x"
+     },
+     "traffic_mode": "normal"
+    },
+    "job_orchestration": {
+     "lanes": 3
+    },
+    "jobs": [
+     {
+      "admission_reason": "",
+      "admission_state": "READY",
+      "attempt": 0,
+      "completed": 3,
+      "deadline_at": null,
+      "dependencies": [],
+      "error": "FloodWait on Adult",
+      "execution_id": null,
+      "failure_class": "",
+      "id": "t1",
+      "item": "Adult.Scene.mp4",
+      "last_heartbeat_at": null,
+      "lease_expires_at": null,
+      "lease_id": null,
+      "max_retries": 3,
+      "name": "Telegram Transfer Manager",
+      "next_run_at": null,
+      "operation": "Moving",
+      "parent_automation_item": "",
+      "parent_job_id": "",
+      "pending": 7,
+      "priority": 50,
+      "progress": 30.0,
+      "rate_limit_message": "Telegram asked to wait",
+      "retry_count": 0,
+      "stage": null,
+      "started": "2026-01-01T00:00:01",
+      "status": "RUNNING",
+      "total": 10,
+      "type": "TELEGRAM_TRANSFER",
+      "updated_at": "2026-01-02T00:00:01",
+      "watchdog_activity_age": null,
+      "watchdog_heartbeat_age": null,
+      "watchdog_progress_age": null,
+      "watchdog_reason": "",
+      "watchdog_recovery_generation": null,
+      "watchdog_state": "UNKNOWN",
+      "worker_id": null,
+      "worker_state": "IDLE"
+     },
+     {
+      "admission_reason": "",
+      "admission_state": "READY",
+      "attempt": 0,
+      "completed": null,
+      "deadline_at": null,
+      "dependencies": [],
+      "error": "",
+      "execution_id": null,
+      "failure_class": "",
+      "id": "b4",
+      "item": "archive.db",
+      "last_heartbeat_at": null,
+      "lease_expires_at": null,
+      "lease_id": null,
+      "max_retries": 3,
+      "name": "Backup & Restore \u00b7 Backup",
+      "next_run_at": null,
+      "operation": "Copying",
+      "parent_automation_item": "",
+      "parent_job_id": "",
+      "pending": null,
+      "priority": 50,
+      "progress": 0,
+      "rate_limit_message": "Telegram asked to wait",
+      "retry_count": 0,
+      "stage": null,
+      "started": "2026-01-01T00:00:04",
+      "status": "RUNNING",
+      "total": null,
+      "type": "BACKUP_CREATE",
+      "updated_at": "2026-01-02T00:00:04",
+      "watchdog_activity_age": null,
+      "watchdog_heartbeat_age": null,
+      "watchdog_progress_age": null,
+      "watchdog_reason": "",
+      "watchdog_recovery_generation": null,
+      "watchdog_state": "UNKNOWN",
+      "worker_id": null,
+      "worker_state": "IDLE"
+     },
+     {
+      "admission_reason": "",
+      "admission_state": "READY",
+      "attempt": 0,
+      "completed": 0,
+      "deadline_at": null,
+      "dependencies": [],
+      "error": "",
+      "execution_id": null,
+      "failure_class": "",
+      "id": "o5",
+      "item": "Odd clip",
+      "last_heartbeat_at": null,
+      "lease_expires_at": null,
+      "lease_id": null,
+      "max_retries": 3,
+      "name": "Telegram Transfer Manager \u00b7 Telegram",
+      "next_run_at": null,
+      "operation": "",
+      "parent_automation_item": "",
+      "parent_job_id": "",
+      "pending": null,
+      "priority": 50,
+      "progress": 0,
+      "rate_limit_message": "",
+      "retry_count": 0,
+      "stage": null,
+      "started": "2026-01-01T00:00:05",
+      "status": "CANCEL_REQUESTED",
+      "total": 0,
+      "type": "MEDIA_MANAGER",
+      "updated_at": "2026-01-02T00:00:05",
+      "watchdog_activity_age": null,
+      "watchdog_heartbeat_age": null,
+      "watchdog_progress_age": null,
+      "watchdog_reason": "",
+      "watchdog_recovery_generation": null,
+      "watchdog_state": "UNKNOWN",
+      "worker_id": null,
+      "worker_state": "IDLE"
+     },
+     {
+      "admission_reason": "",
+      "admission_state": "READY",
+      "attempt": 0,
+      "completed": 5,
+      "deadline_at": null,
+      "dependencies": [],
+      "error": "",
+      "execution_id": null,
+      "failure_class": "",
+      "id": "u6",
+      "item": "",
+      "last_heartbeat_at": null,
+      "lease_expires_at": null,
+      "lease_id": null,
+      "max_retries": 3,
+      "name": "Telegram Transfer Manager \u00b7 Local",
+      "next_run_at": null,
+      "operation": "",
+      "parent_automation_item": "",
+      "parent_job_id": "",
+      "pending": -3,
+      "priority": 50,
+      "progress": 0,
+      "rate_limit_message": "",
+      "retry_count": 0,
+      "stage": null,
+      "started": "2026-01-01T00:00:06",
+      "status": "INTERRUPTED",
+      "total": 2,
+      "type": "UPLOAD_LOCAL",
+      "updated_at": "2026-01-02T00:00:06",
+      "watchdog_activity_age": null,
+      "watchdog_heartbeat_age": null,
+      "watchdog_progress_age": null,
+      "watchdog_reason": "",
+      "watchdog_recovery_generation": null,
+      "watchdog_state": "UNKNOWN",
+      "worker_id": null,
+      "worker_state": "IDLE"
+     }
+    ],
+    "last_jobs": {
+     "METADATA_SYNC": {
+      "completed": 0,
+      "error": "Adult channel unreachable",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED",
+      "total": 0,
+      "updated_at": "2026-01-02T00:00:08"
+     },
+     "THUMBNAIL_INDEXER": {
+      "completed": 5,
+      "error": "",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "COMPLETED",
+      "total": 5,
+      "updated_at": "2026-01-02T00:00:07"
+     }
+    },
+    "other_mode_jobs": {
+     "count": 2,
+     "running": 0
+    },
+    "paused": false,
+    "resource_leases": [
+     {
+      "holder": "t1",
+      "key": "transfer"
+     }
+    ],
+    "resource_registry": {
+     "resources": 2
+    },
+    "stats": {
+     "channels": 4,
+     "videos": 12
+    },
+    "telegram": {
+     "available": true,
+     "connected": true,
+     "status": "Connected as @archive"
+    },
+    "telegram_connected": true,
+    "telegram_performance": {
+     "rpc_ms": 120
+    },
+    "telegram_status": "Connected as @archive",
+    "version": "30.0.0",
+    "watchdogs": {
+     "jobs": [
+      {
+       "metadata": {
+        "active_child_operations": [
+         "Uploading Adult.mp4"
+        ]
+       },
+       "name": "t1"
+      }
+     ],
+     "overall": "OK"
+    }
+   },
+   "route": "status",
+   "seams": [
+    [
+     "job_dashboard_snapshot",
+     "[[{\"id\": \"t1\", \"job_type\": \"TELEGRAM_TRANSFER\", \"source_channel\": \"-1009000000002\", \"destination_channel\": \"-1009000000001\", \"status\": \"RUNNING\", \"progress\": 30.0, \"current_item\": \"Adult.Scene.mp4\", \"detail\": \"{}\", \"error\": \"FloodWait on Adult\", \"destructive\": 0, \"created_at\": \"2026-01-01T00:00:01\", \"updated_at\": \"2026-01-02T00:00:01\", \"admission_state\": \"READY\", \"admission_reason\": \"\", \"next_run_at\": null, \"priority\": 50, \"attempt\": 0, \"admission_updated_at\": null, \"execution_id\": null, \"worker_id\": null, \"lease_id\": null, \"lease_expires_at\": null, \"last_heartbeat_at\": null, \"worker_state\": \"IDLE\", \"retry_count\": 0, \"max_retries\": 3, \"failure_class\": \"\", \"deadline_at\": null, \"resource_requirements\": \"{}\", \"dry_run\": null, \"completed\": 3, \"total\": 10, \"current_operation\": \"Moving\"}, {\"id\": \"s2\", \"job_type\": \"METADATA_SYNC\", \"source_channel\": \"\", \"destination_channel\": \"\", \"status\": \"QUEUED\", \"progress\": 0.0, \"current_item\": \"Film.mkv\", \"detail\": \"{\\\"source_channels\\\": [\\\"-1009000000001\\\"]}\", \"error\": \"\", \"destructive\": 0, \"created_at\": \"2026-01-01T00:00:02\", \"updated_at\": \"2026-01-02T00:00:02\", \"admission_state\": \"READY\", \"admission_reason\": \"\", \"next_run_at\": null, \"priority\": 50, \"attempt\": 0, \"admission_updated_at\": null, \"execution_id\": null, \"worker_id\": null, \"lease_id\": null, \"lease_expires_at\": null, \"last_heartbeat_at\": null, \"worker_state\": \"IDLE\", \"retry_count\": 0, \"max_retries\": 3, \"failure_class\": \"\", \"deadline_at\": null, \"resource_requirements\": \"{}\", \"dry_run\": null, \"completed\": 0, \"total\": 4, \"current_operation\": \"\"}, {\"id\": \"p3\", \"job_type\": \"METADATA_CHANNEL_PIPELINE\", \"source_channel\": \"-1009000000001\", \"destination_channel\": \"\", \"status\": \"PAUSED\", \"progress\": 12.0, \"current_item\": \"\", \"detail\": \"{\\\"progress\\\": {\\\"stages_total\\\": 3, \\\"stages_done\\\": 1, \\\"stage_progress\\\": 41.5}, \\\"parent_job_id\\\": \\\"x9\\\", \\\"automation_item\\\": \\\"item-7\\\"}\", \"error\": \"\", \"destructive\": 0, \"created_at\": \"2026-01-01T00:00:03\", \"updated_at\": \"2026-01-02T00:00:03\", \"admission_state\": \"READY\", \"admission_reason\": \"\", \"next_run_at\": null, \"priority\": 50, \"attempt\": 0, \"admission_updated_at\": null, \"execution_id\": null, \"worker_id\": null, \"lease_id\": null, \"lease_expires_at\": null, \"last_heartbeat_at\": null, \"worker_state\": \"IDLE\", \"retry_count\": 0, \"max_retries\": 3, \"failure_class\": \"\", \"deadline_at\": null, \"resource_requirements\": \"{}\", \"dry_run\": null, \"completed\": 7, \"total\": 9, \"current_operation\": \"\"}, {\"id\": \"b4\", \"job_type\": \"BACKUP_CREATE\", \"source_channel\": \"\", \"destination_channel\": \"\", \"status\": \"RUNNING\", \"progress\": null, \"current_item\": \"archive.db\", \"detail\": \"{}\", \"error\": \"\", \"destructive\": 0, \"created_at\": \"2026-01-01T00:00:04\", \"updated_at\": \"2026-01-02T00:00:04\", \"admission_state\": \"READY\", \"admission_reason\": \"\", \"next_run_at\": null, \"priority\": 50, \"attempt\": 0, \"admission_updated_at\": null, \"execution_id\": null, \"worker_id\": null, \"lease_id\": null, \"lease_expires_at\": null, \"last_heartbeat_at\": null, \"worker_state\": \"IDLE\", \"retry_count\": 0, \"max_retries\": 3, \"failure_class\": \"\", \"deadline_at\": null, \"resource_requirements\": \"{}\", \"dry_run\": null, \"completed\": null, \"total\": null, \"current_operation\": \"Copying\"}, {\"id\": \"o5\", \"job_type\": \"MEDIA_MANAGER\", \"source_channel\": \"-1009000000003\", \"destination_channel\": \"\", \"status\": \"CANCEL_REQUESTED\", \"progress\": 0.0, \"current_item\": \"Odd clip\", \"detail\": \"{}\", \"error\": \"\", \"destructive\": 0, \"created_at\": \"2026-01-01T00:00:05\", \"updated_at\": \"2026-01-02T00:00:05\", \"admission_state\": \"READY\", \"admission_reason\": \"\", \"next_run_at\": null, \"priority\": 50, \"attempt\": 0, \"admission_updated_at\": null, \"execution_id\": null, \"worker_id\": null, \"lease_id\": null, \"lease_expires_at\": null, \"last_heartbeat_at\": null, \"worker_state\": \"IDLE\", \"retry_count\": 0, \"max_retries\": 3, \"failure_class\": \"\", \"deadline_at\": null, \"resource_requirements\": \"{}\", \"dry_run\": null, \"completed\": 0, \"total\": 0, \"current_operation\": \"\"}, {\"id\": \"u6\", \"job_type\": \"UPLOAD_LOCAL\", \"source_channel\": \"\", \"destination_channel\": \"-1009000000004\", \"status\": \"INTERRUPTED\", \"progress\": 0.0, \"current_item\": \"\", \"detail\": \"not json\", \"error\": \"\", \"destructive\": 0, \"created_at\": \"2026-01-01T00:00:06\", \"updated_at\": \"2026-01-02T00:00:06\", \"admission_state\": \"READY\", \"admission_reason\": \"\", \"next_run_at\": null, \"priority\": 50, \"attempt\": 0, \"admission_updated_at\": null, \"execution_id\": null, \"worker_id\": null, \"lease_id\": null, \"lease_expires_at\": null, \"last_heartbeat_at\": null, \"worker_state\": \"IDLE\", \"retry_count\": 0, \"max_retries\": 3, \"failure_class\": \"\", \"deadline_at\": null, \"resource_requirements\": \"{}\", \"dry_run\": null, \"completed\": 5, \"total\": 2, \"current_operation\": \"\"}], {\"THUMBNAIL_INDEXER\": {\"job_type\": \"THUMBNAIL_INDEXER\", \"status\": \"COMPLETED\", \"error\": \"\", \"updated_at\": \"2026-01-02T00:00:07\", \"completed\": 5, \"total\": 5}, \"METADATA_SYNC\": {\"job_type\": \"METADATA_SYNC\", \"status\": \"FAILED\", \"error\": \"Adult channel unreachable\", \"updated_at\": \"2026-01-02T00:00:08\", \"completed\": 0, \"total\": 0}}]"
+    ],
+    [
+     "watchdogs",
+     "{\"overall\": \"OK\", \"jobs\": [{\"name\": \"t1\", \"metadata\": {\"active_child_operations\": [\"Uploading Adult.mp4\"]}}]}"
+    ],
+    [
+     "governor_status",
+     "{\"traffic_mode\": \"normal\", \"download_flood_wait_remaining\": 12.5, \"download_flood_wait_message\": \"Telegram asked to wait\", \"download_floodwaits_by_channel\": {\"-1009000000001\": 4, \"-1009000000002\": \"x\"}}"
+    ],
+    [
+     "channel_scans",
+     "[{\"channel_id\": \"-1009000000001\", \"name\": \"Films\", \"floodwaits\": 2}, {\"channel_id\": \"-1009000000002\", \"name\": \"Adult\", \"floodwaits\": null}, {\"channel_id\": \"\", \"name\": \"?\", \"floodwaits\": \"many\"}]"
+    ],
+    [
+     "dashboard_stats",
+     "{\"videos\": 12, \"channels\": 4}"
+    ],
+    [
+     "telegram_performance",
+     "{\"rpc_ms\": 120}"
+    ],
+    [
+     "governor_status",
+     "{\"traffic_mode\": \"normal\", \"download_flood_wait_remaining\": 12.5, \"download_flood_wait_message\": \"Telegram asked to wait\", \"download_floodwaits_by_channel\": {\"-1009000000001\": 4, \"-1009000000002\": \"x\"}}"
+    ],
+    [
+     "job_dependencies",
+     "[]"
+    ],
+    [
+     "job_dependencies",
+     "[]"
+    ],
+    [
+     "job_dependencies",
+     "[]"
+    ],
+    [
+     "job_dependencies",
+     "[]"
+    ],
+    [
+     "recent_structured_events",
+     "[{\"ts\": \"2026-01-02T00:00:00\", \"event\": \"job.started\", \"component\": \"jobs\", \"message\": \"\", \"outcome\": \"ok\", \"severity\": \"INFO\"}, {\"ts\": \"2026-01-02T00:00:01\", \"message\": \"Moved Adult.Scene.mp4\", \"event\": \"transfer.item\"}]"
+    ],
+    [
+     "data_versions",
+     "{\"videos\": 3, \"settings\": 1}"
+    ],
+    [
+     "content_automation",
+     "{\"enabled\": true, \"items\": [{\"title\": \"Adult release\", \"state\": \"DOWNLOADING\"}], \"counts\": {\"active\": 1}, \"active_ids\": [\"t1\", \"b4\", \"o5\", \"u6\"]}"
+    ],
+    [
+     "resource_registry",
+     "{\"resources\": 2}"
+    ],
+    [
+     "orchestration",
+     "{\"lanes\": 3}"
+    ],
+    [
+     "resource_lease_snapshot",
+     "[{\"key\": \"transfer\", \"holder\": \"t1\"}]"
+    ],
+    [
+     "execution_lanes",
+     "{\"transfer\": 2}"
+    ],
+    [
+     "background_priority",
+     "{\"active_stage\": \"catalogue\", \"queued_stages\": []}"
+    ]
+   ],
+   "settings_read": [],
+   "side": {},
+   "status": 200,
+   "status_text": "Connected as @archive",
+   "telethon_available": true,
+   "text": "{\"background_pipeline\":{\"active_stage\":\"catalogue\",\"automatic_lane\":\"shared\",\"catalogue_pending\":3,\"interactive_lanes\":[\"authentication\",\"playback\",\"telegram_transfer\"],\"metadata_pending\":1,\"queued_stages\":[],\"snapshot_pending\":2},\"channel_scans\":[{\"channel_id\":\"-1009000000001\",\"floodwaits\":4,\"name\":\"Films\"},{\"channel_id\":\"-1009000000002\",\"floodwaits\":null,\"name\":\"Adult\"},{\"channel_id\":\"\",\"floodwaits\":\"many\",\"name\":\"?\"}],\"content_automation\":{\"active_ids\":[\"t1\",\"b4\",\"o5\",\"u6\"],\"counts\":{\"active\":1},\"enabled\":true,\"items\":[{\"state\":\"DOWNLOADING\",\"title\":\"Adult release\"}]},\"current_job\":{\"admission_reason\":\"\",\"admission_state\":\"READY\",\"admission_updated_at\":null,\"attempt\":0,\"completed\":3,\"created_at\":\"2026-01-01T00:00:01\",\"current_item\":\"Adult.Scene.mp4\",\"current_operation\":\"Moving\",\"deadline_at\":null,\"destination_channel\":\"-1009000000001\",\"destructive\":0,\"detail\":\"{}\",\"dry_run\":null,\"error\":\"FloodWait on Adult\",\"execution_id\":null,\"failure_class\":\"\",\"id\":\"t1\",\"job_type\":\"TELEGRAM_TRANSFER\",\"last_heartbeat_at\":null,\"lease_expires_at\":null,\"lease_id\":null,\"max_retries\":3,\"next_run_at\":null,\"priority\":50,\"progress\":30.0,\"resource_requirements\":\"{}\",\"retry_count\":0,\"source_channel\":\"-1009000000002\",\"status\":\"RUNNING\",\"total\":10,\"updated_at\":\"2026-01-02T00:00:01\",\"worker_id\":null,\"worker_state\":\"IDLE\"},\"data_versions\":{\"settings\":1,\"videos\":3},\"events\":[{\"component\":\"jobs\",\"created_at\":\"2026-01-02T00:00:00\",\"event\":\"job.started\",\"message\":\"job.started\",\"module\":\"jobs\",\"outcome\":\"ok\",\"severity\":\"INFO\",\"ts\":\"2026-01-02T00:00:00\"},{\"created_at\":\"2026-01-02T00:00:01\",\"event\":\"transfer.item\",\"message\":\"Moved Adult.Scene.mp4\",\"module\":\"\",\"outcome\":null,\"severity\":null,\"ts\":\"2026-01-02T00:00:01\"}],\"execution_lanes\":{\"transfer\":2},\"governor\":{\"download_flood_wait_message\":\"Telegram asked to wait\",\"download_flood_wait_remaining\":12.5,\"download_floodwaits_by_channel\":{\"-1009000000001\":4,\"-1009000000002\":\"x\"},\"traffic_mode\":\"normal\"},\"job_orchestration\":{\"lanes\":3},\"jobs\":[{\"admission_reason\":\"\",\"admission_state\":\"READY\",\"attempt\":0,\"completed\":3,\"deadline_at\":null,\"dependencies\":[],\"error\":\"FloodWait on Adult\",\"execution_id\":null,\"failure_class\":\"\",\"id\":\"t1\",\"item\":\"Adult.Scene.mp4\",\"last_heartbeat_at\":null,\"lease_expires_at\":null,\"lease_id\":null,\"max_retries\":3,\"name\":\"Telegram Transfer Manager\",\"next_run_at\":null,\"operation\":\"Moving\",\"parent_automation_item\":\"\",\"parent_job_id\":\"\",\"pending\":7,\"priority\":50,\"progress\":30.0,\"rate_limit_message\":\"Telegram asked to wait\",\"retry_count\":0,\"stage\":null,\"started\":\"2026-01-01T00:00:01\",\"status\":\"RUNNING\",\"total\":10,\"type\":\"TELEGRAM_TRANSFER\",\"updated_at\":\"2026-01-02T00:00:01\",\"watchdog_activity_age\":null,\"watchdog_heartbeat_age\":null,\"watchdog_progress_age\":null,\"watchdog_reason\":\"\",\"watchdog_recovery_generation\":null,\"watchdog_state\":\"UNKNOWN\",\"worker_id\":null,\"worker_state\":\"IDLE\"},{\"admission_reason\":\"\",\"admission_state\":\"READY\",\"attempt\":0,\"completed\":null,\"deadline_at\":null,\"dependencies\":[],\"error\":\"\",\"execution_id\":null,\"failure_class\":\"\",\"id\":\"b4\",\"item\":\"archive.db\",\"last_heartbeat_at\":null,\"lease_expires_at\":null,\"lease_id\":null,\"max_retries\":3,\"name\":\"Backup & Restore \\u00b7 Backup\",\"next_run_at\":null,\"operation\":\"Copying\",\"parent_automation_item\":\"\",\"parent_job_id\":\"\",\"pending\":null,\"priority\":50,\"progress\":0,\"rate_limit_message\":\"Telegram asked to wait\",\"retry_count\":0,\"stage\":null,\"started\":\"2026-01-01T00:00:04\",\"status\":\"RUNNING\",\"total\":null,\"type\":\"BACKUP_CREATE\",\"updated_at\":\"2026-01-02T00:00:04\",\"watchdog_activity_age\":null,\"watchdog_heartbeat_age\":null,\"watchdog_progress_age\":null,\"watchdog_reason\":\"\",\"watchdog_recovery_generation\":null,\"watchdog_state\":\"UNKNOWN\",\"worker_id\":null,\"worker_state\":\"IDLE\"},{\"admission_reason\":\"\",\"admission_state\":\"READY\",\"attempt\":0,\"completed\":0,\"deadline_at\":null,\"dependencies\":[],\"error\":\"\",\"execution_id\":null,\"failure_class\":\"\",\"id\":\"o5\",\"item\":\"Odd clip\",\"last_heartbeat_at\":null,\"lease_expires_at\":null,\"lease_id\":null,\"max_retries\":3,\"name\":\"Telegram Transfer Manager \\u00b7 Telegram\",\"next_run_at\":null,\"operation\":\"\",\"parent_automation_item\":\"\",\"parent_job_id\":\"\",\"pending\":null,\"priority\":50,\"progress\":0,\"rate_limit_message\":\"\",\"retry_count\":0,\"stage\":null,\"started\":\"2026-01-01T00:00:05\",\"status\":\"CANCEL_REQUESTED\",\"total\":0,\"type\":\"MEDIA_MANAGER\",\"updated_at\":\"2026-01-02T00:00:05\",\"watchdog_activity_age\":null,\"watchdog_heartbeat_age\":null,\"watchdog_progress_age\":null,\"watchdog_reason\":\"\",\"watchdog_recovery_generation\":null,\"watchdog_state\":\"UNKNOWN\",\"worker_id\":null,\"worker_state\":\"IDLE\"},{\"admission_reason\":\"\",\"admission_state\":\"READY\",\"attempt\":0,\"completed\":5,\"deadline_at\":null,\"dependencies\":[],\"error\":\"\",\"execution_id\":null,\"failure_class\":\"\",\"id\":\"u6\",\"item\":\"\",\"last_heartbeat_at\":null,\"lease_expires_at\":null,\"lease_id\":null,\"max_retries\":3,\"name\":\"Telegram Transfer Manager \\u00b7 Local\",\"next_run_at\":null,\"operation\":\"\",\"parent_automation_item\":\"\",\"parent_job_id\":\"\",\"pending\":-3,\"priority\":50,\"progress\":0,\"rate_limit_message\":\"\",\"retry_count\":0,\"stage\":null,\"started\":\"2026-01-01T00:00:06\",\"status\":\"INTERRUPTED\",\"total\":2,\"type\":\"UPLOAD_LOCAL\",\"updated_at\":\"2026-01-02T00:00:06\",\"watchdog_activity_age\":null,\"watchdog_heartbeat_age\":null,\"watchdog_progress_age\":null,\"watchdog_reason\":\"\",\"watchdog_recovery_generation\":null,\"watchdog_state\":\"UNKNOWN\",\"worker_id\":null,\"worker_state\":\"IDLE\"}],\"last_jobs\":{\"METADATA_SYNC\":{\"completed\":0,\"error\":\"Adult channel unreachable\",\"job_type\":\"METADATA_SYNC\",\"status\":\"FAILED\",\"total\":0,\"updated_at\":\"2026-01-02T00:00:08\"},\"THUMBNAIL_INDEXER\":{\"completed\":5,\"error\":\"\",\"job_type\":\"THUMBNAIL_INDEXER\",\"status\":\"COMPLETED\",\"total\":5,\"updated_at\":\"2026-01-02T00:00:07\"}},\"other_mode_jobs\":{\"count\":2,\"running\":0},\"paused\":false,\"resource_leases\":[{\"holder\":\"t1\",\"key\":\"transfer\"}],\"resource_registry\":{\"resources\":2},\"stats\":{\"channels\":4,\"videos\":12},\"telegram\":{\"available\":true,\"connected\":true,\"status\":\"Connected as @archive\"},\"telegram_connected\":true,\"telegram_performance\":{\"rpc_ms\":120},\"telegram_status\":\"Connected as @archive\",\"version\":\"30.0.0\",\"watchdogs\":{\"jobs\":[{\"metadata\":{\"active_child_operations\":[\"Uploading Adult.mp4\"]},\"name\":\"t1\"}],\"overall\":\"OK\"}}",
+   "tg_config": "null",
+   "world_enricher": {
+    "metadata_queue": 1,
+    "queue": 3,
+    "snapshot_pending": 2
+   }
+  },
+  {
+   "catalog": [
+    [
+     "-1009000000001",
+     "Films",
+     "sfw"
+    ],
+    [
+     "-1009000000002",
+     "Adult",
+     "nsfw"
+    ],
+    [
+     "-1009000000003",
+     "Odd",
+     "mixed"
+    ]
+   ],
+   "client": false,
+   "connected": true,
    "mode": "nsfw",
    "name": "a wait already over",
    "paused": false,

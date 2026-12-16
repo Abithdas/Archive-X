@@ -138,14 +138,24 @@ def register_system_routes(
     async def watchdogs_status(request: Request):
         """Return watchdog/liveness state for diagnostics and the Operations UI."""
         require_auth(request)
-        return await asyncio.to_thread(jobs.watchdogs.snapshot) if hasattr(jobs, "watchdogs") else {"overall": "UNKNOWN", "jobs": []}
+        if not hasattr(jobs, "watchdogs"):
+            return {"overall": "UNKNOWN", "jobs": []}
+        snapshot = await asyncio.to_thread(jobs.watchdogs.snapshot)
+        from ..core import content_mode as _cm_wd, job_mode as _jm_wd
+        mode = _cm_wd.get_mode(db)
+        return _jm_wd.watchdogs_for_mode(snapshot, _jm_wd.split_by_mode(db, db.active_jobs(), mode)[1], mode == "sfw")
 
     @router.get("/api/diagnostics/ignored-errors")
     def diagnostics_ignored_errors(request: Request):
         """Errors that best-effort code ignored on purpose, most frequent first, so a quiet failure can be traced."""
         require_auth(request)
         from ..core import swallowed
-        return {"ok": True, "items": swallowed.snapshot(100)}
+        return {"ok": True, "items": _ignored_errors_for_mode(swallowed.snapshot(100))}
+
+    def _ignored_errors_for_mode(rows: list) -> list:
+        """In SFW an ignored error keeps where it happened, its type and counts; its text, which can hold a file path, is blank."""
+        from ..core import content_mode as _cm_ignored
+        return [{**r, "message": ""} for r in rows] if _cm_ignored.is_sfw(db) else rows
 
     _diagnostics_views = {"sfw": SnapshotCache(3.0), "nsfw": SnapshotCache(3.0)}   # polled every 5 s by each open Operations page; one answer per mode is shared (each mode lists only its own tasks)
 
@@ -168,6 +178,41 @@ def register_system_routes(
         payload["watchdogs"] = jobs.watchdogs.snapshot() if hasattr(jobs, "watchdogs") else {}
         payload["active_jobs"] = _active_jobs_view()
         payload["telegram"] = telegram.performance_status() if hasattr(telegram, "performance_status") else {}
+        from ..core import content_mode as _cm_diag
+        try:
+            sfw = _cm_diag.get_mode(db) == "sfw"
+        except Exception:
+            sfw = True
+        return _diagnostics_for_sfw(payload) if sfw else payload
+
+    def _diagnostics_for_sfw(payload: dict) -> dict:
+        """The summary as SFW may show it: like the logs (refused in SFW), event and error text can name adult files and channels, so it
+        goes; of the jobs only the SFW mode's are listed, with their text blanked as on the status. Counts stay."""
+        from ..core import job_mode
+        for key in ("recent", "recent_errors"):
+            payload[key] = []
+        payload["ignored_errors"] = [{**r, "message": ""} for r in payload.get("ignored_errors") or [] if isinstance(r, dict)]
+        payload["error_fingerprints"] = {}
+        incidents = payload.get("incident_analysis")
+        if isinstance(incidents, dict):
+            incidents["first_failure"] = None
+            incidents["incidents"] = []
+        text = ("current_item", "current_operation", "error", "message", "source", "source_channels", "destination_channel")
+        areas = [payload.get(a) for a in ("metadata_assets", "telegram_transfer", "content_automation")]
+        areas = [a for a in areas if isinstance(a, dict)]
+        lists = ("active", "recent", "children", "issues")
+        ids = {str(x.get("job_id") or "") for a in areas for k in lists for x in (a.get(k) or []) if isinstance(x, dict)}
+        rows = [r for r in (db.get_job(i) for i in sorted(ids) if i) if r]
+        modes = job_mode.modes_of(db, rows)
+        shown = {i for i, m in modes.items() if m in ("", "sfw")}       # a job no longer saved is not shown either
+        for area in areas:
+            for k in lists:
+                if isinstance(area.get(k), list):
+                    area[k] = [{f: ("" if f in text else v) for f, v in x.items()} for x in area[k]
+                               if isinstance(x, dict) and str(x.get("job_id") or "") in shown and x.get("source") != "structured_event"]
+            if "collection_error" in area:
+                area["collection_error"] = ""
+        payload["watchdogs"] = job_mode.watchdogs_for_mode(payload.get("watchdogs"), job_mode.split_by_mode(db, db.active_jobs(), "sfw")[1], True)
         return payload
 
     @router.get("/api/operations/library-health")
@@ -217,15 +262,18 @@ def register_system_routes(
         require_auth(request)
         from ..core.diagnostics import browser_diagnostics_snapshot, recent_structured_events, observability_snapshot
         from ..ai.ai_evidence import _tail_lines
+        from ..core import content_mode as _cm_play
         eng = ps.get("engine")
-        server = eng.status() if eng else {"running": False}
-        recent=[x for x in recent_structured_events(100) if str(x.get("event") or "").startswith("playback.")][-40:]
+        server = _cm_play.engine_status_for_mode(db, eng.status()) if eng else {"running": False}
+        # in SFW the log text goes, as the logs do: events, the log tail and what browsers sent can name adult videos
+        sfw = _cm_play.is_sfw(db)
+        recent=[] if sfw else [x for x in recent_structured_events(100) if str(x.get("event") or "").startswith("playback.")][-40:]
         playback_log_path = Path(config.PLAYBACK_LOG_PATH)
         return {
             "schema": 1, "kind": "PLAYBACK_DIAGNOSTICS", "captured_at": config.now_iso(),
-            "playback": server, "browser": browser_diagnostics_snapshot(),
+            "playback": server, "browser": {} if sfw else browser_diagnostics_snapshot(),
             "playback_log_path": str(playback_log_path.resolve()),
-            "playback_log_tail": _tail_lines(playback_log_path, 200),
+            "playback_log_tail": [] if sfw else _tail_lines(playback_log_path, 200),
             "recent_playback_events": recent,
             "diagnostic_health": (observability_snapshot(recent_limit=20, errors_limit=10).get("diagnostic_health") or {}),
         }
@@ -280,11 +328,13 @@ def register_system_routes(
             details={"component":"playback","incident":incident,"server_playback":playback,"recent_playback_events":recent},
         )
         playback_log_path = Path(config.PLAYBACK_LOG_PATH)
+        from ..core import content_mode as _cm_incident
+        sfw = _cm_incident.is_sfw(db)     # the incident is still recorded; the log text it is answered with is the logs', not shown in SFW
         return {
             "ok": True, "incident": incident, "playback": playback,
             "playback_log_path": str(playback_log_path.resolve()),
-            "playback_log_tail": _tail_lines(playback_log_path, 120),
-            "recent_playback_events": recent,
+            "playback_log_tail": [] if sfw else _tail_lines(playback_log_path, 120),
+            "recent_playback_events": [] if sfw else recent,
         }
 
     @router.get("/api/diagnostics/metrics")

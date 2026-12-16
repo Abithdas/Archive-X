@@ -671,6 +671,9 @@ def build_router(*, db, governor, telegram, jobs, sessions, login_limiter, token
                 out[key] = {k: ("" if k in text else v) for k, v in out[key].items()}
         if isinstance(out.get("last_jobs"), dict):
             out["last_jobs"] = {k: ({f: ("" if f in text else x) for f, x in v.items()} if isinstance(v, dict) else v) for k, v in out["last_jobs"].items()}
+        wd = out.get("watchdogs")
+        if isinstance(wd, dict) and isinstance(wd.get("jobs"), list):     # the other mode's rows are already gone; children's operations name files
+            out["watchdogs"] = __import__("telegram_archive.core.job_mode", fromlist=["watchdogs_for_mode"]).watchdogs_for_mode(wd, [], True)
         out["events"] = []
         out["channel_scans"] = []
         ca = out.get("content_automation")

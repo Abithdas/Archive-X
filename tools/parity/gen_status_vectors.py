@@ -128,6 +128,11 @@ CASES = [
     case("a governor that cannot be read", governor="broken"),
     case("flood waits that are empty, and a count as text", governor={"download_floodwaits_by_channel": {SFW_C: None, NSFW_C: ""}},
          scans=[{"channel_id": SFW_C, "floodwaits": "3"}, {"channel_id": NSFW_C, "floodwaits": 2}]),
+    case("children's operations in SFW", mode="sfw", jobs=[j for j in JOBS if j["id"] in ("s2", "p3", "b4")], watchdogs={"overall": "OK", "jobs": [
+        {"name": "p3", "state": "HEALTHY", "metadata": {"active_child_count": 1, "active_child_operations": ["Uploading Film.mkv"]}},
+        {"name": "b4", "metadata": "not an object"}, {"name": "x", "metadata": {"active_child_count": 0}}, "not a row"]}),
+    case("children's operations in NSFW", watchdogs={"overall": "OK", "jobs": [
+        {"name": "t1", "metadata": {"active_child_operations": ["Uploading Adult.mp4"]}}]}),
     case("a wait already over", governor={"download_flood_wait_remaining": -5, "download_flood_wait_message": "x"}),
 ]
 

@@ -88,6 +88,14 @@ pub fn status_payload(host: &mut dyn StatusHost) -> R<Value> {
         let last: Map<String, Value> = last.iter().map(|(k, v)| (k.clone(), if let Value::Object(o) = v { blank(o) } else { v.clone() })).collect();
         out["last_jobs"] = Value::Object(last);
     }
+    // the other mode's rows are already gone; the operations a task's children report can name a file
+    if let Some(rows) = out.get_mut("watchdogs").and_then(|w| w.get_mut("jobs")).and_then(Value::as_array_mut) {
+        for meta in rows.iter_mut().filter_map(|r| r.get_mut("metadata")).filter_map(Value::as_object_mut) {
+            if let Some(ops) = meta.get_mut("active_child_operations") {
+                *ops = json!([]);
+            }
+        }
+    }
     out["events"] = json!([]);
     out["channel_scans"] = json!([]);
     if let Some(ca) = out.get_mut("content_automation").and_then(Value::as_object_mut) {

@@ -181,7 +181,7 @@ fn status_matches_python() {
     let text = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/status_cases.json")).unwrap();
     let file: Value = serde_json::from_str(&text).unwrap();
     let cases = file["cases"].as_array().unwrap();
-    assert!(cases.len() >= 55);
+    assert!(cases.len() >= 57);
     for case in cases {
         let mut world = World::new(case);
         let bootstrapping = case["route"] == "bootstrap";
