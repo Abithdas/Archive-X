@@ -450,11 +450,13 @@ def test_a_scan_in_progress_shows_as_a_lane_with_time_and_a_guess(tmp_path):
     c, H = _client(db)
     sid = c.post("/api/local-folders", json={"path": str(tmp_path), "content_rating": "sfw"}, headers=H).json()["id"]   # a lane shows in the mode its folder belongs to
     time.sleep(0.5)
-    lv._state[sid] = {"running": True, "total": 10, "done": 4, "failed": 0, "workers": 2, "started": time.time() - 40}
+    key = int(ls.channel_id(sid))            # the key local_videos.process stores a folder's preparation under
+    lv._state[key] = {"running": True, "total": 10, "done": 4, "failed": 0, "workers": 2, "started": time.time() - 40}
     try:
         rows = [r for r in c.get("/api/telegram-transfer/lanes").json()["jobs"] if r["type"] == "LOCAL_SCAN"]
         assert len(rows) == 1
         row = rows[0]
+        assert row["id"] == f"local:{sid}" and row["source_channel"] == tmp_path.name     # named by its folder, not by a raw number
         assert (row["completed"], row["total"], row["progress"]) == (4, 10, 40.0)
         assert 35 <= row["metrics"]["elapsed_s"] <= 50 and 50 <= row["metrics"]["eta_s"] <= 75      # 40 s for 4, so about 60 s for the other 6
         assert c.get("/api/telegram-transfer/lanes").json()["other_mode_jobs"] == {"count": 0, "running": 0}
@@ -462,7 +464,29 @@ def test_a_scan_in_progress_shows_as_a_lane_with_time_and_a_guess(tmp_path):
         other = c.get("/api/telegram-transfer/lanes").json()
         assert [r for r in other["jobs"] if r["type"] == "LOCAL_SCAN"] == [] and other["other_mode_jobs"] == {"count": 1, "running": 1}
     finally:
-        lv._state.pop(sid, None)
+        lv._state.pop(key, None)
+
+
+def test_an_nsfw_folders_preparation_is_hidden_and_counted_in_sfw_mode(tmp_path):
+    from telegram_archive.engines import local_videos as lv
+    private = tmp_path / "Private"
+    private.mkdir()
+    db = Database(tmp_path / "n.db")
+    c, H = _client(db)
+    assert c.post("/api/content-mode", json={"mode": "nsfw", "new_pin": "2468"}, headers=H).status_code == 200
+    sid = c.post("/api/local-folders", json={"path": str(private), "content_rating": "nsfw"}, headers=H).json()["id"]
+    time.sleep(0.5)
+    key = int(ls.channel_id(sid))
+    lv._state[key] = {"running": True, "total": 8, "done": 2, "failed": 0, "workers": 2, "started": time.time() - 10}
+    try:
+        here = [r for r in c.get("/api/telegram-transfer/lanes").json()["jobs"] if r["type"] == "LOCAL_SCAN"]
+        assert [r["id"] for r in here] == [f"local:{sid}"]                                          # listed in its own mode
+        assert c.post("/api/content-mode", json={"mode": "sfw"}, headers=H).json()["mode"] == "sfw"
+        other = c.get("/api/telegram-transfer/lanes").json()
+        assert [r for r in other["jobs"] if r["type"] == "LOCAL_SCAN"] == []                         # not shown in SFW mode
+        assert other["other_mode_jobs"] == {"count": 1, "running": 1}                                # only counted
+    finally:
+        lv._state.pop(key, None)
 
 
 def test_snapshots_can_be_made_on_request_only_for_videos_on_this_pc(tmp_path, folder):
