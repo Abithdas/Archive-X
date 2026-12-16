@@ -277,7 +277,7 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
 
 ### Phase 2: database layer and settings (3–4 weeks)
 
-1. **`ax-db` write side:**
+1. ~~**`ax-db` write side:**~~ Done (four batches, below). What else routes write sits in one transaction with a table an engine owns (`studio_image_cache` with the studio pictures, `photo_face_suggestion_feedback` with the face groups, `channel_image_cache` with `channels`, checked with PIL), so it moves with that engine:
    - a single writer actor;
    - typed methods for each table group (settings, media, channels, photos, entities, tags, watch history, sessions);
    - each method is recorded from Python's `Database` and replayed, like the job methods (the method in the log).
@@ -295,7 +295,7 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
    - `/api/settings/*` and `/api/upload-policy`; the four GET pages that only read settings are done (read-only, handed to Python whenever its read would write; see the log). Part 1 done (see the log): the `settings` table is Rust's, `set_setting` and Python's other runtime writes hand their rows over, so the write routes can move. Part 2 done (see the log): `POST /api/settings/experience` is saved by Rust. The other write routes stay Python's for now, each for a reason the log gives (an engine, the sealed secrets, Python's own log or host), and `/api/settings/telegram` and `/api/upload-policy` read live Telegram state (Phase 4);
    - ~~`/internal/content-mode` is no longer needed~~ (done with Auth step 5).
    - Moved to Phase 7: the provider keys read from the vault by Rust, and the end of `/internal/provider-keys`. That route says where the running backend's data, database and vault are and which page the desktop window opens on. These are facts of the Python process: the launcher gives the backend `ARCHIVE_X_DATA_DIR`, the tools folder, the landing page and extra variables that the front door does not get, and the backend's own app folder decides the default data folder. Worked out separately by the front door, they could name another folder than the one the backend writes. The route is retired when Rust launches the app and owns its configuration (`ax-config`, already compared with Python at every start). Step 4 is otherwise done.
-5. **Auth:** Rust issues the desktop session cookie as well as checking it; `content_guard` and content mode are fully in Rust. In steps, because `web_sessions` gets one writer (rule 5) and Python must still run on its own (its tests, and without the front door):
+5. ~~**Auth:**~~ Done (five steps, below). Rust issues the desktop session cookie as well as checking it; `content_guard` and content mode are fully in Rust. In steps, because `web_sessions` gets one writer (rule 5) and Python must still run on its own (its tests, and without the front door):
    1. ~~Python's `SessionStore` treats the table as the authority on every lookup, so a session another process ends ends in Python too (its memory copy used to keep it alive).~~ Done (see the log).
    2. ~~Rust issues the desktop start-up session (`/desktop/session`, the launch-secret handoff).~~ Done (see the log).
    3. ~~Rust answers `/login`, `/logout` and `/api/auth/open`, with its own failed-attempt limiter and the same cookie attributes.~~ Done (see the log).
