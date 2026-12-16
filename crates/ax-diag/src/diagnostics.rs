@@ -311,3 +311,150 @@ impl BrowserDiagnostics {
         }))
     }
 }
+
+/// An error a structured event carries: the exception's type, `str(exc)`, and its formatted traceback.
+#[derive(Debug, Clone, Copy)]
+pub struct EventError<'a> {
+    pub type_name: &'a str,
+    pub message: &'a str,
+    pub traceback: &'a str,
+}
+
+/// What `record_event(event=…, level=…, message=…, job_id=…, pipeline=…, operation=…, error=…, details=…)` is given; a value left
+/// out is `None`.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct EventInput<'a> {
+    pub event: &'a str,
+    pub level: &'a str,
+    pub message: &'a str,
+    pub job_id: Option<&'a str>,
+    pub pipeline: Option<&'a Value>,
+    pub operation: Option<&'a str>,
+    pub error: Option<EventError<'a>>,
+    pub details: Option<&'a Map<String, Value>>,
+}
+
+/// Where and when an event is recorded: `config.now_iso()`, `os.getpid()`, `threading.get_ident()` and `ARCHIVE_X_LAUNCH_ID`.
+#[derive(Debug, Clone, Copy)]
+pub struct Origin<'a> {
+    pub now_iso: &'a str,
+    pub pid: u32,
+    pub tid: u64,
+    pub launch_env: Option<&'a str>,
+}
+
+/// The structured event `record_event` hands the ledger (`observability.ingest(_safe(item))`), for the request context `ctx`
+/// (`correlation_snapshot()`; empty outside a request).
+pub fn event_item(input: &EventInput, ctx: &Map<String, Value>, origin: &Origin) -> Map<String, Value> {
+    let has_ctx = !ctx.is_empty();
+    let from_ctx = |key: &str| if has_ctx { ctx.get(key).cloned().unwrap_or(Value::Null) } else { Value::Null };
+    let or_ctx = |own: Option<&str>, key: &str| match own {
+        Some(v) if !v.is_empty() => Value::from(v),
+        _ => from_ctx(key),
+    };
+    let ctx_or_dash = |key: &str| if has_ctx { from_ctx(key) } else { "-".into() };
+    let detail = |key: &str| input.details.and_then(|d| d.get(key)).filter(|v| truthy(v)).cloned();
+    let launch_env = || origin.launch_env.filter(|v| !v.is_empty()).unwrap_or("-").into();
+    let or_empty = |v: Option<&Value>| safe(v.filter(|v| truthy(v)).unwrap_or(&json!({})));
+    let mut item = Map::new();
+    item.insert("ts".into(), origin.now_iso.into());
+    item.insert("pid".into(), origin.pid.into());
+    item.insert("tid".into(), origin.tid.into());
+    item.insert("level".into(), input.level.to_uppercase().into());
+    item.insert("event".into(), input.event.into());
+    item.insert("message".into(), input.message.into());
+    item.insert("job_id".into(), or_ctx(input.job_id, "job_id"));
+    item.insert("operation".into(), or_ctx(input.operation, "operation_id"));
+    item.insert("request_id".into(), ctx_or_dash("request_id"));
+    item.insert("trace_id".into(), ctx_or_dash("trace_id"));
+    item.insert("span_id".into(), ctx_or_dash("span_id"));
+    item.insert("component".into(), detail("component").unwrap_or_else(|| ctx_or_dash("component")));
+    item.insert("launch_id".into(), detail("launch_id").unwrap_or_else(|| if has_ctx { from_ctx("launch_id") } else { launch_env() }));
+    item.insert("pipeline".into(), or_empty(input.pipeline));
+    let details = input.details.map(|d| Value::Object(d.clone()));
+    item.insert("details".into(), or_empty(details.as_ref()));
+    item.insert("context".into(), safe(&Value::Object(ctx.clone())));
+    if let Some(e) = input.error {
+        let chars = e.traceback.chars().count();
+        let tb: String = e.traceback.chars().skip(chars.saturating_sub(12_000)).collect();
+        let fp = crate::observability::error_fingerprint(input.event, e.type_name, e.message, &tb);
+        item.insert("error".into(), json!({"type": e.type_name, "message": e.message, "fingerprint": fp, "traceback": tb}));
+    }
+    item
+}
+
+/// The line `record_event` appends for an event the ledger answered (its `_persist` flag removed), or `None` when the ledger folded it
+/// into an earlier one and it is not one to keep on disk.
+pub fn event_line(mut event: Map<String, Value>) -> Option<String> {
+    let persist = event.shift_remove("_persist").is_none_or(|v| truthy(&v));
+    persist.then(|| ax_core::pyjson::dumps_with(&safe(&Value::Object(event)), false, (",", ":")) + "\n")
+}
+
+/// The structured event file (`system_events.jsonl`), appended one line at a time and moved aside when it reaches its size limit
+/// (`DIAGNOSTICS_EVENT_MAX_BYTES`), keeping `DIAGNOSTICS_EVENT_BACKUPS` older copies as `.1`, `.2`, ….
+#[derive(Debug)]
+pub struct EventStream {
+    path: PathBuf,
+    max_bytes: u64,
+    backups: i64,
+    file: Option<std::fs::File>,
+}
+
+/// What [`EventStream::append`] did besides writing: Python notes a failed rotation as an ignored error
+/// (`diagnostics._rotate_event_file_locked`) and writes the line anyway.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Appended {
+    pub rotation_failed: bool,
+}
+
+impl EventStream {
+    pub fn new(path: impl Into<PathBuf>, max_bytes: u64, backups: i64) -> Self {
+        Self { path: path.into(), max_bytes, backups, file: None }
+    }
+
+    fn copy(&self, n: i64) -> PathBuf {
+        let name = self.path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+        self.path.with_file_name(format!("{name}.{n}"))
+    }
+
+    /// `_rotate_event_file_locked`: when the file is at its limit, the oldest copy goes, each other moves up one, and the file becomes
+    /// `.1` (even with no copies kept).
+    fn rotate(&mut self) -> std::io::Result<()> {
+        match std::fs::metadata(&self.path) {
+            Ok(m) if m.len() >= self.max_bytes => {}
+            _ => return Ok(()),
+        }
+        self.file = None;
+        for idx in (1..=self.backups).rev() {
+            let src = self.copy(idx);
+            if src.exists() {
+                if idx >= self.backups {
+                    match std::fs::remove_file(&src) {
+                        Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(e),
+                        _ => {}
+                    }
+                } else {
+                    std::fs::rename(&src, self.copy(idx + 1))?;
+                }
+            }
+        }
+        std::fs::rename(&self.path, self.copy(1))
+    }
+
+    /// Appends one line, moving the file aside first when it is full. Python's file is line-buffered, so each line reaches the file at
+    /// once, as here.
+    pub fn append(&mut self, line: &str) -> std::io::Result<Appended> {
+        use std::io::Write;
+        let rotation_failed = self.rotate().is_err();
+        if self.file.is_none() {
+            if let Some(dir) = self.path.parent() {
+                std::fs::create_dir_all(dir)?;
+            }
+            self.file = Some(std::fs::OpenOptions::new().create(true).append(true).open(&self.path)?);
+        }
+        if let Some(f) = self.file.as_mut() {
+            f.write_all(line.as_bytes())?;
+        }
+        Ok(Appended { rotation_failed })
+    }
+}

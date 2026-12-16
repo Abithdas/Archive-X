@@ -1,7 +1,10 @@
 //! Replays `diagnostics_cases.json`, recorded from `core/diagnostics.py` by `tools/parity/gen_diagnostics_vectors.py`.
 
 use ax_core::pyjson::dumps;
-use ax_diag::diagnostics::{correlation_summary, redact_text, safe, structured_event_tail, tail_file, BrowserDiagnostics};
+use ax_diag::diagnostics::{
+    correlation_summary, event_item, event_line, redact_text, safe, structured_event_tail, tail_file, BrowserDiagnostics, EventError, EventInput, EventStream, Origin,
+};
+use ax_diag::observability::{Ledger, LedgerConfig};
 use serde_json::{json, Value};
 use std::path::Path;
 
@@ -109,5 +112,58 @@ fn browser_reports_merge_like_python() {
         let field = |k: &str| op.get(k).cloned().unwrap_or(Value::Null);
         state.ingest(&field("session_id"), &field("snapshot"), &field("resources"), &field("events"), &times[i % 3], b["max_resources"].as_i64().unwrap());
         assert_eq!(dumps(&state.snapshot(), true), want.as_str().unwrap(), "op {i} {op}");
+    }
+}
+
+#[test]
+fn recorded_events_and_their_files_are_pythons() {
+    let all = cases();
+    let caller = parse(&all["caller"]).as_object().unwrap().clone();
+    for case in all["streams"].as_array().unwrap() {
+        let name = case["name"].as_str().unwrap();
+        let ctx = parse(&case["ctx"]).as_object().unwrap().clone();
+        let config = LedgerConfig {
+            max_recent: all["recent_limit"].as_u64().unwrap() as usize,
+            max_errors: 100,
+            dedup_window: all["dedup_window"].as_f64().unwrap(),
+            incident_window: 15.0,
+        };
+        let mut ledger = Ledger::new(config, 1000.0, "2027-01-01T00:00:00+00:00");
+        let dir = tempfile::tempdir().unwrap();
+        let mut stream = EventStream::new(dir.path().join("system_events.jsonl"), case["max_bytes"].as_u64().unwrap(), case["backups"].as_i64().unwrap());
+        let ops: Vec<Value> = serde_json::from_value(parse(&case["ops"])).unwrap();
+        for (i, op) in ops.iter().enumerate() {
+            let a = &op["args"];
+            let s = |k: &str| a.get(k).and_then(Value::as_str);
+            let tb = case["tracebacks"][i].as_str();
+            let error = a
+                .get("error")
+                .map(|e| EventError { type_name: e["type"].as_str().unwrap(), message: e["message"].as_str().unwrap(), traceback: tb.unwrap() });
+            let input = EventInput {
+                event: s("event").unwrap(),
+                level: s("level").unwrap_or("INFO"),
+                message: s("message").unwrap_or(""),
+                job_id: s("job_id"),
+                pipeline: a.get("pipeline"),
+                operation: s("operation"),
+                error,
+                details: a.get("details").and_then(Value::as_object),
+            };
+            let origin = Origin { now_iso: op["now"].as_str().unwrap(), pid: 4242, tid: 777, launch_env: case["env"].as_str() };
+            let item = event_item(&input, &ctx, &origin);
+            assert_eq!(dumps(&Value::Object(item.clone()), true), case["given"][i].as_str().unwrap(), "{name}: op {i}");
+            let item = safe(&Value::Object(item)).as_object().unwrap().clone();
+            let event = ledger.ingest(&item, &ctx, &caller, op["mono"].as_f64().unwrap()).unwrap();
+            if let Some(line) = event_line(event) {
+                assert!(!stream.append(&line).unwrap().rotation_failed, "{name}: op {i}");
+            }
+        }
+        let mut got = serde_json::Map::new();
+        let mut names: Vec<_> = std::fs::read_dir(dir.path()).unwrap().map(|e| e.unwrap().file_name().into_string().unwrap()).collect();
+        names.sort();
+        for n in names {
+            got.insert(n.clone(), std::fs::read_to_string(dir.path().join(&n)).unwrap().into());
+        }
+        assert_eq!(Value::Object(got), case["files"], "{name}");
     }
 }

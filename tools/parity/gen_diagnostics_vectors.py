@@ -4,7 +4,9 @@
 - `_tail_file` and `structured_event_tail`: event files written byte by byte into a temporary log folder (the current file and its
   rotated copies), read back with a limit; the answer, and how many lines were noted as unreadable;
 - `correlation_summary` over lists of events, with the ledger's health fixed by the case;
-- `ingest_browser_diagnostics` and `browser_diagnostics_snapshot`: a script of browser reports with the clock fixed.
+- `ingest_browser_diagnostics` and `browser_diagnostics_snapshot`: a script of browser reports with the clock fixed;
+- `record_event` and `_rotate_event_file_locked`: scripts of events written into a temporary log folder with a small size limit, with
+  the request context, the clocks, the process and thread ids and the ledger fixed; each item the ledger was given, and the files left.
 
 Each answer is kept as its JSON text (the key order is what the evidence report reads), or as the exception's type. Files are kept as
 hex. `crates/ax-diag/tests/diagnostics.rs` replays the cases.
@@ -146,6 +148,141 @@ BROWSER = [
 ]
 
 
+CTX = {"request_id": "req-1", "trace_id": "tr-1", "span_id": "sp-1", "operation_id": "op-ctx", "job_id": "job-ctx", "component": "http", "launch_id": "L-ctx"}
+CALLER = {"file": "worker.py", "line": 7, "function": "run"}
+
+
+def rec(mono, now, **args):
+    return {"mono": mono, "now": now, "args": args}
+
+
+def err(kind, message):
+    return {"type": kind, "message": message}
+
+
+STREAMS = [
+    {"name": "rotation keeps two copies", "max_bytes": 1500, "backups": 2, "ctx": CTX, "env": None, "ops": [
+        rec(1000.0 + i, f"2027-01-01T00:00:{i:02d}+00:00", event=f"step.{i}", message=f"step {i} done " + "x" * 120) for i in range(16)
+    ]},
+    {"name": "no copies kept still moves the file aside", "max_bytes": 900, "backups": 0, "ctx": CTX, "env": None, "ops": [
+        rec(1000.0 + i, "2027-01-01T00:00:00+00:00", event=f"e{i}", message="m" * 200) for i in range(8)
+    ]},
+    {"name": "repeats are written once and every tenth time", "max_bytes": 10 ** 7, "backups": 5, "ctx": CTX, "env": None, "ops": [
+        rec(1000.0 + i, "2027-01-01T00:00:00+00:00", event="same", level="warn", message="again") for i in range(21)
+    ]},
+    {"name": "what an event carries", "max_bytes": 10 ** 7, "backups": 5, "ctx": CTX, "env": "L-env", "ops": [
+        rec(1000.0, "2027-01-01T00:00:00+00:00", event="plain"),
+        rec(1001.0, "2027-01-01T00:00:01+00:00", event="ids", job_id="j-own", operation="op-own", level="error", message="failed \u00e9\U0001f600"),
+        rec(1002.0, "2027-01-01T00:00:02+00:00", event="blank ids", job_id="", operation="", message=""),
+        rec(1003.0, "2027-01-01T00:00:03+00:00", event="details", details={"component": "worker", "launch_id": "L-details", "token": "t", "nested": {"api_key": "k"}},
+            pipeline={"stage": 2, "password": "p", "items": [{"secret": 1}]}),
+        rec(1004.0, "2027-01-01T00:00:04+00:00", event="empty details", details={}, pipeline={}),
+        rec(1005.0, "2027-01-01T00:00:05+00:00", event="failure", level="ERROR", message="it broke", error=err("ValueError", "bad value")),
+        rec(1006.0, "2027-01-01T00:00:06+00:00", event="long failure", level="CRITICAL", error=err("RuntimeError", "y" * 13000)),
+        rec(1007.0, "2027-01-01T00:00:07+00:00", event="odd level", level="Debug2"),
+        rec(1008.0, "2027-01-01T00:00:08+00:00", event="blank details", details={"component": "", "launch_id": None}),
+    ]},
+    {"name": "a context with a secret-named field", "max_bytes": 10 ** 7, "backups": 5, "ctx": {**CTX, "auth_token": "t0k"}, "env": None, "ops": [
+        rec(1000.0, "2027-01-01T00:00:00+00:00", event="ctx"),
+    ]},
+    {"name": "an empty launch id in the environment", "max_bytes": 10 ** 7, "backups": 5, "ctx": {}, "env": "", "ops": [
+        rec(1000.0, "2027-01-01T00:00:00+00:00", event="bare"),
+    ]},
+    {"name": "a file exactly at its limit is moved aside", "max_bytes": "the first line", "backups": 2, "ctx": CTX, "env": None, "ops": [
+        rec(1000.0 + i, "2027-01-01T00:00:00+00:00", event=f"e{i}", message="same length") for i in range(3)
+    ]},
+    {"name": "no request context", "max_bytes": 10 ** 7, "backups": 5, "ctx": {}, "env": "L-env", "ops": [
+        rec(1000.0, "2027-01-01T00:00:00+00:00", event="bare"),
+        rec(1001.0, "2027-01-01T00:00:01+00:00", event="own ids", job_id="j", operation="o", details={"component": "c"}),
+        rec(1002.0, "2027-01-01T00:00:02+00:00", event="failure", level="ERROR", error=err("KeyError", "'k'")),
+    ]},
+    {"name": "no request context and no launch id", "max_bytes": 10 ** 7, "backups": 5, "ctx": {}, "env": None, "ops": [
+        rec(1000.0, "2027-01-01T00:00:00+00:00", event="bare"),
+        rec(1001.0, "2027-01-01T00:00:01+00:00", event="details launch", details={"launch_id": "L-d"}),
+    ]},
+]
+
+
+def reset_ledger(obs, config):
+    from collections import Counter, deque
+    from datetime import datetime
+    obs._MAX_RECENT, obs._MAX_ERRORS = config.DIAGNOSTICS_RECENT_EVENT_LIMIT, 100
+    obs._RECENT, obs._ERROR_RECENT = deque(maxlen=obs._MAX_RECENT), deque(maxlen=obs._MAX_ERRORS)
+    for name in ("_LEVELS", "_EVENTS", "_COMPONENTS", "_ERROR_FINGERPRINTS", "_DUPLICATES", "_HTTP_BY_METHOD", "_HTTP_BY_STATUS", "_HTTP_BY_PATH"):
+        setattr(obs, name, Counter())
+    obs._LAST_EVENT = {}
+    obs._HTTP_TOTAL = obs._HTTP_ERRORS = 0
+    obs._HTTP_LATENCY_MS = deque(maxlen=1000)
+    obs._STARTED = 1000.0
+    obs._HTTP_STARTED_AT = datetime.fromisoformat("2027-01-01T00:00:00+00:00")
+
+
+def run_stream(case, tmp: Path):
+    if case["max_bytes"] == "the first line":   # the limit is the first line's own size, found by writing it once without one
+        first = run_stream({**case, "name": case["name"] + " (sizing)", "max_bytes": 10 ** 7, "ops": case["ops"][:1]}, tmp)
+        case = {**case, "max_bytes": len(first["files"]["system_events.jsonl"].encode())}
+    import os
+    from telegram_archive import config
+    from telegram_archive.core import diagnostics as dg, observability as obs
+    folder = tmp / ("stream_" + case["name"].replace(" ", "_"))
+    folder.mkdir()
+    clock = {"mono": 0.0, "now": ""}
+
+    class Clock:
+        @staticmethod
+        def monotonic():
+            return clock["mono"]
+
+    given = []
+    real_ingest = obs.ingest
+
+    def ingest(item):
+        given.append(json.dumps(item))
+        return real_ingest(item)
+
+    saved = (obs.time, obs.context_snapshot, obs._caller, obs.ingest, dg.correlation_snapshot, config.now_iso, os.getpid, dg.threading.get_ident,
+             config.LOG_DIR, config.DIAGNOSTICS_EVENT_MAX_BYTES, config.DIAGNOSTICS_EVENT_BACKUPS, os.environ.get("ARCHIVE_X_LAUNCH_ID"))
+    obs.time, obs.context_snapshot, obs._caller, obs.ingest = Clock, (lambda: dict(case["ctx"])), (lambda: dict(CALLER)), ingest
+    dg.correlation_snapshot, config.now_iso = (lambda: dict(case["ctx"])), (lambda: clock["now"])
+    os.getpid, dg.threading.get_ident = (lambda: 4242), (lambda: 777)
+    config.LOG_DIR, config.DIAGNOSTICS_EVENT_MAX_BYTES, config.DIAGNOSTICS_EVENT_BACKUPS = folder, case["max_bytes"], case["backups"]
+    if case["env"] is None:
+        os.environ.pop("ARCHIVE_X_LAUNCH_ID", None)
+    else:
+        os.environ["ARCHIVE_X_LAUNCH_ID"] = case["env"]
+    reset_ledger(obs, config)
+    try:
+        for op in case["ops"]:
+            clock["mono"], clock["now"] = op["mono"], op["now"]
+            args = dict(op["args"])
+            if "error" in args:
+                e = args["error"]
+                args["error"] = {"ValueError": ValueError, "RuntimeError": RuntimeError, "KeyError": KeyError}[e["type"]](e["message"] if e["type"] != "KeyError" else "k")
+            dg.record_event(**args)
+        dg._flush_at_exit()
+        dg._DIAG_FH, dg._DIAG_PATH = None, None
+    finally:
+        (obs.time, obs.context_snapshot, obs._caller, obs.ingest, dg.correlation_snapshot, config.now_iso, os.getpid, dg.threading.get_ident,
+         config.LOG_DIR, config.DIAGNOSTICS_EVENT_MAX_BYTES, config.DIAGNOSTICS_EVENT_BACKUPS, env) = saved
+        if env is None:
+            os.environ.pop("ARCHIVE_X_LAUNCH_ID", None)
+        else:
+            os.environ["ARCHIVE_X_LAUNCH_ID"] = env
+        reset_ledger(obs, config)
+    files = {p.name: p.read_text(encoding="utf-8") for p in sorted(folder.iterdir())}
+    tracebacks = []
+    for op in case["ops"]:
+        e = op["args"].get("error")
+        if e:
+            import traceback
+            exc = {"ValueError": ValueError, "RuntimeError": RuntimeError, "KeyError": KeyError}[e["type"]](e["message"] if e["type"] != "KeyError" else "k")
+            tracebacks.append("".join(traceback.format_exception(type(exc), exc, exc.__traceback__)))
+        else:
+            tracebacks.append(None)
+    return {"name": case["name"], "max_bytes": case["max_bytes"], "backups": case["backups"], "ctx": json.dumps(case["ctx"]), "env": case["env"],
+            "ops": json.dumps(case["ops"]), "tracebacks": tracebacks, "given": given, "files": files}
+
+
 def run_tail(case, tmp: Path):
     from telegram_archive import config
     from telegram_archive.core import diagnostics as dg, swallowed
@@ -217,6 +354,7 @@ def build() -> str:
         tails = [run_tail(c, tmp) for c in TAILS]
         unsure = [run_tail(c, tmp) for c in UNSURE_TAILS]
         file_tails = [run_file_tail(c, tmp) for c in FILE_TAILS]
+        streams = [run_stream(c, tmp) for c in STREAMS]
     data = {
         "redact": [[t, dg._redact_text(t)] for t in REDACT],
         "safe": [[json.dumps(v), json.dumps(dg._safe(v))] for v in SAFE],
@@ -224,6 +362,8 @@ def build() -> str:
         "health": json.dumps(HEALTH), "incident_window": config.DIAGNOSTICS_INCIDENT_WINDOW_SECONDS,
         "correlations": [run_correlation(c) for c in CORRELATIONS],
         "browser": run_browser(),
+        "streams": streams, "caller": json.dumps(CALLER), "recent_limit": config.DIAGNOSTICS_RECENT_EVENT_LIMIT,
+        "dedup_window": config.DIAGNOSTICS_DEDUP_WINDOW_SECONDS,
     }
     return json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
 
