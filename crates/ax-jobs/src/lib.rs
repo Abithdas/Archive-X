@@ -7,5 +7,6 @@ pub mod execution;
 pub mod lifecycle;
 pub mod manager_policy;
 pub mod orchestrator;
+pub mod queueing;
 pub mod recovery;
 pub mod supervision;

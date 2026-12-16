@@ -61,6 +61,7 @@ jobs:
       - run: python tools/parity/gen_controls_vectors.py --check
       - run: python tools/parity/gen_lifecycle_vectors.py --check
       - run: python tools/parity/gen_execution_vectors.py --check
+      - run: python tools/parity/gen_queueing_vectors.py --check
       - run: python tools/parity/gen_manager_policy_vectors.py --check
       - run: python tools/parity/gen_scene_parser_vectors.py --check
       - run: python tools/parity/gen_screen_names_vectors.py --check

@@ -234,7 +234,8 @@ fn job_str<'a>(job: &'a Map<String, Value>, key: &str) -> &'a str {
     job.get(key).and_then(Value::as_str).unwrap_or("")
 }
 
-fn priority_of(job: &Map<String, Value>) -> i64 {
+/// `job_priority(job)`.
+pub fn priority_of(job: &Map<String, Value>) -> i64 {
     job_priority(job.get("priority"), job_str(job, "job_type"), job.get("detail"))
 }
 
