@@ -151,7 +151,7 @@ def boot(name, **world):
 CASES += [
     boot("bootstrap with nothing set"),
     boot("bootstrap with everything set", tg_config={"api_id": 12345, "api_hash": LONG_HASH, "phone": "+100"}, client=True,
-         settings={"stashdb_api_key": "stash-key-0123456789", "tpdb_api_token": "tpdb-token-0123456789", "ta_autoplay": "false", "ta_autonext": "0",
+         settings={"stashdb_api_key": "xxxx-not-a-key-xxxx", "tpdb_api_token": "yyyy-not-a-key-yyyy", "ta_autoplay": "false", "ta_autonext": "0",
                    "ta_autonext_mode": "random", "ax_theme_mode": "auto-time", "ax_theme_preset": "teal-coral", "ax_grid_density": "spacious",
                    "ta_live_seek_preview": "False", "ta_hover_trailers": "yes", "ta_pages_sfw": "/photos,/nope,,/ai,/photos",
                    "ta_pages_nsfw": "/operations", "ta_resume_prompt": "0", "ta_partial_cache_prompt": "1"},

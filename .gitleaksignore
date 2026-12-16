@@ -6,3 +6,6 @@
 d8a4fadf1f4088c9ec1620892813cebc89ad955d:crates/ax-core/tests/scene_parser_cases.json:generic-api-key:25194
 # 2. This file, commit 276a3f3: its first version quoted that recorded text in a comment, which the scanner read as the same finding again.
 276a3f31968655c365049b9406aff12cee9bc25a:.gitleaksignore:generic-api-key:2
+# 3. tools/parity/gen_status_vectors.py, commit c5074eb: a made-up StashDB key the bootstrap recorder masks (its masked form is the test).
+#    Not a credential; the next commit replaced it with text no rule reads as a key.
+c5074ebf73536b4a15b025a2760ca438ac246b15:tools/parity/gen_status_vectors.py:generic-api-key:149
