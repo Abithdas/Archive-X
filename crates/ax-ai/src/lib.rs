@@ -6,4 +6,4 @@ pub mod knowledge;
 pub mod persistence;
 mod pytext;
 pub mod safety;
-mod settings;
+pub mod settings;

@@ -277,3 +277,24 @@ def test_the_assistants_log_job_and_diagnostics_tools_in_sfw_name_no_adult_file(
     assert mine["found"] is True and mine["job"]["status"] == "RUNNING" and "events" not in mine["job"]
     jobs = tools.execute("get_jobs")
     assert [j["id"] for j in jobs["jobs"] if j.get("id")] == [own] and jobs["other_mode"]["count"] == 0     # the adult one has finished
+
+
+def test_the_assistants_notebook_and_conversations_are_kept_apart_by_mode(world):
+    """What the assistant wrote down or was asked in NSFW names adult files: SFW has its own notebook and investigations."""
+    from telegram_archive.ai.ai_knowledge import Findings
+    db, c = world
+    mode(c, "nsfw")
+    Findings(db).record("issue", "Thumbnails missing for Adult channel", "seen on Adult/secret_clip.mp4")
+    adult = c.post("/api/ai/investigations", json={"title": "Why Adult/secret_clip.mp4 stops"}, headers=H).json()["investigation"]["id"]
+    db.ai_add_chat_message("c", "user", "look at Adult/secret_clip.mp4", investigation_id=adult)
+    assert "secret_clip" in c.get("/api/ai/findings").text and "secret_clip" in c.get("/api/ai/investigations").text
+    mode(c, "sfw")
+    for url in ("/api/ai/findings", "/api/ai/investigations", "/api/ai/history"):
+        assert "secret_clip" not in c.get(url).text and "Adult" not in c.get(url).text, url
+    assert c.post("/api/ai/investigations/select", json={"investigation_id": adult}, headers=H).status_code == 404
+    finding = Findings(db).list(None, 50)
+    assert finding == [] and Findings(db).counts()["OPEN"] == 0
+    assert Findings(db).record("issue", "Thumbnails missing for Adult channel")["repeat"] is False   # SFW's own, not the NSFW one
+    mode(c, "nsfw")
+    assert c.get("/api/ai/history").json()["investigation"]["id"] == adult                    # each mode keeps its own choice
+    assert len(Findings(db).list(None, 50)) == 1

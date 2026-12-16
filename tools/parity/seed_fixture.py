@@ -317,7 +317,7 @@ def seed_photos(c, data_dir: Path):
 
 
 def seed_ai(c):
-    """The assistant's notebook: two investigations (the second one active), messages, observations and evidence, so the front door's
+    """The assistant's notebook: three NSFW investigations (the second one active) and one SFW one, messages, observations and evidence, so the front door's
     /api/ai/history and /api/ai/investigations answer instead of handing the request to Python (which repairs an empty notebook)."""
     for t in ("ai_evidence_history", "ai_observations", "ai_chat_messages", "ai_investigations"):
         c.execute(f"DELETE FROM {t}")
@@ -327,7 +327,12 @@ def seed_ai(c):
         (2, "Uploads stop — “Lola & Leo” ü", "ACTIVE", "DIAGNOSE", "sess-1", "Remux was silent", iso(10), iso(2)),
         (3, "Old one", "DONE", "DONE", "", "", iso(60), iso(2)),
     ])
+    # each content mode has its own investigations (an old row counts as NSFW): one for SFW, with its own active choice
+    c.execute("INSERT INTO ai_investigations(id,title,status,stage,local_session_id,summary,content_mode,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)",
+              (4, "Films check", "ACTIVE", "OBSERVE", "", "", "sfw", iso(20), iso(1)))
     c.execute("INSERT INTO settings(key,value) VALUES('ai_active_investigation_id','2') ON CONFLICT(key) DO UPDATE SET value=excluded.value")
+    c.execute("INSERT INTO settings(key,value) VALUES('ai_active_investigation_id_sfw','4') ON CONFLICT(key) DO UPDATE SET value=excluded.value")
+    c.execute("INSERT INTO ai_chat_messages(conversation_id,role,content,response_id,created_at,investigation_id) VALUES('conv-s','user','about the films','',?,4)", (iso(1),))
     for i in range(1, 8):
         c.execute("INSERT INTO ai_chat_messages(conversation_id,role,content,response_id,created_at,investigation_id) VALUES(?,?,?,?,?,?)",
                   (f"conv-{i % 2}", "user" if i % 2 else "assistant", f"message {i} with ünïcode and \"quotes\"", f"r{i}" if i % 2 == 0 else "", iso(9 - i), 2 if i < 6 else 1))

@@ -145,6 +145,12 @@
    "ai_observations": {
     "investigation_id": "INTEGER"
    },
+   "ai_investigations": {
+    "content_mode": "TEXT NOT NULL DEFAULT 'nsfw'"
+   },
+   "ai_findings": {
+    "content_mode": "TEXT NOT NULL DEFAULT 'nsfw'"
+   },
    "timeline_preview_cache": {
     "frame_times": "TEXT",
     "frames_path": "TEXT"

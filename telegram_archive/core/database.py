@@ -2082,6 +2082,9 @@ class Database:
             "thumbnail_cache": {"visual_hash": "TEXT"},
             "ai_chat_messages": {"investigation_id": "INTEGER"},
             "ai_observations": {"investigation_id": "INTEGER"},
+            # the content mode an investigation or a finding was made in: each mode has its own (one written before counts as NSFW)
+            "ai_investigations": {"content_mode": "TEXT NOT NULL DEFAULT 'nsfw'"},
+            "ai_findings": {"content_mode": "TEXT NOT NULL DEFAULT 'nsfw'"},
             "timeline_preview_cache": {"frame_times": "TEXT", "frames_path": "TEXT"},
             "local_playback_snapshots": {
                 "duration": "REAL DEFAULT 0", "width": "INTEGER DEFAULT 0", "height": "INTEGER DEFAULT 0",
