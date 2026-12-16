@@ -4,3 +4,4 @@
 
 pub mod manager_policy;
 pub mod orchestrator;
+pub mod recovery;
