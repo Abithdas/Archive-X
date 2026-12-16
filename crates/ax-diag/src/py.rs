@@ -213,6 +213,44 @@ pub fn parses_as_hex(text: &str) -> bool {
     digits > 0 && !last_underscore
 }
 
+/// `json.dumps(value, indent=indent, ensure_ascii=ascii)`: one item a line, `", "` replaced by `","` at the line ends, and empty
+/// lists and dicts kept as `[]` and `{}`.
+pub fn dumps_indent(value: &Value, indent: usize, ascii: bool) -> String {
+    fn go(v: &Value, indent: usize, ascii: bool, level: usize, out: &mut String) {
+        let pad = |n: usize| " ".repeat(indent * n);
+        match v {
+            Value::Array(a) if !a.is_empty() => {
+                out.push('[');
+                for (i, x) in a.iter().enumerate() {
+                    out.push_str(if i == 0 { "\n" } else { ",\n" });
+                    out.push_str(&pad(level + 1));
+                    go(x, indent, ascii, level + 1, out);
+                }
+                out.push('\n');
+                out.push_str(&pad(level));
+                out.push(']');
+            }
+            Value::Object(o) if !o.is_empty() => {
+                out.push('{');
+                for (i, (k, x)) in o.iter().enumerate() {
+                    out.push_str(if i == 0 { "\n" } else { ",\n" });
+                    out.push_str(&pad(level + 1));
+                    out.push_str(&ax_core::pyjson::dumps_with(&Value::String(k.clone()), ascii, (", ", ": ")));
+                    out.push_str(": ");
+                    go(x, indent, ascii, level + 1, out);
+                }
+                out.push('\n');
+                out.push_str(&pad(level));
+                out.push('}');
+            }
+            leaf => out.push_str(&ax_core::pyjson::dumps_with(leaf, ascii, (", ", ": "))),
+        }
+    }
+    let mut out = String::new();
+    go(value, indent, ascii, 0, &mut out);
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

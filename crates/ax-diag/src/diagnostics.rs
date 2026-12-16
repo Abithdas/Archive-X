@@ -17,23 +17,27 @@ use std::sync::OnceLock;
 
 const REDACTED: &str = "<REDACTED>";
 
+/// The patterns of `_redact_text`, as Python's `re` reads them; each replaces what follows its first group.
+pub(crate) fn redaction_patterns() -> Vec<String> {
+    let not_sep = r"[^,\s\x1c-\x1f]+";
+    let value = format!("{S}*[=:]{S}*");
+    vec![
+        format!("(?i)({}[_-]?{}{value}){not_sep}", ci("api"), ci("hash")),
+        format!("(?i)({}[_-]?{}{value}){not_sep}", ci("api"), ci("key")),
+        format!("(?i)({}{value}){not_sep}", ci("password")),
+        format!("(?i)({}{value}){not_sep}", ci("token")),
+        format!(r"(?i)({}{S}*:{S}*{}{S}+)[^\s\x1c-\x1f]+", ci("authorization"), ci("bearer")),
+        format!(r"(?i)({}{value})[+\d][\d\s\x1c-\x1f-]+", ci("phone")),
+    ]
+}
+
+pub(crate) fn compile(pattern: &str) -> Regex {
+    Regex::new(pattern).unwrap_or_else(|e| panic!("pattern {pattern}: {e}"))
+}
+
 fn rules() -> &'static [Regex] {
     static RULES: OnceLock<Vec<Regex>> = OnceLock::new();
-    RULES.get_or_init(|| {
-        let not_sep = r"[^,\s\x1c-\x1f]+";
-        let value = format!("{S}*[=:]{S}*");
-        [
-            format!("(?i)({}[_-]?{}{value}){not_sep}", ci("api"), ci("hash")),
-            format!("(?i)({}[_-]?{}{value}){not_sep}", ci("api"), ci("key")),
-            format!("(?i)({}{value}){not_sep}", ci("password")),
-            format!("(?i)({}{value}){not_sep}", ci("token")),
-            format!(r"(?i)({}{S}*:{S}*{}{S}+)[^\s\x1c-\x1f]+", ci("authorization"), ci("bearer")),
-            format!(r"(?i)({}{value})[+\d][\d\s\x1c-\x1f-]+", ci("phone")),
-        ]
-        .iter()
-        .map(|p| Regex::new(p).unwrap_or_else(|e| panic!("pattern {p}: {e}")))
-        .collect()
-    })
+    RULES.get_or_init(|| redaction_patterns().iter().map(|p| compile(p)).collect())
 }
 
 /// `_redact_text`: hashes, keys, passwords, tokens, bearer tokens and phone numbers after their name replaced by `<REDACTED>`.
@@ -397,6 +401,7 @@ pub struct EventStream {
     path: PathBuf,
     max_bytes: u64,
     backups: i64,
+    newline: &'static str,
     file: Option<std::fs::File>,
 }
 
@@ -408,8 +413,14 @@ pub struct Appended {
 }
 
 impl EventStream {
+    /// The stream at `path`. Lines end as Python's text-mode file ends them on this system: `\r\n` on Windows, `\n` elsewhere.
     pub fn new(path: impl Into<PathBuf>, max_bytes: u64, backups: i64) -> Self {
-        Self { path: path.into(), max_bytes, backups, file: None }
+        Self::with_newline(path, max_bytes, backups, if cfg!(windows) { "\r\n" } else { "\n" })
+    }
+
+    /// The stream with its line ending given (the recorded cases were made where it is `\n`).
+    pub fn with_newline(path: impl Into<PathBuf>, max_bytes: u64, backups: i64, newline: &'static str) -> Self {
+        Self { path: path.into(), max_bytes, backups, newline, file: None }
     }
 
     fn copy(&self, n: i64) -> PathBuf {
@@ -441,8 +452,8 @@ impl EventStream {
         std::fs::rename(&self.path, self.copy(1))
     }
 
-    /// Appends one line, moving the file aside first when it is full. Python's file is line-buffered, so each line reaches the file at
-    /// once, as here.
+    /// Appends one line (ending in `\n`), moving the file aside first when it is full. Python's file is line-buffered, so each line
+    /// reaches the file at once, as here.
     pub fn append(&mut self, line: &str) -> std::io::Result<Appended> {
         use std::io::Write;
         let rotation_failed = self.rotate().is_err();
@@ -453,7 +464,9 @@ impl EventStream {
             self.file = Some(std::fs::OpenOptions::new().create(true).append(true).open(&self.path)?);
         }
         if let Some(f) = self.file.as_mut() {
-            f.write_all(line.as_bytes())?;
+            // Python's text mode turns each `\n` of the line into the system's line ending
+            let text = if self.newline == "\n" { std::borrow::Cow::Borrowed(line) } else { std::borrow::Cow::Owned(line.replace('\n', self.newline)) };
+            f.write_all(text.as_bytes())?;
         }
         Ok(Appended { rotation_failed })
     }

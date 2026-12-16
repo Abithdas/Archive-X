@@ -130,7 +130,8 @@ fn recorded_events_and_their_files_are_pythons() {
         };
         let mut ledger = Ledger::new(config, 1000.0, "2027-01-01T00:00:00+00:00");
         let dir = tempfile::tempdir().unwrap();
-        let mut stream = EventStream::new(dir.path().join("system_events.jsonl"), case["max_bytes"].as_u64().unwrap(), case["backups"].as_i64().unwrap());
+        // recorded where lines end in `\n`; on Windows Python's own file (and `EventStream::new`) ends them in `\r\n`
+        let mut stream = EventStream::with_newline(dir.path().join("system_events.jsonl"), case["max_bytes"].as_u64().unwrap(), case["backups"].as_i64().unwrap(), "\n");
         let ops: Vec<Value> = serde_json::from_value(parse(&case["ops"])).unwrap();
         for (i, op) in ops.iter().enumerate() {
             let a = &op["args"];
@@ -166,4 +167,18 @@ fn recorded_events_and_their_files_are_pythons() {
         }
         assert_eq!(Value::Object(got), case["files"], "{name}");
     }
+}
+
+#[test]
+fn the_stream_ends_lines_as_python_does_on_this_system() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("system_events.jsonl");
+    let mut stream = EventStream::new(&path, 1 << 20, 5);
+    stream.append("{\"a\":1}\n").unwrap();
+    stream.append("{\"b\":2}\n").unwrap();
+    let want = if cfg!(windows) { "{\"a\":1}\r\n{\"b\":2}\r\n" } else { "{\"a\":1}\n{\"b\":2}\n" };
+    assert_eq!(std::fs::read_to_string(&path).unwrap(), want);
+    let mut crlf = EventStream::with_newline(dir.path().join("crlf.jsonl"), 1 << 20, 5, "\r\n");
+    crlf.append("x\n").unwrap();
+    assert_eq!(std::fs::read(dir.path().join("crlf.jsonl")).unwrap(), b"x\r\n");
 }
