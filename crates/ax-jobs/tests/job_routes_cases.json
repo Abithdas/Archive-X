@@ -24120,6 +24120,7177 @@
    }
   },
   {
+   "body": {
+    "destination_channel": "-1002",
+    "folder": "/media/in",
+    "source": "local"
+   },
+   "calls": [
+    [
+     "validate_local_upload_folder",
+     "/media/in"
+    ],
+    [
+     "create_job",
+     "UPLOAD_LOCAL",
+     "",
+     "-1002",
+     false,
+     {
+      "detail": "{\"source\": \"local\", \"workflow\": \"PROCESS\", \"preparation\": \"METADATA_ASSETS_FIRST\", \"auto_confirm\": true, \"resolution_filter\": \"ANY\", \"media_type\": \"VIDEO\", \"orientation\": \"BOTH\", \"folder\": \"/media/in\", \"destination_channel\": \"-1002\", \"include_subfolders\": false, \"delete_local_after_delivery\": true, \"oversized_file_policy\": \"optimize\", \"split_upload\": false, \"source_mode\": \"LOCAL\", \"destination_mode\": \"TELEGRAM\"}"
+     }
+    ],
+    [
+     "submit",
+     "new-job"
+    ]
+   ],
+   "method": "POST",
+   "name": "a local upload",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "id": "new-job",
+    "ok": true,
+    "source": "local",
+    "workflow": "PROCESS"
+   },
+   "sent": "{\"source\": \"local\", \"folder\": \"/media/in\", \"destination_channel\": \"-1002\"}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "delete_local_after_delivery": null,
+    "destination_channel": " -1002 ",
+    "folder": "  /media/in  ",
+    "include_subfolders": 1,
+    "max_duration_minutes": "12,5",
+    "media_type": " photos ",
+    "orientation": "vertical",
+    "oversized_file_policy": " SPLIT ",
+    "resolution_filter": "1080p",
+    "source": "  LOCAL "
+   },
+   "calls": [
+    [
+     "validate_local_upload_folder",
+     "/media/in"
+    ],
+    [
+     "create_job",
+     "UPLOAD_LOCAL",
+     "",
+     "-1002",
+     false,
+     {
+      "detail": "{\"source\": \"local\", \"workflow\": \"PROCESS\", \"preparation\": \"METADATA_ASSETS_FIRST\", \"auto_confirm\": true, \"resolution_filter\": \"1080P\", \"media_type\": \"PHOTOS\", \"orientation\": \"VERTICAL\", \"folder\": \"/media/in\", \"destination_channel\": \"-1002\", \"include_subfolders\": true, \"delete_local_after_delivery\": false, \"oversized_file_policy\": \"split\", \"split_upload\": true, \"source_mode\": \"LOCAL\", \"destination_mode\": \"TELEGRAM\"}"
+     }
+    ],
+    [
+     "submit",
+     "new-job"
+    ]
+   ],
+   "method": "POST",
+   "name": "a local upload with every choice",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "id": "new-job",
+    "ok": true,
+    "source": "local",
+    "workflow": "PROCESS"
+   },
+   "sent": "{\"source\": \"  LOCAL \", \"folder\": \"  /media/in  \", \"destination_channel\": \" -1002 \", \"media_type\": \" photos \", \"resolution_filter\": \"1080p\", \"max_duration_minutes\": \"12,5\", \"oversized_file_policy\": \" SPLIT \", \"orientation\": \"vertical\", \"include_subfolders\": 1, \"delete_local_after_delivery\": null}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "folder": "/media/in",
+    "max_duration_minutes": 30,
+    "resolution_filter": " 720 ",
+    "source": "local"
+   },
+   "calls": [
+    [
+     "validate_local_upload_folder",
+     "/media/in"
+    ],
+    [
+     "create_job",
+     "UPLOAD_LOCAL",
+     "",
+     "-1002",
+     false,
+     {
+      "detail": "{\"source\": \"local\", \"workflow\": \"PROCESS\", \"preparation\": \"METADATA_ASSETS_FIRST\", \"auto_confirm\": true, \"resolution_filter\": \"720P\", \"media_type\": \"VIDEO\", \"max_duration_minutes\": 30.0, \"orientation\": \"BOTH\", \"folder\": \"/media/in\", \"destination_channel\": \"-1002\", \"include_subfolders\": false, \"delete_local_after_delivery\": true, \"oversized_file_policy\": \"optimize\", \"split_upload\": false, \"source_mode\": \"LOCAL\", \"destination_mode\": \"TELEGRAM\"}"
+     }
+    ],
+    [
+     "submit",
+     "new-job"
+    ]
+   ],
+   "method": "POST",
+   "name": "a local upload of videos under a time",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "id": "new-job",
+    "ok": true,
+    "source": "local",
+    "workflow": "PROCESS"
+   },
+   "sent": "{\"source\": \"local\", \"folder\": \"/media/in\", \"destination_channel\": \"-1002\", \"max_duration_minutes\": 30, \"resolution_filter\": \" 720 \"}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "folder": "/media/in",
+    "source": "local",
+    "split_upload": true
+   },
+   "calls": [
+    [
+     "validate_local_upload_folder",
+     "/media/in"
+    ],
+    [
+     "create_job",
+     "UPLOAD_LOCAL",
+     "",
+     "-1002",
+     false,
+     {
+      "detail": "{\"source\": \"local\", \"workflow\": \"PROCESS\", \"preparation\": \"METADATA_ASSETS_FIRST\", \"auto_confirm\": true, \"resolution_filter\": \"ANY\", \"media_type\": \"VIDEO\", \"orientation\": \"BOTH\", \"folder\": \"/media/in\", \"destination_channel\": \"-1002\", \"include_subfolders\": false, \"delete_local_after_delivery\": true, \"oversized_file_policy\": \"split\", \"split_upload\": true, \"source_mode\": \"LOCAL\", \"destination_mode\": \"TELEGRAM\"}"
+     }
+    ],
+    [
+     "submit",
+     "new-job"
+    ]
+   ],
+   "method": "POST",
+   "name": "a local upload of the old split setting",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "id": "new-job",
+    "ok": true,
+    "source": "local",
+    "workflow": "PROCESS"
+   },
+   "sent": "{\"source\": \"local\", \"folder\": \"/media/in\", \"destination_channel\": \"-1002\", \"split_upload\": true}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "delete_local_after_delivery": 0,
+    "destination_channel": "-1002",
+    "folder": "/media/in",
+    "oversized_file_policy": "skip",
+    "source": "local",
+    "split_upload": true
+   },
+   "calls": [
+    [
+     "validate_local_upload_folder",
+     "/media/in"
+    ],
+    [
+     "create_job",
+     "UPLOAD_LOCAL",
+     "",
+     "-1002",
+     false,
+     {
+      "detail": "{\"source\": \"local\", \"workflow\": \"PROCESS\", \"preparation\": \"METADATA_ASSETS_FIRST\", \"auto_confirm\": true, \"resolution_filter\": \"ANY\", \"media_type\": \"VIDEO\", \"orientation\": \"BOTH\", \"folder\": \"/media/in\", \"destination_channel\": \"-1002\", \"include_subfolders\": false, \"delete_local_after_delivery\": false, \"oversized_file_policy\": \"skip\", \"split_upload\": false, \"source_mode\": \"LOCAL\", \"destination_mode\": \"TELEGRAM\"}"
+     }
+    ],
+    [
+     "submit",
+     "new-job"
+    ]
+   ],
+   "method": "POST",
+   "name": "a local upload that skips large files",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "id": "new-job",
+    "ok": true,
+    "source": "local",
+    "workflow": "PROCESS"
+   },
+   "sent": "{\"source\": \"local\", \"folder\": \"/media/in\", \"destination_channel\": \"-1002\", \"oversized_file_policy\": \"skip\", \"split_upload\": true, \"delete_local_after_delivery\": 0}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "folder": "/media/in",
+    "oversized_file_policy": "shrink",
+    "source": "local"
+   },
+   "calls": [
+    [
+     "validate_local_upload_folder",
+     "/media/in"
+    ]
+   ],
+   "method": "POST",
+   "name": "a local upload with a bad large-file choice",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "Oversized file handling must be one of: skip, optimize, split"
+   },
+   "sent": "{\"source\": \"local\", \"folder\": \"/media/in\", \"destination_channel\": \"-1002\", \"oversized_file_policy\": \"shrink\"}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "folder": "  ",
+    "source": "local"
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a local upload with no folder",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "Enter a local source folder"
+   },
+   "sent": "{\"source\": \"local\", \"folder\": \"  \", \"destination_channel\": \"-1002\"}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": null,
+    "folder": "/media/in",
+    "source": "local"
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a local upload with no destination",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "Choose a destination channel"
+   },
+   "sent": "{\"source\": \"local\", \"folder\": \"/media/in\", \"destination_channel\": null}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "folder": "/media/in",
+    "source": "local"
+   },
+   "calls": [
+    [
+     "validate_local_upload_folder",
+     "/media/in"
+    ]
+   ],
+   "method": "POST",
+   "name": "a local upload from a refused folder",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "That folder is inside the archive"
+   },
+   "sent": "{\"source\": \"local\", \"folder\": \"/media/in\", \"destination_channel\": \"-1002\"}",
+   "status": 409,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "folder_error": "That folder is inside the archive",
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "folder": "/media/in",
+    "orientation": " both",
+    "source": "local"
+   },
+   "calls": [
+    [
+     "validate_local_upload_folder",
+     "/media/in"
+    ]
+   ],
+   "method": "POST",
+   "name": "a local upload with a bad orientation",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "Invalid video orientation"
+   },
+   "sent": "{\"source\": \"local\", \"folder\": \"/media/in\", \"destination_channel\": \"-1002\", \"orientation\": \" both\"}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {},
+   "calls": [],
+   "method": "POST",
+   "name": "a transfer with no source",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "Choose Local Files or Telegram Media"
+   },
+   "sent": "{}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "source": "dropbox"
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a transfer from somewhere else",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "Choose Local Files or Telegram Media"
+   },
+   "sent": "{\"source\": \"dropbox\"}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "folder": "/media/in",
+    "media_type": "AUDIO",
+    "source": "local"
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a transfer of music",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "Unsupported local media type"
+   },
+   "sent": "{\"source\": \"local\", \"folder\": \"/media/in\", \"destination_channel\": \"-1002\", \"media_type\": \"AUDIO\"}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "media_type": "photos",
+    "source": "telegram",
+    "source_channels": [
+     "-1001"
+    ]
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a transfer of photos from Telegram",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "Photo uploads require a local source folder"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"media_type\": \"photos\"}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "resolution_filter": "900p",
+    "source": "telegram",
+    "source_channels": [
+     "-1001"
+    ]
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a transfer at a resolution that is not offered",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "Choose Any resolution or a supported resolution tier"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"resolution_filter\": \"900p\"}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "resolution_filter": "hd",
+    "source": "telegram",
+    "source_channels": [
+     "-1001"
+    ]
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a transfer with a resolution of letters",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "Choose Any resolution or a supported resolution tier"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"resolution_filter\": \"hd\"}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "max_duration_minutes": "soon",
+    "source": "telegram",
+    "source_channels": [
+     "-1001"
+    ]
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a transfer with a duration that is not a number",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "Enter the maximum duration in minutes as a number, or leave it empty for no limit"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"max_duration_minutes\": \"soon\"}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "max_duration_minutes": -5,
+    "source": "telegram",
+    "source_channels": [
+     "-1001"
+    ]
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a transfer with a negative duration",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "The maximum duration must be a positive number of minutes"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"max_duration_minutes\": -5}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "max_duration_minutes": "1441",
+    "source": "telegram",
+    "source_channels": [
+     "-1001"
+    ]
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a transfer with a duration that is too long",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "The maximum duration cannot be more than 1440 minutes"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"max_duration_minutes\": \"1441\"}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "max_duration_minutes": "0",
+    "source": "telegram",
+    "source_channels": [
+     "-1001"
+    ]
+   },
+   "calls": [
+    [
+     "create_job",
+     "TELEGRAM_TRANSFER",
+     "-1001",
+     "-1002",
+     true,
+     {
+      "detail": "{\"source\": \"telegram\", \"workflow\": \"PROCESS\", \"preparation\": \"METADATA_ASSETS_FIRST\", \"auto_confirm\": true, \"resolution_filter\": \"ANY\", \"media_type\": \"VIDEO\", \"mode\": \"TRANSFER\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"source_mode\": \"VIDEO\", \"destination_mode\": \"VIDEO\", \"orientation\": \"BOTH\", \"duplicate_check\": {\"source\": true, \"destination\": true, \"database\": true}, \"cleanup\": {\"enabled\": false, \"trash_channel\": \"\"}, \"snapshot_policy\": \"existing\", \"prepare_metadata\": false, \"delete_source\": true, \"source_count\": 1, \"processing_policy\": \"INVENTORY_THEN_TRANSFER\"}"
+     }
+    ],
+    [
+     "submit",
+     "new-job"
+    ]
+   ],
+   "method": "POST",
+   "name": "a transfer with a duration of zero",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "id": "new-job",
+    "ok": true,
+    "source": "telegram",
+    "workflow": "PROCESS"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"max_duration_minutes\": \"0\"}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "max_duration_minutes": true,
+    "source": "telegram",
+    "source_channels": [
+     "-1001"
+    ]
+   },
+   "calls": [
+    [
+     "create_job",
+     "TELEGRAM_TRANSFER",
+     "-1001",
+     "-1002",
+     true,
+     {
+      "detail": "{\"source\": \"telegram\", \"workflow\": \"PROCESS\", \"preparation\": \"METADATA_ASSETS_FIRST\", \"auto_confirm\": true, \"resolution_filter\": \"ANY\", \"media_type\": \"VIDEO\", \"mode\": \"TRANSFER\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"source_mode\": \"VIDEO\", \"destination_mode\": \"VIDEO\", \"orientation\": \"BOTH\", \"duplicate_check\": {\"source\": true, \"destination\": true, \"database\": true}, \"cleanup\": {\"enabled\": false, \"trash_channel\": \"\"}, \"snapshot_policy\": \"existing\", \"prepare_metadata\": false, \"delete_source\": true, \"source_count\": 1, \"processing_policy\": \"INVENTORY_THEN_TRANSFER\"}"
+     }
+    ],
+    [
+     "submit",
+     "new-job"
+    ]
+   ],
+   "method": "POST",
+   "name": "a transfer with a duration that is true",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "id": "new-job",
+    "ok": true,
+    "source": "telegram",
+    "workflow": "PROCESS"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"max_duration_minutes\": true}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "source": "telegram",
+    "source_channels": [
+     "-1001"
+    ]
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a transfer with Telegram away",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "Telegram is not connected"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\"}",
+   "status": 503,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "connected": false,
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "source": "",
+    "source_channels": [
+     "-1001"
+    ]
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a transfer with a bad source checked before Telegram",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "Choose Local Files or Telegram Media"
+   },
+   "sent": "{\"source\": \"\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\"}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "connected": false,
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "source": "telegram",
+    "source_channels": [
+     "-1001"
+    ]
+   },
+   "calls": [
+    [
+     "create_job",
+     "TELEGRAM_TRANSFER",
+     "-1001",
+     "-1002",
+     true,
+     {
+      "detail": "{\"source\": \"telegram\", \"workflow\": \"PROCESS\", \"preparation\": \"METADATA_ASSETS_FIRST\", \"auto_confirm\": true, \"resolution_filter\": \"ANY\", \"media_type\": \"VIDEO\", \"mode\": \"TRANSFER\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"source_mode\": \"VIDEO\", \"destination_mode\": \"VIDEO\", \"orientation\": \"BOTH\", \"duplicate_check\": {\"source\": true, \"destination\": true, \"database\": true}, \"cleanup\": {\"enabled\": false, \"trash_channel\": \"\"}, \"snapshot_policy\": \"existing\", \"prepare_metadata\": false, \"delete_source\": true, \"source_count\": 1, \"processing_policy\": \"INVENTORY_THEN_TRANSFER\"}"
+     }
+    ],
+    [
+     "submit",
+     "new-job"
+    ]
+   ],
+   "method": "POST",
+   "name": "a Telegram transfer",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "id": "new-job",
+    "ok": true,
+    "source": "telegram",
+    "workflow": "PROCESS"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\"}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "cleanup": {
+     "enabled": 1,
+     "trash_channel": " -1009 "
+    },
+    "delete_source": false,
+    "destination_channel": "-1002",
+    "destination_mode": "video",
+    "duplicate_check": {
+     "database": "yes",
+     "source": 0
+    },
+    "max_duration_minutes": "7.5",
+    "mode": " 4 ",
+    "orientation": "horizontal",
+    "prepare_metadata": "yes",
+    "resolution_filter": "2160P",
+    "snapshot_policy": " Generate ",
+    "source": "telegram",
+    "source_channels": [
+     " -1001 ",
+     "",
+     null,
+     -1003,
+     "-1001"
+    ],
+    "source_mode": "file"
+   },
+   "calls": [
+    [
+     "create_job",
+     "TELEGRAM_TRANSFER",
+     "-1001,-1003",
+     "-1002",
+     true,
+     {
+      "detail": "{\"source\": \"telegram\", \"workflow\": \"PROCESS\", \"preparation\": \"METADATA_ASSETS_FIRST\", \"auto_confirm\": true, \"resolution_filter\": \"2160P\", \"media_type\": \"VIDEO\", \"max_duration_minutes\": 7.5, \"mode\": \"4\", \"source_channels\": [\"-1001\", \"-1003\"], \"destination_channel\": \"-1002\", \"source_mode\": \"FILE\", \"destination_mode\": \"VIDEO\", \"orientation\": \"HORIZONTAL\", \"duplicate_check\": {\"source\": false, \"destination\": true, \"database\": true}, \"cleanup\": {\"enabled\": true, \"trash_channel\": \"-1009\"}, \"snapshot_policy\": \"generate\", \"prepare_metadata\": true, \"delete_source\": false, \"source_count\": 2, \"processing_policy\": \"INVENTORY_THEN_METADATA_ASSETS_THEN_TRANSFER\"}"
+     }
+    ],
+    [
+     "submit",
+     "new-job"
+    ]
+   ],
+   "method": "POST",
+   "name": "a Telegram transfer with every choice",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "id": "new-job",
+    "ok": true,
+    "source": "telegram",
+    "workflow": "PROCESS"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": [\" -1001 \", \"\", null, -1003, \"-1001\"], \"destination_channel\": \"-1002\", \"source_mode\": \"file\", \"destination_mode\": \"video\", \"orientation\": \"horizontal\", \"duplicate_check\": {\"source\": 0, \"database\": \"yes\"}, \"cleanup\": {\"enabled\": 1, \"trash_channel\": \" -1009 \"}, \"snapshot_policy\": \" Generate \", \"mode\": \" 4 \", \"prepare_metadata\": \"yes\", \"delete_source\": false, \"max_duration_minutes\": \"7.5\", \"resolution_filter\": \"2160P\"}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "mode": "cleanup",
+    "source": "telegram",
+    "source_channels": [
+     "-1001"
+    ]
+   },
+   "calls": [
+    [
+     "create_job",
+     "TELEGRAM_TRANSFER",
+     "-1001",
+     "-1002",
+     true,
+     {
+      "detail": "{\"source\": \"telegram\", \"workflow\": \"PROCESS\", \"preparation\": \"METADATA_ASSETS_FIRST\", \"auto_confirm\": true, \"resolution_filter\": \"ANY\", \"media_type\": \"VIDEO\", \"mode\": \"CLEANUP\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"source_mode\": \"VIDEO\", \"destination_mode\": \"VIDEO\", \"orientation\": \"BOTH\", \"duplicate_check\": {\"source\": true, \"destination\": true, \"database\": true}, \"cleanup\": {\"enabled\": false, \"trash_channel\": \"\"}, \"snapshot_policy\": \"existing\", \"prepare_metadata\": false, \"delete_source\": true, \"source_count\": 1, \"processing_policy\": \"INVENTORY_THEN_TRANSFER\"}"
+     }
+    ],
+    [
+     "submit",
+     "new-job"
+    ]
+   ],
+   "method": "POST",
+   "name": "a Telegram transfer of a known workflow",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "id": "new-job",
+    "ok": true,
+    "source": "telegram",
+    "workflow": "PROCESS"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"mode\": \"cleanup\"}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "mode": "shuffle",
+    "prepare_metadata": 0,
+    "source": "telegram",
+    "source_channels": [
+     "-1001"
+    ]
+   },
+   "calls": [
+    [
+     "create_job",
+     "TELEGRAM_TRANSFER",
+     "-1001",
+     "-1002",
+     true,
+     {
+      "detail": "{\"source\": \"telegram\", \"workflow\": \"PROCESS\", \"preparation\": \"METADATA_ASSETS_FIRST\", \"auto_confirm\": true, \"resolution_filter\": \"ANY\", \"media_type\": \"VIDEO\", \"mode\": \"TRANSFER\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"source_mode\": \"VIDEO\", \"destination_mode\": \"VIDEO\", \"orientation\": \"BOTH\", \"duplicate_check\": {\"source\": true, \"destination\": true, \"database\": true}, \"cleanup\": {\"enabled\": false, \"trash_channel\": \"\"}, \"snapshot_policy\": \"existing\", \"prepare_metadata\": false, \"delete_source\": true, \"source_count\": 1, \"processing_policy\": \"INVENTORY_THEN_TRANSFER\"}"
+     }
+    ],
+    [
+     "submit",
+     "new-job"
+    ]
+   ],
+   "method": "POST",
+   "name": "a Telegram transfer of an unknown workflow",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "id": "new-job",
+    "ok": true,
+    "source": "telegram",
+    "workflow": "PROCESS"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"mode\": \"shuffle\", \"prepare_metadata\": 0}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "source": "telegram",
+    "source_channels": "-1001"
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a Telegram transfer with sources that are not a list",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "Select at least one source channel"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": \"-1001\", \"destination_channel\": \"-1002\"}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "",
+    "source": "telegram",
+    "source_channels": [
+     "-1001"
+    ]
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a Telegram transfer with no destination",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "Choose a destination channel"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"\"}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": " -1001",
+    "source": "telegram",
+    "source_channels": [
+     "-1001"
+    ]
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a Telegram transfer into one of its sources",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "Destination cannot be a source channel"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": [\"-1001\"], \"destination_channel\": \" -1001\"}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "destination_mode": "gif",
+    "source": "telegram",
+    "source_channels": [
+     "-1001"
+    ]
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a Telegram transfer with a bad format",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "Invalid media format"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"destination_mode\": \"gif\"}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "source": "telegram",
+    "source_channels": [
+     "-1001"
+    ],
+    "source_mode": " file"
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a Telegram transfer with a padded source format",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "Invalid media format"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"source_mode\": \" file\"}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "resolution_filter": " 1080 p",
+    "source": "telegram",
+    "source_channels": [
+     "-1001"
+    ]
+   },
+   "calls": [
+    [
+     "create_job",
+     "TELEGRAM_TRANSFER",
+     "-1001",
+     "-1002",
+     true,
+     {
+      "detail": "{\"source\": \"telegram\", \"workflow\": \"PROCESS\", \"preparation\": \"METADATA_ASSETS_FIRST\", \"auto_confirm\": true, \"resolution_filter\": \"1080P\", \"media_type\": \"VIDEO\", \"mode\": \"TRANSFER\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"source_mode\": \"VIDEO\", \"destination_mode\": \"VIDEO\", \"orientation\": \"BOTH\", \"duplicate_check\": {\"source\": true, \"destination\": true, \"database\": true}, \"cleanup\": {\"enabled\": false, \"trash_channel\": \"\"}, \"snapshot_policy\": \"existing\", \"prepare_metadata\": false, \"delete_source\": true, \"source_count\": 1, \"processing_policy\": \"INVENTORY_THEN_TRANSFER\"}"
+     }
+    ],
+    [
+     "submit",
+     "new-job"
+    ]
+   ],
+   "method": "POST",
+   "name": "a Telegram transfer with a spaced resolution",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "id": "new-job",
+    "ok": true,
+    "source": "telegram",
+    "workflow": "PROCESS"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"resolution_filter\": \" 1080 p\"}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "resolution_filter": "  ",
+    "source": "telegram",
+    "source_channels": [
+     "-1001"
+    ]
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a Telegram transfer with a blank resolution",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "Choose Any resolution or a supported resolution tier"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"resolution_filter\": \"  \"}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "orientation": "square",
+    "source": "telegram",
+    "source_channels": [
+     "-1001"
+    ]
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a Telegram transfer with a bad orientation",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "Invalid video orientation"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"orientation\": \"square\"}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "cleanup": {
+     "enabled": true,
+     "trash_channel": " "
+    },
+    "destination_channel": "-1002",
+    "source": "telegram",
+    "source_channels": [
+     "-1001"
+    ]
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a Telegram transfer with cleanup and no trash",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "Choose a trash channel when cleanup is enabled"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"cleanup\": {\"enabled\": true, \"trash_channel\": \" \"}}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "cleanup": [
+     "enabled"
+    ],
+    "destination_channel": "-1002",
+    "duplicate_check": "none",
+    "source": "telegram",
+    "source_channels": [
+     "-1001"
+    ]
+   },
+   "calls": [
+    [
+     "create_job",
+     "TELEGRAM_TRANSFER",
+     "-1001",
+     "-1002",
+     true,
+     {
+      "detail": "{\"source\": \"telegram\", \"workflow\": \"PROCESS\", \"preparation\": \"METADATA_ASSETS_FIRST\", \"auto_confirm\": true, \"resolution_filter\": \"ANY\", \"media_type\": \"VIDEO\", \"mode\": \"TRANSFER\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"source_mode\": \"VIDEO\", \"destination_mode\": \"VIDEO\", \"orientation\": \"BOTH\", \"duplicate_check\": {\"source\": true, \"destination\": true, \"database\": true}, \"cleanup\": {\"enabled\": false, \"trash_channel\": \"\"}, \"snapshot_policy\": \"existing\", \"prepare_metadata\": false, \"delete_source\": true, \"source_count\": 1, \"processing_policy\": \"INVENTORY_THEN_TRANSFER\"}"
+     }
+    ],
+    [
+     "submit",
+     "new-job"
+    ]
+   ],
+   "method": "POST",
+   "name": "a Telegram transfer with options that are not objects",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "id": "new-job",
+    "ok": true,
+    "source": "telegram",
+    "workflow": "PROCESS"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"cleanup\": [\"enabled\"], \"duplicate_check\": \"none\"}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "destination_channel": "-1002",
+    "snapshot_policy": "later",
+    "source": "telegram",
+    "source_channels": [
+     "-1001"
+    ]
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a Telegram transfer with a bad snapshot choice",
+   "path": "/api/telegram-transfer/start",
+   "response": {
+    "detail": "Invalid snapshot policy"
+   },
+   "sent": "{\"source\": \"telegram\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"snapshot_policy\": \"later\"}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": [
+    "local"
+   ],
+   "calls": [],
+   "method": "POST",
+   "name": "a transfer payload that is not an object",
+   "path": "/api/telegram-transfer/start",
+   "response": "Internal Server Error",
+   "sent": "[\"local\"]",
+   "status": 500,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": null,
+   "calls": [
+    [
+     "runner.snapshot",
+     2
+    ],
+    [
+     "transfer_active"
+    ]
+   ],
+   "method": "GET",
+   "name": "the transfer console",
+   "path": "/api/telegram-transfer?since=2",
+   "response": {
+    "lines": [
+     {
+      "n": 3,
+      "t": "Moving clip.mp4"
+     }
+    ],
+    "modes": [
+     {
+      "description": "choose VIDEO/FILE source and destination, orientation, source-channel count, then process one queued item at a time",
+      "id": "TRANSFER",
+      "name": "Transfer job"
+     },
+     {
+      "description": "scan a channel for duplicate pairs/items and move the older copy to trash after verification",
+      "id": "DUPLICATE",
+      "name": "Duplicate job"
+     },
+     {
+      "description": "repair videos missing a companion thumbnail or metadata caption by creating a fresh VIDEO + thumbnail pair",
+      "id": "CLEANUP",
+      "name": "Channel cleanup"
+     },
+     {
+      "description": "legacy combined router, repair, and duplicate workflow",
+      "id": "AUTO",
+      "name": "Smart Auto \u2014 all Telegram workflows"
+     },
+     {
+      "description": "VIDEO/FILE source to VIDEO/FILE destination",
+      "id": "1",
+      "name": "Content mover"
+     },
+     {
+      "description": "portrait videos only",
+      "id": "2",
+      "name": "Vertical / mobile mover"
+     },
+     {
+      "description": "repair missing thumbnails, move orphan images to trash",
+      "id": "3",
+      "name": "Channel organizer"
+     },
+     {
+      "description": "move older duplicates to trash",
+      "id": "4",
+      "name": "Duplicate finder"
+     },
+     {
+      "description": "streamable / vertical / missing-thumbnail / file routing",
+      "id": "5",
+      "name": "Smart router"
+     }
+    ],
+    "running": true,
+    "transfer_job_active": true
+   },
+   "sent": "{}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "mm_snapshot": {
+     "lines": [
+      {
+       "n": 3,
+       "t": "Moving clip.mp4"
+      }
+     ],
+     "running": true
+    },
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "transfer_active": true
+   }
+  },
+  {
+   "body": null,
+   "calls": [
+    [
+     "runner.snapshot",
+     0
+    ],
+    [
+     "transfer_active"
+    ]
+   ],
+   "method": "GET",
+   "name": "the transfer console in SFW",
+   "path": "/api/telegram-transfer",
+   "response": {
+    "lines": [],
+    "modes": [
+     {
+      "description": "choose VIDEO/FILE source and destination, orientation, source-channel count, then process one queued item at a time",
+      "id": "TRANSFER",
+      "name": "Transfer job"
+     },
+     {
+      "description": "scan a channel for duplicate pairs/items and move the older copy to trash after verification",
+      "id": "DUPLICATE",
+      "name": "Duplicate job"
+     },
+     {
+      "description": "repair videos missing a companion thumbnail or metadata caption by creating a fresh VIDEO + thumbnail pair",
+      "id": "CLEANUP",
+      "name": "Channel cleanup"
+     },
+     {
+      "description": "legacy combined router, repair, and duplicate workflow",
+      "id": "AUTO",
+      "name": "Smart Auto \u2014 all Telegram workflows"
+     },
+     {
+      "description": "VIDEO/FILE source to VIDEO/FILE destination",
+      "id": "1",
+      "name": "Content mover"
+     },
+     {
+      "description": "portrait videos only",
+      "id": "2",
+      "name": "Vertical / mobile mover"
+     },
+     {
+      "description": "repair missing thumbnails, move orphan images to trash",
+      "id": "3",
+      "name": "Channel organizer"
+     },
+     {
+      "description": "move older duplicates to trash",
+      "id": "4",
+      "name": "Duplicate finder"
+     },
+     {
+      "description": "streamable / vertical / missing-thumbnail / file routing",
+      "id": "5",
+      "name": "Smart router"
+     }
+    ],
+    "running": true,
+    "transfer_job_active": false
+   },
+   "sent": "{}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "content_mode": "sfw",
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "mm_snapshot": {
+     "lines": [
+      {
+       "n": 3,
+       "t": "Moving clip.mp4"
+      }
+     ],
+     "running": true
+    },
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": null,
+   "calls": [
+    [
+     "runner.snapshot",
+     0
+    ],
+    [
+     "transfer_active"
+    ]
+   ],
+   "method": "GET",
+   "name": "the transfer console since a word",
+   "path": "/api/telegram-transfer?since=x",
+   "response": {
+    "lines": [],
+    "modes": [
+     {
+      "description": "choose VIDEO/FILE source and destination, orientation, source-channel count, then process one queued item at a time",
+      "id": "TRANSFER",
+      "name": "Transfer job"
+     },
+     {
+      "description": "scan a channel for duplicate pairs/items and move the older copy to trash after verification",
+      "id": "DUPLICATE",
+      "name": "Duplicate job"
+     },
+     {
+      "description": "repair videos missing a companion thumbnail or metadata caption by creating a fresh VIDEO + thumbnail pair",
+      "id": "CLEANUP",
+      "name": "Channel cleanup"
+     },
+     {
+      "description": "legacy combined router, repair, and duplicate workflow",
+      "id": "AUTO",
+      "name": "Smart Auto \u2014 all Telegram workflows"
+     },
+     {
+      "description": "VIDEO/FILE source to VIDEO/FILE destination",
+      "id": "1",
+      "name": "Content mover"
+     },
+     {
+      "description": "portrait videos only",
+      "id": "2",
+      "name": "Vertical / mobile mover"
+     },
+     {
+      "description": "repair missing thumbnails, move orphan images to trash",
+      "id": "3",
+      "name": "Channel organizer"
+     },
+     {
+      "description": "move older duplicates to trash",
+      "id": "4",
+      "name": "Duplicate finder"
+     },
+     {
+      "description": "streamable / vertical / missing-thumbnail / file routing",
+      "id": "5",
+      "name": "Smart router"
+     }
+    ],
+    "running": false,
+    "transfer_job_active": false
+   },
+   "sent": "{}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "text": "y"
+   },
+   "calls": [
+    [
+     "runner.answer",
+     "y"
+    ]
+   ],
+   "method": "POST",
+   "name": "answer the transfer console",
+   "path": "/api/telegram-transfer/input",
+   "response": {
+    "ok": true
+   },
+   "sent": "{\"text\": \"y\"}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "answers": true,
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "text": 1
+   },
+   "calls": [
+    [
+     "runner.answer",
+     "1"
+    ]
+   ],
+   "method": "POST",
+   "name": "answer the transfer console when it does not ask",
+   "path": "/api/telegram-transfer/input",
+   "response": {
+    "detail": "The Telegram Transfer Manager is not waiting for an answer"
+   },
+   "sent": "{\"text\": 1}",
+   "status": 409,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": null,
+   "calls": [
+    [
+     "cancel",
+     "mm"
+    ],
+    [
+     "active_jobs",
+     "TELEGRAM_TRANSFER"
+    ],
+    [
+     "cancel",
+     "i1"
+    ],
+    [
+     "active_jobs",
+     "MEDIA_MANAGER"
+    ],
+    [
+     "cancel",
+     "mm"
+    ],
+    [
+     "cancel",
+     "r1"
+    ],
+    [
+     "runner.stop"
+    ]
+   ],
+   "method": "POST",
+   "name": "stop the transfers",
+   "path": "/api/telegram-transfer/stop",
+   "response": {
+    "ok": true
+   },
+   "sent": "{}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "cancel": {
+     "return": "CANCEL_REQUESTED"
+    },
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "runner": {
+     "job_id": "mm",
+     "running": true
+    }
+   }
+  },
+  {
+   "body": null,
+   "calls": [
+    [
+     "active_jobs",
+     "TELEGRAM_TRANSFER"
+    ],
+    [
+     "cancel",
+     "i1"
+    ],
+    [
+     "active_jobs",
+     "MEDIA_MANAGER"
+    ],
+    [
+     "cancel",
+     "mm"
+    ],
+    [
+     "cancel",
+     "r1"
+    ],
+    [
+     "runner.stop"
+    ]
+   ],
+   "method": "POST",
+   "name": "stop the transfers with no runner job",
+   "path": "/api/telegram-transfer/stop",
+   "response": {
+    "ok": true
+   },
+   "sent": "{}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "cancel": {
+     "return": "CANCEL_REQUESTED"
+    },
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": null,
+   "calls": [
+    [
+     "active_jobs",
+     "TELEGRAM_TRANSFER"
+    ],
+    [
+     "cancel",
+     "i1"
+    ]
+   ],
+   "method": "POST",
+   "name": "stop the transfers when a cancel fails",
+   "path": "/api/telegram-transfer/stop",
+   "response": "Internal Server Error",
+   "sent": "{}",
+   "status": 500,
+   "world": {
+    "active": [],
+    "cancel": {
+     "raise": "Job not found"
+    },
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "folder": " /media/photos/ "
+   },
+   "calls": [
+    [
+     "is_dir",
+     "/media/photos"
+    ],
+    [
+     "validate_local_upload_folder",
+     "/media/photos"
+    ],
+    [
+     "scan_photo_folder",
+     "/media/photos"
+    ]
+   ],
+   "method": "POST",
+   "name": "scan a photo folder",
+   "path": "/api/telegram-transfer/scan-photos",
+   "response": {
+    "direct_files": 3,
+    "folder": "/media/photos",
+    "recursive_files": 5
+   },
+   "sent": "{\"folder\": \" /media/photos/ \"}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "folder": "~/photos"
+   },
+   "calls": [
+    [
+     "is_dir",
+     "/home/ax/photos"
+    ],
+    [
+     "validate_local_upload_folder",
+     "/home/ax/photos"
+    ],
+    [
+     "scan_photo_folder",
+     "/home/ax/photos"
+    ]
+   ],
+   "method": "POST",
+   "name": "scan a photo folder in the home folder",
+   "path": "/api/telegram-transfer/scan-photos",
+   "response": {
+    "direct_files": 3,
+    "folder": "/home/ax/photos",
+    "recursive_files": 5
+   },
+   "sent": "{\"folder\": \"~/photos\"}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "folder": "~/missing//pics"
+   },
+   "calls": [
+    [
+     "is_dir",
+     "/home/ax/missing/pics"
+    ]
+   ],
+   "method": "POST",
+   "name": "scan a photo folder that is not there",
+   "path": "/api/telegram-transfer/scan-photos",
+   "response": {
+    "detail": "Photo source folder does not exist: /home/ax/missing/pics"
+   },
+   "sent": "{\"folder\": \"~/missing//pics\"}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "folder": null
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "scan a photo folder with no folder",
+   "path": "/api/telegram-transfer/scan-photos",
+   "response": {
+    "detail": "Enter a local photo source folder"
+   },
+   "sent": "{\"folder\": null}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "folder": "/media/photos"
+   },
+   "calls": [
+    [
+     "is_dir",
+     "/media/photos"
+    ],
+    [
+     "validate_local_upload_folder",
+     "/media/photos"
+    ]
+   ],
+   "method": "POST",
+   "name": "scan a refused photo folder",
+   "path": "/api/telegram-transfer/scan-photos",
+   "response": {
+    "detail": "That folder is inside the archive"
+   },
+   "sent": "{\"folder\": \"/media/photos\"}",
+   "status": 409,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "folder_error": "That folder is inside the archive",
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": "x",
+   "calls": [],
+   "method": "POST",
+   "name": "scan a photo folder payload that is not an object",
+   "path": "/api/telegram-transfer/scan-photos",
+   "response": "Internal Server Error",
+   "sent": "\"x\"",
+   "status": 500,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
    "body": null,
    "calls": [
     [

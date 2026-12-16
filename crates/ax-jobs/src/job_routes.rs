@@ -419,8 +419,8 @@ pub fn resources_update(host: &mut dyn ResourceRoutesHost, body: &Value) -> Repl
 pub trait ScanRoutesHost: JobRoutesHost {
     /// `db.active_jobs(job_type)`: the job rows still to do or in progress, oldest first.
     fn active_jobs(&mut self, job_type: &str) -> Vec<Map<String, Value>>;
-    /// `db.create_job(job_type, source, "", destructive, detail=detail)`; returns the new id.
-    fn create_detail_job(&mut self, job_type: &str, source: &str, destructive: bool, detail: &str) -> String;
+    /// `db.create_job(job_type, source, destination, destructive, detail=detail)`; returns the new id.
+    fn create_detail_job(&mut self, job_type: &str, source: &str, destination: &str, destructive: bool, detail: &str) -> String;
     /// Which of these channel ids are in `channels.telegram_id`.
     fn channels_present(&mut self, ids: &[String]) -> Vec<String>;
     /// Which of these ids are in `performers`.
@@ -568,7 +568,7 @@ pub fn suggestion_scan(host: &mut dyn ScanRoutesHost, body: &Value) -> Reply {
         let id = active.first().map_or(Value::Null, |j| field(j, "id").clone());
         return ok(json!({"ok": true, "already_running": true, "id": id}));
     }
-    let id = host.create_detail_job("SUGGESTION_SCAN", source, false, &detail);
+    let id = host.create_detail_job("SUGGESTION_SCAN", source, "", false, &detail);
     host.submit(&id);
     ok(json!({
         "ok": true, "id": id, "scopes": scopes, "limit": limit, "channel_ids": or_null(json!(channel_ids)),
@@ -607,7 +607,7 @@ pub fn metadata_sync(host: &mut dyn ScanRoutesHost, body: &Value) -> Reply {
         return ok(json!({"ok": true, "id": id, "merged": true, "source_channels": channels}));
     }
     let running = !host.active_jobs("METADATA_SYNC").is_empty();
-    let id = host.create_detail_job("METADATA_SYNC", "", false, &detail);
+    let id = host.create_detail_job("METADATA_SYNC", "", "", false, &detail);
     host.submit(&id);
     ok(json!({"ok": true, "id": id, "queued_behind_running": running, "limit": limit, "force": force, "source_channels": sources}))
 }
@@ -640,14 +640,20 @@ pub trait MediaManagerHost: ScanRoutesHost {
     fn answer_media_manager(&mut self, text: &str) -> bool;
 }
 
+/// `int(since or 0)`, or 0 when it is not a whole number. An empty text fails to parse, so it is 0 too.
+fn since_line(since: Option<&str>) -> i64 {
+    since.map_or(0, |text| py_int(&json!(text)).unwrap_or(0))
+}
+
+fn modes_list() -> Value {
+    MEDIA_MANAGER_MODES.iter().map(|(id, name, description)| json!({"id": id, "name": name, "description": description})).collect()
+}
+
 /// `GET /api/media-manager?since=`: the runner's state, its lines after `since` (0 when it is not a whole number), and the workflows.
 pub fn media_manager_state(host: &mut dyn MediaManagerHost, since: Option<&str>) -> Reply {
-    // an empty text fails to parse, so it is 0 too, as Python's `"" or 0` makes it
-    let since = since.map_or(0, |text| py_int(&json!(text)).unwrap_or(0));
-    let mut snap = host.media_manager_snapshot(since);
-    let modes: Vec<Value> = MEDIA_MANAGER_MODES.iter().map(|(id, name, description)| json!({"id": id, "name": name, "description": description})).collect();
+    let mut snap = host.media_manager_snapshot(since_line(since));
     let Some(fields) = snap.as_object_mut() else { return server_error() };
-    fields.insert("modes".into(), json!(modes));
+    fields.insert("modes".into(), modes_list());
     ok(snap)
 }
 
@@ -669,7 +675,7 @@ pub fn media_manager_start(host: &mut dyn MediaManagerHost, body: &Value) -> Rep
     if !host.telegram_connected() {
         return error(503, "Telegram is not connected");
     }
-    let id = host.create_detail_job("MEDIA_MANAGER", "", true, &py_json_dumps(&json!({"mode": mode})));
+    let id = host.create_detail_job("MEDIA_MANAGER", "", "", true, &py_json_dumps(&json!({"mode": mode})));
     host.submit(&id);
     ok(json!({"ok": true, "id": id}))
 }
@@ -686,15 +692,279 @@ pub fn media_manager_input(host: &mut dyn MediaManagerHost, body: &Value) -> Rep
 /// `POST /api/media-manager/stop`: cancels the runner's job and every active Media Manager job, then stops the runner. A cancel that
 /// fails is not caught, as in Python.
 pub fn media_manager_stop(host: &mut dyn MediaManagerHost) -> Reply {
+    stop_runner(host, &["MEDIA_MANAGER"])
+}
+
+/// Cancels the runner's job and the active jobs of these types, then stops the runner.
+fn stop_runner(host: &mut dyn MediaManagerHost, job_types: &[&str]) -> Reply {
     let (job_id, _) = host.media_manager();
     if !job_id.is_empty() && host.cancel(&job_id).is_err() {
         return server_error();
     }
-    for active in host.active_jobs("MEDIA_MANAGER") {
-        if host.cancel(&py_str(field(&active, "id"))).is_err() {
-            return server_error();
+    for job_type in job_types {
+        for active in host.active_jobs(job_type) {
+            if host.cancel(&py_str(field(&active, "id"))).is_err() {
+                return server_error();
+            }
         }
     }
     host.stop_media_manager();
     ok(json!({"ok": true}))
+}
+
+/// What the Telegram Transfer Manager routes (`/api/telegram-transfer`) need besides the Media Manager's, whose runner they share.
+pub trait TransferRoutesHost: MediaManagerHost {
+    /// `content_mode.get_mode(db)`: `sfw` or `nsfw`.
+    fn content_mode(&mut self) -> String;
+    /// `jobs.transfer_active()`: whether a job of the transfer family is still to do or in progress.
+    fn transfer_active(&mut self) -> bool;
+    /// `Path(text).expanduser()` as text, and whether it is a folder.
+    fn photo_folder(&mut self, text: &str) -> (String, bool);
+    /// `engines/photo_uploader.scan_photo_folder(folder)`: what the folder holds.
+    fn scan_photo_folder(&mut self, folder: &str) -> Value;
+}
+
+/// `core/resolution_filter.py` `RESOLUTION_FILTERS`.
+pub const RESOLUTION_FILTERS: [&str; 7] = ["ANY", "480P", "720P", "1080P", "1440P", "2160P", "4320P"];
+
+/// `normalize_resolution_filter`: `ANY` when missing, a bare number gets its `P`. Digits of other scripts, which Python's `isdigit`
+/// also takes, are not.
+fn normalize_resolution_filter(value: Option<&Value>) -> Result<String, &'static str> {
+    let mut normalized = text(or(value, None), "ANY").trim().to_uppercase().replace(' ', "");
+    // an empty text becomes `P`, refused like the empty text Python keeps
+    if normalized.chars().all(|c| c.is_ascii_digit()) {
+        normalized.push('P');
+    }
+    if !RESOLUTION_FILTERS.contains(&normalized.as_str()) {
+        return Err("Choose Any resolution or a supported resolution tier");
+    }
+    Ok(normalized)
+}
+
+/// `core/upload_limits.py` `normalize_oversized_file_policy(value, legacy_split_upload=..., default="optimize")`.
+fn normalize_oversized_file_policy(value: Option<&Value>, legacy_split_upload: bool) -> Result<String, &'static str> {
+    let mut raw = text(or(value, None), "").trim().to_lowercase();
+    if raw.is_empty() {
+        raw = if legacy_split_upload { "split" } else { "optimize" }.to_string();
+    }
+    if !["skip", "optimize", "split"].contains(&raw.as_str()) {
+        return Err("Oversized file handling must be one of: skip, optimize, split");
+    }
+    Ok(raw)
+}
+
+/// `core/duration_filter.py` `normalize_max_minutes`: missing, `true` and `false` are no limit.
+fn normalize_max_minutes(value: Option<&Value>) -> Result<Option<f64>, String> {
+    match value {
+        None | Some(Value::Null) | Some(Value::Bool(_)) => Ok(None),
+        Some(v) => ax_core::duration_filter::normalize_max_minutes(Some(&py_str(v))),
+    }
+}
+
+/// `bool(data.get(key, default))`: a key given as null is false.
+fn flag(data: &Map<String, Value>, key: &str, default: bool) -> bool {
+    data.get(key).map_or(default, truthy)
+}
+
+/// `str(data.get(key) or default).strip()`.
+fn trimmed(data: &Map<String, Value>, key: &str, default: &str) -> String {
+    text(or(data.get(key), None), default).trim().to_string()
+}
+
+/// `POST /api/telegram-transfer/start`: an Upload Local Files job from a folder, or a Telegram Transfer job between channels.
+pub fn transfer_start(host: &mut dyn TransferRoutesHost, body: &Value) -> Reply {
+    let Some(data) = body.as_object() else { return server_error() };
+    let source = trimmed(data, "source", "").to_lowercase();
+    if source != "local" && source != "telegram" {
+        return error(400, "Choose Local Files or Telegram Media");
+    }
+    let media_type = trimmed(data, "media_type", "VIDEO").to_uppercase();
+    if media_type != "VIDEO" && media_type != "PHOTOS" {
+        return error(400, "Unsupported local media type");
+    }
+    if source == "telegram" && media_type != "VIDEO" {
+        return error(400, "Photo uploads require a local source folder");
+    }
+    let resolution_filter = match normalize_resolution_filter(data.get("resolution_filter")) {
+        Ok(r) => r,
+        Err(reason) => return error(400, reason),
+    };
+    let max_minutes = match normalize_max_minutes(data.get("max_duration_minutes")) {
+        Ok(m) => m,
+        Err(reason) => return error(400, &reason),
+    };
+    if !host.telegram_connected() {
+        return error(503, "Telegram is not connected");
+    }
+    let mut detail = Map::new();
+    let mut put = |k: &str, v: Value| {
+        detail.insert(k.to_string(), v);
+    };
+    put("source", json!(source));
+    put("workflow", json!("PROCESS"));
+    put("preparation", json!("METADATA_ASSETS_FIRST"));
+    put("auto_confirm", json!(true));
+    put("resolution_filter", json!(resolution_filter));
+    put("media_type", json!(media_type));
+    if let (Some(minutes), "VIDEO") = (max_minutes, media_type.as_str()) {
+        put("max_duration_minutes", json!(minutes));
+    }
+    let id = if source == "local" {
+        match local_upload(host, data, &mut detail) {
+            Ok(id) => id,
+            Err(reply) => return reply,
+        }
+    } else {
+        match telegram_transfer(host, data, &mut detail) {
+            Ok(id) => id,
+            Err(reply) => return reply,
+        }
+    };
+    host.submit(&id);
+    ok(json!({"ok": true, "id": id, "source": source, "workflow": "PROCESS"}))
+}
+
+fn local_upload(host: &mut dyn TransferRoutesHost, data: &Map<String, Value>, detail: &mut Map<String, Value>) -> Result<String, Reply> {
+    let folder = trimmed(data, "folder", "");
+    let destination = trimmed(data, "destination_channel", "");
+    if folder.is_empty() {
+        return Err(error(400, "Enter a local source folder"));
+    }
+    if destination.is_empty() {
+        return Err(error(400, "Choose a destination channel"));
+    }
+    host.validate_local_upload_folder(&folder).map_err(|reason| error(409, &reason))?;
+    let policy = normalize_oversized_file_policy(data.get("oversized_file_policy"), flag(data, "split_upload", false)).map_err(|reason| error(400, reason))?;
+    // not trimmed, as in Python
+    let orientation = text(or(data.get("orientation"), None), "BOTH").to_uppercase();
+    if !["HORIZONTAL", "VERTICAL", "BOTH"].contains(&orientation.as_str()) {
+        return Err(error(400, "Invalid video orientation"));
+    }
+    for (k, v) in [
+        ("orientation", json!(orientation)),
+        ("folder", json!(folder)),
+        ("destination_channel", json!(destination)),
+        ("include_subfolders", json!(flag(data, "include_subfolders", false))),
+        ("delete_local_after_delivery", json!(flag(data, "delete_local_after_delivery", true))),
+        ("oversized_file_policy", json!(policy)),
+        ("split_upload", json!(policy == "split")),
+        ("source_mode", json!("LOCAL")),
+        ("destination_mode", json!("TELEGRAM")),
+    ] {
+        detail.insert(k.to_string(), v);
+    }
+    Ok(host.create_detail_job("UPLOAD_LOCAL", "", &destination, false, &py_json_dumps(&Value::Object(detail.clone()))))
+}
+
+/// `data.get(key)` when it is an object, `{}` otherwise.
+fn object_or_empty(data: &Map<String, Value>, key: &str) -> Map<String, Value> {
+    data.get(key).and_then(Value::as_object).cloned().unwrap_or_default()
+}
+
+fn telegram_transfer(host: &mut dyn TransferRoutesHost, data: &Map<String, Value>, detail: &mut Map<String, Value>) -> Result<String, Reply> {
+    let sources = match data.get("source_channels") {
+        Some(Value::Array(raw)) => distinct_texts(raw),
+        _ => Vec::new(),
+    };
+    let destination = trimmed(data, "destination_channel", "");
+    if sources.is_empty() {
+        return Err(error(400, "Select at least one source channel"));
+    }
+    if destination.is_empty() {
+        return Err(error(400, "Choose a destination channel"));
+    }
+    if sources.contains(&destination) {
+        return Err(error(400, "Destination cannot be a source channel"));
+    }
+    let upper = |key: &str, default: &str| text(or(data.get(key), None), default).to_uppercase();
+    let (source_mode, destination_mode, orientation) = (upper("source_mode", "VIDEO"), upper("destination_mode", "VIDEO"), upper("orientation", "BOTH"));
+    let formats = ["VIDEO", "FILE"];
+    if !formats.contains(&source_mode.as_str()) || !formats.contains(&destination_mode.as_str()) {
+        return Err(error(400, "Invalid media format"));
+    }
+    if !["HORIZONTAL", "VERTICAL", "BOTH"].contains(&orientation.as_str()) {
+        return Err(error(400, "Invalid video orientation"));
+    }
+    let dup = object_or_empty(data, "duplicate_check");
+    let cleanup = object_or_empty(data, "cleanup");
+    let cleanup_enabled = flag(&cleanup, "enabled", false);
+    let trash = trimmed(&cleanup, "trash_channel", "");
+    if cleanup_enabled && trash.is_empty() {
+        return Err(error(400, "Choose a trash channel when cleanup is enabled"));
+    }
+    let snapshot_policy = trimmed(data, "snapshot_policy", "existing").to_lowercase();
+    if snapshot_policy != "existing" && snapshot_policy != "generate" {
+        return Err(error(400, "Invalid snapshot policy"));
+    }
+    let requested = trimmed(data, "mode", "").to_uppercase();
+    let mode = if MEDIA_MANAGER_MODES.iter().any(|(id, _, _)| *id == requested) { requested } else { "TRANSFER".to_string() };
+    let prepare = data.get("prepare_metadata").is_some_and(truthy);
+    for (k, v) in [
+        ("mode", json!(mode)),
+        ("source_channels", json!(sources)),
+        ("destination_channel", json!(destination)),
+        ("source_mode", json!(source_mode)),
+        ("destination_mode", json!(destination_mode)),
+        ("orientation", json!(orientation)),
+        (
+            "duplicate_check",
+            json!({"source": flag(&dup, "source", true), "destination": flag(&dup, "destination", true), "database": flag(&dup, "database", true)}),
+        ),
+        ("cleanup", json!({"enabled": cleanup_enabled, "trash_channel": trash})),
+        ("snapshot_policy", json!(snapshot_policy)),
+        ("prepare_metadata", json!(prepare)),
+        ("delete_source", json!(flag(data, "delete_source", true))),
+        ("source_count", json!(sources.len())),
+        ("processing_policy", json!(if prepare { "INVENTORY_THEN_METADATA_ASSETS_THEN_TRANSFER" } else { "INVENTORY_THEN_TRANSFER" })),
+    ] {
+        detail.insert(k.to_string(), v);
+    }
+    Ok(host.create_detail_job("TELEGRAM_TRANSFER", &sources.join(","), &destination, true, &py_json_dumps(&Value::Object(detail.clone()))))
+}
+
+/// `GET /api/telegram-transfer?since=`: the runner's console. In SFW mode its lines are left out, since they print file and channel
+/// names, adult ones included.
+pub fn transfer_state(host: &mut dyn TransferRoutesHost, since: Option<&str>) -> Reply {
+    let mut snap = host.media_manager_snapshot(since_line(since));
+    let sfw = host.content_mode() == "sfw";
+    let active = host.transfer_active();
+    let Some(fields) = snap.as_object_mut() else { return server_error() };
+    if sfw {
+        fields.insert("lines".into(), json!([]));
+    }
+    fields.insert("transfer_job_active".into(), json!(active));
+    fields.insert("modes".into(), modes_list());
+    ok(snap)
+}
+
+/// `POST /api/telegram-transfer/input`.
+pub fn transfer_input(host: &mut dyn TransferRoutesHost, body: &Value) -> Reply {
+    let Some(data) = body.as_object() else { return server_error() };
+    if !host.answer_media_manager(&text(or(data.get("text"), None), "")) {
+        return error(409, "The Telegram Transfer Manager is not waiting for an answer");
+    }
+    ok(json!({"ok": true}))
+}
+
+/// `POST /api/telegram-transfer/stop`: also cancels the active transfer and Media Manager rows, so Stop holds even when the runner
+/// has already ended and its row has not caught up.
+pub fn transfer_stop(host: &mut dyn TransferRoutesHost) -> Reply {
+    stop_runner(host, &["TELEGRAM_TRANSFER", "MEDIA_MANAGER"])
+}
+
+/// `POST /api/telegram-transfer/scan-photos`: what a photo folder holds, before an upload of it is started.
+pub fn transfer_scan_photos(host: &mut dyn TransferRoutesHost, body: &Value) -> Reply {
+    let Some(data) = body.as_object() else { return server_error() };
+    let given = trimmed(data, "folder", "");
+    if given.is_empty() {
+        return error(400, "Enter a local photo source folder");
+    }
+    let (folder, is_dir) = host.photo_folder(&given);
+    if !is_dir {
+        return error(400, &format!("Photo source folder does not exist: {folder}"));
+    }
+    if let Err(reason) = host.validate_local_upload_folder(&folder) {
+        return error(409, &reason);
+    }
+    ok(host.scan_photo_folder(&folder))
 }

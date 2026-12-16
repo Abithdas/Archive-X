@@ -9,7 +9,7 @@ them. Recorded per case: the status code, the JSON body and the calls, in order.
 requests to `ax_jobs::job_routes` over a stub that answers from the same `world`.
 
 Covered: `POST /api/jobs`, `/api/jobs/{id}/retry`, `pause`, `resume`, `recover`, `skip-current`, `cancel`, `GET /api/jobs/recovery`,
-`/api/jobs/pipelines`, `POST /api/suggestions/scan`, `/api/metadata/sync`, the Media Manager's `/api/media-manager` routes, and `GET`/`POST /api/operations/resources` (its two-second cache is the server's, so every case starts cold).
+`/api/jobs/pipelines`, `POST /api/suggestions/scan`, `/api/metadata/sync`, the Media Manager's `/api/media-manager` routes, the Telegram Transfer Manager's `start`, state, `input`, `stop` and `scan-photos`, and `GET`/`POST /api/operations/resources` (its two-second cache is the server's, so every case starts cold).
 """
 import copy
 import json
@@ -48,6 +48,9 @@ EXTRA = {"leases": [{"key": "transfer", "holder": "j1"}], "lanes": {"transfer": 
          "catalog": {"channels": ["-1001", "-1002", "Kanal \u00fc"], "performers": [1, 2, 3], "studios": [1, 10, 11]}}
 SCAN = "/api/suggestions/scan"
 MM = "/api/media-manager"
+TT = "/api/telegram-transfer"
+LOCAL = {"source": "local", "folder": "/media/in", "destination_channel": "-1002"}
+TG = {"source": "telegram", "source_channels": ["-1001"], "destination_channel": "-1002"}
 SYNC = "/api/metadata/sync"
 NO_SYNC = {k: v for k, v in BASE["jobs"].items() if v["job_type"] != "METADATA_SYNC"}
 NO_MM = {k: v for k, v in BASE["jobs"].items() if v["job_type"] != "MEDIA_MANAGER"}
@@ -263,6 +266,65 @@ CASES = [
     case("stop the Media Manager when a cancel fails", "POST", MM + "/stop", runner={"job_id": "mm", "running": True}, cancel={"raise": "Job not found"}),
     case("stop the Media Manager when cancelling an active job fails", "POST", MM + "/stop", cancel={"raise": "Job not found"}),
     case("stop the Media Manager with nothing active", "POST", MM + "/stop", jobs=NO_MM, cancel={"return": "CANCEL_REQUESTED"}),
+    # the Telegram Transfer Manager
+    case("a local upload", "POST", TT + "/start", LOCAL),
+    case("a local upload with every choice", "POST", TT + "/start",
+         dict(LOCAL, folder="  /media/in  ", destination_channel=" -1002 ", media_type=" photos ", resolution_filter="1080p", max_duration_minutes="12,5",
+              oversized_file_policy=" SPLIT ", orientation="vertical", include_subfolders=1, delete_local_after_delivery=None, source="  LOCAL ")),
+    case("a local upload of videos under a time", "POST", TT + "/start", dict(LOCAL, max_duration_minutes=30, resolution_filter=" 720 ")),
+    case("a local upload of the old split setting", "POST", TT + "/start", dict(LOCAL, split_upload=True)),
+    case("a local upload that skips large files", "POST", TT + "/start", dict(LOCAL, oversized_file_policy="skip", split_upload=True, delete_local_after_delivery=0)),
+    case("a local upload with a bad large-file choice", "POST", TT + "/start", dict(LOCAL, oversized_file_policy="shrink")),
+    case("a local upload with no folder", "POST", TT + "/start", dict(LOCAL, folder="  ")),
+    case("a local upload with no destination", "POST", TT + "/start", dict(LOCAL, destination_channel=None)),
+    case("a local upload from a refused folder", "POST", TT + "/start", LOCAL, folder_error="That folder is inside the archive"),
+    case("a local upload with a bad orientation", "POST", TT + "/start", dict(LOCAL, orientation=" both")),
+    case("a transfer with no source", "POST", TT + "/start", {}),
+    case("a transfer from somewhere else", "POST", TT + "/start", {"source": "dropbox"}),
+    case("a transfer of music", "POST", TT + "/start", dict(LOCAL, media_type="AUDIO")),
+    case("a transfer of photos from Telegram", "POST", TT + "/start", dict(TG, media_type="photos")),
+    case("a transfer at a resolution that is not offered", "POST", TT + "/start", dict(TG, resolution_filter="900p")),
+    case("a transfer with a resolution of letters", "POST", TT + "/start", dict(TG, resolution_filter="hd")),
+    case("a transfer with a duration that is not a number", "POST", TT + "/start", dict(TG, max_duration_minutes="soon")),
+    case("a transfer with a negative duration", "POST", TT + "/start", dict(TG, max_duration_minutes=-5)),
+    case("a transfer with a duration that is too long", "POST", TT + "/start", dict(TG, max_duration_minutes="1441")),
+    case("a transfer with a duration of zero", "POST", TT + "/start", dict(TG, max_duration_minutes="0")),
+    case("a transfer with a duration that is true", "POST", TT + "/start", dict(TG, max_duration_minutes=True)),
+    case("a transfer with Telegram away", "POST", TT + "/start", TG, connected=False),
+    case("a transfer with a bad source checked before Telegram", "POST", TT + "/start", dict(TG, source=""), connected=False),
+    case("a Telegram transfer", "POST", TT + "/start", TG),
+    case("a Telegram transfer with every choice", "POST", TT + "/start",
+         dict(TG, source_channels=[" -1001 ", "", None, -1003, "-1001"], destination_channel="-1002", source_mode="file", destination_mode="video",
+              orientation="horizontal", duplicate_check={"source": 0, "database": "yes"}, cleanup={"enabled": 1, "trash_channel": " -1009 "},
+              snapshot_policy=" Generate ", mode=" 4 ", prepare_metadata="yes", delete_source=False, max_duration_minutes="7.5", resolution_filter="2160P")),
+    case("a Telegram transfer of a known workflow", "POST", TT + "/start", dict(TG, mode="cleanup")),
+    case("a Telegram transfer of an unknown workflow", "POST", TT + "/start", dict(TG, mode="shuffle", prepare_metadata=0)),
+    case("a Telegram transfer with sources that are not a list", "POST", TT + "/start", dict(TG, source_channels="-1001")),
+    case("a Telegram transfer with no destination", "POST", TT + "/start", dict(TG, destination_channel="")),
+    case("a Telegram transfer into one of its sources", "POST", TT + "/start", dict(TG, destination_channel=" -1001")),
+    case("a Telegram transfer with a bad format", "POST", TT + "/start", dict(TG, destination_mode="gif")),
+    case("a Telegram transfer with a padded source format", "POST", TT + "/start", dict(TG, source_mode=" file")),
+    case("a Telegram transfer with a spaced resolution", "POST", TT + "/start", dict(TG, resolution_filter=" 1080 p")),
+    case("a Telegram transfer with a blank resolution", "POST", TT + "/start", dict(TG, resolution_filter="  ")),
+    case("a Telegram transfer with a bad orientation", "POST", TT + "/start", dict(TG, orientation="square")),
+    case("a Telegram transfer with cleanup and no trash", "POST", TT + "/start", dict(TG, cleanup={"enabled": True, "trash_channel": " "})),
+    case("a Telegram transfer with options that are not objects", "POST", TT + "/start", dict(TG, cleanup=["enabled"], duplicate_check="none")),
+    case("a Telegram transfer with a bad snapshot choice", "POST", TT + "/start", dict(TG, snapshot_policy="later")),
+    case("a transfer payload that is not an object", "POST", TT + "/start", ["local"]),
+    case("the transfer console", "GET", TT + "?since=2", mm_snapshot={"running": True, "lines": [{"n": 3, "t": "Moving clip.mp4"}]}, transfer_active=True),
+    case("the transfer console in SFW", "GET", TT, mm_snapshot={"running": True, "lines": [{"n": 3, "t": "Moving clip.mp4"}]}, content_mode="sfw"),
+    case("the transfer console since a word", "GET", TT + "?since=x"),
+    case("answer the transfer console", "POST", TT + "/input", {"text": "y"}, answers=True),
+    case("answer the transfer console when it does not ask", "POST", TT + "/input", {"text": 1}),
+    case("stop the transfers", "POST", TT + "/stop", runner={"job_id": "mm", "running": True}, cancel={"return": "CANCEL_REQUESTED"}),
+    case("stop the transfers with no runner job", "POST", TT + "/stop", cancel={"return": "CANCEL_REQUESTED"}),
+    case("stop the transfers when a cancel fails", "POST", TT + "/stop", cancel={"raise": "Job not found"}),
+    case("scan a photo folder", "POST", TT + "/scan-photos", {"folder": " /media/photos/ "}),
+    case("scan a photo folder in the home folder", "POST", TT + "/scan-photos", {"folder": "~/photos"}),
+    case("scan a photo folder that is not there", "POST", TT + "/scan-photos", {"folder": "~/missing//pics"}),
+    case("scan a photo folder with no folder", "POST", TT + "/scan-photos", {"folder": None}),
+    case("scan a refused photo folder", "POST", TT + "/scan-photos", {"folder": "/media/photos"}, folder_error="That folder is inside the archive"),
+    case("scan a photo folder payload that is not an object", "POST", TT + "/scan-photos", "x"),
     # reads
     case("recovery", "GET", "/api/jobs/recovery", recovery_snapshot={"interrupted": 2, "events": [{"id": "i1"}]}),
     case("pipelines", "GET", "/api/jobs/pipelines", pipeline_snapshot={"channels": [{"id": "-1001", "stage": "metadata"}]}),
@@ -401,6 +463,10 @@ def run_case(spec):
             note("recovery_snapshot")
             return world.get("recovery_snapshot")
 
+        def transfer_active(self):
+            note("transfer_active")
+            return bool(world.get("transfer_active"))
+
         def pipeline_snapshot(self):
             note("pipeline_snapshot")
             return world.get("pipeline_snapshot")
@@ -438,6 +504,24 @@ def run_case(spec):
     class Telegram:
         connected = bool(world.get("connected", True))
 
+    import pathlib
+    from telegram_archive.core import content_mode
+    from telegram_archive.engines import photo_uploader
+
+    class FakePath(pathlib.PurePosixPath):
+        """The folders the recorder pretends exist; `~` is /home/ax."""
+        def expanduser(self):
+            text = str(self)
+            return FakePath("/home/ax" + text[1:]) if text == "~" or text.startswith("~/") else self
+
+        def is_dir(self):
+            note("is_dir", str(self))
+            return str(self) in world.get("folders", ["/media/photos", "/home/ax/photos"])
+
+    def scan_photo_folder(folder):
+        note("scan_photo_folder", str(folder))
+        return {"folder": str(folder), "direct_files": 3, "recursive_files": 5}
+
     def validate(_db, folder):
         note("validate_local_upload_folder", folder)
         if world.get("folder_error"):
@@ -447,7 +531,12 @@ def run_case(spec):
     from telegram_archive.core import child_processes
     from telegram_archive.web import routes_jobs
     from telegram_archive.core import media_deps
-    saved = (runner_module.RUNNER, child_processes.snapshot, routes_jobs.time, media_deps.preflight)
+    saved = (runner_module.RUNNER, child_processes.snapshot, routes_jobs.time, media_deps.preflight, pathlib.Path, content_mode.get_mode,
+             photo_uploader.scan_photo_folder)
+    if spec["path"].endswith("/scan-photos"):
+        pathlib.Path = FakePath   # only here: modules imported later build real paths at import
+    content_mode.get_mode = lambda _db: world.get("content_mode", "nsfw")
+    photo_uploader.scan_photo_folder = scan_photo_folder
 
     def preflight():
         note("media_deps.preflight")
@@ -471,7 +560,8 @@ def run_case(spec):
         else:
             resp = client.post(spec["path"], content=sent, headers={"content-type": "application/json"})
     finally:
-        runner_module.RUNNER, child_processes.snapshot, routes_jobs.time, media_deps.preflight = saved
+        (runner_module.RUNNER, child_processes.snapshot, routes_jobs.time, media_deps.preflight, pathlib.Path, content_mode.get_mode,
+         photo_uploader.scan_photo_folder) = saved
     try:
         body = resp.json()
     except ValueError:

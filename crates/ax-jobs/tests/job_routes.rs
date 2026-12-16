@@ -1,7 +1,7 @@
 //! Replays `job_routes_cases.json` (recorded from Python's real routes by `tools/parity/gen_job_routes_vectors.py`) on
 //! `ax_jobs::job_routes`: the same status, the same body and the same calls to the manager, in order.
 
-use ax_jobs::job_routes::{self, JobRoutesHost, MediaManagerHost, MediaManagerState, NewJob, Reply, ResourceChange, ResourceRoutesHost, ScanRoutesHost};
+use ax_jobs::job_routes::{self, JobRoutesHost, MediaManagerHost, MediaManagerState, NewJob, Reply, ResourceChange, ResourceRoutesHost, ScanRoutesHost, TransferRoutesHost};
 use serde_json::{json, Map, Value};
 
 struct World {
@@ -192,8 +192,8 @@ impl ScanRoutesHost for World {
         rows.sort_by_key(key);
         rows
     }
-    fn create_detail_job(&mut self, job_type: &str, source: &str, destructive: bool, detail: &str) -> String {
-        self.note(json!(["create_job", job_type, source, "", destructive, {"detail": detail}]));
+    fn create_detail_job(&mut self, job_type: &str, source: &str, destination: &str, destructive: bool, detail: &str) -> String {
+        self.note(json!(["create_job", job_type, source, destination, destructive, {"detail": detail}]));
         "new-job".into()
     }
     fn channels_present(&mut self, ids: &[String]) -> Vec<String> {
@@ -239,6 +239,32 @@ impl MediaManagerHost for World {
     }
 }
 
+impl TransferRoutesHost for World {
+    fn content_mode(&mut self) -> String {
+        self.world.get("content_mode").and_then(Value::as_str).unwrap_or("nsfw").to_string()
+    }
+    fn transfer_active(&mut self) -> bool {
+        self.note(json!(["transfer_active"]));
+        self.world.get("transfer_active").and_then(Value::as_bool).unwrap_or(false)
+    }
+    fn photo_folder(&mut self, text: &str) -> (String, bool) {
+        // the recorder's PurePosixPath: `~` is /home/ax, repeated and trailing slashes go
+        let expanded = if text == "~" || text.starts_with("~/") { format!("/home/ax{}", &text[1..]) } else { text.to_string() };
+        let mut path = expanded.split('/').filter(|p| !p.is_empty()).collect::<Vec<_>>().join("/");
+        if expanded.starts_with('/') {
+            path.insert(0, '/');
+        }
+        self.note(json!(["is_dir", path]));
+        let folders = self.world.get("folders").cloned().unwrap_or_else(|| json!(["/media/photos", "/home/ax/photos"]));
+        let is_dir = folders.as_array().unwrap().iter().any(|f| f == path.as_str());
+        (path, is_dir)
+    }
+    fn scan_photo_folder(&mut self, folder: &str) -> Value {
+        self.note(json!(["scan_photo_folder", folder]));
+        json!({"folder": folder, "direct_files": 3, "recursive_files": 5})
+    }
+}
+
 fn route(host: &mut World, method: &str, address: &str, body: &Value) -> Reply {
     let (path, query) = address.split_once('?').unwrap_or((address, ""));
     // the recorder's queries hold one `since`, with spaces written as %20
@@ -246,6 +272,11 @@ fn route(host: &mut World, method: &str, address: &str, body: &Value) -> Reply {
     let parts: Vec<&str> = path.trim_start_matches('/').split('/').collect();
     match (method, parts.as_slice()) {
         ("POST", ["api", "jobs"]) => job_routes::create_job(host, body),
+        ("GET", ["api", "telegram-transfer"]) => job_routes::transfer_state(host, since.as_deref()),
+        ("POST", ["api", "telegram-transfer", "start"]) => job_routes::transfer_start(host, body),
+        ("POST", ["api", "telegram-transfer", "input"]) => job_routes::transfer_input(host, body),
+        ("POST", ["api", "telegram-transfer", "stop"]) => job_routes::transfer_stop(host),
+        ("POST", ["api", "telegram-transfer", "scan-photos"]) => job_routes::transfer_scan_photos(host, body),
         ("GET", ["api", "media-manager"]) => job_routes::media_manager_state(host, since.as_deref()),
         ("GET", ["api", "media-manager", "preflight"]) => job_routes::media_manager_preflight(host),
         ("POST", ["api", "media-manager", "start"]) => job_routes::media_manager_start(host, body),
@@ -284,5 +315,5 @@ fn every_recorded_request_gets_the_recorded_answer_and_calls() {
         assert_eq!(reply.body, case["response"], "{name}: body");
         assert_eq!(Value::Array(host.calls), case["calls"], "{name}: calls");
     }
-    assert!(cases.len() >= 169, "{} cases", cases.len());
+    assert!(cases.len() >= 222, "{} cases", cases.len());
 }
