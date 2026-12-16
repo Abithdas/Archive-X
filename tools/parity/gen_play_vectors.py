@@ -32,6 +32,14 @@ def favorite(entity_type, table, entity_id, now="2026-01-02T00:00:00+00:00"):
     return {"op": "favorite", "entity_type": entity_type, "table": table, "entity_id": entity_id, "now": now}
 
 
+def video_favorite(media_id):
+    return {"op": "video_favorite", "media_id": media_id}
+
+
+def video_favorites(media_ids, favorite, now="2026-01-09T00:00:00+00:00"):
+    return {"op": "video_favorites", "media_ids": media_ids, "favorite": favorite, "now": now}
+
+
 def marker_add(media_id, position, title="", note="", tag="", now="2026-01-03T00:00:00+00:00"):
     return {"op": "marker_add", "media_id": media_id, "position": position, "title": title, "note": note, "tag": tag, "now": now}
 
@@ -120,6 +128,24 @@ SCENARIOS = {
             favorite("performer", "performers", 40),
         ],
     },
+    "video hearts": {
+        "rows": {"media": [{"id": 20, "source_channel": "-1002", "source_message_id": 1, "favorite": 1, "updated_at": "2024-01-01T00:00:00+00:00"},
+                           {"id": 21, "source_channel": "-1002", "source_message_id": 2, "favorite": None, "updated_at": None},
+                           {"id": 22, "source_channel": "-1002", "source_message_id": 3, "favorite": 5}]},
+        "ops": [
+            video_favorite(11),
+            video_favorite(11),
+            video_favorite(20),
+            video_favorite(21),
+            video_favorite(22),
+            video_favorite(999),
+            video_favorites([22, 11, 999, 12], True),
+            video_favorites([21, 20], False, "2026-01-09T00:00:01+00:00"),
+            video_favorites([998, 997], True),
+            video_favorites([13], True, "2026-01-09T00:00:02+00:00"),
+            video_favorites([13], True, "2026-01-09T00:00:03+00:00"),
+        ],
+    },
     "markers the user adds and removes": {
         "rows": {"scene_markers": [{"id": 50, "media_id": 12, "position": 3.0, "title": "old", "note": "", "tag": "", "source": "local",
                                     "created_at": "2024-01-01T00:00:00+00:00", "updated_at": "2024-01-01T00:00:00+00:00"},
@@ -174,7 +200,8 @@ def state(conn):
     return {"watch_history": rows("SELECT * FROM watch_history ORDER BY media_id"),
             "entity_favorites": rows("SELECT * FROM entity_favorites ORDER BY entity_type, entity_id"),
             "scene_markers": rows("SELECT * FROM scene_markers ORDER BY id"),
-            "provider_sync_state": rows("SELECT * FROM provider_sync_state ORDER BY provider, entity_type")}
+            "provider_sync_state": rows("SELECT * FROM provider_sync_state ORDER BY provider, entity_type"),
+            "media": rows("SELECT id, favorite, updated_at FROM media ORDER BY id")}
 
 
 def insert(conn, table, row):
@@ -186,7 +213,8 @@ def run(sc, tmp: Path):
     from telegram_archive.core import play_writes
     from telegram_archive.core.database import Database
     db = Database(tmp / "a.db")
-    setup = {"media": VIDEOS, "performers": PERFORMERS, "studios": STUDIOS, **sc["rows"]}
+    setup = {"media": VIDEOS + sc["rows"].get("media", []), "performers": PERFORMERS, "studios": STUDIOS,
+             **{k: v for k, v in sc["rows"].items() if k != "media"}}
     for table, rows in setup.items():
         for row in rows:
             insert(db.conn, table, row)

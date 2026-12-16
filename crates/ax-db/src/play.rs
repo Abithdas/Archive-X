@@ -1,5 +1,5 @@
-//! Watch progress, favourites and timeline markers: the `watch_history`, `entity_favorites` and `scene_markers` tables. Rust is their one
-//! writer (`Change`): the front door's own routes (`POST /api/play/progress`, `POST /api/entities/{kind}/{id}/favorite`, adding and
+//! Watch progress, favourites and timeline markers: the `watch_history`, `entity_favorites` and `scene_markers` tables, and the heart of a
+//! video (the `favorite` column of `media`, whose other columns are still Python's). Rust is their one writer (`Change`): the front door's own routes (`POST /api/play/progress`, `POST /api/entities/{kind}/{id}/favorite`, adding and
 //! removing a marker) and Python's same routes and the provider marker import, which hand their writes to `ax-server tool play` whenever
 //! the front door runs (the routes still answer the requests the front door declines, such as a number sent as text, and parse them the
 //! Python way first). This is a port of `save_play_progress`, `toggle_entity_favorite`, `create_marker` and `delete_marker` in
@@ -67,6 +67,10 @@ pub enum Change {
     Progress { channel: String, message: i64, position: f64, duration: f64, delta: f64, now: String },
     /// Heart or un-heart a performer or studio. `entity_type` is stored as given (Python keeps the text of the route).
     Favorite { entity_type: String, table: EntityTable, entity_id: i64, now: String },
+    /// Heart or un-heart one video (`media.favorite`, flipped).
+    VideoFavorite { media_id: i64 },
+    /// Set the heart of several videos at once; `media_ids` are distinct and positive (the route checks them). `updated_at` is set too.
+    VideoFavorites { media_ids: Vec<i64>, favorite: bool, now: String },
     /// A marker the user adds (already trimmed and cut to length, as the route does).
     MarkerAdd { media_id: i64, position: f64, title: String, note: String, tag: String, now: String },
     /// A marker the user removes. Removing a provider's marker is remembered, so the automatic repair of an empty list does not bring it back.
@@ -78,7 +82,7 @@ pub enum Change {
 }
 
 /// What a change did.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Outcome {
     /// Progress was stored; whether the video now counts as watched to the end.
     Stored { completed: bool },
@@ -88,6 +92,10 @@ pub enum Outcome {
     Favorite(bool),
     /// No performer or studio has that id: nothing was marked.
     NoEntity,
+    /// The video's heart after a flip.
+    VideoFavorite(bool),
+    /// The videos of a bulk change that exist (ascending; the others were not there).
+    VideoFavorites(Vec<i64>),
     /// The new marker's id.
     Marker(i64),
     /// No video has that id: no marker was added.
@@ -98,12 +106,14 @@ pub enum Outcome {
 
 impl Outcome {
     /// The answer as the tool gives it (and as the Python routes read it back).
-    pub fn to_json(self) -> Value {
-        match self {
+    pub fn to_json(&self) -> Value {
+        match *self {
             Outcome::Stored { completed } => json!({"stored": true, "completed": completed}),
             Outcome::NoVideo => json!({"stored": false}),
             Outcome::Favorite(on) => json!({"found": true, "favorite": on}),
             Outcome::NoEntity => json!({"found": false}),
+            Outcome::VideoFavorite(on) => json!({"found": true, "favorite": on}),
+            Outcome::VideoFavorites(ref ids) => json!({"media_ids": ids}),
             Outcome::Marker(id) => json!({"found": true, "id": id}),
             Outcome::NoMedia => json!({"found": false}),
             Outcome::Done => json!({"done": true}),
@@ -157,6 +167,37 @@ fn favorite(c: &Connection, entity_type: &str, table: EntityTable, id: i64, now:
     }
     c.execute("INSERT INTO entity_favorites(entity_type,entity_id,created_at) VALUES(?,?,?)", params![entity_type, id, now])?;
     Ok(Outcome::Favorite(true))
+}
+
+fn video_favorite(c: &Connection, media_id: i64) -> rusqlite::Result<Outcome> {
+    let flipped = c
+        .query_row("UPDATE media SET favorite = CASE WHEN favorite THEN 0 ELSE 1 END WHERE id=? RETURNING favorite", [media_id], |r| r.get::<_, Option<i64>>(0))
+        .optional()?;
+    Ok(match flipped {
+        Some(v) => Outcome::VideoFavorite(v.unwrap_or(0) != 0),
+        None => Outcome::NoMedia,
+    })
+}
+
+fn video_favorites(c: &Connection, ids: &[i64], favorite: bool, now: &str) -> rusqlite::Result<Outcome> {
+    if ids.is_empty() {
+        return Ok(Outcome::VideoFavorites(Vec::new()));
+    }
+    let marks = vec!["?"; ids.len()].join(",");
+    let mut valid: Vec<i64> = {
+        let mut stmt = c.prepare(&format!("SELECT id FROM media WHERE id IN ({marks})"))?;
+        let rows = stmt.query_map(rusqlite::params_from_iter(ids.iter()), |r| r.get::<_, i64>(0))?;
+        rows.collect::<Result<_, _>>()?
+    };
+    // SQLite walks an IN list in key order, so Python lists the found ids ascending
+    valid.sort_unstable();
+    if !valid.is_empty() {
+        let marks = vec!["?"; valid.len()].join(",");
+        let mut args: Vec<rusqlite::types::Value> = vec![i64::from(favorite).into(), now.to_string().into()];
+        args.extend(valid.iter().map(|v| (*v).into()));
+        c.execute(&format!("UPDATE media SET favorite=?, updated_at=? WHERE id IN ({marks})"), rusqlite::params_from_iter(args))?;
+    }
+    Ok(Outcome::VideoFavorites(valid))
 }
 
 fn marker_add(c: &Connection, media_id: i64, position: f64, title: &str, note: &str, tag: &str, now: &str) -> rusqlite::Result<Outcome> {
@@ -223,6 +264,8 @@ impl Change {
         match self {
             Change::Progress { channel, message, position, duration, delta, now } => progress(c, channel, *message, *position, *duration, *delta, now),
             Change::Favorite { entity_type, table, entity_id, now } => favorite(c, entity_type, *table, *entity_id, now),
+            Change::VideoFavorite { media_id } => video_favorite(c, *media_id),
+            Change::VideoFavorites { media_ids, favorite, now } => video_favorites(c, media_ids, *favorite, now),
             Change::MarkerAdd { media_id, position, title, note, tag, now } => marker_add(c, *media_id, *position, title, note, tag, now),
             Change::MarkerRemove { media_id, marker_id, now } => marker_remove(c, *media_id, *marker_id, now),
             Change::ProviderMarkers { media_id, provider, markers, now } => provider_markers(c, *media_id, provider, markers, now),

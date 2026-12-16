@@ -1,6 +1,7 @@
-"""Writes to `watch_history`, `entity_favorites` and `scene_markers` (watch progress, favourites and timeline markers).
+"""Writes to `watch_history`, `entity_favorites` and `scene_markers` (watch progress, favourites and timeline markers), and to the
+`favorite` column of `media` (the heart of a video).
 
-Rust owns these three tables (rule 5, crates/ax-db/OWNERSHIP.md): while the front door runs, every write goes through
+Rust owns these three tables and that column (rule 5, crates/ax-db/OWNERSHIP.md): while the front door runs, every write goes through
 `ax-server tool play` (`ax_db::play::Change`). This process writes them itself only without the front door, or when the tool
 cannot be run, so a heart or a watch position is never lost; that fallback is logged (`play.rust_fallback`). The SQL below is
 the same as the Rust port's and `tools/parity/gen_play_vectors.py` records it for `crates/ax-db/tests/play.rs` to replay.
@@ -97,6 +98,24 @@ def _provider_markers(conn, media_id: int, provider: str, markers: list, now: st
     return {"done": True}
 
 
+def _video_favorite(conn, media_id: int) -> dict:
+    row = conn.execute("UPDATE media SET favorite = CASE WHEN favorite THEN 0 ELSE 1 END WHERE id=? RETURNING favorite", (media_id,)).fetchone()
+    if not row:
+        return {"found": False}
+    return {"found": True, "favorite": bool(row[0])}
+
+
+def _video_favorites(conn, media_ids: list, favorite: bool, now: str) -> dict:
+    if not media_ids:
+        return {"media_ids": []}
+    marks = ",".join("?" for _ in media_ids)
+    valid_ids = [int(row[0]) for row in conn.execute(f"SELECT id FROM media WHERE id IN ({marks})", media_ids).fetchall()]
+    if valid_ids:
+        valid_marks = ",".join("?" for _ in valid_ids)
+        conn.execute(f"UPDATE media SET favorite=?, updated_at=? WHERE id IN ({valid_marks})", [1 if favorite else 0, now, *valid_ids])
+    return {"media_ids": valid_ids}
+
+
 def provider_marker(m: dict) -> dict:
     """One provider marker in the shape the change carries (the types the Rust side reads)."""
     return {"position": float(m["position"]), "title": str(m["title"]), "note": str(m["note"]), "tag": str(m["tag"]),
@@ -110,6 +129,10 @@ def apply_here(conn, change: dict) -> dict:
         return _progress(conn, change["channel"], change["message"], change["position"], change["duration"], change["delta"], change["now"])
     if op == "favorite":
         return _favorite(conn, change["entity_type"], change["table"], change["entity_id"], change["now"])
+    if op == "video_favorite":
+        return _video_favorite(conn, change["media_id"])
+    if op == "video_favorites":
+        return _video_favorites(conn, change["media_ids"], change["favorite"], change["now"])
     if op == "marker_add":
         return _marker_add(conn, change["media_id"], change["position"], change["title"], change["note"], change["tag"], change["now"])
     if op == "marker_remove":

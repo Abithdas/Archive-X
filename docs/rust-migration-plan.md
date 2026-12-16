@@ -283,6 +283,7 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
    - each method is recorded from Python's `Database` and replayed, like the job methods (the method in the log).
    - Batch 1 done (see the log): watch history and favourites (`ax_db::play`). `watch_history` and `entity_favorites` are Rust's; Python's routes hand their writes to `ax-server tool play` while the front door runs. The single writer is `ax_db::Writer` (one connection, one `BEGIN IMMEDIATE` transaction per write, in order), already used by the front door.
    - Batch 2 done (see the log): timeline markers. `scene_markers` is Rust's, the provider marker import included; the marker-sync rows of `provider_sync_state` are written with them, and the rest of that table (provider calls) stays Python's until Phase 6.
+   - Batch 3 done (see the log): the heart of a video (`media.favorite`). The rest of `media`, and every table an engine writes, moves with its engine (Phases 3 to 6): only four tables are written by routes alone.
 2. ~~**Migrations:** the 42 `_migrate_*` / `ensure_*` steps, one test per step:~~ Done (see the log, two batches):
    - run each old database through Python and through Rust, then compare the schema and every row;
    - for a step no old database covers, "age" a fresh database by removing what that step adds.

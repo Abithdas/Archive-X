@@ -113,6 +113,34 @@ def test_without_the_front_door_python_writes_the_markers_as_before(tmp_path, mo
     assert here
 
 
+def _heart_writes(db):
+    from telegram_archive.core.play_writes import write
+    out = [write(db, {"op": "video_favorite", "media_id": 7}), write(db, {"op": "video_favorite", "media_id": 70}),
+           write(db, {"op": "video_favorites", "media_ids": [70, 7], "favorite": False, "now": NOW})]
+    sql = sqlite3.connect(str(db.path))
+    try:
+        return out, sql.execute("SELECT favorite, updated_at FROM media WHERE id=7").fetchone()
+    finally:
+        sql.close()
+
+
+HEARTS = ([{"found": True, "favorite": True}, {"found": False}, {"media_ids": [7]}], (0, NOW))
+
+
+@pytest.mark.skipif(EXE is None, reason="build ax-server first (cargo build -p ax-server)")
+def test_with_the_front_door_every_video_heart_is_set_by_rust(tmp_path, monkeypatch):
+    db, _ = _db(tmp_path, monkeypatch, EXE)
+    seen = []
+    db.conn.set_trace_callback(lambda sql: seen.append(sql) if re.match(r"^\s*UPDATE\s+media\b", sql, re.I) else None)
+    assert _heart_writes(db) == HEARTS
+    assert seen == [], seen
+
+
+def test_without_the_front_door_python_sets_the_hearts_as_before(tmp_path, monkeypatch):
+    db, _ = _db(tmp_path, monkeypatch, None)
+    assert _heart_writes(db) == HEARTS
+
+
 def test_an_unknown_table_never_reaches_the_sql(tmp_path, monkeypatch):
     db, _ = _db(tmp_path, monkeypatch, None)
     from telegram_archive.core.play_writes import write
@@ -140,3 +168,14 @@ def test_no_other_python_code_writes_the_three_tables():
         if SQL_WRITE.search(p.read_text(encoding="utf-8", errors="replace")):
             found.add(rel)
     assert found == ALLOWED, f"writers of watch_history / entity_favorites / scene_markers outside the list: {sorted(found - ALLOWED)}; gone: {sorted(ALLOWED - found)}"
+
+
+def test_no_other_python_code_sets_a_video_heart():
+    """The `favorite` column of `media` is Rust's: only the hand-over's fallback sets it (row copies carry it along)."""
+    found = set()
+    sets = re.compile(r"UPDATE\s+media\s+SET[^\"']*\bfavorite\s*=", re.I)
+    for p in (ROOT / "telegram_archive").rglob("*.py"):
+        rel = p.relative_to(ROOT).as_posix()
+        if "/tests/" not in rel and sets.search(p.read_text(encoding="utf-8", errors="replace")):
+            found.add(rel)
+    assert found == {"telegram_archive/core/play_writes.py"}, sorted(found)

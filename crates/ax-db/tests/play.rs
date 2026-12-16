@@ -14,6 +14,7 @@ fn state(c: &Connection) -> Value {
         "entity_favorites": common::rows(c, "entity_favorites ORDER BY entity_type, entity_id"),
         "scene_markers": common::rows(c, "scene_markers ORDER BY id"),
         "provider_sync_state": common::rows(c, "provider_sync_state ORDER BY provider, entity_type"),
+        "media": common::rows(c, "(SELECT id, favorite, updated_at FROM media) ORDER BY id"),
     })
 }
 
