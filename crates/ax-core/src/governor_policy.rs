@@ -116,6 +116,9 @@ pub struct PlaybackRangeLease {
 
 pub struct Governor {
     clock: Clock,
+    /// `stall_probe`: the resource manager's `playback_stalled`, set when playback starts. A stalled stream does not hold
+    /// background traffic back.
+    pub stall_probe: Option<std::sync::Arc<dyn Fn() -> bool + Send + Sync>>,
     cfg: GovernorConfig,
     state: State,
     pub logs: Vec<(String, String)>, // (level, message)
@@ -205,6 +208,7 @@ impl Governor {
             playback_lane_emergency: playback_range_limit.max(cfg.playback_emergency_concurrency),
             state,
             clock,
+            stall_probe: None,
             cfg,
             logs: Vec::new(),
             active_rpc_slots: 0,
@@ -292,8 +296,9 @@ impl Governor {
     }
 
     /// Would `wait_for_playback_clear` have to wait?
+    /// `_playback_blocking`: playback holds background traffic back, unless its stream has stalled.
     pub fn playback_clear_must_wait(&self) -> bool {
-        self.state.playback_active && self.playback_blocks_background
+        self.state.playback_active && self.playback_blocks_background && !self.stall_probe.as_ref().is_some_and(|probe| probe())
     }
 
     pub fn background_paused(&self) -> bool {

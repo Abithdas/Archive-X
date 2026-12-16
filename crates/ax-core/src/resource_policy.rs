@@ -68,6 +68,8 @@ pub struct ResourcePolicy {
     pub playback_streams: i64,
     pub interactive_playback: bool,
     last_playback_activity: f64,
+    /// The last time a playback stream was opened or delivered bytes (not a UI heartbeat).
+    last_stream_activity: f64,
     pub background_active: i64,
     pub background_waiting: i64,
     metadata_active: i64,
@@ -107,6 +109,7 @@ impl ResourcePolicy {
             playback_streams: 0,
             interactive_playback: false,
             last_playback_activity: 0.0,
+            last_stream_activity: 0.0,
             background_active: 0,
             background_waiting: 0,
             metadata_active: 0,
@@ -275,6 +278,7 @@ impl ResourcePolicy {
         let was = self.playback_active();
         self.playback_streams += 1;
         self.last_playback_activity = self.mono();
+        self.last_stream_activity = self.last_playback_activity;
         !was
     }
 
@@ -321,6 +325,16 @@ impl ResourcePolicy {
 
     pub fn note_playback_activity(&mut self) {
         self.last_playback_activity = self.mono();
+        self.last_stream_activity = self.last_playback_activity;
+    }
+
+    /// A stream holds background work back for this long without delivering anything (`STREAM_STALL_SECONDS`).
+    pub const STREAM_STALL_SECONDS: f64 = 45.0;
+
+    /// `playback_stalled`: a playback stream is open but has delivered nothing for [`Self::STREAM_STALL_SECONDS`] (its data centre
+    /// cannot be reached), so it stops holding background work back. The next byte it delivers, or the next stream, counts again.
+    pub fn playback_stalled(&self) -> bool {
+        self.playback_streams > 0 && self.last_stream_activity != 0.0 && self.mono() - self.last_stream_activity > Self::STREAM_STALL_SECONDS
     }
 
     // ---- background admission ------------------------------------------------------------------------------------------------------
@@ -331,12 +345,12 @@ impl ResourcePolicy {
         if !self.playback_active() || !self.playback_blocks_category(&category) {
             return self.background_paused;
         }
-        self.background_paused || (self.playback_streams > 0 && self.playback_blocks_category(&category))
+        self.background_paused || (self.playback_streams > 0 && self.playback_blocks_category(&category) && !self.playback_stalled())
     }
 
     /// Would `acquire_service` have to wait?
     pub fn service_must_wait(&self, block_playback: bool) -> bool {
-        self.background_paused || (block_playback && self.playback_active())
+        self.background_paused || (block_playback && self.playback_active() && !self.playback_stalled())
     }
 
     pub fn acquire_service(&mut self) {
@@ -381,7 +395,7 @@ impl ResourcePolicy {
         let is_metadata = category == "metadata";
         let class_active = if is_metadata { self.metadata_active } else { self.non_metadata_active };
         let blocked = self.background_paused
-            || (self.playback_blocks_category(&category) && self.playback_active())
+            || (self.playback_blocks_category(&category) && self.playback_active() && !self.playback_stalled())
             || self.background_active >= self.background_capacity
             || self.category_active.get(&category).copied().unwrap_or(0) >= self.configured_category_limit(&category)
             || class_active >= self.reserved_class_capacity();

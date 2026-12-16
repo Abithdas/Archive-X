@@ -1,4 +1,2187 @@
 {
+ "a stalled stream": [
+  {
+   "cpu": 4,
+   "hardware": {
+    "background_capacity": 3,
+    "hardware_acceleration": {
+     "encoder": "none"
+    },
+    "media_workers": 2
+   },
+   "steps": [
+    {
+     "op": "p_enter",
+     "result": null,
+     "snapshot": {
+      "background_active": 0,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 0.0,
+      "playback_streams": 1,
+      "service_active": 0
+     }
+    },
+    {
+     "category": "metadata",
+     "op": "take",
+     "result": "waits",
+     "snapshot": {
+      "background_active": 0,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 0.0,
+      "playback_streams": 1,
+      "service_active": 0
+     }
+    },
+    {
+     "category": "metadata",
+     "op": "checkpoint",
+     "result": "waits",
+     "snapshot": {
+      "background_active": 0,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 0.0,
+      "playback_streams": 1,
+      "service_active": 0
+     }
+    },
+    {
+     "block_playback": true,
+     "op": "service",
+     "result": "waits",
+     "snapshot": {
+      "background_active": 0,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 0.0,
+      "playback_streams": 1,
+      "service_active": 0
+     }
+    },
+    {
+     "mono": 45,
+     "op": "advance",
+     "result": null,
+     "snapshot": {
+      "background_active": 0,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 45.0,
+      "playback_streams": 1,
+      "service_active": 0
+     },
+     "wall": 45
+    },
+    {
+     "category": "metadata",
+     "op": "take",
+     "result": "waits",
+     "snapshot": {
+      "background_active": 0,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 45.0,
+      "playback_streams": 1,
+      "service_active": 0
+     }
+    },
+    {
+     "mono": 0.5,
+     "op": "advance",
+     "result": null,
+     "snapshot": {
+      "background_active": 0,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 45.5,
+      "playback_streams": 1,
+      "service_active": 0
+     },
+     "wall": 0.5
+    },
+    {
+     "category": "metadata",
+     "op": "take",
+     "result": "granted",
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 1,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 1,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 45.5,
+      "playback_streams": 1,
+      "service_active": 0
+     }
+    },
+    {
+     "category": "metadata",
+     "op": "release",
+     "result": null,
+     "snapshot": {
+      "background_active": 0,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 45.5,
+      "playback_streams": 1,
+      "service_active": 0
+     }
+    },
+    {
+     "category": "metadata",
+     "op": "checkpoint",
+     "result": "passes",
+     "snapshot": {
+      "background_active": 0,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 45.5,
+      "playback_streams": 1,
+      "service_active": 0
+     }
+    },
+    {
+     "block_playback": true,
+     "op": "service",
+     "result": "granted",
+     "snapshot": {
+      "background_active": 0,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 45.5,
+      "playback_streams": 1,
+      "service_active": 1
+     }
+    },
+    {
+     "op": "release_service",
+     "result": null,
+     "snapshot": {
+      "background_active": 0,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 45.5,
+      "playback_streams": 1,
+      "service_active": 0
+     }
+    },
+    {
+     "op": "note",
+     "result": null,
+     "snapshot": {
+      "background_active": 0,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 0.0,
+      "playback_streams": 1,
+      "service_active": 0
+     }
+    },
+    {
+     "category": "metadata",
+     "op": "take",
+     "result": "waits",
+     "snapshot": {
+      "background_active": 0,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 0.0,
+      "playback_streams": 1,
+      "service_active": 0
+     }
+    },
+    {
+     "category": "metadata",
+     "op": "checkpoint",
+     "result": "waits",
+     "snapshot": {
+      "background_active": 0,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 0.0,
+      "playback_streams": 1,
+      "service_active": 0
+     }
+    },
+    {
+     "mono": 46,
+     "op": "advance",
+     "result": null,
+     "snapshot": {
+      "background_active": 0,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 46.0,
+      "playback_streams": 1,
+      "service_active": 0
+     },
+     "wall": 46
+    },
+    {
+     "category": "metadata",
+     "op": "take",
+     "result": "granted",
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 1,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 1,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 46.0,
+      "playback_streams": 1,
+      "service_active": 0
+     }
+    },
+    {
+     "category": "metadata",
+     "op": "release",
+     "result": null,
+     "snapshot": {
+      "background_active": 0,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 46.0,
+      "playback_streams": 1,
+      "service_active": 0
+     }
+    },
+    {
+     "op": "p_enter",
+     "result": null,
+     "snapshot": {
+      "background_active": 0,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 0.0,
+      "playback_streams": 2,
+      "service_active": 0
+     }
+    },
+    {
+     "category": "metadata",
+     "op": "take",
+     "result": "waits",
+     "snapshot": {
+      "background_active": 0,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 0.0,
+      "playback_streams": 2,
+      "service_active": 0
+     }
+    },
+    {
+     "op": "p_exit",
+     "result": null,
+     "snapshot": {
+      "background_active": 0,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 0.0,
+      "playback_streams": 1,
+      "service_active": 0
+     }
+    },
+    {
+     "op": "p_exit",
+     "result": null,
+     "snapshot": {
+      "background_active": 0,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 2,
+       "snapshot_range_concurrency": 2,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": false,
+      "playback_last_activity_age": 0.0,
+      "playback_streams": 0,
+      "service_active": 0
+     }
+    },
+    {
+     "op": "i_enter",
+     "result": null,
+     "snapshot": {
+      "background_active": 0,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": true,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 0.0,
+      "playback_streams": 0,
+      "service_active": 0
+     }
+    },
+    {
+     "mono": 60,
+     "op": "advance",
+     "result": null,
+     "snapshot": {
+      "background_active": 0,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": true,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 60.0,
+      "playback_streams": 0,
+      "service_active": 0
+     },
+     "wall": 60
+    },
+    {
+     "op": "i_heartbeat",
+     "result": null,
+     "snapshot": {
+      "background_active": 0,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 0,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": true,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 0,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 0.0,
+      "playback_streams": 0,
+      "service_active": 0
+     }
+    },
+    {
+     "category": "conversion",
+     "op": "take",
+     "result": "granted",
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 1,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": true,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 1,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 0.0,
+      "playback_streams": 0,
+      "service_active": 0
+     }
+    },
+    {
+     "block_playback": true,
+     "op": "service",
+     "result": "waits",
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 1,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": true,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 1,
+       "snapshot_range_concurrency": 1,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 1,
+      "non_metadata_capacity": 2,
+      "playback_active": true,
+      "playback_last_activity_age": 0.0,
+      "playback_streams": 0,
+      "service_active": 0
+     }
+    },
+    {
+     "op": "i_exit",
+     "result": null,
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 1,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 2,
+       "snapshot_range_concurrency": 2,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 1,
+      "non_metadata_capacity": 2,
+      "playback_active": false,
+      "playback_last_activity_age": 0.0,
+      "playback_streams": 0,
+      "service_active": 0
+     }
+    },
+    {
+     "op": "snapshot",
+     "result": null,
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3,
+      "background_waiting": 0,
+      "background_waiting_by_category": {},
+      "category_active": {
+       "conversion": 1,
+       "metadata": 0,
+       "preview": 0,
+       "thumbnail": 0,
+       "upload": 0
+      },
+      "control": {
+       "background_pause_reason": "",
+       "background_paused": false,
+       "effective_limits": {
+        "conversion": 2,
+        "metadata": 3,
+        "preview": 1,
+        "thumbnail": 2,
+        "upload": 3
+       },
+       "manual_limits": {},
+       "mode": "automatic",
+       "mode_label": "Automatic",
+       "override_label": "",
+       "override_seconds_remaining": 0,
+       "playback_category_gates": {
+        "conversion": false,
+        "generic": true,
+        "metadata": true,
+        "preview": true,
+        "thumbnail": true,
+        "upload": true
+       },
+       "playback_gate": true
+      },
+      "cpu_count": 4,
+      "hardware": {
+       "background_capacity": 3,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "media_workers": 2
+      },
+      "interactive_playback": false,
+      "media_policy": {
+       "conversion_workers": 2,
+       "hardware_acceleration": {
+        "encoder": "none"
+       },
+       "metadata_workers": 3,
+       "preview_workers": 1,
+       "snapshot_frame_workers": 2,
+       "snapshot_range_concurrency": 2,
+       "snapshot_video_concurrency": 1,
+       "thumbnail_workers": 2,
+       "upload_workers": 3
+      },
+      "media_workers": 2,
+      "metadata_active": 0,
+      "metadata_capacity": 2,
+      "metadata_reserved_capacity": 1,
+      "non_metadata_active": 1,
+      "non_metadata_capacity": 2,
+      "playback_active": false,
+      "playback_last_activity_age": 0.0,
+      "playback_streams": 0,
+      "service_active": 0
+     }
+    }
+   ]
+  }
+ ],
  "configure": [
   {
    "cpu": 4,
