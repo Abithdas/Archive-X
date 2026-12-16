@@ -121,12 +121,12 @@ impl Entry {
 }
 
 /// Python's `round(x, 2)`.
-fn round2(x: f64) -> f64 {
+pub(crate) fn round2(x: f64) -> f64 {
     format!("{x:.2}").parse().unwrap_or(x)
 }
 
 /// Python's `max(0.0, x)`.
-fn at_least_zero(x: f64) -> f64 {
+pub(crate) fn at_least_zero(x: f64) -> f64 {
     if x > 0.0 {
         x
     } else {
@@ -134,7 +134,7 @@ fn at_least_zero(x: f64) -> f64 {
     }
 }
 
-fn cut(s: &str, n: usize) -> String {
+pub(crate) fn cut(s: &str, n: usize) -> String {
     s.chars().take(n).collect()
 }
 
@@ -319,7 +319,7 @@ impl Registry {
 // ---- what the watchdog reads off a job ------------------------------------------------------------------------------------------
 
 /// `str(value or "")`.
-fn text(v: Option<&Value>) -> String {
+pub(crate) fn text(v: Option<&Value>) -> String {
     match v {
         Some(v) if truthy(v) => py_str(v),
         _ => String::new(),
@@ -354,7 +354,7 @@ fn py_int(v: &Value) -> Option<i128> {
 }
 
 /// Python's `float(value)` where `None` stands for the `TypeError` or `ValueError` it raises.
-fn py_float(v: &Value) -> Option<f64> {
+pub(crate) fn py_float(v: &Value) -> Option<f64> {
     match v {
         Value::Bool(b) => Some(f64::from(u8::from(*b))),
         Value::Number(n) => n.as_f64(),

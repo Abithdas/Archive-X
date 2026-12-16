@@ -11,3 +11,4 @@ pub mod queueing;
 pub mod recovery;
 pub mod supervision;
 pub mod watchdog;
+pub mod watchdog_supervisor;
