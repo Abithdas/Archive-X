@@ -369,6 +369,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "ax-diag"
+version = "0.1.0"
+dependencies = [
+ "ax-core",
+ "serde_json",
+ "sha2",
+]
+
+[[package]]
 name = "ax-faces"
 version = "0.1.0"
 dependencies = [
