@@ -5,7 +5,7 @@
 //! Recorded from the real routes over stub collaborators by `tools/parity/gen_job_routes_vectors.py` and replayed by
 //! `tests/job_routes.rs`, status codes, bodies and the calls made, in order.
 
-use crate::manager_policy::{py_repr_str, py_str, py_type, truthy};
+use crate::manager_policy::{py_int, py_str, truthy};
 use serde_json::{json, Map, Value};
 
 /// What the routes need from the database and the job manager.
@@ -346,33 +346,6 @@ pub fn resources_status(host: &mut dyn ResourceRoutesHost) -> Reply {
     }))
 }
 
-/// Python's `int(text)`: surrounding blanks, a sign, and digits with single underscores between them.
-fn py_int_text(s: &str) -> Option<i64> {
-    let t = s.trim();
-    let (negative, digits) = match t.strip_prefix('-') {
-        Some(rest) => (true, rest),
-        None => (false, t.strip_prefix('+').unwrap_or(t)),
-    };
-    let well_formed = !digits.starts_with('_') && !digits.ends_with('_') && !digits.contains("__") && digits.chars().all(|c| c.is_ascii_digit() || c == '_');
-    if !well_formed {
-        return None;
-    }
-    // an empty or sign-only text fails here
-    let n: i64 = digits.replace('_', "").parse().ok()?;
-    Some(if negative { -n } else { n })
-}
-
-/// Python's `int(value)` on a JSON value; `Err` is the text of its `ValueError` or `TypeError`.
-fn py_int(v: &Value) -> Result<Value, String> {
-    match v {
-        Value::Bool(b) => Ok(json!(i64::from(*b))),
-        Value::Number(n) if !n.is_f64() => Ok(v.clone()),
-        Value::Number(n) => Ok(json!(n.as_f64().unwrap_or(0.0).trunc() as i64)),
-        Value::String(s) => py_int_text(s).map(|n| json!(n)).ok_or_else(|| format!("invalid literal for int() with base 10: {}", py_repr_str(s))),
-        other => Err(format!("int() argument must be a string, a bytes-like object or a real number, not '{}'", py_type(other))),
-    }
-}
-
 fn resource_change(data: &Map<String, Value>) -> Result<ResourceChange, String> {
     let field = |k: &str| data.get(k).cloned().unwrap_or(Value::Null);
     let mode = match data.get("mode") {
@@ -390,7 +363,7 @@ fn resource_change(data: &Map<String, Value>) -> Result<ResourceChange, String> 
         Some(Value::Object(given)) => {
             let mut clean = Map::new();
             for (k, v) in given.iter().filter(|(k, _)| LIMIT_KEYS.contains(&k.as_str())) {
-                clean.insert(k.clone(), py_int(v)?);
+                clean.insert(k.clone(), json!(py_int(v).map_err(|e| e.0)?));
             }
             Some(clean)
         }

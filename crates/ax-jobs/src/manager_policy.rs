@@ -41,7 +41,7 @@ pub const EXECUTION_LANE_CAPACITIES: [(&str, i64); 13] = [
     ("BACKUP_CREATE", 1),
 ];
 
-pub(crate) fn py_type(v: &Value) -> &'static str {
+fn py_type(v: &Value) -> &'static str {
     match v {
         Value::Null => "NoneType",
         Value::Bool(_) => "bool",
@@ -70,7 +70,7 @@ pub(crate) fn truthy(v: &Value) -> bool {
 }
 
 /// Python's `repr` of a string.
-pub(crate) fn py_repr_str(s: &str) -> String {
+fn py_repr_str(s: &str) -> String {
     let quote = if s.contains('\'') && !s.contains('"') { '"' } else { '\'' };
     let mut out = String::new();
     out.push(quote);
@@ -385,15 +385,32 @@ pub fn py_json_dumps(v: &Value) -> String {
     out
 }
 
-/// Python's `int(value)` for the values a stored limit can have.
-fn py_int(v: &Value) -> R<i64> {
+/// Python's `int(text)`: surrounding blanks, a sign, and digits with single underscores between them. Digits of other scripts and
+/// numbers beyond 64 bits, which Python also takes, are refused.
+fn py_int_text(s: &str) -> Option<i64> {
+    let t = s.trim();
+    let (negative, digits) = match t.strip_prefix('-') {
+        Some(rest) => (true, rest),
+        None => (false, t.strip_prefix('+').unwrap_or(t)),
+    };
+    let well_formed = !digits.starts_with('_') && !digits.ends_with('_') && !digits.contains("__") && digits.chars().all(|c| c.is_ascii_digit() || c == '_');
+    if !well_formed {
+        return None;
+    }
+    // an empty or sign-only text fails here
+    let n: i64 = digits.replace('_', "").parse().ok()?;
+    Some(if negative { -n } else { n })
+}
+
+/// Python's `int(value)` on a JSON value; the error is the text of its `ValueError` or `TypeError`.
+pub(crate) fn py_int(v: &Value) -> R<i64> {
     match v {
         Value::Bool(b) => Ok(i64::from(*b)),
         Value::Number(n) => n
             .as_i64()
             .or_else(|| n.as_f64().filter(|f| f.is_finite()).map(|f| f.trunc() as i64))
             .ok_or_else(|| PyError("cannot convert float NaN or infinity to integer".into())),
-        Value::String(s) => s.trim().replace('_', "").parse::<i64>().map_err(|_| PyError(format!("invalid literal for int() with base 10: {}", py_repr_str(s)))),
+        Value::String(s) => py_int_text(s).ok_or_else(|| PyError(format!("invalid literal for int() with base 10: {}", py_repr_str(s)))),
         other => Err(PyError(format!("int() argument must be a string, a bytes-like object or a real number, not '{}'", py_type(other)))),
     }
 }
