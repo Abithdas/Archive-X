@@ -8,3 +8,4 @@ pub mod issue_digest;
 pub mod log_bundle;
 pub mod observability;
 pub mod py;
+pub mod report;
