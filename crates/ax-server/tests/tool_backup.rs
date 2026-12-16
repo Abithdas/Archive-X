@@ -83,10 +83,17 @@ fn play_writes_one_change_and_refuses_anything_else() {
     let fav = json!({"db": path, "op": "favorite", "entity_type": "studio", "table": "studios", "entity_id": 2, "now": "t"});
     assert_eq!(run("play", &fav), json!({"ok": true, "result": {"found": true, "favorite": true}}));
     assert_eq!(run("play", &fav), json!({"ok": true, "result": {"found": true, "favorite": false}}));
+    let add = json!({"db": path, "op": "marker_add", "media_id": 7, "position": 2.0, "title": "t", "note": "", "tag": "", "now": "t"});
+    assert_eq!(run("play", &add), json!({"ok": true, "result": {"found": true, "id": 1}}));
+    let markers = json!([{"position": 3.0, "title": "m", "note": "", "tag": "", "provider_marker_id": "x"}]);
+    let import = json!({"db": path, "op": "provider_markers", "media_id": 7, "provider": "tpdb", "markers": markers, "now": "t"});
+    assert_eq!(run("play", &import), json!({"ok": true, "result": {"done": true}}));
+    assert_eq!(run("play", &json!({"db": path, "op": "marker_remove", "media_id": 7, "marker_id": 2, "now": "t"}))["result"], json!({"done": true}));
     for bad in [
         json!({"db": path, "op": "drop"}),
         json!({"db": path, "op": "favorite", "entity_type": "x", "table": "media", "entity_id": 1, "now": "t"}),
         json!({"db": path, "op": "progress", "channel": "-1001"}),
+        json!({"db": path, "op": "provider_markers_none", "media_id": 7, "status": "SYNCED", "now": "t"}),
         json!({"op": "progress", "channel": "-1001", "message": 5, "position": 1.0, "duration": 9.0, "delta": 1.0, "now": "t"}),
         json!({"db": dir.path().join("none/x.db").to_str().unwrap(), "op": "favorite", "entity_type": "studio", "table": "studios", "entity_id": 2, "now": "t"}),
     ] {

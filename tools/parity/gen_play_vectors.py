@@ -1,11 +1,11 @@
-"""Record what Python's watch-progress and favourite writes do, for the Rust port in crates/ax-db/src/play.rs to repeat.
+"""Record what Python's watch-progress, favourite and marker writes do, for the Rust port in crates/ax-db/src/play.rs to repeat.
 
     python tools/parity/gen_play_vectors.py          # rewrite crates/ax-db/tests/play_cases.json
     python tools/parity/gen_play_vectors.py --check  # fail if the file is out of date
 
 Each scenario opens a fresh database with `Database()`, adds a few videos, performers, studios and rows, then runs the changes through
 `telegram_archive.core.play_writes.write` (the code path of the routes without the front door) and records, after each one, the answer and
-every row of `watch_history` and `entity_favorites`.
+every row of `watch_history`, `entity_favorites`, `scene_markers` and `provider_sync_state`.
 """
 import json
 import os
@@ -30,6 +30,26 @@ def progress(channel, message, position, duration, delta, now="2026-01-01T00:00:
 
 def favorite(entity_type, table, entity_id, now="2026-01-02T00:00:00+00:00"):
     return {"op": "favorite", "entity_type": entity_type, "table": table, "entity_id": entity_id, "now": now}
+
+
+def marker_add(media_id, position, title="", note="", tag="", now="2026-01-03T00:00:00+00:00"):
+    return {"op": "marker_add", "media_id": media_id, "position": position, "title": title, "note": note, "tag": tag, "now": now}
+
+
+def marker_remove(media_id, marker_id, now="2026-01-04T00:00:00+00:00"):
+    return {"op": "marker_remove", "media_id": media_id, "marker_id": marker_id, "now": now}
+
+
+def pm(position, title, provider_marker_id, note="", tag=""):
+    return {"position": position, "title": title, "note": note, "tag": tag, "provider_marker_id": provider_marker_id}
+
+
+def provider_markers(media_id, provider, markers, now="2026-01-05T00:00:00+00:00"):
+    return {"op": "provider_markers", "media_id": media_id, "provider": provider, "markers": markers, "now": now}
+
+
+def provider_none(media_id, status, now="2026-01-06T00:00:00+00:00"):
+    return {"op": "provider_markers_none", "media_id": media_id, "status": status, "now": now}
 
 
 SCENARIOS = {
@@ -100,6 +120,49 @@ SCENARIOS = {
             favorite("performer", "performers", 40),
         ],
     },
+    "markers the user adds and removes": {
+        "rows": {"scene_markers": [{"id": 50, "media_id": 12, "position": 3.0, "title": "old", "note": "", "tag": "", "source": "local",
+                                    "created_at": "2024-01-01T00:00:00+00:00", "updated_at": "2024-01-01T00:00:00+00:00"},
+                                   {"id": 51, "media_id": 12, "position": 9.0, "title": "imported", "note": "n", "tag": "t", "source": "Provider",
+                                    "provider": "tpdb", "provider_marker_id": "7", "created_at": "2024-01-01T00:00:00+00:00", "updated_at": "2024-01-01T00:00:00+00:00"},
+                                   {"id": 52, "media_id": 12, "position": 10.0, "title": "no source", "note": "", "tag": "", "source": "",
+                                    "created_at": "2024-01-01T00:00:00+00:00", "updated_at": "2024-01-01T00:00:00+00:00"}]},
+        "ops": [
+            marker_add(11, 12.5, "Intro", "a note", "tag"),
+            marker_add(11, 0.0),
+            marker_add(11, 12.5, "Same place", now="2026-01-03T00:00:01+00:00"),
+            marker_add(99, 1.0, "no video"),
+            marker_add(12, 1e-6, "日本 😀", "x" * 500, "y" * 80),
+            marker_remove(12, 50),
+            marker_remove(11, 51),
+            marker_remove(12, 51),
+            marker_remove(12, 52),
+            marker_remove(12, 9999),
+            marker_add(12, 4.0, "after removing"),
+        ],
+    },
+    "provider markers": {
+        "rows": {"scene_markers": [{"id": 60, "media_id": 11, "position": 1.0, "title": "mine", "note": "", "tag": "", "source": "local",
+                                    "created_at": "2024-01-01T00:00:00+00:00", "updated_at": "2024-01-01T00:00:00+00:00"},
+                                   {"id": 61, "media_id": 11, "position": 30.0, "title": "earlier import", "note": "", "tag": "", "source": "provider",
+                                    "provider": "tpdb", "provider_marker_id": "b", "created_at": "2024-01-01T00:00:00+00:00", "updated_at": "2024-01-01T00:00:00+00:00"}],
+                 "provider_sync_state": [{"provider": "theporndb", "entity_type": "scene_markers:11", "last_sync_at": "2024-01-01T00:00:00+00:00",
+                                          "status": "USER_MODIFIED", "error": "removed", "request_count": 4, "updated_at": "2024-01-01T00:00:00+00:00"},
+                                         {"provider": "tpdb", "entity_type": "scene", "last_sync_at": "2024-01-01T00:00:00+00:00",
+                                          "status": "OK", "error": "", "request_count": 9, "updated_at": "2024-01-01T00:00:00+00:00"}]},
+        "ops": [
+            provider_markers(11, "tpdb", [pm(1.0, "Marker", "a"), pm(30.0, "renamed", "b", "note", "tag"), pm(45.5, "Late", "c")]),
+            provider_markers(11, "tpdb", [pm(1.0, "Marker", "a"), pm(2.0, "New", "d")], "2026-01-05T00:00:01+00:00"),
+            provider_markers(11, "stashdb", [pm(1.0, "Marker", "a")]),
+            provider_markers(12, "tpdb", []),
+            provider_markers(13, "tpdb", [pm(0.0, "Zero", "0", "n" * 1000, "t" * 100)]),
+            provider_none(12, "NO_MARKERS"),
+            provider_none(12, "NO_TPDB_SCENE", "2026-01-06T00:00:01+00:00"),
+            provider_none(13, "NO_MARKERS"),
+            marker_remove(11, 61, "2026-01-07T00:00:00+00:00"),
+            provider_markers(11, "tpdb", [pm(30.0, "back", "b")], "2026-01-08T00:00:00+00:00"),
+        ],
+    },
 }
 
 
@@ -109,7 +172,9 @@ def state(conn):
         names = [d[0] for d in cur.description]
         return [dict(zip(names, r)) for r in cur.fetchall()]
     return {"watch_history": rows("SELECT * FROM watch_history ORDER BY media_id"),
-            "entity_favorites": rows("SELECT * FROM entity_favorites ORDER BY entity_type, entity_id")}
+            "entity_favorites": rows("SELECT * FROM entity_favorites ORDER BY entity_type, entity_id"),
+            "scene_markers": rows("SELECT * FROM scene_markers ORDER BY id"),
+            "provider_sync_state": rows("SELECT * FROM provider_sync_state ORDER BY provider, entity_type")}
 
 
 def insert(conn, table, row):

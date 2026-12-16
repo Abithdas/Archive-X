@@ -1,8 +1,9 @@
-//! Watch progress: `POST /api/play/progress` (the player saves where you are every few seconds) and `GET /api/play/history/{channel}/{message}`.
+//! Watch progress (`POST /api/play/progress`, saved every few seconds, and `GET /api/play/history/{channel}/{message}`), favourites of
+//! performers and studios, and timeline markers.
 //!
-//! The writes are `ax_db::play` (Rust owns `watch_history` and `entity_favorites`; Python's routes hand theirs to `ax-server tool play`). Anything
-//! the Python handler would treat in a special way (a body that is not an object, a number written as text, a missing field) is declined,
-//! so Python answers it exactly as before.
+//! The writes are `ax_db::play`: Rust owns `watch_history`, `entity_favorites` and `scene_markers`, and Python hands its writes to
+//! `ax-server tool play`. Anything the Python handler would treat in a special way (a body that is not an object, a number written as
+//! text, a missing field) is declined, so Python answers it exactly as before.
 
 use ax_db::play::{EntityTable, Outcome};
 use ax_db::rusqlite::{params, OptionalExtension};
@@ -169,27 +170,14 @@ impl Native {
         let position = non_negative(o.get("position"))?;
         let (title, note, tag) = (clipped(o.get("title"), 160)?, clipped(o.get("note"), 500)?, clipped(o.get("tag"), 80)?);
         let now = now_iso();
-        let made = {
-            let (title, note, tag, now) = (title.clone(), note.clone(), tag.clone(), now.clone());
-            self.writer
-                .write(move |c| {
-                    if c.query_row("SELECT 1 FROM media WHERE id=?", [media_id], |_| Ok(())).optional()?.is_none() {
-                        return Ok(None);
-                    }
-                    c.execute(
-                        "INSERT INTO scene_markers(media_id,position,title,note,tag,created_at,updated_at) VALUES(?,?,?,?,?,?,?)",
-                        params![media_id, position, title, note, tag, now, now],
-                    )?;
-                    Ok(Some(c.last_insert_rowid()))
-                })
-                .await
-        };
+        let change = ax_db::play::Change::MarkerAdd { media_id, position, title: title.clone(), note: note.clone(), tag: tag.clone(), now: now.clone() };
+        let made = self.writer.play(change).await;
         match made {
-            Ok(Some(id)) => {
+            Ok(Outcome::Marker(id)) => {
                 let marker = json!({ "id": id, "media_id": media_id, "position": position, "title": title, "note": note, "tag": tag, "created_at": now, "updated_at": now });
                 Some(json_response(request, serde_json::to_vec(&json!({ "ok": true, "marker": marker })).unwrap_or_default()))
             }
-            Ok(None) => Some(json_error(StatusCode::NOT_FOUND, "Media not found")),
+            Ok(_) => Some(json_error(StatusCode::NOT_FOUND, "Media not found")),
             Err(e) => {
                 tracing::error!("marker create: {e}");
                 Some(json_error(StatusCode::SERVICE_UNAVAILABLE, "The marker could not be saved"))
@@ -199,35 +187,9 @@ impl Native {
 
     pub(crate) async fn marker_delete(&self, (media_id, marker_id): (i64, i64), request: &HeaderMap) -> Option<Response<Body>> {
         let now = now_iso();
-        let done = self
-            .writer
-            .write(move |c| {
-                let source: Option<Option<String>> =
-                    c.query_row("SELECT source FROM scene_markers WHERE id=? AND media_id=?", params![marker_id, media_id], |r| r.get(0)).optional()?;
-                c.execute("DELETE FROM scene_markers WHERE id=? AND media_id=?", params![marker_id, media_id])?;
-                // A deliberate removal of a provider marker is remembered, so the automatic repair of an empty list does not bring it back.
-                if let Some(source) = source {
-                    if source.as_deref().filter(|s| !s.is_empty()).unwrap_or("local").to_lowercase() == "provider" {
-                        c.execute(
-                            "INSERT INTO provider_sync_state(provider,entity_type,last_sync_at,status,error,request_count,updated_at) VALUES(?,?,?,?,?,?,?) \
-                             ON CONFLICT(provider,entity_type) DO UPDATE SET status=excluded.status,error=excluded.error,updated_at=excluded.updated_at",
-                            params![
-                                "theporndb",
-                                format!("scene_markers:{media_id}"),
-                                now,
-                                "USER_MODIFIED",
-                                "Provider markers were manually removed; use explicit refresh to re-import them.",
-                                0,
-                                now
-                            ],
-                        )?;
-                    }
-                }
-                Ok(())
-            })
-            .await;
+        let done = self.writer.play(ax_db::play::Change::MarkerRemove { media_id, marker_id, now }).await;
         match done {
-            Ok(()) => Some(json_response(request, serde_json::to_vec(&json!({ "ok": true })).unwrap_or_default())),
+            Ok(_) => Some(json_response(request, serde_json::to_vec(&json!({ "ok": true })).unwrap_or_default())),
             Err(e) => {
                 tracing::error!("marker delete: {e}");
                 Some(json_error(StatusCode::SERVICE_UNAVAILABLE, "The marker could not be removed"))

@@ -1,12 +1,16 @@
-//! Watch progress and favourites: the `watch_history` and `entity_favorites` tables. Rust is their one writer (`Change`): the front door's
-//! own routes (`POST /api/play/progress`, `POST /api/entities/{kind}/{id}/favorite`) and Python's same routes, which hand their writes to
-//! `ax-server tool play` whenever the front door runs (they still answer the requests the front door declines, such as a number sent as
-//! text, and parse them the Python way first). This is a port of `save_play_progress` and `toggle_entity_favorite` in
-//! routes_experience.py, replayed against them (`tests/play.rs`).
+//! Watch progress, favourites and timeline markers: the `watch_history`, `entity_favorites` and `scene_markers` tables. Rust is their one
+//! writer (`Change`): the front door's own routes (`POST /api/play/progress`, `POST /api/entities/{kind}/{id}/favorite`, adding and
+//! removing a marker) and Python's same routes and the provider marker import, which hand their writes to `ax-server tool play` whenever
+//! the front door runs (the routes still answer the requests the front door declines, such as a number sent as text, and parse them the
+//! Python way first). This is a port of `save_play_progress`, `toggle_entity_favorite`, `create_marker` and `delete_marker` in
+//! routes_experience.py and of the writes of `sync_media_markers` in metadata/providers.py, replayed against them (`tests/play.rs`).
+//!
+//! The marker changes also write the marker-sync rows of `provider_sync_state` (`scene_markers:<media id>`), in the same transaction as
+//! the markers; the rest of that table (one row per provider call) is still Python's.
 //!
 //! Two of Python's own operations still move rows of these tables, inside their own transaction over many tables: the channel-id repair
-//! (a video's history follows it to its new id) and the performer merge (the merged performer's favourite passes to the survivor). They
-//! re-point rows that exist; no user action writes through them. OWNERSHIP.md lists them.
+//! (a video's history and markers follow it to its new id) and the performer merge (the merged performer's favourite passes to the
+//! survivor). They re-point rows that exist; no user action writes through them. OWNERSHIP.md lists them.
 
 use rusqlite::{params, Connection, OptionalExtension};
 use serde::Deserialize;
@@ -31,7 +35,31 @@ impl EntityTable {
     }
 }
 
-/// One write to the two tables.
+/// One marker of a provider, as `_tpdb_marker_rows` (and the other providers' readers) shape it.
+#[derive(Debug, Clone, PartialEq, Deserialize)]
+pub struct ProviderMarker {
+    pub position: f64,
+    pub title: String,
+    pub note: String,
+    pub tag: String,
+    pub provider_marker_id: String,
+}
+
+/// The status of a marker sync that found nothing to import.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+pub enum EmptySync {
+    /// The scene was found at a provider, which has no markers for it.
+    #[serde(rename = "NO_MARKERS")]
+    NoMarkers,
+    /// No provider knows the scene.
+    #[serde(rename = "NO_TPDB_SCENE")]
+    NoScene,
+}
+
+/// The provider whose name the marker-sync rows are kept under (Python writes them all under this one).
+const MARKER_SYNC_PROVIDER: &str = "theporndb";
+
+/// One write to the tables.
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 #[serde(tag = "op", rename_all = "snake_case")]
 pub enum Change {
@@ -39,6 +67,14 @@ pub enum Change {
     Progress { channel: String, message: i64, position: f64, duration: f64, delta: f64, now: String },
     /// Heart or un-heart a performer or studio. `entity_type` is stored as given (Python keeps the text of the route).
     Favorite { entity_type: String, table: EntityTable, entity_id: i64, now: String },
+    /// A marker the user adds (already trimmed and cut to length, as the route does).
+    MarkerAdd { media_id: i64, position: f64, title: String, note: String, tag: String, now: String },
+    /// A marker the user removes. Removing a provider's marker is remembered, so the automatic repair of an empty list does not bring it back.
+    MarkerRemove { media_id: i64, marker_id: i64, now: String },
+    /// Markers a provider has for the video, added beside the user's own (never replacing one), and the sync noted as done.
+    ProviderMarkers { media_id: i64, provider: String, markers: Vec<ProviderMarker>, now: String },
+    /// A marker sync that found nothing, noted so it is not asked again.
+    ProviderMarkersNone { media_id: i64, status: EmptySync, now: String },
 }
 
 /// What a change did.
@@ -52,6 +88,12 @@ pub enum Outcome {
     Favorite(bool),
     /// No performer or studio has that id: nothing was marked.
     NoEntity,
+    /// The new marker's id.
+    Marker(i64),
+    /// No video has that id: no marker was added.
+    NoMedia,
+    /// A marker change or sync note was written (a removal of a marker that is not there included).
+    Done,
 }
 
 impl Outcome {
@@ -62,6 +104,9 @@ impl Outcome {
             Outcome::NoVideo => json!({"stored": false}),
             Outcome::Favorite(on) => json!({"found": true, "favorite": on}),
             Outcome::NoEntity => json!({"found": false}),
+            Outcome::Marker(id) => json!({"found": true, "id": id}),
+            Outcome::NoMedia => json!({"found": false}),
+            Outcome::Done => json!({"done": true}),
         }
     }
 }
@@ -114,12 +159,81 @@ fn favorite(c: &Connection, entity_type: &str, table: EntityTable, id: i64, now:
     Ok(Outcome::Favorite(true))
 }
 
+fn marker_add(c: &Connection, media_id: i64, position: f64, title: &str, note: &str, tag: &str, now: &str) -> rusqlite::Result<Outcome> {
+    if c.query_row("SELECT 1 FROM media WHERE id=?", [media_id], |_| Ok(())).optional()?.is_none() {
+        return Ok(Outcome::NoMedia);
+    }
+    c.execute(
+        "INSERT INTO scene_markers(media_id,position,title,note,tag,created_at,updated_at) VALUES(?,?,?,?,?,?,?)",
+        params![media_id, position, title, note, tag, now, now],
+    )?;
+    Ok(Outcome::Marker(c.last_insert_rowid()))
+}
+
+fn marker_remove(c: &Connection, media_id: i64, marker_id: i64, now: &str) -> rusqlite::Result<Outcome> {
+    let source: Option<Option<String>> = c.query_row("SELECT source FROM scene_markers WHERE id=? AND media_id=?", params![marker_id, media_id], |r| r.get(0)).optional()?;
+    c.execute("DELETE FROM scene_markers WHERE id=? AND media_id=?", params![marker_id, media_id])?;
+    // str(source or 'local').casefold() == 'provider'
+    if let Some(source) = source {
+        if source.as_deref().filter(|s| !s.is_empty()).unwrap_or("local").to_lowercase() == "provider" {
+            c.execute(
+                "INSERT INTO provider_sync_state(provider,entity_type,last_sync_at,status,error,request_count,updated_at) VALUES(?,?,?,?,?,?,?) \
+                 ON CONFLICT(provider,entity_type) DO UPDATE SET status=excluded.status,error=excluded.error,updated_at=excluded.updated_at",
+                params![
+                    MARKER_SYNC_PROVIDER,
+                    format!("scene_markers:{media_id}"),
+                    now,
+                    "USER_MODIFIED",
+                    "Provider markers were manually removed; use explicit refresh to re-import them.",
+                    0,
+                    now
+                ],
+            )?;
+        }
+    }
+    Ok(Outcome::Done)
+}
+
+fn sync_noted(c: &Connection, media_id: i64, status: &str, now: &str) -> rusqlite::Result<()> {
+    c.execute(
+        "INSERT INTO provider_sync_state(provider,entity_type,last_sync_at,status,error,request_count,updated_at) VALUES(?,?,?,?,?,?,?) \
+         ON CONFLICT(provider,entity_type) DO UPDATE SET last_sync_at=excluded.last_sync_at,status=excluded.status,error=excluded.error,\
+         request_count=provider_sync_state.request_count+1,updated_at=excluded.updated_at",
+        params![MARKER_SYNC_PROVIDER, format!("scene_markers:{media_id}"), now, status, "", 1, now],
+    )?;
+    Ok(())
+}
+
+fn provider_markers(c: &Connection, media_id: i64, provider: &str, markers: &[ProviderMarker], now: &str) -> rusqlite::Result<Outcome> {
+    // Additive and idempotent: a marker already imported (the same provider id) is left as it is, and the user's own are never touched.
+    for m in markers {
+        c.execute(
+            "INSERT OR IGNORE INTO scene_markers(media_id,position,title,note,tag,source,provider,provider_marker_id,created_at,updated_at) \
+             VALUES(?,?,?,?,?,?,?,?,?,?)",
+            params![media_id, m.position, m.title, m.note, m.tag, "provider", provider, m.provider_marker_id, now, now],
+        )?;
+    }
+    sync_noted(c, media_id, "SYNCED", now)?;
+    Ok(Outcome::Done)
+}
+
 impl Change {
     /// Apply it inside the caller's transaction.
     pub fn apply(&self, c: &Connection) -> rusqlite::Result<Outcome> {
         match self {
             Change::Progress { channel, message, position, duration, delta, now } => progress(c, channel, *message, *position, *duration, *delta, now),
             Change::Favorite { entity_type, table, entity_id, now } => favorite(c, entity_type, *table, *entity_id, now),
+            Change::MarkerAdd { media_id, position, title, note, tag, now } => marker_add(c, *media_id, *position, title, note, tag, now),
+            Change::MarkerRemove { media_id, marker_id, now } => marker_remove(c, *media_id, *marker_id, now),
+            Change::ProviderMarkers { media_id, provider, markers, now } => provider_markers(c, *media_id, provider, markers, now),
+            Change::ProviderMarkersNone { media_id, status, now } => {
+                let status = match status {
+                    EmptySync::NoMarkers => "NO_MARKERS",
+                    EmptySync::NoScene => "NO_TPDB_SCENE",
+                };
+                sync_noted(c, *media_id, status, now)?;
+                Ok(Outcome::Done)
+            }
         }
     }
 

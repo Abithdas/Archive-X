@@ -203,32 +203,20 @@ def register(router, *, db, require_auth, resources=None, playback_state=None, p
             title = str(data.get('title') or '').strip()[:160]
             note = str(data.get('note') or '').strip()[:500]
             tag = str(data.get('tag') or '').strip()[:80]
-            with db.lock:
-                if not db.conn.execute('SELECT 1 FROM media WHERE id=?', (int(media_id),)).fetchone():
-                    raise HTTPException(404, 'Media not found')
-                now = _iso_now()
-                cur = db.conn.execute('INSERT INTO scene_markers(media_id,position,title,note,tag,created_at,updated_at) VALUES(?,?,?,?,?,?,?)', (int(media_id),position,title,note,tag,now,now))
-                db.conn.commit()
-                marker_id = int(cur.lastrowid)
+            from ..core import play_writes
+            now = _iso_now()
+            out = play_writes.write(db, {'op': 'marker_add', 'media_id': int(media_id), 'position': position, 'title': title, 'note': note, 'tag': tag, 'now': now})
+            if not out.get('found'):
+                raise HTTPException(404, 'Media not found')
+            marker_id = int(out['id'])
             return {'ok': True, 'marker': {'id': marker_id, 'media_id': int(media_id), 'position': position, 'title': title, 'note': note, 'tag': tag, 'created_at': now, 'updated_at': now}}
         return await asyncio.to_thread(_work)
 
     @router.delete('/api/media/{media_id}/markers/{marker_id}')
     def delete_marker(media_id: int, marker_id: int, request: Request):
         require_auth(request)
-        with db.lock:
-            marker = db.conn.execute('SELECT source FROM scene_markers WHERE id=? AND media_id=?', (int(marker_id), int(media_id))).fetchone()
-            db.conn.execute('DELETE FROM scene_markers WHERE id=? AND media_id=?', (int(marker_id), int(media_id)))
-            # Keep deliberate provider-marker deletions from being undone by the
-            # automatic empty-list repair. The user can still choose Refresh.
-            if marker and str(marker['source'] or 'local').casefold() == 'provider':
-                now = _iso_now()
-                db.conn.execute(
-                    "INSERT INTO provider_sync_state(provider,entity_type,last_sync_at,status,error,request_count,updated_at) VALUES(?,?,?,?,?,?,?) "
-                    "ON CONFLICT(provider,entity_type) DO UPDATE SET status=excluded.status,error=excluded.error,updated_at=excluded.updated_at",
-                    ('theporndb', f'scene_markers:{int(media_id)}', now, 'USER_MODIFIED', 'Provider markers were manually removed; use explicit refresh to re-import them.', 0, now),
-                )
-            db.conn.commit()
+        from ..core import play_writes
+        play_writes.write(db, {'op': 'marker_remove', 'media_id': int(media_id), 'marker_id': int(marker_id), 'now': _iso_now()})
         return {'ok': True}
 
 

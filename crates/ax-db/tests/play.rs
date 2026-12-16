@@ -1,6 +1,6 @@
-//! Replays what Python's watch-progress and favourite writes did (`play_cases.json`, from `tools/parity/gen_play_vectors.py`): the same
-//! answer and the same rows of `watch_history` and `entity_favorites` after every step, through `ax_db::play::Change::apply_to` (the path
-//! `ax-server tool play` takes).
+//! Replays what Python's watch-progress, favourite and marker writes did (`play_cases.json`, from `tools/parity/gen_play_vectors.py`):
+//! the same answer and the same rows of `watch_history`, `entity_favorites`, `scene_markers` and `provider_sync_state` after every step,
+//! through `ax_db::play::Change::apply_to` (the path `ax-server tool play` takes).
 
 mod common;
 
@@ -12,6 +12,8 @@ fn state(c: &Connection) -> Value {
     json!({
         "watch_history": common::rows(c, "watch_history ORDER BY media_id"),
         "entity_favorites": common::rows(c, "entity_favorites ORDER BY entity_type, entity_id"),
+        "scene_markers": common::rows(c, "scene_markers ORDER BY id"),
+        "provider_sync_state": common::rows(c, "provider_sync_state ORDER BY provider, entity_type"),
     })
 }
 
@@ -53,5 +55,5 @@ fn every_recorded_write_gives_the_same_answer_and_rows() {
             steps_seen += 1;
         }
     }
-    assert!(steps_seen >= 30);
+    assert!(steps_seen >= 50);
 }
