@@ -3,6 +3,8 @@
 //! Built on the database layer (`ax-db::{jobs, leases, job_reads}`), the resource policy and the governor policy of `ax-core`.
 
 pub mod controls;
+pub mod lifecycle;
 pub mod manager_policy;
 pub mod orchestrator;
 pub mod recovery;
+pub mod supervision;

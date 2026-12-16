@@ -312,6 +312,7 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
    - a `PythonEngine` adapter that calls back into Python through an internal route, so engines that have not moved still run under the Rust manager.
    - Batch 1 done (see the log): the INTERRUPTED-on-restart rule, `ax_jobs::recovery::startup` (Python's start-up scan and the start of `JobManager.start`), recorded from Python and replayed. Like the opening steps it is a library the app does not run yet: it runs when the Rust manager starts the jobs.
    - Batch 2 done (see the log): the operator's controls, `ax_jobs::controls` (pause, resume, recover, stop, the watchdog's force-stop, skip), with the manager's in-memory control state and what the running manager still has to do returned as effects.
+   - Batch 3 done (see the log): the lifecycle monitor, `ax_jobs::lifecycle` (one pass of `_watch_job_lifecycle`: stops closed or escalated, execution leases renewed and recovered, Telegram Transfer jobs settled from their runner), and the supervision of child jobs, `ax_jobs::supervision`.
 2. **Watchdogs** (`core/watchdogs.py`, 1,296 lines), with the same per-job-type policy table (heartbeat warn/timeout, progress timeout). Compared with Python on recorded event sequences.
 3. **Governor and resource manager runtime.** Their decisions are already ported (`governor_policy`, `resource_policy`); add the waiting, the timers and the semaphores.
 4. **Routes:** `routes_jobs`, the job parts of `routes_system`, `/api/status`, `/api/bootstrap`, `/api/watchdogs`, `/api/diagnostics/*`.
