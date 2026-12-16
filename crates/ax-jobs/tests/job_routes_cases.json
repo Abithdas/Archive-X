@@ -38,9 +38,13 @@
    "response": {
     "id": "new-job"
    },
+   "sent": "{\"job_type\": \"METADATA_SYNC\", \"source_channel\": \"-1001\", \"destination\": \"-1002\", \"detail\": \"x\"}",
    "status": 200,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -108,7 +112,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -122,9 +142,13 @@
    "response": {
     "detail": "Unknown module"
    },
+   "sent": "{\"job_type\": \"THUMBNAIL_INDEXER\"}",
    "status": 400,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -192,7 +216,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -204,9 +244,13 @@
    "response": {
     "detail": "Unknown module"
    },
+   "sent": "{}",
    "status": 400,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -274,7 +318,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -293,11 +353,15 @@
    "response": {
     "detail": "This module is already running \u2014 see Active jobs"
    },
+   "sent": "{\"job_type\": \"METADATA_SYNC\"}",
    "status": 409,
    "world": {
     "active": [
      "METADATA_SYNC"
     ],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -365,7 +429,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -403,11 +483,15 @@
    "response": {
     "id": "new-job"
    },
+   "sent": "{\"job_type\": \"METADATA_SYNC\"}",
    "status": 200,
    "world": {
     "active": [
      "UPLOAD_LOCAL"
     ],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -475,7 +559,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -517,9 +617,13 @@
    "response": {
     "id": "new-job"
    },
+   "sent": "{\"job_type\": \"METADATA_SYNC\", \"source_channel\": \"\", \"source\": null, \"destination_channel\": 0, \"detail\": null}",
    "status": 200,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -587,7 +691,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -628,9 +748,13 @@
    "response": {
     "id": "new-job"
    },
+   "sent": "{\"job_type\": \"METADATA_SYNC\", \"source_channel\": 1234, \"destination_channel\": true, \"detail\": 7.5}",
    "status": 200,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -698,7 +822,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -747,9 +887,13 @@
    "response": {
     "id": "new-job"
    },
+   "sent": "{\"job_type\": \"METADATA_SYNC\", \"source\": {\"a\": [1, \"b'c\"]}, \"detail\": [\"x\", null, false]}",
    "status": 200,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -817,7 +961,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -860,9 +1020,13 @@
    "response": {
     "id": "new-job"
    },
+   "sent": "{\"job_type\": \"METADATA_SYNC\", \"depends_on\": \" a, ,b ,c,,\"}",
    "status": 200,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -930,7 +1094,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -983,9 +1163,13 @@
    "response": {
     "id": "new-job"
    },
+   "sent": "{\"job_type\": \"METADATA_SYNC\", \"dependencies\": [\"j1\", \"j2\"], \"priority\": 5, \"max_retries\": 0, \"deadline_at\": \"2027-01-01\", \"resource_requirements\": {\"cpu\": 2}}",
    "status": 200,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -1053,7 +1237,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -1097,9 +1297,13 @@
    "response": {
     "id": "new-job"
    },
+   "sent": "{\"job_type\": \"METADATA_SYNC\", \"depends_on\": \"\", \"dependencies\": \"z\", \"max_retries\": null, \"resource_requirements\": []}",
    "status": 200,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -1167,7 +1371,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -1206,9 +1426,13 @@
    "response": {
     "id": "new-job"
    },
+   "sent": "{\"job_type\": \"METADATA_SYNC\", \"depends_on\": 12}",
    "status": 200,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -1276,7 +1500,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -1319,9 +1559,13 @@
    "response": {
     "id": "new-job"
    },
+   "sent": "{\"job_type\": \"UPLOAD_LOCAL\", \"detail\": \"{\\\"folder\\\": \\\"  /media/in  \\\"}\"}",
    "status": 200,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -1389,7 +1633,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -1409,9 +1669,13 @@
    "response": {
     "detail": "Local Upload requires a source folder."
    },
+   "sent": "{\"job_type\": \"UPLOAD_LOCAL\", \"detail\": \"{\\\"folder\\\": \\\"   \\\"}\"}",
    "status": 400,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -1479,7 +1743,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -1499,9 +1779,13 @@
    "response": {
     "detail": "Local Upload requires a source folder."
    },
+   "sent": "{\"job_type\": \"UPLOAD_LOCAL\", \"detail\": \"{not json\"}",
    "status": 400,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -1569,7 +1853,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -1588,9 +1888,13 @@
    "response": {
     "detail": "Local Upload requires a source folder."
    },
+   "sent": "{\"job_type\": \"UPLOAD_LOCAL\"}",
    "status": 400,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -1658,7 +1962,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -1701,9 +2021,13 @@
    "response": {
     "id": "new-job"
    },
+   "sent": "{\"job_type\": \"UPLOAD_LOCAL\", \"detail\": \"{\\\"folder\\\": 42}\"}",
    "status": 200,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -1771,7 +2095,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -1795,10 +2135,14 @@
    "response": {
     "detail": "That folder is inside the archive"
    },
+   "sent": "{\"job_type\": \"UPLOAD_LOCAL\", \"detail\": \"{\\\"folder\\\": \\\"/media/in\\\"}\"}",
    "status": 409,
    "world": {
     "active": [],
     "folder_error": "That folder is inside the archive",
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -1866,7 +2210,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -1884,9 +2244,13 @@
    "name": "local upload with detail that is a list",
    "path": "/api/jobs",
    "response": "Internal Server Error",
+   "sent": "{\"job_type\": \"UPLOAD_LOCAL\", \"detail\": \"[1, 2]\"}",
    "status": 500,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -1954,7 +2318,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -1967,9 +2347,13 @@
    "name": "a body that is a list",
    "path": "/api/jobs",
    "response": "Internal Server Error",
+   "sent": "[1, 2]",
    "status": 500,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -2037,7 +2421,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -2076,9 +2476,13 @@
     "ok": true,
     "status": "QUEUED"
    },
+   "sent": "{}",
    "status": 200,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -2146,7 +2550,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -2185,98 +2605,13 @@
     "ok": true,
     "status": "QUEUED"
    },
+   "sent": "{}",
    "status": 200,
    "world": {
     "active": [],
-    "jobs": {
-     "a1": {
-      "id": "a1",
-      "job_type": "ASSET_PREFETCH",
-      "status": "FAILED"
-     },
-     "c1": {
-      "id": "c1",
-      "job_type": "THUMBNAIL_INDEXER",
-      "status": "CANCELLED"
-     },
-     "d1": {
-      "id": "d1",
-      "job_type": "METADATA_SYNC",
-      "status": "COMPLETED"
-     },
-     "f1": {
-      "id": "f1",
-      "job_type": "METADATA_SYNC",
-      "status": "FAILED"
-     },
-     "i1": {
-      "id": "i1",
-      "job_type": "TELEGRAM_TRANSFER",
-      "status": "INTERRUPTED"
-     },
-     "m1": {
-      "id": "m1",
-      "job_type": "METADATA_SYNC",
-      "status": "RUNNING"
-     },
-     "mm": {
-      "id": "mm",
-      "job_type": "MEDIA_MANAGER",
-      "status": "RUNNING"
-     },
-     "p1": {
-      "id": "p1",
-      "job_type": "PREVIEW_PREFETCH",
-      "status": "INTERRUPTED"
-     },
-     "q1": {
-      "id": "q1",
-      "job_type": "SUGGESTION_SCAN",
-      "status": "INTERRUPTED"
-     },
-     "r1": {
-      "id": "r1",
-      "job_type": "MEDIA_MANAGER",
-      "status": "RECOVERING"
-     },
-     "u1": {
-      "current_item": "clip.mp4",
-      "id": "u1",
-      "job_type": "UPLOAD_LOCAL",
-      "status": "RUNNING"
-     },
-     "u2": {
-      "id": "u2",
-      "job_type": "UPLOAD_LOCAL",
-      "status": "RUNNING"
-     },
-     "x1": {
-      "id": "x1",
-      "job_type": "BACKUP_RESTORE",
-      "status": "RUNNING"
-     }
-    }
-   }
-  },
-  {
-   "body": null,
-   "calls": [
-    [
-     "recover_job",
-     "i1"
-    ]
-   ],
-   "method": "POST",
-   "name": "retry an interrupted job",
-   "path": "/api/jobs/i1/retry",
-   "response": {
-    "id": "i1",
-    "ok": true,
-    "status": "RECOVERING"
-   },
-   "status": 200,
-   "world": {
-    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -2345,6 +2680,131 @@
       "status": "RUNNING"
      }
     },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": null,
+   "calls": [
+    [
+     "recover_job",
+     "i1"
+    ]
+   ],
+   "method": "POST",
+   "name": "retry an interrupted job",
+   "path": "/api/jobs/i1/retry",
+   "response": {
+    "id": "i1",
+    "ok": true,
+    "status": "RECOVERING"
+   },
+   "sent": "{}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
     "recover": {
      "return": {
       "id": "i1",
@@ -2366,9 +2826,13 @@
    "name": "retry an interrupted job that cannot recover",
    "path": "/api/jobs/i1/retry",
    "response": "Internal Server Error",
+   "sent": "{}",
    "status": 500,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -2437,6 +2901,22 @@
       "status": "RUNNING"
      }
     },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
     "recover": {
      "raise": "Job is not recoverable"
     }
@@ -2483,9 +2963,13 @@
     "ok": true,
     "status": "QUEUED"
    },
+   "sent": "{}",
    "status": 200,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -2553,7 +3037,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -2575,9 +3075,13 @@
    "response": {
     "ok": true
    },
+   "sent": "{}",
    "status": 200,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -2646,6 +3150,22 @@
       "status": "RUNNING"
      }
     },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
     "recover": {
      "return": {
       "ok": true
@@ -2662,9 +3182,13 @@
    "response": {
     "detail": "Job is not retryable from its current state"
    },
+   "sent": "{}",
    "status": 409,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -2732,7 +3256,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -2744,9 +3284,13 @@
    "response": {
     "detail": "Job is not retryable from its current state"
    },
+   "sent": "{}",
    "status": 409,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -2814,7 +3358,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -2826,9 +3386,13 @@
    "response": {
     "detail": "Job not found"
    },
+   "sent": "{}",
    "status": 404,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -2896,7 +3460,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -2914,9 +3494,13 @@
     "ok": true,
     "status": "PAUSED"
    },
+   "sent": "{}",
    "status": 200,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -2985,9 +3569,25 @@
       "status": "RUNNING"
      }
     },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
     "pause": {
      "return": "PAUSED"
-    }
+    },
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -3004,9 +3604,13 @@
    "response": {
     "detail": "Job is not running"
    },
+   "sent": "{}",
    "status": 409,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -3075,9 +3679,25 @@
       "status": "RUNNING"
      }
     },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
     "pause": {
      "raise": "Job is not running"
-    }
+    },
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -3089,9 +3709,13 @@
    "response": {
     "detail": "This job type does not support pause/resume controls"
    },
+   "sent": "{}",
    "status": 409,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -3160,9 +3784,25 @@
       "status": "RUNNING"
      }
     },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
     "pause": {
      "return": "PAUSED"
-    }
+    },
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -3174,9 +3814,13 @@
    "response": {
     "detail": "Interrupted/recovering jobs cannot be paused. Use Recover & Resume or Stop."
    },
+   "sent": "{}",
    "status": 409,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -3245,9 +3889,25 @@
       "status": "RUNNING"
      }
     },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
     "pause": {
      "return": "PAUSED"
-    }
+    },
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -3259,9 +3919,13 @@
    "response": {
     "detail": "Interrupted/recovering jobs cannot be paused. Use Recover & Resume or Stop."
    },
+   "sent": "{}",
    "status": 409,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -3330,9 +3994,25 @@
       "status": "RUNNING"
      }
     },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
     "pause": {
      "return": "PAUSED"
-    }
+    },
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -3344,9 +4024,13 @@
    "response": {
     "detail": "Job not found"
    },
+   "sent": "{}",
    "status": 404,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -3415,9 +4099,25 @@
       "status": "RUNNING"
      }
     },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
     "pause": {
      "return": "PAUSED"
-    }
+    },
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -3435,9 +4135,13 @@
     "ok": true,
     "status": "RUNNING"
    },
+   "sent": "{}",
    "status": 200,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -3506,6 +4210,22 @@
       "status": "RUNNING"
      }
     },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
     "resume": {
      "return": "RUNNING"
     }
@@ -3526,9 +4246,13 @@
     "ok": true,
     "status": "QUEUED"
    },
+   "sent": "{}",
    "status": 200,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -3597,6 +4321,22 @@
       "status": "RUNNING"
      }
     },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
     "resume": {
      "return": "QUEUED"
     }
@@ -3616,9 +4356,13 @@
    "response": {
     "detail": "Job is not paused"
    },
+   "sent": "{}",
    "status": 409,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -3687,6 +4431,22 @@
       "status": "RUNNING"
      }
     },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
     "resume": {
      "raise": "Job is not paused"
     }
@@ -3701,9 +4461,13 @@
    "response": {
     "detail": "This job type does not support pause/resume controls"
    },
+   "sent": "{}",
    "status": 409,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -3772,6 +4536,22 @@
       "status": "RUNNING"
      }
     },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
     "resume": {
      "return": "RUNNING"
     }
@@ -3786,9 +4566,13 @@
    "response": {
     "detail": "Job not found"
    },
+   "sent": "{}",
    "status": 404,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -3857,6 +4641,22 @@
       "status": "RUNNING"
      }
     },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
     "resume": {
      "return": "RUNNING"
     }
@@ -3877,9 +4677,13 @@
     "ok": true,
     "status": "RECOVERING"
    },
+   "sent": "{}",
    "status": 200,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -3948,6 +4752,22 @@
       "status": "RUNNING"
      }
     },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
     "recover": {
      "return": {
       "ok": true,
@@ -3970,9 +4790,13 @@
    "response": {
     "detail": "Job is not interrupted"
    },
+   "sent": "{}",
    "status": 409,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -4041,6 +4865,22 @@
       "status": "RUNNING"
      }
     },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
     "recover": {
      "raise": "Job is not interrupted"
     }
@@ -4062,9 +4902,13 @@
     "ok": true,
     "status": "SKIP_REQUESTED"
    },
+   "sent": "{}",
    "status": 200,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -4132,7 +4976,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -4151,9 +5011,13 @@
     "ok": true,
     "status": "SKIP_REQUESTED"
    },
+   "sent": "{}",
    "status": 200,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -4221,7 +5085,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -4233,9 +5113,13 @@
    "response": {
     "detail": "Upload job not found"
    },
+   "sent": "{}",
    "status": 404,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -4303,7 +5187,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -4315,9 +5215,13 @@
    "response": {
     "detail": "Upload job not found"
    },
+   "sent": "{}",
    "status": 404,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -4385,7 +5289,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -4404,12 +5324,16 @@
     "status": "CANCEL_REQUESTED",
     "stopping": true
    },
+   "sent": "{}",
    "status": 200,
    "world": {
     "active": [],
     "cancel": {
      "return": "CANCEL_REQUESTED",
      "sets": "CANCEL_REQUESTED"
+    },
+    "governor": {
+     "traffic_mode": "normal"
     },
     "jobs": {
      "a1": {
@@ -4478,7 +5402,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -4497,12 +5437,16 @@
     "status": "CANCELLED",
     "stopping": false
    },
+   "sent": "{}",
    "status": 200,
    "world": {
     "active": [],
     "cancel": {
      "return": "CANCEL_REQUESTED",
      "sets": "CANCELLED"
+    },
+    "governor": {
+     "traffic_mode": "normal"
     },
     "jobs": {
      "a1": {
@@ -4571,7 +5515,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -4590,11 +5550,15 @@
     "status": "RUNNING",
     "stopping": false
    },
+   "sent": "{}",
    "status": 200,
    "world": {
     "active": [],
     "cancel": {
      "return": "CANCEL_REQUESTED"
+    },
+    "governor": {
+     "traffic_mode": "normal"
     },
     "jobs": {
      "a1": {
@@ -4663,7 +5627,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -4682,12 +5662,16 @@
     "status": "CANCELLED",
     "stopping": false
    },
+   "sent": "{}",
    "status": 200,
    "world": {
     "active": [],
     "cancel": {
      "deletes": true,
      "return": "CANCELLED"
+    },
+    "governor": {
+     "traffic_mode": "normal"
     },
     "jobs": {
      "a1": {
@@ -4756,7 +5740,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -4773,11 +5773,15 @@
    "response": {
     "detail": "Job already finished"
    },
+   "sent": "{}",
    "status": 409,
    "world": {
     "active": [],
     "cancel": {
      "raise": "Job already finished"
+    },
+    "governor": {
+     "traffic_mode": "normal"
     },
     "jobs": {
      "a1": {
@@ -4846,7 +5850,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -4863,11 +5883,15 @@
    "response": {
     "detail": "Job not found"
    },
+   "sent": "{}",
    "status": 404,
    "world": {
     "active": [],
     "cancel": {
      "raise": "Job not found"
+    },
+    "governor": {
+     "traffic_mode": "normal"
     },
     "jobs": {
      "a1": {
@@ -4936,7 +5960,23 @@
       "job_type": "BACKUP_RESTORE",
       "status": "RUNNING"
      }
-    }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -4958,12 +5998,16 @@
     "status": "CANCEL_REQUESTED",
     "stopping": true
    },
+   "sent": "{}",
    "status": 200,
    "world": {
     "active": [],
     "cancel": {
      "return": "CANCEL_REQUESTED",
      "sets": "CANCEL_REQUESTED"
+    },
+    "governor": {
+     "traffic_mode": "normal"
     },
     "jobs": {
      "a1": {
@@ -5033,6 +6077,22 @@
       "status": "RUNNING"
      }
     },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
     "runner": {
      "job_id": "mm",
      "running": true
@@ -5055,11 +6115,15 @@
     "status": "RUNNING",
     "stopping": false
    },
+   "sent": "{}",
    "status": 200,
    "world": {
     "active": [],
     "cancel": {
      "return": "CANCEL_REQUESTED"
+    },
+    "governor": {
+     "traffic_mode": "normal"
     },
     "jobs": {
      "a1": {
@@ -5129,6 +6193,22 @@
       "status": "RUNNING"
      }
     },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
     "runner": {
      "job_id": "mm",
      "running": false
@@ -5151,11 +6231,15 @@
     "status": "RUNNING",
     "stopping": false
    },
+   "sent": "{}",
    "status": 200,
    "world": {
     "active": [],
     "cancel": {
      "return": "CANCEL_REQUESTED"
+    },
+    "governor": {
+     "traffic_mode": "normal"
     },
     "jobs": {
      "a1": {
@@ -5225,10 +6309,6262 @@
       "status": "RUNNING"
      }
     },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
     "runner": {
      "job_id": "mm",
      "running": true
     }
+   }
+  },
+  {
+   "body": null,
+   "calls": [
+    [
+     "resources.snapshot"
+    ],
+    [
+     "resource_lease_snapshot"
+    ],
+    [
+     "execution_lane_capacities"
+    ],
+    [
+     "governor.status"
+    ]
+   ],
+   "method": "GET",
+   "name": "resources",
+   "path": "/api/operations/resources",
+   "response": {
+    "execution_lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "media_manager": {
+     "heartbeat_age": 0.0,
+     "job_id": "",
+     "live": "",
+     "mode": "",
+     "operation": "",
+     "running": false
+    },
+    "ok": true,
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resource_leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "resources": {
+     "background_active": 1,
+     "background_capacity": 3
+    }
+   },
+   "sent": "{}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": null,
+   "calls": [
+    [
+     "resource_lease_snapshot"
+    ],
+    [
+     "governor.status"
+    ]
+   ],
+   "method": "GET",
+   "name": "resources with no controller",
+   "path": "/api/operations/resources",
+   "response": {
+    "execution_lanes": {},
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "media_manager": {
+     "heartbeat_age": 0.0,
+     "job_id": "",
+     "live": "",
+     "mode": "",
+     "operation": "",
+     "running": false
+    },
+    "ok": true,
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resource_leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "resources": {}
+   },
+   "sent": "{}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": null,
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": null,
+   "calls": [
+    [
+     "resources.snapshot"
+    ],
+    [
+     "resource_lease_snapshot"
+    ],
+    [
+     "execution_lane_capacities"
+    ],
+    [
+     "governor.status"
+    ]
+   ],
+   "method": "GET",
+   "name": "resources while the Media Manager runs",
+   "path": "/api/operations/resources",
+   "response": {
+    "execution_lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "media_manager": {
+     "heartbeat_age": 12.3,
+     "job_id": "mm",
+     "live": "clip 3",
+     "mode": "sort",
+     "operation": "Scanning",
+     "running": true
+    },
+    "ok": true,
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resource_leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "resources": {
+     "background_active": 1,
+     "background_capacity": 3
+    }
+   },
+   "sent": "{}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    },
+    "runner": {
+     "heartbeat": 987.66,
+     "job_id": "mm",
+     "live": "clip 3",
+     "mode": "sort",
+     "operation": "Scanning",
+     "running": true
+    }
+   }
+  },
+  {
+   "body": null,
+   "calls": [
+    [
+     "resources.snapshot"
+    ],
+    [
+     "resource_lease_snapshot"
+    ],
+    [
+     "execution_lane_capacities"
+    ],
+    [
+     "governor.status"
+    ]
+   ],
+   "method": "GET",
+   "name": "a heartbeat from the future",
+   "path": "/api/operations/resources",
+   "response": {
+    "execution_lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "media_manager": {
+     "heartbeat_age": 0.0,
+     "job_id": "",
+     "live": "",
+     "mode": "",
+     "operation": "",
+     "running": true
+    },
+    "ok": true,
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resource_leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "resources": {
+     "background_active": 1,
+     "background_capacity": 3
+    }
+   },
+   "sent": "{}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    },
+    "runner": {
+     "heartbeat": 1003.0,
+     "job_id": null,
+     "live": 0,
+     "mode": null,
+     "operation": null,
+     "running": 1
+    }
+   }
+  },
+  {
+   "body": null,
+   "calls": [
+    [
+     "resources.snapshot"
+    ],
+    [
+     "resource_lease_snapshot"
+    ],
+    [
+     "execution_lane_capacities"
+    ],
+    [
+     "governor.status"
+    ]
+   ],
+   "method": "GET",
+   "name": "an old heartbeat",
+   "path": "/api/operations/resources",
+   "response": {
+    "execution_lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "media_manager": {
+     "heartbeat_age": 1000.0,
+     "job_id": "mm",
+     "live": "['x']",
+     "mode": "",
+     "operation": "5",
+     "running": false
+    },
+    "ok": true,
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resource_leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "resources": {
+     "background_active": 1,
+     "background_capacity": 3
+    }
+   },
+   "sent": "{}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    },
+    "runner": {
+     "heartbeat": 0.04,
+     "job_id": "mm",
+     "live": [
+      "x"
+     ],
+     "mode": "",
+     "operation": 5,
+     "running": false
+    }
+   }
+  },
+  {
+   "body": null,
+   "calls": [
+    [
+     "resources.snapshot"
+    ],
+    [
+     "resource_lease_snapshot"
+    ],
+    [
+     "execution_lane_capacities"
+    ],
+    [
+     "governor.status"
+    ]
+   ],
+   "method": "GET",
+   "name": "resources when the runner cannot be read",
+   "path": "/api/operations/resources",
+   "response": {
+    "execution_lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "media_manager": {
+     "running": false
+    },
+    "ok": true,
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resource_leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "resources": {
+     "background_active": 1,
+     "background_capacity": 3
+    }
+   },
+   "sent": "{}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    },
+    "runner": {
+     "broken": true
+    }
+   }
+  },
+  {
+   "body": {
+    "mode": "  Balanced "
+   },
+   "calls": [
+    [
+     "resources.configure",
+     {
+      "expires_seconds": null,
+      "label": "",
+      "limits": null,
+      "mode": "balanced",
+      "playback_gate": null
+     }
+    ],
+    [
+     "resources.status"
+    ],
+    [
+     "set_setting",
+     "ax_resource_control_mode",
+     "automatic"
+    ],
+    [
+     "set_setting",
+     "ax_resource_manual_limits",
+     {
+      "upload": 2
+     }
+    ],
+    [
+     "set_setting",
+     "ax_resource_playback_gate",
+     true
+    ],
+    [
+     "log",
+     "Resource control changed: Automatic",
+     "INFO"
+    ],
+    [
+     "resources.snapshot"
+    ],
+    [
+     "resource_lease_snapshot"
+    ],
+    [
+     "governor.status"
+    ]
+   ],
+   "method": "POST",
+   "name": "set the mode",
+   "path": "/api/operations/resources",
+   "response": {
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "ok": true,
+    "resource_leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "resources": {
+     "background_active": 1,
+     "background_capacity": 3
+    }
+   },
+   "sent": "{\"mode\": \"  Balanced \"}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "mode": "turbo"
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "an unknown mode",
+   "path": "/api/operations/resources",
+   "response": {
+    "detail": "Invalid resource control mode"
+   },
+   "sent": "{\"mode\": \"turbo\"}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "mode": 5
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a mode that is not text",
+   "path": "/api/operations/resources",
+   "response": {
+    "detail": "Invalid resource control mode"
+   },
+   "sent": "{\"mode\": 5}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "label": "night",
+    "limits": {
+     "conversion": "3",
+     "other": "x",
+     "preview": 2.9,
+     "thumbnail": true,
+     "upload": " 4 "
+    },
+    "mode": "manual",
+    "playback_gate": false
+   },
+   "calls": [
+    [
+     "resources.configure",
+     {
+      "expires_seconds": null,
+      "label": "night",
+      "limits": {
+       "conversion": 3,
+       "preview": 2,
+       "thumbnail": 1,
+       "upload": 4
+      },
+      "mode": "manual",
+      "playback_gate": false
+     }
+    ],
+    [
+     "resources.status"
+    ],
+    [
+     "set_setting",
+     "ax_resource_control_mode",
+     "automatic"
+    ],
+    [
+     "set_setting",
+     "ax_resource_manual_limits",
+     {
+      "upload": 2
+     }
+    ],
+    [
+     "set_setting",
+     "ax_resource_playback_gate",
+     true
+    ],
+    [
+     "log",
+     "Resource control changed: Automatic",
+     "INFO"
+    ],
+    [
+     "resources.snapshot"
+    ],
+    [
+     "resource_lease_snapshot"
+    ],
+    [
+     "governor.status"
+    ]
+   ],
+   "method": "POST",
+   "name": "manual limits",
+   "path": "/api/operations/resources",
+   "response": {
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "ok": true,
+    "resource_leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "resources": {
+     "background_active": 1,
+     "background_capacity": 3
+    }
+   },
+   "sent": "{\"mode\": \"manual\", \"limits\": {\"conversion\": \"3\", \"preview\": 2.9, \"thumbnail\": true, \"other\": \"x\", \"upload\": \" 4 \"}, \"playback_gate\": false, \"label\": \"night\"}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "limits": [
+     1,
+     2
+    ]
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "limits that are not an object",
+   "path": "/api/operations/resources",
+   "response": {
+    "detail": "limits must be an object"
+   },
+   "sent": "{\"limits\": [1, 2]}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "limits": {
+     "conversion": "two"
+    }
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a limit that is not a number",
+   "path": "/api/operations/resources",
+   "response": {
+    "detail": "invalid literal for int() with base 10: 'two'"
+   },
+   "sent": "{\"limits\": {\"conversion\": \"two\"}}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "limits": {
+     "metadata": null
+    }
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a limit that is empty",
+   "path": "/api/operations/resources",
+   "response": {
+    "detail": "int() argument must be a string, a bytes-like object or a real number, not 'NoneType'"
+   },
+   "sent": "{\"limits\": {\"metadata\": null}}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "limits": {
+     "upload": [
+      3
+     ]
+    }
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a limit that is a list",
+   "path": "/api/operations/resources",
+   "response": {
+    "detail": "int() argument must be a string, a bytes-like object or a real number, not 'list'"
+   },
+   "sent": "{\"limits\": {\"upload\": [3]}}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "limits": {
+     "upload": "1_0"
+    }
+   },
+   "calls": [
+    [
+     "resources.configure",
+     {
+      "expires_seconds": null,
+      "label": "",
+      "limits": {
+       "upload": 10
+      },
+      "mode": null,
+      "playback_gate": null
+     }
+    ],
+    [
+     "resources.status"
+    ],
+    [
+     "set_setting",
+     "ax_resource_control_mode",
+     "automatic"
+    ],
+    [
+     "set_setting",
+     "ax_resource_manual_limits",
+     {
+      "upload": 2
+     }
+    ],
+    [
+     "set_setting",
+     "ax_resource_playback_gate",
+     true
+    ],
+    [
+     "log",
+     "Resource control changed: Automatic",
+     "INFO"
+    ],
+    [
+     "resources.snapshot"
+    ],
+    [
+     "resource_lease_snapshot"
+    ],
+    [
+     "governor.status"
+    ]
+   ],
+   "method": "POST",
+   "name": "a limit with an underscore",
+   "path": "/api/operations/resources",
+   "response": {
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "ok": true,
+    "resource_leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "resources": {
+     "background_active": 1,
+     "background_capacity": 3
+    }
+   },
+   "sent": "{\"limits\": {\"upload\": \"1_0\"}}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "limits": {
+     "upload": "2.5"
+    }
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a limit that is a decimal text",
+   "path": "/api/operations/resources",
+   "response": {
+    "detail": "invalid literal for int() with base 10: '2.5'"
+   },
+   "sent": "{\"limits\": {\"upload\": \"2.5\"}}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "limits": {}
+   },
+   "calls": [
+    [
+     "resources.configure",
+     {
+      "expires_seconds": null,
+      "label": "",
+      "limits": {},
+      "mode": null,
+      "playback_gate": null
+     }
+    ],
+    [
+     "resources.status"
+    ],
+    [
+     "set_setting",
+     "ax_resource_control_mode",
+     "automatic"
+    ],
+    [
+     "set_setting",
+     "ax_resource_manual_limits",
+     {
+      "upload": 2
+     }
+    ],
+    [
+     "set_setting",
+     "ax_resource_playback_gate",
+     true
+    ],
+    [
+     "log",
+     "Resource control changed: Automatic",
+     "INFO"
+    ],
+    [
+     "resources.snapshot"
+    ],
+    [
+     "resource_lease_snapshot"
+    ],
+    [
+     "governor.status"
+    ]
+   ],
+   "method": "POST",
+   "name": "empty limits",
+   "path": "/api/operations/resources",
+   "response": {
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "ok": true,
+    "resource_leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "resources": {
+     "background_active": 1,
+     "background_capacity": 3
+    }
+   },
+   "sent": "{\"limits\": {}}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "limits": {
+     "upload": 99
+    }
+   },
+   "calls": [
+    [
+     "resources.configure",
+     {
+      "expires_seconds": null,
+      "label": "",
+      "limits": {
+       "upload": 99
+      },
+      "mode": null,
+      "playback_gate": null
+     }
+    ]
+   ],
+   "method": "POST",
+   "name": "the controller refuses",
+   "path": "/api/operations/resources",
+   "response": {
+    "detail": "upload limit must be between 1 and 8"
+   },
+   "sent": "{\"limits\": {\"upload\": 99}}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "configure_error": "upload limit must be between 1 and 8",
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "background_paused": true,
+    "label": "Backing up"
+   },
+   "calls": [
+    [
+     "resources.configure",
+     {
+      "expires_seconds": null,
+      "label": "Backing up",
+      "limits": null,
+      "mode": null,
+      "playback_gate": null
+     }
+    ],
+    [
+     "resources.pause_background",
+     "Backing up"
+    ],
+    [
+     "resources.status"
+    ],
+    [
+     "set_setting",
+     "ax_resource_control_mode",
+     "automatic"
+    ],
+    [
+     "set_setting",
+     "ax_resource_manual_limits",
+     {
+      "upload": 2
+     }
+    ],
+    [
+     "set_setting",
+     "ax_resource_playback_gate",
+     true
+    ],
+    [
+     "log",
+     "Resource control changed: Automatic",
+     "INFO"
+    ],
+    [
+     "resources.snapshot"
+    ],
+    [
+     "resource_lease_snapshot"
+    ],
+    [
+     "governor.status"
+    ]
+   ],
+   "method": "POST",
+   "name": "pause background work",
+   "path": "/api/operations/resources",
+   "response": {
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "ok": true,
+    "resource_leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "resources": {
+     "background_active": 1,
+     "background_capacity": 3
+    }
+   },
+   "sent": "{\"background_paused\": true, \"label\": \"Backing up\"}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "background_paused": 1
+   },
+   "calls": [
+    [
+     "resources.configure",
+     {
+      "expires_seconds": null,
+      "label": "",
+      "limits": null,
+      "mode": null,
+      "playback_gate": null
+     }
+    ],
+    [
+     "resources.pause_background",
+     "Paused by operator"
+    ],
+    [
+     "resources.status"
+    ],
+    [
+     "set_setting",
+     "ax_resource_control_mode",
+     "automatic"
+    ],
+    [
+     "set_setting",
+     "ax_resource_manual_limits",
+     {
+      "upload": 2
+     }
+    ],
+    [
+     "set_setting",
+     "ax_resource_playback_gate",
+     true
+    ],
+    [
+     "log",
+     "Resource control changed: Automatic",
+     "INFO"
+    ],
+    [
+     "resources.snapshot"
+    ],
+    [
+     "resource_lease_snapshot"
+    ],
+    [
+     "governor.status"
+    ]
+   ],
+   "method": "POST",
+   "name": "pause with no label",
+   "path": "/api/operations/resources",
+   "response": {
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "ok": true,
+    "resource_leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "resources": {
+     "background_active": 1,
+     "background_capacity": 3
+    }
+   },
+   "sent": "{\"background_paused\": 1}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "background_paused": "yes",
+    "label": 7
+   },
+   "calls": [
+    [
+     "resources.configure",
+     {
+      "expires_seconds": null,
+      "label": 7,
+      "limits": null,
+      "mode": null,
+      "playback_gate": null
+     }
+    ],
+    [
+     "resources.pause_background",
+     7
+    ],
+    [
+     "resources.status"
+    ],
+    [
+     "set_setting",
+     "ax_resource_control_mode",
+     "automatic"
+    ],
+    [
+     "set_setting",
+     "ax_resource_manual_limits",
+     {
+      "upload": 2
+     }
+    ],
+    [
+     "set_setting",
+     "ax_resource_playback_gate",
+     true
+    ],
+    [
+     "log",
+     "Resource control changed: Automatic",
+     "INFO"
+    ],
+    [
+     "resources.snapshot"
+    ],
+    [
+     "resource_lease_snapshot"
+    ],
+    [
+     "governor.status"
+    ]
+   ],
+   "method": "POST",
+   "name": "pause with a number as label",
+   "path": "/api/operations/resources",
+   "response": {
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "ok": true,
+    "resource_leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "resources": {
+     "background_active": 1,
+     "background_capacity": 3
+    }
+   },
+   "sent": "{\"background_paused\": \"yes\", \"label\": 7}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "background_paused": false
+   },
+   "calls": [
+    [
+     "resources.configure",
+     {
+      "expires_seconds": null,
+      "label": "",
+      "limits": null,
+      "mode": null,
+      "playback_gate": null
+     }
+    ],
+    [
+     "resources.resume_background"
+    ],
+    [
+     "resources.status"
+    ],
+    [
+     "set_setting",
+     "ax_resource_control_mode",
+     "automatic"
+    ],
+    [
+     "set_setting",
+     "ax_resource_manual_limits",
+     {
+      "upload": 2
+     }
+    ],
+    [
+     "set_setting",
+     "ax_resource_playback_gate",
+     true
+    ],
+    [
+     "log",
+     "Resource control changed: Automatic",
+     "INFO"
+    ],
+    [
+     "resources.snapshot"
+    ],
+    [
+     "resource_lease_snapshot"
+    ],
+    [
+     "governor.status"
+    ]
+   ],
+   "method": "POST",
+   "name": "resume background work",
+   "path": "/api/operations/resources",
+   "response": {
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "ok": true,
+    "resource_leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "resources": {
+     "background_active": 1,
+     "background_capacity": 3
+    }
+   },
+   "sent": "{\"background_paused\": false}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "background_paused": ""
+   },
+   "calls": [
+    [
+     "resources.configure",
+     {
+      "expires_seconds": null,
+      "label": "",
+      "limits": null,
+      "mode": null,
+      "playback_gate": null
+     }
+    ],
+    [
+     "resources.resume_background"
+    ],
+    [
+     "resources.status"
+    ],
+    [
+     "set_setting",
+     "ax_resource_control_mode",
+     "automatic"
+    ],
+    [
+     "set_setting",
+     "ax_resource_manual_limits",
+     {
+      "upload": 2
+     }
+    ],
+    [
+     "set_setting",
+     "ax_resource_playback_gate",
+     true
+    ],
+    [
+     "log",
+     "Resource control changed: Automatic",
+     "INFO"
+    ],
+    [
+     "resources.snapshot"
+    ],
+    [
+     "resource_lease_snapshot"
+    ],
+    [
+     "governor.status"
+    ]
+   ],
+   "method": "POST",
+   "name": "resume with an empty value",
+   "path": "/api/operations/resources",
+   "response": {
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "ok": true,
+    "resource_leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "resources": {
+     "background_active": 1,
+     "background_capacity": 3
+    }
+   },
+   "sent": "{\"background_paused\": \"\"}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "expires_seconds": 600,
+    "mode": "background"
+   },
+   "calls": [
+    [
+     "resources.configure",
+     {
+      "expires_seconds": 600,
+      "label": "",
+      "limits": null,
+      "mode": "background",
+      "playback_gate": null
+     }
+    ],
+    [
+     "resources.status"
+    ],
+    [
+     "set_setting",
+     "ax_resource_control_mode",
+     "automatic"
+    ],
+    [
+     "set_setting",
+     "ax_resource_manual_limits",
+     {
+      "upload": 2
+     }
+    ],
+    [
+     "set_setting",
+     "ax_resource_playback_gate",
+     true
+    ],
+    [
+     "log",
+     "Resource control changed: Background (10 min)",
+     "INFO"
+    ],
+    [
+     "resources.snapshot"
+    ],
+    [
+     "resource_lease_snapshot"
+    ],
+    [
+     "governor.status"
+    ]
+   ],
+   "method": "POST",
+   "name": "a temporary override is not kept",
+   "path": "/api/operations/resources",
+   "response": {
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "ok": true,
+    "resource_leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "resources": {
+     "background_active": 1,
+     "background_capacity": 3
+    }
+   },
+   "sent": "{\"mode\": \"background\", \"expires_seconds\": 600}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "background",
+      "mode_label": "Background (10 min)",
+      "override_seconds_remaining": 600,
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "mode": "playback"
+   },
+   "calls": [
+    [
+     "resources.configure",
+     {
+      "expires_seconds": null,
+      "label": "",
+      "limits": null,
+      "mode": "playback",
+      "playback_gate": null
+     }
+    ],
+    [
+     "resources.status"
+    ],
+    [
+     "set_setting",
+     "ax_resource_control_mode",
+     "playback"
+    ],
+    [
+     "set_setting",
+     "ax_resource_manual_limits",
+     {
+      "upload": 2
+     }
+    ],
+    [
+     "set_setting",
+     "ax_resource_playback_gate",
+     true
+    ],
+    [
+     "log",
+     "Resource control changed: Playback",
+     "INFO"
+    ],
+    [
+     "resources.snapshot"
+    ],
+    [
+     "resource_lease_snapshot"
+    ],
+    [
+     "governor.status"
+    ]
+   ],
+   "method": "POST",
+   "name": "an override that ran out is kept",
+   "path": "/api/operations/resources",
+   "response": {
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "ok": true,
+    "resource_leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "resources": {
+     "background_active": 1,
+     "background_capacity": 3
+    }
+   },
+   "sent": "{\"mode\": \"playback\"}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "playback",
+      "mode_label": "Playback",
+      "override_seconds_remaining": 0,
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {},
+   "calls": [
+    [
+     "resources.configure",
+     {
+      "expires_seconds": null,
+      "label": "",
+      "limits": null,
+      "mode": null,
+      "playback_gate": null
+     }
+    ],
+    [
+     "resources.status"
+    ],
+    [
+     "set_setting",
+     "ax_resource_control_mode",
+     "automatic"
+    ],
+    [
+     "set_setting",
+     "ax_resource_manual_limits",
+     {
+      "upload": 2
+     }
+    ],
+    [
+     "set_setting",
+     "ax_resource_playback_gate",
+     true
+    ],
+    [
+     "log",
+     "Resource control changed: Automatic",
+     "INFO"
+    ],
+    [
+     "resources.snapshot"
+    ],
+    [
+     "resource_lease_snapshot"
+    ],
+    [
+     "governor.status"
+    ]
+   ],
+   "method": "POST",
+   "name": "nothing to change",
+   "path": "/api/operations/resources",
+   "response": {
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "ok": true,
+    "resource_leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "resources": {
+     "background_active": 1,
+     "background_capacity": 3
+    }
+   },
+   "sent": "{}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "limits": {
+     "conversion": "-3",
+     "metadata": -1.5,
+     "preview": "\t5\n",
+     "thumbnail": "+2",
+     "upload": false
+    }
+   },
+   "calls": [
+    [
+     "resources.configure",
+     {
+      "expires_seconds": null,
+      "label": "",
+      "limits": {
+       "conversion": -3,
+       "metadata": -1,
+       "preview": 5,
+       "thumbnail": 2,
+       "upload": 0
+      },
+      "mode": null,
+      "playback_gate": null
+     }
+    ],
+    [
+     "resources.status"
+    ],
+    [
+     "set_setting",
+     "ax_resource_control_mode",
+     "automatic"
+    ],
+    [
+     "set_setting",
+     "ax_resource_manual_limits",
+     {
+      "upload": 2
+     }
+    ],
+    [
+     "set_setting",
+     "ax_resource_playback_gate",
+     true
+    ],
+    [
+     "log",
+     "Resource control changed: Automatic",
+     "INFO"
+    ],
+    [
+     "resources.snapshot"
+    ],
+    [
+     "resource_lease_snapshot"
+    ],
+    [
+     "governor.status"
+    ]
+   ],
+   "method": "POST",
+   "name": "limits with signs and blanks",
+   "path": "/api/operations/resources",
+   "response": {
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "ok": true,
+    "resource_leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "resources": {
+     "background_active": 1,
+     "background_capacity": 3
+    }
+   },
+   "sent": "{\"limits\": {\"conversion\": \"-3\", \"thumbnail\": \"+2\", \"preview\": \"\\t5\\n\", \"metadata\": -1.5, \"upload\": false}}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "limits": {
+     "upload": "_1"
+    }
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a limit with a leading underscore",
+   "path": "/api/operations/resources",
+   "response": {
+    "detail": "invalid literal for int() with base 10: '_1'"
+   },
+   "sent": "{\"limits\": {\"upload\": \"_1\"}}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "limits": {
+     "upload": "1_"
+    }
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a limit with a trailing underscore",
+   "path": "/api/operations/resources",
+   "response": {
+    "detail": "invalid literal for int() with base 10: '1_'"
+   },
+   "sent": "{\"limits\": {\"upload\": \"1_\"}}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "limits": {
+     "upload": "1__0"
+    }
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a limit with a double underscore",
+   "path": "/api/operations/resources",
+   "response": {
+    "detail": "invalid literal for int() with base 10: '1__0'"
+   },
+   "sent": "{\"limits\": {\"upload\": \"1__0\"}}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "limits": {
+     "upload": "-"
+    }
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a limit that is only a sign",
+   "path": "/api/operations/resources",
+   "response": {
+    "detail": "invalid literal for int() with base 10: '-'"
+   },
+   "sent": "{\"limits\": {\"upload\": \"-\"}}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "limits": {
+     "preview": {
+      "n": 1
+     }
+    }
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a limit that is an object",
+   "path": "/api/operations/resources",
+   "response": {
+    "detail": "int() argument must be a string, a bytes-like object or a real number, not 'dict'"
+   },
+   "sent": "{\"limits\": {\"preview\": {\"n\": 1}}}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "limits": {
+     "conversion": "c",
+     "upload": "u"
+    }
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "the first bad limit is the one reported",
+   "path": "/api/operations/resources",
+   "response": {
+    "detail": "invalid literal for int() with base 10: 'u'"
+   },
+   "sent": "{\"limits\": {\"upload\": \"u\", \"conversion\": \"c\"}}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "limits": {
+     "upload": "it's"
+    }
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a limit text with a quote",
+   "path": "/api/operations/resources",
+   "response": {
+    "detail": "invalid literal for int() with base 10: \"it's\""
+   },
+   "sent": "{\"limits\": {\"upload\": \"it's\"}}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "mode": true
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "a mode that is true",
+   "path": "/api/operations/resources",
+   "response": {
+    "detail": "Invalid resource control mode"
+   },
+   "sent": "{\"mode\": true}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "limits": null,
+    "mode": null
+   },
+   "calls": [
+    [
+     "resources.configure",
+     {
+      "expires_seconds": null,
+      "label": "",
+      "limits": null,
+      "mode": null,
+      "playback_gate": null
+     }
+    ],
+    [
+     "resources.status"
+    ],
+    [
+     "set_setting",
+     "ax_resource_control_mode",
+     "automatic"
+    ],
+    [
+     "set_setting",
+     "ax_resource_manual_limits",
+     {
+      "upload": 2
+     }
+    ],
+    [
+     "set_setting",
+     "ax_resource_playback_gate",
+     true
+    ],
+    [
+     "log",
+     "Resource control changed: Automatic",
+     "INFO"
+    ],
+    [
+     "resources.snapshot"
+    ],
+    [
+     "resource_lease_snapshot"
+    ],
+    [
+     "governor.status"
+    ]
+   ],
+   "method": "POST",
+   "name": "a null mode is left alone",
+   "path": "/api/operations/resources",
+   "response": {
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "ok": true,
+    "resource_leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "resources": {
+     "background_active": 1,
+     "background_capacity": 3
+    }
+   },
+   "sent": "{\"mode\": null, \"limits\": null}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {},
+   "calls": [
+    [
+     "resources.configure",
+     {
+      "expires_seconds": null,
+      "label": "",
+      "limits": null,
+      "mode": null,
+      "playback_gate": null
+     }
+    ],
+    [
+     "resources.status"
+    ],
+    [
+     "set_setting",
+     "ax_resource_control_mode",
+     "automatic"
+    ],
+    [
+     "set_setting",
+     "ax_resource_manual_limits",
+     {}
+    ],
+    [
+     "set_setting",
+     "ax_resource_playback_gate",
+     true
+    ]
+   ],
+   "method": "POST",
+   "name": "a status with no label",
+   "path": "/api/operations/resources",
+   "response": "Internal Server Error",
+   "sent": "{}",
+   "status": 500,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {},
+      "mode": "automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {},
+   "calls": [
+    [
+     "resources.configure",
+     {
+      "expires_seconds": null,
+      "label": "",
+      "limits": null,
+      "mode": null,
+      "playback_gate": null
+     }
+    ],
+    [
+     "resources.status"
+    ],
+    [
+     "set_setting",
+     "ax_resource_control_mode",
+     "automatic"
+    ],
+    [
+     "set_setting",
+     "ax_resource_manual_limits",
+     {}
+    ],
+    [
+     "set_setting",
+     "ax_resource_playback_gate",
+     false
+    ],
+    [
+     "log",
+     "Resource control changed: Balanced",
+     "INFO"
+    ],
+    [
+     "resources.snapshot"
+    ],
+    [
+     "resource_lease_snapshot"
+    ],
+    [
+     "governor.status"
+    ]
+   ],
+   "method": "POST",
+   "name": "an override with no mode in the status",
+   "path": "/api/operations/resources",
+   "response": {
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "ok": true,
+    "resource_leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "resources": {
+     "background_active": 1,
+     "background_capacity": 3
+    }
+   },
+   "sent": "{}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {},
+      "mode_label": "Balanced",
+      "override_seconds_remaining": 5,
+      "playback_gate": false
+     }
+    }
+   }
+  },
+  {
+   "body": {},
+   "calls": [
+    [
+     "resources.configure",
+     {
+      "expires_seconds": null,
+      "label": "",
+      "limits": null,
+      "mode": null,
+      "playback_gate": null
+     }
+    ],
+    [
+     "resources.status"
+    ]
+   ],
+   "method": "POST",
+   "name": "a status with no mode",
+   "path": "/api/operations/resources",
+   "response": "Internal Server Error",
+   "sent": "{}",
+   "status": 500,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {},
+      "mode_label": "Balanced",
+      "playback_gate": false
+     }
+    }
+   }
+  },
+  {
+   "body": {},
+   "calls": [
+    [
+     "resources.configure",
+     {
+      "expires_seconds": null,
+      "label": "",
+      "limits": null,
+      "mode": null,
+      "playback_gate": null
+     }
+    ],
+    [
+     "resources.status"
+    ],
+    [
+     "set_setting",
+     "ax_resource_control_mode",
+     "automatic"
+    ],
+    [
+     "set_setting",
+     "ax_resource_manual_limits",
+     {
+      "upload": 2
+     }
+    ],
+    [
+     "set_setting",
+     "ax_resource_playback_gate",
+     true
+    ],
+    [
+     "log",
+     "Resource control changed: None",
+     "INFO"
+    ],
+    [
+     "resources.snapshot"
+    ],
+    [
+     "resource_lease_snapshot"
+    ],
+    [
+     "governor.status"
+    ]
+   ],
+   "method": "POST",
+   "name": "a label that is not text",
+   "path": "/api/operations/resources",
+   "response": {
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "ok": true,
+    "resource_leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "resources": {
+     "background_active": 1,
+     "background_capacity": 3
+    }
+   },
+   "sent": "{}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": null,
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": [
+    "mode"
+   ],
+   "calls": [],
+   "method": "POST",
+   "name": "a payload that is not an object",
+   "path": "/api/operations/resources",
+   "response": {
+    "detail": "Invalid resource control payload"
+   },
+   "sent": "[\"mode\"]",
+   "status": 400,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    }
+   }
+  },
+  {
+   "body": {
+    "mode": "balanced"
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "resource controls with no controller",
+   "path": "/api/operations/resources",
+   "response": {
+    "detail": "Resource controller is unavailable"
+   },
+   "sent": "{\"mode\": \"balanced\"}",
+   "status": 503,
+   "world": {
+    "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   },
   {
@@ -5252,9 +12588,13 @@
      "interrupted": 2
     }
    },
+   "sent": "{}",
    "status": 200,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -5323,6 +12663,22 @@
       "status": "RUNNING"
      }
     },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
     "recovery_snapshot": {
      "events": [
       {
@@ -5354,9 +12710,13 @@
      ]
     }
    },
+   "sent": "{}",
    "status": 200,
    "world": {
     "active": [],
+    "governor": {
+     "traffic_mode": "normal"
+    },
     "jobs": {
      "a1": {
       "id": "a1",
@@ -5425,6 +12785,16 @@
       "status": "RUNNING"
      }
     },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
     "pipeline_snapshot": {
      "channels": [
       {
@@ -5432,7 +12802,13 @@
        "stage": "metadata"
       }
      ]
-    }
+    },
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
    }
   }
  ]

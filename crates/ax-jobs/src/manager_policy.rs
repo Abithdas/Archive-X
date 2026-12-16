@@ -41,7 +41,7 @@ pub const EXECUTION_LANE_CAPACITIES: [(&str, i64); 13] = [
     ("BACKUP_CREATE", 1),
 ];
 
-fn py_type(v: &Value) -> &'static str {
+pub(crate) fn py_type(v: &Value) -> &'static str {
     match v {
         Value::Null => "NoneType",
         Value::Bool(_) => "bool",
@@ -70,7 +70,7 @@ pub(crate) fn truthy(v: &Value) -> bool {
 }
 
 /// Python's `repr` of a string.
-fn py_repr_str(s: &str) -> String {
+pub(crate) fn py_repr_str(s: &str) -> String {
     let quote = if s.contains('\'') && !s.contains('"') { '"' } else { '\'' };
     let mut out = String::new();
     out.push(quote);

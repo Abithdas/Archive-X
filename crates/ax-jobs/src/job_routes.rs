@@ -5,7 +5,7 @@
 //! Recorded from the real routes over stub collaborators by `tools/parity/gen_job_routes_vectors.py` and replayed by
 //! `tests/job_routes.rs`, status codes, bodies and the calls made, in order.
 
-use crate::manager_policy::{py_str, truthy};
+use crate::manager_policy::{py_repr_str, py_str, py_type, truthy};
 use serde_json::{json, Map, Value};
 
 /// What the routes need from the database and the job manager.
@@ -262,4 +262,182 @@ pub fn cancel(host: &mut dyn JobRoutesHost, job_id: &str) -> Reply {
     let status = py_str(or(latest.get("status"), Some(&answered)).unwrap_or(&Value::Null));
     let stopping = status == "CANCEL_REQUESTED";
     ok(json!({"ok": true, "status": status, "stopping": stopping}))
+}
+
+/// What the resource control routes (`/api/operations/resources`) need from the resource controller, the governor, the database and
+/// the Media Manager runner. The server keeps Python's two-second cache in front of [`resources_status`] and clears it after a
+/// successful [`resources_update`].
+pub trait ResourceRoutesHost {
+    /// Whether the resource controller is running at all.
+    fn has_resources(&mut self) -> bool;
+    fn resource_snapshot(&mut self) -> Value;
+    fn resource_status(&mut self) -> Value;
+    /// `resources.configure(...)`; `Err` is its `ValueError` or `TypeError`.
+    fn configure(&mut self, change: &ResourceChange) -> Result<(), String>;
+    fn pause_background(&mut self, reason: &Value);
+    fn resume_background(&mut self);
+    fn resource_lease_snapshot(&mut self) -> Value;
+    /// `None` when the job manager has no lane capacities to show.
+    fn execution_lane_capacities(&mut self) -> Option<Value>;
+    fn governor_status(&mut self) -> Value;
+    fn child_processes(&mut self) -> Value;
+    /// `None` when the runner cannot be read.
+    fn media_manager_state(&mut self) -> Option<MediaManagerState>;
+    fn set_setting(&mut self, key: &str, value: Value);
+    fn log(&mut self, message: &str);
+}
+
+/// The arguments of `resources.configure`, as Python passes them: absent fields are `Null`.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ResourceChange {
+    /// Lower-cased and trimmed, and one of [`RESOURCE_MODES`].
+    pub mode: Option<String>,
+    /// The known limits, each made a whole number.
+    pub limits: Option<Map<String, Value>>,
+    pub playback_gate: Value,
+    pub expires_seconds: Value,
+    /// `data.get("label") or ""`: not made text.
+    pub label: Value,
+}
+
+/// The runner's fields the Operations page shows, and the monotonic clock to age its heartbeat by.
+#[derive(Debug, Clone, PartialEq)]
+pub struct MediaManagerState {
+    pub running: bool,
+    pub job_id: Value,
+    pub mode: Value,
+    pub operation: Value,
+    pub live: Value,
+    pub last_heartbeat: f64,
+    pub now: f64,
+}
+
+pub const RESOURCE_MODES: [&str; 5] = ["automatic", "playback", "balanced", "background", "manual"];
+const LIMIT_KEYS: [&str; 5] = ["conversion", "thumbnail", "preview", "metadata", "upload"];
+
+fn or_empty(v: &Value) -> Value {
+    if truthy(v) {
+        v.clone()
+    } else {
+        json!("")
+    }
+}
+
+fn media_manager_brief(state: Option<MediaManagerState>) -> Value {
+    let Some(s) = state else { return json!({"running": false}) };
+    let age = (s.now - s.last_heartbeat).max(0.0);
+    json!({
+        "running": s.running, "job_id": or_empty(&s.job_id), "mode": or_empty(&s.mode),
+        "operation": py_str(&or_empty(&s.operation)), "live": py_str(&or_empty(&s.live)), "heartbeat_age": (age * 10.0).round() / 10.0,
+    })
+}
+
+/// `GET /api/operations/resources`.
+pub fn resources_status(host: &mut dyn ResourceRoutesHost) -> Reply {
+    let resources = if host.has_resources() { host.resource_snapshot() } else { json!({}) };
+    let leases = host.resource_lease_snapshot();
+    let lanes = host.execution_lane_capacities().unwrap_or_else(|| json!({}));
+    let governor = host.governor_status();
+    let processes = host.child_processes();
+    let brief = media_manager_brief(host.media_manager_state());
+    ok(json!({
+        "ok": true, "resources": resources, "resource_leases": leases, "execution_lanes": lanes, "governor": governor,
+        "processes": processes, "media_manager": brief,
+    }))
+}
+
+/// Python's `int(text)`: surrounding blanks, a sign, and digits with single underscores between them.
+fn py_int_text(s: &str) -> Option<i64> {
+    let t = s.trim();
+    let (negative, digits) = match t.strip_prefix('-') {
+        Some(rest) => (true, rest),
+        None => (false, t.strip_prefix('+').unwrap_or(t)),
+    };
+    let well_formed = !digits.starts_with('_') && !digits.ends_with('_') && !digits.contains("__") && digits.chars().all(|c| c.is_ascii_digit() || c == '_');
+    if !well_formed {
+        return None;
+    }
+    // an empty or sign-only text fails here
+    let n: i64 = digits.replace('_', "").parse().ok()?;
+    Some(if negative { -n } else { n })
+}
+
+/// Python's `int(value)` on a JSON value; `Err` is the text of its `ValueError` or `TypeError`.
+fn py_int(v: &Value) -> Result<Value, String> {
+    match v {
+        Value::Bool(b) => Ok(json!(i64::from(*b))),
+        Value::Number(n) if !n.is_f64() => Ok(v.clone()),
+        Value::Number(n) => Ok(json!(n.as_f64().unwrap_or(0.0).trunc() as i64)),
+        Value::String(s) => py_int_text(s).map(|n| json!(n)).ok_or_else(|| format!("invalid literal for int() with base 10: {}", py_repr_str(s))),
+        other => Err(format!("int() argument must be a string, a bytes-like object or a real number, not '{}'", py_type(other))),
+    }
+}
+
+fn resource_change(data: &Map<String, Value>) -> Result<ResourceChange, String> {
+    let field = |k: &str| data.get(k).cloned().unwrap_or(Value::Null);
+    let mode = match data.get("mode") {
+        None | Some(Value::Null) => None,
+        Some(m) => {
+            let m = py_str(m).to_lowercase().trim().to_string();
+            if !RESOURCE_MODES.contains(&m.as_str()) {
+                return Err("Invalid resource control mode".into());
+            }
+            Some(m)
+        }
+    };
+    let limits = match data.get("limits") {
+        None | Some(Value::Null) => None,
+        Some(Value::Object(given)) => {
+            let mut clean = Map::new();
+            for (k, v) in given.iter().filter(|(k, _)| LIMIT_KEYS.contains(&k.as_str())) {
+                clean.insert(k.clone(), py_int(v)?);
+            }
+            Some(clean)
+        }
+        Some(_) => return Err("limits must be an object".into()),
+    };
+    Ok(ResourceChange { mode, limits, playback_gate: field("playback_gate"), expires_seconds: field("expires_seconds"), label: or_empty(&field("label")) })
+}
+
+/// Keeps the controls for the next start, in Python's order. `control[key]` on a missing key is a KeyError, which the route does not catch.
+fn persist(host: &mut dyn ResourceRoutesHost, control: &Value) -> Result<(), Reply> {
+    let key = |k: &str| control.get(k).cloned().ok_or_else(server_error);
+    let mode = if control.get("override_seconds_remaining").is_some_and(truthy) { json!("automatic") } else { key("mode")? };
+    host.set_setting("ax_resource_control_mode", mode);
+    host.set_setting("ax_resource_manual_limits", key("manual_limits")?);
+    host.set_setting("ax_resource_playback_gate", key("playback_gate")?);
+    host.log(&format!("Resource control changed: {}", py_str(&key("mode_label")?)));
+    Ok(())
+}
+
+/// `POST /api/operations/resources`: applies a change, then keeps the mode, the manual limits and the playback gate for the next start.
+/// A temporary override is kept as `automatic`, so a restart never brings back a mode that was meant to run out.
+pub fn resources_update(host: &mut dyn ResourceRoutesHost, body: &Value) -> Reply {
+    if !host.has_resources() {
+        return error(503, "Resource controller is unavailable");
+    }
+    let Some(data) = body.as_object() else { return error(400, "Invalid resource control payload") };
+    let change = match resource_change(data) {
+        Ok(change) => change,
+        Err(reason) => return error(400, &reason),
+    };
+    if let Err(reason) = host.configure(&change) {
+        return error(400, &reason);
+    }
+    match data.get("background_paused") {
+        None | Some(Value::Null) => {}
+        Some(paused) if truthy(paused) => {
+            let reason = if truthy(&change.label) { change.label.clone() } else { json!("Paused by operator") };
+            host.pause_background(&reason);
+        }
+        Some(_) => host.resume_background(),
+    }
+    let control = host.resource_status();
+    if let Err(reply) = persist(host, &control) {
+        return reply;
+    }
+    let resources = host.resource_snapshot();
+    let leases = host.resource_lease_snapshot();
+    let governor = host.governor_status();
+    ok(json!({"ok": true, "resources": resources, "resource_leases": leases, "governor": governor}))
 }

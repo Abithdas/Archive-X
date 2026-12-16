@@ -1,7 +1,7 @@
 //! Replays `job_routes_cases.json` (recorded from Python's real routes by `tools/parity/gen_job_routes_vectors.py`) on
 //! `ax_jobs::job_routes`: the same status, the same body and the same calls to the manager, in order.
 
-use ax_jobs::job_routes::{self, JobRoutesHost, NewJob, Reply};
+use ax_jobs::job_routes::{self, JobRoutesHost, MediaManagerState, NewJob, Reply, ResourceChange, ResourceRoutesHost};
 use serde_json::{json, Map, Value};
 
 struct World {
@@ -101,13 +101,80 @@ impl JobRoutesHost for World {
     }
 }
 
+impl ResourceRoutesHost for World {
+    fn has_resources(&mut self) -> bool {
+        self.world.get("resources").is_some_and(|r| !r.is_null())
+    }
+    fn resource_snapshot(&mut self) -> Value {
+        self.note(json!(["resources.snapshot"]));
+        self.world["resources"]["snapshot"].clone()
+    }
+    fn resource_status(&mut self) -> Value {
+        self.note(json!(["resources.status"]));
+        self.world["resources"]["status"].clone()
+    }
+    fn configure(&mut self, c: &ResourceChange) -> Result<(), String> {
+        let kw = json!({"expires_seconds": c.expires_seconds, "label": c.label, "limits": c.limits, "mode": c.mode, "playback_gate": c.playback_gate});
+        self.note(json!(["resources.configure", kw]));
+        match self.world["resources"].get("configure_error").and_then(Value::as_str) {
+            Some(reason) if !reason.is_empty() => Err(reason.to_string()),
+            _ => Ok(()),
+        }
+    }
+    fn pause_background(&mut self, reason: &Value) {
+        self.note(json!(["resources.pause_background", reason]));
+    }
+    fn resume_background(&mut self) {
+        self.note(json!(["resources.resume_background"]));
+    }
+    fn resource_lease_snapshot(&mut self) -> Value {
+        self.note(json!(["resource_lease_snapshot"]));
+        self.world["leases"].clone()
+    }
+    fn execution_lane_capacities(&mut self) -> Option<Value> {
+        let lanes = self.world.get("lanes").filter(|l| !l.is_null())?.clone();
+        self.note(json!(["execution_lane_capacities"]));
+        Some(lanes)
+    }
+    fn governor_status(&mut self) -> Value {
+        self.note(json!(["governor.status"]));
+        self.world["governor"].clone()
+    }
+    fn child_processes(&mut self) -> Value {
+        self.world["processes"].clone()
+    }
+    fn media_manager_state(&mut self) -> Option<MediaManagerState> {
+        let r = self.world.get("runner").cloned().unwrap_or_else(|| json!({}));
+        if r.get("broken").and_then(Value::as_bool) == Some(true) {
+            return None;
+        }
+        let or_null = |k: &str| r.get(k).cloned().unwrap_or(Value::Null);
+        Some(MediaManagerState {
+            // the recorder's runner keeps `bool(running)`
+            running: r["running"].as_bool().unwrap_or_else(|| r["running"].as_i64().is_some_and(|n| n != 0)),
+            job_id: r.get("job_id").cloned().unwrap_or(json!("")),
+            mode: or_null("mode"),
+            operation: r.get("operation").cloned().unwrap_or(json!("")),
+            live: r.get("live").cloned().unwrap_or(json!("")),
+            last_heartbeat: r["heartbeat"].as_f64().unwrap_or(1000.0),
+            // the recorder's monotonic clock
+            now: 1000.0,
+        })
+    }
+    fn set_setting(&mut self, key: &str, value: Value) {
+        self.note(json!(["set_setting", key, value]));
+    }
+    fn log(&mut self, message: &str) {
+        self.note(json!(["log", message, "INFO"]));
+    }
+}
+
 fn route(host: &mut World, method: &str, path: &str, body: &Value) -> Reply {
     let parts: Vec<&str> = path.trim_start_matches('/').split('/').collect();
-    // the recorder sends `{}` when a case has no body
-    let empty = json!({});
-    let body = if body.is_null() { &empty } else { body };
     match (method, parts.as_slice()) {
         ("POST", ["api", "jobs"]) => job_routes::create_job(host, body),
+        ("GET", ["api", "operations", "resources"]) => job_routes::resources_status(host),
+        ("POST", ["api", "operations", "resources"]) => job_routes::resources_update(host, body),
         ("GET", ["api", "jobs", "recovery"]) => job_routes::recovery(host),
         ("GET", ["api", "jobs", "pipelines"]) => job_routes::pipelines(host),
         ("POST", ["api", "jobs", id, action]) => match *action {
@@ -130,10 +197,12 @@ fn every_recorded_request_gets_the_recorded_answer_and_calls() {
     for case in cases {
         let name = case["name"].as_str().unwrap();
         let mut host = World { world: case["world"].clone(), calls: Vec::new() };
-        let reply = route(&mut host, case["method"].as_str().unwrap(), case["path"].as_str().unwrap(), &case["body"]);
+        // the text the recorder sent, in its key order (the case file sorts keys)
+        let body: Value = serde_json::from_str(case["sent"].as_str().unwrap()).unwrap();
+        let reply = route(&mut host, case["method"].as_str().unwrap(), case["path"].as_str().unwrap(), &body);
         assert_eq!(reply.status, case["status"].as_u64().unwrap() as u16, "{name}: status");
         assert_eq!(reply.body, case["response"], "{name}: body");
         assert_eq!(Value::Array(host.calls), case["calls"], "{name}: calls");
     }
-    assert!(cases.len() >= 56, "{} cases", cases.len());
+    assert!(cases.len() >= 99, "{} cases", cases.len());
 }
