@@ -6,9 +6,8 @@
 //! `try_*` that answers "may it start now?" with the same test Python's wait loop makes, and the caller waits on its own notification
 //! when the answer is no. Time comes from a [`Clock`]; log lines are collected in [`Governor::logs`] for the caller to write.
 //!
-//! Not ported: the spacing the `telegram_*_slot` context managers sleep for between requests (`_rpc_next_at`, `_range_next_at` and the
-//! playback equivalents: a caller computes its own delay from `rpc_interval`), the transfer and fingerprint semaphores (a bare counter
-//! against a constant), and everything that sleeps.
+//! The spacing the `telegram_*_slot` context managers sleep for between requests is [`Governor::schedule`]; the transfer and fingerprint
+//! semaphores are counters here. Everything that sleeps is `ax_jobs::governor_runtime`.
 
 use crate::resource_policy::{py_int, Clock};
 use serde_json::{json, Map, Value};
@@ -25,6 +24,10 @@ pub struct GovernorConfig {
     pub playback_range_concurrency: i64,
     pub playback_emergency_concurrency: i64,
     pub playback_deadline_seconds: f64,
+    /// `PLAYBACK_FOREGROUND_RANGE_INTERVAL_SECONDS`.
+    pub playback_range_interval: f64,
+    /// `TELEGRAM_FINGERPRINT_CONCURRENCY`.
+    pub fingerprint_concurrency: i64,
 }
 
 impl Default for GovernorConfig {
@@ -36,6 +39,8 @@ impl Default for GovernorConfig {
             playback_range_concurrency: 6,
             playback_emergency_concurrency: 10,
             playback_deadline_seconds: 3.0,
+            playback_range_interval: 0.02,
+            fingerprint_concurrency: 4,
         }
     }
 }
@@ -177,7 +182,30 @@ pub struct Governor {
     recent_floodwaits: Vec<Value>,
     playback_blocks_background: bool,
     active_transfer_slots: i64,
+    rpc_next_at: f64,
+    playback_rpc_next_at: f64,
+    range_next_at: f64,
+    playback_range_next_at: f64,
+    /// `transfer_sem` (3) and `_fingerprint_sem`: permits in use.
+    transfer_permits: i64,
+    fingerprint_permits: i64,
 }
+
+/// The four request spacings of the `telegram_*_slot` context managers.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Spacing {
+    /// `_rpc_next_at`, spaced by the adaptive `_rpc_interval`.
+    Rpc,
+    /// `_playback_rpc_next_at`, spaced by `PLAYBACK_FOREGROUND_RPC_INTERVAL_SECONDS`.
+    PlaybackRpc,
+    /// `_range_next_at`, spaced by the adaptive `_range_interval`.
+    Range,
+    /// `_playback_range_next_at`, spaced by `PLAYBACK_FOREGROUND_RANGE_INTERVAL_SECONDS`.
+    PlaybackRange,
+}
+
+/// `threading.BoundedSemaphore(3)`: Telegram transfer lanes.
+pub const TRANSFER_PERMITS: i64 = 3;
 
 const UPLOAD_LEVELS: [(i64, i64); 6] = [(4, 1), (6, 1), (6, 2), (8, 2), (8, 3), (8, 4)];
 
@@ -262,6 +290,12 @@ impl Governor {
             recent_floodwaits: Vec::new(),
             playback_blocks_background: true,
             active_transfer_slots: 0,
+            rpc_next_at: 0.0,
+            playback_rpc_next_at: 0.0,
+            range_next_at: 0.0,
+            playback_range_next_at: 0.0,
+            transfer_permits: 0,
+            fingerprint_permits: 0,
         }
     }
 
@@ -735,7 +769,8 @@ impl Governor {
         self.state.active_ranges = self.active_range_slots;
     }
 
-    fn try_playback_range_permit(&mut self) -> bool {
+    /// `_acquire_playback_range_permit_async`, one look.
+    pub fn try_playback_range_permit(&mut self) -> bool {
         self.restore_download_lanes();
         let reduction = self.lane_reduction["playback"];
         let limit = 1.max(self.playback_range_limit - reduction);
@@ -754,25 +789,41 @@ impl Governor {
 
     /// `telegram_playback_range_slot`, entering: `None` when it would have to wait (and Python's `finally` has then undone the counters).
     pub fn playback_range_enter(&mut self, deadline_seconds: Option<f64>) -> Option<PlaybackRangeLease> {
-        let deadline = self.cfg.playback_deadline_seconds;
+        let started = self.playback_range_begin();
+        if self.cooldown_remaining() > 0.0 || !self.try_playback_range_permit() {
+            self.playback_range_abandon();
+            return None;
+        }
+        Some(self.playback_range_admitted(started, deadline_seconds))
+    }
+
+    /// `telegram_playback_range_slot`, announcing the request: from here background ranges yield to it until it is admitted or
+    /// abandoned. Returns the monotonic time it started.
+    pub fn playback_range_begin(&mut self) -> f64 {
         let started = self.mono();
         self.state.playback_range_requests += 1;
         self.playback_range_waiting += 1;
         self.state.playback_range_waiting = self.playback_range_waiting;
         self.state.playback_range_reservations += 1;
         self.register_global_playback_waiter();
-        let blocked = self.cooldown_remaining() > 0.0 || !self.try_playback_range_permit();
-        if blocked {
-            // the `finally` of the context manager
-            self.release_global_playback_waiter();
-            if self.playback_range_waiting > 0 {
-                self.playback_range_waiting = 0.max(self.playback_range_waiting - 1);
-            }
-            self.state.playback_range_waiting = self.playback_range_waiting;
-            self.state.playback_range_reservations = 0.max(self.state.playback_range_reservations - 1);
-            return None;
+        started
+    }
+
+    /// The `finally` of a playback range that was never admitted (cancelled while it waited for its lane permit; once it has the
+    /// permit it is admitted with no wait in between, so an abandoned one never holds a permit).
+    pub fn playback_range_abandon(&mut self) {
+        self.release_global_playback_waiter();
+        if self.playback_range_waiting > 0 {
+            self.playback_range_waiting = 0.max(self.playback_range_waiting - 1);
         }
-        // the global slot of a playback request is "playback": taken at once
+        self.state.playback_range_waiting = self.playback_range_waiting;
+        self.state.playback_range_reservations = 0.max(self.state.playback_range_reservations - 1);
+    }
+
+    /// A playback range that has its lane permit (its global slot, "playback", is taken at once): the wait is measured against the
+    /// deadline and the request stops counting as waiting.
+    pub fn playback_range_admitted(&mut self, started: f64, deadline_seconds: Option<f64>) -> PlaybackRangeLease {
+        let deadline = self.cfg.playback_deadline_seconds;
         self.release_global_playback_waiter();
         let wait_ms = ((self.mono() - started) * 1000.0).max(0.0);
         self.state.last_playback_range_wait_ms.set(round_to(wait_ms, 1));
@@ -784,7 +835,7 @@ impl Governor {
         self.playback_range_waiting = 0.max(self.playback_range_waiting - 1);
         self.state.playback_range_waiting = self.playback_range_waiting;
         self.state.playback_range_reservations = 0.max(self.state.playback_range_reservations - 1);
-        Some(PlaybackRangeLease { _private: () })
+        PlaybackRangeLease { _private: () }
     }
 
     /// Leaving the context manager of an admitted playback range.
@@ -895,6 +946,73 @@ impl Governor {
         }
         let tail = request.filter(|r| !r.is_empty()).map(|r| format!(" ({r})")).unwrap_or_default();
         self.log(format!("Telegram upload FloodWait: {seconds:.0}s{tail}; upload lane paused; API and playback lanes unchanged"), "WARN");
+    }
+
+    // ---- spacing, the range count and the semaphores -----------------------------------------------------------------------------
+
+    /// How long a request of this kind sleeps before it goes out, and the next one's turn moved on by the interval
+    /// (`wait = max(0.0, next_at - now); next_at = max(now, next_at) + interval`).
+    pub fn schedule(&mut self, spacing: Spacing) -> f64 {
+        let now = self.mono();
+        let (next_at, interval) = match spacing {
+            Spacing::Rpc => (&mut self.rpc_next_at, self.rpc_interval),
+            Spacing::PlaybackRpc => (&mut self.playback_rpc_next_at, self.cfg.playback_rpc_interval),
+            Spacing::Range => (&mut self.range_next_at, self.range_interval),
+            Spacing::PlaybackRange => (&mut self.playback_range_next_at, self.cfg.playback_range_interval),
+        };
+        let wait = (*next_at - now).max(0.0);
+        *next_at = now.max(*next_at) + interval;
+        wait
+    }
+
+    /// An RPC goes out (`total_rpc_requests`, `last_rpc_at`).
+    pub fn note_rpc_request(&mut self) {
+        self.state.total_rpc_requests += 1;
+        let now = self.wall();
+        self.state.last_rpc_at.set(now);
+    }
+
+    /// `telegram_range_slot` counts its range as active once it has its global slot, with no limit of its own; given back with
+    /// [`Self::release_range_permit`].
+    pub fn count_range_slot(&mut self) {
+        self.active_range_slots += 1;
+        self.state.active_ranges = self.active_range_slots;
+    }
+
+    /// `transfer_sem.acquire(blocking=False)`.
+    pub fn try_transfer_permit(&mut self) -> bool {
+        if self.transfer_permits < TRANSFER_PERMITS {
+            self.transfer_permits += 1;
+            return true;
+        }
+        false
+    }
+
+    pub fn release_transfer_permit(&mut self) {
+        self.transfer_permits = 0.max(self.transfer_permits - 1);
+    }
+
+    /// A transfer that has its permit and found playback clear starts (`_active_transfer_slots += 1`); `false` ends it.
+    pub fn transfer_slot_active(&mut self, active: bool) {
+        self.active_transfer_slots = 0.max(self.active_transfer_slots + if active { 1 } else { -1 });
+    }
+
+    /// `_fingerprint_sem`, one look.
+    pub fn try_fingerprint_permit(&mut self) -> bool {
+        if self.fingerprint_permits < 1.max(self.cfg.fingerprint_concurrency) {
+            self.fingerprint_permits += 1;
+            return true;
+        }
+        false
+    }
+
+    pub fn release_fingerprint_permit(&mut self) {
+        self.fingerprint_permits = 0.max(self.fingerprint_permits - 1);
+    }
+
+    /// Seconds the upload lane is still paused by a FloodWait (0 or less: none).
+    pub fn upload_pause_remaining(&self) -> f64 {
+        self.upload_pause_until - self.wall()
     }
 
     /// The number of Telegram transfer lanes in use (Python's `_active_transfer_slots`; the lanes themselves are the caller's).

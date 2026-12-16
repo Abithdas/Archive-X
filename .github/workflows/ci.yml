@@ -56,6 +56,7 @@ jobs:
       - run: python tools/parity/gen_content_guard_vectors.py --check
       - run: python tools/parity/gen_resource_policy_vectors.py --check
       - run: python tools/parity/gen_governor_vectors.py --check
+      - run: python tools/parity/gen_governor_runtime_vectors.py --check
       - run: python tools/parity/gen_orchestrator_vectors.py --check
       - run: python tools/parity/gen_recovery_vectors.py --check
       - run: python tools/parity/gen_controls_vectors.py --check

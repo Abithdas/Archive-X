@@ -4,6 +4,7 @@
 
 pub mod controls;
 pub mod execution;
+pub mod governor_runtime;
 pub mod lifecycle;
 pub mod manager_policy;
 pub mod orchestrator;
