@@ -10,3 +10,4 @@ pub mod orchestrator;
 pub mod queueing;
 pub mod recovery;
 pub mod supervision;
+pub mod watchdog;
