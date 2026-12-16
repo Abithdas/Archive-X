@@ -1,7 +1,7 @@
 //! Replays `job_routes_cases.json` (recorded from Python's real routes by `tools/parity/gen_job_routes_vectors.py`) on
 //! `ax_jobs::job_routes`: the same status, the same body and the same calls to the manager, in order.
 
-use ax_jobs::job_routes::{self, JobRoutesHost, MediaManagerState, NewJob, Reply, ResourceChange, ResourceRoutesHost, ScanRoutesHost};
+use ax_jobs::job_routes::{self, JobRoutesHost, MediaManagerHost, MediaManagerState, NewJob, Reply, ResourceChange, ResourceRoutesHost, ScanRoutesHost};
 use serde_json::{json, Map, Value};
 
 struct World {
@@ -192,8 +192,8 @@ impl ScanRoutesHost for World {
         rows.sort_by_key(key);
         rows
     }
-    fn create_detail_job(&mut self, job_type: &str, source: &str, detail: &str) -> String {
-        self.note(json!(["create_job", job_type, source, "", false, {"detail": detail}]));
+    fn create_detail_job(&mut self, job_type: &str, source: &str, destructive: bool, detail: &str) -> String {
+        self.note(json!(["create_job", job_type, source, "", destructive, {"detail": detail}]));
         "new-job".into()
     }
     fn channels_present(&mut self, ids: &[String]) -> Vec<String> {
@@ -220,10 +220,37 @@ impl ScanRoutesHost for World {
     }
 }
 
-fn route(host: &mut World, method: &str, path: &str, body: &Value) -> Reply {
+impl MediaManagerHost for World {
+    fn media_manager_snapshot(&mut self, since: i64) -> Value {
+        self.note(json!(["runner.snapshot", since]));
+        let running = self.world["runner"]["running"].as_bool().unwrap_or(false);
+        self.world.get("mm_snapshot").filter(|s| !s.is_null()).cloned().unwrap_or_else(|| json!({"running": running, "lines": []}))
+    }
+    fn media_preflight(&mut self) -> Value {
+        self.note(json!(["media_deps.preflight"]));
+        json!({"ok": true, "ffmpeg": "7.1", "missing": []})
+    }
+    fn telegram_connected(&mut self) -> bool {
+        self.world.get("connected").and_then(Value::as_bool).unwrap_or(true)
+    }
+    fn answer_media_manager(&mut self, text: &str) -> bool {
+        self.note(json!(["runner.answer", text]));
+        self.world.get("answers").and_then(Value::as_bool).unwrap_or(false)
+    }
+}
+
+fn route(host: &mut World, method: &str, address: &str, body: &Value) -> Reply {
+    let (path, query) = address.split_once('?').unwrap_or((address, ""));
+    // the recorder's queries hold one `since`, with spaces written as %20
+    let since = query.strip_prefix("since=").map(|q| q.replace("%20", " "));
     let parts: Vec<&str> = path.trim_start_matches('/').split('/').collect();
     match (method, parts.as_slice()) {
         ("POST", ["api", "jobs"]) => job_routes::create_job(host, body),
+        ("GET", ["api", "media-manager"]) => job_routes::media_manager_state(host, since.as_deref()),
+        ("GET", ["api", "media-manager", "preflight"]) => job_routes::media_manager_preflight(host),
+        ("POST", ["api", "media-manager", "start"]) => job_routes::media_manager_start(host, body),
+        ("POST", ["api", "media-manager", "input"]) => job_routes::media_manager_input(host, body),
+        ("POST", ["api", "media-manager", "stop"]) => job_routes::media_manager_stop(host),
         ("POST", ["api", "suggestions", "scan"]) => job_routes::suggestion_scan(host, body),
         ("POST", ["api", "metadata", "sync"]) => job_routes::metadata_sync(host, body),
         ("GET", ["api", "operations", "resources"]) => job_routes::resources_status(host),
@@ -257,5 +284,5 @@ fn every_recorded_request_gets_the_recorded_answer_and_calls() {
         assert_eq!(reply.body, case["response"], "{name}: body");
         assert_eq!(Value::Array(host.calls), case["calls"], "{name}: calls");
     }
-    assert!(cases.len() >= 143, "{} cases", cases.len());
+    assert!(cases.len() >= 169, "{} cases", cases.len());
 }

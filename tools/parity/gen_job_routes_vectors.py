@@ -9,7 +9,7 @@ them. Recorded per case: the status code, the JSON body and the calls, in order.
 requests to `ax_jobs::job_routes` over a stub that answers from the same `world`.
 
 Covered: `POST /api/jobs`, `/api/jobs/{id}/retry`, `pause`, `resume`, `recover`, `skip-current`, `cancel`, `GET /api/jobs/recovery`,
-`/api/jobs/pipelines`, `POST /api/suggestions/scan`, `/api/metadata/sync`, and `GET`/`POST /api/operations/resources` (its two-second cache is the server's, so every case starts cold).
+`/api/jobs/pipelines`, `POST /api/suggestions/scan`, `/api/metadata/sync`, the Media Manager's `/api/media-manager` routes, and `GET`/`POST /api/operations/resources` (its two-second cache is the server's, so every case starts cold).
 """
 import copy
 import json
@@ -47,8 +47,10 @@ EXTRA = {"leases": [{"key": "transfer", "holder": "j1"}], "lanes": {"transfer": 
          "processes": [{"pid": 41, "name": "ffmpeg"}],
          "catalog": {"channels": ["-1001", "-1002", "Kanal \u00fc"], "performers": [1, 2, 3], "studios": [1, 10, 11]}}
 SCAN = "/api/suggestions/scan"
+MM = "/api/media-manager"
 SYNC = "/api/metadata/sync"
 NO_SYNC = {k: v for k, v in BASE["jobs"].items() if v["job_type"] != "METADATA_SYNC"}
+NO_MM = {k: v for k, v in BASE["jobs"].items() if v["job_type"] != "MEDIA_MANAGER"}
 NO_SCAN = {k: v for k, v in BASE["jobs"].items() if v["job_type"] != "SUGGESTION_SCAN"}
 
 
@@ -234,6 +236,33 @@ CASES = [
     case("a metadata sync joins one whose limit is not a number", "POST", SYNC, {"source_channel": "-1001"},
          jobs=queued_sync(("s1", "2026-01-01", json.dumps({"limit": "many", "source_channels": []})))),
     case("a metadata sync payload that is not an object", "POST", SYNC, "sync"),
+    # the Telegram Media Manager
+    case("the Media Manager", "GET", MM, mm_snapshot={"running": True, "lines": [{"n": 4, "t": "Scanning"}], "seq": 4}),
+    case("the Media Manager since a line", "GET", MM + "?since=3"),
+    case("the Media Manager since a padded number", "GET", MM + "?since=%207%20"),
+    case("the Media Manager since a negative number", "GET", MM + "?since=-2"),
+    case("the Media Manager since nothing", "GET", MM + "?since="),
+    case("the Media Manager since a word", "GET", MM + "?since=later"),
+    case("the Media Manager since a decimal", "GET", MM + "?since=2.5"),
+    case("the Media Manager's tools", "GET", MM + "/preflight"),
+    case("start the Media Manager", "POST", MM + "/start", {"mode": "DUPLICATE"}),
+    case("start the Media Manager with no workflow", "POST", MM + "/start", {}),
+    case("start the Media Manager with a lower-case workflow", "POST", MM + "/start", {"mode": "transfer"}),
+    case("start the Media Manager with a number", "POST", MM + "/start", {"mode": 3}),
+    case("start the Media Manager while it runs", "POST", MM + "/start", {"mode": "TRANSFER"}, runner={"job_id": "mm", "running": True}),
+    case("start the Media Manager while its job is active", "POST", MM + "/start", {"mode": "CLEANUP"}, active=["MEDIA_MANAGER"]),
+    case("start the Media Manager with Telegram away", "POST", MM + "/start", {"mode": "TRANSFER"}, connected=False),
+    case("start the Media Manager with a refused workflow first", "POST", MM + "/start", {"mode": ""}, connected=False, active=["MEDIA_MANAGER"]),
+    case("start the Media Manager with a payload that is not an object", "POST", MM + "/start", "TRANSFER"),
+    case("answer the Media Manager", "POST", MM + "/input", {"text": "2"}, answers=True),
+    case("answer the Media Manager with a number", "POST", MM + "/input", {"text": 5}, answers=True),
+    case("answer the Media Manager with nothing", "POST", MM + "/input", {"text": None}, answers=True),
+    case("answer the Media Manager when it does not ask", "POST", MM + "/input", {"text": "y"}),
+    case("stop the Media Manager", "POST", MM + "/stop", runner={"job_id": "mm", "running": True}, cancel={"return": "CANCEL_REQUESTED"}),
+    case("stop the Media Manager with no job of its own", "POST", MM + "/stop", cancel={"return": "CANCEL_REQUESTED"}),
+    case("stop the Media Manager when a cancel fails", "POST", MM + "/stop", runner={"job_id": "mm", "running": True}, cancel={"raise": "Job not found"}),
+    case("stop the Media Manager when cancelling an active job fails", "POST", MM + "/stop", cancel={"raise": "Job not found"}),
+    case("stop the Media Manager with nothing active", "POST", MM + "/stop", jobs=NO_MM, cancel={"return": "CANCEL_REQUESTED"}),
     # reads
     case("recovery", "GET", "/api/jobs/recovery", recovery_snapshot={"interrupted": 2, "events": [{"id": "i1"}]}),
     case("pipelines", "GET", "/api/jobs/pipelines", pipeline_snapshot={"channels": [{"id": "-1001", "stage": "metadata"}]}),
@@ -393,9 +422,21 @@ def run_case(spec):
             self.operation = r.get("operation", "")
             self.live = r.get("live", "")
             self.last_heartbeat = r.get("heartbeat", 1000.0)
+            self.prompt = r.get("prompt", "")
 
         def stop(self):
             note("runner.stop")
+
+        def snapshot(self, since=0):
+            note("runner.snapshot", since)
+            return copy.deepcopy(world.get("mm_snapshot") or {"running": self.running, "lines": []})
+
+        def answer(self, text):
+            note("runner.answer", text)
+            return bool(world.get("answers"))
+
+    class Telegram:
+        connected = bool(world.get("connected", True))
 
     def validate(_db, folder):
         note("validate_local_upload_folder", folder)
@@ -405,13 +446,19 @@ def run_case(spec):
     import types
     from telegram_archive.core import child_processes
     from telegram_archive.web import routes_jobs
-    saved = (runner_module.RUNNER, child_processes.snapshot, routes_jobs.time)
+    from telegram_archive.core import media_deps
+    saved = (runner_module.RUNNER, child_processes.snapshot, routes_jobs.time, media_deps.preflight)
+
+    def preflight():
+        note("media_deps.preflight")
+        return {"ok": True, "ffmpeg": "7.1", "missing": []}
+    media_deps.preflight = preflight
     runner_module.RUNNER = Runner(world.get("runner") or {})
     child_processes.snapshot = lambda: copy.deepcopy(world["processes"])
     routes_jobs.time = types.SimpleNamespace(monotonic=lambda: 1000.0, time=lambda: 1_930_713_967.0)
     try:
         router = APIRouter()
-        register_job_routes(router, db=Db(), governor=Governor(), jobs=Jobs(), telegram=None, require_auth=lambda request: None,
+        register_job_routes(router, db=Db(), governor=Governor(), jobs=Jobs(), telegram=Telegram(), require_auth=lambda request: None,
                             resources=Resources() if world.get("resources") else None,
                             metadata_channel_pipeline=None, transfer_lane_metrics=None, validate_local_upload_folder=validate)
         app = FastAPI()
@@ -424,7 +471,7 @@ def run_case(spec):
         else:
             resp = client.post(spec["path"], content=sent, headers={"content-type": "application/json"})
     finally:
-        runner_module.RUNNER, child_processes.snapshot, routes_jobs.time = saved
+        runner_module.RUNNER, child_processes.snapshot, routes_jobs.time, media_deps.preflight = saved
     try:
         body = resp.json()
     except ValueError:

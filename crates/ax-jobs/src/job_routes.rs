@@ -419,8 +419,8 @@ pub fn resources_update(host: &mut dyn ResourceRoutesHost, body: &Value) -> Repl
 pub trait ScanRoutesHost: JobRoutesHost {
     /// `db.active_jobs(job_type)`: the job rows still to do or in progress, oldest first.
     fn active_jobs(&mut self, job_type: &str) -> Vec<Map<String, Value>>;
-    /// `db.create_job(job_type, source, "", False, detail=detail)`; returns the new id.
-    fn create_detail_job(&mut self, job_type: &str, source: &str, detail: &str) -> String;
+    /// `db.create_job(job_type, source, "", destructive, detail=detail)`; returns the new id.
+    fn create_detail_job(&mut self, job_type: &str, source: &str, destructive: bool, detail: &str) -> String;
     /// Which of these channel ids are in `channels.telegram_id`.
     fn channels_present(&mut self, ids: &[String]) -> Vec<String>;
     /// Which of these ids are in `performers`.
@@ -568,7 +568,7 @@ pub fn suggestion_scan(host: &mut dyn ScanRoutesHost, body: &Value) -> Reply {
         let id = active.first().map_or(Value::Null, |j| field(j, "id").clone());
         return ok(json!({"ok": true, "already_running": true, "id": id}));
     }
-    let id = host.create_detail_job("SUGGESTION_SCAN", source, &detail);
+    let id = host.create_detail_job("SUGGESTION_SCAN", source, false, &detail);
     host.submit(&id);
     ok(json!({
         "ok": true, "id": id, "scopes": scopes, "limit": limit, "channel_ids": or_null(json!(channel_ids)),
@@ -607,7 +607,94 @@ pub fn metadata_sync(host: &mut dyn ScanRoutesHost, body: &Value) -> Reply {
         return ok(json!({"ok": true, "id": id, "merged": true, "source_channels": channels}));
     }
     let running = !host.active_jobs("METADATA_SYNC").is_empty();
-    let id = host.create_detail_job("METADATA_SYNC", "", &detail);
+    let id = host.create_detail_job("METADATA_SYNC", "", false, &detail);
     host.submit(&id);
     ok(json!({"ok": true, "id": id, "queued_behind_running": running, "limit": limit, "force": force, "source_channels": sources}))
+}
+
+/// The Media Manager's workflows, `media_manager/runner.py` `MODES`: the id, the name and what it does.
+pub const MEDIA_MANAGER_MODES: [(&str, &str, &str); 9] = [
+    (
+        "TRANSFER",
+        "Transfer job",
+        "choose VIDEO/FILE source and destination, orientation, source-channel count, then process one queued item at a time",
+    ),
+    ("DUPLICATE", "Duplicate job", "scan a channel for duplicate pairs/items and move the older copy to trash after verification"),
+    ("CLEANUP", "Channel cleanup", "repair videos missing a companion thumbnail or metadata caption by creating a fresh VIDEO + thumbnail pair"),
+    ("AUTO", "Smart Auto — all Telegram workflows", "legacy combined router, repair, and duplicate workflow"),
+    ("1", "Content mover", "VIDEO/FILE source to VIDEO/FILE destination"),
+    ("2", "Vertical / mobile mover", "portrait videos only"),
+    ("3", "Channel organizer", "repair missing thumbnails, move orphan images to trash"),
+    ("4", "Duplicate finder", "move older duplicates to trash"),
+    ("5", "Smart router", "streamable / vertical / missing-thumbnail / file routing"),
+];
+
+/// What the Media Manager routes (`/api/media-manager`) need from its runner and Telegram, besides the scan starters'.
+pub trait MediaManagerHost: ScanRoutesHost {
+    /// The runner's `snapshot(since)`: its state and the lines after `since`.
+    fn media_manager_snapshot(&mut self, since: i64) -> Value;
+    /// `core/media_deps.preflight()`: which media tools are there.
+    fn media_preflight(&mut self) -> Value;
+    fn telegram_connected(&mut self) -> bool;
+    /// The runner's `answer(text)`: false when it is not waiting for one.
+    fn answer_media_manager(&mut self, text: &str) -> bool;
+}
+
+/// `GET /api/media-manager?since=`: the runner's state, its lines after `since` (0 when it is not a whole number), and the workflows.
+pub fn media_manager_state(host: &mut dyn MediaManagerHost, since: Option<&str>) -> Reply {
+    // an empty text fails to parse, so it is 0 too, as Python's `"" or 0` makes it
+    let since = since.map_or(0, |text| py_int(&json!(text)).unwrap_or(0));
+    let mut snap = host.media_manager_snapshot(since);
+    let modes: Vec<Value> = MEDIA_MANAGER_MODES.iter().map(|(id, name, description)| json!({"id": id, "name": name, "description": description})).collect();
+    let Some(fields) = snap.as_object_mut() else { return server_error() };
+    fields.insert("modes".into(), json!(modes));
+    ok(snap)
+}
+
+/// `GET /api/media-manager/preflight`.
+pub fn media_manager_preflight(host: &mut dyn MediaManagerHost) -> Reply {
+    ok(host.media_preflight())
+}
+
+/// `POST /api/media-manager/start`: one Media Manager job at a time, and only while Telegram is connected.
+pub fn media_manager_start(host: &mut dyn MediaManagerHost, body: &Value) -> Reply {
+    let Some(data) = body.as_object() else { return server_error() };
+    let mode = text(or(data.get("mode"), None), "");
+    if !MEDIA_MANAGER_MODES.iter().any(|(id, _, _)| *id == mode) {
+        return error(400, "Choose a workflow");
+    }
+    if host.media_manager().1 || host.is_active("MEDIA_MANAGER") {
+        return error(409, "Telegram Media Manager is already running");
+    }
+    if !host.telegram_connected() {
+        return error(503, "Telegram is not connected");
+    }
+    let id = host.create_detail_job("MEDIA_MANAGER", "", true, &py_json_dumps(&json!({"mode": mode})));
+    host.submit(&id);
+    ok(json!({"ok": true, "id": id}))
+}
+
+/// `POST /api/media-manager/input`: the operator's answer to the runner's question.
+pub fn media_manager_input(host: &mut dyn MediaManagerHost, body: &Value) -> Reply {
+    let Some(data) = body.as_object() else { return server_error() };
+    if !host.answer_media_manager(&text(or(data.get("text"), None), "")) {
+        return error(409, "The Telegram Media Manager is not waiting for an answer");
+    }
+    ok(json!({"ok": true}))
+}
+
+/// `POST /api/media-manager/stop`: cancels the runner's job and every active Media Manager job, then stops the runner. A cancel that
+/// fails is not caught, as in Python.
+pub fn media_manager_stop(host: &mut dyn MediaManagerHost) -> Reply {
+    let (job_id, _) = host.media_manager();
+    if !job_id.is_empty() && host.cancel(&job_id).is_err() {
+        return server_error();
+    }
+    for active in host.active_jobs("MEDIA_MANAGER") {
+        if host.cancel(&py_str(field(&active, "id"))).is_err() {
+            return server_error();
+        }
+    }
+    host.stop_media_manager();
+    ok(json!({"ok": true}))
 }
