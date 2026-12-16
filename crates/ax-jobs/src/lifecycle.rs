@@ -91,7 +91,7 @@ fn fields(pairs: &[(&str, Value)]) -> Map<String, Value> {
 }
 
 fn log(message: String, level: &'static str, event: &'static str, job_id: Option<&str>, details: Option<Value>) -> Effect {
-    Effect::Log(LogLine { message, level, event, job_id: job_id.map(str::to_string), details })
+    Effect::Log(LogLine { message, level, event, job_id: job_id.map(str::to_string), details, ..Default::default() })
 }
 
 /// `_reconcile_job`: a late write after the job already reached a final state (the watchdog stopped it in between) is dropped.

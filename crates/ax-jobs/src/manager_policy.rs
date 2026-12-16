@@ -58,7 +58,7 @@ fn py_type(v: &Value) -> &'static str {
     }
 }
 
-fn truthy(v: &Value) -> bool {
+pub(crate) fn truthy(v: &Value) -> bool {
     match v {
         Value::Null => false,
         Value::Bool(b) => *b,
@@ -112,7 +112,7 @@ fn py_repr(v: &Value) -> String {
 }
 
 /// Python's `str(value)`.
-fn py_str(v: &Value) -> String {
+pub(crate) fn py_str(v: &Value) -> String {
     match v {
         Value::String(s) => s.clone(),
         other => py_repr(other),

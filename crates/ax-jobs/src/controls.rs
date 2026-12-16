@@ -39,7 +39,7 @@ pub struct ControlState {
 }
 
 impl ControlState {
-    fn forget(&mut self, job_id: &str) {
+    pub(crate) fn forget(&mut self, job_id: &str) {
         self.cancelled.remove(job_id);
         self.paused_jobs.remove(job_id);
         self.skip_current.remove(job_id);
@@ -89,6 +89,13 @@ pub enum Effect {
     DropTask(String),
     /// Put the job on the worker's queue (`_enqueue_job`).
     Enqueue(String),
+    /// Put it back without resetting its admission (`_enqueue_job(jid, reset_admission=False)`, a retry).
+    EnqueueKeepingAdmission(String),
+    /// Put it back after a pause, if it is still `QUEUED` then and the app is not stopping (`_requeue_after`).
+    RequeueAfter {
+        job_id: String,
+        delay: f64,
+    },
     Log(LogLine),
 }
 
@@ -148,7 +155,7 @@ fn name_or<'a>(job_type: &'a str, fallback: &'a str) -> &'a str {
 }
 
 fn log(message: String, level: &'static str, event: &'static str, job_id: &str, details: Option<Value>) -> Effect {
-    Effect::Log(LogLine { message, level, event, job_id: Some(job_id.into()), details })
+    Effect::Log(LogLine { message, level, event, job_id: Some(job_id.into()), details, ..Default::default() })
 }
 
 /// The detail with `resume_after_restart` set, as `json.dumps(payload, ensure_ascii=False)` writes it. Python reads the detail with

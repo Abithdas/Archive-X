@@ -51,14 +51,18 @@ pub const MANUAL_ONLY_JOBS: [&str; 1] = ["ENTITY_IMAGE_SYNC"];
 const RESTART_REASON: &str = "Application restart occurred before a clean shutdown marker";
 const SCAN_REASON: &str = "Application restarted before clean shutdown";
 
-/// One `db.log(message, level, event=..., job_id=..., details=...)` call.
-#[derive(Debug, Clone, PartialEq)]
+/// One `db.log(message, level, event=..., job_id=..., operation=..., details=..., error=...)` call.
+#[derive(Debug, Clone, PartialEq, Default)]
 pub struct LogLine {
     pub message: String,
     pub level: &'static str,
     pub event: &'static str,
     pub job_id: Option<String>,
     pub details: Option<Value>,
+    /// The `operation` the line is filed under in the job's activity.
+    pub operation: Option<String>,
+    /// The exception `db.log_exception` passes, as `"<type>: <message>"`.
+    pub error: Option<String>,
 }
 
 /// What start-up did, and what the caller still has to do.
@@ -121,7 +125,7 @@ pub struct TempRoots<'a> {
     pub older_than_seconds: i64,
 }
 
-fn job_name(job_type: &str) -> &str {
+pub(crate) fn job_name(job_type: &str) -> &str {
     JOB_NAMES.iter().find(|(t, _)| *t == job_type).map(|(_, n)| *n).unwrap_or(job_type)
 }
 
@@ -134,7 +138,7 @@ fn fields(pairs: &[(&str, Value)]) -> Map<String, Value> {
 }
 
 fn log(out: &mut Startup, message: String, level: &'static str, event: &'static str, job_id: Option<&str>, details: Option<Value>) {
-    out.logs.push(LogLine { message, level, event, job_id: job_id.map(str::to_string), details });
+    out.logs.push(LogLine { message, level, event, job_id: job_id.map(str::to_string), details, ..Default::default() });
 }
 
 /// `db.setting(key, {})` read as a dict: anything that is not a JSON object is `{}`.
@@ -162,7 +166,7 @@ fn put_setting(c: &Connection, key: &str, value: &Value) -> R<()> {
     Ok(())
 }
 
-fn record(c: &Connection, launch_id: &str, job_id: &str, event_type: &str, e: JournalEntry) -> R<()> {
+pub(crate) fn record(c: &Connection, launch_id: &str, job_id: &str, event_type: &str, e: JournalEntry) -> R<()> {
     jobs::append_job_journal(c, job_id, event_type, &JournalEntry { launch_id: Some(launch_id.into()), ..e })?;
     Ok(())
 }
@@ -212,6 +216,7 @@ pub(crate) fn begin_recovery(c: &Connection, job_id: &str, launch_id: &str) -> R
         event: "recovery.started",
         job_id: Some(job_id.into()),
         details: None,
+        ..Default::default()
     }))
 }
 
@@ -434,5 +439,6 @@ pub fn mark_clean_shutdown(c: &Connection, now: Now, launch_id: &str) -> R<LogLi
         event: "recovery.clean_shutdown",
         job_id: None,
         details: Some(json!({"launch_id": launch_id})),
+        ..Default::default()
     })
 }

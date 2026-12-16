@@ -8,6 +8,7 @@ description = "The job system ported from Python, on top of ax-db, ax-core's res
 [dependencies]
 ax-db = { path = "../ax-db" }
 ax-core = { path = "../ax-core" }
+sha2 = "0.10"
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 
 [dev-dependencies]

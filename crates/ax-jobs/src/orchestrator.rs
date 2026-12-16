@@ -239,6 +239,7 @@ fn priority_of(job: &Map<String, Value>) -> i64 {
 }
 
 /// A failure, as the orchestrator classifies it.
+#[derive(Debug, Clone, Copy)]
 pub struct FailureInfo<'a> {
     pub type_name: &'a str,
     /// `str(exc)`.

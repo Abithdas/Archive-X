@@ -43,6 +43,7 @@ These crates are ports of Python code. They were replayed against Python on a te
 | `job_checkpoints` | `archive.db` | Python | `crates/ax-db/src/job_reads.rs` | Phase 3 |
 | `execution_lane_slots` | `archive.db` | Python | `crates/ax-db/src/leases.rs` | Phase 3 |
 | `resource_leases` | `archive.db` | Python | `crates/ax-db/src/leases.rs` | Phase 3 |
+| `idempotency_records` | `archive.db` | Python | `crates/ax-jobs/src/execution.rs` | Phase 3 |
 | `ai_investigations` | `archive.db` | Python | `crates/ax-ai/src/persistence.rs` | Phase 5 (assistant) |
 | `ai_chat_messages` | `archive.db` | Python | `crates/ax-ai/src/persistence.rs` | Phase 5 |
 | `ai_observations` | `archive.db` | Python | `crates/ax-ai/src/persistence.rs` | Phase 5 |

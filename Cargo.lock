@@ -382,6 +382,7 @@ dependencies = [
  "ax-core",
  "ax-db",
  "serde_json",
+ "sha2",
  "tempfile",
 ]
 
