@@ -281,10 +281,10 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
    - a single writer actor;
    - typed methods for each table group (settings, media, channels, photos, entities, tags, watch history, sessions);
    - each method is recorded from Python's `Database` and replayed, like the job methods (the method in the log).
-2. **Migrations:** the 42 `_migrate_*` / `ensure_*` steps, one test per step:
+2. ~~**Migrations:** the 42 `_migrate_*` / `ensure_*` steps, one test per step:~~ Done (see the log, two batches):
    - run each old database through Python and through Rust, then compare the schema and every row;
    - for a step no old database covers, "age" a fresh database by removing what that step adds.
-   - Batch 1 done (see the log): `ax_db::upgrade`, every opening step of Python's `Database()` in its order, its statements read out of the Python functions (`schema/upgrade.json`), and `tools/parity/check_db_upgrade.py`, 37 aged cases compared with Python on Linux and Windows. Left: the moves of rows keyed on a raw positive channel id (`repair_legacy_channel_peer_ids`, `rekey_legacy_channel_rows`); a database that needs one is refused for now.
+   - Batch 1 done (see the log): `ax_db::upgrade`, every opening step of Python's `Database()` in its order, its statements read out of the Python functions (`schema/upgrade.json`), and `tools/parity/check_db_upgrade.py`, 37 aged cases compared with Python on Linux and Windows. Batch 2 done: the moves of rows and preview folders keyed on a raw positive channel id (`repair_legacy_channel_peer_ids`, `rekey_legacy_channel_rows`), with the folder moves undone when the upgrade fails, and the log lines the opening writes; 41 cases, the player cache compared too. Nothing is refused any more.
    - Engine-owned `ensure_*` steps that run when their engine first starts, not when the database opens (the performer gallery, automation, collection, face clustering, caption sync and the like), move with their engines.
 3. ~~**Legacy repairs** with a "done" marker~~ Checked in Phase 2 and changed (see the log): the 30 s of `transfer_source_rows` is gone (0.3 s on a settled 40,000-video library). Its step is a safety net for moves an older build or an interruption left half done, so it keeps running, and a test makes sure a settled library is not written to. The other two repairs already have markers. It moves to Rust with the delivery ledger in Phase 4.
 4. **Settings and secrets:**

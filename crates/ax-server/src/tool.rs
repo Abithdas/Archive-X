@@ -6,7 +6,6 @@
 //! * `vault`: the protected-storage key could not be used. The Windows key code in Rust has not been run against keys Python wrote, so the
 //!   caller falls back to its own implementation instead of failing.
 //! * `internal`: anything else; the caller falls back too.
-//! * `not_ported` (`db-upgrade` only): the database needs a step Rust does not do yet; nothing was written.
 
 use std::cell::Cell;
 use std::io::{Read, Write};
@@ -126,8 +125,8 @@ fn backup(r: &Value) -> Value {
 
 /// `db-upgrade`: open an existing database the way Python's `Database()` does (`ax_db::upgrade`). The request is
 /// `{"db": <path>, "key_dir", "encrypted_user_files", "secrets_path", "metadata_keys_path", "player_cache_dir"}` (the paths of
-/// `config`). Kinds: `not_ported` when the database needs a step Rust does not do yet (nothing was written), `vault` when the secrets file
-/// could not be used, `internal` otherwise; the caller then lets Python open it.
+/// `config`). Kinds: `vault` when the secrets file could not be used, `internal` otherwise; the database and the player cache are then as
+/// they were, and the caller lets Python open it.
 fn db_upgrade(r: &Value) -> Value {
     let db = path(r, "db");
     if db.as_os_str().is_empty() {
@@ -143,10 +142,7 @@ fn db_upgrade(r: &Value) -> Value {
             .unwrap_or_default(),
     };
     let ctx = ax_db::upgrade::Context {
-        stores: ax_db::settings::Stores {
-            secrets: ax_config::secrets::SecretsStore::new(vault, path(r, "secrets_path")),
-            provider_keys: path(r, "metadata_keys_path"),
-        },
+        stores: ax_db::settings::Stores { secrets: ax_config::secrets::SecretsStore::new(vault, path(r, "secrets_path")), provider_keys: path(r, "metadata_keys_path") },
         player_cache_dir: path(r, "player_cache_dir"),
     };
     let conn = match ax_db::rusqlite::Connection::open(&db) {
@@ -158,7 +154,6 @@ fn db_upgrade(r: &Value) -> Value {
     }
     match ax_db::upgrade::upgrade(&conn, &ctx) {
         Ok(()) => json!({"ok": true, "result": null}),
-        Err(ax_db::upgrade::UpgradeError::NotPorted(e)) => failure(&e, "not_ported"),
         Err(ax_db::upgrade::UpgradeError::Settings(ax_db::settings::SettingsError::Vault(e))) => failure(&e.0, "vault"),
         Err(e) => failure(&e.to_string(), "internal"),
     }

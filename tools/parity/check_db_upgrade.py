@@ -355,17 +355,186 @@ def case_fake_videos(con):
     con.execute("UPDATE media SET filename='still.webp.mp4' WHERE id=3")
 
 
+NOW = "2026-01-01T00:00:00+00:00"
+
+
+def _media(con, media_id: int, channel: str, message_id: int, **fields) -> None:
+    row = {"id": media_id, "source_channel": channel, "source_message_id": message_id, "filename": f"Video {media_id}.mp4", "title": f"Video {media_id}",
+           "size": 1000, "duration": 60.0, "width": 1920, "height": 1080, "status": "OK", "streamable": 1, "created_at": NOW, "updated_at": NOW,
+           "upload_date": NOW, **fields}
+    con.execute(f"INSERT INTO media({','.join(row)}) VALUES({','.join('?' * len(row))})", list(row.values()))
+
+
+def _preview(con, channel: str, message_id: int, folder: str = "") -> None:
+    path = f"/old/player_cache/preview_frames/{folder or channel}/{message_id}_v7.frames"
+    con.execute("INSERT INTO timeline_preview_cache(source_channel,video_message_id,path,frames_path,status,frame_count,version,updated_at) "
+                "VALUES(?,?,?,?,?,?,?,?)", (channel, message_id, path + "/frame_03.jpg", path, "READY", 36, 7, NOW))
+
+
+def _thumb(con, channel: str, message_id: int) -> None:
+    con.execute("INSERT INTO thumbnail_cache(source_channel,video_message_id,data,mime,source,updated_at) VALUES(?,?,?,?,?,?)",
+                (channel, message_id, f"thumb {channel} {message_id}".encode(), "image/jpeg", "playback-snapshot", NOW))
+
+
+def _asset(con, media_id, entity_id: str, path: str = "r.jpg") -> None:
+    con.execute("INSERT INTO asset_registry(media_id,entity_type,entity_id,asset_type,path,state,size_bytes,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)",
+                (media_id, "telegram_video", entity_id, "PLAYBACK_REPRESENTATIVE", path, "READY", 0 if media_id else 512, NOW, NOW))
+
+
 @_case
-def case_raw_channel_ids(con):
-    """A video keyed on a raw channel id: Rust refuses (not ported yet) and leaves the file alone."""
-    con.execute("UPDATE media SET source_channel='1001' WHERE id=5")
-    con.execute("UPDATE channels SET telegram_id='-1001' WHERE telegram_id='-1001002'")
+def case_peer_ids(con):
+    """repair_legacy_channel_peer_ids: videos, cache rows, assets, frames and delivery history under a raw id move to the channel's id."""
+    raw, marked = "1002", "-1001002"
+    con.execute("UPDATE media SET source_channel=? WHERE id=5", (raw,))
+    _media(con, 6, raw, 104, filename="Video 4 copy.mp4", title="", width=1280, duration=0, metadata_source="tpdb")
+    _media(con, 10, raw, 0, filename="No message.mp4")     # no message id: left to the rekey, which moves it without a new time
+    con.execute("UPDATE media SET duration=0, metadata_source=NULL WHERE id=4")
+    con.execute("INSERT INTO video_tags(video_id,tag_id,confidence) VALUES(6,1,0.8)")
+    con.execute("INSERT INTO video_performers(video_id,performer_id,confidence) VALUES(6,3,0.5)")
+    con.execute("INSERT INTO local_video_performers(video_id,performer_id,created_at) VALUES(6,1,?)", (NOW,))
+    con.execute("INSERT INTO video_studios(video_id,studio_id,confidence) VALUES(6,1,1.0)")
+    for mid in (104, 105):
+        _thumb(con, raw, mid)
+    _thumb(con, marked, 104)
+    _preview(con, raw, 105)
+    _asset(con, 5, f"{raw}:105")
+    _asset(con, 6, f"{raw}:104")
+    _asset(con, 4, f"{marked}:104")
+    con.execute("INSERT INTO watch_history(media_id,position,duration,play_count,total_watch_seconds,last_played_at,completed,updated_at) "
+                "VALUES(6,50,100,3,120,'2026-02-01',0,'2026-02-01'),(4,10,100,1,10,'2025-01-01',1,'2025-01-01')")
+    con.execute("INSERT OR REPLACE INTO resource_state(media_id,catalogue_state,snapshot_state,content_revision,updated_at) VALUES(6,'COMPLETE','READY',4,?)", (NOW,))
+    con.execute("UPDATE resource_state SET snapshot_state='PENDING', content_revision=2 WHERE media_id=4")
+    con.execute("INSERT INTO metadata_suggestions(video_id,provider,confidence,status,created_at,updated_at) VALUES(6,'tpdb',0.7,'PENDING',?,?)", (NOW, NOW))
+    for dest, mid in ((raw, 50), (marked, 50), (raw, 51)):
+        con.execute("INSERT INTO archive_x_deliveries(source_kind,source_channel,source_message_id,destination_channel,destination_video_message_id,"
+                    "destination_thumbnail_message_id,identity_key,filename,file_size,duration,width,height,fps,bitrate,codec,audio_codec,caption,"
+                    "action,status,verified_at,error,created_at,updated_at) VALUES('local','',0,?,?,0,?,'f',1,1,1,1,1,1,'','','','copy','VERIFIED',?,'',?,?)",
+                    (dest, mid, f"k{dest}{mid}", NOW, NOW, NOW))
+        con.execute("INSERT INTO automation_delivery_fingerprints(destination_channel,destination_video_id,item_key,raw_oshash,created_at) VALUES(?,?,?,?,?)",
+                    (dest, mid, f"i{dest}{mid}", "h", NOW))
+    con.execute("INSERT INTO transfer_locations(source_channel,source_message_id,destination_channel,destination_message_id,action,status,transferred_at) "
+                "VALUES('-1001001',101,?,9,'copy','DONE',?)", (raw, NOW))
+    con.execute("INSERT INTO automation_items(item_key,source_url,title,retry_count,status,destination_channel,destination_video_id,created_at,updated_at) "
+                "VALUES('a1','u','t',0,'DONE',?,50,?,?)", (raw, NOW, NOW))
+    FRAME_DIRS[f"{raw}/105_v7.frames"] = "ready"
+
+
+@_case
+def case_peer_ids_short(con):
+    """repair_legacy_channel_peer_ids for a group id (-N) beside a channel with the same raw id (the -100N one wins); short frame sets are PENDING."""
+    raw, marked = "5005", "-5005"
+    con.execute("INSERT INTO channels(telegram_id,title,content_rating,holds,updated_at) VALUES(?,?,?,?,?)", (marked, "Group", "sfw", "both", NOW))
+    # a second channel whose raw id is the same: the -100 one wins, whatever the order
+    con.execute("INSERT INTO channels(telegram_id,title,content_rating,holds,updated_at) VALUES(?,?,?,?,?)", ("-1005005", "Also 5005", "sfw", "both", NOW))
+    _media(con, 9, raw, 2)
+    _media(con, 7, raw, 1)
+    _preview(con, raw, 2)
+    FRAME_DIRS[f"{raw}/2_v7.frames"] = "same"     # 36 frames, all one picture: not ready
+    # read in telegram_id order "-0707" comes before "-1000707": the -100 one must still win (and "0707" is 707 in a folder name)
+    for tid in ("-0707", "-1000707"):
+        con.execute("INSERT INTO channels(telegram_id,title,content_rating,holds,updated_at) VALUES(?,?,?,?,?)", (tid, tid, "sfw", "both", NOW))
+    _media(con, 14, "0707", 5)
+    _preview(con, "0707", 5)
+    FRAME_DIRS["707/5_v7.frames"] = "ready"
+    # a group's video twice, under its id and its raw id: the raw copy hands over its links (no rekey follows for a group)
+    con.execute("INSERT INTO channels(telegram_id,title,content_rating,holds,updated_at) VALUES(?,?,?,?,?)", ("-6006", "Other group", "sfw", "both", NOW))
+    _media(con, 11, "-6006", 3)
+    _media(con, 12, "6006", 3)
+    con.execute("INSERT INTO video_tags(video_id,tag_id,confidence) VALUES(12,1,0.8)")
+    con.execute("INSERT INTO video_studios(video_id,studio_id,confidence) VALUES(12,1,1.0)")
+    con.execute("INSERT INTO video_performers(video_id,performer_id,confidence) VALUES(12,1,0.9)")
+    con.execute("INSERT INTO local_video_performers(video_id,performer_id,created_at) VALUES(12,3,?)", (NOW,))
+    _thumb(con, raw, 1)
+    _preview(con, raw, 1)
+    _asset(con, 7, f"{raw}:1")
+    FRAME_DIRS[f"{raw}/1_v7.frames"] = "partial"
+
+
+@_case
+def case_stranded_frames(con):
+    """Cache rows, assets and frame folders left under a raw id by an older repair that moved only the videos; a worse folder is replaced."""
+    raw, marked = "1001", "-1001001"
+    _preview(con, raw, 101)          # the channel's own row exists: the raw one goes
+    _preview(con, raw, 103)          # moved
+    _thumb(con, raw, 103)
+    _asset(con, None, f"{raw}:777")  # an asset alone: its message id is looked at too
+    FRAME_DIRS[f"{raw}/101_v7.frames"] = "ready"
+    FRAME_DIRS[f"{marked}/101_v7.frames"] = "partial"
+    FRAME_DIRS[f"{marked}/101_v7.frames.legacy-backup"] = "partial"
+    FRAME_DIRS[f"{raw}/102_v6.frames"] = "partial"   # found by the folder name alone
+    FRAME_DIRS[f"{raw}/notes.txt"] = "file"
+    FRAME_DIRS[f"{marked}/notes.txt"] = "file"      # the channel's copy wins
+
+
+@_case
+def case_rekey_rows(con):
+    """rekey_legacy_channel_rows: document locations and registry, channel scan state, the inventory high-water mark and the channel row."""
+    raw, marked = "1001", "-1001001"
+    def loc(ch, mid, key):
+        con.execute("INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES(?,?,?,'KNOWN',?)",
+                    (ch, mid, key, NOW))
+    def reg(key, state, prepared="{}", oshash=""):
+        con.execute("INSERT INTO telegram_document_registry(registry_key,identity_kind,size_bytes,duration,width,height,companion_message_ids_json,"
+                    "known_state,prepared_state,prepared_at,prepared_json,oshash,created_at,updated_at) VALUES(?,?,1,1,1,1,'[]','KNOWN',?,?,?,?,?,?)",
+                    (key, "legacy", state, NOW if state == "PREPARED" else None, prepared, oshash, NOW, NOW))
+    loc(raw, 101, f"legacy:{raw}:101")
+    reg(f"legacy:{raw}:101", "PREPARED", '{"a":1}', "os1")
+    loc(raw, 102, f"legacy:{raw}:102")
+    loc(marked, 102, f"legacy:{marked}:102")
+    reg(f"legacy:{raw}:102", "PREPARED", '{"b":2}', "os2")
+    reg(f"legacy:{marked}:102", "KNOWN")
+    reg(f"legacy:{raw}:998", "PREPARED", '{"c":3}')
+    reg(f"legacy:{marked}:998", "PREPARED", '{"d":4}')
+    reg(f"legacy:{raw}:999", "KNOWN")
+    con.execute("INSERT INTO telegram_channel_registry_state(channel_id,high_water_mark,last_scan_at,last_scan_status,last_scan_detail,updated_at) "
+                "VALUES(?,500,'2026-03-01','COMPLETE','',?),(?,300,NULL,'FAILED','',?)", (raw, NOW, marked, NOW))
+    con.execute("INSERT INTO scan_checkpoints(channel_id,last_message_id,updated_at) VALUES(?,900,?)", (raw, NOW))
+    setting(con, f"inventory_highwater_v1_{raw}", 77)
+    setting(con, f"inventory_highwater_v1_{marked}", 50)
+    setting(con, "inventory_highwater_v1_1002", 12)     # no mark under the channel's id yet: the key is renamed
+    con.execute("UPDATE channels SET title='' WHERE telegram_id=?", (marked,))
+    con.execute("INSERT INTO channels(telegram_id,title,content_rating,holds,updated_at) VALUES(?,?,?,?,?)", (raw, "Raw main", "nsfw", "both", NOW))
+
+
+@_case
+def case_rekey_merge_media(con):
+    """rekey_legacy_channel_rows: a video under the raw id beside the channel's own copy is merged into it, history and readiness kept."""
+    raw = "1001"
+    _media(con, 8, raw, 101, status="SOURCE_DELETED", title="", oshash="abc", width=0)
+    con.execute("UPDATE media SET oshash=NULL WHERE id=1")
+    con.execute("INSERT INTO video_tags(video_id,tag_id,confidence) VALUES(8,2,0.6)")
+    con.execute("INSERT INTO scene_markers(media_id,position,title,note,tag,created_at,updated_at,source,provider,provider_marker_id) "
+                "VALUES(8,5,'m','','',?,?,'provider','tpdb','x1'),(1,5,'m','','',?,?,'provider','tpdb','x1')", (NOW, NOW, NOW, NOW))
+    con.execute("INSERT OR REPLACE INTO resource_state(media_id,catalogue_state,snapshot_state,metadata_revision,updated_at) VALUES(8,'COMPLETE','READY',9,?)", (NOW,))
+    con.execute("INSERT INTO watch_history(media_id,position,duration,play_count,total_watch_seconds,last_played_at,completed,updated_at) "
+                "VALUES(8,50,100,3,120,'2026-02-01',0,'2026-02-01')")
+    _asset(con, 8, f"{raw}:101", "dup.jpg")
+    _asset(con, 8, f"{raw}:555", "own.jpg")
+
+
+@_case
+def case_rekey_current_marker(con):
+    """_repair_legacy_catalogue_ids: the channel set's marker is current, but a video still under a raw id makes the rekey run."""
+    import hashlib
+    setting(con, "legacy_channel_rekey_clean_v1", hashlib.sha256(b"-1001001,-1001002").hexdigest())
+    for raw, marked in (("1001", "-1001001"), ("1002", "-1001002")):
+        setting(con, f"cache_paths_rewritten_v1_{raw}_{marked}", "1")
+    _media(con, 13, "1001", 101, title="")      # the channel has its own copy: the peer step leaves this one, marked deleted
+
+
+@_case
+def case_raw_frames_shadowed(con):
+    """A raw id's folder whose every file the channel already has: the folder goes, and no log line is written."""
+    FRAME_DIRS["1001/notes.txt"] = "file"
+    FRAME_DIRS["-1001001/notes.txt"] = "file"
 
 
 @_case
 def case_raw_channel_frames(con):
-    """Preview frames on disk under a raw channel id: Rust refuses (not ported yet)."""
-    FRAMES.append("1001")
+    """A raw id's preview folder with no rows: merged into the channel's folder, the channel's files kept."""
+    FRAME_DIRS["1002/9_v7.frames"] = "ready"
+    FRAME_DIRS["1002/8_v7.frames"] = "partial"
+    FRAME_DIRS["-1001002/8_v7.frames"] = "ready"
 
 
 @_case
@@ -423,8 +592,7 @@ def case_empty_file(con):
 
 PROVIDER_KEYS: dict = {}
 SECRETS: dict = {}
-FRAMES: list = []   # raw channel ids with a preview frames folder in the player cache
-REFUSED = {"raw_channel_ids", "raw_channel_frames"}   # cases Rust must refuse, writing nothing
+FRAME_DIRS: dict = {}   # player_cache/preview_frames/<path> -> "ready" (36 different frames), "same" (36 copies of one), "partial" (3) or "file"
 SECRETS_BEFORE: list = [None]
 PROVIDER_KEYS_BEFORE: list = [None]
 
@@ -451,8 +619,41 @@ def _prepare(data: Path) -> None:
         encrypted_files.write_json(config.METADATA_KEYS_PATH, PROVIDER_KEYS, "archive-x-provider-keys-v1")
     if SECRETS:
         encrypted_files.write_json(config.SECRETS_PATH, SECRETS, "archive-x-credentials-v1")
-    for raw in FRAMES:
-        (Path(config.PLAYER_CACHE_DIR) / "preview_frames" / raw / "101_v6.frames").mkdir(parents=True)
+    for rel, kind in FRAME_DIRS.items():
+        target = Path(config.PLAYER_CACHE_DIR) / "preview_frames" / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if kind == "file":
+            target.write_text(f"notes of {rel}")
+            continue
+        target.mkdir()
+        for idx in range(1, 4 if kind == "partial" else 37):
+            (target / f"frame_{idx:02d}.jpg").write_bytes(_frame(rel, 1 if kind == "same" else idx))
+
+
+_FRAMES: dict = {}
+
+
+def _frame(rel: str, idx: int) -> bytes:
+    """A small JPEG, different for every folder and index."""
+    key = (rel, idx)
+    if key not in _FRAMES:
+        import io
+        from PIL import Image
+        seed = sum(map(ord, rel)) * 37 + idx * 11
+        im = Image.new("RGB", (96, 54))
+        im.putdata([((x * 7 + seed) % 256, (y * 13 + seed * 3) % 256, (x * y + seed * 5) % 256) for y in range(54) for x in range(96)])
+        buf = io.BytesIO()
+        im.save(buf, format="JPEG", quality=90)
+        _FRAMES[key] = buf.getvalue()
+    return _FRAMES[key]
+
+
+def _tree(root: Path) -> list:
+    """Every file and folder under the player cache, with a hash of each file."""
+    import hashlib
+    if not root.exists():
+        return []
+    return sorted((p.relative_to(root).as_posix(), hashlib.sha256(p.read_bytes()).hexdigest()[:12] if p.is_file() else "dir") for p in root.rglob("*"))
 
 
 def run_python(db: Path, data: Path) -> str | None:
@@ -460,6 +661,10 @@ def run_python(db: Path, data: Path) -> str | None:
     _use(data)
     try:
         d = Database(db)
+        d.flush_event_buffer()      # the opening's log lines (the app writes them a moment later)
+        timer = getattr(d, "_event_flush_timer", None)
+        if timer is not None:
+            timer.cancel()
         d._close_read_connections()
         d.conn.close()
     except Exception as exc:  # noqa: BLE001 - reported as the case's result
@@ -476,9 +681,14 @@ def run_rust(exe: str, db: Path, data: Path) -> dict:
     return json.loads(lines[-1]) if lines else {"ok": False, "error": proc.stderr.decode("utf-8", "replace")[-400:], "kind": "crash"}
 
 
-def _norm(value, since: str):
+SQL_STAMP = re.compile(r"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d")   # CURRENT_TIMESTAMP
+
+
+def _norm(value, since: str, data: str):
     if isinstance(value, str):
-        return STAMP.sub(lambda m: "<now>" if m.group(0) >= since else m.group(0), value)
+        value = value.replace(data, "<data>")
+        value = STAMP.sub(lambda m: "<now>" if m.group(0) >= since else m.group(0), value)
+        return SQL_STAMP.sub(lambda m: "<now>" if m.group(0).replace(" ", "T") + "+00:00" >= since else m.group(0), value)
     return value
 
 
@@ -494,13 +704,21 @@ def snapshot(db: Path, data: Path, since: str) -> dict:
                 rows = con.execute(f'SELECT * FROM "{name}" ORDER BY {order}').fetchall()
             except sqlite3.OperationalError as exc:   # a virtual table's own tables can refuse a plain read
                 rows = [("unreadable", str(exc))]
-            out["rows"][name] = [tuple(_norm(v, since) for v in r) for r in rows]
+            out["rows"][name] = [tuple(_norm(v, since, str(data)) for v in r) for r in rows]
     finally:
         con.close()
     _use(data)
     for key, path, purpose in (("secrets", config.SECRETS_PATH, "archive-x-credentials-v1"), ("provider_keys", config.METADATA_KEYS_PATH, "archive-x-provider-keys-v1")):
         out[key] = list(encrypted_files.read_json(path, purpose).items()) if Path(path).exists() else None
+    out["player_cache"] = _tree(_paths(data)["player_cache"])
     return out
+
+
+def _without_markers(snap: dict) -> dict:
+    """The snapshot without the "done" markers the channel-id repairs write on every database with channels."""
+    rows = dict(snap["rows"])
+    rows["settings"] = [r for r in rows.get("settings", []) if not str(r[0]).startswith(("cache_paths_rewritten_v1_", "legacy_channel_rekey_clean_v1"))]
+    return {**snap, "rows": rows}
 
 
 def diff(a: dict, b: dict) -> list[str]:
@@ -523,7 +741,7 @@ def diff(a: dict, b: dict) -> list[str]:
             only_a = [r for r in (ra or []) if r not in (rb or [])][:3]
             only_b = [r for r in (rb or []) if r not in (ra or [])][:3]
             out.append(f"rows of {table}: python {len(ra or [])} rust {len(rb or [])}; only python {only_a}; only rust {only_b}")
-    for key in ("secrets", "provider_keys"):
+    for key in ("secrets", "provider_keys", "player_cache"):
         if a[key] != b[key]:
             out.append(f"{key}: python {a[key]} rust {b[key]}")
     return out
@@ -550,7 +768,7 @@ def main(argv: list[str]) -> int:
             continue
         PROVIDER_KEYS.clear()
         SECRETS.clear()
-        FRAMES.clear()
+        FRAME_DIRS.clear()
         case = base / name
         case.mkdir()
         aged = case / "aged.db"
@@ -570,13 +788,7 @@ def main(argv: list[str]) -> int:
             _prepare(case / side / "data")
         since = datetime.now(timezone.utc).isoformat(timespec="seconds")
         py_error = run_python(case / "python" / "archive.db", case / "python" / "data")
-        before = (case / "rust" / "archive.db").read_bytes() if aged.exists() else b""
         answer = run_rust(exe, case / "rust" / "archive.db", case / "rust" / "data")
-        if name in REFUSED:
-            ok = answer.get("kind") == "not_ported" and (case / "rust" / "archive.db").read_bytes() == before and py_error is None
-            print(f"{'ok  ' if ok else 'FAIL'} {name}: {what} ({answer.get('error')})")
-            failed += not ok
-            continue
         problems = []
         if py_error:
             problems.append(f"python failed: {py_error}")
@@ -590,7 +802,7 @@ def main(argv: list[str]) -> int:
                 shutil.copy(aged, case / "aged-only.db")
                 untouched = snapshot(case / "aged-only.db", case / "python" / "data", since)
                 untouched["secrets"], untouched["provider_keys"] = SECRETS_BEFORE[0], PROVIDER_KEYS_BEFORE[0]
-                if not diff(untouched, python):
+                if not diff(*(_without_markers(x) for x in (untouched, python))):
                     problems.append("Python changed nothing: the case does not age what it says")
         print(f"{'ok  ' if not problems else 'FAIL'} {name}: {what}")
         for p in problems[:8]:

@@ -130,6 +130,7 @@ def build() -> dict:
                     if value is not None:
                         columns[f"{func}:items"] = value
     from telegram_archive.core import change_tracking, content_mode, library_ready, placeholders
+    from telegram_archive.engines import preview_prefetch
     performer_sets = [("video_performers", "local_video_performers"), ("video_performers",), ("local_video_performers",)]
     constants = {
         "content_mode.VISIBILITY_COLUMNS": content_mode.VISIBILITY_COLUMNS,
@@ -143,6 +144,9 @@ def build() -> dict:
         "placeholders.performer_triggers": {",".join(tables): {t: placeholders._trigger(t, "performer_id", "performers", "unknown performer", tables) for t in tables}
                                            for tables in performer_sets},
         "placeholders.studio_trigger": placeholders._trigger("video_studios", "studio_id", "studios", "unknown studio", ("video_studios",)),
+        # the preview frame folders the channel-id repair moves and checks (preview_frames_path, frame_quality_sync)
+        "preview_prefetch.frames": {name: getattr(preview_prefetch, name) for name in
+                                    ("PREVIEW_VERSION", "FRAME_COUNT", "REPRESENTATIVE_FRAME_INDEX", "MIN_FRAME_BYTES", "MIN_DISTINCT_FRAMES")},
     }
     return {"ddl": ddl, "columns": columns, "constants": constants}
 

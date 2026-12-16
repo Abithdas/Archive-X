@@ -10,10 +10,12 @@
 //! Differences from Python:
 //! - everything runs in one transaction, so a failure leaves the file as it was (Python commits step by step);
 //! - a step Python wraps in `try`/`except` and logs is an error here, and the caller lets Python open the database instead;
-//! - the repairs of raw positive channel ids (`repair_legacy_channel_peer_ids`, `rekey_legacy_channel_rows`) are not ported yet: a database
-//!   that needs one is refused ([`UpgradeError::NotPorted`]) before anything is written.
+//! - the preview frame folders the channel-id repair moves are moved back when the upgrade fails, and what it deletes is deleted only once
+//!   the transaction has committed ([`frames::Files`]).
 
 mod catalogue;
+mod channels;
+mod frames;
 mod identity;
 pub mod py;
 mod registry;
@@ -41,8 +43,6 @@ pub enum UpgradeError {
     Settings(SettingsError),
     /// A value Python's code would fail on, or treat in a way not reproduced here.
     Data(String),
-    /// The database needs a step that is not ported yet.
-    NotPorted(String),
 }
 
 impl std::fmt::Display for UpgradeError {
@@ -51,7 +51,6 @@ impl std::fmt::Display for UpgradeError {
             UpgradeError::Sql(e) => write!(f, "database error: {e}"),
             UpgradeError::Settings(e) => write!(f, "{e}"),
             UpgradeError::Data(e) => write!(f, "unexpected data: {e}"),
-            UpgradeError::NotPorted(e) => write!(f, "not done in Rust yet: {e}"),
         }
     }
 }
@@ -125,15 +124,19 @@ pub(crate) fn add_missing_columns(conn: &Connection, table: &str, cols: &Map<Str
     Ok(())
 }
 
+/// `Database.log(message, level)` of a line the opening writes when it repaired something: a row of the event log.
+pub(crate) fn log_event(conn: &Connection, level: &str, message: &str) -> R<()> {
+    conn.execute("INSERT INTO events(level,message,created_at) VALUES(?,?,?)", rusqlite::params![level, message, now()])?;
+    Ok(())
+}
+
 /// `config.now_iso()`: the time in UTC to the second, with `+00:00`.
 pub(crate) fn now() -> String {
     crate::jobs::now_iso()
 }
 
-/// Open `conn`'s database as Python's `Database()` would. Refuses ([`UpgradeError::NotPorted`]) before writing anything when the database
-/// needs a step that is not done here.
+/// Open `conn`'s database as Python's `Database()` would. On an error the database and the player cache are left as they were.
 pub fn upgrade(conn: &Connection, ctx: &Context) -> R<()> {
-    catalogue::refuse_unported(conn, ctx)?;
     // db_maintenance.make_new_database_incremental: only possible before the first table exists
     let objects: i64 = conn.query_row("SELECT COUNT(*) FROM sqlite_master", [], |r| r.get(0))?;
     if objects == 0 {
@@ -142,19 +145,23 @@ pub fn upgrade(conn: &Connection, ctx: &Context) -> R<()> {
     let _: String = conn.query_row("PRAGMA journal_mode=WAL", [], |r| r.get(0))?;
     conn.execute_batch("PRAGMA synchronous=NORMAL")?;
     conn.execute_batch("BEGIN IMMEDIATE")?;
-    match steps(conn, ctx) {
+    let mut files = frames::Files::default();
+    match steps(conn, ctx, &mut files).and_then(|()| Ok(conn.execute_batch("COMMIT")?)) {
         Ok(()) => {
-            conn.execute_batch("COMMIT")?;
+            files.finish();
             Ok(())
         }
         Err(e) => {
             let _ = conn.execute_batch("ROLLBACK");
-            Err(e)
+            match files.undo() {
+                Ok(()) => Err(e),
+                Err(undo) => Err(UpgradeError::Data(format!("{e}; and a preview folder could not be put back: {undo}"))),
+            }
         }
     }
 }
 
-fn steps(conn: &Connection, ctx: &Context) -> R<()> {
+fn steps(conn: &Connection, ctx: &Context, files: &mut frames::Files) -> R<()> {
     // init_schema
     exec(conn, "ai_persistence.ensure_schema:script")?;
     exec(conn, "database.init_schema:script")?;
@@ -184,7 +191,7 @@ fn steps(conn: &Connection, ctx: &Context) -> R<()> {
     registry::ensure_telegram_registry(conn, &ctx.stores)?;
     migrate_job_orchestration(conn)?;
     migrate_job_journal(conn)?;
-    catalogue::repair_legacy_catalogue_ids(conn, &ctx.stores)?;
+    catalogue::repair_legacy_catalogue_ids(conn, ctx, files)?;
     crate::settings::load_persistent_metadata_keys(conn, &ctx.stores)?;
     backfill_identification_state(conn)?;
     exec(conn, "delivery_ledger.ensure_delivery_ledger_schema:script")?;

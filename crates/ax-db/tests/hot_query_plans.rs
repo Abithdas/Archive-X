@@ -19,7 +19,7 @@ use std::collections::BTreeSet;
 use std::fs;
 
 /// SQL (a distinctive part of it) whose whole-table step is fine, and why.
-const ALLOWED: [(&str, &str); 14] = [
+const ALLOWED: [(&str, &str); 17] = [
     (
         "AND NOT EXISTS (SELECT 1 FROM main.video_studios vs WHERE vs.video_id=m.id) LIMIT 1",
         "the missing-studio-links probe before each studio list (Python's own, routes_entity_pages): it stops at the first video with work; \
@@ -89,6 +89,20 @@ const ALLOWED: [(&str, &str); 14] = [
         "AND CAST(m.source_channel AS TEXT) NOT GLOB '*[^0-9-]*' AND NOT EXISTS(SELECT 1 FROM telegram_document_locations l",
         "the registry rows of videos that have none (Python's own, ensure_telegram_registry, at every opening): every video once, each an \
          index lookup in the locations",
+    ),
+    (
+        "SELECT * FROM telegram_document_locations WHERE CAST(channel_id AS TEXT)=?",
+        "the channel-id rekey's document locations under a raw id (Python's own, telegram_identity_migration): the CAST matches ids stored \
+         as numbers too. It runs per -100 channel only when the channel set changed since the last clean pass or a video is still under a \
+         raw id, behind the legacy_channel_rekey_clean_v1 marker",
+    ),
+    (
+        "SELECT * FROM telegram_document_registry WHERE registry_key LIKE ?",
+        "the same rekey's registry rows keyed legacy:<raw id>: (Python's own): LIKE cannot use the primary key's index; behind the same marker",
+    ),
+    (
+        "DELETE FROM telegram_document_registry WHERE registry_key LIKE ? AND NOT EXISTS",
+        "the same rekey's sweep of unreferenced legacy:<raw id>: rows (Python's own); behind the same marker",
     ),
 ];
 

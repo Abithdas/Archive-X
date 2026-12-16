@@ -14,7 +14,7 @@ use unicode_normalization::char::canonical_combining_class;
 use unicode_normalization::UnicodeNormalization;
 
 use super::py::{self, json_text_or_empty, rows, split_join, truthy};
-use super::{exec, now, R};
+use super::{exec, log_event, now, R};
 use crate::settings::{self, Stores};
 
 /// `entity_identity.display_name`.
@@ -147,14 +147,20 @@ pub fn migrate_entity_identity(conn: &Connection) -> R<()> {
                     continue;
                 }
                 if table == "performers" {
-                    conn.execute("INSERT OR IGNORE INTO video_performers(video_id,performer_id,confidence) SELECT video_id,?,confidence FROM video_performers WHERE performer_id=?", [sid, mid])?;
+                    conn.execute(
+                        "INSERT OR IGNORE INTO video_performers(video_id,performer_id,confidence) SELECT video_id,?,confidence FROM video_performers WHERE performer_id=?",
+                        [sid, mid],
+                    )?;
                     conn.execute(
                         "INSERT OR IGNORE INTO local_video_performers(video_id,performer_id,created_at) SELECT video_id,?,created_at FROM local_video_performers WHERE performer_id=?",
                         [sid, mid],
                     )?;
                     conn.execute("UPDATE metadata_suggestions SET suggested_performer_id=? WHERE suggested_performer_id=?", [sid, mid])?;
                 } else {
-                    conn.execute("INSERT OR IGNORE INTO video_studios(video_id,studio_id,confidence) SELECT video_id,?,confidence FROM video_studios WHERE studio_id=?", [sid, mid])?;
+                    conn.execute(
+                        "INSERT OR IGNORE INTO video_studios(video_id,studio_id,confidence) SELECT video_id,?,confidence FROM video_studios WHERE studio_id=?",
+                        [sid, mid],
+                    )?;
                 }
                 let mut fields = vec!["provider_ids=?", "aliases=?"];
                 let mut vals: Vec<Value> = vec![
@@ -210,7 +216,9 @@ pub fn repair_unsafe_title_references(conn: &Connection) -> R<()> {
         let channel = py::text(row.get("source_channel"))?;
         let message = py::int(row.get("source_message_id"))?;
         let id: Option<i64> = conn
-            .query_row("SELECT id FROM media WHERE source_channel=? AND source_message_id=? ORDER BY id DESC LIMIT 1", rusqlite::params![channel, message], |r| r.get(0))
+            .query_row("SELECT id FROM media WHERE source_channel=? AND source_message_id=? ORDER BY id DESC LIMIT 1", rusqlite::params![channel, message], |r| {
+                r.get(0)
+            })
             .optional()?;
         if let Some(id) = id {
             mids.push(id);
@@ -229,6 +237,9 @@ pub fn repair_unsafe_title_references(conn: &Connection) -> R<()> {
     }
     conn.execute("DELETE FROM reference_aliases WHERE canonical_key IN (SELECT canonical_key FROM reference_keys WHERE canonical_key LIKE 'title:%')", [])?;
     conn.execute("DELETE FROM reference_keys WHERE canonical_key LIKE 'title:%'", [])?;
+    if !mids.is_empty() {
+        log_event(conn, "WARN", &format!("Reference safety repair reset {} media records previously linked by title-only scene keys", mids.len()))?;
+    }
     Ok(())
 }
 
@@ -262,7 +273,11 @@ pub fn repair_ambiguous_title_mappings(conn: &Connection) -> R<()> {
             return Ok(());
         }
     }
-    let media = rows(conn, "SELECT id,source_channel,source_message_id,title,provider_scene_id,identification_state FROM media WHERE TRIM(COALESCE(title,''))<>'' ORDER BY id", [])?;
+    let media = rows(
+        conn,
+        "SELECT id,source_channel,source_message_id,title,provider_scene_id,identification_state FROM media WHERE TRIM(COALESCE(title,''))<>'' ORDER BY id",
+        [],
+    )?;
     let mut order: Vec<String> = Vec::new();
     let mut groups: HashMap<String, Vec<usize>> = HashMap::new();
     for (i, row) in media.iter().enumerate() {
@@ -277,7 +292,11 @@ pub fn repair_ambiguous_title_mappings(conn: &Connection) -> R<()> {
     let mut cast: HashMap<i64, Vec<i64>> = HashMap::new();
     let ids = media.iter().map(|r| py::int(r.get("id"))).collect::<R<Vec<_>>>()?;
     for chunk in chunks(&ids) {
-        for link in rows(conn, &format!("SELECT video_id, performer_id FROM video_performers WHERE video_id IN ({})", placeholders(chunk.len())), params_from_iter(chunk))? {
+        for link in rows(
+            conn,
+            &format!("SELECT video_id, performer_id FROM video_performers WHERE video_id IN ({})", placeholders(chunk.len())),
+            params_from_iter(chunk),
+        )? {
             cast.entry(py::int(link.get("video_id"))?).or_default().push(py::int(link.get("performer_id"))?);
         }
     }
@@ -312,10 +331,17 @@ pub fn repair_ambiguous_title_mappings(conn: &Connection) -> R<()> {
             affected.push(ids[*i]);
         }
     }
-    for mid in affected {
+    for &mid in &affected {
         conn.execute("DELETE FROM video_performers WHERE video_id=?", [mid])?;
         conn.execute("DELETE FROM video_studios WHERE video_id=?", [mid])?;
         conn.execute(&format!("UPDATE media SET {REPAIR_MEDIA} WHERE id=?"), rusqlite::params![now(), mid])?;
+    }
+    if !affected.is_empty() {
+        log_event(
+            conn,
+            "WARN",
+            &format!("Ambiguous-title metadata repair quarantined {} video mappings for independent fingerprint identification", affected.len()),
+        )?;
     }
     conn.execute("INSERT OR REPLACE INTO settings(key,value) VALUES(?,?)", [AMBIGUOUS_MARKER, "1"])?;
     Ok(())
@@ -405,7 +431,10 @@ pub fn install_search_triggers(conn: &Connection) -> R<()> {
         let insert = format!("INSERT INTO {fts}(rowid,{}) VALUES(new.id,{values});", cols.join(","));
         let triggers = [
             (format!("{p}_fts_ai"), format!("CREATE TRIGGER {p}_fts_ai AFTER INSERT ON {table} BEGIN DELETE FROM {fts} WHERE rowid=new.id; {insert} END")),
-            (format!("{p}_fts_au"), format!("CREATE TRIGGER {p}_fts_au AFTER UPDATE OF {watched} ON {table} BEGIN DELETE FROM {fts} WHERE rowid=old.id; {insert} END")),
+            (
+                format!("{p}_fts_au"),
+                format!("CREATE TRIGGER {p}_fts_au AFTER UPDATE OF {watched} ON {table} BEGIN DELETE FROM {fts} WHERE rowid=old.id; {insert} END"),
+            ),
             (format!("{p}_fts_ad"), format!("CREATE TRIGGER {p}_fts_ad AFTER DELETE ON {table} BEGIN DELETE FROM {fts} WHERE rowid=old.id; END")),
         ];
         for (name, sql) in triggers {

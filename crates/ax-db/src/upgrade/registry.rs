@@ -74,7 +74,10 @@ pub fn ensure_resource_schema(conn: &Connection) -> R<i64> {
     conn.execute("INSERT OR IGNORE INTO resource_state(media_id,updated_at) SELECT id,? FROM media", [&at])?;
     exec(conn, &format!("{f}:create idx_resource_state_catalogue_open"))?;
     exec(conn, &format!("{f}:create idx_resource_state_metadata_open"))?;
-    conn.execute("UPDATE resource_state SET catalogue_state='COMPLETE', updated_at=? WHERE catalogue_state='UNKNOWN' AND media_id IN (SELECT id FROM media)", [&at])?;
+    conn.execute(
+        "UPDATE resource_state SET catalogue_state='COMPLETE', updated_at=? WHERE catalogue_state='UNKNOWN' AND media_id IN (SELECT id FROM media)",
+        [&at],
+    )?;
     conn.execute(
         "UPDATE resource_state SET metadata_state='COMPLETE', provider_state=CASE WHEN provider_state='UNKNOWN' THEN 'COMPLETE' ELSE provider_state END, \
          last_reason='SUGGESTION_PENDING_REVIEW', updated_at=? WHERE metadata_state='UNKNOWN' AND media_id IN (SELECT id FROM media WHERE metadata_source='suggested')",
@@ -252,7 +255,9 @@ pub fn ensure_telegram_registry(conn: &Connection, stores: &Stores) -> R<()> {
     for r in media {
         let channel = py::text_or_empty(r.get("source_channel"))?;
         let message = py::int_or_zero(r.get("source_message_id"))?;
-        let existing = conn.query_row("SELECT registry_key FROM telegram_document_locations WHERE channel_id=? AND message_id=?", rusqlite::params![channel, message], |_| Ok(())).optional()?;
+        let existing = conn
+            .query_row("SELECT registry_key FROM telegram_document_locations WHERE channel_id=? AND message_id=?", rusqlite::params![channel, message], |_| Ok(()))
+            .optional()?;
         if existing.is_some() {
             continue;
         }

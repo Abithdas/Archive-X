@@ -352,6 +352,13 @@
     "local_video_performers": "CREATE TRIGGER IF NOT EXISTS ax_placeholder_local_video_performers_insert AFTER INSERT ON local_video_performers WHEN NEW.performer_id NOT IN (SELECT id FROM performers WHERE lower(trim(name))='unknown performer') BEGIN DELETE FROM local_video_performers WHERE video_id=NEW.video_id AND performer_id IN (SELECT id FROM performers WHERE lower(trim(name))='unknown performer'); END"
    }
   },
-  "placeholders.studio_trigger": "CREATE TRIGGER IF NOT EXISTS ax_placeholder_video_studios_insert AFTER INSERT ON video_studios WHEN NEW.studio_id NOT IN (SELECT id FROM studios WHERE lower(trim(name))='unknown studio') BEGIN DELETE FROM video_studios WHERE video_id=NEW.video_id AND studio_id IN (SELECT id FROM studios WHERE lower(trim(name))='unknown studio'); END"
+  "placeholders.studio_trigger": "CREATE TRIGGER IF NOT EXISTS ax_placeholder_video_studios_insert AFTER INSERT ON video_studios WHEN NEW.studio_id NOT IN (SELECT id FROM studios WHERE lower(trim(name))='unknown studio') BEGIN DELETE FROM video_studios WHERE video_id=NEW.video_id AND studio_id IN (SELECT id FROM studios WHERE lower(trim(name))='unknown studio'); END",
+  "preview_prefetch.frames": {
+   "PREVIEW_VERSION": 7,
+   "FRAME_COUNT": 36,
+   "REPRESENTATIVE_FRAME_INDEX": 2,
+   "MIN_FRAME_BYTES": 256,
+   "MIN_DISTINCT_FRAMES": 4
+  }
  }
 }
