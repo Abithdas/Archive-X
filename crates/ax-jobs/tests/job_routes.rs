@@ -1,8 +1,12 @@
 //! Replays `job_routes_cases.json` (recorded from Python's real routes by `tools/parity/gen_job_routes_vectors.py`) on
 //! `ax_jobs::job_routes`: the same status, the same body and the same calls to the manager, in order.
 
-use ax_jobs::job_routes::{self, JobRoutesHost, MediaManagerHost, MediaManagerState, NewJob, Reply, ResourceChange, ResourceRoutesHost, ScanRoutesHost, TransferRoutesHost};
+use ax_jobs::job_routes::{
+    self, JobRoutesHost, LanesHost, MediaManagerHost, MediaManagerState, MetadataPreflightHost, NewJob, Reply, ResourceChange, ResourceRoutesHost, ScanRoutesHost,
+    TransferRoutesHost,
+};
 use serde_json::{json, Map, Value};
+use std::collections::HashMap;
 
 struct World {
     world: Value,
@@ -179,13 +183,15 @@ impl World {
 
 impl ScanRoutesHost for World {
     fn active_jobs(&mut self, job_type: &str) -> Vec<Map<String, Value>> {
-        self.note(json!(["active_jobs", job_type]));
+        // an empty type is Python's `active_jobs()`: every type
+        let asked = if job_type.is_empty() { Value::Null } else { json!(job_type) };
+        self.note(json!(["active_jobs", asked]));
         let mut rows: Vec<Map<String, Value>> = self.world["jobs"]
             .as_object()
             .unwrap()
             .values()
             .filter_map(|r| r.as_object().cloned())
-            .filter(|r| LIVE.contains(&r["status"].as_str().unwrap()) && r["job_type"] == job_type)
+            .filter(|r| LIVE.contains(&r["status"].as_str().unwrap()) && (job_type.is_empty() || r["job_type"] == job_type))
             .collect();
         // the recorder orders by `created_at`, then id
         let key = |r: &Map<String, Value>| (r.get("created_at").and_then(Value::as_str).unwrap_or("").to_string(), r["id"].as_str().unwrap().to_string());
@@ -265,6 +271,58 @@ impl TransferRoutesHost for World {
     }
 }
 
+impl LanesHost for World {
+    fn channel_ratings(&mut self, ids: &[String]) -> HashMap<String, String> {
+        self.note(json!(["channel_ratings"]));
+        let cat = &self.world["catalog"];
+        let known = cat["channels"].as_array().unwrap();
+        ids.iter()
+            .filter(|i| known.iter().any(|k| k == i.as_str()))
+            .map(|i| (i.clone(), cat["ratings"].get(i.as_str()).and_then(Value::as_str).unwrap_or("nsfw").to_string()))
+            .collect()
+    }
+    fn job_transfer_telemetry(&mut self, ids: &[String]) -> Map<String, Value> {
+        self.note(json!(["get_job_transfer_telemetry", ids]));
+        let all = self.world.get("telemetry").and_then(Value::as_object).cloned().unwrap_or_default();
+        all.into_iter().filter(|(k, _)| ids.contains(k)).collect()
+    }
+    fn channel_titles(&mut self) -> Vec<(Value, Value)> {
+        let cat = &self.world["catalog"];
+        cat["channels"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|c| (c.clone(), cat["titles"].get(c.as_str().unwrap()).cloned().unwrap_or(Value::Null)))
+            .collect()
+    }
+    fn transfer_lane_metrics(&mut self, job: &Map<String, Value>, telemetry: &Value) -> Value {
+        self.note(json!(["transfer_lane_metrics", job.get("id"), telemetry]));
+        json!({"rate": telemetry.get("rate").cloned().unwrap_or(json!(0))})
+    }
+    fn local_lane_rows(&mut self) -> Option<Vec<Map<String, Value>>> {
+        self.note(json!(["local_scanner.lane_rows"]));
+        if self.world.get("local_broken").and_then(Value::as_bool) == Some(true) {
+            return None;
+        }
+        let rows = self.world.get("local_rows").and_then(Value::as_array).cloned().unwrap_or_default();
+        Some(rows.into_iter().filter_map(|r| r.as_object().cloned()).collect())
+    }
+    fn governor_snapshot(&mut self) -> Option<Value> {
+        self.note(json!(["governor.snapshot"]));
+        if self.world.get("governor_broken").and_then(Value::as_bool) == Some(true) {
+            return None;
+        }
+        Some(json!({"lanes": {"rpc": 1}}))
+    }
+}
+
+impl MetadataPreflightHost for World {
+    fn dependency_plan(&mut self, channels: &[String], stages: &[String]) -> Value {
+        self.note(json!(["dependency_plan", channels, stages]));
+        json!({"ok": true, "channels": channels, "stages": stages, "missing": []})
+    }
+}
+
 fn route(host: &mut World, method: &str, address: &str, body: &Value) -> Reply {
     let (path, query) = address.split_once('?').unwrap_or((address, ""));
     // the recorder's queries hold one `since`, with spaces written as %20
@@ -272,6 +330,8 @@ fn route(host: &mut World, method: &str, address: &str, body: &Value) -> Reply {
     let parts: Vec<&str> = path.trim_start_matches('/').split('/').collect();
     match (method, parts.as_slice()) {
         ("POST", ["api", "jobs"]) => job_routes::create_job(host, body),
+        ("GET", ["api", "telegram-transfer", "lanes"]) => job_routes::transfer_lanes(host),
+        ("POST", ["api", "metadata-assets", "preflight"]) => job_routes::metadata_assets_preflight(host, body),
         ("GET", ["api", "telegram-transfer"]) => job_routes::transfer_state(host, since.as_deref()),
         ("POST", ["api", "telegram-transfer", "start"]) => job_routes::transfer_start(host, body),
         ("POST", ["api", "telegram-transfer", "input"]) => job_routes::transfer_input(host, body),
@@ -315,5 +375,5 @@ fn every_recorded_request_gets_the_recorded_answer_and_calls() {
         assert_eq!(reply.body, case["response"], "{name}: body");
         assert_eq!(Value::Array(host.calls), case["calls"], "{name}: calls");
     }
-    assert!(cases.len() >= 222, "{} cases", cases.len());
+    assert!(cases.len() >= 242, "{} cases", cases.len());
 }

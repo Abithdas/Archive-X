@@ -31294,6 +31294,3762 @@
    "body": null,
    "calls": [
     [
+     "active_jobs",
+     null
+    ],
+    [
+     "channel_ratings"
+    ],
+    [
+     "get_job_transfer_telemetry",
+     [
+      "k1",
+      "t1",
+      "k2",
+      "c4",
+      "m6",
+      "x8"
+     ]
+    ],
+    [
+     "transfer_lane_metrics",
+     "k1",
+     {}
+    ],
+    [
+     "transfer_lane_metrics",
+     "t1",
+     {
+      "rate": 4
+     }
+    ],
+    [
+     "transfer_lane_metrics",
+     "k2",
+     {}
+    ],
+    [
+     "transfer_lane_metrics",
+     "c4",
+     {
+      "rate": 1
+     }
+    ],
+    [
+     "transfer_lane_metrics",
+     "m6",
+     {}
+    ],
+    [
+     "transfer_lane_metrics",
+     "x8",
+     {}
+    ],
+    [
+     "local_scanner.lane_rows"
+    ],
+    [
+     "channel_ratings"
+    ],
+    [
+     "resources.snapshot"
+    ],
+    [
+     "governor.snapshot"
+    ]
+   ],
+   "method": "GET",
+   "name": "the lanes in NSFW",
+   "path": "/api/telegram-transfer/lanes",
+   "response": {
+    "governor": {
+     "lanes": {
+      "rpc": 1
+     }
+    },
+    "jobs": [
+     {
+      "completed": 0,
+      "current_item": "",
+      "destination_channel": "",
+      "id": "k1",
+      "metrics": {
+       "rate": 0
+      },
+      "operation": "Queued",
+      "progress": 1.0,
+      "source": "",
+      "source_channel": "",
+      "stage": null,
+      "status": "RUNNING",
+      "total": 0,
+      "type": "CONTENT_AUTOMATION",
+      "workflow": ""
+     },
+     {
+      "completed": 5,
+      "current_item": "clip.mp4",
+      "destination_channel": "-1002",
+      "id": "t1",
+      "metrics": {
+       "rate": 4
+      },
+      "operation": "Moving",
+      "progress": 50.0,
+      "source": "telegram",
+      "source_channel": "Adult clips",
+      "stage": null,
+      "status": "RUNNING",
+      "total": 10,
+      "type": "TELEGRAM_TRANSFER",
+      "workflow": "PROCESS"
+     },
+     {
+      "completed": 0,
+      "current_item": "",
+      "destination_channel": "",
+      "id": "k2",
+      "metrics": {
+       "rate": 0
+      },
+      "operation": "Queued",
+      "progress": 0.0,
+      "source": "",
+      "source_channel": "",
+      "stage": null,
+      "status": "QUEUED",
+      "total": 0,
+      "type": "TELEGRAM_TRANSFER",
+      "workflow": ""
+     },
+     {
+      "completed": 0,
+      "current_item": "",
+      "destination_channel": "",
+      "id": "c4",
+      "metrics": {
+       "rate": 1
+      },
+      "operation": "Checking",
+      "progress": 33.2,
+      "source": "",
+      "source_channel": "",
+      "stage": null,
+      "status": "RUNNING",
+      "total": 0,
+      "type": "CONTENT_AUTOMATION",
+      "workflow": ""
+     },
+     {
+      "completed": 0,
+      "current_item": "",
+      "destination_channel": "",
+      "id": "m6",
+      "metrics": {
+       "rate": 0
+      },
+      "operation": "Queued",
+      "progress": 100.0,
+      "source": "",
+      "source_channel": "-1009000000002",
+      "stage": null,
+      "status": "RUNNING",
+      "total": 0,
+      "type": "METADATA_ASSETS",
+      "workflow": ""
+     },
+     {
+      "completed": 3,
+      "current_item": "",
+      "destination_channel": "",
+      "id": "x8",
+      "metrics": {
+       "rate": 0
+      },
+      "operation": "Queued",
+      "progress": 0.0,
+      "source": "",
+      "source_channel": "Odd",
+      "stage": null,
+      "status": "PAUSED",
+      "total": 1,
+      "type": "MEDIA_MANAGER",
+      "workflow": ""
+     },
+     {
+      "id": "local:7",
+      "progress": 10.0,
+      "status": "RUNNING",
+      "type": "LOCAL_SCAN"
+     },
+     {
+      "id": "local:x",
+      "status": "RUNNING",
+      "type": "LOCAL_SCAN"
+     },
+     {
+      "id": "scan-other",
+      "status": "QUEUED",
+      "type": "LOCAL_SCAN"
+     },
+     {
+      "id": "local:8",
+      "status": "running",
+      "type": "LOCAL_SCAN"
+     },
+     {
+      "id": "local:+5",
+      "status": "RUNNING",
+      "type": "LOCAL_SCAN"
+     }
+    ],
+    "ok": true,
+    "other_mode_jobs": {
+     "count": 4,
+     "running": 3
+    },
+    "resources": {
+     "background_active": 1,
+     "background_capacity": 3
+    }
+   },
+   "sent": "{}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "-1009000000001",
+      "-1009000000002",
+      "-1009000000003"
+     ],
+     "performers": [],
+     "ratings": {
+      "-1001": "nsfw",
+      "-1002": "NSFW",
+      "-1009000000001": "sfw",
+      "-1009000000002": null,
+      "-1009000000003": "mixed"
+     },
+     "studios": [],
+     "titles": {
+      "-1001": "Adult clips",
+      "-1009000000001": "Films",
+      "-1009000000002": "",
+      "-1009000000003": "Odd"
+     }
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "b7": {
+      "completed": 0,
+      "created_at": "2026-01-07",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": null,
+      "id": "b7",
+      "job_type": "BACKUP_CREATE",
+      "progress": 0.0,
+      "source_channel": "-1009000000001",
+      "status": "RUNNING",
+      "total": 0
+     },
+     "c4": {
+      "completed": 0,
+      "created_at": "2026-01-04",
+      "current_item": null,
+      "current_operation": "Checking",
+      "destination_channel": "",
+      "detail": null,
+      "id": "c4",
+      "job_type": "CONTENT_AUTOMATION",
+      "progress": 33.25,
+      "source_channel": "",
+      "status": "RUNNING",
+      "total": 0
+     },
+     "f9": {
+      "completed": 1,
+      "created_at": "2026-01-09",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "-1009000000001",
+      "detail": "{\"progress\": {\"stages_total\": \"x\", \"stages_done\": 2}, \"source\": 5}",
+      "id": "f9",
+      "job_type": "METADATA_CHANNEL_PIPELINE",
+      "progress": 0.05,
+      "source_channel": "",
+      "status": "RECOVERING",
+      "total": 4
+     },
+     "k1": {
+      "completed": 0,
+      "created_at": "2026-01-01",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": "{\"channel\": {\"telegram_id\": \"-1009000000002\"}}",
+      "id": "k1",
+      "job_type": "CONTENT_AUTOMATION",
+      "progress": true,
+      "source_channel": "",
+      "status": "RUNNING",
+      "total": 0
+     },
+     "k2": {
+      "completed": 0,
+      "created_at": "2026-01-02",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": "{\"target_channel\": {\"channel_id\": \"-1009000000002\"}, \"progress\": {\"stages_total\": 2, \"stages_done\": 1, \"stage_progress\": 50}}",
+      "id": "k2",
+      "job_type": "TELEGRAM_TRANSFER",
+      "progress": 0.0,
+      "source_channel": "",
+      "status": "QUEUED",
+      "total": 0
+     },
+     "k3": {
+      "completed": 0,
+      "created_at": "2026-01-03",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "-1009000000001",
+      "detail": "{\"progress\": {\"stages_total\": \"4.0\", \"stages_done\": \"1e0\", \"stage_progress\": \"12.5\"}}",
+      "id": "k3",
+      "job_type": "METADATA_CHANNEL_PIPELINE",
+      "progress": 0.0,
+      "source_channel": "",
+      "status": "RUNNING",
+      "total": 0
+     },
+     "m6": {
+      "completed": "2",
+      "created_at": "2026-01-06",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": "[1, 2]",
+      "id": "m6",
+      "job_type": "METADATA_ASSETS",
+      "progress": "150",
+      "source_channel": "-1009000000002",
+      "status": "RUNNING",
+      "total": "abc"
+     },
+     "p5": {
+      "completed": 7,
+      "created_at": "2026-01-05",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": "{\"progress\": {\"stages_total\": 3, \"stages_done\": \"1\", \"stage_progress\": 41.66}}",
+      "id": "p5",
+      "job_type": "METADATA_CHANNEL_PIPELINE",
+      "progress": 0.0,
+      "source_channel": "-1009000000001",
+      "status": "RUNNING",
+      "total": 9
+     },
+     "t1": {
+      "completed": 5,
+      "created_at": "2026-01-01",
+      "current_item": "clip.mp4",
+      "current_operation": null,
+      "destination_channel": "-1002",
+      "detail": "{\"source\": \"telegram\", \"workflow\": \"PROCESS\", \"stage\": \"Moving\"}",
+      "id": "t1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "progress": null,
+      "source_channel": "-1001",
+      "status": "RUNNING",
+      "total": 10
+     },
+     "u3": {
+      "completed": 0,
+      "created_at": "2026-01-03",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "-1009000000001",
+      "detail": "{\"source\": \"local\", \"current_item\": \"a.mp4\"}",
+      "id": "u3",
+      "job_type": "UPLOAD_LOCAL",
+      "progress": 0.0,
+      "source_channel": "",
+      "status": "QUEUED",
+      "total": 0
+     },
+     "x8": {
+      "completed": 3.9,
+      "created_at": "2026-01-08",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": "not json",
+      "id": "x8",
+      "job_type": "MEDIA_MANAGER",
+      "progress": -4,
+      "source_channel": "-1009000000003",
+      "status": "PAUSED",
+      "total": true
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "local_rows": [
+     {
+      "id": "local:7",
+      "progress": 10.0,
+      "status": "RUNNING",
+      "type": "LOCAL_SCAN"
+     },
+     {
+      "id": "local:x",
+      "status": "RUNNING",
+      "type": "LOCAL_SCAN"
+     },
+     {
+      "id": "scan-other",
+      "status": "QUEUED",
+      "type": "LOCAL_SCAN"
+     },
+     {
+      "id": "local:8",
+      "status": "running",
+      "type": "LOCAL_SCAN"
+     },
+     {
+      "id": "local:+5",
+      "status": "RUNNING",
+      "type": "LOCAL_SCAN"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    },
+    "telemetry": {
+     "c4": {
+      "rate": 1
+     },
+     "t1": {
+      "rate": 4
+     }
+    }
+   }
+  },
+  {
+   "body": null,
+   "calls": [
+    [
+     "active_jobs",
+     null
+    ],
+    [
+     "channel_ratings"
+    ],
+    [
+     "get_job_transfer_telemetry",
+     [
+      "t1",
+      "k3",
+      "u3",
+      "c4",
+      "p5",
+      "f9"
+     ]
+    ],
+    [
+     "transfer_lane_metrics",
+     "t1",
+     {
+      "rate": 4
+     }
+    ],
+    [
+     "transfer_lane_metrics",
+     "k3",
+     {}
+    ],
+    [
+     "transfer_lane_metrics",
+     "u3",
+     {}
+    ],
+    [
+     "transfer_lane_metrics",
+     "c4",
+     {
+      "rate": 1
+     }
+    ],
+    [
+     "transfer_lane_metrics",
+     "p5",
+     {}
+    ],
+    [
+     "transfer_lane_metrics",
+     "f9",
+     {}
+    ],
+    [
+     "local_scanner.lane_rows"
+    ],
+    [
+     "channel_ratings"
+    ],
+    [
+     "resources.snapshot"
+    ],
+    [
+     "governor.snapshot"
+    ]
+   ],
+   "method": "GET",
+   "name": "the lanes in SFW",
+   "path": "/api/telegram-transfer/lanes",
+   "response": {
+    "governor": {
+     "lanes": {
+      "rpc": 1
+     }
+    },
+    "jobs": [
+     {
+      "completed": 5,
+      "current_item": "clip.mp4",
+      "destination_channel": "-1002",
+      "id": "t1",
+      "metrics": {
+       "rate": 4
+      },
+      "operation": "Moving",
+      "progress": 50.0,
+      "source": "telegram",
+      "source_channel": "Adult clips",
+      "stage": null,
+      "status": "RUNNING",
+      "total": 10,
+      "type": "TELEGRAM_TRANSFER",
+      "workflow": "PROCESS"
+     },
+     {
+      "completed": 1,
+      "current_item": "",
+      "destination_channel": "Films",
+      "id": "k3",
+      "metrics": {
+       "rate": 0
+      },
+      "operation": "Queued",
+      "progress": 12.5,
+      "source": "",
+      "source_channel": "",
+      "stage": {
+       "completed": 0,
+       "total": 0
+      },
+      "status": "RUNNING",
+      "total": 4,
+      "type": "METADATA_CHANNEL_PIPELINE",
+      "workflow": ""
+     },
+     {
+      "completed": 0,
+      "current_item": "a.mp4",
+      "destination_channel": "Films",
+      "id": "u3",
+      "metrics": {
+       "rate": 0
+      },
+      "operation": "Queued",
+      "progress": 0.0,
+      "source": "local",
+      "source_channel": "",
+      "stage": null,
+      "status": "QUEUED",
+      "total": 0,
+      "type": "UPLOAD_LOCAL",
+      "workflow": ""
+     },
+     {
+      "completed": 0,
+      "current_item": "",
+      "destination_channel": "",
+      "id": "c4",
+      "metrics": {
+       "rate": 1
+      },
+      "operation": "Checking",
+      "progress": 33.2,
+      "source": "",
+      "source_channel": "",
+      "stage": null,
+      "status": "RUNNING",
+      "total": 0,
+      "type": "CONTENT_AUTOMATION",
+      "workflow": ""
+     },
+     {
+      "completed": 1,
+      "current_item": "",
+      "destination_channel": "",
+      "id": "p5",
+      "metrics": {
+       "rate": 0
+      },
+      "operation": "Queued",
+      "progress": 41.7,
+      "source": "",
+      "source_channel": "Films",
+      "stage": {
+       "completed": 7,
+       "total": 9
+      },
+      "status": "RUNNING",
+      "total": 3,
+      "type": "METADATA_CHANNEL_PIPELINE",
+      "workflow": ""
+     },
+     {
+      "completed": 1,
+      "current_item": "",
+      "destination_channel": "Films",
+      "id": "f9",
+      "metrics": {
+       "rate": 0
+      },
+      "operation": "Queued",
+      "progress": 0.1,
+      "source": "5",
+      "source_channel": "",
+      "stage": null,
+      "status": "RECOVERING",
+      "total": 4,
+      "type": "METADATA_CHANNEL_PIPELINE",
+      "workflow": ""
+     },
+     {
+      "id": "local:x",
+      "status": "RUNNING",
+      "type": "LOCAL_SCAN"
+     },
+     {
+      "id": "scan-other",
+      "status": "QUEUED",
+      "type": "LOCAL_SCAN"
+     },
+     {
+      "id": "local:+5",
+      "status": "RUNNING",
+      "type": "LOCAL_SCAN"
+     }
+    ],
+    "ok": true,
+    "other_mode_jobs": {
+     "count": 6,
+     "running": 4
+    },
+    "resources": {
+     "background_active": 1,
+     "background_capacity": 3
+    }
+   },
+   "sent": "{}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "-1009000000001",
+      "-1009000000002",
+      "-1009000000003"
+     ],
+     "performers": [],
+     "ratings": {
+      "-1001": "nsfw",
+      "-1002": "NSFW",
+      "-1009000000001": "sfw",
+      "-1009000000002": null,
+      "-1009000000003": "mixed"
+     },
+     "studios": [],
+     "titles": {
+      "-1001": "Adult clips",
+      "-1009000000001": "Films",
+      "-1009000000002": "",
+      "-1009000000003": "Odd"
+     }
+    },
+    "content_mode": "sfw",
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "b7": {
+      "completed": 0,
+      "created_at": "2026-01-07",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": null,
+      "id": "b7",
+      "job_type": "BACKUP_CREATE",
+      "progress": 0.0,
+      "source_channel": "-1009000000001",
+      "status": "RUNNING",
+      "total": 0
+     },
+     "c4": {
+      "completed": 0,
+      "created_at": "2026-01-04",
+      "current_item": null,
+      "current_operation": "Checking",
+      "destination_channel": "",
+      "detail": null,
+      "id": "c4",
+      "job_type": "CONTENT_AUTOMATION",
+      "progress": 33.25,
+      "source_channel": "",
+      "status": "RUNNING",
+      "total": 0
+     },
+     "f9": {
+      "completed": 1,
+      "created_at": "2026-01-09",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "-1009000000001",
+      "detail": "{\"progress\": {\"stages_total\": \"x\", \"stages_done\": 2}, \"source\": 5}",
+      "id": "f9",
+      "job_type": "METADATA_CHANNEL_PIPELINE",
+      "progress": 0.05,
+      "source_channel": "",
+      "status": "RECOVERING",
+      "total": 4
+     },
+     "k1": {
+      "completed": 0,
+      "created_at": "2026-01-01",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": "{\"channel\": {\"telegram_id\": \"-1009000000002\"}}",
+      "id": "k1",
+      "job_type": "CONTENT_AUTOMATION",
+      "progress": true,
+      "source_channel": "",
+      "status": "RUNNING",
+      "total": 0
+     },
+     "k2": {
+      "completed": 0,
+      "created_at": "2026-01-02",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": "{\"target_channel\": {\"channel_id\": \"-1009000000002\"}, \"progress\": {\"stages_total\": 2, \"stages_done\": 1, \"stage_progress\": 50}}",
+      "id": "k2",
+      "job_type": "TELEGRAM_TRANSFER",
+      "progress": 0.0,
+      "source_channel": "",
+      "status": "QUEUED",
+      "total": 0
+     },
+     "k3": {
+      "completed": 0,
+      "created_at": "2026-01-03",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "-1009000000001",
+      "detail": "{\"progress\": {\"stages_total\": \"4.0\", \"stages_done\": \"1e0\", \"stage_progress\": \"12.5\"}}",
+      "id": "k3",
+      "job_type": "METADATA_CHANNEL_PIPELINE",
+      "progress": 0.0,
+      "source_channel": "",
+      "status": "RUNNING",
+      "total": 0
+     },
+     "m6": {
+      "completed": "2",
+      "created_at": "2026-01-06",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": "[1, 2]",
+      "id": "m6",
+      "job_type": "METADATA_ASSETS",
+      "progress": "150",
+      "source_channel": "-1009000000002",
+      "status": "RUNNING",
+      "total": "abc"
+     },
+     "p5": {
+      "completed": 7,
+      "created_at": "2026-01-05",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": "{\"progress\": {\"stages_total\": 3, \"stages_done\": \"1\", \"stage_progress\": 41.66}}",
+      "id": "p5",
+      "job_type": "METADATA_CHANNEL_PIPELINE",
+      "progress": 0.0,
+      "source_channel": "-1009000000001",
+      "status": "RUNNING",
+      "total": 9
+     },
+     "t1": {
+      "completed": 5,
+      "created_at": "2026-01-01",
+      "current_item": "clip.mp4",
+      "current_operation": null,
+      "destination_channel": "-1002",
+      "detail": "{\"source\": \"telegram\", \"workflow\": \"PROCESS\", \"stage\": \"Moving\"}",
+      "id": "t1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "progress": null,
+      "source_channel": "-1001",
+      "status": "RUNNING",
+      "total": 10
+     },
+     "u3": {
+      "completed": 0,
+      "created_at": "2026-01-03",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "-1009000000001",
+      "detail": "{\"source\": \"local\", \"current_item\": \"a.mp4\"}",
+      "id": "u3",
+      "job_type": "UPLOAD_LOCAL",
+      "progress": 0.0,
+      "source_channel": "",
+      "status": "QUEUED",
+      "total": 0
+     },
+     "x8": {
+      "completed": 3.9,
+      "created_at": "2026-01-08",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": "not json",
+      "id": "x8",
+      "job_type": "MEDIA_MANAGER",
+      "progress": -4,
+      "source_channel": "-1009000000003",
+      "status": "PAUSED",
+      "total": true
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "local_rows": [
+     {
+      "id": "local:7",
+      "progress": 10.0,
+      "status": "RUNNING",
+      "type": "LOCAL_SCAN"
+     },
+     {
+      "id": "local:x",
+      "status": "RUNNING",
+      "type": "LOCAL_SCAN"
+     },
+     {
+      "id": "scan-other",
+      "status": "QUEUED",
+      "type": "LOCAL_SCAN"
+     },
+     {
+      "id": "local:8",
+      "status": "running",
+      "type": "LOCAL_SCAN"
+     },
+     {
+      "id": "local:+5",
+      "status": "RUNNING",
+      "type": "LOCAL_SCAN"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ],
+    "resources": {
+     "snapshot": {
+      "background_active": 1,
+      "background_capacity": 3
+     },
+     "status": {
+      "manual_limits": {
+       "upload": 2
+      },
+      "mode": "automatic",
+      "mode_label": "Automatic",
+      "playback_gate": true
+     }
+    },
+    "telemetry": {
+     "c4": {
+      "rate": 1
+     },
+     "t1": {
+      "rate": 4
+     }
+    }
+   }
+  },
+  {
+   "body": null,
+   "calls": [
+    [
+     "active_jobs",
+     null
+    ],
+    [
+     "channel_ratings"
+    ],
+    [
+     "get_job_transfer_telemetry",
+     [
+      "t1",
+      "k3",
+      "u3",
+      "c4",
+      "p5",
+      "f9"
+     ]
+    ],
+    [
+     "transfer_lane_metrics",
+     "t1",
+     {}
+    ],
+    [
+     "transfer_lane_metrics",
+     "k3",
+     {}
+    ],
+    [
+     "transfer_lane_metrics",
+     "u3",
+     {}
+    ],
+    [
+     "transfer_lane_metrics",
+     "c4",
+     {}
+    ],
+    [
+     "transfer_lane_metrics",
+     "p5",
+     {}
+    ],
+    [
+     "transfer_lane_metrics",
+     "f9",
+     {}
+    ],
+    [
+     "local_scanner.lane_rows"
+    ],
+    [
+     "governor.snapshot"
+    ]
+   ],
+   "method": "GET",
+   "name": "the lanes when the folder scanner fails",
+   "path": "/api/telegram-transfer/lanes",
+   "response": {
+    "governor": {
+     "lanes": {
+      "rpc": 1
+     }
+    },
+    "jobs": [
+     {
+      "completed": 5,
+      "current_item": "clip.mp4",
+      "destination_channel": "-1002",
+      "id": "t1",
+      "metrics": {
+       "rate": 0
+      },
+      "operation": "Moving",
+      "progress": 50.0,
+      "source": "telegram",
+      "source_channel": "Adult clips",
+      "stage": null,
+      "status": "RUNNING",
+      "total": 10,
+      "type": "TELEGRAM_TRANSFER",
+      "workflow": "PROCESS"
+     },
+     {
+      "completed": 1,
+      "current_item": "",
+      "destination_channel": "Films",
+      "id": "k3",
+      "metrics": {
+       "rate": 0
+      },
+      "operation": "Queued",
+      "progress": 12.5,
+      "source": "",
+      "source_channel": "",
+      "stage": {
+       "completed": 0,
+       "total": 0
+      },
+      "status": "RUNNING",
+      "total": 4,
+      "type": "METADATA_CHANNEL_PIPELINE",
+      "workflow": ""
+     },
+     {
+      "completed": 0,
+      "current_item": "a.mp4",
+      "destination_channel": "Films",
+      "id": "u3",
+      "metrics": {
+       "rate": 0
+      },
+      "operation": "Queued",
+      "progress": 0.0,
+      "source": "local",
+      "source_channel": "",
+      "stage": null,
+      "status": "QUEUED",
+      "total": 0,
+      "type": "UPLOAD_LOCAL",
+      "workflow": ""
+     },
+     {
+      "completed": 0,
+      "current_item": "",
+      "destination_channel": "",
+      "id": "c4",
+      "metrics": {
+       "rate": 0
+      },
+      "operation": "Checking",
+      "progress": 33.2,
+      "source": "",
+      "source_channel": "",
+      "stage": null,
+      "status": "RUNNING",
+      "total": 0,
+      "type": "CONTENT_AUTOMATION",
+      "workflow": ""
+     },
+     {
+      "completed": 1,
+      "current_item": "",
+      "destination_channel": "",
+      "id": "p5",
+      "metrics": {
+       "rate": 0
+      },
+      "operation": "Queued",
+      "progress": 41.7,
+      "source": "",
+      "source_channel": "Films",
+      "stage": {
+       "completed": 7,
+       "total": 9
+      },
+      "status": "RUNNING",
+      "total": 3,
+      "type": "METADATA_CHANNEL_PIPELINE",
+      "workflow": ""
+     },
+     {
+      "completed": 1,
+      "current_item": "",
+      "destination_channel": "Films",
+      "id": "f9",
+      "metrics": {
+       "rate": 0
+      },
+      "operation": "Queued",
+      "progress": 0.1,
+      "source": "5",
+      "source_channel": "",
+      "stage": null,
+      "status": "RECOVERING",
+      "total": 4,
+      "type": "METADATA_CHANNEL_PIPELINE",
+      "workflow": ""
+     }
+    ],
+    "ok": true,
+    "other_mode_jobs": {
+     "count": 4,
+     "running": 2
+    },
+    "resources": {}
+   },
+   "sent": "{}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "-1009000000001",
+      "-1009000000002",
+      "-1009000000003"
+     ],
+     "performers": [],
+     "ratings": {
+      "-1001": "nsfw",
+      "-1002": "NSFW",
+      "-1009000000001": "sfw",
+      "-1009000000002": null,
+      "-1009000000003": "mixed"
+     },
+     "studios": [],
+     "titles": {
+      "-1001": "Adult clips",
+      "-1009000000001": "Films",
+      "-1009000000002": "",
+      "-1009000000003": "Odd"
+     }
+    },
+    "content_mode": "sfw",
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "b7": {
+      "completed": 0,
+      "created_at": "2026-01-07",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": null,
+      "id": "b7",
+      "job_type": "BACKUP_CREATE",
+      "progress": 0.0,
+      "source_channel": "-1009000000001",
+      "status": "RUNNING",
+      "total": 0
+     },
+     "c4": {
+      "completed": 0,
+      "created_at": "2026-01-04",
+      "current_item": null,
+      "current_operation": "Checking",
+      "destination_channel": "",
+      "detail": null,
+      "id": "c4",
+      "job_type": "CONTENT_AUTOMATION",
+      "progress": 33.25,
+      "source_channel": "",
+      "status": "RUNNING",
+      "total": 0
+     },
+     "f9": {
+      "completed": 1,
+      "created_at": "2026-01-09",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "-1009000000001",
+      "detail": "{\"progress\": {\"stages_total\": \"x\", \"stages_done\": 2}, \"source\": 5}",
+      "id": "f9",
+      "job_type": "METADATA_CHANNEL_PIPELINE",
+      "progress": 0.05,
+      "source_channel": "",
+      "status": "RECOVERING",
+      "total": 4
+     },
+     "k1": {
+      "completed": 0,
+      "created_at": "2026-01-01",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": "{\"channel\": {\"telegram_id\": \"-1009000000002\"}}",
+      "id": "k1",
+      "job_type": "CONTENT_AUTOMATION",
+      "progress": true,
+      "source_channel": "",
+      "status": "RUNNING",
+      "total": 0
+     },
+     "k2": {
+      "completed": 0,
+      "created_at": "2026-01-02",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": "{\"target_channel\": {\"channel_id\": \"-1009000000002\"}, \"progress\": {\"stages_total\": 2, \"stages_done\": 1, \"stage_progress\": 50}}",
+      "id": "k2",
+      "job_type": "TELEGRAM_TRANSFER",
+      "progress": 0.0,
+      "source_channel": "",
+      "status": "QUEUED",
+      "total": 0
+     },
+     "k3": {
+      "completed": 0,
+      "created_at": "2026-01-03",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "-1009000000001",
+      "detail": "{\"progress\": {\"stages_total\": \"4.0\", \"stages_done\": \"1e0\", \"stage_progress\": \"12.5\"}}",
+      "id": "k3",
+      "job_type": "METADATA_CHANNEL_PIPELINE",
+      "progress": 0.0,
+      "source_channel": "",
+      "status": "RUNNING",
+      "total": 0
+     },
+     "m6": {
+      "completed": "2",
+      "created_at": "2026-01-06",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": "[1, 2]",
+      "id": "m6",
+      "job_type": "METADATA_ASSETS",
+      "progress": "150",
+      "source_channel": "-1009000000002",
+      "status": "RUNNING",
+      "total": "abc"
+     },
+     "p5": {
+      "completed": 7,
+      "created_at": "2026-01-05",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": "{\"progress\": {\"stages_total\": 3, \"stages_done\": \"1\", \"stage_progress\": 41.66}}",
+      "id": "p5",
+      "job_type": "METADATA_CHANNEL_PIPELINE",
+      "progress": 0.0,
+      "source_channel": "-1009000000001",
+      "status": "RUNNING",
+      "total": 9
+     },
+     "t1": {
+      "completed": 5,
+      "created_at": "2026-01-01",
+      "current_item": "clip.mp4",
+      "current_operation": null,
+      "destination_channel": "-1002",
+      "detail": "{\"source\": \"telegram\", \"workflow\": \"PROCESS\", \"stage\": \"Moving\"}",
+      "id": "t1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "progress": null,
+      "source_channel": "-1001",
+      "status": "RUNNING",
+      "total": 10
+     },
+     "u3": {
+      "completed": 0,
+      "created_at": "2026-01-03",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "-1009000000001",
+      "detail": "{\"source\": \"local\", \"current_item\": \"a.mp4\"}",
+      "id": "u3",
+      "job_type": "UPLOAD_LOCAL",
+      "progress": 0.0,
+      "source_channel": "",
+      "status": "QUEUED",
+      "total": 0
+     },
+     "x8": {
+      "completed": 3.9,
+      "created_at": "2026-01-08",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": "not json",
+      "id": "x8",
+      "job_type": "MEDIA_MANAGER",
+      "progress": -4,
+      "source_channel": "-1009000000003",
+      "status": "PAUSED",
+      "total": true
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "local_broken": true,
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": null,
+   "calls": [
+    [
+     "active_jobs",
+     null
+    ],
+    [
+     "channel_ratings"
+    ],
+    [
+     "get_job_transfer_telemetry",
+     [
+      "k1",
+      "t1",
+      "k2",
+      "c4",
+      "m6",
+      "x8"
+     ]
+    ],
+    [
+     "transfer_lane_metrics",
+     "k1",
+     {}
+    ],
+    [
+     "transfer_lane_metrics",
+     "t1",
+     {}
+    ],
+    [
+     "transfer_lane_metrics",
+     "k2",
+     {}
+    ],
+    [
+     "transfer_lane_metrics",
+     "c4",
+     {}
+    ],
+    [
+     "transfer_lane_metrics",
+     "m6",
+     {}
+    ],
+    [
+     "transfer_lane_metrics",
+     "x8",
+     {}
+    ],
+    [
+     "local_scanner.lane_rows"
+    ],
+    [
+     "governor.snapshot"
+    ]
+   ],
+   "method": "GET",
+   "name": "the lanes when the governor fails",
+   "path": "/api/telegram-transfer/lanes",
+   "response": {
+    "governor": {},
+    "jobs": [
+     {
+      "completed": 0,
+      "current_item": "",
+      "destination_channel": "",
+      "id": "k1",
+      "metrics": {
+       "rate": 0
+      },
+      "operation": "Queued",
+      "progress": 1.0,
+      "source": "",
+      "source_channel": "",
+      "stage": null,
+      "status": "RUNNING",
+      "total": 0,
+      "type": "CONTENT_AUTOMATION",
+      "workflow": ""
+     },
+     {
+      "completed": 5,
+      "current_item": "clip.mp4",
+      "destination_channel": "-1002",
+      "id": "t1",
+      "metrics": {
+       "rate": 0
+      },
+      "operation": "Moving",
+      "progress": 50.0,
+      "source": "telegram",
+      "source_channel": "Adult clips",
+      "stage": null,
+      "status": "RUNNING",
+      "total": 10,
+      "type": "TELEGRAM_TRANSFER",
+      "workflow": "PROCESS"
+     },
+     {
+      "completed": 0,
+      "current_item": "",
+      "destination_channel": "",
+      "id": "k2",
+      "metrics": {
+       "rate": 0
+      },
+      "operation": "Queued",
+      "progress": 0.0,
+      "source": "",
+      "source_channel": "",
+      "stage": null,
+      "status": "QUEUED",
+      "total": 0,
+      "type": "TELEGRAM_TRANSFER",
+      "workflow": ""
+     },
+     {
+      "completed": 0,
+      "current_item": "",
+      "destination_channel": "",
+      "id": "c4",
+      "metrics": {
+       "rate": 0
+      },
+      "operation": "Checking",
+      "progress": 33.2,
+      "source": "",
+      "source_channel": "",
+      "stage": null,
+      "status": "RUNNING",
+      "total": 0,
+      "type": "CONTENT_AUTOMATION",
+      "workflow": ""
+     },
+     {
+      "completed": 0,
+      "current_item": "",
+      "destination_channel": "",
+      "id": "m6",
+      "metrics": {
+       "rate": 0
+      },
+      "operation": "Queued",
+      "progress": 100.0,
+      "source": "",
+      "source_channel": "-1009000000002",
+      "stage": null,
+      "status": "RUNNING",
+      "total": 0,
+      "type": "METADATA_ASSETS",
+      "workflow": ""
+     },
+     {
+      "completed": 3,
+      "current_item": "",
+      "destination_channel": "",
+      "id": "x8",
+      "metrics": {
+       "rate": 0
+      },
+      "operation": "Queued",
+      "progress": 0.0,
+      "source": "",
+      "source_channel": "Odd",
+      "stage": null,
+      "status": "PAUSED",
+      "total": 1,
+      "type": "MEDIA_MANAGER",
+      "workflow": ""
+     }
+    ],
+    "ok": true,
+    "other_mode_jobs": {
+     "count": 4,
+     "running": 3
+    },
+    "resources": {}
+   },
+   "sent": "{}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "-1009000000001",
+      "-1009000000002",
+      "-1009000000003"
+     ],
+     "performers": [],
+     "ratings": {
+      "-1001": "nsfw",
+      "-1002": "NSFW",
+      "-1009000000001": "sfw",
+      "-1009000000002": null,
+      "-1009000000003": "mixed"
+     },
+     "studios": [],
+     "titles": {
+      "-1001": "Adult clips",
+      "-1009000000001": "Films",
+      "-1009000000002": "",
+      "-1009000000003": "Odd"
+     }
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "governor_broken": true,
+    "jobs": {
+     "b7": {
+      "completed": 0,
+      "created_at": "2026-01-07",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": null,
+      "id": "b7",
+      "job_type": "BACKUP_CREATE",
+      "progress": 0.0,
+      "source_channel": "-1009000000001",
+      "status": "RUNNING",
+      "total": 0
+     },
+     "c4": {
+      "completed": 0,
+      "created_at": "2026-01-04",
+      "current_item": null,
+      "current_operation": "Checking",
+      "destination_channel": "",
+      "detail": null,
+      "id": "c4",
+      "job_type": "CONTENT_AUTOMATION",
+      "progress": 33.25,
+      "source_channel": "",
+      "status": "RUNNING",
+      "total": 0
+     },
+     "f9": {
+      "completed": 1,
+      "created_at": "2026-01-09",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "-1009000000001",
+      "detail": "{\"progress\": {\"stages_total\": \"x\", \"stages_done\": 2}, \"source\": 5}",
+      "id": "f9",
+      "job_type": "METADATA_CHANNEL_PIPELINE",
+      "progress": 0.05,
+      "source_channel": "",
+      "status": "RECOVERING",
+      "total": 4
+     },
+     "k1": {
+      "completed": 0,
+      "created_at": "2026-01-01",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": "{\"channel\": {\"telegram_id\": \"-1009000000002\"}}",
+      "id": "k1",
+      "job_type": "CONTENT_AUTOMATION",
+      "progress": true,
+      "source_channel": "",
+      "status": "RUNNING",
+      "total": 0
+     },
+     "k2": {
+      "completed": 0,
+      "created_at": "2026-01-02",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": "{\"target_channel\": {\"channel_id\": \"-1009000000002\"}, \"progress\": {\"stages_total\": 2, \"stages_done\": 1, \"stage_progress\": 50}}",
+      "id": "k2",
+      "job_type": "TELEGRAM_TRANSFER",
+      "progress": 0.0,
+      "source_channel": "",
+      "status": "QUEUED",
+      "total": 0
+     },
+     "k3": {
+      "completed": 0,
+      "created_at": "2026-01-03",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "-1009000000001",
+      "detail": "{\"progress\": {\"stages_total\": \"4.0\", \"stages_done\": \"1e0\", \"stage_progress\": \"12.5\"}}",
+      "id": "k3",
+      "job_type": "METADATA_CHANNEL_PIPELINE",
+      "progress": 0.0,
+      "source_channel": "",
+      "status": "RUNNING",
+      "total": 0
+     },
+     "m6": {
+      "completed": "2",
+      "created_at": "2026-01-06",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": "[1, 2]",
+      "id": "m6",
+      "job_type": "METADATA_ASSETS",
+      "progress": "150",
+      "source_channel": "-1009000000002",
+      "status": "RUNNING",
+      "total": "abc"
+     },
+     "p5": {
+      "completed": 7,
+      "created_at": "2026-01-05",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": "{\"progress\": {\"stages_total\": 3, \"stages_done\": \"1\", \"stage_progress\": 41.66}}",
+      "id": "p5",
+      "job_type": "METADATA_CHANNEL_PIPELINE",
+      "progress": 0.0,
+      "source_channel": "-1009000000001",
+      "status": "RUNNING",
+      "total": 9
+     },
+     "t1": {
+      "completed": 5,
+      "created_at": "2026-01-01",
+      "current_item": "clip.mp4",
+      "current_operation": null,
+      "destination_channel": "-1002",
+      "detail": "{\"source\": \"telegram\", \"workflow\": \"PROCESS\", \"stage\": \"Moving\"}",
+      "id": "t1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "progress": null,
+      "source_channel": "-1001",
+      "status": "RUNNING",
+      "total": 10
+     },
+     "u3": {
+      "completed": 0,
+      "created_at": "2026-01-03",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "-1009000000001",
+      "detail": "{\"source\": \"local\", \"current_item\": \"a.mp4\"}",
+      "id": "u3",
+      "job_type": "UPLOAD_LOCAL",
+      "progress": 0.0,
+      "source_channel": "",
+      "status": "QUEUED",
+      "total": 0
+     },
+     "x8": {
+      "completed": 3.9,
+      "created_at": "2026-01-08",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": "not json",
+      "id": "x8",
+      "job_type": "MEDIA_MANAGER",
+      "progress": -4,
+      "source_channel": "-1009000000003",
+      "status": "PAUSED",
+      "total": true
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": null,
+   "calls": [
+    [
+     "active_jobs",
+     null
+    ],
+    [
+     "local_scanner.lane_rows"
+    ],
+    [
+     "channel_ratings"
+    ],
+    [
+     "governor.snapshot"
+    ]
+   ],
+   "method": "GET",
+   "name": "the lanes with nothing running",
+   "path": "/api/telegram-transfer/lanes",
+   "response": {
+    "governor": {
+     "lanes": {
+      "rpc": 1
+     }
+    },
+    "jobs": [
+     {
+      "id": "local:12",
+      "status": "RUNNING"
+     }
+    ],
+    "ok": true,
+    "other_mode_jobs": {
+     "count": 0,
+     "running": 0
+    },
+    "resources": {}
+   },
+   "sent": "{}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "b7": {
+      "completed": 0,
+      "created_at": "2026-01-07",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": null,
+      "id": "b7",
+      "job_type": "BACKUP_CREATE",
+      "progress": 0.0,
+      "source_channel": "-1009000000001",
+      "status": "RUNNING",
+      "total": 0
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "local_rows": [
+     {
+      "id": "local:12",
+      "status": "RUNNING"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": null,
+   "calls": [
+    [
+     "active_jobs",
+     null
+    ],
+    [
+     "get_job_transfer_telemetry",
+     [
+      "k9"
+     ]
+    ]
+   ],
+   "method": "GET",
+   "name": "the lanes with a stage progress that is not a number",
+   "path": "/api/telegram-transfer/lanes",
+   "response": "Internal Server Error",
+   "sent": "{}",
+   "status": 500,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "k9": {
+      "completed": 0,
+      "created_at": "2026-01-09",
+      "current_item": null,
+      "current_operation": null,
+      "destination_channel": "",
+      "detail": "{\"progress\": {\"stages_total\": 2, \"stage_progress\": \"half\"}}",
+      "id": "k9",
+      "job_type": "METADATA_CHANNEL_PIPELINE",
+      "progress": 0.0,
+      "source_channel": "",
+      "status": "RUNNING",
+      "total": 0
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": null,
+   "calls": [
+    [
+     "active_jobs",
+     null
+    ],
+    [
+     "local_scanner.lane_rows"
+    ],
+    [
+     "channel_ratings"
+    ],
+    [
+     "governor.snapshot"
+    ]
+   ],
+   "method": "GET",
+   "name": "the lanes with only local folders in SFW",
+   "path": "/api/telegram-transfer/lanes",
+   "response": {
+    "governor": {
+     "lanes": {
+      "rpc": 1
+     }
+    },
+    "jobs": [
+     {
+      "id": "local:x",
+      "status": "RUNNING",
+      "type": "LOCAL_SCAN"
+     },
+     {
+      "id": "scan-other",
+      "status": "QUEUED",
+      "type": "LOCAL_SCAN"
+     },
+     {
+      "id": "local:+5",
+      "status": "RUNNING",
+      "type": "LOCAL_SCAN"
+     }
+    ],
+    "ok": true,
+    "other_mode_jobs": {
+     "count": 2,
+     "running": 2
+    },
+    "resources": {}
+   },
+   "sent": "{}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "content_mode": "sfw",
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {},
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "local_rows": [
+     {
+      "id": "local:7",
+      "progress": 10.0,
+      "status": "RUNNING",
+      "type": "LOCAL_SCAN"
+     },
+     {
+      "id": "local:x",
+      "status": "RUNNING",
+      "type": "LOCAL_SCAN"
+     },
+     {
+      "id": "scan-other",
+      "status": "QUEUED",
+      "type": "LOCAL_SCAN"
+     },
+     {
+      "id": "local:8",
+      "status": "running",
+      "type": "LOCAL_SCAN"
+     },
+     {
+      "id": "local:+5",
+      "status": "RUNNING",
+      "type": "LOCAL_SCAN"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "channel_ids": [
+     " -1001",
+     "-1002",
+     "",
+     null,
+     "-1001",
+     5
+    ],
+    "stages": [
+     "Metadata_Match",
+     "performers",
+     "performer_data",
+     " SNAPSHOTS ",
+     "bogus",
+     null
+    ]
+   },
+   "calls": [
+    [
+     "dependency_plan",
+     [
+      "-1001",
+      "-1002",
+      "5"
+     ],
+     [
+      "metadata",
+      "performers",
+      "snapshots"
+     ]
+    ]
+   ],
+   "method": "POST",
+   "name": "the metadata preflight",
+   "path": "/api/metadata-assets/preflight",
+   "response": {
+    "channels": [
+     "-1001",
+     "-1002",
+     "5"
+    ],
+    "missing": [],
+    "ok": true,
+    "stages": [
+     "metadata",
+     "performers",
+     "snapshots"
+    ]
+   },
+   "sent": "{\"channel_ids\": [\" -1001\", \"-1002\", \"\", null, \"-1001\", 5], \"stages\": [\"Metadata_Match\", \"performers\", \"performer_data\", \" SNAPSHOTS \", \"bogus\", null]}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "channel_id": "-1001",
+    "stages": [
+     "inventory",
+     "related_entities"
+    ]
+   },
+   "calls": [
+    [
+     "dependency_plan",
+     [
+      "-1001"
+     ],
+     [
+      "inventory",
+      "channel_data"
+     ]
+    ]
+   ],
+   "method": "POST",
+   "name": "the metadata preflight of one channel",
+   "path": "/api/metadata-assets/preflight",
+   "response": {
+    "channels": [
+     "-1001"
+    ],
+    "missing": [],
+    "ok": true,
+    "stages": [
+     "inventory",
+     "channel_data"
+    ]
+   },
+   "sent": "{\"channel_id\": \"-1001\", \"stages\": [\"inventory\", \"related_entities\"]}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "channel_id": " -1002 ",
+    "channel_ids": null,
+    "stages": [
+     "snapshots"
+    ]
+   },
+   "calls": [
+    [
+     "dependency_plan",
+     [
+      "-1002"
+     ],
+     [
+      "snapshots"
+     ]
+    ]
+   ],
+   "method": "POST",
+   "name": "the metadata preflight with a null list",
+   "path": "/api/metadata-assets/preflight",
+   "response": {
+    "channels": [
+     "-1002"
+    ],
+    "missing": [],
+    "ok": true,
+    "stages": [
+     "snapshots"
+    ]
+   },
+   "sent": "{\"channel_ids\": null, \"channel_id\": \" -1002 \", \"stages\": [\"snapshots\"]}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "channel_ids": [],
+    "stages": [
+     "inventory"
+    ]
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "the metadata preflight with no channel",
+   "path": "/api/metadata-assets/preflight",
+   "response": {
+    "detail": "Select at least one channel"
+   },
+   "sent": "{\"channel_ids\": [], \"stages\": [\"inventory\"]}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "channel_ids": [
+     "-1001"
+    ],
+    "stages": [
+     "bogus"
+    ]
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "the metadata preflight with no known stage",
+   "path": "/api/metadata-assets/preflight",
+   "response": {
+    "detail": "Select at least one processing stage"
+   },
+   "sent": "{\"channel_ids\": [\"-1001\"], \"stages\": [\"bogus\"]}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "channel_ids": [
+     "-1001"
+    ],
+    "stages": null
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "the metadata preflight with no stages",
+   "path": "/api/metadata-assets/preflight",
+   "response": {
+    "detail": "Select at least one processing stage"
+   },
+   "sent": "{\"channel_ids\": [\"-1001\"], \"stages\": null}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "channel_ids": "-1001",
+    "stages": [
+     "metadata"
+    ]
+   },
+   "calls": [
+    [
+     "dependency_plan",
+     [
+      "-",
+      "1",
+      "0"
+     ],
+     [
+      "metadata"
+     ]
+    ]
+   ],
+   "method": "POST",
+   "name": "the metadata preflight with channels as text",
+   "path": "/api/metadata-assets/preflight",
+   "response": {
+    "channels": [
+     "-",
+     "1",
+     "0"
+    ],
+    "missing": [],
+    "ok": true,
+    "stages": [
+     "metadata"
+    ]
+   },
+   "sent": "{\"channel_ids\": \"-1001\", \"stages\": [\"metadata\"]}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "channel_ids": [
+     "-1001"
+    ],
+    "stages": "metadata"
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "the metadata preflight with stages as text",
+   "path": "/api/metadata-assets/preflight",
+   "response": {
+    "detail": "Select at least one processing stage"
+   },
+   "sent": "{\"channel_ids\": [\"-1001\"], \"stages\": \"metadata\"}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "channel_ids": {
+     "-1001": 1
+    },
+    "stages": [
+     "metadata"
+    ]
+   },
+   "calls": [
+    [
+     "dependency_plan",
+     [
+      "-1001"
+     ],
+     [
+      "metadata"
+     ]
+    ]
+   ],
+   "method": "POST",
+   "name": "the metadata preflight with channels as an object",
+   "path": "/api/metadata-assets/preflight",
+   "response": {
+    "channels": [
+     "-1001"
+    ],
+    "missing": [],
+    "ok": true,
+    "stages": [
+     "metadata"
+    ]
+   },
+   "sent": "{\"channel_ids\": {\"-1001\": 1}, \"stages\": [\"metadata\"]}",
+   "status": 200,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "channel_ids": 5,
+    "stages": [
+     "metadata"
+    ]
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "the metadata preflight with a channel number",
+   "path": "/api/metadata-assets/preflight",
+   "response": "Internal Server Error",
+   "sent": "{\"channel_ids\": 5, \"stages\": [\"metadata\"]}",
+   "status": 500,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "channel_ids": 0,
+    "stages": [
+     "metadata"
+    ]
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "the metadata preflight with a zero",
+   "path": "/api/metadata-assets/preflight",
+   "response": {
+    "detail": "Select at least one channel"
+   },
+   "sent": "{\"channel_ids\": 0, \"stages\": [\"metadata\"]}",
+   "status": 400,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": {
+    "channel_ids": [
+     "-1001"
+    ],
+    "stages": true
+   },
+   "calls": [],
+   "method": "POST",
+   "name": "the metadata preflight with stages that are true",
+   "path": "/api/metadata-assets/preflight",
+   "response": "Internal Server Error",
+   "sent": "{\"channel_ids\": [\"-1001\"], \"stages\": true}",
+   "status": 500,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": [
+    1
+   ],
+   "calls": [],
+   "method": "POST",
+   "name": "the metadata preflight payload that is not an object",
+   "path": "/api/metadata-assets/preflight",
+   "response": "Internal Server Error",
+   "sent": "[1]",
+   "status": 500,
+   "world": {
+    "active": [],
+    "catalog": {
+     "channels": [
+      "-1001",
+      "-1002",
+      "Kanal \u00fc"
+     ],
+     "performers": [
+      1,
+      2,
+      3
+     ],
+     "studios": [
+      1,
+      10,
+      11
+     ]
+    },
+    "governor": {
+     "traffic_mode": "normal"
+    },
+    "jobs": {
+     "a1": {
+      "id": "a1",
+      "job_type": "ASSET_PREFETCH",
+      "status": "FAILED"
+     },
+     "c1": {
+      "id": "c1",
+      "job_type": "THUMBNAIL_INDEXER",
+      "status": "CANCELLED"
+     },
+     "d1": {
+      "id": "d1",
+      "job_type": "METADATA_SYNC",
+      "status": "COMPLETED"
+     },
+     "f1": {
+      "id": "f1",
+      "job_type": "METADATA_SYNC",
+      "status": "FAILED"
+     },
+     "i1": {
+      "id": "i1",
+      "job_type": "TELEGRAM_TRANSFER",
+      "status": "INTERRUPTED"
+     },
+     "m1": {
+      "id": "m1",
+      "job_type": "METADATA_SYNC",
+      "status": "RUNNING"
+     },
+     "mm": {
+      "id": "mm",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RUNNING"
+     },
+     "p1": {
+      "id": "p1",
+      "job_type": "PREVIEW_PREFETCH",
+      "status": "INTERRUPTED"
+     },
+     "q1": {
+      "id": "q1",
+      "job_type": "SUGGESTION_SCAN",
+      "status": "INTERRUPTED"
+     },
+     "r1": {
+      "id": "r1",
+      "job_type": "MEDIA_MANAGER",
+      "status": "RECOVERING"
+     },
+     "u1": {
+      "current_item": "clip.mp4",
+      "id": "u1",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "u2": {
+      "id": "u2",
+      "job_type": "UPLOAD_LOCAL",
+      "status": "RUNNING"
+     },
+     "x1": {
+      "id": "x1",
+      "job_type": "BACKUP_RESTORE",
+      "status": "RUNNING"
+     }
+    },
+    "lanes": {
+     "metadata": 1,
+     "transfer": 2
+    },
+    "leases": [
+     {
+      "holder": "j1",
+      "key": "transfer"
+     }
+    ],
+    "processes": [
+     {
+      "name": "ffmpeg",
+      "pid": 41
+     }
+    ]
+   }
+  },
+  {
+   "body": null,
+   "calls": [
+    [
      "recovery_snapshot"
     ]
    ],

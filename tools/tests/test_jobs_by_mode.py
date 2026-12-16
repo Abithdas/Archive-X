@@ -51,6 +51,20 @@ def test_a_job_belongs_to_the_mode_of_its_channels(world):
     assert job_mode.modes_of(db, jobs) == {"a": "sfw", "b": "nsfw", "c": "sfw", "d": "nsfw", "e": "", "f": "nsfw", "g": "", "h": "nsfw"}
 
 
+def test_a_channel_rated_anything_but_sfw_makes_an_adult_job(world):
+    """Like the content filter, which shows a channel only when its rating equals the mode, a job is SFW only when every channel it names
+    is rated sfw: a rating that is neither (a typo, an old value) must not put a job in front of the SFW mode."""
+    db, _ = world
+    odd = "-1009000000003"
+    with db.lock:
+        db.conn.execute("INSERT INTO channels(telegram_id,title,role,in_library,content_rating,holds,updated_at) VALUES(?,?,'source',1,'mixed','video','2026-01-01')", (odd, "Odd"))
+        db.conn.commit()
+    jobs = [{"id": "a", "source_channel": odd, "destination_channel": "", "detail": "{}"},
+            {"id": "b", "source_channel": f"{SFW},{odd}", "destination_channel": "", "detail": "{}"},
+            {"id": "c", "source_channel": SFW, "destination_channel": "", "detail": "{}"}]
+    assert job_mode.modes_of(db, jobs) == {"a": "nsfw", "b": "nsfw", "c": "sfw"}
+
+
 def test_status_lists_only_the_open_modes_tasks_and_counts_the_other(world):
     db, c = world
     mine = job(db, "TELEGRAM_TRANSFER", SFW)

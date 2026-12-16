@@ -7,6 +7,7 @@
 
 use crate::manager_policy::{merge_metadata_detail, py_int, py_json_dumps, py_str, truthy};
 use serde_json::{json, Map, Value};
+use std::collections::HashMap;
 
 /// What the routes need from the database and the job manager.
 pub trait JobRoutesHost {
@@ -328,7 +329,7 @@ fn media_manager_brief(state: Option<MediaManagerState>) -> Value {
     let age = (s.now - s.last_heartbeat).max(0.0);
     json!({
         "running": s.running, "job_id": or_empty(&s.job_id), "mode": or_empty(&s.mode),
-        "operation": py_str(&or_empty(&s.operation)), "live": py_str(&or_empty(&s.live)), "heartbeat_age": (age * 10.0).round() / 10.0,
+        "operation": py_str(&or_empty(&s.operation)), "live": py_str(&or_empty(&s.live)), "heartbeat_age": py_round(age, 1),
     })
 }
 
@@ -417,7 +418,7 @@ pub fn resources_update(host: &mut dyn ResourceRoutesHost, body: &Value) -> Repl
 
 /// What the scan starters (`/api/suggestions/scan`, `/api/metadata/sync`) need besides the job controls'.
 pub trait ScanRoutesHost: JobRoutesHost {
-    /// `db.active_jobs(job_type)`: the job rows still to do or in progress, oldest first.
+    /// `db.active_jobs(job_type)`: the job rows still to do or in progress, oldest first; every type for `""`.
     fn active_jobs(&mut self, job_type: &str) -> Vec<Map<String, Value>>;
     /// `db.create_job(job_type, source, destination, destructive, detail=detail)`; returns the new id.
     fn create_detail_job(&mut self, job_type: &str, source: &str, destination: &str, destructive: bool, detail: &str) -> String;
@@ -967,4 +968,239 @@ pub fn transfer_scan_photos(host: &mut dyn TransferRoutesHost, body: &Value) -> 
         return error(409, &reason);
     }
     ok(host.scan_photo_folder(&folder))
+}
+
+/// What the transfer lanes (`GET /api/telegram-transfer/lanes`) need besides the transfer and resource routes'.
+pub trait LanesHost: TransferRoutesHost + ResourceRoutesHost {
+    /// `COALESCE(content_rating, 'nsfw')` of the channels among these ids (`main.channels`, not the mode's filtered view).
+    fn channel_ratings(&mut self, ids: &[String]) -> HashMap<String, String>;
+    /// `db.get_job_transfer_telemetry(ids)`: job id → its telemetry row.
+    fn job_transfer_telemetry(&mut self, ids: &[String]) -> Map<String, Value>;
+    /// `telegram_id` and `title` of every channel.
+    fn channel_titles(&mut self) -> Vec<(Value, Value)>;
+    /// `web/transfer_lanes.transfer_lane_metrics(job, telemetry)`.
+    fn transfer_lane_metrics(&mut self, job: &Map<String, Value>, telemetry: &Value) -> Value;
+    /// `engines/local_scanner.lane_rows(db)`: the folders on this PC being looked through or prepared; `None` when it fails.
+    fn local_lane_rows(&mut self) -> Option<Vec<Map<String, Value>>>;
+    /// `governor.snapshot()`; `None` when it fails.
+    fn governor_snapshot(&mut self) -> Option<Value>;
+}
+
+/// The job types the transfer lanes show.
+pub const LANE_TYPES: [&str; 6] = ["TELEGRAM_TRANSFER", "UPLOAD_LOCAL", "MEDIA_MANAGER", "METADATA_CHANNEL_PIPELINE", "METADATA_ASSETS", "CONTENT_AUTOMATION"];
+
+/// `engines/local_scanner.py` `LOCAL_BASE`: local folders get channel ids below every Telegram one.
+pub const LOCAL_BASE: i64 = -9_000_000_000_000;
+
+/// Python's `round(x, digits)`: to the nearest, ties to even on the exact value. Rust's fixed-precision formatting rounds the same way.
+fn py_round(x: f64, digits: usize) -> f64 {
+    format!("{x:.digits$}").parse().unwrap_or(x)
+}
+
+/// Python's `float(value)`; `None` for what it raises on.
+fn py_float(v: &Value) -> Option<f64> {
+    match v {
+        Value::Bool(b) => Some(f64::from(u8::from(*b))),
+        Value::Number(n) => n.as_f64(),
+        Value::String(s) => s.trim().parse().ok(),
+        _ => None,
+    }
+}
+
+/// `metadata_channel_pipeline._int`: `int(value)`, else `int(float(value))`, else 0.
+fn loose_int(v: &Value) -> i64 {
+    py_int(v).ok().or_else(|| py_float(v).filter(|f| f.is_finite()).map(|f| f.trunc() as i64)).unwrap_or(0)
+}
+
+/// `metadata_channel_pipeline.stage_view`: a channel scan counted in stages shows one bar by stages.
+fn stage_view(job_type: &str, detail: &Map<String, Value>) -> Result<Option<(i64, i64, f64)>, Reply> {
+    let Some(Value::Object(snap)) = detail.get("progress").filter(|_| job_type == "METADATA_CHANNEL_PIPELINE") else { return Ok(None) };
+    let total = loose_int(snap.get("stages_total").unwrap_or(&Value::Null));
+    if total <= 0 {
+        return Ok(None);
+    }
+    let progress = match snap.get("stage_progress").filter(|v| truthy(v)) {
+        None => 0.0,
+        Some(v) => py_float(v).ok_or_else(server_error)?,
+    };
+    Ok(Some((loose_int(snap.get("stages_done").unwrap_or(&Value::Null)), total, progress)))
+}
+
+/// `str(value or "")`.
+fn text_of(v: Option<&Value>) -> String {
+    text(or(v, None), "")
+}
+
+fn lane_row(host: &mut dyn LanesHost, job: &Map<String, Value>, names: &HashMap<String, String>, telemetry: &Map<String, Value>) -> Result<Value, Reply> {
+    let job_type = text_of(job.get("job_type"));
+    // `json.loads(detail or "{}")`, kept only when it is an object
+    let detail = match job.get("detail") {
+        Some(Value::String(s)) if !s.is_empty() => serde_json::from_str::<Value>(s).ok().and_then(|d| d.as_object().cloned()).unwrap_or_default(),
+        _ => Map::new(),
+    };
+    let count = |k: &str| py_int(or(job.get(k), None).unwrap_or(&json!(0)));
+    let (mut completed, mut total) = match (count("completed"), count("total")) {
+        (Ok(c), Ok(t)) => (c, t),
+        _ => (0, 0),
+    };
+    let mut progress = match job.get("progress").filter(|v| truthy(v)) {
+        Some(v) => py_float(v).ok_or_else(server_error)?,
+        None if total != 0 => 100.0 * completed as f64 / total as f64,
+        None => 0.0,
+    };
+    if !(0.0..=100.0).contains(&progress) {
+        // not `clamp`, which keeps a NaN: Python's `max(0.0, min(100.0, nan))` is 100
+        #[allow(clippy::manual_clamp)]
+        {
+            progress = progress.min(100.0).max(0.0);
+        }
+    }
+    let mut stage = Value::Null;
+    if let Some((done, stages, stage_progress)) = stage_view(&job_type, &detail)? {
+        stage = json!({"completed": completed, "total": total});
+        (completed, total, progress) = (done, stages, stage_progress);
+    }
+    let channel = |k: &str| {
+        let id = text_of(job.get(k));
+        names.get(&id).cloned().unwrap_or(id)
+    };
+    let id = text_of(job.get("id"));
+    let row_telemetry = telemetry.get(&id).cloned().unwrap_or_else(|| json!({}));
+    let mut row = json!({
+        "id": id, "type": job_type, "status": text_of(job.get("status")),
+        "operation": text(or(job.get("current_operation"), or(detail.get("stage"), None)), "Queued"),
+        "current_item": text_of(or(job.get("current_item"), detail.get("current_item"))),
+        "completed": completed, "total": total, "progress": py_round(progress, 1), "stage": stage,
+        "source": text_of(detail.get("source")), "workflow": text_of(detail.get("workflow")),
+        "source_channel": channel("source_channel"), "destination_channel": channel("destination_channel"),
+    });
+    row["metrics"] = host.transfer_lane_metrics(job, &row_telemetry);
+    Ok(row)
+}
+
+/// `GET /api/telegram-transfer/lanes`: the transfer and scan lanes of the open content mode, the folders being looked through, and how
+/// many tasks the other mode has (only counted, never shown).
+pub fn transfer_lanes(host: &mut dyn LanesHost) -> Reply {
+    let mut other_mode: Vec<Map<String, Value>> = Vec::new();
+    let lane_jobs: Vec<Map<String, Value>> = host.active_jobs("").into_iter().filter(|j| LANE_TYPES.contains(&text_of(j.get("job_type")).as_str())).collect();
+    let (lane_jobs, other) = split_for_mode(host, lane_jobs);
+    other_mode.extend(other);
+    let telemetry = if lane_jobs.is_empty() {
+        Map::new()
+    } else {
+        let ids: Vec<String> = lane_jobs.iter().map(|j| py_str(field(j, "id"))).collect();
+        host.job_transfer_telemetry(&ids)
+    };
+    let names: HashMap<String, String> = host
+        .channel_titles()
+        .into_iter()
+        .map(|(id, title)| {
+            let id = py_str(&id);
+            let name = if truthy(&title) { py_str(&title) } else { id.clone() };
+            (id, name)
+        })
+        .collect();
+    let mut rows = Vec::new();
+    for job in &lane_jobs {
+        match lane_row(host, job, &names, &telemetry) {
+            Ok(row) => rows.push(row),
+            Err(reply) => return reply,
+        }
+    }
+    if let Some(local_rows) = host.local_lane_rows() {
+        let folder_jobs: Vec<Map<String, Value>> = local_rows
+            .iter()
+            .filter_map(|r| {
+                let id = text_of(r.get("id"));
+                let n: i64 = id.strip_prefix("local:").filter(|d| !d.is_empty() && d.bytes().all(|b| b.is_ascii_digit()))?.parse().ok()?;
+                let row = json!({"id": field(r, "id"), "source_channel": (LOCAL_BASE - n).to_string()});
+                row.as_object().cloned()
+            })
+            .collect();
+        let (_, other_folders) = split_for_mode(host, folder_jobs);
+        let hidden: Vec<String> = other_folders.iter().map(|j| py_str(field(j, "id"))).collect();
+        for r in local_rows {
+            if hidden.contains(&py_str(field(&r, "id"))) {
+                let summary = json!({"id": field(&r, "id"), "status": field(&r, "status")});
+                other_mode.push(summary.as_object().cloned().unwrap_or_default());
+            } else {
+                rows.push(Value::Object(r));
+            }
+        }
+    }
+    let resources = if host.has_resources() { host.resource_snapshot() } else { json!({}) };
+    let governor = host.governor_snapshot().unwrap_or_else(|| json!({}));
+    ok(json!({"ok": true, "jobs": rows, "resources": resources, "governor": governor, "other_mode_jobs": crate::job_mode::other_summary(&other_mode)}))
+}
+
+fn split_for_mode(host: &mut dyn LanesHost, jobs: crate::job_mode::Jobs) -> (crate::job_mode::Jobs, crate::job_mode::Jobs) {
+    let mode = host.content_mode();
+    let modes = crate::job_mode::modes_of(&jobs, |ids| host.channel_ratings(ids));
+    crate::job_mode::split_by_mode(jobs, &modes, &mode)
+}
+
+/// What the Metadata & Assets preflight needs.
+pub trait MetadataPreflightHost {
+    /// `metadata_channel_pipeline.dependency_plan(db, channels, stages)`: what the chosen stages need that is not saved yet.
+    fn dependency_plan(&mut self, channels: &[String], stages: &[String]) -> Value;
+}
+
+/// The stage names the preflight takes, and the stage each one means.
+const STAGE_ALIASES: [(&str, &str); 9] = [
+    ("inventory", "inventory"),
+    ("metadata", "metadata"),
+    ("metadata_match", "metadata"),
+    ("performers", "performers"),
+    ("performer_data", "performers"),
+    ("channel_data", "channel_data"),
+    ("related_entities", "channel_data"),
+    ("snapshots", "snapshots"),
+    ("playback_snapshots", "snapshots"),
+];
+
+/// `for value in raw or []`: a list's items, a text's characters, an object's keys. `Err` for a number or `true`, which Python cannot
+/// go through.
+fn py_items(raw: Option<&Value>) -> Result<Vec<Value>, Reply> {
+    match raw {
+        None => Ok(Vec::new()),
+        Some(v) if !truthy(v) => Ok(Vec::new()),
+        Some(Value::Array(items)) => Ok(items.clone()),
+        Some(Value::String(s)) => Ok(s.chars().map(|c| json!(c.to_string())).collect()),
+        Some(Value::Object(o)) => Ok(o.keys().map(|k| json!(k)).collect()),
+        Some(_) => Err(server_error()),
+    }
+}
+
+/// `POST /api/metadata-assets/preflight`: checks the channels and stages chosen, then asks the pipeline what they need first.
+pub fn metadata_assets_preflight(host: &mut dyn MetadataPreflightHost, body: &Value) -> Reply {
+    let Some(data) = body.as_object() else { return server_error() };
+    let fallback = json!([data.get("channel_id").cloned().unwrap_or(Value::Null)]);
+    let raw_channels = match data.get("channel_ids") {
+        None | Some(Value::Null) => Some(&fallback),
+        given => given,
+    };
+    let channels = match py_items(raw_channels) {
+        Ok(items) => distinct_texts(&items),
+        Err(reply) => return reply,
+    };
+    if channels.is_empty() {
+        return error(400, "Select at least one channel");
+    }
+    let mut stages: Vec<String> = Vec::new();
+    let items = match py_items(data.get("stages")) {
+        Ok(items) => items,
+        Err(reply) => return reply,
+    };
+    for value in items {
+        let name = clean_text(&value).to_lowercase();
+        if let Some((_, canonical)) = STAGE_ALIASES.iter().find(|(alias, _)| *alias == name) {
+            if !stages.iter().any(|s| s == canonical) {
+                stages.push(canonical.to_string());
+            }
+        }
+    }
+    if stages.is_empty() {
+        return error(400, "Select at least one processing stage");
+    }
+    ok(host.dependency_plan(&channels, &stages))
 }

@@ -9,7 +9,7 @@ them. Recorded per case: the status code, the JSON body and the calls, in order.
 requests to `ax_jobs::job_routes` over a stub that answers from the same `world`.
 
 Covered: `POST /api/jobs`, `/api/jobs/{id}/retry`, `pause`, `resume`, `recover`, `skip-current`, `cancel`, `GET /api/jobs/recovery`,
-`/api/jobs/pipelines`, `POST /api/suggestions/scan`, `/api/metadata/sync`, the Media Manager's `/api/media-manager` routes, the Telegram Transfer Manager's `start`, state, `input`, `stop` and `scan-photos`, and `GET`/`POST /api/operations/resources` (its two-second cache is the server's, so every case starts cold).
+`/api/jobs/pipelines`, `POST /api/suggestions/scan`, `/api/metadata/sync`, the Media Manager's `/api/media-manager` routes, the Telegram Transfer Manager's `start`, state, `input`, `stop`, `scan-photos` and `lanes`, `POST /api/metadata-assets/preflight`, and `GET`/`POST /api/operations/resources` (its two-second cache is the server's, so every case starts cold).
 """
 import copy
 import json
@@ -55,6 +55,46 @@ SYNC = "/api/metadata/sync"
 NO_SYNC = {k: v for k, v in BASE["jobs"].items() if v["job_type"] != "METADATA_SYNC"}
 NO_MM = {k: v for k, v in BASE["jobs"].items() if v["job_type"] != "MEDIA_MANAGER"}
 NO_SCAN = {k: v for k, v in BASE["jobs"].items() if v["job_type"] != "SUGGESTION_SCAN"}
+
+
+SFW_C, NSFW_C, ODD_C = "-1009000000001", "-1009000000002", "-1009000000003"
+LANE_CATALOG = {"channels": ["-1001", "-1002", SFW_C, NSFW_C, ODD_C], "performers": [], "studios": [],
+                "titles": {"-1001": "Adult clips", SFW_C: "Films", NSFW_C: "", ODD_C: "Odd"},
+                "ratings": {"-1001": "nsfw", "-1002": "NSFW", SFW_C: "sfw", NSFW_C: None, ODD_C: "mixed"}}
+
+
+def lane(jid, job_type, status="RUNNING", **extra):
+    row = {"id": jid, "job_type": job_type, "status": status, "source_channel": "", "destination_channel": "", "detail": None,
+           "completed": 0, "total": 0, "progress": 0.0, "current_operation": None, "current_item": None, "created_at": "2026-01-0" + jid[-1]}
+    row.update(extra)
+    return row
+
+
+LANES = {
+    "t1": lane("t1", "TELEGRAM_TRANSFER", source_channel="-1001", destination_channel="-1002", completed=5, total=10, progress=None,
+               detail=json.dumps({"source": "telegram", "workflow": "PROCESS", "stage": "Moving"}), current_item="clip.mp4"),
+    "u3": lane("u3", "UPLOAD_LOCAL", "QUEUED", destination_channel=SFW_C, detail=json.dumps({"source": "local", "current_item": "a.mp4"})),
+    "c4": lane("c4", "CONTENT_AUTOMATION", progress=33.25, current_operation="Checking"),
+    "p5": lane("p5", "METADATA_CHANNEL_PIPELINE", completed=7, total=9, source_channel=SFW_C,
+               detail=json.dumps({"progress": {"stages_total": 3, "stages_done": "1", "stage_progress": 41.66}})),
+    "m6": lane("m6", "METADATA_ASSETS", completed="2", total="abc", progress="150", source_channel=NSFW_C, detail="[1, 2]"),
+    "b7": lane("b7", "BACKUP_CREATE", source_channel=SFW_C),
+    "x8": lane("x8", "MEDIA_MANAGER", "PAUSED", progress=-4, completed=3.9, total=True, source_channel=ODD_C, detail="not json"),
+    "f9": lane("f9", "METADATA_CHANNEL_PIPELINE", "RECOVERING", completed=1, total=4, progress=0.05, destination_channel=SFW_C,
+               detail=json.dumps({"progress": {"stages_total": "x", "stages_done": 2}, "source": 5})),
+    "k1": lane("k1", "CONTENT_AUTOMATION", progress=True, detail=json.dumps({"channel": {"telegram_id": NSFW_C}})),
+    "k2": lane("k2", "TELEGRAM_TRANSFER", "QUEUED", detail=json.dumps({"target_channel": {"channel_id": NSFW_C},
+                                                                         "progress": {"stages_total": 2, "stages_done": 1, "stage_progress": 50}})),
+    "k3": lane("k3", "METADATA_CHANNEL_PIPELINE", destination_channel=SFW_C,
+               detail=json.dumps({"progress": {"stages_total": "4.0", "stages_done": "1e0", "stage_progress": "12.5"}})),
+}
+LOCAL_ROWS = [{"id": "local:7", "status": "RUNNING", "type": "LOCAL_SCAN", "progress": 10.0},
+              {"id": "local:x", "status": "RUNNING", "type": "LOCAL_SCAN"},
+              {"id": "scan-other", "status": "QUEUED", "type": "LOCAL_SCAN"},
+              {"id": "local:8", "status": "running", "type": "LOCAL_SCAN"},
+              {"id": "local:+5", "status": "RUNNING", "type": "LOCAL_SCAN"}]
+TELEMETRY = {"t1": {"rate": 4}, "c4": {"rate": 1}}
+NO_SYNC_LANES = {"b7": LANES["b7"]}
 
 
 def queued_sync(*rows):
@@ -325,6 +365,31 @@ CASES = [
     case("scan a photo folder with no folder", "POST", TT + "/scan-photos", {"folder": None}),
     case("scan a refused photo folder", "POST", TT + "/scan-photos", {"folder": "/media/photos"}, folder_error="That folder is inside the archive"),
     case("scan a photo folder payload that is not an object", "POST", TT + "/scan-photos", "x"),
+    # the transfer lanes
+    case("the lanes in NSFW", "GET", TT + "/lanes", jobs=LANES, catalog=LANE_CATALOG, telemetry=TELEMETRY, resources=RES, local_rows=LOCAL_ROWS),
+    case("the lanes in SFW", "GET", TT + "/lanes", jobs=LANES, catalog=LANE_CATALOG, telemetry=TELEMETRY, resources=RES, local_rows=LOCAL_ROWS,
+         content_mode="sfw"),
+    case("the lanes when the folder scanner fails", "GET", TT + "/lanes", jobs=LANES, catalog=LANE_CATALOG, local_broken=True, content_mode="sfw"),
+    case("the lanes when the governor fails", "GET", TT + "/lanes", jobs=LANES, catalog=LANE_CATALOG, governor_broken=True),
+    case("the lanes with nothing running", "GET", TT + "/lanes", jobs=NO_SYNC_LANES, local_rows=[{"id": "local:12", "status": "RUNNING"}]),
+    case("the lanes with a stage progress that is not a number", "GET", TT + "/lanes",
+         jobs={"k9": lane("k9", "METADATA_CHANNEL_PIPELINE", detail=json.dumps({"progress": {"stages_total": 2, "stage_progress": "half"}}))}),
+    case("the lanes with only local folders in SFW", "GET", TT + "/lanes", jobs={}, local_rows=LOCAL_ROWS, content_mode="sfw"),
+    # the Metadata & Assets preflight
+    case("the metadata preflight", "POST", "/api/metadata-assets/preflight",
+         {"channel_ids": [" -1001", "-1002", "", None, "-1001", 5], "stages": ["Metadata_Match", "performers", "performer_data", " SNAPSHOTS ", "bogus", None]}),
+    case("the metadata preflight of one channel", "POST", "/api/metadata-assets/preflight", {"channel_id": "-1001", "stages": ["inventory", "related_entities"]}),
+    case("the metadata preflight with a null list", "POST", "/api/metadata-assets/preflight", {"channel_ids": None, "channel_id": " -1002 ", "stages": ["snapshots"]}),
+    case("the metadata preflight with no channel", "POST", "/api/metadata-assets/preflight", {"channel_ids": [], "stages": ["inventory"]}),
+    case("the metadata preflight with no known stage", "POST", "/api/metadata-assets/preflight", {"channel_ids": ["-1001"], "stages": ["bogus"]}),
+    case("the metadata preflight with no stages", "POST", "/api/metadata-assets/preflight", {"channel_ids": ["-1001"], "stages": None}),
+    case("the metadata preflight with channels as text", "POST", "/api/metadata-assets/preflight", {"channel_ids": "-1001", "stages": ["metadata"]}),
+    case("the metadata preflight with stages as text", "POST", "/api/metadata-assets/preflight", {"channel_ids": ["-1001"], "stages": "metadata"}),
+    case("the metadata preflight with channels as an object", "POST", "/api/metadata-assets/preflight", {"channel_ids": {"-1001": 1}, "stages": ["metadata"]}),
+    case("the metadata preflight with a channel number", "POST", "/api/metadata-assets/preflight", {"channel_ids": 5, "stages": ["metadata"]}),
+    case("the metadata preflight with a zero", "POST", "/api/metadata-assets/preflight", {"channel_ids": 0, "stages": ["metadata"]}),
+    case("the metadata preflight with stages that are true", "POST", "/api/metadata-assets/preflight", {"channel_ids": ["-1001"], "stages": True}),
+    case("the metadata preflight payload that is not an object", "POST", "/api/metadata-assets/preflight", [1]),
     # reads
     case("recovery", "GET", "/api/jobs/recovery", recovery_snapshot={"interrupted": 2, "events": [{"id": "i1"}]}),
     case("pipelines", "GET", "/api/jobs/pipelines", pipeline_snapshot={"channels": [{"id": "-1001", "stage": "metadata"}]}),
@@ -347,17 +412,31 @@ def run_case(spec):
     import threading
 
     conn = sqlite3.connect(":memory:", check_same_thread=False)
-    conn.executescript("CREATE TABLE channels (id INTEGER PRIMARY KEY, telegram_id TEXT UNIQUE);"
+    conn.row_factory = sqlite3.Row
+    conn.executescript("CREATE TABLE channels (id INTEGER PRIMARY KEY, telegram_id TEXT UNIQUE, title TEXT, content_rating TEXT);"
                        "CREATE TABLE performers (id INTEGER PRIMARY KEY); CREATE TABLE studios (id INTEGER PRIMARY KEY);")
-    conn.executemany("INSERT INTO channels (telegram_id) VALUES (?)", [(c,) for c in world["catalog"]["channels"]])
+    cat = world["catalog"]
+    conn.executemany("INSERT INTO channels (telegram_id, title, content_rating) VALUES (?, ?, ?)",
+                     [(c, cat.get("titles", {}).get(c), cat.get("ratings", {}).get(c)) for c in cat["channels"]])
     conn.executemany("INSERT INTO performers (id) VALUES (?)", [(i,) for i in world["catalog"]["performers"]])
     conn.executemany("INSERT INTO studios (id) VALUES (?)", [(i,) for i in world["catalog"]["studios"]])
+
+    import contextlib
 
     class Db:
         lock = threading.RLock()
 
         def __init__(self):
             self.conn = conn
+
+        @contextlib.contextmanager
+        def reading(self):
+            note("channel_ratings")
+            yield conn
+
+        def get_job_transfer_telemetry(self, ids):
+            note("get_job_transfer_telemetry", ids)
+            return {k: v for k, v in copy.deepcopy(world.get("telemetry", {})).items() if k in ids}
 
         def active_jobs(self, job_type=None):
             note("active_jobs", job_type)
@@ -407,6 +486,12 @@ def run_case(spec):
             return copy.deepcopy(world["resources"]["snapshot"])
 
     class Governor:
+        def snapshot(self):
+            note("governor.snapshot")
+            if world.get("governor_broken"):
+                raise RuntimeError("governor stopped")
+            return {"lanes": {"rpc": 1}}
+
         def status(self):
             note("governor.status")
             return world["governor"]
@@ -506,7 +591,7 @@ def run_case(spec):
 
     import pathlib
     from telegram_archive.core import content_mode
-    from telegram_archive.engines import photo_uploader
+    from telegram_archive.engines import local_scanner, photo_uploader
 
     class FakePath(pathlib.PurePosixPath):
         """The folders the recorder pretends exist; `~` is /home/ax."""
@@ -522,6 +607,22 @@ def run_case(spec):
         note("scan_photo_folder", str(folder))
         return {"folder": str(folder), "direct_files": 3, "recursive_files": 5}
 
+    def metrics(job, telemetry):
+        note("transfer_lane_metrics", job.get("id"), telemetry)
+        return {"rate": telemetry.get("rate", 0)}
+
+    class Pipeline:
+        @staticmethod
+        def dependency_plan(_db, channels, stages):
+            note("dependency_plan", channels, stages)
+            return {"ok": True, "channels": channels, "stages": stages, "missing": []}
+
+    def lane_rows(_db):
+        note("local_scanner.lane_rows")
+        if world.get("local_broken"):
+            raise RuntimeError("scanner stopped")
+        return copy.deepcopy(world.get("local_rows", []))
+
     def validate(_db, folder):
         note("validate_local_upload_folder", folder)
         if world.get("folder_error"):
@@ -532,7 +633,8 @@ def run_case(spec):
     from telegram_archive.web import routes_jobs
     from telegram_archive.core import media_deps
     saved = (runner_module.RUNNER, child_processes.snapshot, routes_jobs.time, media_deps.preflight, pathlib.Path, content_mode.get_mode,
-             photo_uploader.scan_photo_folder)
+             photo_uploader.scan_photo_folder, local_scanner.lane_rows)
+    local_scanner.lane_rows = lane_rows
     if spec["path"].endswith("/scan-photos"):
         pathlib.Path = FakePath   # only here: modules imported later build real paths at import
     content_mode.get_mode = lambda _db: world.get("content_mode", "nsfw")
@@ -549,7 +651,7 @@ def run_case(spec):
         router = APIRouter()
         register_job_routes(router, db=Db(), governor=Governor(), jobs=Jobs(), telegram=Telegram(), require_auth=lambda request: None,
                             resources=Resources() if world.get("resources") else None,
-                            metadata_channel_pipeline=None, transfer_lane_metrics=None, validate_local_upload_folder=validate)
+                            metadata_channel_pipeline=Pipeline(), transfer_lane_metrics=metrics, validate_local_upload_folder=validate)
         app = FastAPI()
         app.include_router(router)
         client = TestClient(app, raise_server_exceptions=False)
@@ -561,7 +663,7 @@ def run_case(spec):
             resp = client.post(spec["path"], content=sent, headers={"content-type": "application/json"})
     finally:
         (runner_module.RUNNER, child_processes.snapshot, routes_jobs.time, media_deps.preflight, pathlib.Path, content_mode.get_mode,
-         photo_uploader.scan_photo_folder) = saved
+         photo_uploader.scan_photo_folder, local_scanner.lane_rows) = saved
     try:
         body = resp.json()
     except ValueError:

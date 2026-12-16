@@ -66,7 +66,8 @@ def modes_of(db, jobs: Iterable[dict]) -> dict[str, str]:
             out[job_id] = ""
             continue
         marks_of = {ratings.get(i, "nsfw") for i in ids}      # a channel the library does not know counts as NSFW
-        out[job_id] = "nsfw" if "nsfw" in marks_of else "sfw"
+        # SFW only when every channel is rated sfw: a rating that is neither counts as NSFW, as the content filter never shows it in SFW
+        out[job_id] = "sfw" if marks_of == {"sfw"} else "nsfw"
     return out
 
 
