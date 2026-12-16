@@ -146,6 +146,36 @@ pub fn other_summary(other: &[Map<String, Value>]) -> Value {
     json!({"count": other.len(), "running": running})
 }
 
+/// `watchdogs_for_mode`: the watchdog snapshot as the open mode may show it. The other mode's tasks' rows go, and in SFW the operations
+/// a task's children report (their text can name an adult file) are not listed. A snapshot that is not an object with a list of rows is
+/// left as it is.
+pub fn watchdogs_for_mode(snapshot: Value, other: &[Map<String, Value>], sfw: bool) -> Value {
+    let Value::Object(mut snap) = snapshot else { return snapshot };
+    let Some(Value::Array(rows)) = snap.get("jobs") else { return Value::Object(snap) };
+    let hidden: BTreeSet<String> = other.iter().map(|j| py_str(j.get("id").unwrap_or(&Value::Null))).collect();
+    let mut kept = Vec::new();
+    for row in rows {
+        let Value::Object(r) = row else {
+            kept.push(row.clone());
+            continue;
+        };
+        if hidden.contains(&py_str(r.get("name").unwrap_or(&Value::Null))) {
+            continue;
+        }
+        let mut r = r.clone();
+        if sfw {
+            if let Some(Value::Object(meta)) = r.get_mut("metadata") {
+                if meta.contains_key("active_child_operations") {
+                    meta.insert("active_child_operations".into(), json!([]));
+                }
+            }
+        }
+        kept.push(Value::Object(r));
+    }
+    snap.insert("jobs".into(), Value::Array(kept));
+    Value::Object(snap)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

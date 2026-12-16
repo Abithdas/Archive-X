@@ -66,7 +66,7 @@ const CURRENT: [&str; 4] = ["RUNNING", "PAUSING", "PAUSED", "CANCEL_REQUESTED"];
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ServerError;
 
-type R<T> = Result<T, ServerError>;
+pub(crate) type R<T> = Result<T, ServerError>;
 
 /// `GET /api/status`: the body text, `json.dumps(..., sort_keys=True, separators=(",", ":"))` as Python sends it.
 pub fn status(host: &mut dyn StatusHost) -> R<String> {
@@ -105,7 +105,7 @@ pub fn status_payload(host: &mut dyn StatusHost) -> R<Value> {
 }
 
 /// `_jobs_of_this_mode`: (the jobs of the open mode, the other mode's).
-fn jobs_of_this_mode(host: &mut dyn StatusHost, rows: Jobs) -> (Jobs, Jobs) {
+pub(crate) fn jobs_of_this_mode(host: &mut dyn StatusHost, rows: Jobs) -> (Jobs, Jobs) {
     let mode = host.content_mode();
     let modes = modes_of(&rows, |ids| host.channel_ratings(ids));
     split_by_mode(rows, &modes, &mode)
@@ -223,7 +223,7 @@ fn pending(total: &Value, done: &Value) -> R<Value> {
 }
 
 /// `_active_jobs_view`: the active jobs as the dashboard lists them, with names, watchdog state and dependencies, after the playback row.
-fn active_jobs_view(host: &mut dyn StatusHost, active: &[Map<String, Value>], watchdogs: &Value) -> R<Vec<Value>> {
+pub(crate) fn active_jobs_view(host: &mut dyn StatusHost, active: &[Map<String, Value>], watchdogs: &Value) -> R<Vec<Value>> {
     // a governor that cannot be read means no wait to show
     let (wait_remaining, wait_message) = match host.governor_status() {
         Ok(Value::Object(g)) => {
