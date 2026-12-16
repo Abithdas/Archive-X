@@ -167,14 +167,67 @@ fn record(c: &Connection, launch_id: &str, job_id: &str, event_type: &str, e: Jo
     Ok(())
 }
 
+/// `_checkpoint_for`: the saved checkpoint's payload, else the job's detail.
+pub(crate) fn checkpoint_for(c: &Connection, job: &Map<String, Value>) -> R<Value> {
+    Ok(match job_reads::get_job_checkpoint(c, text(job, "id"))? {
+        Some(cp) if !cp.get("payload").unwrap_or(&Value::Null).is_null() => cp["payload"].clone(),
+        _ => job.get("detail").cloned().unwrap_or(Value::Null),
+    })
+}
+
+/// `RecoveryCoordinator.record(job_id, event_type, status=..., checkpoint=...)`.
+pub(crate) fn record_event(c: &Connection, launch_id: &str, job_id: &str, event_type: &str, status: Option<&str>, checkpoint: Value) -> R<()> {
+    record(
+        c,
+        launch_id,
+        job_id,
+        event_type,
+        JournalEntry { status: status.map(str::to_string), checkpoint: (!checkpoint.is_null()).then_some(checkpoint), ..Default::default() },
+    )
+}
+
+/// `RecoveryCoordinator.begin_recovery`: an interrupted job enters `RECOVERING`. Returns its log line, if it was interrupted.
+pub(crate) fn begin_recovery(c: &Connection, job_id: &str, launch_id: &str) -> R<Option<LogLine>> {
+    let Some(job) = job_reads::get_job(c, job_id)? else { return Ok(None) };
+    if text(&job, "status") != INTERRUPTED {
+        return Ok(None);
+    }
+    let checkpoint = checkpoint_for(c, &job)?;
+    record(
+        c,
+        launch_id,
+        job_id,
+        "RECOVERY_STARTED",
+        JournalEntry {
+            status: Some(RECOVERING.into()),
+            checkpoint: (!checkpoint.is_null()).then_some(checkpoint),
+            operation: job.get("current_operation").and_then(Value::as_str).map(str::to_string),
+            ..Default::default()
+        },
+    )?;
+    jobs::update_job(c, job_id, &fields(&[("status", json!(RECOVERING)), ("current_operation", json!("Recovering persisted state"))]))?;
+    Ok(Some(LogLine {
+        message: format!("Job {job_id} entered RECOVERING"),
+        level: "INFO",
+        event: "recovery.started",
+        job_id: Some(job_id.into()),
+        details: None,
+    }))
+}
+
+/// `_set_maintenance_suppressed(db, job_type, suppressed=True, ...)`: the operator stopped this kind of automatic maintenance.
+pub(crate) fn suppress_maintenance(c: &Connection, job_type: &str, job_id: &str, reason: &str) -> R<()> {
+    put_setting(
+        c,
+        &format!("maintenance.operator_suppressed.{}", job_type.to_uppercase()),
+        &json!({"suppressed": true, "job_id": job_id, "reason": reason, "timestamp": jobs::now_iso()}),
+    )
+}
+
 /// `RecoveryCoordinator.mark_interrupted`.
 fn mark_interrupted(c: &Connection, now: Now, launch_id: &str, job: &Map<String, Value>, reason: &str, out: &mut Startup) -> R<()> {
     let jid = text(job, "id");
-    // `_checkpoint_for`: the saved checkpoint's payload, else the job's detail
-    let checkpoint = match job_reads::get_job_checkpoint(c, jid)? {
-        Some(cp) if !cp.get("payload").unwrap_or(&Value::Null).is_null() => cp["payload"].clone(),
-        _ => job.get("detail").cloned().unwrap_or(Value::Null),
-    };
+    let checkpoint = checkpoint_for(c, job)?;
     leases::interrupt_stale_job_execution(c, now, jid)?;
     record(
         c,
