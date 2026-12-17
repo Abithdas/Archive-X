@@ -91,7 +91,10 @@ class EngineHost:
 
     # -- the operator's controls, pushed by the manager --------------------------------------------------------------------------
     def control(self, *, paused_all: bool | None = None, job_id: str | None = None, cancel: bool | None = None,
-                pause: bool | None = None, skip: bool | None = None) -> dict:
+                pause: bool | None = None, skip: bool | None = None, abort: bool | None = None,
+                terminate: bool | None = None) -> dict:
+        """`abort` cancels the run's task, as the manager's `task.cancel()` does (the run ends as a shutdown, and the lifecycle
+        monitor settles a stop); `terminate` ends an isolated engine's child process."""
         jobs = self.jobs
         if paused_all is not None:
             jobs.paused = bool(paused_all)
@@ -101,6 +104,16 @@ class EngineHost:
                     held.add(job_id)
                 elif flag is False:
                     held.discard(job_id)
+            if terminate:
+                process = jobs.isolated_processes.get(job_id)
+                try:
+                    if process is not None and process.is_alive():
+                        process.terminate()
+                except Exception:
+                    _swallowed_note("engine_host.EngineHost.control")
+            run = self.runs.get(job_id)
+            if abort and run is not None and run.task is not None and not run.task.done():
+                run.task.cancel()
         return {"paused_all": bool(jobs.paused), "running": sorted(self.runs)}
 
     # -- a run --------------------------------------------------------------------------------------------------------------------

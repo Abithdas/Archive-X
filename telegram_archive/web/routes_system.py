@@ -598,7 +598,8 @@ def register_system_routes(
 
     @router.post("/internal/engine/control")
     async def internal_engine_control(request: Request):
-        """A change to the operator's controls, as the manager holds them: pause all, or a job's stop, pause or skip."""
+        """A change to the operator's controls, as the manager holds them: pause all, or a job's stop, pause or skip; or the end of a
+        job's run (`abort`) or of its isolated worker (`terminate`)."""
         engine_host = _engine_host(request)
         try:
             body = await request.json()
@@ -607,7 +608,7 @@ def register_system_routes(
         if not isinstance(body, dict):
             raise HTTPException(400, "A JSON object")
         flags = {}
-        for key in ("paused_all", "cancel", "pause", "skip"):
+        for key in ("paused_all", "cancel", "pause", "skip", "abort", "terminate"):
             value = body.get(key)
             if value is not None and not isinstance(value, bool):
                 raise HTTPException(400, f"{key} is true, false or absent")

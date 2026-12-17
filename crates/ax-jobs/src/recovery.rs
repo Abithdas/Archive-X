@@ -430,6 +430,34 @@ pub fn startup(c: &Connection, now: Now, launch_id: &str, temp: &TempRoots) -> R
     Ok(out)
 }
 
+/// The part of `JobManager.stop` that keeps an operator's Stop across the shutdown: every job still `CANCEL_REQUESTED` is
+/// `CANCELLED` ("Stopped by operator") with the journal's `OPERATOR_CANCELLED`. Jobs that were merely running stay for start-up
+/// recovery. Returns the jobs it stopped.
+pub fn persist_operator_stops(c: &Connection, launch_id: &str) -> R<Vec<String>> {
+    let mut stopped = Vec::new();
+    for job in job_reads::active_jobs(c, None)? {
+        if text(&job, "status").to_uppercase() != "CANCEL_REQUESTED" {
+            continue;
+        }
+        let jid = text(&job, "id").to_string();
+        jobs::update_job(c, &jid, &fields(&[("status", json!("CANCELLED")), ("current_operation", json!("Stopped by operator"))]))?;
+        record(
+            c,
+            launch_id,
+            &jid,
+            "OPERATOR_CANCELLED",
+            JournalEntry {
+                status: Some("CANCELLED".into()),
+                operation: Some("Stop".into()),
+                detail: Some("Operator Stop persisted during application shutdown".into()),
+                ..Default::default()
+            },
+        )?;
+        stopped.push(jid);
+    }
+    Ok(stopped)
+}
+
 /// `RecoveryCoordinator.mark_clean_shutdown`: written last when the app stops, after every worker has stopped. Returns its log line.
 pub fn mark_clean_shutdown(c: &Connection, now: Now, launch_id: &str) -> R<LogLine> {
     put_setting(c, CLEAN_SHUTDOWN_KEY, &json!({"clean": true, "launch_id": launch_id, "timestamp": now.iso_seconds()}))?;

@@ -208,6 +208,43 @@ def test_a_job_without_an_engine_and_a_shutdown():
     _run(go())
 
 
+def test_abort_ends_a_run_as_a_shutdown_and_terminate_ends_an_isolated_child():
+    db, jobs, host = _host()
+
+    async def engine(ctx):
+        await asyncio.sleep(30)
+    _with_engine(engine)
+
+    class Child:
+        alive, ended = True, 0
+
+        def is_alive(self):
+            return self.alive
+
+        def terminate(self):
+            self.ended += 1
+            self.alive = False
+
+    async def go():
+        jid = _job(db)
+        host.start(jid)
+        seen = []
+        await _until(host, jid, "slots_taken", seen)
+        host.advance(jid, "go")
+        await asyncio.sleep(0.05)
+        child = Child()
+        jobs.isolated_processes[jid] = child
+        host.control(job_id=jid, terminate=True)
+        host.control(job_id=jid, terminate=True)
+        assert child.ended == 1, "a child already gone is not ended again"
+        host.control(job_id=jid, abort=True)
+        assert (await _until(host, jid, "outcome", seen))["kind"] == "shutdown"
+        await _until(host, jid, "done", seen)
+        assert not [e for e in seen if e["event"] == "outcome" and e["kind"] != "shutdown"]
+        host.control(job_id="gone", abort=True, terminate=True)  # nothing running: nothing to do
+    _run(go())
+
+
 def test_a_manager_that_never_says_go_leaves_the_job_for_the_next_start(monkeypatch):
     db, jobs, host = _host()
     from telegram_archive.jobs import engine_host
@@ -258,3 +295,4 @@ def test_the_routes_are_the_front_doors_only(monkeypatch, tmp_path):
     assert c.post("/internal/engine/control", headers=key, json={"job_id": 5}).status_code == 400
     assert c.post("/internal/engine/control", headers=key, json={"paused_all": True}).json() == {"paused_all": True, "running": []}
     assert c.post("/internal/engine/control", headers=key, json={"job_id": "j", "cancel": True}).json()["paused_all"] is True
+    assert c.post("/internal/engine/control", headers=key, json={"job_id": "j", "abort": "yes"}).status_code == 400

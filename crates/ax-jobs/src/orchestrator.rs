@@ -254,13 +254,13 @@ pub struct Orchestrator {
     pub lease_seconds: i64,
     pub heartbeat_interval: f64,
     pub retry_max_delay: f64,
-    now: Box<dyn Fn() -> Now>,
-    mono: Box<dyn Fn() -> f64>,
+    now: Box<dyn Fn() -> Now + Send>,
+    mono: Box<dyn Fn() -> f64 + Send>,
     last_heartbeat: HashMap<String, f64>,
 }
 
 impl Orchestrator {
-    pub fn new(now: Box<dyn Fn() -> Now>, mono: Box<dyn Fn() -> f64>) -> Self {
+    pub fn new(now: Box<dyn Fn() -> Now + Send>, mono: Box<dyn Fn() -> f64 + Send>) -> Self {
         Orchestrator { lease_seconds: 45, heartbeat_interval: 2.0, retry_max_delay: 300.0, now, mono, last_heartbeat: HashMap::new() }
     }
 

@@ -9,6 +9,7 @@ pub mod governor_runtime;
 pub mod job_mode;
 pub mod job_routes;
 pub mod lifecycle;
+pub mod manager;
 pub mod manager_policy;
 pub mod orchestrator;
 pub mod python_engine;

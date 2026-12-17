@@ -64,6 +64,12 @@ pub fn control_body(paused_all: Option<bool>, job_id: Option<&str>, cancel: Opti
     Value::Object(m)
 }
 
+/// The body that ends a job's run on the host: `abort` cancels its task (the run ends as a shutdown), `terminate` ends its isolated
+/// worker.
+pub fn end_body(job_id: &str, abort: bool, terminate: bool) -> Value {
+    json!({"job_id": job_id, "abort": abort, "terminate": terminate})
+}
+
 /// What an engine raised, as the host tells it.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Failure {
@@ -246,7 +252,7 @@ where
 }
 
 /// Run one job on the host, from asking it to start to its end.
-pub async fn drive<L: EngineLink + Sync>(link: &L, job_id: &str, steps: &mut dyn RunSteps, cfg: &DriveConfig) -> Ended {
+pub async fn drive<L: EngineLink + Sync>(link: &L, job_id: &str, steps: &mut (dyn RunSteps + Send), cfg: &DriveConfig) -> Ended {
     let lost = |reason: String, outcome_seen: bool| Ended::Lost { reason, outcome_seen };
     // asked once: a start whose answer was lost would read as "already running" when asked again
     match link.run(job_id).await {
