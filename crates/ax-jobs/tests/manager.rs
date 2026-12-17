@@ -459,11 +459,9 @@ async fn a_stop_and_a_skip_reach_the_engine() {
     assert!(!answer.is_empty());
     w.until("stopped", |w| w.status(&other).0 == "CANCELLED").await;
     assert!(w.host.controls().iter().any(|c| c["job_id"] == other && c["cancel"] == true), "the stop was pushed to the host");
-    assert!(
-        w.logs.said("job.cancelled", "Metadata & Assets Manager · Metadata Match stopped"),
-        "the engine's own stop, written by the settle: {:?}",
-        w.logs.events()
-    );
+    // the settle writes the status first and its line just after
+    w.until("the engine's own stop, written by the settle", |w| w.logs.said("job.cancelled", "Metadata & Assets Manager · Metadata Match stopped"))
+        .await;
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
@@ -632,7 +630,8 @@ async fn the_lifecycle_monitor_keeps_leases_and_settles_a_stop_with_no_run() {
         jobs::update_job(&c, &orphan, &fields("CANCEL_REQUESTED")).unwrap();
     }
     w.until("settled", |w| w.status(&orphan).0 == "CANCELLED").await;
-    assert!(w.logs.said("job.cancelled", "Job stop reconciled after worker exit"));
+    // the settle writes the status first and its line just after
+    w.until("the monitor's line", |w| w.logs.said("job.cancelled", "Job stop reconciled after worker exit")).await;
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
