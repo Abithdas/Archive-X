@@ -194,8 +194,12 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
         from .core import shutdown_flag as _shutdown_flag
         _shutdown_flag.STOPPING.clear()   # a new run of the application (and of a test client) starts with the flag down
         content_automation.disarm_on_boot(db)
+        claim_wait = None
         if jobs.engine_host is None:
             jobs.start()          # restores interrupted jobs; Content Automation and Upload Local require explicit Resume/Cancel
+        else:
+            # the front door claims the jobs when its manager starts; without a claim this process runs them after all
+            claim_wait = asyncio.create_task(jobs.engine_host.claim_or_fall_back(), name="rust-jobs-claim")
         from .core import db_maintenance
         db_maintenance.start_background(db)   # gives free space back and refreshes statistics when idle (first pass after two minutes)
 
@@ -590,6 +594,8 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
         # So: the job checkpoint and its marker come first; everything else is stopped side by side under one overall limit.
         try:
             # Interrupted work is persisted; Upload Local resumes only after explicit operator choice.
+            if claim_wait is not None and not claim_wait.done():
+                claim_wait.cancel()   # no fallback start while the app is stopping
             if jobs.engine_host is None:
                 await asyncio.wait_for(jobs.stop(), timeout=5)   # a slow job must not hold the window shut: its checkpoint is what the next start resumes from
             else:

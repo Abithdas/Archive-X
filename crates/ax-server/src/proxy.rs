@@ -158,7 +158,7 @@ impl Proxy {
     /// Is this cookie a signed-in session? Asks the backend (which also counts it as use), so routes that need no database of their own
     /// still honour exactly the backend's login rules.
     pub async fn signed_in(self: &Arc<Self>, cookie: &str, peer: SocketAddr) -> Result<bool, String> {
-        let (status, _) = self.call(hyper::Method::GET, "/api/app/ping", Some(cookie), Some(peer.ip().to_string()), false).await?;
+        let (status, _) = self.call(hyper::Method::GET, "/api/app/ping", Some(cookie), Some(peer.ip().to_string()), false, None, true).await?;
         match status {
             s if s.is_success() => Ok(true),
             StatusCode::UNAUTHORIZED | StatusCode::FORBIDDEN => Ok(false),
@@ -171,7 +171,7 @@ impl Proxy {
     pub async fn internal_log(self: &Arc<Self>, message: &str, level: &str) -> Result<(), String> {
         let enc = |s: &str| percent_encoding::utf8_percent_encode(s, percent_encoding::NON_ALPHANUMERIC).to_string();
         let path = format!("/internal/log?level={}&message={}", enc(level), enc(message));
-        let (status, _) = self.call(hyper::Method::POST, &path, None, Some("127.0.0.1".into()), true).await?;
+        let (status, _) = self.call(hyper::Method::POST, &path, None, Some("127.0.0.1".into()), true, None, true).await?;
         if status.is_success() {
             Ok(())
         } else {
@@ -180,16 +180,38 @@ impl Proxy {
     }
 
     pub async fn internal_json(self: &Arc<Self>, path: &str) -> Result<serde_json::Value, String> {
-        let (status, body) = self.call(hyper::Method::GET, path, None, Some("127.0.0.1".into()), true).await?;
-        if !status.is_success() {
-            return Err(format!("the backend answered {status}"));
-        }
-        serde_json::from_slice(&body).map_err(|e| e.to_string())
+        self.internal_call(hyper::Method::GET, path, None, true).await
     }
 
-    async fn call(self: &Arc<Self>, method: hyper::Method, path: &str, cookie: Option<&str>, peer: Option<String>, internal: bool) -> Result<(StatusCode, Bytes), String> {
+    /// A JSON call of the front door's own to `/internal/...`: `body` is POSTed as JSON (none: an empty body). `retry`: a call that failed on
+    /// a kept connection is sent once more on a new one; leave it off for a call that must not reach the backend twice.
+    pub async fn internal_call(self: &Arc<Self>, method: hyper::Method, path: &str, body: Option<&serde_json::Value>, retry: bool) -> Result<serde_json::Value, String> {
+        let body = body.map(|b| Bytes::from(b.to_string()));
+        let (status, answer) = self.call(method, path, None, Some("127.0.0.1".into()), true, body, retry).await?;
+        if !status.is_success() {
+            let text = String::from_utf8_lossy(&answer);
+            let text: String = text.chars().take(300).collect();
+            return Err(if text.is_empty() { format!("the backend answered {status}") } else { format!("the backend answered {status}: {text}") });
+        }
+        serde_json::from_slice(&answer).map_err(|e| e.to_string())
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    async fn call(
+        self: &Arc<Self>,
+        method: hyper::Method,
+        path: &str,
+        cookie: Option<&str>,
+        peer: Option<String>,
+        internal: bool,
+        body: Option<Bytes>,
+        retry: bool,
+    ) -> Result<(StatusCode, Bytes), String> {
         let build = || -> Result<Request<Body>, String> {
-            let empty: Body = http_body_util::Empty::new().map_err(|n| match n {}).boxed();
+            let payload: Body = match &body {
+                Some(b) => http_body_util::Full::new(b.clone()).map_err(|n| match n {}).boxed(),
+                None => http_body_util::Empty::new().map_err(|n| match n {}).boxed(),
+            };
             let mut b = Request::builder()
                 .method(method.clone())
                 .uri(path)
@@ -207,10 +229,13 @@ impl Proxy {
             if let Some(d) = &self.desktop {
                 b = b.header(HeaderName::from_static("x-archive-x-desktop"), d.clone());
             }
-            b.body(empty).map_err(|e| e.to_string())
+            if body.is_some() {
+                b = b.header(hyper::header::CONTENT_TYPE, "application/json");
+            }
+            b.body(payload).map_err(|e| e.to_string())
         };
-        // A kept connection may have been closed by the backend while it sat idle; the request then fails before anything was processed. These
-        // calls only read, so the first failure on a reused connection is tried again once on a fresh one (as `forward` does).
+        // A kept connection may have been closed by the backend while it sat idle; the request then fails before anything was processed. So
+        // the first failure on a reused connection is tried again once on a fresh one (as `forward` does), unless the caller said not to.
         let mut last = String::new();
         for attempt in 0..2 {
             let (mut sender, reused) = self.acquire(attempt > 0).await.map_err(|r| format!("backend not reachable ({})", r.status()))?;
@@ -221,7 +246,7 @@ impl Proxy {
                     self.release(sender);
                     return Ok((status, body));
                 }
-                Err(e) if reused && attempt == 0 => last = e.to_string(),
+                Err(e) if reused && attempt == 0 && retry => last = e.to_string(),
                 Err(e) => return Err(e.to_string()),
             }
         }

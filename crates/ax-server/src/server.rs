@@ -210,6 +210,17 @@ pub async fn serve_with_fetch(
     if let Some(n) = &native {
         info!("answering these routes itself: {}", n.names().join(", "));
     }
+    // The job manager (jobs.rs), when switched on: it claims the jobs from the backend beside the requests, not before them.
+    let jobs: Arc<tokio::sync::Mutex<Option<crate::jobs::RustJobs>>> = Arc::new(tokio::sync::Mutex::new(None));
+    let jobs_start = if cfg.rust_jobs {
+        let (proxy, jobs) = (proxy.clone(), jobs.clone());
+        Some(tokio::spawn(async move {
+            let mut slot = jobs.lock().await;
+            *slot = crate::jobs::RustJobs::start(proxy, ax_jobs::manager::ManagerConfig::default()).await;
+        }))
+    } else {
+        None
+    };
     let state = Arc::new(State { proxy, native, names, learning, files: StaticFiles::new(cfg.dist.clone()), launch_secret: cfg.launch_secret.clone() });
     info!(
         "front door on {}{} -> backend {}{}",
@@ -273,9 +284,21 @@ pub async fn serve_with_fetch(
                 info!("shutting down; waiting up to {:?} for requests in flight", cfg.limits.shutdown_grace);
                 let _ = stop_tx.send(true); // every connection finishes its current request and then closes
                 // Each connection holds a permit; once all are back, nothing is left in flight.
-                if tokio::time::timeout(cfg.limits.shutdown_grace, permits.acquire_many(cfg.limits.max_connections as u32)).await.is_err() {
-                    warn!("some connections were still open after the grace period");
-                }
+                let drained = async {
+                    if tokio::time::timeout(cfg.limits.shutdown_grace, permits.acquire_many(cfg.limits.max_connections as u32)).await.is_err() {
+                        warn!("some connections were still open after the grace period");
+                    }
+                };
+                // beside the requests in flight, the job manager stops: the engines' runs end on the backend, its marker is written
+                let jobs_stopped = async {
+                    if let Some(start) = jobs_start {
+                        start.abort();
+                    }
+                    if let Some(running) = jobs.lock().await.take() {
+                        running.stop().await;
+                    }
+                };
+                tokio::join!(drained, jobs_stopped);
                 return Ok(());
             }
         }

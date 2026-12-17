@@ -75,6 +75,14 @@ pub struct LaunchOptions {
     pub extra_env: Vec<(String, String)>,
     /// Opt-in: put the Rust front door (crates/ax-server) in front of the backend. `None` keeps the old behaviour.
     pub front_door: Option<FrontDoorOptions>,
+    /// Opt-in: the front door runs the job manager (`ARCHIVE_X_RUST_JOBS=1` for the backend, `--rust-jobs` for the front door). Only with
+    /// a front door; without one the backend keeps the jobs. See [`rust_jobs_requested`].
+    pub rust_jobs: bool,
+}
+
+/// `ARCHIVE_X_RUST_JOBS=1` in the launcher's environment: the Rust job manager is asked for. Off by default.
+pub fn rust_jobs_requested() -> bool {
+    std::env::var("ARCHIVE_X_RUST_JOBS").map(|v| v.trim() == "1").unwrap_or(false)
 }
 
 /// The Rust front door: serves the web app's files itself and forwards everything else to the Python backend.
@@ -224,6 +232,14 @@ impl Backend {
         if let Some(k) = &proxy_key {
             cmd.env("ARCHIVE_X_PROXY_KEY", k);
         }
+        // The backend hands the jobs to the front door only when there is one to take them; an inherited switch is never left on
+        // without it (the backend would wait a minute for a claim that cannot come before it ran them itself).
+        let rust_jobs = opts.rust_jobs && opts.front_door.is_some();
+        if rust_jobs {
+            cmd.env("ARCHIVE_X_RUST_JOBS", "1");
+        } else {
+            cmd.env_remove("ARCHIVE_X_RUST_JOBS");
+        }
         // The same binary runs one-shot Rust work for the backend (`ax-server tool ...`, backups first).
         if let Some(fd) = &opts.front_door {
             cmd.env("ARCHIVE_X_RUST_TOOL", &fd.exe);
@@ -293,11 +309,14 @@ impl Backend {
             match rx.recv_timeout(Duration::from_millis(100)) {
                 Ok(Ok(ready)) => {
                     let front = match (&opts.front_door, &proxy_key) {
-                        (Some(fd), Some(key)) => match start_front_door(fd, key, &secret, ready.port, &log) {
+                        (Some(fd), Some(key)) => match start_front_door(fd, key, &secret, ready.port, rust_jobs, &log) {
                             Ok(f) => Some(f),
                             Err(e) => {
                                 // The app still works without it: fall back to talking to the backend directly.
                                 push_log(&log, format!("front door not started, using the backend directly: {e}"));
+                                if rust_jobs {
+                                    push_log(&log, "the backend runs the jobs itself once its wait for the front door's claim ends".into());
+                                }
                                 None
                             }
                         },
@@ -414,10 +433,21 @@ impl Drop for Backend {
 }
 
 /// Start the front door in front of the backend and wait for it to say which port it bound.
-fn start_front_door(opts: &FrontDoorOptions, key: &str, launch_secret: &str, backend_port: u16, log: &std::sync::Arc<std::sync::Mutex<Vec<String>>>) -> Result<FrontDoor, String> {
+fn start_front_door(
+    opts: &FrontDoorOptions,
+    key: &str,
+    launch_secret: &str,
+    backend_port: u16,
+    rust_jobs: bool,
+    log: &std::sync::Arc<std::sync::Mutex<Vec<String>>>,
+) -> Result<FrontDoor, String> {
     let mut cmd = Command::new(&opts.exe);
     cmd.args(["--listen", "127.0.0.1:0", "--upstream", &format!("127.0.0.1:{backend_port}"), "--upstream-plain", "--print-ready", "--native-routes", &native_routes(), "--dist"])
-        .arg(&opts.dist_dir)
+        .arg(&opts.dist_dir);
+    if rust_jobs {
+        cmd.arg("--rust-jobs");
+    }
+    cmd.env_remove("ARCHIVE_X_RUST_JOBS") // the flag above decides, not what the launcher inherited
         .env("ARCHIVE_X_PROXY_KEY", key)
         .env("ARCHIVE_X_LAUNCH_SECRET", launch_secret)
         .stdin(Stdio::null())

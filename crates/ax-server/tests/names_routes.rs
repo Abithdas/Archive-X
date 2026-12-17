@@ -150,6 +150,7 @@ async fn start_with(keys: (&str, &str), desktop_secret: Option<&str>) -> Door {
         native_routes: vec!["name_search".into(), "name_list".into()],
         launch_secret: desktop_secret.map(String::from),
         session_touch_interval: Duration::from_secs(300),
+        rust_jobs: false,
     });
     tokio::spawn(async move {
         let fetch: Arc<dyn Fetch> = Arc::new(FakeProviders);

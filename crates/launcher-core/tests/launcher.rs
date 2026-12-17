@@ -278,6 +278,48 @@ mod fake {
             b.shutdown(Duration::from_millis(200));
         }
     }
+
+    #[test]
+    fn the_rust_job_manager_is_switched_on_for_both_processes_only_with_a_front_door() {
+        let dir = tempfile::tempdir().unwrap();
+        let seen = dir.path().join("seen.txt");
+        let backend = script(
+            &dir,
+            "backend.sh",
+            &format!(r#"echo "backend=$ARCHIVE_X_RUST_JOBS" >> {s}; echo "ARCHIVE_X_READY {{\"port\": 4545, \"pid\": $$}}"; sleep 5"#, s = seen.display()),
+        );
+        let front = script(
+            &dir,
+            "front.sh",
+            &format!(r#"echo "front=$ARCHIVE_X_RUST_JOBS args=$@" >> {s}; echo "ARCHIVE_X_READY {{\"port\": 5252, \"pid\": $$}}"; sleep 5"#, s = seen.display()),
+        );
+        let dist = dir.path().join("dist");
+        let run = |rust_jobs: bool, front_door: bool| -> String {
+            let _ = std::fs::remove_file(&seen);
+            let mut b = spawn(&LaunchOptions {
+                exe: backend.clone(),
+                ready_timeout: Some(Duration::from_secs(10)),
+                front_door: front_door.then(|| FrontDoorOptions { exe: front.clone(), dist_dir: dist.clone() }),
+                rust_jobs,
+                ..Default::default()
+            })
+            .unwrap();
+            std::thread::sleep(Duration::from_millis(300));
+            b.shutdown(Duration::from_millis(200));
+            std::fs::read_to_string(&seen).unwrap_or_default()
+        };
+        // the switch inherited from the launcher's environment never reaches either process: the option decides
+        std::env::set_var("ARCHIVE_X_RUST_JOBS", "1");
+        let on = run(true, true);
+        let off = run(false, true);
+        // asked for, but there is no front door to take the jobs: the backend keeps them
+        let alone = run(true, false);
+        std::env::remove_var("ARCHIVE_X_RUST_JOBS");
+        assert!(on.contains("backend=1"), "{on}");
+        assert!(on.contains("front= ") && on.contains("--rust-jobs"), "the front door is told by its flag, not by the environment: {on}");
+        assert!(off.contains("backend=\n") && off.contains("front= ") && !off.contains("--rust-jobs"), "{off}");
+        assert_eq!(alone, "backend=\n");
+    }
 }
 
 /// Real frozen backend: ARCHIVE_X_BACKEND_EXE=/path/to/archive-x-backend cargo test -- --ignored

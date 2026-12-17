@@ -422,6 +422,7 @@ dependencies = [
  "ax-core",
  "ax-db",
  "ax-faces",
+ "ax-jobs",
  "ax-names",
  "bytes",
  "flate2",

@@ -29,6 +29,7 @@ ax-faces = { path = "../ax-faces" }
 ax-backup = { path = "../ax-backup" }
 ax-config = { path = "../ax-config" }
 ax-ai = { path = "../ax-ai" }
+ax-jobs = { path = "../ax-jobs" }
 serde_json = { version = "1", features = ["preserve_order"] }
 regex = "1"
 unicode-normalization = "0.1"

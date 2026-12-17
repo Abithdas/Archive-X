@@ -27,12 +27,21 @@ worker's loop), so each beat, failure and registration is also written to a `Wat
 second with what else it looks at that lives here (the pipelines, the isolated workers, the supervised children, Telegram). The
 host's own registration of a run's clock is not in the feed: the Rust manager registers and lets go of a run's clock itself.
 
+The jobs are the Rust manager's only once the front door claims them (`claim`, at its start). Until then a submit waits here as it
+does before `JobManager.start`; a front door that never claims them within `CLAIM_WAIT` seconds leaves them to this process, which
+then starts its own `JobManager` as it does without the switch. After the claim, what this process asks of the manager goes into a
+numbered list of requests the front door reads (a long poll) and answers: a job submitted by an engine or a route, pause all, and an
+operator's pause, resume, recover, skip or stop from a route that is still Python's. A caller on a worker thread waits for the
+answer; one on the event loop cannot (the loop also serves the front door's reads), so its request is sent and it goes on.
+
 The routes that carry this are `/internal/engine/*` in `web/routes_system.py`: only the front door may call them.
 """
 from __future__ import annotations
 
 import asyncio
+import concurrent.futures
 import os
+import threading
 import time
 import traceback
 from dataclasses import dataclass, field
@@ -93,6 +102,101 @@ class WatchFeed:
         return {"events": out, "last": self.seq, "missed": after + 1 < first and after < self.seq}
 
 
+# How long the backend waits for the front door to claim the jobs before it runs them itself.
+CLAIM_WAIT = 60.0
+# How long a caller on a worker thread waits for the manager's answer to a request.
+ANSWER_TIMEOUT = 15.0
+# How many unread requests are kept (a front door that stopped reading must not let them grow for ever).
+REQUESTS_LIMIT = 5000
+
+
+class Requests:
+    """What this process asks of the Rust manager, numbered; the front door reads them and answers each one that waits for it."""
+
+    def __init__(self, limit: int = REQUESTS_LIMIT):
+        self.limit = limit
+        self.items: list[dict] = []
+        self.seq = 0
+        self.waiting: dict[int, concurrent.futures.Future] = {}
+        self.lock = threading.Lock()
+        self.loop: asyncio.AbstractEventLoop | None = None
+        self.changed: asyncio.Event | None = None
+
+    def bind(self, loop: asyncio.AbstractEventLoop) -> None:
+        """The loop the front door's reads wait on (the app's)."""
+        self.loop = loop
+        self.changed = asyncio.Event()
+
+    def post(self, op: str, *, wait: bool = False, **args) -> concurrent.futures.Future | None:
+        """Add a request; with `wait`, the future its answer settles."""
+        future = concurrent.futures.Future() if wait else None
+        with self.lock:
+            self.seq += 1
+            self.items.append({"id": self.seq, "op": op, **args, "wait": wait})
+            if future is not None:
+                self.waiting[self.seq] = future
+            if len(self.items) > self.limit:
+                for dropped in self.items[: len(self.items) - self.limit]:
+                    lost = self.waiting.pop(dropped["id"], None)
+                    if lost is not None and not lost.done():
+                        lost.set_exception(RuntimeError("The job manager did not read the request"))
+                del self.items[: len(self.items) - self.limit]
+        loop, changed = self.loop, self.changed
+        if loop is not None and changed is not None:
+            try:
+                loop.call_soon_threadsafe(changed.set)
+            except RuntimeError:
+                _swallowed_note("engine_host.Requests.post")   # the loop is closed: the app is stopping
+        return future
+
+    async def since(self, after: int, timeout: float) -> dict:
+        """The requests after `after`, waiting up to `timeout` seconds for one; the ones up to `after` were read and are let go."""
+        with self.lock:
+            self.items = [r for r in self.items if r["id"] > after]
+            pending = bool(self.items)
+        if not pending and self.changed is not None:
+            self.changed.clear()
+            with self.lock:
+                pending = bool(self.items)
+            if not pending:
+                try:
+                    await asyncio.wait_for(self.changed.wait(), timeout=max(0.0, min(float(timeout), 60.0)))
+                except asyncio.TimeoutError:
+                    pass
+        with self.lock:
+            return {"requests": [dict(r) for r in self.items if r["id"] > after], "last": self.seq}
+
+    def answer(self, request_id: int, *, ok: bool, value: Any = None, error: str = "") -> bool:
+        with self.lock:
+            future = self.waiting.pop(int(request_id), None)
+        if future is None or future.done():
+            return False
+        if ok:
+            future.set_result(value)
+        else:
+            future.set_exception(ValueError(error or "Refused"))
+        return True
+
+
+class ManagerError(Exception):
+    """An error the Rust manager logged, as `"<type>: <message>"`: the log files it under that type's name, as `db.log_exception` does."""
+
+    @staticmethod
+    def of(text: str) -> Exception:
+        name, sep, message = str(text).partition(": ")
+        if not sep or not name.isidentifier():
+            name, message = "RuntimeError", str(text)
+        return type(name, (ManagerError,), {})(message)
+
+
+def _on_event_loop() -> bool:
+    try:
+        asyncio.get_running_loop()
+        return True
+    except RuntimeError:
+        return False
+
+
 @dataclass
 class _Run:
     job_id: str
@@ -121,6 +225,10 @@ class EngineHost:
                 run.emit("skip_cleared")
         jobs.clear_skip = clear_skip
         self.feed = WatchFeed()
+        self.requests = Requests()
+        self.claimed = False
+        self.fallen_back = False
+        self._claim_event = asyncio.Event()
         self._register_job = self._unregister_job = None
         watchdogs = getattr(jobs, "watchdogs", None)
         if watchdogs is not None:
@@ -175,6 +283,115 @@ class EngineHost:
         out["children"] = children
         out["telegram"] = _telegram_state(getattr(jobs, "telegram", None))
         return out
+
+    # -- the claim, and what this process asks of the manager ---------------------------------------------------------------------
+    def claim(self) -> dict:
+        """The front door takes the jobs: what its manager needs to start over the same database as this process."""
+        if self.fallen_back:
+            return {"claimed": False, "reason": "This process runs the jobs: the front door did not claim them in time"}
+        jobs = self.jobs
+        if not self.claimed:
+            self.claimed = True
+            self.requests.bind(asyncio.get_running_loop())
+            jobs._pending_before_start.clear()   # their rows are queued; the manager's start reads the queue from the database
+            self._claim_event.set()
+            try:
+                from ..operations import automation as content_automation
+                task = asyncio.create_task(content_automation.pause_qbittorrent_automation_torrents(jobs.db), name="pause-qbit-automation-on-boot")
+                self._claim_tasks = [task]
+            except Exception:
+                _swallowed_note("engine_host.EngineHost.claim")
+        import tempfile
+        return {"claimed": True, "launch_id": jobs.recovery.launch_id, "db_path": str(jobs.db.path),
+                "temp_roots": [tempfile.gettempdir(), os.path.join(config.DATA_DIR, "tmp")]}
+
+    async def claim_or_fall_back(self, timeout: float = CLAIM_WAIT) -> bool:
+        """Wait for the front door's claim; without one, this process runs the jobs (`JobManager.start`). True when claimed."""
+        try:
+            await asyncio.wait_for(self._claim_event.wait(), timeout=timeout)
+            return True
+        except asyncio.TimeoutError:
+            pass
+        if self.claimed:
+            return True
+        self.fallen_back = True
+        jobs = self.jobs
+        jobs.engine_host = None
+        jobs.db.log(f"The front door did not take the jobs within {int(timeout)} s; this process runs them", "WARN", event="jobs.rust_manager_fallback")
+        jobs.start()
+        return False
+
+    def release(self, reason: str = "") -> bool:
+        """The front door's manager could not start after its claim: this process runs the jobs after all."""
+        if not self.claimed or self.fallen_back:
+            return False
+        self.fallen_back = True
+        jobs = self.jobs
+        jobs.engine_host = None
+        jobs.db.log(f"The front door gave the jobs back ({reason[:300] or 'no reason given'}); this process runs them", "WARN", event="jobs.rust_manager_released")
+        jobs.start()
+        return True
+
+    def active(self) -> bool:
+        """The Rust manager runs the jobs (claimed, and not given back)."""
+        return self.claimed and not self.fallen_back
+
+    def post(self, op: str, **args) -> None:
+        """A request whose answer nobody waits for."""
+        self.requests.post(op, **args)
+
+    def ask(self, op: str, **args) -> tuple[bool, Any]:
+        """A request whose answer the caller needs: `(True, value)` once answered, or `(False, None)` on the event loop, where it is
+        only sent. A refusal is raised as `ValueError`, as Python's manager raises it."""
+        if _on_event_loop():
+            self.requests.post(op, **args)
+            return False, None
+        future = self.requests.post(op, wait=True, **args)
+        try:
+            return True, future.result(timeout=ANSWER_TIMEOUT)
+        except concurrent.futures.TimeoutError:
+            raise RuntimeError("The job manager did not answer in time")
+
+    async def ask_async(self, op: str, **args) -> Any:
+        """`ask`, for a caller on the event loop that can wait."""
+        future = self.requests.post(op, wait=True, **args)
+        try:
+            return await asyncio.wait_for(asyncio.wrap_future(future), timeout=ANSWER_TIMEOUT)
+        except asyncio.TimeoutError:
+            raise RuntimeError("The job manager did not answer in time")
+
+    # -- the Media Manager runner, which stays this process's ---------------------------------------------------------------------
+    @staticmethod
+    def runner_state() -> dict:
+        """What the Rust manager reads of the runner: the lifecycle monitor's view and the watchdog's snapshot."""
+        from ..media_manager.runner import RUNNER
+        snap = RUNNER.snapshot(since=10**12)
+        return {"last_job_id": _plain(RUNNER.last_job_id), "running": bool(RUNNER.running), "error": str(RUNNER.error) if RUNNER.error else None,
+                "finished": RUNNER.completed is not None or bool(RUNNER.seq),
+                "snapshot": {"job_id": _plain(snap.get("job_id")), "running": bool(snap.get("running")),
+                             "last_heartbeat_age": snap.get("last_heartbeat_age"), "seq": snap.get("seq", 0)}}
+
+    @staticmethod
+    def runner_action(action: str, job_id: str | None) -> bool:
+        """An effect of a control on the runner, done as Python's manager does it: pause, resume or stop it when its current or last job
+        is `job_id`; `stop` without a job stops it if it runs (the manager is stopping)."""
+        from ..media_manager.runner import RUNNER
+        if job_id is None:
+            if action == "stop" and RUNNER.running:
+                RUNNER.stop()
+                return True
+            return False
+        if RUNNER.job_id != job_id and RUNNER.last_job_id != job_id:
+            return False
+        if action == "pause":
+            RUNNER.pause()
+        elif action == "resume":
+            RUNNER.resume()
+        elif action == "stop":
+            RUNNER.stop()
+        else:
+            return False
+        return True
 
     # -- the operator's controls, pushed by the manager --------------------------------------------------------------------------
     def control(self, *, paused_all: bool | None = None, job_id: str | None = None, cancel: bool | None = None,

@@ -175,6 +175,7 @@ async fn start_door_over(routes: &[&str], with_channels: bool, touch: Duration, 
         native_routes: routes.iter().map(|s| s.to_string()).collect(),
         launch_secret: None,
         session_touch_interval: touch,
+        rust_jobs: false,
     });
     tokio::spawn(async move {
         let _ = server::serve(l, cfg, std::future::pending()).await;
@@ -350,6 +351,7 @@ async fn an_unreadable_library_is_a_503_not_a_wrong_answer() {
         native_routes: vec!["photos_channels".into()],
         launch_secret: None,
         session_touch_interval: Duration::from_secs(300),
+        rust_jobs: false,
     });
     tokio::spawn(async move {
         let _ = server::serve(l, cfg, std::future::pending()).await;
@@ -375,6 +377,7 @@ fn an_unknown_route_name_is_refused_at_start() {
         native_routes: vec![],
         launch_secret: None,
         session_touch_interval: Duration::from_secs(300),
+        rust_jobs: false,
     });
     let e = native::Native::new(&["nonsense".to_string()], None, proxy, Duration::from_secs(1)).err().unwrap();
     assert!(e.contains("unknown native route") && e.contains("photos_channels"), "{e}");

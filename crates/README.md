@@ -67,6 +67,10 @@ The frozen API description is `docs/api/openapi.json` (routes: `docs/api/routes.
 the binary and web app can be found (set `ARCHIVE_X_RUST_FRONT_DOOR=0` to turn it off); otherwise it starts exactly as before. A failure to
 start the front door falls back to the plain backend.
 
+`ARCHIVE_X_RUST_JOBS=1` (off by default) also has the front door run the job manager (`ax-server` `jobs.rs`, `LaunchOptions.rust_jobs`):
+the backend is started with the switch and the front door with `--rust-jobs`, only when there is a front door. The backend waits up to 60 s
+for the front door to claim the jobs and runs them itself if it does not, or if the front door gives them back.
+
 ## ax-db, sessions and the cross-site guard (steps 3 and 4)
 
 Building blocks for the routes Rust answers itself. They are used only by routes you switch on (next section).

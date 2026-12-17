@@ -364,3 +364,217 @@ def test_the_routes_are_the_front_doors_only(monkeypatch, tmp_path):
     assert c.get("/internal/engine/watch?after=x", headers=key).status_code == 400
     assert c.get("/internal/engine/watch", headers=key).json()["events"] is not None
     assert c.get("/internal/engine/watch").status_code == 404
+
+
+def test_the_claim_hands_the_jobs_over_and_what_this_process_asks_reaches_the_manager():
+    db, jobs, host = _host()
+    jobs.engine_host = host
+    jid = db.create_job(KIND, "", "", False)
+    jobs.submit(jid)
+    assert jobs._pending_before_start == [jid], "before the claim a submit waits, as before the manager's start"
+    assert jobs._rust_manager() is None
+
+    async def answer_next(after, value=None, *, ok=True, error=""):
+        got = await host.requests.since(after, timeout=5)
+        assert got["requests"], "a request within 5 s"
+        r = got["requests"][-1]
+        host.requests.answer(r["id"], ok=ok, value=value, error=error)
+        return r
+
+    async def go():
+        claim = host.claim()
+        assert claim["claimed"] is True and claim["launch_id"] == jobs.recovery.launch_id and claim["db_path"] == str(db.path)
+        assert len(claim["temp_roots"]) == 2
+        assert jobs._pending_before_start == [], "the queued rows are the manager's to read"
+        assert host.claim()["claimed"] is True, "a second claim (a front door started again) is answered the same"
+        assert jobs._rust_manager() is host and host.active()
+        assert (await host.requests.since(0, timeout=0))["requests"] == []
+
+        jobs.submit(jid)
+        got = await host.requests.since(0, timeout=1)
+        assert got["requests"] == [{"id": 1, "op": "submit", "job_id": jid, "wait": False}] and got["last"] == 1
+        assert (await host.requests.since(1, timeout=0))["requests"] == [], "what was read is let go"
+
+        # a caller on a worker thread waits for the answer; a refusal is Python's ValueError
+        loop = asyncio.get_running_loop()
+        waiting = loop.run_in_executor(None, jobs.pause_job, jid)
+        r = await answer_next(1, "PAUSED")
+        assert r["op"] == "pause_job" and r["wait"] is True and r["job_id"] == jid
+        assert await waiting == "PAUSED"
+        waiting = loop.run_in_executor(None, jobs.resume_job, jid)
+        await answer_next(r["id"], ok=False, error="Job cannot be resumed from QUEUED")
+        try:
+            await waiting
+            raise AssertionError("refused")
+        except ValueError as exc:
+            assert str(exc) == "Job cannot be resumed from QUEUED"
+        try:
+            await loop.run_in_executor(None, jobs.cancel, "nobody")
+            raise AssertionError("refused")
+        except ValueError as exc:
+            assert str(exc) == "Job not found", "a missing job is refused here, at once"
+
+        # on the event loop nobody can wait: the request is sent and the status now is the answer
+        db.update_job(jid, status="RUNNING")
+        mark = host.requests.seq
+        assert jobs.cancel(jid) == "RUNNING"
+        sent = (await host.requests.since(mark, timeout=1))["requests"]
+        assert [(x["op"], x["wait"]) for x in sent] == [("cancel", False)]
+        # a route on the loop that needs the state reached waits for it
+        stopping = asyncio.create_task(jobs.cancel_and_wait(jid))
+        r = await answer_next(sent[-1]["id"], "CANCEL_REQUESTED")
+        assert r["op"] == "cancel" and await stopping == "CANCEL_REQUESTED"
+        recovering = asyncio.create_task(jobs.recover_job(jid))
+        r = await answer_next(r["id"], {"ok": True, "action": "recovered", "status": "QUEUED"})
+        assert await recovering == {"ok": True, "action": "recovered", "status": "QUEUED"}
+
+        jobs.skip_current(jid)
+        jobs.pause()
+        jobs.resume()
+        sent = (await host.requests.since(r["id"], timeout=1))["requests"]
+        assert [(x["op"], x.get("paused")) for x in sent] == [("skip_current", None), ("set_paused", True), ("set_paused", False)]
+        assert jid not in jobs._skip_current, "the manager pushes the skip back into the set"
+        assert host.requests.answer(999, ok=True) is False, "an answer nobody waits for"
+    _run(go())
+
+
+def _logged(db, text):
+    db.flush_event_buffer()
+    with db.lock:
+        return db.conn.execute("SELECT 1 FROM events WHERE message LIKE ?", (f"%{text}%",)).fetchone() is not None
+
+
+def test_a_backend_that_is_never_claimed_runs_the_jobs_itself():
+    db, jobs, host = _host()
+    jobs.engine_host = host
+
+    async def go():
+        assert await host.claim_or_fall_back(timeout=0.05) is False
+        assert jobs.engine_host is None and jobs.queue is not None, "its own manager started"
+        assert host.claim()["claimed"] is False, "a claim that comes too late is refused"
+        assert not host.active() and host.release("late") is False
+        await jobs.stop()
+    _run(go())
+    assert _logged(db, "did not take the jobs")
+
+
+def test_jobs_the_front_door_could_not_start_go_back_to_the_backend():
+    db, jobs, host = _host()
+    jobs.engine_host = host
+
+    async def go():
+        host.claim()
+        waiting = asyncio.create_task(host.claim_or_fall_back(timeout=5))
+        assert await waiting is True
+        assert host.release("database locked") is True
+        assert jobs.engine_host is None and jobs.queue is not None
+        assert host.release("again") is False
+        await jobs.stop()
+    _run(go())
+    assert _logged(db, "gave the jobs back (database locked)")
+
+
+def test_requests_that_were_never_read_are_let_go():
+    from telegram_archive.jobs.engine_host import Requests
+    r = Requests(limit=2)
+    waited = r.post("cancel", wait=True, job_id="a")
+    r.post("submit", job_id="b")
+    r.post("submit", job_id="c")
+    assert [x["job_id"] for x in r.items] == ["b", "c"]
+    try:
+        waited.result(timeout=0)
+        raise AssertionError("let go")
+    except RuntimeError as exc:
+        assert "did not read" in str(exc)
+
+
+def test_an_error_the_manager_logged_keeps_its_type():
+    from telegram_archive.jobs.engine_host import ManagerError
+    e = ManagerError.of("ValueError: no such job")
+    assert type(e).__name__ == "ValueError" and str(e) == "no such job"
+    e = ManagerError.of("not a type: x")
+    assert type(e).__name__ == "RuntimeError" and str(e) == "not a type: x"
+
+
+def test_the_media_manager_runner_as_the_manager_reads_and_moves_it(monkeypatch):
+    from telegram_archive.jobs.engine_host import EngineHost
+    from telegram_archive.media_manager import runner as runner_module
+
+    class Fake:
+        def __init__(self):
+            self.job_id, self.last_job_id, self.running, self.error, self.completed, self.seq = "j1", "j0", True, None, None, 3
+            self.done = []
+
+        def snapshot(self, since=0):
+            return {"job_id": self.job_id, "running": self.running, "last_heartbeat_age": 1.5, "seq": self.seq, "lines": []}
+
+        def pause(self):
+            self.done.append("pause")
+
+        def resume(self):
+            self.done.append("resume")
+
+        def stop(self):
+            self.done.append("stop")
+    fake = Fake()
+    monkeypatch.setattr(runner_module, "RUNNER", fake)
+    assert EngineHost.runner_state() == {"last_job_id": "j0", "running": True, "error": None, "finished": True,
+                                         "snapshot": {"job_id": "j1", "running": True, "last_heartbeat_age": 1.5, "seq": 3}}
+    fake.error, fake.seq = RuntimeError("boom"), 0
+    assert EngineHost.runner_state()["error"] == "boom" and EngineHost.runner_state()["finished"] is False
+    assert EngineHost.runner_action("pause", "j1") and EngineHost.runner_action("resume", "j0") and EngineHost.runner_action("stop", "j1")
+    assert not EngineHost.runner_action("pause", "other"), "only for the runner's current or last job"
+    assert not EngineHost.runner_action("jump", "j1")
+    assert EngineHost.runner_action("stop", None), "the manager is stopping: stop it if it runs"
+    fake.running = False
+    assert not EngineHost.runner_action("stop", None)
+    assert fake.done == ["pause", "resume", "stop", "stop"]
+
+
+def test_the_claim_requests_runner_and_log_routes(monkeypatch, tmp_path):
+    from fastapi.testclient import TestClient
+    from telegram_archive import config
+    from telegram_archive.app import create_app
+    from telegram_archive.core.database import Database
+    monkeypatch.setattr(config, "SECRETS_PATH", tmp_path / "secrets.json")
+    monkeypatch.setattr(config, "METADATA_KEYS_PATH", tmp_path / "provider_keys.json")
+    monkeypatch.setenv("ARCHIVE_X_PROXY_KEY", "k" * 32)
+    monkeypatch.setenv("ARCHIVE_X_RUST_JOBS", "1")
+    key = {"x-archive-x-internal": "k" * 32}
+    db = Database()
+    app = create_app(db=db)
+    c = TestClient(app, base_url="http://archive.test", client=("127.0.0.1", 5000))
+    for method, path in (("post", "/internal/engine/claim"), ("get", "/internal/engine/requests"), ("post", "/internal/engine/answer"),
+                         ("get", "/internal/engine/runner"), ("post", "/internal/engine/runner"), ("post", "/internal/engine/log"),
+                         ("post", "/internal/engine/release")):
+        assert getattr(c, method)(path).status_code == 404, f"{path}: the front door's only"
+    claim = c.post("/internal/engine/claim", headers=key).json()
+    assert claim["claimed"] is True and claim["db_path"] == str(db.path)
+    assert c.get("/internal/engine/requests?after=x", headers=key).status_code == 400
+    assert c.get("/internal/engine/requests?timeout=nan", headers=key).status_code == 400
+    assert c.get("/internal/engine/requests?timeout=0", headers=key).json() == {"requests": [], "last": 0}
+    assert c.post("/internal/engine/answer", headers=key, json={"id": "1", "ok": True}).status_code == 400
+    assert c.post("/internal/engine/answer", headers=key, json={"id": True, "ok": True}).status_code == 400
+    assert c.post("/internal/engine/answer", headers=key, json={"id": 1, "ok": False, "error": 5}).status_code == 400
+    assert c.post("/internal/engine/answer", headers=key, json={"id": 1, "ok": True}).json() == {"ok": True, "known": False}
+    assert set(c.get("/internal/engine/runner", headers=key).json()) == {"last_job_id", "running", "error", "finished", "snapshot"}
+    assert c.post("/internal/engine/runner", headers=key, json={"action": "jump"}).status_code == 400
+    assert c.post("/internal/engine/runner", headers=key, json={"action": "stop", "job_id": 5}).status_code == 400
+    assert c.post("/internal/engine/runner", headers=key, json={"action": "pause", "job_id": "nobody"}).json() == {"ok": True, "done": False}
+    assert c.post("/internal/engine/log", headers=key, json={"message": ""}).status_code == 400
+    assert c.post("/internal/engine/log", headers=key, json={"message": "m", "level": "LOUD"}).status_code == 400
+    assert c.post("/internal/engine/log", headers=key, json={"message": "m", "details": [1]}).status_code == 400
+    assert c.post("/internal/engine/log", headers=key, json={"message": "m", "job_id": 7}).status_code == 400
+    body = {"message": "Probe failed hard", "level": "ERROR", "event": "job.probe", "job_id": "jx", "operation": "Probe",
+            "details": {"n": 1}, "error": "OSError: disk gone"}
+    assert c.post("/internal/engine/log", headers=key, json=body).json() == {"ok": True}
+    line = next(e for e in db.recent_events(50) if e.get("message") == "Probe failed hard")
+    assert line["level"] == "ERROR"
+    from telegram_archive.core import shutdown_flag
+    try:
+        with TestClient(app, base_url="http://archive.test", client=("127.0.0.1", 5000)) as live:
+            released = live.post("/internal/engine/release", headers=key, json={"reason": "test"}).json()
+            assert released == {"ok": True, "released": True}
+            assert live.post("/internal/engine/claim", headers=key).status_code == 404, "the jobs are this process's now"
+    finally:
+        shutdown_flag.STOPPING.clear()   # the app's exit raised it; the tests after this one start with it down

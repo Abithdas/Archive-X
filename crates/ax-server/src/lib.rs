@@ -3,6 +3,7 @@ pub mod auth;
 pub mod config;
 pub mod desktop_guard;
 pub mod guard;
+pub mod jobs;
 pub mod learning;
 pub mod names;
 pub mod native;

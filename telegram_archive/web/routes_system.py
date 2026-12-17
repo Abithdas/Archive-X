@@ -628,6 +628,95 @@ def register_system_routes(
             raise HTTPException(400, "job_id is a job's id or absent")
         return JSONResponse(engine_host.control(job_id=job_id, **flags), headers={"Cache-Control": "no-store"})
 
+    @router.post("/internal/engine/claim")
+    async def internal_engine_claim(request: Request):
+        """The front door's manager takes the jobs: where the database is, this run's launch id and the temporary folders to tidy."""
+        engine_host = _engine_host(request)
+        return JSONResponse(engine_host.claim(), headers={"Cache-Control": "no-store"})
+
+    @router.post("/internal/engine/release")
+    async def internal_engine_release(request: Request):
+        """The front door's manager could not start after its claim: `{"reason"}`; this process runs the jobs."""
+        engine_host = _engine_host(request)
+        try:
+            body = await request.json()
+        except ValueError:
+            body = {}
+        reason = body.get("reason") if isinstance(body, dict) else ""
+        return JSONResponse({"ok": True, "released": engine_host.release(reason if isinstance(reason, str) else "")}, headers={"Cache-Control": "no-store"})
+
+    @router.get("/internal/engine/requests")
+    async def internal_engine_requests(request: Request):
+        """What this process asks of the manager after request `after` (a job submitted, a control), waiting up to `timeout` seconds."""
+        engine_host = _engine_host(request)
+        try:
+            after = int(request.query_params.get("after", "0"))
+            timeout = float(request.query_params.get("timeout", "20"))
+        except ValueError:
+            raise HTTPException(400, "after is a whole number and timeout a number of seconds")
+        if timeout != timeout:
+            raise HTTPException(400, "after is a whole number and timeout a number of seconds")
+        return JSONResponse(await engine_host.requests.since(after, timeout), headers={"Cache-Control": "no-store"})
+
+    @router.post("/internal/engine/answer")
+    async def internal_engine_answer(request: Request):
+        """The manager's answer to a request: `{"id", "ok", "value"?, "error"?}`."""
+        engine_host = _engine_host(request)
+        try:
+            body = await request.json()
+        except ValueError:
+            raise HTTPException(400, "A JSON object")
+        if not isinstance(body, dict) or not isinstance(body.get("id"), int) or isinstance(body.get("id"), bool) or not isinstance(body.get("ok"), bool):
+            raise HTTPException(400, "A JSON object with a whole-number id and ok true or false")
+        error = body.get("error") or ""
+        if not isinstance(error, str):
+            raise HTTPException(400, "error is a text")
+        known = engine_host.requests.answer(body["id"], ok=body["ok"], value=body.get("value"), error=error[:1000])
+        return JSONResponse({"ok": True, "known": known}, headers={"Cache-Control": "no-store"})
+
+    @router.get("/internal/engine/runner")
+    async def internal_engine_runner(request: Request):
+        """The Media Manager runner's state, as the manager's lifecycle monitor and watchdog read it."""
+        engine_host = _engine_host(request)
+        return JSONResponse(engine_host.runner_state(), headers={"Cache-Control": "no-store"})
+
+    @router.post("/internal/engine/runner")
+    async def internal_engine_runner_action(request: Request):
+        """A control's effect on the runner: `{"action": "pause" | "resume" | "stop", "job_id"?}`."""
+        engine_host = _engine_host(request)
+        try:
+            body = await request.json()
+        except ValueError:
+            raise HTTPException(400, "A JSON object")
+        if not isinstance(body, dict) or body.get("action") not in ("pause", "resume", "stop"):
+            raise HTTPException(400, "An action of pause, resume or stop")
+        job_id = body.get("job_id")
+        if job_id is not None and (not isinstance(job_id, str) or not job_id or len(job_id) > 200):
+            raise HTTPException(400, "job_id is a job's id or absent")
+        return JSONResponse({"ok": True, "done": engine_host.runner_action(body["action"], job_id)}, headers={"Cache-Control": "no-store"})
+
+    @router.post("/internal/engine/log")
+    async def internal_engine_log(request: Request):
+        """One line of the manager's in the event log, with what `db.log` files it under: `{"message", "level", "event", "job_id"?,
+        "operation"?, "details"?, "error"?}` (`error` as `"<type>: <message>"`)."""
+        _engine_host(request)
+        try:
+            body = await request.json()
+        except ValueError:
+            raise HTTPException(400, "A JSON object")
+        if not isinstance(body, dict):
+            raise HTTPException(400, "A JSON object")
+        message, level, event = body.get("message"), body.get("level", "INFO"), body.get("event", "application")
+        if not isinstance(message, str) or not message or level not in ("DEBUG", "INFO", "WARN", "ERROR", "CRITICAL") or not isinstance(event, str) or not event:
+            raise HTTPException(400, "A message, a level and an event")
+        job_id, operation, details, error = body.get("job_id"), body.get("operation"), body.get("details"), body.get("error")
+        if any(v is not None and not isinstance(v, str) for v in (job_id, operation, error)) or (details is not None and not isinstance(details, dict)):
+            raise HTTPException(400, "job_id, operation and error are texts, details an object")
+        from ..jobs.engine_host import ManagerError
+        db.log(message[:4000], level, event=event[:200], job_id=job_id, operation=operation, details=details,
+               error=ManagerError.of(error) if error else None)
+        return JSONResponse({"ok": True}, headers={"Cache-Control": "no-store"})
+
     @router.get("/api/app/ping")
     async def app_ping(request: Request):
         """Lightweight authenticated liveness probe used by the Exit app status screen."""

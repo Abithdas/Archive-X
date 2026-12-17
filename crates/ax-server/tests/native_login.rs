@@ -111,6 +111,7 @@ async fn door(secrets: &[(&str, Value)], rows: &[(&str, &str)]) -> Door {
         native_routes: vec!["all".into()],
         launch_secret: None,
         session_touch_interval: Duration::from_secs(300),
+        rust_jobs: false,
     });
     tokio::spawn(async move {
         let _ = server::serve(l, cfg, std::future::pending()).await;
