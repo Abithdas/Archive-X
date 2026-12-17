@@ -1,15 +1,17 @@
-//! Two of the diagnostics summary's feature areas, `telegram_transfer_diagnostics` and `content_automation_diagnostics` of
-//! `core/diagnostics.py`: bounded evidence for the Telegram Transfer Manager and for Content Automation, joined from the durable job
-//! rows, a few counts and the recent structured events.
+//! The diagnostics summary's feature areas, `metadata_assets_diagnostics`, `telegram_transfer_diagnostics` and
+//! `content_automation_diagnostics` of `core/diagnostics.py`: bounded evidence for Metadata & Assets, the Telegram Transfer Manager and
+//! Content Automation, joined from the durable job rows, a few counts and the recent structured events.
 //!
 //! What they read from the database and the event stream is behind [`AreaHost`]. Python collects inside one `try`: when something
 //! raises, what was gathered so far is kept and `collection_error` names the exception (`"AttributeError: 'list' object has no
-//! attribute 'get'"`); the same happens here, with the messages Python writes for what the port can raise itself. A job detail Python's
+//! attribute 'get'"`; for Metadata & Assets, `{"type", "message"}`); the same happens here, with the messages Python writes for what the port can raise itself. A job detail Python's
 //! `json` reads and serde does not, or a number `int()` reads that this port does not, gives [`Unsure`].
 //!
-//! Recorded from Python over a real database by `tools/parity/gen_areas_vectors.py` and replayed by `tests/areas.rs`.
+//! Recorded from Python over a real database by `tools/parity/gen_areas_vectors.py` and replayed by `tests/areas.rs`; Metadata & Assets
+//! by `tools/parity/gen_metadata_area_vectors.py` and `tests/metadata_area.rs`.
 
-use crate::diagnostics::loads;
+use crate::diagnostics::{loads, safe};
+use crate::metadata_progress::progress_snapshot;
 use crate::py::{py_repr, py_str, truthy, Unsure};
 use ax_core::scene_parser::py_strip;
 use ax_core::text::casefold;
@@ -34,6 +36,12 @@ pub trait AreaHost {
     fn automation_count(&mut self, which: &str) -> Result<Value, String>;
     /// `structured_event_tail(limit)` (`crate::diagnostics::structured_event_tail`).
     fn event_tail(&mut self, limit: i64) -> Result<Vec<Value>, Unsure>;
+    /// `resource_registry.media_readiness_stats(db)`: the publication counts of every video.
+    fn media_readiness(&mut self) -> Result<Value, String>;
+    /// `time.time()`, for the progress of a job whose checkpoint has no clock yet.
+    fn now(&mut self) -> f64;
+    /// `swallowed.note(where)`: an error the area recovered from (a checkpoint the progress snapshot could not read).
+    fn note_ignored(&mut self, place: &str);
 }
 
 /// Why collecting stopped.
@@ -159,6 +167,104 @@ fn push(result: &mut Map<String, Value>, key: &str, item: Value) {
     if let Some(Value::Array(items)) = result.get_mut(key) {
         items.push(item);
     }
+}
+
+const METADATA: &str = "METADATA_CHANNEL_PIPELINE";
+
+/// `metadata_assets_diagnostics(db, limit=...)`: the Metadata & Assets jobs among the latest 1 to 25 jobs, each with its progress
+/// ([`progress_snapshot`]), the errors of the jobs, of their channels and of their failed phases, the publication counts, and the
+/// warnings among the recent events of those jobs (the last 100 issues). The whole result is redacted (`_safe`; Python also redacts each
+/// event's error and details on their own, which the whole result's redaction covers).
+pub fn metadata_assets(host: &mut dyn AreaHost, limit: i64) -> Result<Value, Unsure> {
+    let mut result = json!({"job_type": METADATA, "active": [], "recent": [], "issues": [], "publication": {}}).as_object().cloned().expect("an object");
+    match collect_metadata(host, limit, &mut result) {
+        Ok(()) => {}
+        Err(Stop::Unsure) => return Err(Unsure),
+        Err(Stop::Raised(text)) => {
+            let (kind, message) = text.split_once(": ").unwrap_or((text.as_str(), ""));
+            result.insert("collection_error".into(), json!({"type": kind, "message": head(message, 1000)}));
+        }
+    }
+    Ok(safe(&Value::Object(result)))
+}
+
+fn collect_metadata(host: &mut dyn AreaHost, limit: i64, result: &mut Map<String, Value>) -> Result<(), Stop> {
+    let rows: Vec<Map<String, Value>> = host.jobs(limit.clamp(1, 25))?.into_iter().filter(|j| py_str(&or(&field(j, "job_type"), json!(""))) == METADATA).collect();
+    let active_ids: BTreeSet<String> = host.active_jobs(METADATA)?.iter().map(|j| py_str(&field(j, "id"))).collect();
+    for job in &rows {
+        let jid = py_str(&or(&field(job, "id"), json!("")));
+        // `job.get("detail") or "{}"`: whatever is falsy reads as an empty checkpoint either way
+        let snapshot = progress_snapshot(&field(job, "detail"), host.now())?;
+        if snapshot.fell_back {
+            host.note_ignored("metadata_channel_pipeline.progress_snapshot");
+        }
+        let progress = snapshot.value;
+        // the snapshot has no readiness of its own: Python reads one that is never there
+        let readiness = match progress.get("readiness") {
+            Some(Value::Object(m)) => Value::Object(m.clone()),
+            _ => json!({}),
+        };
+        let error = text_or_blank(job, "error");
+        let item = json!({
+            "job_id": jid, "status": text_or_blank(job, "status"), "created_at": text_or_blank(job, "created_at"),
+            "updated_at": text_or_blank(job, "updated_at"), "completed": int_or_zero(&field(job, "completed"))?,
+            "total": int_or_zero(&field(job, "total"))?, "current_operation": text_or_blank(job, "current_operation"),
+            "current_item": text_or_blank(job, "current_item"), "error": error, "progress": progress, "readiness": readiness,
+        });
+        push(result, if active_ids.contains(&jid) { "active" } else { "recent" }, item.clone());
+        if truthy(&error) {
+            push(result, "issues", json!({"job_id": jid, "source": "job", "level": "ERROR", "message": head(&py_str(&error), 1000)}));
+        }
+        for channel in item["progress"]["channels"].as_array().into_iter().flatten() {
+            let channel_error = &channel["error"];
+            if truthy(channel_error) {
+                push(
+                    result,
+                    "issues",
+                    json!({"job_id": jid, "source": "channel", "channel_id": channel["channel_id"], "level": "ERROR", "message": head(&py_str(channel_error), 1000)}),
+                );
+            }
+            for phase in channel["phases"].as_array().into_iter().flatten() {
+                if phase["state"] == "FAILED" {
+                    let message = if truthy(channel_error) { py_str(channel_error) } else { "Phase failed".into() };
+                    push(
+                        result,
+                        "issues",
+                        json!({"job_id": jid, "source": "phase", "channel_id": channel["channel_id"], "phase": phase["phase"], "level": "ERROR", "message": head(&message, 1000)}),
+                    );
+                }
+            }
+        }
+    }
+    result.insert("publication".into(), host.media_readiness()?);
+    let job_ids: BTreeSet<String> = ["active", "recent"].iter().flat_map(|k| result[*k].as_array().cloned().unwrap_or_default()).map(|x| py_str(&x["job_id"])).collect();
+    for event in host.event_tail(300)? {
+        let job_id = or(get(&event, "job_id")?, json!(""));
+        if !job_ids.contains(&py_str(&job_id)) {
+            continue;
+        }
+        let level = py_str(&or(get(&event, "level")?, json!("")));
+        if !level.is_ascii() {
+            return Err(Stop::Unsure);
+        }
+        if ISSUE_LEVELS.contains(&level.to_ascii_uppercase().as_str()) {
+            push(
+                result,
+                "issues",
+                json!({
+                    "job_id": event["job_id"], "source": "event", "timestamp": event["ts"], "level": event["level"], "event": event["event"],
+                    "operation": event["operation"], "message": head(&py_str(&or(&event["message"], json!(""))), 1000),
+                    "error": or(&event["error"], json!({})), "details": or(&event["details"], json!({})),
+                }),
+            );
+        }
+    }
+    if let Some(Value::Array(issues)) = result.get_mut("issues") {
+        if issues.len() > 100 {
+            issues.drain(..issues.len() - 100);
+        }
+    }
+    Ok(())
 }
 
 /// `telegram_transfer_diagnostics(db, limit=...)`: the transfer, upload and Media Manager jobs among the latest, with the jobs they

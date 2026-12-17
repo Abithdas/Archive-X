@@ -6,6 +6,7 @@ pub mod areas;
 pub mod diagnostics;
 pub mod issue_digest;
 pub mod log_bundle;
+pub mod metadata_progress;
 pub mod observability;
 pub mod py;
 pub mod report;

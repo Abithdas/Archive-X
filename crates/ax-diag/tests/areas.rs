@@ -56,6 +56,16 @@ impl AreaHost for Recorded {
         self.tail_asked.push(limit);
         Ok(self.events.clone())
     }
+    // the Metadata & Assets area's reads (`tests/metadata_area.rs`)
+    fn media_readiness(&mut self) -> Result<Value, String> {
+        unreachable!("not read by these areas")
+    }
+    fn now(&mut self) -> f64 {
+        unreachable!("not read by these areas")
+    }
+    fn note_ignored(&mut self, _place: &str) {
+        unreachable!("not read by these areas")
+    }
 }
 
 #[test]
