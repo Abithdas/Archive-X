@@ -64,6 +64,15 @@ def rust_manager_enabled() -> bool:
 STEP_TIMEOUT = 300.0
 
 
+def engines_running(jobs) -> bool:
+    """Whether a job's engine runs in this process now: one this process's manager runs, or one the front door's manager had it start
+    (`EngineHost.runs`), which holds its worker slot just the same."""
+    if any(not t.done() for t in jobs.running.values()):
+        return True
+    host = getattr(jobs, "engine_host", None)
+    return host is not None and any(run.task is not None and not run.task.done() for run in list(host.runs.values()))
+
+
 def failure(exc: BaseException) -> dict[str, Any]:
     """What the Rust manager needs of an exception to settle the job: `orchestrator.classify_failure` reads its type and text."""
     return {
@@ -104,8 +113,15 @@ class WatchFeed:
 
 # How long the backend waits for the front door to claim the jobs before it runs them itself.
 CLAIM_WAIT = 60.0
+
+# The front door's manager sends its watchdog's view every two seconds (`/internal/engine/watchdogs`); a view older than this is not
+# shown, and this process's own watchdog answers instead.
+WATCHDOG_VIEW_FRESH = 10.0
 # How long a caller on a worker thread waits for the manager's answer to a request.
 ANSWER_TIMEOUT = 15.0
+# How long the app's exit waits for the Rust manager to stop (it ends the runs, up to 4 s, and sends what it had to say, up to 2 s); the
+# launcher ends the process tree 12 s after asking it to stop.
+STOP_MANAGER_WAIT = 8.0
 # How many unread requests are kept (a front door that stopped reading must not let them grow for ever).
 REQUESTS_LIMIT = 5000
 
@@ -230,9 +246,43 @@ class EngineHost:
         self.fallen_back = False
         self._claim_event = asyncio.Event()
         self._register_job = self._unregister_job = None
+        self.watchdog_view: dict | None = None
+        self.watchdog_view_at = 0.0
         watchdogs = getattr(jobs, "watchdogs", None)
         if watchdogs is not None:
             self._feed_watchdogs(watchdogs)
+            self._show_watchdog_view(watchdogs)
+
+    def _show_watchdog_view(self, watchdogs) -> None:
+        """While the front door runs the jobs, this process's watchdog does not evaluate them (its loop is the Rust manager's): what
+        reads `jobs.watchdogs.snapshot()` here (a job's page, the runtime snapshot) gets the front door's view while it is fresh."""
+        own = watchdogs.snapshot
+
+        def snapshot():
+            view = self.watchdog_view
+            if self.active() and view is not None and time.monotonic() - self.watchdog_view_at < WATCHDOG_VIEW_FRESH:
+                import copy
+                return copy.deepcopy(view)
+            return own()
+        watchdogs.snapshot = snapshot
+
+    async def stop_manager(self, timeout: float = STOP_MANAGER_WAIT) -> bool:
+        """The app is about to exit: the Rust manager stops while this process still serves its calls (the engines' runs end as at a
+        shutdown, and the manager writes the clean-shutdown marker). True when it said it stopped; a manager that does not answer in time
+        leaves the runs to `stop`, and the next start to recovery."""
+        if not self.active():
+            return False
+        try:
+            await asyncio.wait_for(asyncio.wrap_future(self.requests.post("stop", wait=True)), timeout=timeout)
+            return True
+        except (asyncio.TimeoutError, RuntimeError, ValueError) as exc:
+            self.jobs.db.log(f"The job manager did not stop before the exit ({type(exc).__name__}: {exc})", "WARN", event="jobs.rust_manager_stop_failed")
+            return False
+
+    def take_watchdog_view(self, view: dict) -> None:
+        """The front door's watchdog snapshot (`WatchdogManager.snapshot`'s shape)."""
+        self.watchdog_view = view
+        self.watchdog_view_at = time.monotonic()
 
     def _feed_watchdogs(self, watchdogs) -> None:
         """Write what the engines tell the watchdog into the feed too."""

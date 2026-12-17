@@ -67,13 +67,17 @@ The frozen API description is `docs/api/openapi.json` (routes: `docs/api/routes.
 the binary and web app can be found (set `ARCHIVE_X_RUST_FRONT_DOOR=0` to turn it off); otherwise it starts exactly as before. A failure to
 start the front door falls back to the plain backend.
 
-`ARCHIVE_X_RUST_JOBS=1` (off by default) also has the front door run the job manager (`ax-server` `jobs.rs`, `LaunchOptions.rust_jobs`):
+The front door also runs the job manager, by default (`ARCHIVE_X_RUST_JOBS=0` in the launcher's environment turns it off) (`ax-server` `jobs.rs`, `LaunchOptions.rust_jobs`):
 the backend is started with the switch and the front door with `--rust-jobs`, only when there is a front door. The backend waits up to 60 s
 for the front door to claim the jobs and runs them itself if it does not, or if the front door gives them back.
 While the front door runs the jobs it also answers the job controls (`jobs_routes.rs`: `POST /api/jobs`, the recovery and pipeline reads,
 and a job's retry, pause, resume, recover, skip-current and cancel) from the manager, asking the backend only what is still its own.
 It answers `/api/status`, `/api/bootstrap`, `/api/watchdogs` and `/api/diagnostics/summary` too (`jobs_status.rs`), from the manager's
 watchdogs, pause and queue, with what only the backend knows read from it in one call (`/internal/engine/status-parts`).
+It sends the watchdog's view to the backend every 2 s (`/internal/engine/watchdogs`), for what reads the watchdog there (a job's page, the
+runtime snapshot). At the exit the backend first asks the manager to stop (a `stop` request, before it stops serving): the engines' runs
+end over the backend's calls and the manager writes the clean-shutdown marker; then the backend exits and the launcher ends the front door.
+`tools/parity/run_rust_jobs.py` checks it end to end (a job run through the manager, then the exit in the launcher's order).
 
 ## ax-db, sessions and the cross-site guard (steps 3 and 4)
 

@@ -75,14 +75,20 @@ pub struct LaunchOptions {
     pub extra_env: Vec<(String, String)>,
     /// Opt-in: put the Rust front door (crates/ax-server) in front of the backend. `None` keeps the old behaviour.
     pub front_door: Option<FrontDoorOptions>,
-    /// Opt-in: the front door runs the job manager (`ARCHIVE_X_RUST_JOBS=1` for the backend, `--rust-jobs` for the front door). Only with
-    /// a front door; without one the backend keeps the jobs. See [`rust_jobs_requested`].
+    /// The front door runs the job manager (`ARCHIVE_X_RUST_JOBS=1` for the backend, `--rust-jobs` for the front door). Only with a front
+    /// door; without one the backend keeps the jobs. The desktop app sets it from [`rust_jobs_requested`] (on unless turned off).
     pub rust_jobs: bool,
 }
 
-/// `ARCHIVE_X_RUST_JOBS=1` in the launcher's environment: the Rust job manager is asked for. Off by default.
+/// Whether the Rust job manager is asked for: on by default; `ARCHIVE_X_RUST_JOBS=0` in the launcher's environment turns it off (the
+/// backend's own `JobManager` then runs the jobs, as it does when there is no front door).
 pub fn rust_jobs_requested() -> bool {
-    std::env::var("ARCHIVE_X_RUST_JOBS").map(|v| v.trim() == "1").unwrap_or(false)
+    rust_jobs_from(std::env::var("ARCHIVE_X_RUST_JOBS").ok().as_deref())
+}
+
+/// [`rust_jobs_requested`] for the value the variable has, if any.
+pub fn rust_jobs_from(value: Option<&str>) -> bool {
+    value.map(|v| v.trim() != "0").unwrap_or(true)
 }
 
 /// The Rust front door: serves the web app's files itself and forwards everything else to the Python backend.

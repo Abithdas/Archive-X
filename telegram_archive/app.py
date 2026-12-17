@@ -166,7 +166,7 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
     jobs = JobManager(db, telegram, governor, resources=resources)
     # With ARCHIVE_X_RUST_JOBS=1 the Rust job manager runs the jobs and this process only runs the engines it asks for
     # (`jobs/engine_host.py`); the manager's own worker, lifecycle watch and start-up recovery are then the Rust manager's.
-    from .jobs.engine_host import EngineHost, rust_manager_enabled
+    from .jobs.engine_host import EngineHost, engines_running, rust_manager_enabled
     jobs.engine_host = EngineHost(jobs) if rust_manager_enabled() else None
     page_enricher = PageEnricher(db, telegram, priority_gate=jobs.background_priority, resources=resources, metadata_blocked=lambda: jobs.is_active("METADATA_SYNC"))
     # Production keeps sessions in SQLite by default. Tests may inject an
@@ -403,7 +403,7 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
                             continue
                     expected = browser_streams + (1 if external_active else 0)
                     # Slots that nothing holds: no job running, nobody watching, and yet counted as taken for two minutes (a stream that ended without handing its slot back).
-                    holding = resources.background_active > 0 and not resources.playback_active and not any(not t.done() for t in jobs.running.values())
+                    holding = resources.background_active > 0 and not resources.playback_active and not engines_running(jobs)
                     if holding:
                         idle_holds_since = idle_holds_since or time.monotonic()
                         if time.monotonic() - idle_holds_since >= 120.0:
@@ -672,6 +672,8 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
                 pass
 
     app = FastAPI(title="Archive X", lifespan=lifespan)
+    if jobs.engine_host is not None:
+        app.state.before_exit = jobs.engine_host.stop_manager   # main.py runs it before the server stops serving the front door's calls
 
     @app.exception_handler(json.JSONDecodeError)
     async def _malformed_json_handler(request, exc):

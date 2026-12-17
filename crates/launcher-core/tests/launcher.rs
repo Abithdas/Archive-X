@@ -33,6 +33,17 @@ fn secrets_are_64_hex_chars_and_unique() {
     assert_ne!(a, b);
 }
 
+#[test]
+fn the_rust_job_manager_is_on_unless_turned_off() {
+    assert!(rust_jobs_from(None), "on by default");
+    for on in ["1", "", "yes", " 1 "] {
+        assert!(rust_jobs_from(Some(on)), "{on:?}");
+    }
+    for off in ["0", " 0 ", "0\n"] {
+        assert!(!rust_jobs_from(Some(off)), "{off:?} turns it off");
+    }
+}
+
 #[cfg(unix)]
 mod fake {
     use super::*;

@@ -136,6 +136,8 @@ jobs:
       - run: cargo build --release -p ax-server
       - run: python tools/parity/run_parity.py --self-check --writes
       - run: python tools/parity/run_parity.py --writes
+      # The Rust job manager, as the launcher starts it (on by default): a job run through it, and the exit's order (marker, no traceback)
+      - run: python tools/parity/run_rust_jobs.py
       # Backups made by the Rust crate must open in Python's inspect_backup and stage_restore
       - run: cargo test -p ax-backup --test interop backups_made
         env:

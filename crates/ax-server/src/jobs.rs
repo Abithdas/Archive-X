@@ -41,6 +41,8 @@ const REQUESTS_POLL: f64 = 25.0;
 const RUNNER_EVERY: Duration = Duration::from_millis(500);
 /// How long the front door keeps asking for the claim while the backend comes up.
 const CLAIM_TRIES: u32 = 20;
+/// How often the backend is sent the watchdog's view (it shows a view for 10 s).
+const WATCHDOG_VIEW_EVERY: Duration = Duration::from_secs(2);
 /// Start-up recovery's age for a temporary work folder to be tidied (`cleanup_stale_temp_files`).
 const TEMP_OLDER_THAN: i64 = 86400;
 
@@ -244,8 +246,10 @@ pub fn answer_body(id: &Value, answer: &Result<Value, String>) -> Value {
     }
 }
 
-/// Read the backend's requests and do them, in order, for as long as the manager runs.
-async fn requests_loop<L: EngineLink + Send + Sync + 'static>(m: JobManager<L>, proxy: Arc<Proxy>) {
+/// Read the backend's requests and do them, in order, for as long as the manager runs. A `stop` request is the backend's exit: the
+/// manager stops while the backend still serves (the engines' runs end there, the clean-shutdown marker is written), what it had to say
+/// is sent, and the loop ends.
+async fn requests_loop<L: EngineLink + Send + Sync + 'static>(m: JobManager<L>, proxy: Arc<Proxy>, sink: Arc<BackendSink>) {
     let mut after: u64 = 0;
     loop {
         let path = format!("/internal/engine/requests?after={after}&timeout={REQUESTS_POLL}");
@@ -270,7 +274,14 @@ async fn requests_loop<L: EngineLink + Send + Sync + 'static>(m: JobManager<L>, 
                 continue;
             }
             after = id;
-            let answer = do_request(&m, &r).await;
+            let stop = r.get("op").and_then(Value::as_str) == Some("stop");
+            let answer = if stop {
+                m.stop().await;
+                sink.flush(Duration::from_secs(2)).await;
+                Ok(Value::Null)
+            } else {
+                do_request(&m, &r).await
+            };
             if let Err(e) = &answer {
                 if r.get("wait").and_then(Value::as_bool) != Some(true) {
                     warn!("a job request of the backend's was refused: {e} ({r})");
@@ -280,6 +291,9 @@ async fn requests_loop<L: EngineLink + Send + Sync + 'static>(m: JobManager<L>, 
                 if let Err(e) = proxy.internal_call(Method::POST, "/internal/engine/answer", Some(&answer_body(&r["id"], &answer)), true).await {
                     warn!("could not answer the backend's job request {id}: {e}");
                 }
+            }
+            if stop {
+                return;
             }
         }
     }
@@ -382,7 +396,8 @@ impl RustJobs {
             }
             return Err(e);
         }
-        tasks.push(tokio::spawn(requests_loop(manager.clone(), proxy.clone())));
+        tasks.push(tokio::spawn(watchdog_view_loop(manager.clone(), proxy.clone())));
+        tasks.push(tokio::spawn(requests_loop(manager.clone(), proxy.clone(), sink.clone()))); // last: `stop` ends it first
         Ok(RustJobs { manager, db_path: claim.db_path.clone(), launch_id: claim.launch_id.clone(), proxy, sink, tasks: Mutex::new(tasks), kept: Mutex::default() })
     }
 
@@ -392,11 +407,32 @@ impl RustJobs {
         if let Some(t) = tasks.last() {
             t.abort(); // no more requests
         }
-        self.manager.stop().await;
-        self.sink.flush(Duration::from_secs(2)).await;
+        // the backend may have asked for the stop already (`requests_loop`), while it could still end the engines' runs
+        if !self.manager.stopped() {
+            self.manager.stop().await;
+            self.sink.flush(Duration::from_secs(2)).await;
+        }
         for t in tasks {
             t.abort();
         }
+    }
+}
+
+/// The watchdog's view, sent to the backend for what reads its watchdog there (a job's page, the runtime snapshot): its own does not
+/// evaluate the jobs while this manager runs them. A send that fails is tried again on the next turn.
+async fn watchdog_view_loop(manager: JobManager<BackendLink>, proxy: Arc<Proxy>) {
+    let mut failing = false;
+    while !manager.stopped() {
+        let body = json!({"snapshot": manager.watchdog_snapshot()});
+        match proxy.internal_call(Method::POST, "/internal/engine/watchdogs", Some(&body), false).await {
+            Ok(_) => failing = false,
+            Err(e) if !failing => {
+                failing = true;
+                warn!("the backend could not be sent the watchdog's view: {e}");
+            }
+            Err(_) => {}
+        }
+        tokio::time::sleep(WATCHDOG_VIEW_EVERY).await;
     }
 }
 

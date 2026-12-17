@@ -340,7 +340,9 @@ def test_the_routes_are_the_front_doors_only(monkeypatch, tmp_path):
     db = Database()
 
     monkeypatch.delenv("ARCHIVE_X_RUST_JOBS", raising=False)
-    c = TestClient(create_app(db=db), base_url="http://archive.test", client=("127.0.0.1", 5000))
+    plain = create_app(db=db)
+    assert not hasattr(plain.state, "before_exit"), "without the switch the exit has nothing to ask first"
+    c = TestClient(plain, base_url="http://archive.test", client=("127.0.0.1", 5000))
     assert c.post("/internal/engine/run?job_id=x", headers=key).status_code == 404, "only while the Rust manager runs the jobs"
 
     monkeypatch.setenv("ARCHIVE_X_RUST_JOBS", "1")
@@ -550,6 +552,7 @@ def test_the_claim_requests_runner_and_log_routes(monkeypatch, tmp_path):
         assert getattr(c, method)(path).status_code == 404, f"{path}: the front door's only"
     claim = c.post("/internal/engine/claim", headers=key).json()
     assert claim["claimed"] is True and claim["db_path"] == str(db.path)
+    assert app.state.before_exit == app.state.jobs.engine_host.stop_manager, "the exit has the manager stop first"
     assert c.get("/internal/engine/requests?after=x", headers=key).status_code == 400
     assert c.get("/internal/engine/requests?timeout=nan", headers=key).status_code == 400
     assert c.get("/internal/engine/requests?timeout=0", headers=key).json() == {"requests": [], "last": 0}
@@ -570,6 +573,10 @@ def test_the_claim_requests_runner_and_log_routes(monkeypatch, tmp_path):
     assert c.post("/internal/engine/log", headers=key, json=body).json() == {"ok": True}
     line = next(e for e in db.recent_events(50) if e.get("message") == "Probe failed hard")
     assert line["level"] == "ERROR"
+    # a job that ended well is logged as SUCCESS, as Python's manager logs it
+    done = {"message": "Backup & Restore · Backup completed", "level": "SUCCESS", "event": "job.completed", "job_id": "jx", "details": {}}
+    assert c.post("/internal/engine/log", headers=key, json=done).json() == {"ok": True}
+    assert next(e for e in db.recent_events(50) if e.get("message") == done["message"])["level"] == "SUCCESS"
     # what the job routes answered by the front door still ask of the backend
     assert c.get("/internal/engine/pipelines", headers=key).json() == {"pipelines": app.state.jobs.pipeline_snapshot()}
     assert c.post("/internal/engine/upload-folder", headers=key, json={"folder": 5}).status_code == 400
@@ -631,3 +638,148 @@ def test_the_status_parts_are_what_the_routes_read(monkeypatch, tmp_path):
     assert set(summary["observability"]) | {"ignored_errors", "metadata_assets", "telegram_transfer", "content_automation", "diagnostic_health",
                                              "watchdogs", "active_jobs", "telegram"} == set(s)
     assert "channel_scans" not in summary, "the summary reads only what it needs"
+
+
+def test_the_front_doors_watchdog_view_is_shown_while_it_runs_the_jobs(monkeypatch):
+    """While the front door runs the jobs this process's watchdog does not evaluate them; what reads it here gets the front door's
+    view, for as long as that view is fresh, and only once the jobs were handed over."""
+    from telegram_archive.jobs import engine_host as eh
+    db, jobs, host = _host()
+    own = jobs.watchdogs.snapshot()
+    view = {"overall": "HEALTHY", "jobs": [{"name": "j1", "kind": "job", "state": "HEALTHY", "reason": "progress"}]}
+    host.take_watchdog_view(view)
+    assert jobs.watchdogs.snapshot().keys() == own.keys() and jobs.watchdogs.snapshot()["jobs"] == own["jobs"], "not claimed: its own"
+    host.claimed = True
+    got = jobs.watchdogs.snapshot()
+    assert got == view
+    got["jobs"].clear()
+    assert jobs.watchdogs.snapshot()["jobs"] == [{"name": "j1", "kind": "job", "state": "HEALTHY", "reason": "progress"}], "a copy: a reader cannot change the view"
+    monkeypatch.setattr(eh, "WATCHDOG_VIEW_FRESH", 0.0)
+    assert jobs.watchdogs.snapshot()["jobs"] == own["jobs"], "a stale view is not shown"
+    monkeypatch.setattr(eh, "WATCHDOG_VIEW_FRESH", 10.0)
+    host.fallen_back = True
+    assert jobs.watchdogs.snapshot()["jobs"] == own["jobs"], "jobs given back: this process's own watchdog again"
+
+
+def test_an_engine_the_front_door_started_counts_as_running():
+    """The leaked-slot watch frees worker slots only when no engine runs: an engine run for the front door's manager is one."""
+    from telegram_archive.jobs.engine_host import engines_running
+    db, jobs, host = _host()
+    jobs.engine_host = host
+    assert not engines_running(jobs)
+
+    async def go():
+        gate = asyncio.Event()
+
+        async def engine(ctx):
+            await gate.wait()
+        _with_engine(engine)
+        jid = _job(db)
+        host.claimed = True
+        host.start(jid)
+        await asyncio.sleep(0.05)
+        running = engines_running(jobs)
+        host.runs[jid].task.cancel()
+        try:
+            await host.runs[jid].task
+        except BaseException:
+            pass
+        return running
+    assert _run(go()) is True
+    assert not engines_running(jobs), "the run ended"
+
+
+def test_the_watchdog_view_route(monkeypatch, tmp_path):
+    from fastapi.testclient import TestClient
+    from telegram_archive import config
+    from telegram_archive.app import create_app
+    from telegram_archive.core.database import Database
+    monkeypatch.setattr(config, "SECRETS_PATH", tmp_path / "secrets.json")
+    monkeypatch.setattr(config, "METADATA_KEYS_PATH", tmp_path / "provider_keys.json")
+    monkeypatch.setenv("ARCHIVE_X_PROXY_KEY", "k" * 32)
+    monkeypatch.setenv("ARCHIVE_X_RUST_JOBS", "1")
+    key = {"x-archive-x-internal": "k" * 32}
+    db = Database(tmp_path / "wd.db")
+    app = create_app(db=db)
+    c = TestClient(app, base_url="http://archive.test", client=("127.0.0.1", 5000))
+    view = {"overall": "DEGRADED", "jobs": [{"name": "j1", "kind": "job", "state": "DEGRADED", "reason": "slow"}]}
+    assert c.post("/internal/engine/watchdogs", json={"snapshot": view}).status_code == 404, "the front door's only"
+    for bad in ({"snapshot": []}, {"snapshot": {"jobs": {}}}, [], {"view": view}):
+        assert c.post("/internal/engine/watchdogs", headers=key, json=bad).status_code == 400, bad
+    assert c.post("/internal/engine/claim", headers=key).json()["claimed"] is True
+    assert c.post("/internal/engine/watchdogs", headers=key, json={"snapshot": view}).json() == {"ok": True}
+    assert app.state.jobs.watchdogs.snapshot() == view
+
+
+def test_the_app_has_the_front_doors_manager_stop_before_it_exits():
+    """The exit asks the front door's manager to stop while this process still serves its calls (`main.py` runs `before_exit` before the
+    server stops): a manager that answers stopped, one that never reads the request is waited for only so long, and a backend that
+    runs the jobs itself asks nothing."""
+    db, jobs, host = _host()
+
+    async def go():
+        host.requests.bind(asyncio.get_running_loop())
+        assert await host.stop_manager(timeout=0.2) is False, "not claimed: nothing to stop"
+        assert (await host.requests.since(0, timeout=0))["requests"] == []
+        host.claimed = True
+
+        async def manager():
+            got = await host.requests.since(0, timeout=5)
+            r = got["requests"][-1]
+            assert r["op"] == "stop" and r["wait"] is True
+            host.requests.answer(r["id"], ok=True)
+            return r["id"]
+        reader = asyncio.ensure_future(manager())
+        assert await host.stop_manager(timeout=5) is True
+        last = await reader
+
+        assert await host.stop_manager(timeout=0.2) is False, "nobody read it"
+        line = next(e for e in db.recent_events(20) if "did not stop before the exit" in str(e.get("message")))
+        assert line["level"] == "WARN"
+        assert (await host.requests.since(last, timeout=0))["requests"][-1]["op"] == "stop"
+        host.fallen_back = True
+        assert await host.stop_manager(timeout=0.2) is False, "given back: this process stops its own"
+    _run(go())
+
+
+def test_the_exit_runs_before_exit_first_and_only_once(monkeypatch):
+    """`main.py`'s exit: what the app must do while it still serves comes before the server's own exit, bounded, and a second ask
+    (Exit app, the launcher and the parent watch can all ask) starts nothing more."""
+    import threading
+    from types import SimpleNamespace
+    from telegram_archive import main
+
+    async def go(before, wait=0.5):
+        loop = asyncio.get_running_loop()
+        server = SimpleNamespace(should_exit=False)
+        seen = []
+
+        async def before_exit():
+            seen.append(("before", server.should_exit))
+            await before()
+        app = SimpleNamespace(state=SimpleNamespace(before_exit=before_exit))
+        stop = main.exit_controller(app, server, loop)
+        stop()
+        threading.Thread(target=stop).start()   # from another thread too
+        stop()
+        for _ in range(int(wait / 0.01) + 50):
+            if server.should_exit:
+                break
+            await asyncio.sleep(0.01)
+        return seen, server.should_exit
+
+    async def quick():
+        return None
+    seen, exited = _run(go(quick))
+    assert seen == [("before", False)] and exited, "before_exit once, while the server still serves, then the exit"
+
+    async def stuck():
+        await asyncio.sleep(60)
+    monkeypatch.setattr(main, "EXIT_BEFORE_WAIT", 0.1)
+    seen, exited = _run(go(stuck))
+    assert seen == [("before", False)] and exited, "a before_exit that does not end in time does not hold the exit"
+
+    async def broken():
+        raise RuntimeError("no front door")
+    seen, exited = _run(go(broken))
+    assert exited, "nor one that raised"

@@ -583,6 +583,11 @@ impl<L: EngineLink + Send + Sync + 'static> JobManager<L> {
         json!({"paused": s.paused, "stopping": s.stopping, "drain": s.drain, "running": s.runs.keys().collect::<Vec<_>>(), "queued": s.queue.entries().len()})
     }
 
+    /// Whether `stop` was called (it may still be running).
+    pub fn stopped(&self) -> bool {
+        self.inner.stopping_flag.load(Ordering::SeqCst)
+    }
+
     /// `JobManager.stop`: the lanes drain, an operator's Stop is kept, every run is ended on the host and given a moment to finish,
     /// and the clean-shutdown marker is written last.
     pub async fn stop(&self) {

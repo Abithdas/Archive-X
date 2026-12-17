@@ -629,6 +629,21 @@ def register_system_routes(
             raise HTTPException(400, "job_id is a job's id or absent")
         return JSONResponse(engine_host.control(job_id=job_id, **flags), headers={"Cache-Control": "no-store"})
 
+    @router.post("/internal/engine/watchdogs")
+    async def internal_engine_watchdogs(request: Request):
+        """The front door's watchdog snapshot, `{"snapshot": {...}}`: what this process shows for its jobs' watchdogs while the front
+        door runs them."""
+        engine_host = _engine_host(request)
+        try:
+            body = await request.json()
+        except ValueError:
+            raise HTTPException(400, "A JSON object")
+        snapshot = body.get("snapshot") if isinstance(body, dict) else None
+        if not isinstance(snapshot, dict) or not isinstance(snapshot.get("jobs"), list):
+            raise HTTPException(400, "snapshot is the watchdog's snapshot, with its jobs")
+        engine_host.take_watchdog_view(snapshot)
+        return JSONResponse({"ok": True}, headers={"Cache-Control": "no-store"})
+
     @router.get("/internal/engine/status-parts")
     def internal_engine_status_parts(request: Request):
         """What only this process knows of `/api/status` (`for=status`), `/api/bootstrap` (`for=bootstrap`) or
@@ -741,7 +756,7 @@ def register_system_routes(
         if not isinstance(body, dict):
             raise HTTPException(400, "A JSON object")
         message, level, event = body.get("message"), body.get("level", "INFO"), body.get("event", "application")
-        if not isinstance(message, str) or not message or level not in ("DEBUG", "INFO", "WARN", "ERROR", "CRITICAL") or not isinstance(event, str) or not event:
+        if not isinstance(message, str) or not message or level not in ("DEBUG", "INFO", "WARN", "ERROR", "SUCCESS", "CRITICAL") or not isinstance(event, str) or not event:
             raise HTTPException(400, "A message, a level and an event")
         job_id, operation, details, error = body.get("job_id"), body.get("operation"), body.get("details"), body.get("error")
         if any(v is not None and not isinstance(v, str) for v in (job_id, operation, error)) or (details is not None and not isinstance(details, dict)):

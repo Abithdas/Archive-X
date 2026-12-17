@@ -58,6 +58,10 @@ struct Backend {
     /// What `/internal/engine/status-parts` answers for each `for`, and the `for` of each time it was asked.
     parts: HashMap<String, Value>,
     parts_asked: Vec<String>,
+    /// The watchdog views the front door sent.
+    watchdog_views: Vec<Value>,
+    /// A run goes on until it is ended (`/internal/engine/control` with `abort`), as an engine that is mid-work.
+    hold_runs: bool,
 }
 
 type Shared = Arc<Mutex<Backend>>;
@@ -151,6 +155,10 @@ async fn handler(shared: Shared, req: Request<Incoming>) -> Result<Response<B>, 
             shared.lock().unwrap().runner_actions.push(body);
             reply(200, json!({"ok": true, "done": true}))
         }
+        ("POST", "/internal/engine/watchdogs") => {
+            shared.lock().unwrap().watchdog_views.push(body);
+            reply(200, json!({"ok": true}))
+        }
         ("GET", "/internal/engine/status-parts") => {
             let mut b = shared.lock().unwrap();
             let kind = q.get("for").cloned().unwrap_or_default();
@@ -183,6 +191,7 @@ async fn handler(shared: Shared, req: Request<Incoming>) -> Result<Response<B>, 
             let mut b = shared.lock().unwrap();
             b.advances.push((job.clone(), q.get("step").cloned().unwrap_or_default()));
             match q.get("step").map(String::as_str) {
+                Some("go") if b.hold_runs => {}
                 Some("go") => push_event(&mut b, &job, json!({"event": "outcome", "kind": "returned"})),
                 Some("settled") => {
                     push_event(&mut b, &job, json!({"event": "drained", "drained": true}));
@@ -210,7 +219,14 @@ async fn handler(shared: Shared, req: Request<Incoming>) -> Result<Response<B>, 
             reply(200, json!({"known": true, "events": []}))
         }
         ("POST", "/internal/engine/control") => {
-            shared.lock().unwrap().controls.push(body);
+            let mut b = shared.lock().unwrap();
+            if body["abort"] == json!(true) {
+                if let Some(ended) = body["job_id"].as_str().map(str::to_string) {
+                    push_event(&mut b, &ended, json!({"event": "outcome", "kind": "shutdown"}));
+                    push_event(&mut b, &ended, json!({"event": "done"}));
+                }
+            }
+            b.controls.push(body);
             reply(200, json!({"paused_all": false, "running": []}))
         }
         ("GET", "/internal/engine/watch") => reply(200, json!({"events": [], "last": 0, "missed": false, "pipelines": [], "processes": {}, "children": {}, "telegram": null})),
@@ -343,6 +359,46 @@ async fn the_front_door_runs_the_jobs_the_backend_hands_it() {
     assert!(b.logs.iter().any(|l| l["event"] == "recovery.clean_shutdown"), "the stop's last line reached the log before the stop returned");
     let marker: String = Connection::open(&path).unwrap().query_row("SELECT value FROM settings WHERE key='recovery.clean_shutdown'", [], |r| r.get(0)).unwrap();
     assert!(marker.contains("launch-t"), "{marker}");
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn the_backends_exit_stops_the_manager_while_the_backend_still_serves() {
+    let (_dir, path) = database();
+    let shared: Shared = Arc::default();
+    shared.lock().unwrap().claim = Some(claimed(&path));
+    shared.lock().unwrap().runner = json!({"last_job_id": null, "running": false, "error": null, "finished": false, "snapshot": null});
+    let proxy = proxy_to(backend(shared.clone()).await);
+    let running = RustJobs::start(proxy, ManagerConfig::default()).await.expect("the manager runs here");
+    let c = Connection::open(&path).unwrap();
+    let job = jobs::create_job(&c, "METADATA_SYNC", &NewJob::default()).unwrap();
+    // a run that never ends by itself: the stop ends it on the backend
+    shared.lock().unwrap().hold_runs = true;
+    shared.lock().unwrap().requests.push(json!({"id": 1, "op": "submit", "job_id": job, "wait": false}));
+    until("the run starts", || shared.lock().unwrap().runs.len() == 1).await;
+
+    // the backend is about to exit: it asks the manager to stop, and waits for the answer
+    shared.lock().unwrap().requests.push(json!({"id": 2, "op": "stop", "wait": true}));
+    until("the stop answered", || shared.lock().unwrap().answers.len() == 1).await;
+    {
+        let b = shared.lock().unwrap();
+        assert_eq!(b.answers[0], json!({"id": 2, "ok": true, "value": null}));
+        assert!(b.controls.iter().any(|c| c["job_id"] == json!(job) && c["abort"] == json!(true)), "the run was ended on the backend: {:?}", b.controls);
+        assert!(b.logs.iter().any(|l| l["event"] == "recovery.clean_shutdown"), "what it had to say was sent before the answer");
+    }
+    assert!(running.manager.stopped());
+    let marker: String = c.query_row("SELECT value FROM settings WHERE key='recovery.clean_shutdown'", [], |r| r.get(0)).unwrap();
+    assert!(marker.contains("launch-t"), "{marker}");
+
+    // the requests are no longer read: a later one is not done; and the watchdog's view is no longer sent
+    shared.lock().unwrap().requests.push(json!({"id": 3, "op": "set_paused", "paused": true, "wait": true}));
+    tokio::time::sleep(Duration::from_millis(300)).await;
+    let views = shared.lock().unwrap().watchdog_views.len();
+    tokio::time::sleep(Duration::from_millis(2500)).await;
+    assert_eq!(shared.lock().unwrap().answers.len(), 1);
+    assert_eq!(shared.lock().unwrap().watchdog_views.len(), views, "a stopped manager's view is not sent");
+    // the front door's own exit after it does not stop the manager a second time
+    running.stop().await;
+    assert_eq!(shared.lock().unwrap().logs.iter().filter(|l| l["event"] == "recovery.clean_shutdown").count(), 1);
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
@@ -728,6 +784,11 @@ async fn the_front_door_answers_the_status_from_the_manager_it_runs() {
     // the other diagnostics routes stay the backend's
     let (_, h, _) = send(addr, "GET", "/api/diagnostics/ignored-errors", SIGNED_IN, "").await;
     assert_eq!(h["x-served-by"], "python");
+
+    // the backend is sent the watchdog's view, for what reads its own watchdog (a job's page, the runtime snapshot)
+    until("a watchdog view", || shared.lock().unwrap().watchdog_views.len() >= 2).await;
+    let sent = shared.lock().unwrap().watchdog_views.last().cloned().unwrap();
+    assert!(sent["snapshot"]["jobs"].is_array() && sent["snapshot"].get("overall").is_some(), "{sent}");
 
     stop.send(()).unwrap();
     served.await.unwrap();

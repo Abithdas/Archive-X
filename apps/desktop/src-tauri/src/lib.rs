@@ -67,7 +67,7 @@ fn start_backend(app: tauri::AppHandle) {
     // ARCHIVE_X_LANDING overrides the page the window opens; the default is the React UI at "/".
     let landing = std::env::var("ARCHIVE_X_LANDING").ok();
     let front_door = locate_front_door(&app);
-    // ARCHIVE_X_RUST_JOBS=1 asks for the Rust job manager in the front door (off by default while it is new).
+    // The front door runs the job manager (the Rust one); ARCHIVE_X_RUST_JOBS=0 leaves the jobs to the backend's.
     let rust_jobs = rust_jobs_requested();
     let backend = match Backend::spawn(&LaunchOptions { exe, data_dir, tools_dir, landing, front_door, rust_jobs, ..Default::default() }) {
         Ok(b) => b,
