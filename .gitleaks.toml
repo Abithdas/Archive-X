@@ -10,6 +10,7 @@ description = "Test fixtures, file checksums and third-party bundles"
 paths = [
   '''(^|/)tools/tests/''',          # fake keys and tokens that the tests feed to the redaction code
   '''(^|/)tests/front_door\.rs$''',
+  '''(^|/)crates/[^/]+/tests/[^/]+_cases\.json$''',  # vectors recorded from Python on fake data (idempotency keys are hashes)
   '''(^|/)frontend/dist/''',         # an old built bundle that is no longer tracked (only in history)
   '''(^|/)apps/web/dist/''',
   '''(^|/)Cargo\.lock$''',
