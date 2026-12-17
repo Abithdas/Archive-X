@@ -444,12 +444,18 @@ def test_each_mode_lists_only_its_own_folders(tmp_path):
     assert [f["title"] for f in r["folders"]] == ["Films"] and r["hidden"] == 1
 
 
-def test_a_scan_in_progress_shows_as_a_lane_with_time_and_a_guess(tmp_path):
+def test_a_scan_in_progress_shows_as_a_lane_with_time_and_a_guess(tmp_path, monkeypatch):
+    from conftest import wait_for_scans
     from telegram_archive.engines import local_videos as lv
     db = Database(tmp_path / "l.db")
     c, H = _client(db)
     sid = c.post("/api/local-folders", json={"path": str(tmp_path), "content_rating": "sfw"}, headers=H).json()["id"]   # a lane shows in the mode its folder belongs to
-    time.sleep(0.5)
+    wait_for_scans()   # the scan the add started has ended: it would otherwise write its own lane state over the one set below
+    # The scan states are module-wide and keyed by folder number, which every test's database reuses: start from none, so only this folder's scan is on the lanes
+    monkeypatch.setattr(ls, "_progress", {})
+    monkeypatch.setattr(lv, "_state", {})
+    idle = c.get("/api/telegram-transfer/lanes").json()
+    assert [r for r in idle["jobs"] if r["type"] == "LOCAL_SCAN"] == [] and idle["other_mode_jobs"] == {"count": 0, "running": 0}
     lv._state[sid] = {"running": True, "total": 10, "done": 4, "failed": 0, "workers": 2, "started": time.time() - 40}
     try:
         rows = [r for r in c.get("/api/telegram-transfer/lanes").json()["jobs"] if r["type"] == "LOCAL_SCAN"]
