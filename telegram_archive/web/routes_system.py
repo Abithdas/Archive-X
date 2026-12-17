@@ -553,6 +553,70 @@ def register_system_routes(
         db.log(message, level)
         return JSONResponse({"ok": True}, headers={"Cache-Control": "no-store"})
 
+    # The PythonEngine adapter (`jobs/engine_host.py`): the Rust job manager runs an engine that is still Python's through these. They
+    # exist only when the Rust manager runs the jobs (ARCHIVE_X_RUST_JOBS=1); like the routes above, only the front door may call them.
+    def _engine_host(request: Request):
+        import hmac
+        expected = os.getenv("ARCHIVE_X_PROXY_KEY", "").strip().encode()
+        presented = request.headers.get("x-archive-x-internal", "").encode()
+        host = request.client.host if request.client else ""
+        engine_host = getattr(jobs, "engine_host", None)
+        if engine_host is None or not expected or not presented or not hmac.compare_digest(presented, expected) or host not in ("127.0.0.1", "::1"):
+            raise HTTPException(404, "Not Found")
+        return engine_host
+
+    def _job_id(request: Request) -> str:
+        job_id = request.query_params.get("job_id", "")
+        if not job_id or len(job_id) > 200:
+            raise HTTPException(400, "A job_id")
+        return job_id
+
+    @router.post("/internal/engine/run")
+    async def internal_engine_run(request: Request):
+        """Start the engine of a job the Rust manager admitted."""
+        engine_host = _engine_host(request)
+        return JSONResponse(engine_host.start(_job_id(request)), headers={"Cache-Control": "no-store"})
+
+    @router.post("/internal/engine/advance")
+    async def internal_engine_advance(request: Request):
+        """The manager's next step in a run: `go` once it wrote the start, `settled` once it wrote the outcome."""
+        engine_host = _engine_host(request)
+        return JSONResponse(engine_host.advance(_job_id(request), request.query_params.get("step", "")), headers={"Cache-Control": "no-store"})
+
+    @router.get("/internal/engine/events")
+    async def internal_engine_events(request: Request):
+        """What a run did after event `after`, waiting up to `timeout` seconds for something to happen."""
+        engine_host = _engine_host(request)
+        try:
+            after = int(request.query_params.get("after", "0"))
+            timeout = float(request.query_params.get("timeout", "20"))
+        except ValueError:
+            raise HTTPException(400, "after is a whole number and timeout a number of seconds")
+        if timeout != timeout:
+            raise HTTPException(400, "after is a whole number and timeout a number of seconds")
+        return JSONResponse(await engine_host.events(_job_id(request), after, timeout), headers={"Cache-Control": "no-store"})
+
+    @router.post("/internal/engine/control")
+    async def internal_engine_control(request: Request):
+        """A change to the operator's controls, as the manager holds them: pause all, or a job's stop, pause or skip."""
+        engine_host = _engine_host(request)
+        try:
+            body = await request.json()
+        except ValueError:
+            raise HTTPException(400, "A JSON object")
+        if not isinstance(body, dict):
+            raise HTTPException(400, "A JSON object")
+        flags = {}
+        for key in ("paused_all", "cancel", "pause", "skip"):
+            value = body.get(key)
+            if value is not None and not isinstance(value, bool):
+                raise HTTPException(400, f"{key} is true, false or absent")
+            flags[key] = value
+        job_id = body.get("job_id")
+        if job_id is not None and (not isinstance(job_id, str) or not job_id or len(job_id) > 200):
+            raise HTTPException(400, "job_id is a job's id or absent")
+        return JSONResponse(engine_host.control(job_id=job_id, **flags), headers={"Cache-Control": "no-store"})
+
     @router.get("/api/app/ping")
     async def app_ping(request: Request):
         """Lightweight authenticated liveness probe used by the Exit app status screen."""

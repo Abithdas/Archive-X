@@ -164,6 +164,10 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
         db.log(f"Could not restore saved resource controls: {type(exc).__name__}: {exc}", "WARN")
     telegram = TelegramService(db, governor)
     jobs = JobManager(db, telegram, governor, resources=resources)
+    # With ARCHIVE_X_RUST_JOBS=1 the Rust job manager runs the jobs and this process only runs the engines it asks for
+    # (`jobs/engine_host.py`); the manager's own worker, lifecycle watch and start-up recovery are then the Rust manager's.
+    from .jobs.engine_host import EngineHost, rust_manager_enabled
+    jobs.engine_host = EngineHost(jobs) if rust_manager_enabled() else None
     page_enricher = PageEnricher(db, telegram, priority_gate=jobs.background_priority, resources=resources, metadata_blocked=lambda: jobs.is_active("METADATA_SYNC"))
     # Production keeps sessions in SQLite by default. Tests may inject an
     # in-memory store so authenticated UI fixtures never persist into user data.
@@ -190,7 +194,8 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
         from .core import shutdown_flag as _shutdown_flag
         _shutdown_flag.STOPPING.clear()   # a new run of the application (and of a test client) starts with the flag down
         content_automation.disarm_on_boot(db)
-        jobs.start()          # restores interrupted jobs; Content Automation and Upload Local require explicit Resume/Cancel
+        if jobs.engine_host is None:
+            jobs.start()          # restores interrupted jobs; Content Automation and Upload Local require explicit Resume/Cancel
         from .core import db_maintenance
         db_maintenance.start_background(db)   # gives free space back and refreshes statistics when idle (first pass after two minutes)
 
@@ -585,7 +590,10 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
         # So: the job checkpoint and its marker come first; everything else is stopped side by side under one overall limit.
         try:
             # Interrupted work is persisted; Upload Local resumes only after explicit operator choice.
-            await asyncio.wait_for(jobs.stop(), timeout=5)   # a slow job must not hold the window shut: its checkpoint is what the next start resumes from
+            if jobs.engine_host is None:
+                await asyncio.wait_for(jobs.stop(), timeout=5)   # a slow job must not hold the window shut: its checkpoint is what the next start resumes from
+            else:
+                await asyncio.wait_for(jobs.engine_host.stop(), timeout=5)   # the Rust manager writes the marker; the engines end as at a shutdown
         except Exception as exc:
             db.log(f"Job manager shutdown error: {type(exc).__name__}: {exc}", "ERROR", event="shutdown.jobs_failed")
             try:

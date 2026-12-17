@@ -77,6 +77,7 @@ jobs:
       - run: python tools/parity/gen_bundle_route_vectors.py --check
       - run: python tools/parity/gen_metadata_area_vectors.py --check
       - run: python tools/parity/gen_runtime_vectors.py --check
+      - run: python tools/parity/gen_engine_host_vectors.py --check
       - run: python tools/parity/gen_manager_policy_vectors.py --check
       - run: python tools/parity/gen_scene_parser_vectors.py --check
       - run: python tools/parity/gen_screen_names_vectors.py --check

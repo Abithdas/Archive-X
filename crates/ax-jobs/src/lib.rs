@@ -11,6 +11,7 @@ pub mod job_routes;
 pub mod lifecycle;
 pub mod manager_policy;
 pub mod orchestrator;
+pub mod python_engine;
 pub mod queueing;
 pub mod recovery;
 pub mod resource_runtime;
