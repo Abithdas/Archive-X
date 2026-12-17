@@ -527,6 +527,53 @@ def build_router(*, db, governor, telegram, jobs, sessions, login_limiter, token
             _swallowed_note("routes.build_router._jobs_of_this_mode")
             return rows, []
 
+    def _playback_row(sfw: bool):
+        """The playback row Active Jobs starts with, or None. Playback is an interactive runtime process, not a durable job: it is listed
+        only while the shared playback engine has an active video or range session, so a stuck playback can be stopped without a second
+        scheduler or job queue."""
+        eng = ps.get("engine")
+        if eng is None or not eng.running or (eng.current_key is None and eng.active_http_requests <= 0):
+            return None
+        st = eng.status()
+        key = list(eng.current_key) if eng.current_key is not None else None
+        msg = eng.messages.get(eng.current_key) if eng.current_key is not None else None
+        title = "Playback"
+        if msg is not None:
+            title = getattr(msg, "file", None) and (getattr(msg.file, "name", None) or "") or getattr(msg, "message", None) or title
+        elif key:
+            title = f"Video {key[1]}"
+        if sfw:
+            title = ""     # switching to SFW does not close an open video: its name, an adult one maybe, is not shown
+        qos = st.get("playback_qos") or {}
+        state = str(qos.get("state") or "PLAYING").upper()
+        if state == "IDLE": state = "PLAYING"
+        if not _playback_flowing(eng):
+            state = "IDLE"     # open but nothing streaming: still listed (so it can be stopped), not counted as running
+        watchdog_state, watchdog_reason = ("HEALTHY", "Open, not streaming") if state == "IDLE" else _playback_watchdog_classification(state, st)
+        current = {
+            "id": "playback", "type": "PLAYBACK", "name": "Playback",
+            "status": state, "progress": 0, "completed": None, "total": None,
+            "pending": st.get("queued", 0), "operation": state, "item": title,
+            "error": "", "started": "", "updated_at": "",
+            "watchdog_state": watchdog_state,
+            "watchdog_reason": watchdog_reason,
+            "watchdog_heartbeat_age": None, "watchdog_progress_age": None,
+            "watchdog_activity_age": None, "watchdog_recovery_generation": None,
+            "admission_state": "READY", "admission_reason": "", "next_run_at": None,
+            "priority": 0, "attempt": 0, "execution_id": None, "worker_id": None,
+            "lease_id": None, "lease_expires_at": None, "last_heartbeat_at": None,
+            "worker_state": "INTERACTIVE", "retry_count": 0, "max_retries": 0,
+            "failure_class": "", "deadline_at": None, "dependencies": [],
+            "playback": {
+                "channel_id": key[0] if key else None, "message_id": key[1] if key else None,
+                "title": title, "state": state, "queued": st.get("queued", 0),
+                "active_ranges": st.get("active", 0), "http_streams": st.get("http_streams", 0),
+                "speed": st.get("speed", ""),
+                "buffer": (st.get("buffer_controller") or {}).get("foreground_seconds"),
+            },
+        }
+        return current
+
     def _active_jobs_view(active_jobs=None, watchdogs=None) -> list:
         """Shape active jobs for the UI, adding names, watchdog state and dependencies."""
         from ..jobs.manager import JOB_NAMES
@@ -599,55 +646,12 @@ def build_router(*, db, governor, telegram, jobs, sessions, login_limiter, token
                 "deadline_at": j.get("deadline_at"),
                 "dependencies": db.job_dependencies(j["id"]) if hasattr(db, "job_dependencies") else [],
             })
-        # Playback is an interactive runtime process, not a durable JobManager
-        # job. Surface it in Active Jobs only while the shared playback engine
-        # has an active video/range session, so operators can stop a stuck
-        # playback without creating a second scheduler or job queue.
         try:
-            eng = ps.get("engine")
-            if eng is not None and eng.running and (eng.current_key is not None or eng.active_http_requests > 0):
-                st = eng.status()
-                key = list(eng.current_key) if eng.current_key is not None else None
-                msg = eng.messages.get(eng.current_key) if eng.current_key is not None else None
-                title = "Playback"
-                if msg is not None:
-                    title = getattr(msg, "file", None) and (getattr(msg.file, "name", None) or "") or getattr(msg, "message", None) or title
-                elif key:
-                    title = f"Video {key[1]}"
-                if sfw:
-                    title = ""     # switching to SFW does not close an open video: its name, an adult one maybe, is not shown
-                qos = st.get("playback_qos") or {}
-                state = str(qos.get("state") or "PLAYING").upper()
-                if state == "IDLE": state = "PLAYING"
-                if not _playback_flowing(eng):
-                    state = "IDLE"     # open but nothing streaming: still listed (so it can be stopped), not counted as running
-                watchdog_state, watchdog_reason = ("HEALTHY", "Open, not streaming") if state == "IDLE" else _playback_watchdog_classification(state, st)
-                current = {
-                    "id": "playback", "type": "PLAYBACK", "name": "Playback",
-                    "status": state, "progress": 0, "completed": None, "total": None,
-                    "pending": st.get("queued", 0), "operation": state, "item": title,
-                    "error": "", "started": "", "updated_at": "",
-                    "watchdog_state": watchdog_state,
-                    "watchdog_reason": watchdog_reason,
-                    "watchdog_heartbeat_age": None, "watchdog_progress_age": None,
-                    "watchdog_activity_age": None, "watchdog_recovery_generation": None,
-                    "admission_state": "READY", "admission_reason": "", "next_run_at": None,
-                    "priority": 0, "attempt": 0, "execution_id": None, "worker_id": None,
-                    "lease_id": None, "lease_expires_at": None, "last_heartbeat_at": None,
-                    "worker_state": "INTERACTIVE", "retry_count": 0, "max_retries": 0,
-                    "failure_class": "", "deadline_at": None, "dependencies": [],
-                    "playback": {
-                        "channel_id": key[0] if key else None, "message_id": key[1] if key else None,
-                        "title": title, "state": state, "queued": st.get("queued", 0),
-                        "active_ranges": st.get("active", 0), "http_streams": st.get("http_streams", 0),
-                        "speed": st.get("speed", ""),
-                        "buffer": (st.get("buffer_controller") or {}).get("foreground_seconds"),
-                    },
-                }
+            current = _playback_row(sfw)
+            if current is not None:
                 out.insert(0, current)
         except Exception:
             _swallowed_note("routes.build_router._active_jobs_view")
-            pass
         return out
 
     def _data_versions() -> dict:
@@ -764,6 +768,80 @@ def build_router(*, db, governor, telegram, jobs, sessions, login_limiter, token
                 _status_cache.update(at=time.monotonic(), data=data, json=payload, mode=mode)
             return _status_cache["data"], _status_cache["json"]
 
+    # The settings the bootstrap starts the app with, and their defaults (what `db.setting(key, default)` is asked).
+    _BOOTSTRAP_SETTINGS = (
+        ("stashdb_api_key", None), ("tpdb_api_token", None), ("tpdb_token", None), ("ta_autoplay", "1"), ("ta_autonext", "1"),
+        ("ta_autonext_mode", "context"), ("ax_theme_mode", "system"), ("ax_theme_preset", "nord"), ("ax_grid_density", "default"),
+        ("ta_live_seek_preview", "1"), ("ta_hover_trailers", "1"), ("ta_pages_sfw", ""), ("ta_pages_nsfw", ""),
+        ("ta_resume_prompt", "1"), ("ta_partial_cache_prompt", "0"), ("web_username", "admin"),
+    )
+
+    def status_parts(kind: str) -> dict:
+        """What only this process knows of the status, for the front door while its job manager runs the jobs (`ARCHIVE_X_RUST_JOBS=1`):
+        it reads the jobs, their watchdogs, the pause and the queue itself. `kind` adds what the bootstrap or the diagnostics summary
+        needs besides. Each part is read as the route reads it; what raises there raises here."""
+        from ..core import content_mode as _cm_parts
+        from ..core.diagnostics import recent_structured_events
+        try:
+            mode = _cm_parts.get_mode(db)
+        except Exception:
+            mode = "sfw"
+        sfw = mode == "sfw"
+        parts: dict = {"content_mode": mode}
+        try:
+            parts["governor"] = governor.status()
+        except Exception as exc:
+            parts["governor_error"] = type(exc).__name__
+        parts["telegram_performance"] = telegram.performance_status() if hasattr(telegram, "performance_status") else None
+        try:
+            parts["playback_row"] = _playback_row(sfw)
+        except Exception:
+            _swallowed_note("routes.build_router.status_parts")
+            parts["playback_row"] = None
+        if kind == "summary":
+            from ..core.diagnostics import observability_snapshot, metadata_assets_diagnostics, telegram_transfer_diagnostics, content_automation_diagnostics
+            from ..core import swallowed
+            from ..core.observability import diagnostic_health
+            parts["observability"] = observability_snapshot(recent_limit=60, errors_limit=30)
+            parts["ignored_errors"] = swallowed.snapshot(20)
+            parts["metadata_assets"] = metadata_assets_diagnostics(db, limit=8)
+            parts["telegram_transfer"] = telegram_transfer_diagnostics(db, limit=8)
+            parts["content_automation_area"] = content_automation_diagnostics(db, limit=8)
+            parts["diagnostic_health"] = diagnostic_health()
+            return parts
+        active_jobs = _jobs_of_this_mode(db.active_jobs())[0]
+        parts.update({
+            "channel_scans": __import__("telegram_archive.core.telegram_registry", fromlist=["recent_channel_scan_diagnostics"]).recent_channel_scan_diagnostics(db, limit=12),
+            "dashboard_stats": db.dashboard_stats(),
+            "events": recent_structured_events(150),
+            "data_versions": _data_versions(),
+            "content_automation": content_automation.list_status(db, active_jobs=active_jobs),
+            "resource_registry": __import__("telegram_archive.core.resource_registry", fromlist=["registry_stats"]).registry_stats(db),
+            "orchestration": jobs.orchestration_snapshot() if hasattr(jobs, "orchestration_snapshot") else None,
+            "resource_leases": db.resource_lease_snapshot(),
+            "execution_lanes": jobs.execution_lane_capacities() if hasattr(jobs, "execution_lane_capacities") else None,
+            "background_priority": jobs.background_priority.status() if hasattr(jobs, "background_priority") else None,
+            "enricher": [len(page_enricher.queue), page_enricher.snapshot_pending(), len(page_enricher.metadata_queue)] if page_enricher else None,
+            "telethon_available": bool(TELETHON_AVAILABLE),
+            "telegram_connected": telegram.connected,
+            "telegram_status": telegram.status_text,
+            "app_version": config.APP_VERSION,
+        })
+        if kind == "bootstrap":
+            from ..core.media_deps import preflight
+            from ..core.auth import is_default_login
+            from ..engines import telegram_sender
+            with db.reading() as conn:
+                parts["library_channels"] = [dict(r) for r in conn.execute("SELECT c.*, COUNT(DISTINCT cm.id) video_count FROM channels c JOIN archive_x_library_media cm ON cm.source_channel=c.telegram_id GROUP BY c.id ORDER BY c.title").fetchall()]
+            parts["preflight"] = preflight()
+            parts["telegram_config"] = telegram.config()
+            parts["telegram_has_client"] = telegram.client is not None
+            parts["settings"] = {key: db.setting(key, default) for key, default in _BOOTSTRAP_SETTINGS}
+            parts["send_settings"] = telegram_sender.settings(db)
+            parts["is_default_login"] = is_default_login(db)
+            parts["automation_config"] = content_automation.get_config(db, masked=True)
+        return parts
+
     ps = player_state if player_state is not None else {}
     ps.setdefault("engine", None)
     ps.setdefault("_playback_stop_task", None)
@@ -795,6 +873,7 @@ def build_router(*, db, governor, telegram, jobs, sessions, login_limiter, token
                     _active_jobs_view=_active_jobs_view,
                     client_key=client_key,
                     status_snapshot=status_snapshot,
+                    status_parts=status_parts,
                 )
             )
         elif _module == "routes_telegram":

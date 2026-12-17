@@ -586,3 +586,48 @@ def test_the_claim_requests_runner_and_log_routes(monkeypatch, tmp_path):
             assert live.post("/internal/engine/claim", headers=key).status_code == 404, "the jobs are this process's now"
     finally:
         shutdown_flag.STOPPING.clear()   # the app's exit raised it; the tests after this one start with it down
+
+
+def test_the_status_parts_are_what_the_routes_read(monkeypatch, tmp_path):
+    """What the front door asks of this process for `/api/status`, `/api/bootstrap` and `/api/diagnostics/summary` while its
+    manager runs the jobs: each part as the route itself reads it."""
+    from telegram_archive import config
+    from telegram_archive.core.database import Database
+    from test_screen_home import _client
+    monkeypatch.setattr(config, "SECRETS_PATH", tmp_path / "secrets.json")
+    monkeypatch.setattr(config, "METADATA_KEYS_PATH", tmp_path / "provider_keys.json")
+    monkeypatch.setenv("ARCHIVE_X_PROXY_KEY", "k" * 32)
+    monkeypatch.setenv("ARCHIVE_X_RUST_JOBS", "1")
+    key = {"x-archive-x-internal": "k" * 32}
+    db = Database(tmp_path / "parts.db")
+    c = _client(db)
+    assert c.get("/internal/engine/status-parts").status_code == 404, "the front door's only"
+    assert c.get("/internal/engine/status-parts?for=everything", headers=key).status_code == 400
+    parts = c.get("/internal/engine/status-parts?for=status", headers=key).json()
+    status = c.get("/api/status").json()
+    assert parts["content_mode"] == "sfw"
+    for part, field in (("dashboard_stats", "stats"), ("data_versions", "data_versions"), ("resource_registry", "resource_registry"),
+                        ("app_version", "version"), ("telegram_status", "telegram_status"), ("telegram_connected", "telegram_connected"),
+                        ("governor", "governor"), ("execution_lanes", "execution_lanes"), ("resource_leases", "resource_leases")):
+        assert parts[part] == status[field], part
+    assert parts["telethon_available"] == status["telegram"]["available"]
+    assert {k: v for k, v in parts["content_automation"].items() if k != "items"} == {k: v for k, v in status["content_automation"].items() if k != "items"}
+    assert set(parts["orchestration"]) <= set(status["job_orchestration"]) and parts["playback_row"] is None
+    pipeline = status["background_pipeline"]
+    assert parts["enricher"] is None or parts["enricher"] == [pipeline["catalogue_pending"], pipeline["snapshot_pending"], pipeline["metadata_pending"]]
+    for gone in ("watchdogs", "paused", "jobs", "settings", "observability"):
+        assert gone not in parts, f"{gone} is the front door's own, or another route's"
+
+    boot = c.get("/internal/engine/status-parts?for=bootstrap", headers=key).json()
+    b = c.get("/api/bootstrap").json()
+    assert boot["library_channels"] == b["channels"] and boot["preflight"] == b["preflight"] and boot["automation_config"] == b["automation"]
+    assert boot["send_settings"] == b["settings"]["send"] and boot["is_default_login"] == b["settings"]["weblogin"]["default_login"]
+    assert boot["settings"]["web_username"] == b["settings"]["weblogin"]["username"] and len(boot["settings"]) == 16
+    assert boot["telegram_has_client"] is False and isinstance(boot["telegram_config"], dict)
+
+    summary = c.get("/internal/engine/status-parts?for=summary", headers=key).json()
+    s = c.get("/api/diagnostics/summary").json()
+    assert summary["diagnostic_health"] == s["diagnostic_health"]
+    assert set(summary["observability"]) | {"ignored_errors", "metadata_assets", "telegram_transfer", "content_automation", "diagnostic_health",
+                                             "watchdogs", "active_jobs", "telegram"} == set(s)
+    assert "channel_scans" not in summary, "the summary reads only what it needs"

@@ -134,6 +134,19 @@ pub async fn handle(req: Request<hyper::body::Incoming>, peer: SocketAddr, tls: 
             return Ok(served_by(crate::static_files::with_security_headers(resp, tls), "rust"));
         }
     }
+    // The status, the bootstrap, the watchdogs and the diagnostics summary, while this front door runs the jobs (jobs_status.rs): they
+    // read the manager, which the backend then does not run.
+    if let (Some(native), Some(route)) = (&state.native, crate::jobs_status::route_for(req.method(), req.uri().path())) {
+        if let Some(jobs) = crate::jobs::running(&state.jobs).filter(|_| crate::desktop_guard::allowed(state.launch_secret.as_deref(), req.headers())) {
+            let session = match native.auth().require(req.headers()).await {
+                Ok(s) => s,
+                Err(resp) => return Ok(served_by(crate::static_files::with_security_headers(resp, tls), "rust")),
+            };
+            let resp = crate::jobs_status::answer(jobs, route, req.headers()).await;
+            native.keep_session_alive(req.headers(), peer, &session.username);
+            return Ok(served_by(crate::static_files::with_security_headers(resp, tls), "rust"));
+        }
+    }
     // Routes switched on in --native-routes are answered here (see native.rs).
     if let Some(native) = &state.native {
         let guarded = crate::desktop_guard::allowed(state.launch_secret.as_deref(), req.headers());

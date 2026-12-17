@@ -55,6 +55,9 @@ struct Backend {
     folder_refusal: Option<String>,
     /// Paths the backend fails to answer (500), as a backend that is busy or broken.
     failing: Vec<&'static str>,
+    /// What `/internal/engine/status-parts` answers for each `for`, and the `for` of each time it was asked.
+    parts: HashMap<String, Value>,
+    parts_asked: Vec<String>,
 }
 
 type Shared = Arc<Mutex<Backend>>;
@@ -147,6 +150,15 @@ async fn handler(shared: Shared, req: Request<Incoming>) -> Result<Response<B>, 
         ("POST", "/internal/engine/runner") => {
             shared.lock().unwrap().runner_actions.push(body);
             reply(200, json!({"ok": true, "done": true}))
+        }
+        ("GET", "/internal/engine/status-parts") => {
+            let mut b = shared.lock().unwrap();
+            let kind = q.get("for").cloned().unwrap_or_default();
+            b.parts_asked.push(kind.clone());
+            match b.parts.get(&kind).cloned() {
+                Some(v) => reply(200, v),
+                None => reply(400, json!({"detail": "for is status, bootstrap or summary"})),
+            }
         }
         ("GET", "/internal/engine/pipelines") => reply(200, json!({"pipelines": shared.lock().unwrap().pipelines.clone()})),
         ("POST", "/internal/engine/upload-folder") => {
@@ -550,6 +562,188 @@ async fn the_job_controls_stay_the_backends_while_it_runs_the_jobs() {
     assert_eq!(h["x-served-by"], "python");
     let (_, h, _) = send(addr, "GET", "/api/jobs/recovery", SIGNED_IN, "").await;
     assert_eq!(h["x-served-by"], "python");
+    stop.send(()).unwrap();
+    served.await.unwrap();
+}
+
+/// What the backend knows of the status, in the mode `mode`.
+fn status_parts(mode: &str) -> Value {
+    json!({
+        "content_mode": mode, "governor": {"download_flood_wait_remaining": 0, "download_floodwaits_by_channel": {}},
+        "telegram_performance": {"rtt": 1}, "playback_row": null,
+        "channel_scans": [{"channel_id": "5", "title": "A channel", "floodwaits": 1}], "dashboard_stats": {"videos": 3},
+        "events": [{"ts": "t", "event": "media.found", "component": "scan", "message": "Found a file"}],
+        "data_versions": {"videos": 1}, "content_automation": {"items": [{"title": "x"}], "count": 1}, "resource_registry": {"rows": 0},
+        "orchestration": {"queue_depth": 99, "running": 99, "lane_drain": true, "expired_leases": 0}, "resource_leases": [],
+        "execution_lanes": {"metadata": 1}, "background_priority": {"active_stage": null, "queued_stages": [], "stage_order": {}},
+        "enricher": [2, 3, 4], "telethon_available": true, "telegram_connected": false, "telegram_status": "Offline", "app_version": "9.9.9",
+    })
+}
+
+fn set_mode(path: &PathBuf, mode: &str) {
+    Connection::open(path)
+        .unwrap()
+        .execute("INSERT INTO settings(key,value) VALUES('content_mode',?1) ON CONFLICT(key) DO UPDATE SET value=excluded.value", [format!("\"{mode}\"")])
+        .unwrap();
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn the_front_door_answers_the_status_from_the_manager_it_runs() {
+    let (_dir, path) = database();
+    set_mode(&path, "nsfw");
+    let shared: Shared = Arc::default();
+    {
+        let mut b = shared.lock().unwrap();
+        b.claim = Some(claimed(&path));
+        b.runner = json!({"last_job_id": null, "running": false, "error": null, "finished": false, "snapshot": null});
+        b.parts.insert("status".into(), status_parts("nsfw"));
+        let mut summary = json!({
+            "content_mode": "nsfw", "governor": {}, "telegram_performance": null, "playback_row": null,
+            "observability": {"recent": [{"message": "a line"}], "recent_errors": [], "counts": {"errors": 0}},
+            "ignored_errors": [{"where": "x", "message": "a path"}], "metadata_assets": {}, "telegram_transfer": {}, "content_automation_area": {},
+            "diagnostic_health": {"ok": true},
+        });
+        b.parts.insert("summary".into(), summary.take());
+        let mut boot = status_parts("nsfw");
+        let o = boot.as_object_mut().unwrap();
+        o.insert("library_channels".into(), json!([{"title": "A channel", "video_count": 3}]));
+        o.insert("preflight".into(), json!({"ffmpeg": true}));
+        o.insert("telegram_config".into(), json!({"api_id": 12, "api_hash": "hash-for-a-test", "phone": "+1"}));
+        o.insert("telegram_has_client".into(), json!(true));
+        let settings = json!({
+            "stashdb_api_key": null, "tpdb_api_token": null, "tpdb_token": "abcdefghijkl", "ta_autoplay": "0", "ta_autonext": "1",
+            "ta_autonext_mode": "context", "ax_theme_mode": "auto-time", "ax_theme_preset": "nord", "ax_grid_density": "dense",
+            "ta_live_seek_preview": "1", "ta_hover_trailers": "1", "ta_pages_sfw": "/photos,/nowhere", "ta_pages_nsfw": "",
+            "ta_resume_prompt": "1", "ta_partial_cache_prompt": "0", "web_username": "admin",
+        });
+        o.insert("settings".into(), settings);
+        o.insert("send_settings".into(), json!({"mode": "copy"}));
+        o.insert("is_default_login".into(), json!(false));
+        o.insert("automation_config".into(), json!({"enabled": false}));
+        b.parts.insert("bootstrap".into(), boot);
+    }
+    let queued = row(&path, "METADATA_SYNC", "QUEUED");
+    let (addr, stop, served) = door(shared.clone(), &path).await;
+    for _ in 0..200 {
+        if send(addr, "GET", "/api/watchdogs", SIGNED_IN, "").await.1.get("x-served-by").map(String::as_str) == Some("rust") {
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(20)).await;
+    }
+
+    // signed out is refused as Python refuses it
+    let (st, h, body) = send(addr, "GET", "/api/status", "", "").await;
+    assert_eq!((st, h["x-served-by"].as_str(), body.as_str()), (401, "rust", r#"{"detail":"Authentication required"}"#));
+
+    // the watchdogs are the manager's, and ask nothing of the backend
+    let (st, h, body) = send(addr, "GET", "/api/watchdogs", SIGNED_IN, "").await;
+    let wd: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!((st, h["x-served-by"].as_str()), (200, "rust"));
+    assert!(wd.get("overall").is_some() && wd["jobs"].is_array(), "{wd}");
+    assert!(shared.lock().unwrap().parts_asked.is_empty(), "the watchdogs read nothing of the backend");
+
+    // the status: the jobs, the pause, the queue and the watchdogs here; the rest the backend's
+    let (st, h, body) = send(addr, "GET", "/api/status", SIGNED_IN, "").await;
+    assert_eq!((st, h["x-served-by"].as_str(), h["cache-control"].as_str()), (200, "rust", "no-store"));
+    let v: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(v["paused"], false);
+    assert_eq!(v["version"], "9.9.9");
+    assert_eq!(v["stats"], json!({"videos": 3}));
+    assert_eq!(v["jobs"].as_array().unwrap().iter().map(|j| j["id"].clone()).collect::<Vec<_>>(), vec![json!(queued)]);
+    assert_eq!(v["events"][0]["message"], "Found a file", "NSFW shows the events");
+    assert_eq!(v["watchdogs"]["overall"], wd["overall"]);
+    let orch = &v["job_orchestration"];
+    assert_eq!((orch["running"].clone(), orch["lane_drain"].clone(), orch["expired_leases"].clone()), (json!(0), json!(false), json!(0)), "{orch}");
+    assert!(orch["queue_depth"].as_u64().unwrap() <= 1, "the manager's queue, not the backend's: {orch}");
+    assert_eq!(v["background_pipeline"]["catalogue_pending"], 2);
+    assert!(body.starts_with(r#"{"background_pipeline":{"#), "Python's sorted keys: {}", &body[..60]);
+
+    // one answer is shared for a second
+    let asked = shared.lock().unwrap().parts_asked.len();
+    let (_, _, again) = send(addr, "GET", "/api/status", SIGNED_IN, "").await;
+    assert_eq!((again, shared.lock().unwrap().parts_asked.len()), (body.clone(), asked));
+
+    // the mode changed between the two reads: the answer is the SFW one, with none of the free text (the backend's parts are NSFW's)
+    set_mode(&path, "sfw");
+    let c = Connection::open(&path).unwrap();
+    c.execute("INSERT INTO channels(telegram_id, title, content_rating, updated_at) VALUES (1777777777, 'Family', 'sfw', 'now')", []).unwrap();
+    let family = jobs::create_job(&c, "METADATA_SYNC", &NewJob { source: "1777777777".into(), ..NewJob::default() }).unwrap();
+    {
+        let mut b = shared.lock().unwrap();
+        b.parts.get_mut("status").unwrap()["playback_row"] = json!({"id": "playback", "item": "Adult.mp4", "playback": {"title": "Adult.mp4", "state": "PLAYING"}});
+    }
+    tokio::time::sleep(Duration::from_millis(1100)).await;
+    let (st, _, body) = send(addr, "GET", "/api/status", SIGNED_IN, "").await;
+    let v: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!((st, v["events"].clone(), v["channel_scans"].clone(), v["content_automation"]["items"].clone()), (200, json!([]), json!([]), json!([])));
+    assert_eq!((v["jobs"][0]["item"].clone(), v["jobs"][0]["playback"]["title"].clone()), (json!(""), json!("")), "the open video's name is not shown");
+    assert!(v["jobs"].as_array().unwrap().iter().any(|j| j["id"] == json!(family)), "a job of an SFW channel is SFW's: {}", v["jobs"]);
+    assert!(!body.contains("Adult.mp4"));
+
+    // a part the backend did not send is a 500, not a guess
+    shared.lock().unwrap().parts.get_mut("status").unwrap().as_object_mut().unwrap().remove("dashboard_stats");
+    tokio::time::sleep(Duration::from_millis(1100)).await;
+    assert_eq!(send(addr, "GET", "/api/status", SIGNED_IN, "").await.0, 500);
+    shared.lock().unwrap().parts.insert("status".into(), status_parts("nsfw"));
+
+    // a backend that cannot answer is a 500, as an exception in Python; the watchdogs are still answered
+    shared.lock().unwrap().failing = vec!["/internal/engine/status-parts"];
+    tokio::time::sleep(Duration::from_millis(1100)).await;
+    let (st, _, body) = send(addr, "GET", "/api/status", SIGNED_IN, "").await;
+    assert_eq!((st, body.as_str()), (500, "Internal Server Error"));
+    assert_eq!(send(addr, "GET", "/api/watchdogs", SIGNED_IN, "").await.0, 200);
+    shared.lock().unwrap().failing.clear();
+
+    // the bootstrap: the status, and the settings the app starts with
+    set_mode(&path, "sfw");
+    shared.lock().unwrap().parts.get_mut("bootstrap").unwrap()["content_mode"] = json!("sfw");
+    let (st, h, body) = send(addr, "GET", "/api/bootstrap", SIGNED_IN, "").await;
+    assert_eq!((st, h["x-served-by"].as_str()), (200, "rust"), "{body}");
+    let v: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(v["channels"], json!([{"title": "A channel", "video_count": 3}]));
+    assert_eq!(v["settings"]["telegram"]["api_hash_masked"], "hash…test");
+    assert_eq!(v["settings"]["telegram"]["api_verified"], true);
+    assert_eq!(v["settings"]["metadata"]["tpdb_token"], "abcd…ijkl");
+    let exp = &v["settings"]["experience"];
+    assert_eq!(
+        (exp["autoplay"].clone(), exp["theme_mode"].clone(), exp["grid_density"].clone(), exp["pages_sfw"].clone()),
+        (json!(false), json!("system"), json!("default"), json!(["/photos"]))
+    );
+    assert_eq!(v["status"]["events"], json!([]), "SFW");
+
+    // a setting the backend did not send is a 500, not a guess
+    shared.lock().unwrap().parts.get_mut("bootstrap").unwrap()["settings"].as_object_mut().unwrap().remove("ta_autoplay");
+    assert_eq!(send(addr, "GET", "/api/bootstrap", SIGNED_IN, "").await.0, 500);
+
+    // the summary, in SFW (the backend read SFW, this side NSFW): the manager's watchdogs and jobs; the ledger's text is gone
+    set_mode(&path, "nsfw");
+    shared.lock().unwrap().parts.get_mut("summary").unwrap()["content_mode"] = json!("sfw");
+    let (st, h, body) = send(addr, "GET", "/api/diagnostics/summary", SIGNED_IN, "").await;
+    assert_eq!((st, h["x-served-by"].as_str()), (200, "rust"), "{body}");
+    let v: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!((v["recent"].clone(), v["ignored_errors"][0]["message"].clone(), v["counts"].clone()), (json!([]), json!(""), json!({"errors": 0})));
+    assert_eq!(v["watchdogs"]["overall"], wd["overall"]);
+    assert!(v["active_jobs"].is_array() && v["diagnostic_health"] == json!({"ok": true}), "{v}");
+
+    // the other diagnostics routes stay the backend's
+    let (_, h, _) = send(addr, "GET", "/api/diagnostics/ignored-errors", SIGNED_IN, "").await;
+    assert_eq!(h["x-served-by"], "python");
+
+    stop.send(()).unwrap();
+    served.await.unwrap();
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn the_status_stays_the_backends_until_it_gives_the_jobs() {
+    let (_dir, path) = database();
+    let shared: Shared = Arc::default(); // started without the switch: no claim
+    let (addr, stop, served) = door(shared.clone(), &path).await;
+    tokio::time::sleep(Duration::from_millis(300)).await;
+    for p in ["/api/status", "/api/bootstrap", "/api/watchdogs", "/api/diagnostics/summary"] {
+        let (_, h, _) = send(addr, "GET", p, SIGNED_IN, "").await;
+        assert_eq!(h["x-served-by"], "python", "{p}");
+    }
+    assert!(shared.lock().unwrap().parts_asked.is_empty());
     stop.send(()).unwrap();
     served.await.unwrap();
 }

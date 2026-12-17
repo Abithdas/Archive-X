@@ -577,10 +577,10 @@ impl<L: EngineLink + Send + Sync + 'static> JobManager<L> {
         self.lock().runs.contains_key(job_id)
     }
 
-    /// The jobs with a run, and whether the manager is paused.
+    /// The jobs with a run, how many wait, and whether the manager is paused, stopping or draining its lanes.
     pub fn snapshot(&self) -> Value {
         let s = self.lock();
-        json!({"paused": s.paused, "stopping": s.stopping, "running": s.runs.keys().collect::<Vec<_>>(), "queued": s.queue.entries().len()})
+        json!({"paused": s.paused, "stopping": s.stopping, "drain": s.drain, "running": s.runs.keys().collect::<Vec<_>>(), "queued": s.queue.entries().len()})
     }
 
     /// `JobManager.stop`: the lanes drain, an operator's Stop is kept, every run is ended on the host and given a moment to finish,

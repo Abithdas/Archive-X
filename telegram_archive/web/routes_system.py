@@ -19,7 +19,7 @@ import os
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 
 from ..core.auth import (
     SETUP_COMPLETE_FLAG,
@@ -52,6 +52,7 @@ def register_system_routes(
     _active_jobs_view,
     client_key,
     status_snapshot,
+    status_parts=None,
 ) -> dict[str, object]:
     """Register static asset, diagnostics, login and status routes."""
     ICON_DIRS = (config.ICON_DIR, config.PACKAGE_DIR.parent / "icons",
@@ -627,6 +628,17 @@ def register_system_routes(
         if job_id is not None and (not isinstance(job_id, str) or not job_id or len(job_id) > 200):
             raise HTTPException(400, "job_id is a job's id or absent")
         return JSONResponse(engine_host.control(job_id=job_id, **flags), headers={"Cache-Control": "no-store"})
+
+    @router.get("/internal/engine/status-parts")
+    def internal_engine_status_parts(request: Request):
+        """What only this process knows of `/api/status` (`for=status`), `/api/bootstrap` (`for=bootstrap`) or
+        `/api/diagnostics/summary` (`for=summary`), which the front door answers while its manager runs the jobs."""
+        _engine_host(request)
+        kind = request.query_params.get("for", "status")
+        if kind not in ("status", "bootstrap", "summary") or status_parts is None:
+            raise HTTPException(400, "for is status, bootstrap or summary")
+        body = json.dumps(status_parts(kind), default=str, separators=(",", ":"))
+        return Response(content=body, media_type="application/json", headers={"Cache-Control": "no-store"})
 
     @router.post("/internal/engine/claim")
     async def internal_engine_claim(request: Request):

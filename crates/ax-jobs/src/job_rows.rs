@@ -3,6 +3,8 @@
 //! the app's database. Like the manager's own writes of the job tables, these run in the app only while the front door has the jobs
 //! (`crates/ax-db/OWNERSHIP.md`).
 
+use std::collections::HashMap;
+
 use ax_db::rusqlite::Connection;
 use serde_json::{Map, Value};
 
@@ -93,6 +95,70 @@ fn new_job(job: &NewJob) -> Result<(ax_db::jobs::NewJob, Vec<String>), String> {
         },
         depends_on,
     ))
+}
+
+// -- what the status, the bootstrap, the watchdogs and the diagnostics summary read (W2d part 2) ------------------------------------
+
+/// `content_mode.get_mode(db)`: `"nsfw"` only when that is what is saved; anything else, or nothing readable, is SFW (the side that
+/// shows less).
+pub fn content_mode(c: &Connection) -> String {
+    use ax_db::rusqlite::OptionalExtension;
+    // `Database.setting` reads text that is not JSON as it is
+    let raw: Option<String> = c.query_row("SELECT value FROM settings WHERE key='content_mode'", [], |r| r.get(0)).optional().ok().flatten();
+    let text = match raw.map(|t| serde_json::from_str::<Value>(&t).unwrap_or(Value::String(t))) {
+        Some(Value::String(s)) => s,
+        _ => String::new(),
+    };
+    if ax_core::scene_parser::py_strip(&text).to_lowercase() == "nsfw" { "nsfw" } else { "sfw" }.to_string()
+}
+
+/// `COALESCE(content_rating, 'nsfw')` of the channels among `ids` (`job_mode.split_by_mode`).
+pub fn channel_ratings(c: &Connection, ids: &[String]) -> Result<HashMap<String, String>, String> {
+    let mut out = HashMap::new();
+    if ids.is_empty() {
+        return Ok(out);
+    }
+    let marks = vec!["?"; ids.len()].join(",");
+    let sql = format!("SELECT CAST(telegram_id AS TEXT), COALESCE(content_rating,'nsfw') FROM main.channels WHERE CAST(telegram_id AS TEXT) IN ({marks})");
+    let mut st = c.prepare(&sql).map_err(|e| e.to_string())?;
+    let rows = st
+        .query_map(ax_db::rusqlite::params_from_iter(ids.iter()), |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))
+        .map_err(|e| e.to_string())?;
+    for row in rows {
+        let (id, rating) = row.map_err(|e| e.to_string())?;
+        out.insert(id, rating);
+    }
+    Ok(out)
+}
+
+/// `db.job_dashboard_snapshot()`: the active jobs by `created_at`, and the last finished job of each type.
+pub fn dashboard_snapshot(c: &Connection) -> Result<(Vec<Map<String, Value>>, Value), String> {
+    let v = ax_db::job_reads::job_dashboard_snapshot(c).map_err(|e| e.to_string())?;
+    let mut parts = match v {
+        Value::Array(a) => a.into_iter(),
+        _ => return Err("job_dashboard_snapshot".into()),
+    };
+    let active = match parts.next() {
+        Some(Value::Array(rows)) => rows.into_iter().filter_map(|r| if let Value::Object(o) = r { Some(o) } else { None }).collect(),
+        _ => Vec::new(),
+    };
+    Ok((active, parts.next().unwrap_or_else(|| Value::Object(Map::new()))))
+}
+
+/// `db.active_jobs()`.
+pub fn active_jobs(c: &Connection) -> Result<Vec<Map<String, Value>>, String> {
+    ax_db::job_reads::active_jobs(c, None).map_err(|e| e.to_string())
+}
+
+/// `db.job_dependencies(job_id)`: a job's dependencies with each one's status, oldest first.
+pub fn job_dependencies(c: &Connection, job_id: &str) -> Result<Value, String> {
+    let rows = ax_db::job_reads::rows_as_maps(
+        c,
+        "SELECT d.*, j.status AS dependency_status FROM job_dependencies d LEFT JOIN jobs j ON j.id=d.depends_on_job_id WHERE d.job_id=? ORDER BY d.created_at",
+        [job_id],
+    )
+    .map_err(|e| e.to_string())?;
+    Ok(Value::Array(rows.into_iter().map(Value::Object).collect()))
 }
 
 #[cfg(test)]

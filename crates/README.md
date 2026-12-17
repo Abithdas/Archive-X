@@ -72,6 +72,8 @@ the backend is started with the switch and the front door with `--rust-jobs`, on
 for the front door to claim the jobs and runs them itself if it does not, or if the front door gives them back.
 While the front door runs the jobs it also answers the job controls (`jobs_routes.rs`: `POST /api/jobs`, the recovery and pipeline reads,
 and a job's retry, pause, resume, recover, skip-current and cancel) from the manager, asking the backend only what is still its own.
+It answers `/api/status`, `/api/bootstrap`, `/api/watchdogs` and `/api/diagnostics/summary` too (`jobs_status.rs`), from the manager's
+watchdogs, pause and queue, with what only the backend knows read from it in one call (`/internal/engine/status-parts`).
 
 ## ax-db, sessions and the cross-site guard (steps 3 and 4)
 

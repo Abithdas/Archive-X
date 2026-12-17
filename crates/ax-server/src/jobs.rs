@@ -315,6 +315,8 @@ pub struct RustJobs {
     pub proxy: Arc<Proxy>,
     sink: Arc<BackendSink>,
     tasks: Mutex<Vec<JoinHandle<()>>>,
+    /// The status answers kept between requests (`jobs_status.rs`).
+    kept: Mutex<crate::jobs_status::Kept>,
 }
 
 /// Where the running manager is kept: empty until the backend gave it the jobs, and again once it stopped.
@@ -326,6 +328,11 @@ pub fn running(slot: &JobsSlot) -> Option<Arc<RustJobs>> {
 }
 
 impl RustJobs {
+    /// The status answers kept between requests.
+    pub fn kept(&self) -> std::sync::MutexGuard<'_, crate::jobs_status::Kept> {
+        self.kept.lock().unwrap_or_else(|p| p.into_inner())
+    }
+
     /// Claim the jobs from the backend and start the manager over its database. `None` when the backend kept them (it was not started
     /// with the switch, it already runs them, or the manager could not start, when the jobs are given back).
     pub async fn start(proxy: Arc<Proxy>, cfg: ManagerConfig) -> Option<RustJobs> {
@@ -376,7 +383,7 @@ impl RustJobs {
             return Err(e);
         }
         tasks.push(tokio::spawn(requests_loop(manager.clone(), proxy.clone())));
-        Ok(RustJobs { manager, db_path: claim.db_path.clone(), launch_id: claim.launch_id.clone(), proxy, sink, tasks: Mutex::new(tasks) })
+        Ok(RustJobs { manager, db_path: claim.db_path.clone(), launch_id: claim.launch_id.clone(), proxy, sink, tasks: Mutex::new(tasks), kept: Mutex::default() })
     }
 
     /// The app is stopping: the manager stops (its clean-shutdown marker last), and what it still had to say reaches the backend.
