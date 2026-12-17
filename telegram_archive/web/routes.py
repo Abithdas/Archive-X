@@ -790,8 +790,9 @@ def build_router(*, db, governor, telegram, jobs, sessions, login_limiter, token
         parts: dict = {"content_mode": mode}
         try:
             parts["governor"] = governor.status()
-        except Exception as exc:
-            parts["governor_error"] = type(exc).__name__
+        except Exception:
+            _swallowed_note("routes.build_router.status_parts.governor")
+            parts["governor_error"] = True   # the route answers 500 then; what was raised stays here
         parts["telegram_performance"] = telegram.performance_status() if hasattr(telegram, "performance_status") else None
         try:
             parts["playback_row"] = _playback_row(sfw)
