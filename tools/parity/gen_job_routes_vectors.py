@@ -544,6 +544,9 @@ def run_case(spec):
                 world["jobs"].pop(jid, None)
             return out
 
+        async def cancel_and_wait(self, jid):
+            return self.cancel(jid)   # as `JobManager.cancel_and_wait` does while this process runs the jobs
+
         def recovery_snapshot(self):
             note("recovery_snapshot")
             return world.get("recovery_snapshot")
