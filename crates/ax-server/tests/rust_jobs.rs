@@ -48,6 +48,13 @@ struct Backend {
     events_after: Vec<usize>,
     /// The next this many log lines are refused (500), as a backend that is busy.
     refuse_logs: usize,
+    /// What `/internal/engine/pipelines` answers.
+    pipelines: Value,
+    /// The folders asked about, and why they may not be uploaded from (`None`: they may).
+    folders: Vec<String>,
+    folder_refusal: Option<String>,
+    /// Paths the backend fails to answer (500), as a backend that is busy or broken.
+    failing: Vec<&'static str>,
 }
 
 type Shared = Arc<Mutex<Backend>>;
@@ -93,6 +100,9 @@ async fn handler(shared: Shared, req: Request<Incoming>) -> Result<Response<B>, 
         return Ok(reply(415, json!({"detail": "A JSON body"})));
     }
     let job = q.get("job_id").cloned().unwrap_or_default();
+    if shared.lock().unwrap().failing.contains(&path.as_str()) {
+        return Ok(reply(500, json!({"detail": "broken"})));
+    }
     Ok(match (method.as_str(), path.as_str()) {
         ("POST", "/internal/engine/claim") => match shared.lock().unwrap().claim.clone() {
             Some(v) => reply(200, v),
@@ -137,6 +147,15 @@ async fn handler(shared: Shared, req: Request<Incoming>) -> Result<Response<B>, 
         ("POST", "/internal/engine/runner") => {
             shared.lock().unwrap().runner_actions.push(body);
             reply(200, json!({"ok": true, "done": true}))
+        }
+        ("GET", "/internal/engine/pipelines") => reply(200, json!({"pipelines": shared.lock().unwrap().pipelines.clone()})),
+        ("POST", "/internal/engine/upload-folder") => {
+            let mut b = shared.lock().unwrap();
+            b.folders.push(body["folder"].as_str().unwrap_or("").to_string());
+            match b.folder_refusal.clone() {
+                Some(reason) => reply(200, json!({"ok": false, "reason": reason})),
+                None => reply(200, json!({"ok": true})),
+            }
         }
         ("POST", "/internal/engine/release") => {
             shared.lock().unwrap().released.push(body);
@@ -337,4 +356,200 @@ async fn a_backend_that_keeps_the_jobs_is_left_to_run_them() {
     let released = shared.lock().unwrap().released.clone();
     assert_eq!(released.len(), 1, "{released:?}");
     assert!(released[0]["reason"].as_str().is_some_and(|r| r.contains("missing")), "{released:?}");
+}
+
+/// One request to the front door, its status, headers and body.
+async fn send(addr: SocketAddr, method: &str, path: &str, extra: &str, body: &str) -> (u16, HashMap<String, String>, String) {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    let mut s = tokio::net::TcpStream::connect(addr).await.unwrap();
+    let req = format!(
+        "{method} {path} HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n{extra}Content-Type: application/json\r\nContent-Length: {}\r\n\r\n{body}",
+        body.len()
+    );
+    s.write_all(req.as_bytes()).await.unwrap();
+    let mut raw = Vec::new();
+    s.read_to_end(&mut raw).await.unwrap();
+    let text = String::from_utf8_lossy(&raw).into_owned();
+    let (head, rest) = text.split_once("\r\n\r\n").unwrap();
+    let mut lines = head.lines();
+    let status = lines.next().unwrap().split(' ').nth(1).unwrap().parse().unwrap();
+    let headers = lines.filter_map(|l| l.split_once(": ")).map(|(k, v)| (k.to_ascii_lowercase(), v.to_string())).collect();
+    (status, headers, rest.to_string())
+}
+
+const SIGNED_IN: &str = "Cookie: session=tok\r\n";
+
+/// The front door over the fake backend and a database with a session, running the jobs when the backend gives them.
+async fn door(shared: Shared, path: &std::path::Path) -> (SocketAddr, tokio::sync::oneshot::Sender<()>, tokio::task::JoinHandle<()>) {
+    let far = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() + 86_400.0;
+    Connection::open(path)
+        .unwrap()
+        .execute("INSERT INTO web_sessions VALUES (?1,'admin',?2)", (ax_db::sessions::token_hash("tok"), far))
+        .unwrap();
+    let upstream = backend(shared).await;
+    let l = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let addr = l.local_addr().unwrap();
+    let dist = std::env::temp_dir();
+    let cfg = Arc::new(Config {
+        listen: addr,
+        upstream,
+        upstream_plain: true,
+        dist,
+        cert: None,
+        key: None,
+        proxy_key: KEY.into(),
+        print_ready: false,
+        limits: Limits::default(),
+        db: Some(path.to_path_buf()),
+        native_routes: vec!["photos_channels".into()],
+        launch_secret: None,
+        session_touch_interval: Duration::from_secs(300),
+        rust_jobs: true,
+    });
+    let (tx, rx) = tokio::sync::oneshot::channel::<()>();
+    let served = tokio::spawn(async move {
+        let _ = ax_server::server::serve(l, cfg, async move {
+            let _ = rx.await;
+        })
+        .await;
+    });
+    (addr, tx, served)
+}
+
+fn row(path: &PathBuf, job_type: &str, status: &str) -> String {
+    let c = Connection::open(path).unwrap();
+    let id = jobs::create_job(&c, job_type, &NewJob::default()).unwrap();
+    c.execute("UPDATE jobs SET status=? WHERE id=?", [status, &id]).unwrap();
+    id
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn the_front_door_answers_the_job_controls_from_the_manager_it_runs() {
+    let (_dir, path) = database();
+    let shared: Shared = Arc::default();
+    {
+        let mut b = shared.lock().unwrap();
+        b.claim = Some(claimed(&path));
+        b.runner = json!({"last_job_id": null, "running": false, "error": null, "finished": false, "snapshot": null});
+        b.pipelines = json!([{"job_id": "p", "stage": "match"}]);
+    }
+    let (addr, stop, served) = door(shared.clone(), &path).await;
+    // the claim is taken beside the first requests: wait until the routes are answered here
+    for _ in 0..200 {
+        if send(addr, "GET", "/api/jobs/recovery", SIGNED_IN, "").await.1.get("x-served-by").map(String::as_str) == Some("rust") {
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(20)).await;
+    }
+
+    // signed out, and a write from another site, are refused as Python refuses them
+    let (st, h, body) = send(addr, "POST", "/api/jobs/x/pause", "", "").await;
+    assert_eq!((st, h["x-served-by"].as_str(), body.as_str()), (401, "rust", r#"{"detail":"Authentication required"}"#));
+    let (st, _, body) = send(addr, "POST", "/api/jobs", &format!("{SIGNED_IN}Origin: http://elsewhere.example\r\n"), "{}").await;
+    assert_eq!((st, body.as_str()), (403, r#"{"detail":"Cross-origin mutation rejected"}"#));
+
+    // the recovery state is the manager's launch's, the pipelines the backend's
+    let (st, h, body) = send(addr, "GET", "/api/jobs/recovery", SIGNED_IN, "").await;
+    let v: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!((st, h["x-served-by"].as_str(), v["recovery"]["launch_id"].as_str()), (200, "rust", Some("launch-t")), "{body}");
+    assert!(v["recovery"]["events"].is_array() && v["recovery"]["interrupted"] == json!(0), "{body}");
+    let (st, _, body) = send(addr, "GET", "/api/jobs/pipelines", SIGNED_IN, "").await;
+    assert_eq!((st, serde_json::from_str::<Value>(&body).unwrap()), (200, json!({"ok": true, "pipelines": [{"job_id": "p", "stage": "match"}]})));
+
+    // a new job is created, submitted to the manager and run
+    let (st, _, body) = send(addr, "POST", "/api/jobs", SIGNED_IN, r#"{"job_type": "METADATA_SYNC", "priority": "70", "depends_on": ""}"#).await;
+    assert_eq!(st, 200, "{body}");
+    let id = serde_json::from_str::<Value>(&body).unwrap()["id"].as_str().unwrap().to_string();
+    until("the new job completes", || status(&path, &id) == "COMPLETED").await;
+    // an upload folder is asked of the backend, and its refusal is the answer
+    shared.lock().unwrap().folder_refusal = Some("This folder overlaps the Content Automation download folder.".into());
+    let (st, _, body) = send(addr, "POST", "/api/jobs", SIGNED_IN, r#"{"job_type": "UPLOAD_LOCAL", "detail": "{\"folder\": \" /in \"}"}"#).await;
+    assert_eq!((st, body.as_str()), (409, r#"{"detail":"This folder overlaps the Content Automation download folder."}"#));
+    assert_eq!(shared.lock().unwrap().folders, vec!["/in".to_string()]);
+    // a new job waits for the jobs it names
+    let first = row(&path, "BACKUP_CREATE", "COMPLETED");
+    let (st, _, body) = send(addr, "POST", "/api/jobs", SIGNED_IN, &format!(r#"{{"job_type": "METADATA_SYNC", "depends_on": "{first}, "}}"#)).await;
+    assert_eq!(st, 200, "{body}");
+    let after = serde_json::from_str::<Value>(&body).unwrap()["id"].as_str().unwrap().to_string();
+    let dep: String = Connection::open(&path).unwrap().query_row("SELECT depends_on_job_id FROM job_dependencies WHERE job_id=?", [&after], |r| r.get(0)).unwrap();
+    assert_eq!(dep, first);
+    // a backend that cannot say whether a folder may be read is a 500, and no job is made
+    let made = || Connection::open(&path).unwrap().query_row("SELECT COUNT(*) FROM jobs", [], |r| r.get::<_, i64>(0)).unwrap();
+    let before = made();
+    shared.lock().unwrap().failing = vec!["/internal/engine/upload-folder", "/internal/engine/pipelines"];
+    let (st, _, _) = send(addr, "POST", "/api/jobs", SIGNED_IN, r#"{"job_type": "UPLOAD_LOCAL", "detail": "{\"folder\": \"/in\"}"}"#).await;
+    assert_eq!((st, made()), (500, before));
+    let (st, _, body) = send(addr, "GET", "/api/jobs/pipelines", SIGNED_IN, "").await;
+    assert_eq!((st, body.as_str()), (500, "Internal Server Error"));
+    shared.lock().unwrap().failing.clear();
+    // a body that is not JSON is the 500 an exception is
+    let (st, h, body) = send(addr, "POST", "/api/jobs", SIGNED_IN, "{").await;
+    assert_eq!((st, h["content-type"].as_str(), body.as_str()), (500, "text/plain; charset=utf-8", "Internal Server Error"));
+
+    // a failed job is queued again, run, and its retry is in the journal under this launch
+    let failed = row(&path, "METADATA_SYNC", "FAILED");
+    let (st, _, body) = send(addr, "POST", &format!("/api/jobs/{failed}/retry"), SIGNED_IN, "").await;
+    assert_eq!((st, body.as_str()), (200, r#"{"ok":true,"status":"QUEUED"}"#));
+    until("the retried job completes", || status(&path, &failed) == "COMPLETED").await;
+    let launch: String = Connection::open(&path)
+        .unwrap()
+        .query_row("SELECT launch_id FROM job_journal WHERE job_id=? AND event_type='RETRY_QUEUED'", [&failed], |r| r.get(0))
+        .unwrap();
+    assert_eq!(launch, "launch-t");
+
+    // a retried maintenance job lifts the operator's stop of that kind of maintenance
+    let c = Connection::open(&path).unwrap();
+    c.execute("INSERT INTO settings(key,value) VALUES('maintenance.operator_suppressed.ASSET_PREFETCH','{\"suppressed\": true}')", []).unwrap();
+    let prefetch = row(&path, "ASSET_PREFETCH", "CANCELLED");
+    let (st, _, _) = send(addr, "POST", &format!("/api/jobs/{prefetch}/retry"), SIGNED_IN, "").await;
+    assert_eq!(st, 200);
+    let kept: String = c.query_row("SELECT value FROM settings WHERE key='maintenance.operator_suppressed.ASSET_PREFETCH'", [], |r| r.get(0)).unwrap();
+    assert!(kept.contains("\"suppressed\": false") && kept.contains("Operator explicitly retried maintenance"), "{kept}");
+
+    // a paused job is resumed by the manager; a job that is not there is not found; one that cannot pause says why
+    let paused = row(&path, "METADATA_SYNC", "PAUSED");
+    let (st, _, body) = send(addr, "POST", &format!("/api/jobs/{paused}/resume"), SIGNED_IN, "").await;
+    assert_eq!((st, body.as_str()), (200, r#"{"ok":true,"status":"QUEUED"}"#));
+    until("the resumed job completes", || status(&path, &paused) == "COMPLETED").await;
+    let (st, _, body) = send(addr, "POST", "/api/jobs/nobody/cancel", SIGNED_IN, "").await;
+    assert_eq!((st, body.as_str()), (404, r#"{"detail":"Job not found"}"#));
+    let other = row(&path, "BACKUP_RESTORE", "QUEUED");
+    let (st, _, body) = send(addr, "POST", &format!("/api/jobs/{other}/pause"), SIGNED_IN, "").await;
+    assert_eq!((st, body.as_str()), (409, r#"{"detail":"This job type does not support pause/resume controls"}"#));
+
+    // a stop of a job the Media Manager runner is not running leaves it be: on the job, but stopped; or running another
+    let idle = row(&path, "MEDIA_MANAGER", "INTERRUPTED");
+    shared.lock().unwrap().runner = json!({"last_job_id": idle, "running": false, "error": null, "finished": false, "snapshot": {"job_id": idle, "running": false}});
+    let (st, _, _) = send(addr, "POST", &format!("/api/jobs/{idle}/cancel"), SIGNED_IN, "").await;
+    assert_eq!(st, 200);
+    let earlier = row(&path, "MEDIA_MANAGER", "INTERRUPTED");
+    let now_on = row(&path, "MEDIA_MANAGER", "INTERRUPTED");
+    shared.lock().unwrap().runner = json!({"last_job_id": earlier, "running": true, "error": null, "finished": false, "snapshot": {"job_id": now_on, "running": true}});
+    let (st, _, _) = send(addr, "POST", &format!("/api/jobs/{earlier}/cancel"), SIGNED_IN, "").await;
+    assert_eq!(st, 200);
+    assert!(!shared.lock().unwrap().runner_actions.iter().any(|a| a["job_id"] == json!(idle) || a["job_id"] == json!(earlier)), "the runner was left be");
+    // a stop of the job the Media Manager runner is on stops the runner too
+    let managed = now_on;
+    let (st, _, body) = send(addr, "POST", &format!("/api/jobs/{managed}/cancel"), SIGNED_IN, "").await;
+    assert_eq!((st, body.as_str()), (200, r#"{"ok":true,"status":"CANCELLED","stopping":false}"#));
+    assert_eq!(status(&path, &managed), "CANCELLED");
+    until("the runner's stop", || shared.lock().unwrap().runner_actions.iter().any(|a| *a == json!({"action": "stop", "job_id": managed}))).await;
+
+    stop.send(()).unwrap();
+    served.await.unwrap();
+    assert!(shared.lock().unwrap().logs.iter().any(|l| l["event"] == "recovery.clean_shutdown"), "the manager stopped with the front door");
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn the_job_controls_stay_the_backends_while_it_runs_the_jobs() {
+    let (_dir, path) = database();
+    let shared: Shared = Arc::default(); // started without the switch: no claim
+    let (addr, stop, served) = door(shared, &path).await;
+    tokio::time::sleep(Duration::from_millis(300)).await;
+    let (_, h, _) = send(addr, "POST", "/api/jobs/x/pause", SIGNED_IN, "").await;
+    assert_eq!(h["x-served-by"], "python");
+    let (_, h, _) = send(addr, "GET", "/api/jobs/recovery", SIGNED_IN, "").await;
+    assert_eq!(h["x-served-by"], "python");
+    stop.send(()).unwrap();
+    served.await.unwrap();
 }

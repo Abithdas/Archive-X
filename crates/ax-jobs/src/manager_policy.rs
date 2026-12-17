@@ -112,7 +112,7 @@ fn py_repr(v: &Value) -> String {
 }
 
 /// Python's `str(value)`.
-pub(crate) fn py_str(v: &Value) -> String {
+pub fn py_str(v: &Value) -> String {
     match v {
         Value::String(s) => s.clone(),
         other => py_repr(other),

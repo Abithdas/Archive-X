@@ -3283,12 +3283,13 @@ class Database:
     def _append_job_journal_locked(self, jid, event_type, *, status=None, from_status=None, checkpoint=None, operation=None, detail=None, payload=None, error_type=None, retry_count=None, launch_id=None, created_at=None):
         import uuid
         ts = created_at or config.now_iso()
-        row = self.conn.execute("SELECT COALESCE(MAX(sequence),0)+1 AS n FROM job_journal WHERE job_id=?", (jid,)).fetchone()
         encode = lambda value: None if value is None else json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+        # the number is taken in the insert itself: with the front door's job manager writing the journal on its own connection, a
+        # read and then an insert could take the number it just took
         self.conn.execute("""INSERT INTO job_journal
             (event_id,job_id,sequence,event_type,from_status,status,checkpoint,operation,detail,payload,error_type,retry_count,launch_id,created_at)
-            VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-            (uuid.uuid4().hex,jid,int(row["n"]),str(event_type),from_status,status,encode(checkpoint),operation,detail,encode(payload),error_type,retry_count,launch_id,ts))
+            VALUES(?1,?2,(SELECT COALESCE(MAX(sequence),0)+1 FROM job_journal WHERE job_id=?2),?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13)""",
+            (uuid.uuid4().hex,jid,str(event_type),from_status,status,encode(checkpoint),operation,detail,encode(payload),error_type,retry_count,launch_id,ts))
 
     def append_job_journal(self, jid, event_type, **kwargs):
         """Append a semantic event to the canonical durable job journal."""

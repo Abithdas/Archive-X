@@ -37,6 +37,8 @@ pub struct State {
     pub native: Option<Native>,
     pub names: Option<Arc<Names>>,
     pub learning: Option<Arc<Learning>>,
+    /// The job manager, when this front door runs it: the job routes are then answered here (jobs_routes.rs).
+    pub jobs: crate::jobs::JobsSlot,
     pub files: StaticFiles,
     pub launch_secret: Option<String>,
 }
@@ -104,6 +106,32 @@ pub async fn handle(req: Request<hyper::body::Incoming>, peer: SocketAddr, tls: 
             if let Some(resp) = learning.handle(route, req.uri().query(), req.headers(), peer).await {
                 return Ok(served_by(crate::static_files::with_security_headers(resp, tls), "rust"));
             }
+        }
+    }
+    // The job controls, while this front door runs the jobs (jobs_routes.rs); before the backend gave them, they are its to answer.
+    if let (Some(native), Some(route)) = (&state.native, crate::jobs_routes::route_for(req.method(), req.uri().path())) {
+        if let Some(jobs) = crate::jobs::running(&state.jobs).filter(|_| crate::desktop_guard::allowed(state.launch_secret.as_deref(), req.headers())) {
+            let host = req.headers().get(hyper::header::HOST).and_then(|v| v.to_str().ok()).unwrap_or("").to_string();
+            let origin = req.headers().get(hyper::header::ORIGIN).and_then(|v| v.to_str().ok());
+            if route.mutating() && !crate::guard::allowed("POST", "/api/", origin, &host) {
+                return Ok(served_by(crate::auth::json_error(hyper::StatusCode::FORBIDDEN, "Cross-origin mutation rejected"), "rust"));
+            }
+            let session = match native.auth().require(req.headers()).await {
+                Ok(s) => s,
+                Err(resp) => return Ok(served_by(crate::static_files::with_security_headers(resp, tls), "rust")),
+            };
+            let (parts, body) = req.into_parts();
+            let bytes = if route == crate::jobs_routes::JobRoute::Create {
+                match http_body_util::Limited::new(body, 64 * 1024).collect().await {
+                    Ok(c) => c.to_bytes(),
+                    Err(_) => return Ok(served_by(crate::auth::json_error(hyper::StatusCode::PAYLOAD_TOO_LARGE, "Request body too large"), "rust")),
+                }
+            } else {
+                bytes::Bytes::new()
+            };
+            let resp = crate::jobs_routes::answer(jobs, route, bytes, &parts.headers).await;
+            native.keep_session_alive(&parts.headers, peer, &session.username);
+            return Ok(served_by(crate::static_files::with_security_headers(resp, tls), "rust"));
         }
     }
     // Routes switched on in --native-routes are answered here (see native.rs).
@@ -211,17 +239,17 @@ pub async fn serve_with_fetch(
         info!("answering these routes itself: {}", n.names().join(", "));
     }
     // The job manager (jobs.rs), when switched on: it claims the jobs from the backend beside the requests, not before them.
-    let jobs: Arc<tokio::sync::Mutex<Option<crate::jobs::RustJobs>>> = Arc::new(tokio::sync::Mutex::new(None));
+    let jobs: crate::jobs::JobsSlot = Arc::default();
     let jobs_start = if cfg.rust_jobs {
         let (proxy, jobs) = (proxy.clone(), jobs.clone());
         Some(tokio::spawn(async move {
-            let mut slot = jobs.lock().await;
-            *slot = crate::jobs::RustJobs::start(proxy, ax_jobs::manager::ManagerConfig::default()).await;
+            let started = crate::jobs::RustJobs::start(proxy, ax_jobs::manager::ManagerConfig::default()).await;
+            *jobs.lock().unwrap_or_else(|p| p.into_inner()) = started.map(Arc::new);
         }))
     } else {
         None
     };
-    let state = Arc::new(State { proxy, native, names, learning, files: StaticFiles::new(cfg.dist.clone()), launch_secret: cfg.launch_secret.clone() });
+    let state = Arc::new(State { proxy, native, names, learning, jobs: jobs.clone(), files: StaticFiles::new(cfg.dist.clone()), launch_secret: cfg.launch_secret.clone() });
     info!(
         "front door on {}{} -> backend {}{}",
         if acceptor.is_some() { "https://" } else { "http://" },
@@ -294,7 +322,8 @@ pub async fn serve_with_fetch(
                     if let Some(start) = jobs_start {
                         start.abort();
                     }
-                    if let Some(running) = jobs.lock().await.take() {
+                    let running = jobs.lock().unwrap_or_else(|p| p.into_inner()).take();
+                    if let Some(running) = running {
                         running.stop().await;
                     }
                 };

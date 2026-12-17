@@ -229,6 +229,48 @@ pub(crate) fn suppress_maintenance(c: &Connection, job_type: &str, job_id: &str,
     )
 }
 
+/// `clear_maintenance_suppression(job_type, reason=...)`: the operator asked for this kind of maintenance again.
+pub fn clear_maintenance_suppression(c: &Connection, job_type: &str, reason: &str) -> R<()> {
+    put_setting(
+        c,
+        &format!("maintenance.operator_suppressed.{}", job_type.to_uppercase()),
+        &json!({"suppressed": false, "job_id": "", "reason": reason, "timestamp": jobs::now_iso()}),
+    )
+}
+
+/// `RecoveryCoordinator.record(job_id, event, status=..., operation=..., payload=...)`, as the job routes write it.
+pub fn record_operation(c: &Connection, launch_id: &str, job_id: &str, event: &str, status: &str, operation: &str, payload: Value) -> R<()> {
+    record(
+        c,
+        launch_id,
+        job_id,
+        event,
+        JournalEntry { status: Some(status.into()), operation: Some(operation.into()), payload: (!payload.is_null()).then_some(payload), ..Default::default() },
+    )
+}
+
+/// `RecoveryCoordinator.recovery_snapshot`: the counts of what start-up recovery left and the journal's last 25 entries.
+pub fn recovery_snapshot(c: &Connection, launch_id: &str) -> R<Value> {
+    let count = |sql: &str| c.query_row(sql, [], |r| r.get::<_, i64>(0));
+    let interrupted = count("SELECT COUNT(*) n FROM jobs WHERE status='INTERRUPTED'")?;
+    let recovering = count("SELECT COUNT(*) n FROM jobs WHERE status='RECOVERING'")?;
+    let leases = count("SELECT COUNT(*) n FROM resource_leases WHERE state IN ('RESERVED','ACTIVE','RELEASING')")?;
+    let idem = count("SELECT COUNT(*) n FROM idempotency_records WHERE status IN ('STARTED','FAILED')")?;
+    let recent = job_reads::rows_as_maps(
+        c,
+        "SELECT event_id,job_id,event_type,from_status,status,operation,detail,payload,error_type,retry_count,launch_id,created_at FROM job_journal ORDER BY id DESC LIMIT 25",
+        [],
+    )?;
+    Ok(json!({
+        "launch_id": launch_id,
+        "interrupted": interrupted,
+        "recovering": recovering,
+        "resource_leases": leases,
+        "pending_idempotency": idem,
+        "events": recent,
+    }))
+}
+
 /// `RecoveryCoordinator.mark_interrupted`.
 fn mark_interrupted(c: &Connection, now: Now, launch_id: &str, job: &Map<String, Value>, reason: &str, out: &mut Startup) -> R<()> {
     let jid = text(job, "id");

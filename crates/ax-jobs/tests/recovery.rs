@@ -79,3 +79,44 @@ fn the_clean_shutdown_marker_is_written_like_python() {
     assert_eq!(v, r#"{"clean": true, "launch_id": "launch-x", "timestamp": "2031-03-08T05:26:07+00:00"}"#);
     assert_eq!(line.event, "recovery.clean_shutdown");
 }
+
+/// What the job routes read and write through recovery (`recovery_snapshot`, `RecoveryCoordinator.record`,
+/// `clear_maintenance_suppression`), as `jobs/recovery.py` and `jobs/manager.py` do it.
+#[test]
+fn the_job_routes_recovery_reads_and_writes() {
+    let c = Connection::open_in_memory().unwrap();
+    ax_db::schema::create_fresh(&c).unwrap();
+    ax_jobs::execution::ensure_tables(&c).unwrap();
+    let new = |status: &str| {
+        let id = jobs::create_job(&c, "UPLOAD_LOCAL", &jobs::NewJob::default()).unwrap();
+        c.execute("UPDATE jobs SET status=? WHERE id=?", [status, &id]).unwrap();
+        id
+    };
+    let (a, _b, _r) = (new("INTERRUPTED"), new("INTERRUPTED"), new("RECOVERING"));
+    c.execute_batch(
+        "INSERT INTO idempotency_records VALUES ('k1','j','op','STARTED',NULL,'t','t'),('k2','j','op','FAILED',NULL,'t','t'),('k3','j','op','COMPLETED',NULL,'t','t');",
+    )
+    .unwrap();
+    recovery::record_operation(&c, "launch-x", &a, "RETRY_QUEUED", "QUEUED", "Retry", json!({"source": "api"})).unwrap();
+    let snap = recovery::recovery_snapshot(&c, "launch-x").unwrap();
+    assert_eq!(snap["launch_id"], "launch-x");
+    assert_eq!((snap["interrupted"].clone(), snap["recovering"].clone(), snap["pending_idempotency"].clone()), (json!(2), json!(1), json!(2)));
+    assert_eq!(snap["resource_leases"], json!(0));
+    let events = snap["events"].as_array().unwrap();
+    assert_eq!(events.len(), 4, "the three created and the retry, newest first");
+    let first = &events[0];
+    assert_eq!((first["job_id"].as_str(), first["event_type"].as_str(), first["status"].as_str()), (Some(a.as_str()), Some("RETRY_QUEUED"), Some("QUEUED")));
+    assert_eq!((first["operation"].as_str(), first["launch_id"].as_str()), (Some("Retry"), Some("launch-x")));
+    assert_eq!(first["payload"], json!("{\"source\":\"api\"}"), "the payload as it is stored");
+    let keys: Vec<&String> = first.as_object().unwrap().keys().collect();
+    assert_eq!(keys.len(), 12, "{keys:?}");
+
+    recovery::clear_maintenance_suppression(&c, "asset_prefetch", "Operator explicitly retried maintenance").unwrap();
+    let stored: String = c.query_row("SELECT value FROM settings WHERE key='maintenance.operator_suppressed.ASSET_PREFETCH'", [], |r| r.get(0)).unwrap();
+    let v: Value = serde_json::from_str(&stored).unwrap();
+    assert_eq!(
+        (v["suppressed"].clone(), v["job_id"].clone(), v["reason"].clone()),
+        (json!(false), json!(""), json!("Operator explicitly retried maintenance"))
+    );
+    assert!(!recovery::maintenance_suppressed(&c, "ASSET_PREFETCH").unwrap());
+}

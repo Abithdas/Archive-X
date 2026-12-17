@@ -70,6 +70,8 @@ start the front door falls back to the plain backend.
 `ARCHIVE_X_RUST_JOBS=1` (off by default) also has the front door run the job manager (`ax-server` `jobs.rs`, `LaunchOptions.rust_jobs`):
 the backend is started with the switch and the front door with `--rust-jobs`, only when there is a front door. The backend waits up to 60 s
 for the front door to claim the jobs and runs them itself if it does not, or if the front door gives them back.
+While the front door runs the jobs it also answers the job controls (`jobs_routes.rs`: `POST /api/jobs`, the recovery and pipeline reads,
+and a job's retry, pause, resume, recover, skip-current and cancel) from the manager, asking the backend only what is still its own.
 
 ## ax-db, sessions and the cross-site guard (steps 3 and 4)
 

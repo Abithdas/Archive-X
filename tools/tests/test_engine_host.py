@@ -546,7 +546,7 @@ def test_the_claim_requests_runner_and_log_routes(monkeypatch, tmp_path):
     c = TestClient(app, base_url="http://archive.test", client=("127.0.0.1", 5000))
     for method, path in (("post", "/internal/engine/claim"), ("get", "/internal/engine/requests"), ("post", "/internal/engine/answer"),
                          ("get", "/internal/engine/runner"), ("post", "/internal/engine/runner"), ("post", "/internal/engine/log"),
-                         ("post", "/internal/engine/release")):
+                         ("post", "/internal/engine/release"), ("get", "/internal/engine/pipelines"), ("post", "/internal/engine/upload-folder")):
         assert getattr(c, method)(path).status_code == 404, f"{path}: the front door's only"
     claim = c.post("/internal/engine/claim", headers=key).json()
     assert claim["claimed"] is True and claim["db_path"] == str(db.path)
@@ -570,6 +570,14 @@ def test_the_claim_requests_runner_and_log_routes(monkeypatch, tmp_path):
     assert c.post("/internal/engine/log", headers=key, json=body).json() == {"ok": True}
     line = next(e for e in db.recent_events(50) if e.get("message") == "Probe failed hard")
     assert line["level"] == "ERROR"
+    # what the job routes answered by the front door still ask of the backend
+    assert c.get("/internal/engine/pipelines", headers=key).json() == {"pipelines": app.state.jobs.pipeline_snapshot()}
+    assert c.post("/internal/engine/upload-folder", headers=key, json={"folder": 5}).status_code == 400
+    assert c.post("/internal/engine/upload-folder", headers=key, json={"folder": str(tmp_path / "in")}).json() == {"ok": True}
+    from telegram_archive.core import workspace_guard
+    monkeypatch.setattr(workspace_guard, "content_automation_root", lambda _db: tmp_path)
+    refused = c.post("/internal/engine/upload-folder", headers=key, json={"folder": str(tmp_path / "in")}).json()
+    assert refused["ok"] is False and "Content Automation" in refused["reason"]
     from telegram_archive.core import shutdown_flag
     try:
         with TestClient(app, base_url="http://archive.test", client=("127.0.0.1", 5000)) as live:

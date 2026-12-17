@@ -695,6 +695,30 @@ def register_system_routes(
             raise HTTPException(400, "job_id is a job's id or absent")
         return JSONResponse({"ok": True, "done": engine_host.runner_action(body["action"], job_id)}, headers={"Cache-Control": "no-store"})
 
+    @router.get("/internal/engine/pipelines")
+    async def internal_engine_pipelines(request: Request):
+        """The engines' pipelines, which stay in the backend's memory: what `GET /api/jobs/pipelines` answers from the front door."""
+        _engine_host(request)
+        return {"pipelines": jobs.pipeline_snapshot()}
+
+    @router.post("/internal/engine/upload-folder")
+    async def internal_engine_upload_folder(request: Request):
+        """Whether Upload Local Files may read a folder (`validate_local_upload_folder`): `{"folder"}` -> `{"ok"}` or
+        `{"ok": false, "reason"}`."""
+        _engine_host(request)
+        try:
+            body = await request.json()
+        except ValueError:
+            raise HTTPException(400, "A JSON object")
+        if not isinstance(body, dict) or not isinstance(body.get("folder"), str):
+            raise HTTPException(400, "A folder")
+        from ..core.workspace_guard import validate_local_upload_folder
+        try:
+            validate_local_upload_folder(db, body["folder"])
+        except ValueError as exc:
+            return {"ok": False, "reason": str(exc)}
+        return {"ok": True}
+
     @router.post("/internal/engine/log")
     async def internal_engine_log(request: Request):
         """One line of the manager's in the event log, with what `db.log` files it under: `{"message", "level", "event", "job_id"?,

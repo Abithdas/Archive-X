@@ -308,8 +308,21 @@ pub fn claim_of(v: &Value) -> Result<Claim, String> {
 /// The running manager and the tasks beside it.
 pub struct RustJobs {
     pub manager: JobManager<BackendLink>,
+    /// The database the claim named, which the job routes open beside the manager (`jobs_routes.rs`).
+    pub db_path: PathBuf,
+    /// This run's launch id, the backend's.
+    pub launch_id: String,
+    pub proxy: Arc<Proxy>,
     sink: Arc<BackendSink>,
-    tasks: Vec<JoinHandle<()>>,
+    tasks: Mutex<Vec<JoinHandle<()>>>,
+}
+
+/// Where the running manager is kept: empty until the backend gave it the jobs, and again once it stopped.
+pub type JobsSlot = Arc<Mutex<Option<Arc<RustJobs>>>>;
+
+/// The running manager, if there is one.
+pub fn running(slot: &JobsSlot) -> Option<Arc<RustJobs>> {
+    slot.lock().unwrap_or_else(|p| p.into_inner()).clone()
 }
 
 impl RustJobs {
@@ -362,18 +375,19 @@ impl RustJobs {
             }
             return Err(e);
         }
-        tasks.push(tokio::spawn(requests_loop(manager.clone(), proxy)));
-        Ok(RustJobs { manager, sink, tasks })
+        tasks.push(tokio::spawn(requests_loop(manager.clone(), proxy.clone())));
+        Ok(RustJobs { manager, db_path: claim.db_path.clone(), launch_id: claim.launch_id.clone(), proxy, sink, tasks: Mutex::new(tasks) })
     }
 
     /// The app is stopping: the manager stops (its clean-shutdown marker last), and what it still had to say reaches the backend.
-    pub async fn stop(self) {
-        if let Some(t) = self.tasks.last() {
+    pub async fn stop(&self) {
+        let tasks = std::mem::take(&mut *self.tasks.lock().unwrap_or_else(|p| p.into_inner()));
+        if let Some(t) = tasks.last() {
             t.abort(); // no more requests
         }
         self.manager.stop().await;
         self.sink.flush(Duration::from_secs(2)).await;
-        for t in self.tasks {
+        for t in tasks {
             t.abort();
         }
     }
