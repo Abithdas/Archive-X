@@ -8,10 +8,11 @@ use ax_db::rusqlite::Connection;
 use ax_jobs::controls::Effect;
 use ax_jobs::execution;
 use ax_jobs::lifecycle::Runner;
-use ax_jobs::manager::{JobManager, ManagerConfig, Sink};
+use ax_jobs::manager::{JobManager, LocalClock, ManagerConfig, Sink};
 use ax_jobs::python_engine::{DriveConfig, EngineLink, Step};
 use ax_jobs::recovery::{LogLine, TempRoots};
-use serde_json::{json, Value};
+use ax_jobs::watchdog_supervisor::Settings;
+use serde_json::{json, Map, Value};
 use std::collections::BTreeMap;
 use std::path::Path;
 use std::sync::{Arc, Mutex};
@@ -63,6 +64,12 @@ struct HostState {
     steps: BTreeMap<String, u32>,
     /// Runs started, per job.
     started: BTreeMap<String, u32>,
+    /// The watchdog feed: its events, and the live state beside them.
+    feed: Vec<Value>,
+    processes: Map<String, Value>,
+    missed: bool,
+    feed_down: bool,
+    watched: u32,
 }
 
 #[derive(Clone, Default)]
@@ -138,6 +145,19 @@ impl Host {
     }
     fn steps_of(&self, job_id: &str) -> u32 {
         self.state.lock().unwrap().steps.get(job_id).copied().unwrap_or(0)
+    }
+    /// The backend's engine beats a clock.
+    fn feed(&self, op: &str, name: &str, extra: Value) {
+        let mut s = self.state.lock().unwrap();
+        let mut e = json!({"seq": s.feed.len() + 1, "op": op, "name": name, "age": 0.0});
+        e.as_object_mut().unwrap().extend(extra.as_object().cloned().unwrap_or_default());
+        s.feed.push(e);
+    }
+    fn set_process(&self, job_id: &str, alive: bool) {
+        self.state.lock().unwrap().processes.insert(job_id.into(), json!(alive));
+    }
+    fn watched(&self) -> u32 {
+        self.state.lock().unwrap().watched
     }
     fn runs_of(&self, job_id: &str) -> u32 {
         self.state.lock().unwrap().started.get(job_id).copied().unwrap_or(0)
@@ -250,6 +270,16 @@ impl EngineLink for Host {
         self.tick();
         Ok(json!({"paused_all": false, "running": []}))
     }
+    async fn watch(&self, after: u64) -> Result<Value, String> {
+        let mut s = self.state.lock().unwrap();
+        s.watched += 1;
+        if s.feed_down {
+            return Err("connection refused".into());
+        }
+        let events: Vec<Value> = s.feed.iter().filter(|e| e["seq"].as_u64().unwrap() > after).cloned().collect();
+        let missed = std::mem::take(&mut s.missed);
+        Ok(json!({"events": events, "last": s.feed.len(), "missed": missed, "pipelines": [], "processes": s.processes, "children": {}, "telegram": null}))
+    }
 }
 
 #[derive(Default)]
@@ -268,6 +298,9 @@ impl Sink for Logs {
     }
     fn stop_transfer_runner(&self) {
         *self.stopped_runner.lock().unwrap() = true;
+    }
+    fn transfer_runner_snapshot(&self) -> Option<Value> {
+        None
     }
 }
 
@@ -294,10 +327,23 @@ fn cfg() -> ManagerConfig {
         lifecycle_every: Duration::from_millis(50),
         pause_step: Duration::from_millis(20),
         stop_wait: Duration::from_secs(2),
+        watchdog: Settings { supervisor_interval: 0.1, ..Settings::default() },
+        monitor_every: Duration::from_millis(50),
+        backup_every: Duration::from_millis(50),
+        stall_after: 8.0,
+        local_clock: clock("2000-01-01", "23:59"),
     }
 }
 
+fn clock(date: &'static str, minute: &'static str) -> LocalClock {
+    LocalClock(Arc::new(move || (date.to_string(), minute.to_string())))
+}
+
 fn world() -> World {
+    world_with(cfg())
+}
+
+fn world_with(cfg: ManagerConfig) -> World {
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("archive.db");
     let c = Connection::open(&path).unwrap();
@@ -306,7 +352,7 @@ fn world() -> World {
     drop(c);
     let host = Host::default();
     let logs = Arc::new(Logs::default());
-    let manager = JobManager::new(Connection::open(&path).unwrap(), host.clone(), logs.clone(), "launch-test", cfg());
+    let manager = JobManager::new(Connection::open(&path).unwrap(), host.clone(), logs.clone(), "launch-test", cfg);
     World { _dir: dir, path, manager, host, logs }
 }
 
@@ -617,4 +663,183 @@ async fn recovering_a_run_that_will_not_end_lets_it_go() {
     let refused = |w: &World| w.logs.lines.lock().unwrap().iter().any(|l| l.event == "job.start_failed" && l.message.contains("already has active execution"));
     w.until("taken again, and refused", refused).await;
     assert_eq!(w.host.runs_of(&jid), 1);
+}
+
+fn watched_job<'a>(snapshot: &'a Value, job_id: &str) -> Option<&'a Value> {
+    snapshot["jobs"].as_array().unwrap().iter().find(|j| j["name"] == job_id)
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn the_watchdog_keeps_a_runs_clock_and_replays_the_engines_beats() {
+    let w = world();
+    w.start();
+    let jid = w.job("{\"channels\": [70]}");
+    w.host.plan(&jid, Plan::Waits);
+    w.manager.submit(&jid).unwrap();
+    w.until("the engine runs", |w| w.host.steps_of(&jid) > 0).await;
+    let snap = w.manager.watchdog_snapshot();
+    let clock = watched_job(&snap, &jid).expect("the run's clock is watched").clone();
+    assert_eq!((clock["kind"].as_str(), clock["metadata"]["job_type"].as_str()), (Some("job"), Some("METADATA_SYNC")));
+    assert!(snap["event_loop"]["state"] == "HEALTHY" && snap["monitor"]["enforcement"] == "independent_thread", "{snap}");
+
+    // the engine on the backend beats its clock: the beat reaches the supervisor's registry
+    w.host.feed("heartbeat", &jid, json!({"progress": true, "activity": true, "reason": "item done", "metadata": {"item": 3}}));
+    w.until("replayed", |w| watched_job(&w.manager.watchdog_snapshot(), &jid).is_some_and(|j| j["progress_count"] == 1)).await;
+    let snap = w.manager.watchdog_snapshot();
+    let clock = watched_job(&snap, &jid).unwrap();
+    assert_eq!((clock["reason"].as_str(), &clock["metadata"]["item"]), (Some("startup_grace"), &json!(3)), "{clock}");
+    w.host.feed("fail", &jid, json!({"reason": "engine said so", "metadata": {"why": "test"}}));
+    w.until("failed", |w| watched_job(&w.manager.watchdog_snapshot(), &jid).is_some_and(|j| j["state"] == "FAILED")).await;
+    let snap = w.manager.watchdog_snapshot();
+    let clock = watched_job(&snap, &jid).unwrap();
+    assert_eq!((clock["reason"].as_str(), &clock["consecutive_failures"], &clock["metadata"]["why"]), (Some("engine said so"), &json!(1), &json!("test")));
+    let passes = w.host.watched();
+    w.until("the feed is read again and again", |w| w.host.watched() > passes + 2).await;
+    let snap = w.manager.watchdog_snapshot();
+    assert_eq!(watched_job(&snap, &jid).unwrap()["progress_count"], 1, "a beat is replayed once");
+
+    w.manager.cancel(&jid).await.unwrap();
+    w.until("stopped", |w| w.status(&jid).0 == "CANCELLED").await;
+    w.until("the run's clock is let go", |w| watched_job(&w.manager.watchdog_snapshot(), &jid).is_none()).await;
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn the_watchdog_fails_a_job_whose_isolated_worker_exited() {
+    let w = world();
+    w.start();
+    let jid = w.job("{\"channels\": [71]}");
+    w.host.plan(&jid, Plan::Waits);
+    w.manager.submit(&jid).unwrap();
+    w.until("the engine runs", |w| w.host.steps_of(&jid) > 0).await;
+    w.host.set_process(&jid, false);
+    w.until("failed", |w| w.status(&jid).0 == "FAILED").await;
+    assert_eq!(w.status(&jid).1, "Watchdog detected stopped worker");
+    let error: String = w.db().query_row("SELECT error FROM jobs WHERE id=?", [&jid], |r| r.get(0)).unwrap();
+    assert_eq!(error, "Watchdog: isolated worker exited unexpectedly");
+    w.until("logged", |w| w.logs.said("watchdog.failed", "Watchdog detected an unexpected isolated worker exit")).await;
+    w.manager.stop().await;
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn the_feed_unread_is_said_once_and_a_missed_feed_is_said() {
+    let w = world();
+    w.host.state.lock().unwrap().feed_down = true;
+    w.start();
+    w.until("tried a few times", |w| w.host.watched() > 3).await;
+    let said = w.logs.events().iter().filter(|e| *e == "watchdog.feed_unread").count();
+    assert_eq!(said, 1, "{:?}", w.logs.events());
+    {
+        let mut s = w.host.state.lock().unwrap();
+        s.feed_down = false;
+        s.missed = true;
+    }
+    w.until("the gap is said", |w| w.logs.events().contains(&"watchdog.feed_missed".to_string())).await;
+    w.host.state.lock().unwrap().feed_down = true;
+    w.until("said again after it came back", |w| w.logs.events().iter().filter(|e| *e == "watchdog.feed_unread").count() == 2).await;
+    w.manager.stop().await;
+    let reads = w.host.watched();
+    tokio::time::sleep(Duration::from_millis(500)).await;
+    assert_eq!(w.host.watched(), reads, "the evaluation loop ended with the stop");
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn the_independent_monitor_restarts_an_evaluation_loop_that_stopped() {
+    // a pass every hour: after its first the loop looks stuck, and the monitor restarts it once a second
+    let w = world_with(ManagerConfig { watchdog: Settings { supervisor_interval: 3600.0, task_recovery: 1.0, ..Settings::default() }, ..cfg() });
+    w.start();
+    w.until("the first pass", |w| w.host.watched() == 1).await;
+    w.until("restarted", |w| w.logs.events().contains(&"watchdog.task_restarted".to_string())).await;
+    w.until("the new loop ran its pass", |w| w.host.watched() >= 2).await;
+    // again and again, while the loop heartbeat keeps saying the runtime is responsive
+    w.until("restarted three times", |w| w.logs.events().iter().filter(|e| *e == "watchdog.task_restarted").count() >= 3).await;
+    w.manager.stop().await;
+    let restarts = w.logs.events().iter().filter(|e| *e == "watchdog.task_restarted").count();
+    tokio::time::sleep(Duration::from_millis(1500)).await;
+    assert_eq!(w.logs.events().iter().filter(|e| *e == "watchdog.task_restarted").count(), restarts, "nothing restarts once stopped");
+}
+
+fn set(w: &World, key: &str, value: &str) {
+    w.db().execute("INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", [key, value]).unwrap();
+}
+
+fn backups(w: &World) -> Vec<(String, String)> {
+    w.db()
+        .prepare("SELECT id, detail FROM jobs WHERE job_type='BACKUP_CREATE' ORDER BY created_at")
+        .unwrap()
+        .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))
+        .unwrap()
+        .map(Result::unwrap)
+        .collect()
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn the_backup_schedule_queues_one_backup_a_day_at_its_minute() {
+    let w = world_with(ManagerConfig { local_clock: clock("2026-12-17", "02:00"), ..cfg() });
+    let mut last = String::new();
+    assert_eq!(w.manager.backup_schedule_once(&mut last).unwrap(), None, "backups are off");
+    set(&w, "backup_enabled", "true");
+    set(&w, "backup_schedule_time", "\"03:30\"");
+    assert_eq!(w.manager.backup_schedule_once(&mut last).unwrap(), None, "not its minute");
+    set(&w, "backup_schedule_time", "\"\"");
+    let jid = w.manager.backup_schedule_once(&mut last).unwrap().expect("an empty time is 02:00");
+    assert_eq!(last, "2026-12-17");
+    assert_eq!(backups(&w), vec![(jid.clone(), "{\"backup_type\": \"full_application\", \"repository\": null, \"automatic_background\": true}".into())]);
+    assert!(w.logs.said("application", "Scheduled Archive X backup queued"));
+    let c = w.db();
+    jobs::update_job(&c, &jid, &[("status".to_string(), json!("CANCELLED"))].into_iter().collect()).unwrap();
+    assert_eq!(w.manager.backup_schedule_once(&mut last).unwrap(), None, "once a day");
+    last = "2026-12-16".into();
+    let second = w.manager.backup_schedule_once(&mut last).unwrap().expect("a new day");
+    assert_eq!(w.manager.backup_schedule_once(&mut "2026-12-15".to_string()).unwrap(), None, "not beside an active backup");
+    assert_ne!(second, jid);
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn the_backup_schedule_runs_on_its_own_and_says_its_errors() {
+    let w = world_with(ManagerConfig { local_clock: clock("2026-12-17", "02:00"), ..cfg() });
+    set(&w, "backup_enabled", "1");
+    w.start();
+    w.until("queued", |w| backups(w).len() == 1).await;
+    let jid = backups(&w)[0].0.clone();
+    w.until("and run", |w| w.status(&jid).0 == "COMPLETED").await;
+    tokio::time::sleep(Duration::from_millis(300)).await;
+    assert_eq!(backups(&w).len(), 1, "once that day");
+    w.manager.stop().await;
+
+    let broken = world_with(ManagerConfig { local_clock: clock("2026-12-17", "02:00"), ..cfg() });
+    broken.start();
+    broken.db().execute_batch("ALTER TABLE settings RENAME TO settings_gone").unwrap();
+    broken
+        .until("said", |w| {
+            w.logs.lines.lock().unwrap().iter().any(|l| l.level == "ERROR" && l.message.starts_with("Backup scheduler error: OperationalError: "))
+        })
+        .await;
+    broken.manager.stop().await;
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn a_frozen_runtime_is_seen_by_the_guard_and_its_end_too() {
+    let w = world_with(ManagerConfig { stall_after: 0.4, ..cfg() });
+    w.start();
+    tokio::time::sleep(Duration::from_millis(600)).await;
+    assert_eq!(w.manager.watchdog_snapshot()["event_loop"]["state"], "HEALTHY", "the loop heartbeat keeps it healthy");
+    // hold the runtime's only thread: no heartbeat runs, and the monitor's own thread sees it
+    std::thread::sleep(Duration::from_millis(900));
+    let frozen = w.manager.watchdog_snapshot()["event_loop"].clone();
+    assert_eq!((frozen["state"].as_str(), &frozen["stall_count"]), (Some("STALLED"), &json!(1)), "{frozen}");
+    tokio::time::sleep(Duration::from_millis(300)).await;
+    let after = w.manager.watchdog_snapshot()["event_loop"].clone();
+    assert_eq!((after["state"].as_str(), &after["stall_count"]), (Some("HEALTHY"), &json!(1)), "{after}");
+    w.manager.stop().await;
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn the_watchdogs_clocks_begin_at_the_start() {
+    let w = world();
+    tokio::time::sleep(Duration::from_millis(1200)).await;
+    w.start();
+    // nothing has run yet on this thread: the clocks are the start's
+    let monitor = w.manager.watchdog_snapshot()["monitor"].clone();
+    assert!(monitor["watchdog_task_heartbeat_age"].as_f64().unwrap() < 0.5, "{monitor}");
+    w.manager.stop().await;
 }

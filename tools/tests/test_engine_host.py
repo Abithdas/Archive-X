@@ -263,6 +263,71 @@ def test_a_manager_that_never_says_go_leaves_the_job_for_the_next_start(monkeypa
     _run(go())
 
 
+def test_the_watchdog_feed_carries_what_the_engines_beat():
+    from telegram_archive.jobs import engine_host
+    db, jobs, host = _host()
+
+    async def engine(ctx):
+        ctx.watchdog.heartbeat(ctx.job_id, progress=True, reason="item done", metadata={"item": 1, "odd": {1, 2}})
+        ctx.watchdog.registry.fail("dependency:example", "gone", metadata={"why": float("nan")})
+        ctx.watchdog.register_job("child-1", "METADATA_SYNC")
+        ctx.watchdog.unregister_job("child-1")
+    _with_engine(engine)
+
+    async def go():
+        jid = _job(db)
+        host.start(jid)
+        seen = []
+        await _until(host, jid, "slots_taken", seen)
+        host.advance(jid, "go")
+        await _until(host, jid, "outcome", seen)
+        host.advance(jid, "settled")
+        await _until(host, jid, "done", seen)
+        got = host.watch(0)
+        ops = [(e["op"], e["name"]) for e in got["events"]]
+        # the host's own registration of the run's clock is not there: the Rust manager keeps that clock itself
+        fresh = [e for e in got["events"] if e["op"] == "register_job" and e["name"] == jid and e["replace"]]
+        assert not fresh and ("unregister_job", jid) not in ops, ops   # (`JobContext`'s own keeps the clock it finds)
+        beat = next(e for e in got["events"] if e["op"] == "heartbeat" and e["name"] == jid)
+        assert beat["progress"] is True and beat["reason"] == "item done" and beat["metadata"]["item"] == 1
+        assert sorted(beat["metadata"]["odd"]) == [1, 2] and beat["age"] >= 0
+        fail = next(e for e in got["events"] if e["op"] == "fail")
+        assert fail["metadata"] == {"why": None}, "what JSON cannot carry is left out"
+        assert ("register_job", "child-1") in ops and ("unregister_job", "child-1") in ops
+        assert got["last"] == got["events"][-1]["seq"] and got["missed"] is False
+        assert host.watch(got["last"])["events"] == []
+        assert got["telegram"] is None and got["processes"] == {} and isinstance(got["pipelines"], list)
+        assert jobs.watchdogs.registry.get(jid) is None, "the run's clock was let go as before"
+    _run(go())
+
+    feed = engine_host.WatchFeed(limit=3)
+    for n in range(5):
+        feed.record("heartbeat", f"j{n}")
+    assert [e["seq"] for e in feed.since(0)["events"]] == [3, 4, 5] and feed.since(0)["missed"] is True
+    assert feed.since(2)["missed"] is False and feed.since(5) == {"events": [], "last": 5, "missed": False}
+
+
+def test_the_telegram_state_the_tick_reads():
+    from telegram_archive.jobs.engine_host import _telegram_state
+
+    class Client:
+        def __init__(self, up):
+            self.up = up
+
+        def is_connected(self):
+            if self.up is None:
+                raise RuntimeError("broken")
+            return self.up
+
+    class Tg:
+        def __init__(self, connected, client):
+            self.connected, self.client, self.status_text = connected, client, "Connected"
+    assert _telegram_state(None) is None
+    assert _telegram_state(Tg(True, Client(True))) == {"connected": True, "client_connected": True, "status_text": "Connected"}
+    assert _telegram_state(Tg(True, Client(None)))["client_connected"] is False
+    assert _telegram_state(Tg(False, Client(True)))["client_connected"] is False
+
+
 def test_the_routes_are_the_front_doors_only(monkeypatch, tmp_path):
     from fastapi.testclient import TestClient
     from telegram_archive import config
@@ -296,3 +361,6 @@ def test_the_routes_are_the_front_doors_only(monkeypatch, tmp_path):
     assert c.post("/internal/engine/control", headers=key, json={"paused_all": True}).json() == {"paused_all": True, "running": []}
     assert c.post("/internal/engine/control", headers=key, json={"job_id": "j", "cancel": True}).json()["paused_all"] is True
     assert c.post("/internal/engine/control", headers=key, json={"job_id": "j", "abort": "yes"}).status_code == 400
+    assert c.get("/internal/engine/watch?after=x", headers=key).status_code == 400
+    assert c.get("/internal/engine/watch", headers=key).json()["events"] is not None
+    assert c.get("/internal/engine/watch").status_code == 404

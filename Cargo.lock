@@ -392,6 +392,7 @@ dependencies = [
 name = "ax-jobs"
 version = "0.1.0"
 dependencies = [
+ "ax-config",
  "ax-core",
  "ax-db",
  "serde_json",

@@ -22,12 +22,18 @@ The operator's controls (pause all, pause, stop, skip) are the Rust manager's; i
 sets, so `JobContext.checkpoint`, `wait_if_paused` and the cancellable waits read them as before. When an engine consumes a skip,
 the host tells the manager (`skip_cleared`), whose control state holds the skip too.
 
+The job watchdog is the Rust manager's too. The engines still beat their clocks here (`JobContext`, the pipelines, the isolated
+worker's loop), so each beat, failure and registration is also written to a `WatchFeed`, which the Rust supervisor reads once a
+second with what else it looks at that lives here (the pipelines, the isolated workers, the supervised children, Telegram). The
+host's own registration of a run's clock is not in the feed: the Rust manager registers and lets go of a run's clock itself.
+
 The routes that carry this are `/internal/engine/*` in `web/routes_system.py`: only the front door may call them.
 """
 from __future__ import annotations
 
 import asyncio
 import os
+import time
 import traceback
 from dataclasses import dataclass, field
 from typing import Any
@@ -61,6 +67,32 @@ def failure(exc: BaseException) -> dict[str, Any]:
     }
 
 
+# How many watchdog events the feed keeps for the supervisor (it reads them once a second; older ones are let go, and it is told).
+FEED_LIMIT = 20000
+
+
+class WatchFeed:
+    """The watchdog events of the engines, numbered, with the moment each happened (Python's monotonic clock)."""
+
+    def __init__(self, limit: int = FEED_LIMIT):
+        self.limit = limit
+        self.events: list[dict] = []
+        self.seq = 0
+
+    def record(self, op: str, name: str, **data) -> None:
+        self.seq += 1
+        self.events.append({"seq": self.seq, "op": op, "name": str(name), "at": time.monotonic(), **data})
+        if len(self.events) > self.limit:
+            del self.events[: len(self.events) - self.limit]
+
+    def since(self, after: int) -> dict:
+        """The events after `after`, each with its age in seconds; `missed` says some were let go before they were read."""
+        now = time.monotonic()
+        out = [{k: v for k, v in e.items() if k != "at"} | {"age": max(0.0, now - e["at"])} for e in self.events if e["seq"] > after]
+        first = self.events[0]["seq"] if self.events else self.seq + 1
+        return {"events": out, "last": self.seq, "missed": after + 1 < first and after < self.seq}
+
+
 @dataclass
 class _Run:
     job_id: str
@@ -88,6 +120,61 @@ class EngineHost:
             if run is not None:
                 run.emit("skip_cleared")
         jobs.clear_skip = clear_skip
+        self.feed = WatchFeed()
+        self._register_job = self._unregister_job = None
+        watchdogs = getattr(jobs, "watchdogs", None)
+        if watchdogs is not None:
+            self._feed_watchdogs(watchdogs)
+
+    def _feed_watchdogs(self, watchdogs) -> None:
+        """Write what the engines tell the watchdog into the feed too."""
+        feed = self.feed
+        registry = watchdogs.registry
+        heartbeat, fail = registry.heartbeat, registry.fail
+        register_job, unregister_job = watchdogs.register_job, watchdogs.unregister_job
+        self._register_job, self._unregister_job = register_job, unregister_job
+
+        def fed_heartbeat(name, *, progress=False, activity=False, reason="heartbeat", metadata=None):
+            heartbeat(name, progress=progress, activity=activity, reason=reason, metadata=metadata)
+            feed.record("heartbeat", name, progress=bool(progress), activity=bool(activity), reason=str(reason), metadata=_plain(metadata))
+
+        def fed_fail(name, reason, *, metadata=None):
+            fail(name, reason, metadata=metadata)
+            feed.record("fail", name, reason=str(reason), metadata=_plain(metadata))
+
+        def fed_register_job(job_id, job_type, *, replace=False):
+            register_job(job_id, job_type, replace=replace)
+            feed.record("register_job", job_id, job_type=str(job_type or "DEFAULT"), replace=bool(replace))
+
+        def fed_unregister_job(job_id):
+            unregister_job(job_id)
+            feed.record("unregister_job", job_id)
+        registry.heartbeat, registry.fail = fed_heartbeat, fed_fail
+        watchdogs.register_job, watchdogs.unregister_job = fed_register_job, fed_unregister_job
+
+    def watch(self, after: int) -> dict:
+        """What the Rust supervisor reads here: the feed after `after`, the pipelines, the isolated workers, the supervised children
+        of the running jobs, and Telegram."""
+        jobs = self.jobs
+        out = self.feed.since(after)
+        try:
+            out["pipelines"] = _plain(jobs.pipeline_snapshot())
+        except Exception:
+            _swallowed_note("engine_host.EngineHost.watch")
+            out["pipelines"] = []
+        processes = {}
+        for jid, process in list(getattr(jobs, "isolated_processes", {}).items()):
+            try:
+                processes[jid] = bool(process.is_alive())
+            except Exception:
+                processes[jid] = False
+        out["processes"] = processes
+        children = {}
+        for jid, record in list(getattr(jobs, "_supervised_children", {}).items()):
+            children[jid] = _plain(record)
+        out["children"] = children
+        out["telegram"] = _telegram_state(getattr(jobs, "telegram", None))
+        return out
 
     # -- the operator's controls, pushed by the manager --------------------------------------------------------------------------
     def control(self, *, paused_all: bool | None = None, job_id: str | None = None, cancel: bool | None = None,
@@ -178,7 +265,7 @@ class EngineHost:
     async def _run_engine(self, run: _Run, job: dict, handler) -> None:
         jobs, jid = self.jobs, run.job_id
         pipeline = jobs.pipelines.create(jid, max_workers=2)
-        jobs.watchdogs.register_job(jid, str(job.get("job_type") or "DEFAULT"), replace=True)
+        (self._register_job or jobs.watchdogs.register_job)(jid, str(job.get("job_type") or "DEFAULT"), replace=True)
         ctx = JobContext(jid, job, jobs.db, jobs.telegram, jobs.governor, jobs)
         background_slot, background_category, service_slot, transfer_gate = False, "generic", False, None
         shutdown = False
@@ -291,8 +378,36 @@ class EngineHost:
             if service_slot and jobs.resources is not None:
                 await jobs.resources.release_service()
             jobs.pipelines.remove(jid)
-            jobs.watchdogs.unregister_job(jid)
+            (self._unregister_job or jobs.watchdogs.unregister_job)(jid)
             jobs._cancelled.discard(jid)
             jobs._paused_jobs.discard(jid)
             jobs._skip_current.discard(jid)
             run.emit("done")
+
+
+def _plain(value: Any) -> Any:
+    """`value` as JSON can carry it (what it cannot is written as text)."""
+    if value is None or isinstance(value, (bool, int, str)):
+        return value
+    if isinstance(value, float):
+        return value if value == value and value not in (float("inf"), float("-inf")) else None
+    if isinstance(value, dict):
+        return {str(k): _plain(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple, set, frozenset)):
+        return [_plain(v) for v in value]
+    return str(value)
+
+
+def _telegram_state(tg) -> dict | None:
+    """What the watchdog's tick reads of the Telegram service (`None` without one)."""
+    if tg is None:
+        return None
+    connected = bool(getattr(tg, "connected", False))
+    client_connected = False
+    if connected:
+        client = getattr(tg, "client", None)
+        try:
+            client_connected = bool(client.is_connected()) if client is not None and hasattr(client, "is_connected") else bool(client)
+        except Exception:
+            client_connected = False
+    return {"connected": connected, "client_connected": client_connected, "status_text": _plain(getattr(tg, "status_text", ""))}

@@ -596,6 +596,16 @@ def register_system_routes(
             raise HTTPException(400, "after is a whole number and timeout a number of seconds")
         return JSONResponse(await engine_host.events(_job_id(request), after, timeout), headers={"Cache-Control": "no-store"})
 
+    @router.get("/internal/engine/watch")
+    async def internal_engine_watch(request: Request):
+        """What the Rust watchdog supervisor reads here: the engines' watchdog events after `after`, and the live state beside them."""
+        engine_host = _engine_host(request)
+        try:
+            after = int(request.query_params.get("after", "0"))
+        except ValueError:
+            raise HTTPException(400, "after is a whole number")
+        return JSONResponse(engine_host.watch(after), headers={"Cache-Control": "no-store"})
+
     @router.post("/internal/engine/control")
     async def internal_engine_control(request: Request):
         """A change to the operator's controls, as the manager holds them: pause all, or a job's stop, pause or skip; or the end of a

@@ -48,6 +48,9 @@ pub trait EngineLink {
     fn events(&self, job_id: &str, after: u64, timeout: f64) -> impl Future<Output = Result<Value, String>> + Send;
     /// `POST /internal/engine/control` with [`control_body`].
     fn control(&self, body: &Value) -> impl Future<Output = Result<Value, String>> + Send;
+    /// `GET /internal/engine/watch?after=`: the engines' watchdog events after `after` and the live state the supervisor reads
+    /// (`EngineHost.watch`).
+    fn watch(&self, after: u64) -> impl Future<Output = Result<Value, String>> + Send;
 }
 
 /// The body of a control change: pause all, or one job's stop, pause and skip (a flag left `None` is left as it is).

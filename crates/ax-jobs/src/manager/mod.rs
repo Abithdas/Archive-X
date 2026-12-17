@@ -14,7 +14,11 @@
 //! which are the backend's while it owns the structured event stream and the Media Manager ([`Sink`]). Admission does not consult a
 //! resource policy here: the job's slots are taken by the engine host from the backend's resource manager and governor, which own
 //! playback and Telegram until those move, so a job waiting for them shows the host's waiting text instead of the orchestrator's.
-//! The watchdog supervisor and the backup schedule come in later batches.
+//! * the job watchdog ([`watch`]): its evaluation loop, loop heartbeat and independent monitor, fed by the backend's watchdog events;
+//! * the backup schedule ([`backup`]).
+
+mod backup;
+pub mod watch;
 
 use crate::controls::{self, ControlState, Effect};
 use crate::execution::{self, Admitted, Begin, Gate, Outcome, PauseWait};
@@ -28,6 +32,7 @@ use ax_db::leases::Now;
 use ax_db::rusqlite::Connection;
 use serde_json::{json, Map, Value};
 use std::collections::{BTreeMap, BTreeSet};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Duration, Instant};
 use tokio::sync::Notify;
@@ -45,6 +50,24 @@ pub trait Sink: Send + Sync + 'static {
     fn runner(&self) -> Runner;
     /// The manager is stopping: stop the Media Manager runner if it runs (`if media_manager.running: media_manager.stop()`).
     fn stop_transfer_runner(&self);
+    /// The Media Manager runner's snapshot as the watchdog reads it (`job_id`, `running`, `last_heartbeat_age`, `seq`), if any.
+    fn transfer_runner_snapshot(&self) -> Option<Value>;
+}
+
+/// The local date and minute (`datetime.now()`), as the backup schedule reads them.
+#[derive(Clone)]
+pub struct LocalClock(pub Arc<dyn Fn() -> (String, String) + Send + Sync>);
+
+impl std::fmt::Debug for LocalClock {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("LocalClock")
+    }
+}
+
+impl Default for LocalClock {
+    fn default() -> Self {
+        LocalClock(Arc::new(ax_config::local_date_and_minute_now))
+    }
 }
 
 /// The pace of the manager.
@@ -57,11 +80,30 @@ pub struct ManagerConfig {
     pub pause_step: Duration,
     /// How long the stop waits for the runs to end before it writes the clean-shutdown marker.
     pub stop_wait: Duration,
+    /// `config.WATCHDOG_*`.
+    pub watchdog: crate::watchdog_supervisor::Settings,
+    /// Between looks of the independent monitor (`WATCHDOG_MONITOR_SECONDS`).
+    pub monitor_every: Duration,
+    /// Between looks of the backup schedule (20 seconds).
+    pub backup_every: Duration,
+    /// How long without a loop heartbeat the runtime counts as stalled (`EventLoopGuard`'s 8 seconds).
+    pub stall_after: f64,
+    pub local_clock: LocalClock,
 }
 
 impl Default for ManagerConfig {
     fn default() -> Self {
-        ManagerConfig { drive: DriveConfig::default(), lifecycle_every: Duration::from_millis(500), pause_step: Duration::from_millis(500), stop_wait: Duration::from_secs(4) }
+        ManagerConfig {
+            drive: DriveConfig::default(),
+            lifecycle_every: Duration::from_millis(500),
+            pause_step: Duration::from_millis(500),
+            stop_wait: Duration::from_secs(4),
+            watchdog: crate::watchdog_supervisor::Settings::default(),
+            monitor_every: Duration::from_millis(500),
+            backup_every: Duration::from_secs(20),
+            stall_after: 8.0,
+            local_clock: LocalClock::default(),
+        }
     }
 }
 
@@ -154,6 +196,12 @@ struct Inner<L> {
     wake: Notify,
     cfg: ManagerConfig,
     loops: Mutex<Vec<JoinHandle<()>>>,
+    watch: Mutex<watch::Watch>,
+    /// The watchdog's evaluation loop, which its independent monitor may restart.
+    watch_task: Mutex<Option<JoinHandle<()>>>,
+    monitor_thread: Mutex<Option<std::thread::JoinHandle<()>>>,
+    /// `stop` began (read by the monitor's thread).
+    stopping_flag: AtomicBool,
 }
 
 /// The job manager. Clone it freely: every clone is the same manager.
@@ -199,7 +247,21 @@ impl<L: EngineLink + Send + Sync + 'static> JobManager<L> {
             launch_id: launch_id.into(),
             worker_id,
         };
-        JobManager { inner: Arc::new(Inner { state: Mutex::new(state), link, sink, wake: Notify::new(), cfg, loops: Mutex::new(Vec::new()) }) }
+        let watch = Mutex::new(watch::Watch::new(cfg.watchdog));
+        JobManager {
+            inner: Arc::new(Inner {
+                state: Mutex::new(state),
+                link,
+                sink,
+                wake: Notify::new(),
+                cfg,
+                loops: Mutex::new(Vec::new()),
+                watch,
+                watch_task: Mutex::new(None),
+                monitor_thread: Mutex::new(None),
+                stopping_flag: AtomicBool::new(false),
+            }),
+        }
     }
 
     fn lock(&self) -> MutexGuard<'_, State> {
@@ -210,7 +272,8 @@ impl<L: EngineLink + Send + Sync + 'static> JobManager<L> {
         self.inner.sink.log(line);
     }
 
-    /// `JobManager.start`: start-up recovery in one transaction, the queue, the worker and the lifecycle monitor.
+    /// `JobManager.start`: start-up recovery in one transaction, the queue, the worker, the lifecycle monitor, the backup schedule
+    /// and the watchdog.
     pub fn start(&self, temp: &TempRoots) -> Result<Startup, String> {
         let startup = {
             let mut s = self.lock();
@@ -229,7 +292,9 @@ impl<L: EngineLink + Send + Sync + 'static> JobManager<L> {
         }
         let worker = tokio::spawn(self.clone().worker());
         let lifecycle = tokio::spawn(self.clone().lifecycle());
-        self.inner.loops.lock().unwrap_or_else(|e| e.into_inner()).extend([worker, lifecycle]);
+        let backups = tokio::spawn(self.clone().backup_schedule());
+        self.inner.loops.lock().unwrap_or_else(|e| e.into_inner()).extend([worker, lifecycle, backups]);
+        self.start_watchdog();
         self.inner.wake.notify_one();
         Ok(startup)
     }
@@ -432,9 +497,11 @@ impl<L: EngineLink + Send + Sync + 'static> JobManager<L> {
             execution::start(&s.conn, &s.launch_id, job_id, job).map_err(|e| e.to_string())?
         };
         self.apply(effects).await;
+        self.watch_run(job_id, job);
         self.push(Some(job_id)).await;
         let mut steps = Steps { manager: self.clone(), job_id: job_id.into(), job: job.clone(), key: String::new(), effects: Vec::new() };
         let ended = python_engine::drive(&self.inner.link, job_id, &mut steps, &self.inner.cfg.drive).await;
+        self.unwatch_run(job_id);
         let effects = std::mem::take(&mut steps.effects);
         self.apply(effects).await;
         match ended {
@@ -519,6 +586,8 @@ impl<L: EngineLink + Send + Sync + 'static> JobManager<L> {
     /// `JobManager.stop`: the lanes drain, an operator's Stop is kept, every run is ended on the host and given a moment to finish,
     /// and the clean-shutdown marker is written last.
     pub async fn stop(&self) {
+        self.inner.stopping_flag.store(true, Ordering::SeqCst);
+        self.stop_watchdog();
         let running: Vec<String> = {
             let mut s = self.lock();
             s.stopping = true;

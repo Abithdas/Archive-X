@@ -70,6 +70,9 @@ impl EngineLink for Scripted {
     async fn control(&self, body: &Value) -> Result<Value, String> {
         Ok(body.clone())
     }
+    async fn watch(&self, _after: u64) -> Result<Value, String> {
+        Ok(json!({"events": [], "last": 0}))
+    }
 }
 
 #[derive(Default)]
@@ -242,6 +245,9 @@ impl EngineLink for Truncated {
     }
     async fn control(&self, body: &Value) -> Result<Value, String> {
         self.0.control(body).await
+    }
+    async fn watch(&self, after: u64) -> Result<Value, String> {
+        self.0.watch(after).await
     }
 }
 
