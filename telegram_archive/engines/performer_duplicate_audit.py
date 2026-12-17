@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import re
 from collections import defaultdict
+from contextlib import contextmanager
 from difflib import SequenceMatcher
 from itertools import combinations
 from typing import Any
@@ -206,27 +207,43 @@ def _public_record(row: dict) -> dict:
 # Read-only audit and automatic cleanup.
 # ==============================================================================
 
+@contextmanager
+def _this_modes_rows(db):
+    """A read connection that sees only the current SFW / NSFW mode's performers and videos, whoever asks (a page or background work).
+
+    An SFW and an NSFW record are never one person's two copies to merge: the review must not show the other mode's names, and the
+    automatic cleanup, which merges what the review groups, must never join a record of one mode to one of the other."""
+    from ..core.content_mode import FILTER_ACTIVE
+    token = FILTER_ACTIVE.set(True)
+    try:
+        with db.reading() as conn:
+            yield conn
+    finally:
+        FILTER_ACTIVE.reset(token)
+
+
 def audit_performer_duplicates(db) -> dict:
-    """Inspect every performer row and return evidence-based duplicate groups.
+    """Inspect every performer row of the current mode and return evidence-based duplicate groups.
 
     This operation is read-only. It intentionally includes performers with zero
     published video associations so duplicate identities are not hidden by the
-    normal performer-page visibility filter.
+    normal performer-page visibility filter. The other SFW / NSFW mode's
+    performers are left out (see _this_modes_rows).
     """
-    with db.lock:
-        rows = [dict(row) for row in db.conn.execute("SELECT * FROM performers ORDER BY id").fetchall()]
+    with _this_modes_rows(db) as conn:
+        rows = [dict(row) for row in conn.execute("SELECT * FROM performers ORDER BY id").fetchall()]
         counts: dict[int, int] = defaultdict(int)
         link_sql = (
             "SELECT performer_id, video_id FROM video_performers "
             "UNION SELECT performer_id, video_id FROM local_video_performers"
         )
-        for row in db.conn.execute(f"SELECT performer_id, COUNT(DISTINCT video_id) AS n FROM ({link_sql}) GROUP BY performer_id").fetchall():
+        for row in conn.execute(f"SELECT performer_id, COUNT(DISTINCT video_id) AS n FROM ({link_sql}) GROUP BY performer_id").fetchall():
             counts[int(row["performer_id"])] = int(row["n"] or 0)
         # Some older catalogue rows have provider metadata outside provider_ids.
-        tables = {str(r[0]) for r in db.conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+        tables = {str(r[0]) for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
         metadata_ids: dict[int, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
         if "entity_metadata" in tables:
-            for row in db.conn.execute(
+            for row in conn.execute(
                 "SELECT entity_id, provider, provider_id FROM entity_metadata "
                 "WHERE entity_type='performer' AND provider_id IS NOT NULL AND TRIM(provider_id)<>''"
             ).fetchall():

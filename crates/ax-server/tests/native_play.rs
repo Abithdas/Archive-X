@@ -155,6 +155,7 @@ async fn door_with(extra: impl FnOnce(&Connection), launch_secret: Option<&str>)
         ],
         launch_secret: launch_secret.map(String::from),
         session_touch_interval: Duration::from_secs(300),
+        rust_jobs: false,
     });
     tokio::spawn(async move {
         let _ = server::serve(l, cfg, std::future::pending()).await;

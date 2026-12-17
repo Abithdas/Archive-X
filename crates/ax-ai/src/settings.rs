@@ -17,6 +17,31 @@ pub fn set(conn: &Connection, key: &str, value: &Value) -> Result<(), ax_db::rus
     Ok(())
 }
 
+/// `content_mode_of`: the content mode that is open, `"sfw"` or `"nsfw"`; anything else, or nothing readable, is SFW (the side that
+/// shows less), as in Python.
+pub fn content_mode(conn: &Connection) -> &'static str {
+    // `Database.setting` reads text that is not JSON as it is
+    let raw: Option<String> = conn.query_row("SELECT value FROM settings WHERE key='content_mode'", [], |r| r.get(0)).optional().ok().flatten();
+    let text = match raw.map(|t| serde_json::from_str::<Value>(&t).unwrap_or(Value::String(t))) {
+        Some(Value::String(s)) => s,
+        _ => String::new(),
+    };
+    if ax_core::scene_parser::py_strip(&text).to_lowercase() == "nsfw" {
+        "nsfw"
+    } else {
+        "sfw"
+    }
+}
+
+/// `active_key`: the setting that holds a mode's active investigation (the NSFW one keeps the name it had before modes were kept apart).
+pub fn active_investigation_key(mode: &str) -> &'static str {
+    if mode == "nsfw" {
+        "ai_active_investigation_id"
+    } else {
+        "ai_active_investigation_id_sfw"
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -32,5 +57,11 @@ mod tests {
         set(&conn, "k", &serde_json::json!(5)).unwrap();
         assert_eq!(get(&conn, "k").unwrap(), Some(serde_json::json!(5)));
         assert_eq!(get(&conn, "missing").unwrap(), None);
+        assert_eq!(content_mode(&conn), "sfw");
+        for (stored, mode) in [("\" NSFW \"", "nsfw"), ("\"sfw\"", "sfw"), ("\"other\"", "sfw"), ("1", "sfw"), ("not json", "sfw"), ("nsfw", "nsfw")] {
+            conn.execute("INSERT INTO settings(key,value) VALUES('content_mode',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", [stored])
+                .unwrap();
+            assert_eq!(content_mode(&conn), mode, "{stored}");
+        }
     }
 }

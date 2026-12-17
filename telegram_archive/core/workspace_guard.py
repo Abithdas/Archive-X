@@ -63,16 +63,22 @@ def active_upload_folders(db) -> list[tuple[str, Path]]:
     return found
 
 
+UPLOAD_FOLDER_OVERLAPS = (
+    "This folder overlaps the Content Automation download folder. "
+    "Choose a different Local Upload folder so the two modules cannot "
+    "modify or delete the same files."
+)
+
+
+def local_upload_folder_overlaps(db, folder: str | Path) -> bool:
+    """Whether a Local Upload folder overlaps Content Automation storage."""
+    return paths_overlap(normalize_path(folder), content_automation_root(db))
+
+
 def validate_local_upload_folder(db, folder: str | Path) -> None:
     """Reject Local Upload folders that overlap Content Automation storage."""
-    target = normalize_path(folder)
-    automation_root = content_automation_root(db)
-    if paths_overlap(target, automation_root):
-        raise ValueError(
-            "This folder overlaps the Content Automation download folder. "
-            "Choose a different Local Upload folder so the two modules cannot "
-            "modify or delete the same files."
-        )
+    if local_upload_folder_overlaps(db, folder):
+        raise ValueError(UPLOAD_FOLDER_OVERLAPS)
 
 
 def validate_automation_root(db, root: str | Path, *, ignore_job_id: str | None = None) -> None:

@@ -114,6 +114,7 @@ async fn door(extra: impl FnOnce(&Connection)) -> Door {
         native_routes: vec!["performers_list".into()],
         launch_secret: None,
         session_touch_interval: Duration::from_secs(300),
+        rust_jobs: false,
     });
     tokio::spawn(async move {
         let _ = server::serve(l, cfg, std::future::pending()).await;
@@ -217,9 +218,10 @@ async fn limits_follow_pythons_clamping_and_odd_forms_are_left_to_python() {
 }
 
 #[tokio::test]
-async fn a_search_an_empty_catalogue_and_an_empty_answer_are_passed_to_python() {
+async fn an_odd_search_an_empty_catalogue_and_an_empty_answer_are_passed_to_python() {
     let d = door(|_| {}).await;
-    assert_eq!(get(d.addr, "/api/performers?q=ava", "").await.headers["x-served-by"], "python");
+    assert_eq!(get(d.addr, "/api/performers?q=ava", "").await.headers["x-served-by"], "rust", "a search (compared with Python in native_route.rs)");
+    assert_eq!(get(d.addr, "/api/performers?q=%CE%A9", "").await.headers["x-served-by"], "python", "text beyond the plain characters");
     assert_eq!(get(d.addr, "/api/performers?q=%20%20", "").await.headers["x-served-by"], "rust", "blank search text is no search");
     assert_eq!(get(d.addr, "/api/performers?q=", "").await.headers["x-served-by"], "rust");
     let empty = door(|c| {
@@ -227,6 +229,7 @@ async fn a_search_an_empty_catalogue_and_an_empty_answer_are_passed_to_python() 
     })
     .await;
     assert_eq!(get(empty.addr, "/api/performers", "").await.headers["x-served-by"], "python", "Python fills an empty catalogue in; Rust never writes");
+    assert_eq!(get(empty.addr, "/api/performers?q=ava", "").await.headers["x-served-by"], "python", "also before a search");
     let none_listed = door(|c| {
         c.execute("DELETE FROM video_performers", []).unwrap();
         c.execute("DELETE FROM local_video_performers", []).unwrap();

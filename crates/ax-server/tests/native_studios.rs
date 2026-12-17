@@ -104,6 +104,7 @@ async fn door(extra: impl FnOnce(&Connection)) -> Door {
         native_routes: vec!["studios_list".into()],
         launch_secret: None,
         session_touch_interval: Duration::from_secs(300),
+        rust_jobs: false,
     });
     tokio::spawn(async move {
         let _ = server::serve(l, cfg, std::future::pending()).await;
@@ -192,9 +193,15 @@ async fn limits_follow_pythons_clamping_and_odd_forms_are_left_to_python() {
 }
 
 #[tokio::test]
-async fn a_search_a_pending_backfill_and_an_empty_answer_are_passed_to_python() {
+async fn an_odd_search_a_pending_backfill_and_an_empty_answer_are_passed_to_python() {
     let d = door(|_| {}).await;
-    assert_eq!(get(d.addr, "/api/studios?q=zed", "").await.headers["x-served-by"], "python");
+    let r = get(d.addr, "/api/studios?q=no-such-studio", "").await;
+    assert_eq!(
+        (r.headers["x-served-by"].as_str(), r.body.as_slice()),
+        ("rust", b"[]".as_slice()),
+        "a search finding nothing is answered (compared with Python in native_route.rs)"
+    );
+    assert_eq!(get(d.addr, "/api/studios?q=%CE%A9", "").await.headers["x-served-by"], "python", "text beyond the plain characters");
     // a video that names a studio but has no link yet: Python repairs that before listing
     let d = door(|c| {
         c.execute("INSERT INTO media(id, site_name) VALUES (50, 'Brand New Site')", []).unwrap();

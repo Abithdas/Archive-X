@@ -133,6 +133,7 @@ async fn fixture() -> Fixture {
         native_routes: vec!["local_stream".into(), "cached_stream".into()],
         launch_secret: None,
         session_touch_interval: Duration::from_secs(300),
+        rust_jobs: false,
     });
     tokio::spawn(async move {
         let _ = server::serve(l, cfg, std::future::pending()).await;

@@ -19,7 +19,7 @@ import os
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 
 from ..core.auth import (
     SETUP_COMPLETE_FLAG,
@@ -52,6 +52,7 @@ def register_system_routes(
     _active_jobs_view,
     client_key,
     status_snapshot,
+    status_parts=None,
 ) -> dict[str, object]:
     """Register static asset, diagnostics, login and status routes."""
     ICON_DIRS = (config.ICON_DIR, config.PACKAGE_DIR.parent / "icons",
@@ -138,14 +139,24 @@ def register_system_routes(
     async def watchdogs_status(request: Request):
         """Return watchdog/liveness state for diagnostics and the Operations UI."""
         require_auth(request)
-        return await asyncio.to_thread(jobs.watchdogs.snapshot) if hasattr(jobs, "watchdogs") else {"overall": "UNKNOWN", "jobs": []}
+        if not hasattr(jobs, "watchdogs"):
+            return {"overall": "UNKNOWN", "jobs": []}
+        snapshot = await asyncio.to_thread(jobs.watchdogs.snapshot)
+        from ..core import content_mode as _cm_wd, job_mode as _jm_wd
+        mode = _cm_wd.get_mode(db)
+        return _jm_wd.watchdogs_for_mode(snapshot, _jm_wd.split_by_mode(db, db.active_jobs(), mode)[1], mode == "sfw")
 
     @router.get("/api/diagnostics/ignored-errors")
     def diagnostics_ignored_errors(request: Request):
         """Errors that best-effort code ignored on purpose, most frequent first, so a quiet failure can be traced."""
         require_auth(request)
         from ..core import swallowed
-        return {"ok": True, "items": swallowed.snapshot(100)}
+        return {"ok": True, "items": _ignored_errors_for_mode(swallowed.snapshot(100))}
+
+    def _ignored_errors_for_mode(rows: list) -> list:
+        """In SFW an ignored error keeps where it happened, its type and counts; its text, which can hold a file path, is blank."""
+        from ..core import content_mode as _cm_ignored
+        return [{**r, "message": ""} for r in rows] if _cm_ignored.is_sfw(db) else rows
 
     _diagnostics_views = {"sfw": SnapshotCache(3.0), "nsfw": SnapshotCache(3.0)}   # polled every 5 s by each open Operations page; one answer per mode is shared (each mode lists only its own tasks)
 
@@ -168,6 +179,41 @@ def register_system_routes(
         payload["watchdogs"] = jobs.watchdogs.snapshot() if hasattr(jobs, "watchdogs") else {}
         payload["active_jobs"] = _active_jobs_view()
         payload["telegram"] = telegram.performance_status() if hasattr(telegram, "performance_status") else {}
+        from ..core import content_mode as _cm_diag
+        try:
+            sfw = _cm_diag.get_mode(db) == "sfw"
+        except Exception:
+            sfw = True
+        return _diagnostics_for_sfw(payload) if sfw else payload
+
+    def _diagnostics_for_sfw(payload: dict) -> dict:
+        """The summary as SFW may show it: like the logs (refused in SFW), event and error text can name adult files and channels, so it
+        goes; of the jobs only the SFW mode's are listed, with their text blanked as on the status. Counts stay."""
+        from ..core import job_mode
+        for key in ("recent", "recent_errors"):
+            payload[key] = []
+        payload["ignored_errors"] = [{**r, "message": ""} for r in payload.get("ignored_errors") or [] if isinstance(r, dict)]
+        payload["error_fingerprints"] = {}
+        incidents = payload.get("incident_analysis")
+        if isinstance(incidents, dict):
+            incidents["first_failure"] = None
+            incidents["incidents"] = []
+        text = ("current_item", "current_operation", "error", "message", "source", "source_channels", "destination_channel")
+        areas = [payload.get(a) for a in ("metadata_assets", "telegram_transfer", "content_automation")]
+        areas = [a for a in areas if isinstance(a, dict)]
+        lists = ("active", "recent", "children", "issues")
+        ids = {str(x.get("job_id") or "") for a in areas for k in lists for x in (a.get(k) or []) if isinstance(x, dict)}
+        rows = [r for r in (db.get_job(i) for i in sorted(ids) if i) if r]
+        modes = job_mode.modes_of(db, rows)
+        shown = {i for i, m in modes.items() if m in ("", "sfw")}       # a job no longer saved is not shown either
+        for area in areas:
+            for k in lists:
+                if isinstance(area.get(k), list):
+                    area[k] = [{f: ("" if f in text else v) for f, v in x.items()} for x in area[k]
+                               if isinstance(x, dict) and str(x.get("job_id") or "") in shown and x.get("source") != "structured_event"]
+            if "collection_error" in area:
+                area["collection_error"] = ""
+        payload["watchdogs"] = job_mode.watchdogs_for_mode(payload.get("watchdogs"), job_mode.split_by_mode(db, db.active_jobs(), "sfw")[1], True)
         return payload
 
     @router.get("/api/operations/library-health")
@@ -183,7 +229,8 @@ def register_system_routes(
         except ValueError:
             raise HTTPException(400, "stale_job_hours must be an integer")
         from ..core.library_health import diagnose
-        return await asyncio.to_thread(diagnose, db, limit=limit, stale_job_hours=stale_hours)
+        from ..core import content_mode as _cm_health
+        return await asyncio.to_thread(diagnose, db, limit=limit, stale_job_hours=stale_hours, mode=_cm_health.get_mode(db))
 
     @router.get("/api/operations/library-summary")
     async def library_catalogue_summary(request: Request):
@@ -216,15 +263,18 @@ def register_system_routes(
         require_auth(request)
         from ..core.diagnostics import browser_diagnostics_snapshot, recent_structured_events, observability_snapshot
         from ..ai.ai_evidence import _tail_lines
+        from ..core import content_mode as _cm_play
         eng = ps.get("engine")
-        server = eng.status() if eng else {"running": False}
-        recent=[x for x in recent_structured_events(100) if str(x.get("event") or "").startswith("playback.")][-40:]
+        server = _cm_play.engine_status_for_mode(db, eng.status()) if eng else {"running": False}
+        # in SFW the log text goes, as the logs do: events, the log tail and what browsers sent can name adult videos
+        sfw = _cm_play.is_sfw(db)
+        recent=[] if sfw else [x for x in recent_structured_events(100) if str(x.get("event") or "").startswith("playback.")][-40:]
         playback_log_path = Path(config.PLAYBACK_LOG_PATH)
         return {
             "schema": 1, "kind": "PLAYBACK_DIAGNOSTICS", "captured_at": config.now_iso(),
-            "playback": server, "browser": browser_diagnostics_snapshot(),
+            "playback": server, "browser": {} if sfw else browser_diagnostics_snapshot(),
             "playback_log_path": str(playback_log_path.resolve()),
-            "playback_log_tail": _tail_lines(playback_log_path, 200),
+            "playback_log_tail": [] if sfw else _tail_lines(playback_log_path, 200),
             "recent_playback_events": recent,
             "diagnostic_health": (observability_snapshot(recent_limit=20, errors_limit=10).get("diagnostic_health") or {}),
         }
@@ -279,11 +329,13 @@ def register_system_routes(
             details={"component":"playback","incident":incident,"server_playback":playback,"recent_playback_events":recent},
         )
         playback_log_path = Path(config.PLAYBACK_LOG_PATH)
+        from ..core import content_mode as _cm_incident
+        sfw = _cm_incident.is_sfw(db)     # the incident is still recorded; the log text it is answered with is the logs', not shown in SFW
         return {
             "ok": True, "incident": incident, "playback": playback,
             "playback_log_path": str(playback_log_path.resolve()),
-            "playback_log_tail": _tail_lines(playback_log_path, 120),
-            "recent_playback_events": recent,
+            "playback_log_tail": [] if sfw else _tail_lines(playback_log_path, 120),
+            "recent_playback_events": [] if sfw else recent,
         }
 
     @router.get("/api/diagnostics/metrics")
@@ -463,18 +515,6 @@ def register_system_routes(
 
     # Read by the Rust front door (never by a browser; the front door refuses /internal/ from clients): the provider keys it needs to keep the
     # local performer name list fresh, and where the data lives. Needs the secret shared at launch and a loopback caller.
-    @router.get("/internal/content-mode")
-    async def internal_content_mode(request: Request):
-        """The front door asks which mode is on before it answers from its own stored lists (same shared secret and loopback rule as the provider keys)."""
-        import hmac
-        from ..core import content_mode as _cm
-        expected = os.getenv("ARCHIVE_X_PROXY_KEY", "").strip().encode()
-        presented = request.headers.get("x-archive-x-internal", "").encode()
-        host = request.client.host if request.client else ""
-        if not expected or not presented or not hmac.compare_digest(presented, expected) or host not in ("127.0.0.1", "::1"):
-            raise HTTPException(404, "Not Found")
-        return JSONResponse({"mode": _cm.get_mode(db)}, headers={"Cache-Control": "no-store"})
-
     @router.get("/internal/provider-keys")
     async def internal_provider_keys(request: Request):
         import hmac
@@ -483,6 +523,7 @@ def register_system_routes(
         host = request.client.host if request.client else ""
         if not expected or not presented or not hmac.compare_digest(presented, expected) or host not in ("127.0.0.1", "::1"):
             raise HTTPException(404, "Not Found")
+        from ..core import desktop_mode as _desktop
         return JSONResponse({"stashdb": str(db.setting("stashdb_api_key") or ""), "tpdb": str(db.setting("tpdb_api_token") or ""),
                              "data_dir": str(config.DATABASE_DIR), "db_path": str(config.DB_PATH),
                              "playback_asset_dir": str(config.PLAYBACK_ASSET_DIR),
@@ -492,8 +533,238 @@ def register_system_routes(
                                        "secrets_path": str(config.SECRETS_PATH),
                                        "metadata_keys_path": str(config.METADATA_KEYS_PATH),
                                        "encrypted_user_files": [str(config.SECRETS_PATH), str(config.METADATA_KEYS_PATH),
-                                                                str(config.MEDIA_MANAGER_CONFIG_PATH)]}},
+                                                                str(config.MEDIA_MANAGER_CONFIG_PATH)]},
+                             # The page /desktop/session moves the desktop window on to; None outside desktop mode (the route does not exist).
+                             "desktop_landing": _desktop.landing() if _desktop.enabled() else None},
                             headers={"Cache-Control": "no-store"})
+
+    @router.post("/internal/log")
+    async def internal_log(request: Request):
+        """One line in the event log from the front door (it answers the sign-in itself, and the log stays this process's to write)."""
+        import hmac
+        expected = os.getenv("ARCHIVE_X_PROXY_KEY", "").strip().encode()
+        presented = request.headers.get("x-archive-x-internal", "").encode()
+        host = request.client.host if request.client else ""
+        if not expected or not presented or not hmac.compare_digest(presented, expected) or host not in ("127.0.0.1", "::1"):
+            raise HTTPException(404, "Not Found")
+        level = request.query_params.get("level", "INFO")
+        message = request.query_params.get("message", "")
+        if level not in ("INFO", "WARN") or not message or len(message) > 500:
+            raise HTTPException(400, "A level of INFO or WARN and a message of up to 500 characters")
+        db.log(message, level)
+        return JSONResponse({"ok": True}, headers={"Cache-Control": "no-store"})
+
+    # The PythonEngine adapter (`jobs/engine_host.py`): the Rust job manager runs an engine that is still Python's through these. They
+    # exist only when the Rust manager runs the jobs (ARCHIVE_X_RUST_JOBS=1); like the routes above, only the front door may call them.
+    def _engine_host(request: Request):
+        import hmac
+        expected = os.getenv("ARCHIVE_X_PROXY_KEY", "").strip().encode()
+        presented = request.headers.get("x-archive-x-internal", "").encode()
+        host = request.client.host if request.client else ""
+        engine_host = getattr(jobs, "engine_host", None)
+        if engine_host is None or not expected or not presented or not hmac.compare_digest(presented, expected) or host not in ("127.0.0.1", "::1"):
+            raise HTTPException(404, "Not Found")
+        return engine_host
+
+    def _job_id(request: Request) -> str:
+        job_id = request.query_params.get("job_id", "")
+        if not job_id or len(job_id) > 200:
+            raise HTTPException(400, "A job_id")
+        return job_id
+
+    @router.post("/internal/engine/run")
+    async def internal_engine_run(request: Request):
+        """Start the engine of a job the Rust manager admitted."""
+        engine_host = _engine_host(request)
+        return JSONResponse(engine_host.start(_job_id(request)), headers={"Cache-Control": "no-store"})
+
+    @router.post("/internal/engine/advance")
+    async def internal_engine_advance(request: Request):
+        """The manager's next step in a run: `go` once it wrote the start, `settled` once it wrote the outcome."""
+        engine_host = _engine_host(request)
+        return JSONResponse(engine_host.advance(_job_id(request), request.query_params.get("step", "")), headers={"Cache-Control": "no-store"})
+
+    @router.get("/internal/engine/events")
+    async def internal_engine_events(request: Request):
+        """What a run did after event `after`, waiting up to `timeout` seconds for something to happen."""
+        engine_host = _engine_host(request)
+        try:
+            after = int(request.query_params.get("after", "0"))
+            timeout = float(request.query_params.get("timeout", "20"))
+        except ValueError:
+            raise HTTPException(400, "after is a whole number and timeout a number of seconds")
+        if timeout != timeout:
+            raise HTTPException(400, "after is a whole number and timeout a number of seconds")
+        return JSONResponse(await engine_host.events(_job_id(request), after, timeout), headers={"Cache-Control": "no-store"})
+
+    @router.get("/internal/engine/watch")
+    async def internal_engine_watch(request: Request):
+        """What the Rust watchdog supervisor reads here: the engines' watchdog events after `after`, and the live state beside them."""
+        engine_host = _engine_host(request)
+        try:
+            after = int(request.query_params.get("after", "0"))
+        except ValueError:
+            raise HTTPException(400, "after is a whole number")
+        return JSONResponse(engine_host.watch(after), headers={"Cache-Control": "no-store"})
+
+    @router.post("/internal/engine/control")
+    async def internal_engine_control(request: Request):
+        """A change to the operator's controls, as the manager holds them: pause all, or a job's stop, pause or skip; or the end of a
+        job's run (`abort`) or of its isolated worker (`terminate`)."""
+        engine_host = _engine_host(request)
+        try:
+            body = await request.json()
+        except ValueError:
+            raise HTTPException(400, "A JSON object")
+        if not isinstance(body, dict):
+            raise HTTPException(400, "A JSON object")
+        flags = {}
+        for key in ("paused_all", "cancel", "pause", "skip", "abort", "terminate"):
+            value = body.get(key)
+            if value is not None and not isinstance(value, bool):
+                raise HTTPException(400, f"{key} is true, false or absent")
+            flags[key] = value
+        job_id = body.get("job_id")
+        if job_id is not None and (not isinstance(job_id, str) or not job_id or len(job_id) > 200):
+            raise HTTPException(400, "job_id is a job's id or absent")
+        return JSONResponse(engine_host.control(job_id=job_id, **flags), headers={"Cache-Control": "no-store"})
+
+    @router.post("/internal/engine/watchdogs")
+    async def internal_engine_watchdogs(request: Request):
+        """The front door's watchdog snapshot, `{"snapshot": {...}}`: what this process shows for its jobs' watchdogs while the front
+        door runs them."""
+        engine_host = _engine_host(request)
+        try:
+            body = await request.json()
+        except ValueError:
+            raise HTTPException(400, "A JSON object")
+        snapshot = body.get("snapshot") if isinstance(body, dict) else None
+        if not isinstance(snapshot, dict) or not isinstance(snapshot.get("jobs"), list):
+            raise HTTPException(400, "snapshot is the watchdog's snapshot, with its jobs")
+        engine_host.take_watchdog_view(snapshot)
+        return JSONResponse({"ok": True}, headers={"Cache-Control": "no-store"})
+
+    @router.get("/internal/engine/status-parts")
+    def internal_engine_status_parts(request: Request):
+        """What only this process knows of `/api/status` (`for=status`), `/api/bootstrap` (`for=bootstrap`) or
+        `/api/diagnostics/summary` (`for=summary`), which the front door answers while its manager runs the jobs."""
+        _engine_host(request)
+        kind = request.query_params.get("for", "status")
+        if kind not in ("status", "bootstrap", "summary") or status_parts is None:
+            raise HTTPException(400, "for is status, bootstrap or summary")
+        body = json.dumps(status_parts(kind), default=str, separators=(",", ":"))
+        return Response(content=body, media_type="application/json", headers={"Cache-Control": "no-store"})
+
+    @router.post("/internal/engine/claim")
+    async def internal_engine_claim(request: Request):
+        """The front door's manager takes the jobs: where the database is, this run's launch id and the temporary folders to tidy."""
+        engine_host = _engine_host(request)
+        return JSONResponse(engine_host.claim(), headers={"Cache-Control": "no-store"})
+
+    @router.post("/internal/engine/release")
+    async def internal_engine_release(request: Request):
+        """The front door's manager could not start after its claim: `{"reason"}`; this process runs the jobs."""
+        engine_host = _engine_host(request)
+        try:
+            body = await request.json()
+        except ValueError:
+            body = {}
+        reason = body.get("reason") if isinstance(body, dict) else ""
+        return JSONResponse({"ok": True, "released": engine_host.release(reason if isinstance(reason, str) else "")}, headers={"Cache-Control": "no-store"})
+
+    @router.get("/internal/engine/requests")
+    async def internal_engine_requests(request: Request):
+        """What this process asks of the manager after request `after` (a job submitted, a control), waiting up to `timeout` seconds."""
+        engine_host = _engine_host(request)
+        try:
+            after = int(request.query_params.get("after", "0"))
+            timeout = float(request.query_params.get("timeout", "20"))
+        except ValueError:
+            raise HTTPException(400, "after is a whole number and timeout a number of seconds")
+        if timeout != timeout:
+            raise HTTPException(400, "after is a whole number and timeout a number of seconds")
+        return JSONResponse(await engine_host.requests.since(after, timeout), headers={"Cache-Control": "no-store"})
+
+    @router.post("/internal/engine/answer")
+    async def internal_engine_answer(request: Request):
+        """The manager's answer to a request: `{"id", "ok", "value"?, "error"?}`."""
+        engine_host = _engine_host(request)
+        try:
+            body = await request.json()
+        except ValueError:
+            raise HTTPException(400, "A JSON object")
+        if not isinstance(body, dict) or not isinstance(body.get("id"), int) or isinstance(body.get("id"), bool) or not isinstance(body.get("ok"), bool):
+            raise HTTPException(400, "A JSON object with a whole-number id and ok true or false")
+        error = body.get("error") or ""
+        if not isinstance(error, str):
+            raise HTTPException(400, "error is a text")
+        known = engine_host.requests.answer(body["id"], ok=body["ok"], value=body.get("value"), error=error[:1000])
+        return JSONResponse({"ok": True, "known": known}, headers={"Cache-Control": "no-store"})
+
+    @router.get("/internal/engine/runner")
+    async def internal_engine_runner(request: Request):
+        """The Media Manager runner's state, as the manager's lifecycle monitor and watchdog read it."""
+        engine_host = _engine_host(request)
+        return JSONResponse(engine_host.runner_state(), headers={"Cache-Control": "no-store"})
+
+    @router.post("/internal/engine/runner")
+    async def internal_engine_runner_action(request: Request):
+        """A control's effect on the runner: `{"action": "pause" | "resume" | "stop", "job_id"?}`."""
+        engine_host = _engine_host(request)
+        try:
+            body = await request.json()
+        except ValueError:
+            raise HTTPException(400, "A JSON object")
+        if not isinstance(body, dict) or body.get("action") not in ("pause", "resume", "stop"):
+            raise HTTPException(400, "An action of pause, resume or stop")
+        job_id = body.get("job_id")
+        if job_id is not None and (not isinstance(job_id, str) or not job_id or len(job_id) > 200):
+            raise HTTPException(400, "job_id is a job's id or absent")
+        return JSONResponse({"ok": True, "done": engine_host.runner_action(body["action"], job_id)}, headers={"Cache-Control": "no-store"})
+
+    @router.get("/internal/engine/pipelines")
+    async def internal_engine_pipelines(request: Request):
+        """The engines' pipelines, which stay in the backend's memory: what `GET /api/jobs/pipelines` answers from the front door."""
+        _engine_host(request)
+        return {"pipelines": jobs.pipeline_snapshot()}
+
+    @router.post("/internal/engine/upload-folder")
+    async def internal_engine_upload_folder(request: Request):
+        """Whether Upload Local Files may read a folder (`validate_local_upload_folder`): `{"folder"}` -> `{"ok"}` or
+        `{"ok": false, "reason"}`."""
+        _engine_host(request)
+        try:
+            body = await request.json()
+        except ValueError:
+            raise HTTPException(400, "A JSON object")
+        if not isinstance(body, dict) or not isinstance(body.get("folder"), str):
+            raise HTTPException(400, "A folder")
+        from ..core.workspace_guard import UPLOAD_FOLDER_OVERLAPS, local_upload_folder_overlaps
+        if local_upload_folder_overlaps(db, body["folder"]):
+            return {"ok": False, "reason": UPLOAD_FOLDER_OVERLAPS}
+        return {"ok": True}
+
+    @router.post("/internal/engine/log")
+    async def internal_engine_log(request: Request):
+        """One line of the manager's in the event log, with what `db.log` files it under: `{"message", "level", "event", "job_id"?,
+        "operation"?, "details"?, "error"?}` (`error` as `"<type>: <message>"`)."""
+        _engine_host(request)
+        try:
+            body = await request.json()
+        except ValueError:
+            raise HTTPException(400, "A JSON object")
+        if not isinstance(body, dict):
+            raise HTTPException(400, "A JSON object")
+        message, level, event = body.get("message"), body.get("level", "INFO"), body.get("event", "application")
+        if not isinstance(message, str) or not message or level not in ("DEBUG", "INFO", "WARN", "ERROR", "SUCCESS", "CRITICAL") or not isinstance(event, str) or not event:
+            raise HTTPException(400, "A message, a level and an event")
+        job_id, operation, details, error = body.get("job_id"), body.get("operation"), body.get("details"), body.get("error")
+        if any(v is not None and not isinstance(v, str) for v in (job_id, operation, error)) or (details is not None and not isinstance(details, dict)):
+            raise HTTPException(400, "job_id, operation and error are texts, details an object")
+        from ..jobs.engine_host import ManagerError
+        db.log(message[:4000], level, event=event[:200], job_id=job_id, operation=operation, details=details,
+               error=ManagerError.of(error) if error else None)
+        return JSONResponse({"ok": True}, headers={"Cache-Control": "no-store"})
 
     @router.get("/api/app/ping")
     async def app_ping(request: Request):

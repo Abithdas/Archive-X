@@ -8,6 +8,10 @@ from typing import Any
 from .ai_knowledge import Findings, Knowledge
 from .ai_safety import redact
 
+# Job, log and event text names files and channels, adult ones included; in SFW the assistant gets the counts, never the text.
+_SFW_NOTE = "SFW mode: log, job and event text can name adult files and channels, so it is left out. Switch to NSFW to read it."
+_JOB_TEXT = ("current_operation", "error")
+
 
 class AIToolRegistry:
     """Read-only library and job tools exposed to the assistant."""
@@ -82,7 +86,13 @@ class AIToolRegistry:
         rows = active[:n]
         if len(rows) < n:
             rows.extend(list(recent.values())[: n - len(rows)])
-        return {"jobs": [{k: v for k, v in row.items() if k in {"id", "job_type", "status", "current_operation", "created_at", "updated_at", "error", "completed", "total"}} for row in rows]}
+        keep = {"id", "job_type", "status", "current_operation", "created_at", "updated_at", "error", "completed", "total"}
+        if not self._sfw():
+            return {"jobs": [{k: v for k, v in row.items() if k in keep} for row in rows]}
+        from ..core import job_mode
+        mine, other = job_mode.split_by_mode(self.db, rows, "sfw")
+        return {"jobs": [{k: ("" if k in _JOB_TEXT and v else v) for k, v in row.items() if k in keep} for row in mine],
+                "other_mode": job_mode.other_summary(other), "note": _SFW_NOTE}
 
     def get_job(self, job_id: str) -> dict[str, Any]:
         jid = str(job_id or "").strip()
@@ -92,11 +102,28 @@ class AIToolRegistry:
         if not row:
             return {"found": False, "job_id": jid}
         keep = {"id", "job_type", "status", "error", "current_operation", "created_at", "updated_at", "completed", "total", "dependencies", "executions", "events"}
-        return {"found": True, "job": {k: row.get(k) for k in keep if k in row}}
+        if not self._sfw():
+            return {"found": True, "job": {k: row.get(k) for k in keep if k in row}}
+        from ..core import job_mode
+        if not job_mode.split_by_mode(self.db, [row], "sfw")[0]:
+            return {"found": False, "job_id": jid}     # the other mode's job: not even that it exists
+        job = {k: row.get(k) for k in keep - {"events", "executions"} if k in row}     # the events and steps name the files
+        job.update({k: "" for k in ("error", "current_operation") if job.get(k)})
+        return {"found": True, "job": job, "note": _SFW_NOTE}
+
+    def _sfw(self) -> bool:
+        from ..core import content_mode
+        return content_mode.is_sfw(self.db)
 
     def get_diagnostics_summary(self) -> dict[str, Any]:
         from ..core.diagnostics import observability_snapshot, recent_structured_events
         snap = observability_snapshot(recent_limit=20, errors_limit=10)
+        if self._sfw():
+            keep = ("schema", "uptime_seconds", "levels", "duplicate_events", "diagnostic_health", "http")
+            view = {k: snap.get(k) for k in keep if k in snap}
+            if isinstance(view.get("http"), dict):
+                view["http"] = {k: v for k, v in view["http"].items() if k != "top_paths"}     # a path can carry a name
+            return {"observability": view, "recent_events": [], "note": _SFW_NOTE}
         events = recent_structured_events(30)
         return {"observability": snap, "recent_events": [{k: e.get(k) for k in ("ts", "level", "event", "message", "job_id", "operation") if e.get(k) is not None} for e in events]}
 
@@ -120,6 +147,8 @@ class AIToolRegistry:
         return issue_digest.build(self.db, limit=8)
 
     def search_logs(self, query: str = "") -> dict[str, Any]:
+        if self._sfw():
+            return {"events": [], "note": _SFW_NOTE}
         words = [w for w in re.findall(r"[a-z0-9_.]{2,}", str(query or "").lower())][:6]
         rows = []
         for e in reversed(self.db.recent_events(300)):

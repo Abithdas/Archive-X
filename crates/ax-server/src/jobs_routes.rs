@@ -1,0 +1,329 @@
+//! The job control routes of `web/routes_jobs.py` answered by the front door from the job manager it runs (Phase 3 step 4 batch 1,
+//! wired in W2d): `POST /api/jobs`, `GET /api/jobs/recovery` and `/api/jobs/pipelines`, and a job's retry, pause, resume, recover,
+//! skip-current and cancel. The handlers are `ax_jobs::job_routes`, recorded from Python; this is their host:
+//! - the job rows, the journal and the maintenance settings are read and written by `ax_jobs::job_rows`, on a connection of the front
+//!   door's own beside the manager's (as Python's routes use the app's database beside the manager);
+//! - the controls are the manager's (`ax_jobs::manager::JobManager`), which pushes them to the engines;
+//! - what only the backend knows is asked of it: the pipelines in its memory (`/internal/engine/pipelines`), whether a folder may be
+//!   uploaded from (`/internal/engine/upload-folder`), and the Media Manager runner (`/internal/engine/runner`).
+//!
+//! The routes are answered here only while the manager runs; before the backend gives it the jobs, and when it keeps them, they go
+//! to the backend as before. A database or backend failure is the 500 an exception is in Python.
+
+use std::sync::Arc;
+
+use ax_db::rusqlite::{Connection, OpenFlags};
+use ax_jobs::job_routes::{self, JobRoutesHost, NewJob, Reply};
+use ax_jobs::job_rows;
+use bytes::Bytes;
+use http_body_util::{BodyExt, Full};
+use hyper::header::CONTENT_TYPE;
+use hyper::{HeaderMap, Method, Response, StatusCode};
+use serde_json::{json, Map, Value};
+use tokio::runtime::Handle;
+
+use crate::jobs::RustJobs;
+use crate::proxy::Body;
+
+/// A job control route, with the job's id when it names one.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum JobRoute {
+    Create,
+    Recovery,
+    Pipelines,
+    Retry(String),
+    Pause(String),
+    Resume(String),
+    Recover(String),
+    SkipCurrent(String),
+    Cancel(String),
+}
+
+impl JobRoute {
+    /// Whether the route changes something (the cross-site check applies to it).
+    pub fn mutating(&self) -> bool {
+        !matches!(self, JobRoute::Recovery | JobRoute::Pipelines)
+    }
+}
+
+/// The route this request is for. A job's id is one path segment, percent-decoded, as FastAPI's `{job_id}` takes it.
+pub fn route_for(method: &Method, path: &str) -> Option<JobRoute> {
+    match (method, path) {
+        (&Method::POST, "/api/jobs") => return Some(JobRoute::Create),
+        (&Method::GET, "/api/jobs/recovery") => return Some(JobRoute::Recovery),
+        (&Method::GET, "/api/jobs/pipelines") => return Some(JobRoute::Pipelines),
+        (&Method::POST, _) => {}
+        _ => return None,
+    }
+    let (id, action) = path.strip_prefix("/api/jobs/")?.split_once('/')?;
+    if id.is_empty() {
+        return None;
+    }
+    let id = percent_encoding::percent_decode_str(id).decode_utf8().ok()?.into_owned();
+    Some(match action {
+        "retry" => JobRoute::Retry(id),
+        "pause" => JobRoute::Pause(id),
+        "resume" => JobRoute::Resume(id),
+        "recover" => JobRoute::Recover(id),
+        "skip-current" => JobRoute::SkipCurrent(id),
+        "cancel" => JobRoute::Cancel(id),
+        _ => return None,
+    })
+}
+
+/// The route's answer, done off the runtime's threads (the host waits on the database and on the manager).
+pub async fn answer(jobs: Arc<RustJobs>, route: JobRoute, body: Bytes, request: &HeaderMap) -> Response<Body> {
+    let rt = Handle::current();
+    let reply = tokio::task::spawn_blocking(move || {
+        let mut host = match Host::open(&jobs, rt) {
+            Ok(h) => h,
+            Err(e) => {
+                tracing::error!("job routes: {e}");
+                return Reply { status: 500, body: json!("Internal Server Error") };
+            }
+        };
+        let reply = run(&mut host, &route, &body);
+        match host.failed {
+            Some(e) => {
+                tracing::error!("job route {route:?}: {e}");
+                Reply { status: 500, body: json!("Internal Server Error") }
+            }
+            None => reply,
+        }
+    })
+    .await
+    .unwrap_or_else(|_| Reply { status: 500, body: json!("Internal Server Error") });
+    respond(reply, request)
+}
+
+fn run(host: &mut Host, route: &JobRoute, body: &[u8]) -> Reply {
+    match route {
+        // `await request.json()`: a body that is not JSON raises, which is a 500
+        JobRoute::Create => job_routes::create_job(host, &serde_json::from_slice(body).unwrap_or(Value::Null)),
+        JobRoute::Recovery => job_routes::recovery(host),
+        JobRoute::Pipelines => job_routes::pipelines(host),
+        JobRoute::Retry(id) => job_routes::retry(host, id),
+        JobRoute::Pause(id) => job_routes::pause(host, id),
+        JobRoute::Resume(id) => job_routes::resume(host, id),
+        JobRoute::Recover(id) => job_routes::recover(host, id),
+        JobRoute::SkipCurrent(id) => job_routes::skip_current(host, id),
+        JobRoute::Cancel(id) => job_routes::cancel(host, id),
+    }
+}
+
+/// A reply as FastAPI sends it: a JSON body (a 200 with the app's ETag and compression), or the plain-text 500.
+pub fn respond(reply: Reply, request: &HeaderMap) -> Response<Body> {
+    let status = StatusCode::from_u16(reply.status).unwrap_or(StatusCode::INTERNAL_SERVER_ERROR);
+    if status == StatusCode::OK {
+        return crate::optimize::json_response(request, serde_json::to_vec(&reply.body).unwrap_or_default());
+    }
+    let (kind, bytes) = match reply.body {
+        Value::String(s) => ("text/plain; charset=utf-8", s.into_bytes()),
+        other => ("application/json", serde_json::to_vec(&other).unwrap_or_default()),
+    };
+    Response::builder().status(status).header(CONTENT_TYPE, kind).body(Full::new(Bytes::from(bytes)).map_err(|n| match n {}).boxed()).unwrap()
+}
+
+/// What the routes need, for one request.
+struct Host {
+    c: Connection,
+    jobs: Arc<RustJobs>,
+    rt: Handle,
+    /// What went wrong, when something did: the answer is then a 500, and nothing more is written.
+    failed: Option<String>,
+    /// The Media Manager runner's job, as last read.
+    runner_job: String,
+}
+
+impl Host {
+    fn open(jobs: &Arc<RustJobs>, rt: Handle) -> Result<Host, String> {
+        let flags = OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_NO_MUTEX | OpenFlags::SQLITE_OPEN_URI;
+        let c = Connection::open_with_flags(&jobs.db_path, flags).map_err(|e| format!("{}: {e}", jobs.db_path.display()))?;
+        c.busy_timeout(ax_db::BUSY_TIMEOUT).map_err(|e| e.to_string())?;
+        Ok(Host { c, jobs: jobs.clone(), rt, failed: None, runner_job: String::new() })
+    }
+
+    fn ok(&self) -> bool {
+        self.failed.is_none()
+    }
+
+    fn fail(&mut self, e: impl std::fmt::Display) {
+        if self.failed.is_none() {
+            self.failed = Some(e.to_string());
+        }
+    }
+
+    fn checked<T: Default, E: std::fmt::Display>(&mut self, r: Result<T, E>) -> T {
+        r.unwrap_or_else(|e| {
+            self.fail(e);
+            T::default()
+        })
+    }
+
+    fn backend(&self, method: Method, path: &str, body: Option<&Value>) -> Result<Value, String> {
+        self.rt.block_on(self.jobs.proxy.internal_call(method, path, body, true))
+    }
+}
+
+impl JobRoutesHost for Host {
+    fn get_job(&mut self, job_id: &str) -> Option<Map<String, Value>> {
+        let r = job_rows::get_job(&self.c, job_id);
+        self.checked(r)
+    }
+
+    fn is_active(&mut self, job_type: &str) -> bool {
+        let r = job_rows::is_active(&self.c, job_type);
+        self.checked(r)
+    }
+
+    fn validate_local_upload_folder(&mut self, folder: &str) -> Result<(), String> {
+        match self.backend(Method::POST, "/internal/engine/upload-folder", Some(&json!({"folder": folder}))) {
+            Ok(v) if v.get("ok") == Some(&Value::Bool(true)) => Ok(()),
+            Ok(v) => Err(v.get("reason").and_then(Value::as_str).unwrap_or("This folder cannot be uploaded from.").to_string()),
+            Err(e) => {
+                self.fail(e);
+                Ok(())
+            }
+        }
+    }
+
+    fn create_job(&mut self, job: &NewJob) -> String {
+        if !self.ok() {
+            return String::new();
+        }
+        let created = job_rows::create_job(&self.c, job);
+        self.checked(created)
+    }
+
+    fn submit(&mut self, job_id: &str) {
+        if self.ok() {
+            let r = self.jobs.manager.submit(job_id);
+            self.checked(r);
+        }
+    }
+
+    fn clear_maintenance_suppression(&mut self, job_type: &str, reason: &str) {
+        if self.ok() {
+            let r = job_rows::clear_maintenance_suppression(&self.c, job_type, reason);
+            self.checked(r);
+        }
+    }
+
+    fn recover_job(&mut self, job_id: &str) -> Result<Value, String> {
+        self.rt.block_on(self.jobs.manager.recover_job(job_id))
+    }
+
+    fn update_job(&mut self, job_id: &str, fields: Map<String, Value>) {
+        if self.ok() {
+            let r = job_rows::update_job(&self.c, job_id, &fields);
+            self.checked(r);
+        }
+    }
+
+    fn record_recovery(&mut self, job_id: &str, event: &str, status: &str, operation: &str, payload: Value) {
+        if self.ok() {
+            let r = job_rows::record_recovery(&self.c, &self.jobs.launch_id, job_id, event, status, operation, payload);
+            self.checked(r);
+        }
+    }
+
+    fn pause_job(&mut self, job_id: &str) -> Result<Value, String> {
+        self.rt.block_on(self.jobs.manager.pause_job(job_id)).map(Value::String)
+    }
+
+    fn resume_job(&mut self, job_id: &str) -> Result<Value, String> {
+        self.rt.block_on(self.jobs.manager.resume_job(job_id)).map(Value::String)
+    }
+
+    fn skip_current(&mut self, job_id: &str) {
+        self.rt.block_on(self.jobs.manager.skip_current(job_id));
+    }
+
+    fn cancel(&mut self, job_id: &str) -> Result<Value, String> {
+        self.rt.block_on(self.jobs.manager.cancel(job_id)).map(Value::String)
+    }
+
+    /// `RUNNER.job_id` and `RUNNER.running`, read now: the stop that follows is for the job the runner is on at this moment.
+    fn media_manager(&mut self) -> (String, bool) {
+        match self.backend(Method::GET, "/internal/engine/runner", None) {
+            Ok(v) => {
+                self.runner_job = v.pointer("/snapshot/job_id").and_then(Value::as_str).unwrap_or("").to_string();
+                (self.runner_job.clone(), v.get("running").and_then(Value::as_bool).unwrap_or(false))
+            }
+            Err(e) => {
+                // the stop the job asked for is done; only the runner's own stop could not be looked at
+                tracing::warn!("job routes: the Media Manager runner could not be read: {e}");
+                (String::new(), false)
+            }
+        }
+    }
+
+    fn stop_media_manager(&mut self) {
+        let body = json!({"action": "stop", "job_id": self.runner_job});
+        if let Err(e) = self.backend(Method::POST, "/internal/engine/runner", Some(&body)) {
+            tracing::warn!("job routes: the Media Manager runner could not be stopped: {e}");
+        }
+    }
+
+    fn recovery_snapshot(&mut self) -> Value {
+        let r = job_rows::recovery_snapshot(&self.c, &self.jobs.launch_id);
+        self.checked(r)
+    }
+
+    fn pipeline_snapshot(&mut self) -> Value {
+        match self.backend(Method::GET, "/internal/engine/pipelines", None) {
+            Ok(v) => v.get("pipelines").cloned().unwrap_or(Value::Null),
+            Err(e) => {
+                self.fail(e);
+                Value::Null
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_job_controls_are_known_by_their_paths() {
+        let r = |m: Method, p: &str| route_for(&m, p);
+        assert_eq!(r(Method::POST, "/api/jobs"), Some(JobRoute::Create));
+        assert_eq!(r(Method::GET, "/api/jobs/recovery"), Some(JobRoute::Recovery));
+        assert_eq!(r(Method::GET, "/api/jobs/pipelines"), Some(JobRoute::Pipelines));
+        assert_eq!(r(Method::POST, "/api/jobs/ab12/retry"), Some(JobRoute::Retry("ab12".into())));
+        assert_eq!(r(Method::POST, "/api/jobs/ab12/pause"), Some(JobRoute::Pause("ab12".into())));
+        assert_eq!(r(Method::POST, "/api/jobs/ab12/resume"), Some(JobRoute::Resume("ab12".into())));
+        assert_eq!(r(Method::POST, "/api/jobs/ab12/recover"), Some(JobRoute::Recover("ab12".into())));
+        assert_eq!(r(Method::POST, "/api/jobs/ab12/skip-current"), Some(JobRoute::SkipCurrent("ab12".into())));
+        assert_eq!(r(Method::POST, "/api/jobs/a%20b/cancel"), Some(JobRoute::Cancel("a b".into())), "the id is decoded");
+        // the rest stays the backend's
+        for (m, p) in [
+            (Method::GET, "/api/jobs"),
+            (Method::GET, "/api/jobs/ab12"),
+            (Method::GET, "/api/jobs/ab12/cancel"),
+            (Method::HEAD, "/api/jobs/recovery"),
+            (Method::POST, "/api/jobs/recovery"),
+            (Method::POST, "/api/jobs//cancel"),
+            (Method::POST, "/api/jobs/ab12/cancel/now"),
+            (Method::POST, "/api/jobs/ab12/delete"),
+            (Method::POST, "/api/jobs/%FF/cancel"),
+            (Method::POST, "/api/jobsx"),
+        ] {
+            assert_eq!(r(m.clone(), p), None, "{m} {p}");
+        }
+        assert!(JobRoute::Cancel("x".into()).mutating() && JobRoute::Create.mutating());
+        assert!(!JobRoute::Recovery.mutating() && !JobRoute::Pipelines.mutating());
+    }
+
+    #[test]
+    fn a_reply_is_sent_as_fastapi_sends_it() {
+        let h = HeaderMap::new();
+        let r = respond(Reply { status: 409, body: json!({"detail": "no"}) }, &h);
+        assert_eq!((r.status(), r.headers()[CONTENT_TYPE].to_str().unwrap()), (StatusCode::CONFLICT, "application/json"));
+        let r = respond(Reply { status: 500, body: json!("Internal Server Error") }, &h);
+        assert_eq!((r.status(), r.headers()[CONTENT_TYPE].to_str().unwrap()), (StatusCode::INTERNAL_SERVER_ERROR, "text/plain; charset=utf-8"));
+        let r = respond(Reply { status: 200, body: json!({"ok": true}) }, &h);
+        assert!(r.status() == StatusCode::OK && r.headers().contains_key(hyper::header::ETAG));
+    }
+}

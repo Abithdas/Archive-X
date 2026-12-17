@@ -41,8 +41,14 @@ def library_catalogue_counts(db) -> dict[str, int]:
     }
 
 
-def diagnose(db, *, limit: int = 100, stale_job_hours: int = 24) -> dict[str, Any]:
-    """Return bounded, actionable health findings without contacting Telegram/providers."""
+def diagnose(db, *, limit: int = 100, stale_job_hours: int = 24, mode: str = "sfw") -> dict[str, Any]:
+    """Return bounded, actionable health findings without contacting Telegram/providers.
+
+    The counts cover the whole library (numbers only, as the library summary). The lists name items, so they hold only the given SFW / NSFW
+    mode's: preview rows of its channels (a channel the library does not know counts as NSFW, as in the mode's views) and its own jobs
+    (core/job_mode.py, as the jobs pages)."""
+    from .job_mode import split_by_mode
+    mode = "nsfw" if mode == "nsfw" else "sfw"
     limit = max(1, min(1000, int(limit or 100)))
     stale_hours = max(1, min(24 * 30, int(stale_job_hours or 24)))
     active_media = "COALESCE(m.status,'') <> 'SOURCE_DELETED'"
@@ -55,7 +61,10 @@ def diagnose(db, *, limit: int = 100, stale_job_hours: int = 24) -> dict[str, An
         ).fetchone()[0] or 0)
         preview_rows = conn.execute(
             "SELECT source_channel,video_message_id,path,frames_path,frame_count,status "
-            "FROM timeline_preview_cache WHERE status='READY' ORDER BY updated_at DESC LIMIT ?", (limit * 5,)
+            "FROM timeline_preview_cache WHERE status='READY' AND (source_channel IN "
+            "(SELECT telegram_id FROM channels WHERE COALESCE(content_rating,'nsfw')=?) "
+            "OR (?='nsfw' AND NOT EXISTS (SELECT 1 FROM channels oc WHERE oc.telegram_id=source_channel))) "
+            "ORDER BY updated_at DESC LIMIT ?", (mode, mode, limit * 5)
         ).fetchall()
         bad_snapshot_blobs = int(conn.execute(
             "SELECT COUNT(*) FROM thumbnail_cache WHERE source='playback-snapshot' AND (data IS NULL OR length(data)=0)"
@@ -65,12 +74,14 @@ def diagnose(db, *, limit: int = 100, stale_job_hours: int = 24) -> dict[str, An
             artwork_missing[table] = int(conn.execute(
                 f"SELECT COUNT(*) FROM {table} WHERE COALESCE(url,'')<>'' AND (data IS NULL OR length(data)=0)"
             ).fetchone()[0] or 0)
-        stale_jobs = conn.execute(
-            "SELECT id,job_type,status,updated_at,current_item,error FROM jobs "
+        stale_rows = [dict(row) for row in conn.execute(
+            "SELECT id,job_type,status,updated_at,current_item,error,source_channel,destination_channel,detail FROM jobs "
             "WHERE status IN ('RUNNING','PAUSING','PAUSED','CANCEL_REQUESTED','INTERRUPTED','RECOVERING') "
-            "AND julianday(updated_at) < julianday('now', ?) ORDER BY updated_at LIMIT ?",
-            (f"-{stale_hours} hours", limit),
-        ).fetchall()
+            "AND julianday(updated_at) < julianday('now', ?) ORDER BY updated_at",
+            (f"-{stale_hours} hours",),
+        ).fetchall()]
+    shown = ("id", "job_type", "status", "updated_at", "current_item", "error")
+    stale_jobs = [{k: j[k] for k in shown} for j in split_by_mode(db, stale_rows, mode)[0][:limit]]
 
     def _file_ready(value: str) -> bool:
         try:
@@ -142,7 +153,7 @@ def diagnose(db, *, limit: int = 100, stale_job_hours: int = 24) -> dict[str, An
         "findings": findings,
         "details": {
             "missing_preview_files": missing_preview_files,
-            "stale_jobs": [dict(row) for row in stale_jobs],
+            "stale_jobs": stale_jobs,
         },
         "repair_policy": "Only local artwork cache recovery is automatic; no Telegram message/channel is modified.",
     }

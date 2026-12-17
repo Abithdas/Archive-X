@@ -49,7 +49,18 @@ fn dump_string(out: &mut String, s: &str, ascii: bool) {
 
 /// `json.dumps(value, ensure_ascii=ascii)`: `", "` between items, `": "` after keys.
 pub fn dumps(value: &serde_json::Value, ascii: bool) -> String {
+    dumps_with(value, ascii, (", ", ": "))
+}
+
+/// `json.dumps(value, ensure_ascii=ascii, separators=(",", ":"))`.
+pub fn dumps_compact(value: &serde_json::Value, ascii: bool) -> String {
+    dumps_with(value, ascii, (",", ":"))
+}
+
+/// `json.dumps(value, ensure_ascii=ascii, separators=separators)`.
+pub fn dumps_with(value: &serde_json::Value, ascii: bool, separators: (&str, &str)) -> String {
     use serde_json::Value;
+    let (item, key_sep) = separators;
     match value {
         Value::Null => "null".into(),
         Value::Bool(b) => b.to_string(),
@@ -60,17 +71,17 @@ pub fn dumps(value: &serde_json::Value, ascii: bool) -> String {
             dump_string(&mut out, s, ascii);
             out
         }
-        Value::Array(a) => format!("[{}]", a.iter().map(|v| dumps(v, ascii)).collect::<Vec<_>>().join(", ")),
+        Value::Array(a) => format!("[{}]", a.iter().map(|v| dumps_with(v, ascii, separators)).collect::<Vec<_>>().join(item)),
         Value::Object(o) => format!(
             "{{{}}}",
             o.iter()
                 .map(|(k, v)| {
                     let mut key = String::new();
                     dump_string(&mut key, k, ascii);
-                    format!("{key}: {}", dumps(v, ascii))
+                    format!("{key}{key_sep}{}", dumps_with(v, ascii, separators))
                 })
                 .collect::<Vec<_>>()
-                .join(", ")
+                .join(item)
         ),
     }
 }
@@ -83,6 +94,7 @@ mod tests {
         assert_eq!(super::dumps(&json!("é😀\u{8}\u{c}\n"), true), "\"\\u00e9\\ud83d\\ude00\\b\\f\\n\"");
         assert_eq!(super::dumps(&json!("é😀"), false), "\"é😀\"");
         assert_eq!(super::dumps(&json!({"a": [1, 2.5, null, true], "b": {}}), false), "{\"a\": [1, 2.5, null, true], \"b\": {}}");
+        assert_eq!(super::dumps_compact(&json!({"a": [1, "é"], "b": {"c": null}}), false), "{\"a\":[1,\"é\"],\"b\":{\"c\":null}}");
     }
 
     #[test]

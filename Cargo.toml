@@ -10,6 +10,7 @@ members = [
     "crates/ax-db",
     "crates/ax-core",
     "crates/ax-jobs",
+    "crates/ax-diag",
     "crates/ax-backup",
     "crates/ax-config",
     "crates/ax-ai",

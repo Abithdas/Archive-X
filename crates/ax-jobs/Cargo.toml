@@ -7,8 +7,12 @@ description = "The job system ported from Python, on top of ax-db, ax-core's res
 
 [dependencies]
 ax-db = { path = "../ax-db" }
+ax-config = { path = "../ax-config" }
 ax-core = { path = "../ax-core" }
+sha2 = "0.10"
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+tokio = { version = "1", features = ["sync", "time", "rt", "macros"] }
 
 [dev-dependencies]
 tempfile = "3"
+tokio = { version = "1", features = ["sync", "time", "rt", "macros", "test-util", "rt-multi-thread"] }

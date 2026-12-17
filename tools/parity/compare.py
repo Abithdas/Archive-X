@@ -35,6 +35,7 @@ class Client:
             self.cookie = "; ".join(v.split(";")[0] for k, v in headers if k.lower() == "set-cookie")
             if not self.cookie:
                 sys.exit(f"the launch hand-off at {base} gave no session cookie (status {status})")
+            print(f"session hand-off at {base}: {status}, served by {dict((k.lower(), v) for k, v in headers).get('x-served-by', 'python')}")
         elif user:
             body = json.dumps({"username": user, "password": password})
             status, headers, _ = self.request("POST", "/login", body, {"Content-Type": "application/json", "Origin": base})
@@ -151,13 +152,23 @@ def expand(path, seeds):
     return out
 
 
-def routes_with_params():
-    spec = json.loads((ROOT / "docs/api/openapi.json").read_text())
+def api_spec(client):
+    """Server A's own route list (/openapi.json), so a route added since docs/api/openapi.json was written is compared too; the file when
+    the server does not give one."""
+    status, _, data = client.request("GET", "/openapi.json")
+    if status == 200:
+        try:
+            return json.loads(data)
+        except ValueError:
+            pass
+    return json.loads((ROOT / "docs/api/openapi.json").read_text())
+
+
+def routes_with_params(spec):
     return [p for p, ops in spec["paths"].items() if "get" in ops and "{" in p]
 
 
-def routes_from_openapi():
-    spec = json.loads((ROOT / "docs/api/openapi.json").read_text())
+def routes_from_openapi(spec):
     return [p for p, ops in spec["paths"].items() if "get" in ops and "{" not in p]
 
 
@@ -179,10 +190,11 @@ def main():
     args = ap.parse_args()
     ignore = DEFAULT_IGNORE | {k for k in args.ignore.split(",") if k}
     skip = set(args.skip.split(","))
-    paths = [p for p in routes_from_openapi() if p not in skip]
+    a, b = Client(args.a, args.user, args.password), Client(args.b, args.user, args.password)
+    spec = api_spec(a)
+    paths = [p for p in routes_from_openapi(spec) if p not in skip]
     if args.routes:
         paths += [l.strip() for l in Path(args.routes).read_text().splitlines() if l.strip() and not l.startswith("#")]
-    a, b = Client(args.a, args.user, args.password), Client(args.b, args.user, args.password)
     if args.set_mode:
         for c in (a, b):
             status, _, data = c.request("POST", "/api/content-mode", json.dumps({"mode": args.set_mode}), {"Content-Type": "application/json", "Origin": c.base})
@@ -195,7 +207,7 @@ def main():
         discover(b)
         seeds = discover(a)
         print("discovered:", {k: (len(v) if k != "channels" else v) for k, v in seeds.items()})
-        for tpl in routes_with_params():
+        for tpl in routes_with_params(spec):
             paths += expand(tpl, seeds)
     if args.queries:
         qpath = Path(__file__).with_name("queries.txt")

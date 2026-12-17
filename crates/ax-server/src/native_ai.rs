@@ -17,7 +17,9 @@ use crate::proxy::Body;
 fn active_without_repair(c: &Connection) -> Option<Map<String, Value>> {
     use ax_db::rusqlite::OptionalExtension;
     // settings hold JSON text (`db.set_setting` writes json.dumps of the value)
-    let text: String = c.query_row("SELECT value FROM settings WHERE key='ai_active_investigation_id'", [], |r| r.get(0)).optional().ok()??;
+    // each content mode has its own active investigation (`ai_persistence.active_key`)
+    let key = ax_ai::settings::active_investigation_key(ax_ai::settings::content_mode(c));
+    let text: String = c.query_row("SELECT value FROM settings WHERE key=?", [key], |r| r.get(0)).optional().ok()??;
     let raw: Value = serde_json::from_str(&text).ok()?;
     let id = match &raw {
         Value::Number(n) => n.as_i64()?,

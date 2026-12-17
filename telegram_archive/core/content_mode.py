@@ -78,6 +78,8 @@ VISIBILITY_VIEWS: tuple[tuple[str, str], ...] = (
     ("video_tags", _of_visible_media("video_tags", "video_id")),
     ("watch_history", _of_visible_media("watch_history", "media_id")),
     ("scene_markers", _of_visible_media("scene_markers", "media_id")),
+    # which provider gave each field of a video (Metadata provenance): its provider record ids belong to the video's mode
+    ("provider_field_sources", _of_visible_media("provider_field_sources", "media_id")),
     ("performers", f"SELECT * FROM main.performers WHERE COALESCE(content_rating,'nsfw')={_MODE_SQL} OR {_unknown_shown('performers', 'performer', 'unknown performer')}"),
     ("studios", f"SELECT * FROM main.studios WHERE COALESCE(content_rating,'nsfw')={_MODE_SQL} OR {_unknown_shown('studios', 'studio', 'unknown studio')}"),
     ("tags", f"SELECT * FROM main.tags WHERE COALESCE(content_rating,'nsfw')={_MODE_SQL}"),
@@ -108,6 +110,23 @@ def normalise_mode(value) -> str:
 
 def get_mode(db) -> str:
     return normalise_mode(db.setting(SETTING_MODE, DEFAULT_MODE))
+
+
+def is_sfw(db) -> bool:
+    """Whether the SFW mode is open; when the mode cannot be read, it is taken as SFW, the side that shows less."""
+    try:
+        return get_mode(db) == "sfw"
+    except Exception:
+        return True
+
+
+def engine_status_for_mode(db, status):
+    """The playback engine's status as the open mode may show it: switching to SFW does not close an open video, so in SFW its title,
+    an adult one maybe, is blank."""
+    current = status.get("current_video") if isinstance(status, dict) else None
+    if isinstance(current, dict) and is_sfw(db):
+        status["current_video"] = {**current, "title": ""}
+    return status
 
 
 def hidden_channels(db) -> set[str]:

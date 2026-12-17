@@ -34,11 +34,13 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: "3.12", cache: pip }
-      - run: pip install -r requirements.txt websockets
+      - run: pip install -r requirements.txt websockets httpx  # httpx: FastAPI's test client (gen_job_routes_vectors.py)
       - run: python tools/tests/test_desktop_mode.py
       # The Rust side reads this database and copies this guard: they must not drift apart unnoticed.
       - run: python tools/parity/dump_schema.py --check
       - run: python tools/parity/dump_schema_sql.py --check
+      # The Rust upgrade of old databases runs the statements of Python's opening steps, read out of these functions
+      - run: python tools/parity/dump_upgrade_sql.py --check
       - run: python tools/parity/gen_origin_vectors.py --check
       # The Rust tag taxonomy is tested against what this Python module returns
       - run: python tools/parity/gen_taxonomy_vectors.py --check
@@ -47,11 +49,38 @@ jobs:
       - run: python tools/parity/gen_lease_op_vectors.py --check
       - run: python tools/parity/gen_job_read_vectors.py --check
       - run: python tools/parity/gen_settings_vectors.py --check
+      - run: python tools/parity/gen_play_vectors.py --check
+      - run: python tools/parity/gen_settings_rows_vectors.py --check
+      # The Rust sign-in (crates/ax-server/src/native_login.rs) checks passwords the way auth.verify_password does
+      - run: python tools/parity/gen_login_vectors.py --check
+      - run: python tools/parity/gen_content_guard_vectors.py --check
       - run: python tools/parity/gen_resource_policy_vectors.py --check
       - run: python tools/parity/gen_governor_vectors.py --check
+      - run: python tools/parity/gen_governor_runtime_vectors.py --check
       - run: python tools/parity/gen_orchestrator_vectors.py --check
+      - run: python tools/parity/gen_recovery_vectors.py --check
+      - run: python tools/parity/gen_controls_vectors.py --check
+      - run: python tools/parity/gen_lifecycle_vectors.py --check
+      - run: python tools/parity/gen_execution_vectors.py --check
+      - run: python tools/parity/gen_queueing_vectors.py --check
+      - run: python tools/parity/gen_watchdog_vectors.py --check
+      - run: python tools/parity/gen_watchdog_supervisor_vectors.py --check
+      - run: python tools/parity/gen_job_routes_vectors.py --check
+      - run: python tools/parity/gen_status_vectors.py --check
+      - run: python tools/parity/gen_observability_vectors.py --check
+      - run: python tools/parity/gen_issue_digest_vectors.py --check
+      - run: python tools/parity/gen_diagnostics_vectors.py --check
+      - run: python tools/parity/gen_log_bundle_vectors.py --check
+      - run: python tools/parity/gen_diag_routes_vectors.py --check
+      - run: python tools/parity/gen_areas_vectors.py --check
+      - run: python tools/parity/gen_report_vectors.py --check
+      - run: python tools/parity/gen_bundle_route_vectors.py --check
+      - run: python tools/parity/gen_metadata_area_vectors.py --check
+      - run: python tools/parity/gen_runtime_vectors.py --check
+      - run: python tools/parity/gen_engine_host_vectors.py --check
       - run: python tools/parity/gen_manager_policy_vectors.py --check
       - run: python tools/parity/gen_scene_parser_vectors.py --check
+      - run: python tools/parity/gen_screen_names_vectors.py --check
       # ax-config (data folder, start-up, queued moves and restores) replays what Python's config.py and main.py did in temporary folders
       - run: python tools/parity/gen_config_constants.py --check
       - run: python tools/parity/gen_layout_vectors.py --check
@@ -90,8 +119,8 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       # The desktop shell (archive-x-desktop) needs the Linux web-view libraries, so it is built and tested on Windows in desktop.yml.
       - run: cargo fmt --all --check
-      - run: cargo test -p ax-server -p ax-db -p ax-names -p ax-faces -p ax-core -p ax-jobs -p ax-backup -p ax-config -p ax-ai
-      - run: cargo clippy -p ax-server -p ax-db -p ax-names -p ax-faces -p ax-core -p ax-jobs -p ax-backup -p ax-config -p ax-ai -p archive-x-launcher-core --all-targets -- -D warnings
+      - run: cargo test -p ax-server -p ax-db -p ax-names -p ax-faces -p ax-core -p ax-jobs -p ax-diag -p ax-backup -p ax-config -p ax-ai
+      - run: cargo clippy -p ax-server -p ax-db -p ax-names -p ax-faces -p ax-core -p ax-jobs -p ax-diag -p ax-backup -p ax-config -p ax-ai -p archive-x-launcher-core --all-targets -- -D warnings
 
   parity:
     # The Rust front door must answer like the Python backend: the same seeded library behind both, SFW and NSFW, reads and writes.
@@ -107,6 +136,8 @@ jobs:
       - run: cargo build --release -p ax-server
       - run: python tools/parity/run_parity.py --self-check --writes
       - run: python tools/parity/run_parity.py --writes
+      # The Rust job manager, as the launcher starts it (on by default): a job run through it, and the exit's order (marker, no traceback)
+      - run: python tools/parity/run_rust_jobs.py
       # Backups made by the Rust crate must open in Python's inspect_backup and stage_restore
       - run: cargo test -p ax-backup --test interop backups_made
         env:
@@ -115,6 +146,10 @@ jobs:
       # Backups as the desktop app runs them: Python's backup code hands the work to `ax-server tool backup`
       - run: python tools/parity/check_backup_tool.py target/release/ax-server
       - run: python tools/parity/check_backup_tool.py target/release/ax-server --local-key
+      # Old databases (each opening step aged out of a fresh one) upgraded by Python and by `ax-server tool db-upgrade` must come out the same
+      - run: python tools/parity/check_db_upgrade.py target/release/ax-server
+      # The repairs of older data (Database.run_legacy_repairs) run by Python and by `ax-server tool db-legacy-repairs` must leave the same library
+      - run: python tools/parity/check_legacy_repairs.py target/release/ax-server
 
   front-door-windows:
     # The front door ships in the Windows installer: make sure it builds there.
@@ -125,12 +160,14 @@ jobs:
         with: { toolchain: stable }
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       - run: cargo build --release -p ax-server
-      - run: cargo test -p ax-server -p ax-db -p ax-names -p ax-faces -p ax-core -p ax-jobs -p ax-backup -p ax-config -p ax-ai
+      - run: cargo test -p ax-server -p ax-db -p ax-names -p ax-faces -p ax-core -p ax-jobs -p ax-diag -p ax-backup -p ax-config -p ax-ai
       # The per-user key Python writes on Windows is DPAPI-wrapped: the Rust backup tool must open it (no fallback to Python)
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements.txt pytest
       - run: python tools/parity/check_backup_tool.py target/release/ax-server.exe --local-key
+      - run: python tools/parity/check_db_upgrade.py target/release/ax-server.exe
+      - run: python tools/parity/check_legacy_repairs.py target/release/ax-server.exe
       # The Rust start-up must choose the same data folder and paths as Python on Windows
       - run: python -m pytest tools/tests/test_rust_layout_shadow.py -q -p no:cacheprovider
 

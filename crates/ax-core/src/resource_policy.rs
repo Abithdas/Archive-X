@@ -57,6 +57,18 @@ fn lower_category(category: &str) -> String {
     }
 }
 
+/// What one look of the interactive expiry found.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum InteractiveExpiry {
+    /// Interactive playback is already off: the watch ends.
+    Ended,
+    /// A heartbeat came within the last 8 s: look again later.
+    Fresh,
+    /// No heartbeat for 8 s: interactive playback was switched off. `playback_ended` when no stream is open either (the governor
+    /// is told playback ended).
+    Expired { playback_ended: bool },
+}
+
 pub struct ResourcePolicy {
     clock: Clock,
     pub background_capacity: i64,
@@ -68,6 +80,10 @@ pub struct ResourcePolicy {
     pub playback_streams: i64,
     pub interactive_playback: bool,
     last_playback_activity: f64,
+    /// The last time a playback stream was opened or delivered bytes (not a UI heartbeat).
+    last_stream_activity: f64,
+    /// The UI's own heartbeat clock (`_interactive_last_activity`), which the 8 s expiry reads.
+    interactive_last_activity: f64,
     pub background_active: i64,
     pub background_waiting: i64,
     metadata_active: i64,
@@ -107,6 +123,8 @@ impl ResourcePolicy {
             playback_streams: 0,
             interactive_playback: false,
             last_playback_activity: 0.0,
+            last_stream_activity: 0.0,
+            interactive_last_activity: 0.0,
             background_active: 0,
             background_waiting: 0,
             metadata_active: 0,
@@ -275,6 +293,7 @@ impl ResourcePolicy {
         let was = self.playback_active();
         self.playback_streams += 1;
         self.last_playback_activity = self.mono();
+        self.last_stream_activity = self.last_playback_activity;
         !was
     }
 
@@ -287,18 +306,21 @@ impl ResourcePolicy {
     pub fn interactive_playback_enter(&mut self) -> bool {
         let was = self.playback_active();
         self.interactive_playback = true;
-        self.last_playback_activity = self.mono();
+        self.interactive_last_activity = self.mono();
+        self.last_playback_activity = self.interactive_last_activity;
         !was
     }
 
     pub fn interactive_playback_heartbeat(&mut self) {
         if self.interactive_playback {
-            self.last_playback_activity = self.mono();
+            self.interactive_last_activity = self.mono();
+            self.last_playback_activity = self.interactive_last_activity;
         }
     }
 
     pub fn interactive_playback_exit(&mut self) -> bool {
         self.interactive_playback = false;
+        self.interactive_last_activity = 0.0;
         !self.playback_active()
     }
 
@@ -321,6 +343,43 @@ impl ResourcePolicy {
 
     pub fn note_playback_activity(&mut self) {
         self.last_playback_activity = self.mono();
+        self.last_stream_activity = self.last_playback_activity;
+    }
+
+    /// The UI's playback heartbeat is given up after this long without one (`_interactive_expiry_watch`).
+    pub const INTERACTIVE_EXPIRY_SECONDS: f64 = 8.0;
+
+    /// One look of `_interactive_expiry_watch`, which looks every [`Self::INTERACTIVE_EXPIRY_SECONDS`].
+    pub fn interactive_expiry_check(&mut self) -> InteractiveExpiry {
+        if !self.interactive_playback {
+            return InteractiveExpiry::Ended;
+        }
+        if self.mono() - self.interactive_last_activity <= Self::INTERACTIVE_EXPIRY_SECONDS {
+            return InteractiveExpiry::Fresh;
+        }
+        self.interactive_playback = false;
+        self.interactive_last_activity = 0.0;
+        InteractiveExpiry::Expired { playback_ended: self.playback_streams == 0 }
+    }
+
+    /// What [`Self::playback_stalled`] reads: the open streams and the last time one delivered anything. Published by the runtime so
+    /// the governor's probe can answer without the policy's lock, as Python's reads plain attributes.
+    pub fn stall_inputs(&self) -> (i64, f64) {
+        (self.playback_streams, self.last_stream_activity)
+    }
+
+    /// [`Self::playback_stalled`] from [`Self::stall_inputs`] and a monotonic time.
+    pub fn stalled_from(streams: i64, last_stream_activity: f64, mono: f64) -> bool {
+        streams > 0 && last_stream_activity != 0.0 && mono - last_stream_activity > Self::STREAM_STALL_SECONDS
+    }
+
+    /// A stream holds background work back for this long without delivering anything (`STREAM_STALL_SECONDS`).
+    pub const STREAM_STALL_SECONDS: f64 = 45.0;
+
+    /// `playback_stalled`: a playback stream is open but has delivered nothing for [`Self::STREAM_STALL_SECONDS`] (its data centre
+    /// cannot be reached), so it stops holding background work back. The next byte it delivers, or the next stream, counts again.
+    pub fn playback_stalled(&self) -> bool {
+        Self::stalled_from(self.playback_streams, self.last_stream_activity, self.mono())
     }
 
     // ---- background admission ------------------------------------------------------------------------------------------------------
@@ -331,12 +390,12 @@ impl ResourcePolicy {
         if !self.playback_active() || !self.playback_blocks_category(&category) {
             return self.background_paused;
         }
-        self.background_paused || (self.playback_streams > 0 && self.playback_blocks_category(&category))
+        self.background_paused || (self.playback_streams > 0 && self.playback_blocks_category(&category) && !self.playback_stalled())
     }
 
     /// Would `acquire_service` have to wait?
     pub fn service_must_wait(&self, block_playback: bool) -> bool {
-        self.background_paused || (block_playback && self.playback_active())
+        self.background_paused || (block_playback && self.playback_active() && !self.playback_stalled())
     }
 
     pub fn acquire_service(&mut self) {
@@ -381,7 +440,7 @@ impl ResourcePolicy {
         let is_metadata = category == "metadata";
         let class_active = if is_metadata { self.metadata_active } else { self.non_metadata_active };
         let blocked = self.background_paused
-            || (self.playback_blocks_category(&category) && self.playback_active())
+            || (self.playback_blocks_category(&category) && self.playback_active() && !self.playback_stalled())
             || self.background_active >= self.background_capacity
             || self.category_active.get(&category).copied().unwrap_or(0) >= self.configured_category_limit(&category)
             || class_active >= self.reserved_class_capacity();
@@ -412,6 +471,17 @@ impl ResourcePolicy {
     }
 
     // ---- policy and snapshot -------------------------------------------------------------------------------------------------------
+
+    /// `release_leaked_slots`: every background slot is given back (used only when nothing at all is using one); returns how many
+    /// the counts said were taken.
+    pub fn release_leaked_slots(&mut self) -> i64 {
+        let leaked = self.background_active;
+        self.background_active = 0;
+        self.metadata_active = 0;
+        self.non_metadata_active = 0;
+        self.category_active.clear();
+        leaked
+    }
 
     pub fn media_policy(&mut self) -> Value {
         let snapshot_workers = 1.max(4.min(if self.media_workers != 0 { self.media_workers } else { 1 }));
