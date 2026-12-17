@@ -712,11 +712,9 @@ def register_system_routes(
             raise HTTPException(400, "A JSON object")
         if not isinstance(body, dict) or not isinstance(body.get("folder"), str):
             raise HTTPException(400, "A folder")
-        from ..core.workspace_guard import validate_local_upload_folder
-        try:
-            validate_local_upload_folder(db, body["folder"])
-        except ValueError as exc:
-            return {"ok": False, "reason": str(exc)}
+        from ..core.workspace_guard import UPLOAD_FOLDER_OVERLAPS, local_upload_folder_overlaps
+        if local_upload_folder_overlaps(db, body["folder"]):
+            return {"ok": False, "reason": UPLOAD_FOLDER_OVERLAPS}
         return {"ok": True}
 
     @router.post("/internal/engine/log")

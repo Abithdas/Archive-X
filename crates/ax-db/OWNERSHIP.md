@@ -34,6 +34,8 @@ Three kinds of Python step still write `settings` on purpose. The opening of the
 
 These crates are ports of Python code. They were replayed against Python on a test database, and nothing in the app calls their write functions yet. The tables stay Python's until the phase that moves them. Only then may `ax-server` call these functions, and this list changes in the same commit.
 
+One exception is being switched on. With `ARCHIVE_X_RUST_JOBS=1` (off by default, Phase 3 wiring), the front door runs the job manager. The manager (`ax_jobs::manager`) and the job routes it answers (`ax_jobs::job_rows`) then write the job tables below through these libraries, in place of Python's `JobManager` and `routes_jobs.py`, which do not run. They do so only after the backend has handed over the jobs, and never beside Python's manager. The backend's engines still write their own job's progress, as they do without the switch. Both sides write through SQLite's lock, and the journal takes each entry's number inside its insert, so two connections never take the same one. `ax-server` itself still calls only `ax_jobs`, not these write functions. The tables move to Rust in this list when the switch is on by default.
+
 | Table | Database | Owner | Rust writers | Moves in |
 |---|---|---|---|---|
 | `jobs` | `archive.db` | Python | `crates/ax-db/src/jobs.rs`, `crates/ax-db/src/job_reads.rs`, `crates/ax-db/src/leases.rs` | Phase 3 (jobs) |

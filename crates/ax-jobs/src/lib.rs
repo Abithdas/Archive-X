@@ -8,6 +8,7 @@ pub mod execution;
 pub mod governor_runtime;
 pub mod job_mode;
 pub mod job_routes;
+pub mod job_rows;
 pub mod lifecycle;
 pub mod manager;
 pub mod manager_policy;

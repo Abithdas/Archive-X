@@ -1,8 +1,8 @@
 //! The job control routes of `web/routes_jobs.py` answered by the front door from the job manager it runs (Phase 3 step 4 batch 1,
 //! wired in W2d): `POST /api/jobs`, `GET /api/jobs/recovery` and `/api/jobs/pipelines`, and a job's retry, pause, resume, recover,
 //! skip-current and cancel. The handlers are `ax_jobs::job_routes`, recorded from Python; this is their host:
-//! - the job rows, the journal and the maintenance settings are read and written here, on a connection of the front door's own
-//!   beside the manager's (as Python's routes use the app's database beside the manager);
+//! - the job rows, the journal and the maintenance settings are read and written by `ax_jobs::job_rows`, on a connection of the front
+//!   door's own beside the manager's (as Python's routes use the app's database beside the manager);
 //! - the controls are the manager's (`ax_jobs::manager::JobManager`), which pushes them to the engines;
 //! - what only the backend knows is asked of it: the pipelines in its memory (`/internal/engine/pipelines`), whether a folder may be
 //!   uploaded from (`/internal/engine/upload-folder`), and the Media Manager runner (`/internal/engine/runner`).
@@ -14,6 +14,7 @@ use std::sync::Arc;
 
 use ax_db::rusqlite::{Connection, OpenFlags};
 use ax_jobs::job_routes::{self, JobRoutesHost, NewJob, Reply};
+use ax_jobs::job_rows;
 use bytes::Bytes;
 use http_body_util::{BodyExt, Full};
 use hyper::header::CONTENT_TYPE;
@@ -123,51 +124,6 @@ pub fn respond(reply: Reply, request: &HeaderMap) -> Response<Body> {
     Response::builder().status(status).header(CONTENT_TYPE, kind).body(Full::new(Bytes::from(bytes)).map_err(|n| match n {}).boxed()).unwrap()
 }
 
-/// Python's `int(value)` for a number a client sent: a whole number, a float cut toward zero, a bool, or a string of digits.
-fn py_int(v: &Value) -> Option<i64> {
-    match v {
-        Value::Bool(b) => Some(i64::from(*b)),
-        Value::Number(n) => n.as_i64().or_else(|| n.as_f64().filter(|f| f.is_finite()).map(|f| f.trunc() as i64)),
-        Value::String(s) => s.trim().parse().ok(),
-        _ => None,
-    }
-}
-
-/// `db.create_job`'s arguments as the route passes them on, or why Python would raise.
-fn new_job(job: &NewJob) -> Result<(ax_db::jobs::NewJob, Vec<String>), String> {
-    let priority = match &job.priority {
-        Value::Null => None,
-        v => Some(py_int(v).ok_or_else(|| format!("priority {v} is not a number"))?),
-    };
-    let max_retries = py_int(&job.max_retries).ok_or_else(|| format!("max_retries {} is not a number", job.max_retries))?;
-    let deadline_at = match &job.deadline_at {
-        Value::Null => None,
-        Value::String(s) => Some(s.clone()),
-        Value::Number(n) => Some(n.to_string()),
-        v => return Err(format!("deadline_at {v} cannot be stored")),
-    };
-    // `for x in dependencies or []` and `str(x)`; Python's `or` already turned an empty value into `[]`
-    let depends_on = match &job.depends_on {
-        Value::Null => Vec::new(),
-        Value::Array(a) => a.iter().map(ax_jobs::manager_policy::py_str).collect(),
-        Value::Object(m) => m.keys().cloned().collect(),
-        v => return Err(format!("depends_on {v} is not a list")),
-    };
-    Ok((
-        ax_db::jobs::NewJob {
-            source: job.source.clone(),
-            destination: job.destination.clone(),
-            detail: job.detail.clone(),
-            priority,
-            max_retries,
-            deadline_at,
-            resource_requirements: Some(job.resource_requirements.clone()),
-            ..Default::default()
-        },
-        depends_on,
-    ))
-}
-
 /// What the routes need, for one request.
 struct Host {
     c: Connection,
@@ -211,12 +167,12 @@ impl Host {
 
 impl JobRoutesHost for Host {
     fn get_job(&mut self, job_id: &str) -> Option<Map<String, Value>> {
-        let r = ax_db::job_reads::get_job(&self.c, job_id);
+        let r = job_rows::get_job(&self.c, job_id);
         self.checked(r)
     }
 
     fn is_active(&mut self, job_type: &str) -> bool {
-        let r = ax_jobs::queueing::is_active(&self.c, job_type);
+        let r = job_rows::is_active(&self.c, job_type);
         self.checked(r)
     }
 
@@ -235,21 +191,7 @@ impl JobRoutesHost for Host {
         if !self.ok() {
             return String::new();
         }
-        let (row, deps) = match new_job(job) {
-            Ok(x) => x,
-            Err(e) => {
-                self.fail(e);
-                return String::new();
-            }
-        };
-        let created = (|| -> Result<String, ax_db::jobs::JobError> {
-            let tx = self.c.unchecked_transaction()?;
-            let id = ax_db::jobs::create_job(&tx, &job.job_type, &row)?;
-            tx.commit()?;
-            // Python adds the dependencies after the job is committed, in a step of their own
-            ax_db::jobs::add_job_dependencies(&self.c, &id, &deps, "SUCCESS")?;
-            Ok(id)
-        })();
+        let created = job_rows::create_job(&self.c, job);
         self.checked(created)
     }
 
@@ -262,7 +204,7 @@ impl JobRoutesHost for Host {
 
     fn clear_maintenance_suppression(&mut self, job_type: &str, reason: &str) {
         if self.ok() {
-            let r = ax_jobs::recovery::clear_maintenance_suppression(&self.c, job_type, reason);
+            let r = job_rows::clear_maintenance_suppression(&self.c, job_type, reason);
             self.checked(r);
         }
     }
@@ -273,14 +215,14 @@ impl JobRoutesHost for Host {
 
     fn update_job(&mut self, job_id: &str, fields: Map<String, Value>) {
         if self.ok() {
-            let r = ax_db::jobs::update_job(&self.c, job_id, &fields);
+            let r = job_rows::update_job(&self.c, job_id, &fields);
             self.checked(r);
         }
     }
 
     fn record_recovery(&mut self, job_id: &str, event: &str, status: &str, operation: &str, payload: Value) {
         if self.ok() {
-            let r = ax_jobs::recovery::record_operation(&self.c, &self.jobs.launch_id, job_id, event, status, operation, payload);
+            let r = job_rows::record_recovery(&self.c, &self.jobs.launch_id, job_id, event, status, operation, payload);
             self.checked(r);
         }
     }
@@ -324,7 +266,7 @@ impl JobRoutesHost for Host {
     }
 
     fn recovery_snapshot(&mut self) -> Value {
-        let r = ax_jobs::recovery::recovery_snapshot(&self.c, &self.jobs.launch_id);
+        let r = job_rows::recovery_snapshot(&self.c, &self.jobs.launch_id);
         self.checked(r)
     }
 
@@ -372,30 +314,6 @@ mod tests {
         }
         assert!(JobRoute::Cancel("x".into()).mutating() && JobRoute::Create.mutating());
         assert!(!JobRoute::Recovery.mutating() && !JobRoute::Pipelines.mutating());
-    }
-
-    #[test]
-    fn a_new_jobs_numbers_are_read_as_python_reads_them() {
-        let job = |priority: Value, max_retries: Value, deadline_at: Value, depends_on: Value| NewJob {
-            job_type: "METADATA_SYNC".into(),
-            source: "s".into(),
-            destination: "d".into(),
-            detail: "{}".into(),
-            depends_on,
-            priority,
-            max_retries,
-            deadline_at,
-            resource_requirements: json!({}),
-        };
-        let (row, deps) = new_job(&job(json!(7.9), json!("4"), json!("2026-12-31"), json!(["a", 5]))).unwrap();
-        assert_eq!((row.priority, row.max_retries, row.deadline_at.as_deref()), (Some(7), 4, Some("2026-12-31")));
-        assert_eq!(deps, vec!["a".to_string(), "5".to_string()]);
-        let (row, deps) = new_job(&job(Value::Null, json!(true), Value::Null, json!({"x": 1}))).unwrap();
-        assert_eq!((row.priority, row.max_retries, row.deadline_at, deps), (None, 1, None, vec!["x".to_string()]));
-        assert!(new_job(&job(json!("high"), json!(3), Value::Null, json!([]))).is_err(), "int('high') raises");
-        assert!(new_job(&job(Value::Null, json!(null), Value::Null, json!([]))).is_err(), "int(None) raises");
-        assert!(new_job(&job(Value::Null, json!(3), json!([1]), json!([]))).is_err(), "a list cannot be stored");
-        assert!(new_job(&job(Value::Null, json!(3), Value::Null, json!(5))).is_err(), "a number is not iterable");
     }
 
     #[test]
