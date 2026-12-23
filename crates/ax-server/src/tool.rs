@@ -19,6 +19,9 @@ pub fn run_from_args(args: &[String]) -> Option<i32> {
         return None;
     }
     let name = args.get(1).map(String::as_str).unwrap_or("");
+    if name == "serve" {
+        return Some(serve(std::io::stdin().lock(), &mut std::io::stdout().lock()));
+    }
     let mut input = String::new();
     if let Err(e) = std::io::stdin().read_to_string(&mut input) {
         return Some(answer(failure(&format!("cannot read the request: {e}"), "internal")));
@@ -32,6 +35,35 @@ pub fn run_from_args(args: &[String]) -> Option<i32> {
         Err(_) => failure("the Rust tool stopped unexpectedly", "internal"),
     };
     Some(answer(out))
+}
+
+/// `ax-server tool serve`: many requests over one process, for the writes Python hands over often (a setting, a play position), so each
+/// costs a line on a pipe instead of a process start. Each line in is `{"tool": <name>, "request": {...}}`; each line out is that tool's
+/// answer, in order. It ends when stdin closes (Python stopped or let it go). A line that cannot be read gets an `internal` answer, so
+/// the caller writes it itself, and the next line is served as usual.
+pub fn serve(input: impl std::io::BufRead, out: &mut impl Write) -> i32 {
+    for line in input.lines() {
+        let Ok(line) = line else { break };
+        if line.trim().is_empty() {
+            continue;
+        }
+        let v = match serde_json::from_str::<Value>(&line) {
+            Ok(v) => {
+                let name = v.get("tool").and_then(Value::as_str).unwrap_or("").to_string();
+                let request = v.get("request").cloned().unwrap_or(Value::Null);
+                if name == "serve" {
+                    failure("serve cannot be nested", "internal")
+                } else {
+                    std::panic::catch_unwind(|| run(&name, &request)).unwrap_or_else(|_| failure("the Rust tool stopped unexpectedly", "internal"))
+                }
+            }
+            Err(e) => failure(&format!("the request is not JSON: {e}"), "internal"),
+        };
+        if writeln!(out, "{v}").and_then(|_| out.flush()).is_err() {
+            break;
+        }
+    }
+    0
 }
 
 fn answer(v: Value) -> i32 {
@@ -50,6 +82,11 @@ pub fn run(name: &str, request: &Value) -> Value {
     match name {
         "backup" => backup(request),
         "layout" => layout(request),
+        "sessions" => sessions(request),
+        "play" => play(request),
+        "settings" => settings_rows(request),
+        "db-upgrade" => db_open(request, "db-upgrade", ax_db::upgrade::upgrade),
+        "db-legacy-repairs" => db_open(request, "db-legacy-repairs", ax_db::upgrade::legacy_repairs),
         other => failure(&format!("unknown tool: {other}"), "internal"),
     }
 }
@@ -118,6 +155,99 @@ fn backup(r: &Value) -> Value {
         Ok(_) if vault_failed.get() => failure("the protected-storage key could not be used", "vault"),
         Ok(v) => json!({"ok": true, "result": v}),
         Err(e) => failure(&e.0, if vault_failed.get() { "vault" } else { "value" }),
+    }
+}
+
+/// `db-upgrade`: open an existing database the way Python's `Database()` does (`ax_db::upgrade::upgrade`).
+/// `db-legacy-repairs`: then run `Database.run_legacy_repairs` on it (`ax_db::upgrade::legacy_repairs`).
+///
+/// The request is `{"db": <path>, "key_dir", "encrypted_user_files", "secrets_path", "metadata_keys_path", "player_cache_dir",
+/// "thumbnail_dir"}` (the paths of `config`). Kinds: `vault` when the secrets file could not be used, `internal` otherwise; the database,
+/// the player cache and the thumbnails are then as they were, and the caller lets Python do it.
+fn db_open(r: &Value, name: &str, work: fn(&ax_db::rusqlite::Connection, &ax_db::upgrade::Context) -> Result<(), ax_db::upgrade::UpgradeError>) -> Value {
+    let db = path(r, "db");
+    if db.as_os_str().is_empty() {
+        return failure(&format!("{name} needs the database path"), "internal");
+    }
+    let vault = ax_core::vault::Vault {
+        secret: ax_core::vault::secret_from_env(),
+        key_dir: path(r, "key_dir"),
+        encrypted_user_files: r
+            .get("encrypted_user_files")
+            .and_then(Value::as_array)
+            .map(|a| a.iter().filter_map(Value::as_str).map(PathBuf::from).collect())
+            .unwrap_or_default(),
+    };
+    let ctx = ax_db::upgrade::Context {
+        stores: ax_db::settings::Stores { secrets: ax_config::secrets::SecretsStore::new(vault, path(r, "secrets_path")), provider_keys: path(r, "metadata_keys_path") },
+        player_cache_dir: path(r, "player_cache_dir"),
+        thumbnail_dir: path(r, "thumbnail_dir"),
+    };
+    let conn = match ax_db::rusqlite::Connection::open(&db) {
+        Ok(c) => c,
+        Err(e) => return failure(&format!("cannot open the database: {e}"), "internal"),
+    };
+    if let Err(e) = conn.busy_timeout(ax_db::BUSY_TIMEOUT) {
+        return failure(&e.to_string(), "internal");
+    }
+    match work(&conn, &ctx) {
+        Ok(()) => json!({"ok": true, "result": null}),
+        Err(ax_db::upgrade::UpgradeError::Settings(ax_db::settings::SettingsError::Vault(e))) => failure(&e.0, "vault"),
+        Err(e) => failure(&e.to_string(), "internal"),
+    }
+}
+
+/// `sessions`: one write to the login sessions table, for Python's `SessionStore` while the front door runs (the table then has one
+/// writer: Rust). The request is `{"db": <path>, "op": "insert" | "slide" | "delete" | "delete_all" | "prune", ...}` with the fields of
+/// `ax_db::sessions::Change`; only token hashes travel, never a token. The result is the number of rows changed.
+fn sessions(r: &Value) -> Value {
+    let change: ax_db::sessions::Change = match serde_json::from_value(r.clone()) {
+        Ok(c) => c,
+        Err(e) => return failure(&format!("not a sessions change: {e}"), "internal"),
+    };
+    let db = path(r, "db");
+    if db.as_os_str().is_empty() {
+        return failure("sessions needs the database path", "internal");
+    }
+    match change.apply_to(&db) {
+        Ok(n) => json!({"ok": true, "result": n}),
+        Err(e) => failure(&e.to_string(), "internal"),
+    }
+}
+
+/// `play`: one write to the watch-progress or favourites table, for Python's routes while the front door runs (Rust is the tables' one
+/// writer). The request is `{"db": <path>, "op": "progress" | "favorite", ...}` with the fields of `ax_db::play::Change`; the result is
+/// `ax_db::play::Outcome::to_json`.
+fn play(r: &Value) -> Value {
+    let change: ax_db::play::Change = match serde_json::from_value(r.clone()) {
+        Ok(c) => c,
+        Err(e) => return failure(&format!("not a play change: {e}"), "internal"),
+    };
+    let db = path(r, "db");
+    if db.as_os_str().is_empty() {
+        return failure("play needs the database path", "internal");
+    }
+    match change.apply_to(&db) {
+        Ok(out) => json!({"ok": true, "result": out.to_json()}),
+        Err(e) => failure(&e.to_string(), "internal"),
+    }
+}
+
+/// `settings`: one write to the `settings` table, for Python's `Database.set_setting` and its other runtime writes of the table while the
+/// front door runs (Rust is the table's one writer). The request is `{"db": <path>, "op": "put" | "remove", ...}` with the fields of
+/// `ax_db::settings_rows::Change`; the result is the number of rows changed.
+fn settings_rows(r: &Value) -> Value {
+    let change: ax_db::settings_rows::Change = match serde_json::from_value(r.clone()) {
+        Ok(c) => c,
+        Err(e) => return failure(&format!("not a settings change: {e}"), "internal"),
+    };
+    let db = path(r, "db");
+    if db.as_os_str().is_empty() {
+        return failure("settings needs the database path", "internal");
+    }
+    match change.apply_to(&db) {
+        Ok(n) => json!({"ok": true, "result": n}),
+        Err(e) => failure(&e.to_string(), "internal"),
     }
 }
 

@@ -3,12 +3,16 @@
 //! The Python backend stays the only writer. Rust opens the same SQLite file read-only, in WAL mode, with the same busy
 //! timeout, and runs every query on a blocking thread so the async server is never held up by the disk.
 
+pub mod content_guard;
 pub mod job_reads;
 pub mod jobs;
 pub mod leases;
+pub mod play;
 pub mod schema;
 pub mod sessions;
 pub mod settings;
+pub mod settings_rows;
+pub mod upgrade;
 
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};

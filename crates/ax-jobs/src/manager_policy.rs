@@ -58,7 +58,7 @@ fn py_type(v: &Value) -> &'static str {
     }
 }
 
-fn truthy(v: &Value) -> bool {
+pub(crate) fn truthy(v: &Value) -> bool {
     match v {
         Value::Null => false,
         Value::Bool(b) => *b,
@@ -112,7 +112,7 @@ fn py_repr(v: &Value) -> String {
 }
 
 /// Python's `str(value)`.
-fn py_str(v: &Value) -> String {
+pub fn py_str(v: &Value) -> String {
     match v {
         Value::String(s) => s.clone(),
         other => py_repr(other),
@@ -328,6 +328,15 @@ pub fn execution_lane_capacity(lane: &str, drain: bool, pressure: Option<&str>) 
 
 /// `json.dumps(value)` with Python's defaults: `", "` and `": "` separators, non-ASCII escaped.
 pub fn py_json_dumps(v: &Value) -> String {
+    py_json_dumps_as(v, ", ", ": ", false)
+}
+
+/// `json.dumps(value, sort_keys=True, separators=(",", ":"))`, non-ASCII escaped.
+pub fn py_json_dumps_sorted_compact(v: &Value) -> String {
+    py_json_dumps_as(v, ",", ":", true)
+}
+
+fn py_json_dumps_as(v: &Value, item_sep: &str, key_sep: &str, sort: bool) -> String {
     fn string(s: &str, out: &mut String) {
         out.push('"');
         for ch in s.chars() {
@@ -350,7 +359,7 @@ pub fn py_json_dumps(v: &Value) -> String {
         }
         out.push('"');
     }
-    fn go(v: &Value, out: &mut String) {
+    fn go(v: &Value, out: &mut String, item_sep: &str, key_sep: &str, sort: bool) {
         match v {
             Value::Null => out.push_str("null"),
             Value::Bool(b) => out.push_str(if *b { "true" } else { "false" }),
@@ -360,40 +369,61 @@ pub fn py_json_dumps(v: &Value) -> String {
                 out.push('[');
                 for (i, x) in a.iter().enumerate() {
                     if i > 0 {
-                        out.push_str(", ");
+                        out.push_str(item_sep);
                     }
-                    go(x, out);
+                    go(x, out, item_sep, key_sep, sort);
                 }
                 out.push(']');
             }
             Value::Object(o) => {
                 out.push('{');
-                for (i, (k, x)) in o.iter().enumerate() {
+                let mut entries: Vec<(&String, &Value)> = o.iter().collect();
+                if sort {
+                    entries.sort_by(|a, b| a.0.cmp(b.0)); // UTF-8 byte order is code point order, as Python sorts
+                }
+                for (i, (k, x)) in entries.into_iter().enumerate() {
                     if i > 0 {
-                        out.push_str(", ");
+                        out.push_str(item_sep);
                     }
                     string(k, out);
-                    out.push_str(": ");
-                    go(x, out);
+                    out.push_str(key_sep);
+                    go(x, out, item_sep, key_sep, sort);
                 }
                 out.push('}');
             }
         }
     }
     let mut out = String::new();
-    go(v, &mut out);
+    go(v, &mut out, item_sep, key_sep, sort);
     out
 }
 
-/// Python's `int(value)` for the values a stored limit can have.
-fn py_int(v: &Value) -> R<i64> {
+/// Python's `int(text)`: surrounding blanks, a sign, and digits with single underscores between them. Digits of other scripts and
+/// numbers beyond 64 bits, which Python also takes, are refused.
+fn py_int_text(s: &str) -> Option<i64> {
+    let t = s.trim();
+    let (negative, digits) = match t.strip_prefix('-') {
+        Some(rest) => (true, rest),
+        None => (false, t.strip_prefix('+').unwrap_or(t)),
+    };
+    let well_formed = !digits.starts_with('_') && !digits.ends_with('_') && !digits.contains("__") && digits.chars().all(|c| c.is_ascii_digit() || c == '_');
+    if !well_formed {
+        return None;
+    }
+    // an empty or sign-only text fails here
+    let n: i64 = digits.replace('_', "").parse().ok()?;
+    Some(if negative { -n } else { n })
+}
+
+/// Python's `int(value)` on a JSON value; the error is the text of its `ValueError` or `TypeError`.
+pub(crate) fn py_int(v: &Value) -> R<i64> {
     match v {
         Value::Bool(b) => Ok(i64::from(*b)),
         Value::Number(n) => n
             .as_i64()
             .or_else(|| n.as_f64().filter(|f| f.is_finite()).map(|f| f.trunc() as i64))
             .ok_or_else(|| PyError("cannot convert float NaN or infinity to integer".into())),
-        Value::String(s) => s.trim().replace('_', "").parse::<i64>().map_err(|_| PyError(format!("invalid literal for int() with base 10: {}", py_repr_str(s)))),
+        Value::String(s) => py_int_text(s).ok_or_else(|| PyError(format!("invalid literal for int() with base 10: {}", py_repr_str(s)))),
         other => Err(PyError(format!("int() argument must be a string, a bytes-like object or a real number, not '{}'", py_type(other)))),
     }
 }

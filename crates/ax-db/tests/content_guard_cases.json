@@ -1,0 +1,309 @@
+[
+ {
+  "path": "/stream/-1001/5",
+  "item": {
+   "table": "media",
+   "args": [
+    "-1001",
+    "5"
+   ]
+  }
+ },
+ {
+  "path": "/stream/7/5",
+  "item": {
+   "table": "media",
+   "args": [
+    "7",
+    "5"
+   ]
+  }
+ },
+ {
+  "path": "/stream-cached/7/5/x",
+  "item": {
+   "table": "media",
+   "args": [
+    "7",
+    "5"
+   ]
+  }
+ },
+ {
+  "path": "/stream-compat/7/5",
+  "item": {
+   "table": "media",
+   "args": [
+    "7",
+    "5"
+   ]
+  }
+ },
+ {
+  "path": "/hls/7/5.m3u8",
+  "item": {
+   "table": "media",
+   "args": [
+    "7",
+    "5"
+   ]
+  }
+ },
+ {
+  "path": "/hls/7/5/seg.ts",
+  "item": {
+   "table": "media",
+   "args": [
+    "7",
+    "5"
+   ]
+  }
+ },
+ {
+  "path": "/api/thumb/-007/5",
+  "item": {
+   "table": "media",
+   "args": [
+    "-007",
+    "5"
+   ]
+  }
+ },
+ {
+  "path": "/api/play/progress-x/7/5",
+  "item": {
+   "table": "media",
+   "args": [
+    "7",
+    "5"
+   ]
+  }
+ },
+ {
+  "path": "/api/play/a/7/5",
+  "item": {
+   "table": "media",
+   "args": [
+    "7",
+    "5"
+   ]
+  }
+ },
+ {
+  "path": "/api/play/A/7/5",
+  "item": null
+ },
+ {
+  "path": "/api/play/progress_x/7/5",
+  "item": null
+ },
+ {
+  "path": "/stream/7/5\n",
+  "item": {
+   "table": "media",
+   "args": [
+    "7",
+    "5"
+   ]
+  }
+ },
+ {
+  "path": "/stream/7/5\n\n",
+  "item": null
+ },
+ {
+  "path": "/stream/7/5x",
+  "item": null
+ },
+ {
+  "path": "/stream/7",
+  "item": null
+ },
+ {
+  "path": "/stream/-/5",
+  "item": null
+ },
+ {
+  "path": "/stream/7/-5",
+  "item": null
+ },
+ {
+  "path": "/stream//5",
+  "item": null
+ },
+ {
+  "path": "/Stream/7/5",
+  "item": null
+ },
+ {
+  "path": "/stream/7/5?x",
+  "item": null
+ },
+ {
+  "path": "/stream/9223372036854775807/9223372036854775807",
+  "item": {
+   "table": "media",
+   "args": [
+    "9223372036854775807",
+    "9223372036854775807"
+   ]
+  }
+ },
+ {
+  "path": "/stream/7/9223372036854775808",
+  "item": {
+   "table": "media",
+   "args": [
+    "7",
+    "9223372036854775808"
+   ]
+  }
+ },
+ {
+  "path": "/api/photos/7/5",
+  "item": {
+   "table": "photo_library_items",
+   "args": [
+    "7",
+    "5"
+   ]
+  }
+ },
+ {
+  "path": "/api/photos/7/5.jpg",
+  "item": null
+ },
+ {
+  "path": "/api/photos/-7/5/preview",
+  "item": {
+   "table": "photo_library_items",
+   "args": [
+    "-7",
+    "5"
+   ]
+  }
+ },
+ {
+  "path": "/api/photos/7/5/",
+  "item": {
+   "table": "photo_library_items",
+   "args": [
+    "7",
+    "5"
+   ]
+  }
+ },
+ {
+  "path": "/api/photos/7/-5",
+  "item": null
+ },
+ {
+  "path": "/api/channels/-1001",
+  "item": {
+   "table": "channels",
+   "args": [
+    "-1001"
+   ]
+  }
+ },
+ {
+  "path": "/api/channels/-1001/videos",
+  "item": {
+   "table": "channels",
+   "args": [
+    "-1001"
+   ]
+  }
+ },
+ {
+  "path": "/api/channels/-1001x",
+  "item": null
+ },
+ {
+  "path": "/api/channels/",
+  "item": null
+ },
+ {
+  "path": "/api/channels/1\n",
+  "item": {
+   "table": "channels",
+   "args": [
+    "1"
+   ]
+  }
+ },
+ {
+  "path": "/api/performers/12",
+  "item": {
+   "table": "performers",
+   "args": [
+    "12"
+   ]
+  }
+ },
+ {
+  "path": "/api/performers/12/videos",
+  "item": {
+   "table": "performers",
+   "args": [
+    "12"
+   ]
+  }
+ },
+ {
+  "path": "/api/performers/-12",
+  "item": null
+ },
+ {
+  "path": "/api/studios/3",
+  "item": {
+   "table": "studios",
+   "args": [
+    "3"
+   ]
+  }
+ },
+ {
+  "path": "/api/studios/3.json",
+  "item": null
+ },
+ {
+  "path": "/api/tags/3",
+  "item": null
+ },
+ {
+  "path": "/api/library",
+  "item": null
+ },
+ {
+  "path": "/",
+  "item": null
+ },
+ {
+  "path": "",
+  "item": null
+ },
+ {
+  "path": "stream/7/5",
+  "item": null
+ },
+ {
+  "path": "/stream/٣/5",
+  "item": {
+   "table": "media",
+   "args": [
+    "٣",
+    "5"
+   ]
+  }
+ },
+ {
+  "path": "/api/performers/१२",
+  "item": {
+   "table": "performers",
+   "args": [
+    "12"
+   ]
+  }
+ }
+]

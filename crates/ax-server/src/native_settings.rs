@@ -10,6 +10,7 @@
 //! - `GET /api/settings/metadata` (routes_settings.py `get_metadata_settings`)
 //! - `GET /api/settings/folder-preference` (routes_telegram.py `get_folder_preference`; an unknown key's 400 stays with Python)
 //! - `GET /api/settings/weblogin` (routes_settings.py `get_weblogin`)
+//! - `GET /api/settings/experience` (routes_experience.py `experience_settings`)
 
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -35,6 +36,62 @@ pub(crate) enum Page {
     Metadata,
     FolderPreference,
     WebLogin,
+    Experience,
+}
+
+/// routes_experience.py `_AX_THEME_PRESETS` and `_OPTIONAL_PAGES` (the menu's order).
+const THEME_PRESETS: [&str; 11] =
+    ["nord", "nero-gold", "black-essence", "pastel-lavender", "pastel-mint", "minimal-slate", "minimal-sand", "teal-coral", "neon-lime", "golden-noir", "custom"];
+const OPTIONAL_PAGES: [&str; 6] = ["/photos", "/performers", "/studios", "/operations", "/transfers", "/ai"];
+
+/// `value not in {'0', 'false', 'False'}`; `None` for a list or an object, which Python cannot look up in a set (its 500).
+fn switched_on(v: &Value) -> Option<bool> {
+    match v {
+        Value::String(s) => Some(!matches!(s.as_str(), "0" | "false" | "False")),
+        Value::Array(_) | Value::Object(_) => None,
+        _ => Some(true),
+    }
+}
+
+/// A stored value returned as it is: only what Python's `json` and serde_json write the same way.
+fn as_stored(v: Value) -> Option<Value> {
+    match &v {
+        Value::Null | Value::Bool(_) | Value::String(_) => Some(v),
+        Value::Number(n) if n.is_i64() || n.is_u64() => Some(v),
+        _ => None,
+    }
+}
+
+/// `str(value or fallback).strip().lower()`.
+fn folded(v: &Value, fallback: &str) -> String {
+    py_strip(&str_or(v, fallback)).to_lowercase()
+}
+
+/// `_safe_ui_scale`: `int(value)` from 70 to 130, else 100. `None` for what `int()` reads its own way (underscores, other digits) or
+/// raises on without a fallback (an infinite float).
+fn ui_scale(v: &Value) -> Option<i64> {
+    let scale = match v {
+        Value::Bool(b) => Some(*b as i64),
+        Value::Number(n) => match n.as_i64() {
+            Some(i) => Some(i),
+            None if n.is_u64() => None, // too large: 100
+            None => Some(n.as_f64()?.trunc().clamp(-1e18, 1e18) as i64),
+        },
+        Value::String(s) => {
+            let t = py_strip(s);
+            if !t.is_ascii() || t.contains('_') {
+                return None;
+            }
+            let digits = t.strip_prefix(['+', '-']).unwrap_or(t);
+            if digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit()) {
+                None // ValueError
+            } else {
+                Some(t.parse::<i64>().unwrap_or(i64::MAX)) // a longer number is out of range either way
+            }
+        }
+        _ => None, // TypeError
+    };
+    Some(scale.filter(|s| (70..=130).contains(s)).unwrap_or(100))
 }
 
 impl Page {
@@ -44,6 +101,7 @@ impl Page {
             "settings_metadata" => Page::Metadata,
             "settings_folder_preference" => Page::FolderPreference,
             "settings_weblogin" => Page::WebLogin,
+            "settings_experience" => Page::Experience,
             _ => return None,
         })
     }
@@ -123,12 +181,93 @@ pub(crate) fn answer(page: Page, query: Option<&str>, mut setting: impl FnMut(&s
                 "login_required": str_or(&required, "1") != "0",
             })
         }
+        Page::Experience => {
+            let flag = |setting: &mut dyn FnMut(&str, Value) -> Option<Value>, key: &str, default: &str| switched_on(&setting(key, json!(default))?);
+            let theme_mode = setting("ax_theme_mode", json!("system"))?;
+            let preset = folded(&setting("ax_theme_preset", json!(""))?, "");
+            // the aliases name themes that are not presets any more, so they too become "nord"
+            let preset = if THEME_PRESETS.contains(&preset.as_str()) { preset } else { "nord".to_string() };
+            let density = folded(&setting("ax_grid_density", json!("default"))?, "default");
+            let pages = |v: Value| -> Value {
+                let have: Vec<String> = str_or(&v, "").split(',').map(|x| py_strip(x).to_string()).collect();
+                json!(OPTIONAL_PAGES.iter().filter(|p| have.iter().any(|h| h == *p)).collect::<Vec<_>>())
+            };
+            let mut s = |k: &str, d: Value| setting(k, d);
+            json!({
+                "autoplay": flag(&mut s, "ta_autoplay", "1")?,
+                "autonext": flag(&mut s, "ta_autonext", "1")?,
+                "autonext_mode": as_stored(s("ta_autonext_mode", json!("context"))?)?,
+                "theme_mode": if theme_mode == json!("auto-time") { json!("system") } else { as_stored(theme_mode)? },
+                "theme_preset": preset,
+                "grid_density": if ["compact", "default", "spacious"].contains(&density.as_str()) { density } else { "default".to_string() },
+                "ui_scale": ui_scale(&s("ax_ui_scale", json!("100"))?)?,
+                "live_seek_preview": flag(&mut s, "ta_live_seek_preview", "1")?,
+                "hover_trailers": flag(&mut s, "ta_hover_trailers", "1")?,
+                "pages_sfw": pages(s("ta_pages_sfw", json!(""))?),
+                "pages_nsfw": pages(s("ta_pages_nsfw", json!(""))?),
+                "resume_prompt": flag(&mut s, "ta_resume_prompt", "1")?,
+                "partial_cache_prompt": flag(&mut s, "ta_partial_cache_prompt", "0")?,
+            })
+        }
     })
+}
+
+fn one_of(v: String, allowed: &[&str]) -> Option<String> {
+    allowed.contains(&v.as_str()).then_some(v)
+}
+
+/// The rows `POST /api/settings/experience` (routes_experience.py `save_experience_settings`) stores, as (key, stored text), when the
+/// body is one Rust can save exactly as Python would: a JSON object whose every known key holds a valid value. `None` sends it to Python:
+/// a body that is not an object, a value Python reads its own way (`str()` of a number, `int()` of a text or a float) or rejects with a 400.
+/// Python writes the keys one by one in its set's order and stops at the first bad one, so a body with a bad value is left to it whole.
+pub(crate) fn experience_changes(body: &[u8]) -> Option<Vec<(String, String)>> {
+    let data: Value = serde_json::from_slice(body).ok()?;
+    let data = data.as_object()?;
+    let text = |v: &Value| -> Option<String> {
+        // Python's `str(v).strip().lower()` for text. Only ASCII letters are lowered: a value with another letter (some lower-case to
+        // ASCII ones in Python, like the Kelvin sign) then matches nothing here and goes to Python.
+        Some(py_strip(v.as_str()?).to_ascii_lowercase())
+    };
+    let mut rows = Vec::new();
+    for (k, v) in data {
+        let (key, value) = match k.as_str() {
+            "autoplay" | "autonext" | "live_seek_preview" | "resume_prompt" | "partial_cache_prompt" | "hover_trailers" => {
+                (format!("ta_{k}"), if py_truthy(v) { "1" } else { "0" }.to_string())
+            }
+            "pages_sfw" | "pages_nsfw" => {
+                let joined = match v {
+                    Value::Array(items) => items.iter().map(|x| x.as_str()).collect::<Option<Vec<_>>>()?.join(","),
+                    _ => String::new(),
+                };
+                let have: Vec<&str> = joined.split(',').map(py_strip).collect();
+                let kept: Vec<&str> = OPTIONAL_PAGES.iter().copied().filter(|p| have.contains(p)).collect();
+                (format!("ta_{k}"), kept.join(","))
+            }
+            "theme_mode" => {
+                let mode = text(v)?;
+                let mode = if mode == "auto-time" { "system".to_string() } else { mode };
+                ("ax_theme_mode".to_string(), one_of(mode, &["dark", "light", "system"])?)
+            }
+            "theme_preset" => {
+                // the aliases (routes_experience.py `_AX_THEME_ALIASES`) name themes that are not presets, so Python's 400 for them stays
+                ("ax_theme_preset".to_string(), one_of(text(v)?, &THEME_PRESETS)?)
+            }
+            "grid_density" => ("ax_grid_density".to_string(), one_of(text(v)?, &["compact", "default", "spacious"])?),
+            "ui_scale" => {
+                let scale = v.as_i64().filter(|s| (70..=130).contains(s))?;
+                ("ax_ui_scale".to_string(), scale.to_string())
+            }
+            "autonext_mode" => ("ta_autonext_mode".to_string(), one_of(v.as_str()?.to_string(), &["context", "collection", "performer", "studio", "recommended"])?),
+            _ => continue, // Python leaves other keys alone
+        };
+        rows.push((key, ax_core::pyjson::dumps(&Value::String(value), true)));
+    }
+    Some(rows)
 }
 
 impl Native {
     /// Where the sealed settings live, asked of the backend once.
-    async fn settings_stores(&self) -> Option<Arc<ax_db::settings::Stores>> {
+    pub(crate) async fn settings_stores(&self) -> Option<Arc<ax_db::settings::Stores>> {
         if let Some(s) = self.settings_stores.lock().unwrap().clone() {
             return Some(s);
         }
@@ -145,6 +284,19 @@ impl Native {
         });
         *self.settings_stores.lock().unwrap() = Some(stores.clone());
         Some(stores)
+    }
+
+    /// `POST /api/settings/experience`: the rows are stored through the table's writer, then the page is answered as the GET does.
+    pub(crate) async fn settings_experience_save(&self, body: &[u8], request: &HeaderMap) -> Option<Response<Body>> {
+        let rows = experience_changes(body)?;
+        for (key, text) in rows {
+            if let Err(e) = self.writer.settings_row(ax_db::settings_rows::Change::Put { key, text }).await {
+                tracing::error!("experience settings: {e}");
+                return Some(json_error(StatusCode::SERVICE_UNAVAILABLE, "The settings could not be saved"));
+            }
+        }
+        // `None` here (a stored value the page leaves to Python) sends the save to Python, which writes the same rows again and answers
+        self.settings_page(Page::Experience, None, request).await
     }
 
     /// `None`: Python answers this request.
@@ -183,6 +335,55 @@ mod tests {
     fn run(page: Page, query: Option<&str>, stored: &[(&str, Value)]) -> Option<Value> {
         let map: HashMap<&str, Value> = stored.iter().cloned().collect();
         answer(page, query, |k, default| Some(map.get(k).cloned().unwrap_or(default)))
+    }
+
+    #[test]
+    fn experience_like_python() {
+        let defaults = json!({
+            "autoplay": true, "autonext": true, "autonext_mode": "context", "theme_mode": "system", "theme_preset": "nord",
+            "grid_density": "default", "ui_scale": 100, "live_seek_preview": true, "hover_trailers": true, "pages_sfw": [], "pages_nsfw": [],
+            "resume_prompt": true, "partial_cache_prompt": false,
+        });
+        assert_eq!(run(Page::Experience, None, &[]), Some(defaults));
+        let v = run(
+            Page::Experience,
+            None,
+            &[
+                ("ta_autoplay", json!("False")),
+                ("ta_autonext", json!(0)),
+                ("ta_partial_cache_prompt", json!("yes")),
+                ("ta_autonext_mode", json!(7)),
+                ("ax_theme_mode", json!("auto-time")),
+                ("ax_theme_preset", json!(" Golden-NOIR ")),
+                ("ax_grid_density", json!("SPACIOUS")),
+                ("ax_ui_scale", json!(" +120 ")),
+                ("ta_pages_sfw", json!("/ai, /photos,/nope,/ai")),
+            ],
+        )
+        .unwrap();
+        // 0 (a number) is not "0", so it is on
+        assert_eq!((v["autoplay"].clone(), v["autonext"].clone(), v["partial_cache_prompt"].clone()), (json!(false), json!(true), json!(true)));
+        assert_eq!(v["autonext_mode"], json!(7));
+        assert_eq!(v["theme_mode"], json!("system"));
+        assert_eq!(v["theme_preset"], json!("golden-noir"));
+        assert_eq!(v["grid_density"], json!("spacious"));
+        assert_eq!(v["ui_scale"], json!(120));
+        assert_eq!(v["pages_sfw"], json!(["/photos", "/ai"]), "known pages once, in the menu's order");
+        let one = |k: &str, val: Value, field: &str| run(Page::Experience, None, &[(k, val)]).map(|v| v[field].clone());
+        assert_eq!(one("ax_theme_preset", json!("nobuf-dark"), "theme_preset"), Some(json!("nord")), "an alias of a theme that is gone");
+        assert_eq!(one("ax_theme_mode", json!("dark"), "theme_mode"), Some(json!("dark")));
+        assert_eq!(one("ax_ui_scale", json!(129.9), "ui_scale"), Some(json!(129)));
+        assert_eq!(one("ax_ui_scale", json!(131), "ui_scale"), Some(json!(100)));
+        assert_eq!(one("ax_ui_scale", json!("abc"), "ui_scale"), Some(json!(100)));
+        assert_eq!(one("ax_ui_scale", json!(true), "ui_scale"), Some(json!(100)));
+        assert_eq!(one("ax_ui_scale", json!(null), "ui_scale"), Some(json!(100)));
+        assert_eq!(one("ax_ui_scale", json!("99999999999999999999999"), "ui_scale"), Some(json!(100)));
+        // what Python reads its own way, or fails on, goes to Python
+        assert_eq!(one("ax_ui_scale", json!("1_00"), "ui_scale"), None);
+        assert_eq!(one("ax_ui_scale", json!("１００"), "ui_scale"), None);
+        assert_eq!(one("ta_autoplay", json!(["0"]), "autoplay"), None);
+        assert_eq!(one("ta_autonext_mode", json!(1.5), "autonext_mode"), None);
+        assert_eq!(one("ax_theme_mode", json!({"a": 1}), "theme_mode"), None);
     }
 
     #[test]
@@ -247,5 +448,31 @@ mod tests {
             assert_eq!(answer(page, None, |_, _| None), None);
         }
         assert_eq!(answer(Page::FolderPreference, Some("key=transfer_source"), |_, _| None), None);
+    }
+
+    #[test]
+    fn experience_saves_only_what_python_would_save_the_same_way() {
+        let rows = |b: &str| experience_changes(b.as_bytes());
+        assert_eq!(rows("{}"), Some(vec![]));
+        assert_eq!(rows(r#"{"other": 1}"#), Some(vec![]));
+        assert_eq!(rows(r#"{"theme_mode": "auto-time"}"#), Some(vec![("ax_theme_mode".into(), "\"system\"".into())]));
+        assert_eq!(rows(r#"{"ui_scale": 70}"#), Some(vec![("ax_ui_scale".into(), "\"70\"".into())]));
+        assert_eq!(rows(r#"{"ui_scale": 130}"#), Some(vec![("ax_ui_scale".into(), "\"130\"".into())]));
+        assert_eq!(rows(r#"{"autoplay": "0"}"#), Some(vec![("ta_autoplay".into(), "\"1\"".into())]), "bool('0') is True");
+        assert_eq!(rows(r#"{"pages_sfw": []}"#), Some(vec![("ta_pages_sfw".into(), "\"\"".into())]));
+        assert_eq!(rows(r#"{"pages_sfw": ["/aix", "/photos/x", "x/ai"]}"#), Some(vec![("ta_pages_sfw".into(), "\"\"".into())]), "whole names only");
+        for bad in [
+            r#"{"ui_scale": 69}"#,
+            r#"{"ui_scale": 131}"#,
+            r#"{"ui_scale": true}"#,
+            r#"{"theme_preset": "solarized-light"}"#,
+            r#"{"theme_preset": "blac\u212a-essence"}"#, // the Kelvin sign lower-cases to k in Python
+            r#"{"grid_density": null}"#,
+            r#"{"autonext_mode": " studio"}"#,
+            "[]",
+            "",
+        ] {
+            assert_eq!(rows(bad), None, "{bad}");
+        }
     }
 }

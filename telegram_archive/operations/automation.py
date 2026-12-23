@@ -835,7 +835,6 @@ async def clear_all_state(db) -> dict[str, int]:
         # Remove automation-only legacy job-state settings and the canonical
         # durable checkpoints for these jobs.
         for jid in job_ids:
-            db.conn.execute("DELETE FROM settings WHERE key=?", (f"job_state:{jid}",))
             db.conn.execute("DELETE FROM job_checkpoints WHERE job_id=?", (jid,))
         db.conn.execute("DELETE FROM jobs WHERE job_type=?", (AUTOMATION_JOB_TYPE,))
 
@@ -847,6 +846,10 @@ async def clear_all_state(db) -> dict[str, int]:
         )
         result["events"] = int(cur.rowcount if cur.rowcount is not None else 0)
         db.conn.commit()
+    # Their legacy job-state settings go after, through the owner of `settings` (Rust while the front door runs); a key left behind by
+    # an interruption names a job that no longer exists and is never read.
+    from ..core import settings_writes
+    settings_writes.remove(db, *(f"job_state:{jid}" for jid in job_ids))
 
     return result
 

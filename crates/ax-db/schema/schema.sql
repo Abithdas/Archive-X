@@ -33,7 +33,7 @@ CREATE TABLE ai_investigations (
                     summary TEXT NOT NULL DEFAULT '',
                     created_at TEXT NOT NULL,
                     updated_at TEXT NOT NULL
-                );
+                , content_mode TEXT NOT NULL DEFAULT 'nsfw');
 
 CREATE INDEX idx_ai_investigations_updated
                     ON ai_investigations(updated_at DESC, id DESC);
@@ -373,7 +373,7 @@ CREATE TABLE ai_findings (
                 status TEXT NOT NULL DEFAULT 'OPEN',
                 created_at TEXT NOT NULL,
                 updated_at TEXT NOT NULL
-            );
+            , content_mode TEXT NOT NULL DEFAULT 'nsfw');
 
 CREATE INDEX idx_ai_findings_status ON ai_findings(status, id);
 

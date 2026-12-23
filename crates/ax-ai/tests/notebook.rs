@@ -55,9 +55,11 @@ fn lay_out(base: &Path, files: &Value) {
 
 fn dump(conn: &Connection) -> Value {
     let mut tables = serde_json::Map::new();
-    for (t, cols) in
-        [("ai_findings", "id,kind,title,title_key,detail,status,created_at,updated_at"), ("ai_knowledge", "id,source,ref,title,body,updated_at"), ("settings", "key,value")]
-    {
+    for (t, cols) in [
+        ("ai_findings", "id,kind,title,title_key,detail,status,content_mode,created_at,updated_at"),
+        ("ai_knowledge", "id,source,ref,title,body,updated_at"),
+        ("settings", "key,value"),
+    ] {
         let mut stmt = conn.prepare(&format!("SELECT {cols} FROM {t} ORDER BY 1")).unwrap();
         let n = stmt.column_count();
         let rows: Vec<Value> = stmt
@@ -109,6 +111,14 @@ fn run_case(case: &Value) -> Result<(), String> {
             "rebuild" => json!({"ok": knowledge::rebuild(&conn, &now, base, None, None).unwrap()}),
             "kcounts" => json!({"ok": knowledge::counts(&conn).unwrap()}),
             "search" => json!({"ok": knowledge::search(&conn, s("query"), op["limit"].as_i64()).unwrap()}),
+            "mode" => {
+                conn.execute(
+                    "INSERT INTO settings(key,value) VALUES('content_mode',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                    [serde_json::to_string(&op["value"]).unwrap()],
+                )
+                .unwrap();
+                json!({"ok": null})
+            }
             "files" => {
                 lay_out(base, &op["files"]);
                 json!({"ok": null})

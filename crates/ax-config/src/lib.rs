@@ -8,6 +8,7 @@
 //! Not wired in yet: the Python backend still starts itself. This crate is what the Rust start-up will call.
 
 mod clock;
+pub use clock::{local_date_and_minute_at, local_date_and_minute_now};
 pub mod constants;
 pub mod desktop;
 mod env;

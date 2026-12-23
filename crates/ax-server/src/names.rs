@@ -48,6 +48,8 @@ pub struct Names {
     stop: Arc<AtomicBool>,
     pause: Duration,
     auth: std::sync::OnceLock<crate::auth::Auth>,
+    /// The archive database, for the SFW / NSFW mode (the backend says where it is).
+    archive: Mutex<Option<ax_db::Db>>,
 }
 
 impl Names {
@@ -69,6 +71,7 @@ impl Names {
             enabled: (search, list),
             store: Mutex::new(None),
             auth: std::sync::OnceLock::new(),
+            archive: Mutex::new(None),
             opening: tokio::sync::Mutex::new(()),
             keys: Mutex::new(None),
             running: AtomicBool::new(false),
@@ -110,12 +113,27 @@ impl Names {
         Ok((keys, pick("data_dir").map(|d| PathBuf::from(d).join("performer_names.db"))))
     }
 
-    /// True unless the backend says NSFW is on (asked every time: a switch must take effect at once, not after a cache runs out).
+    /// True unless NSFW is on, read from the settings every time (a switch must take effect at once). SFW when it cannot be read.
     async fn sfw(&self) -> bool {
-        match self.proxy.internal_json("/internal/content-mode").await {
-            Ok(v) => v.get("mode").and_then(Value::as_str) != Some("nsfw"),
-            Err(_) => true,
+        let Some(db) = self.archive().await else { return true };
+        match db.read(ax_db::content_guard::nsfw).await {
+            Ok(nsfw) => !nsfw,
+            Err(e) => {
+                tracing::warn!("content mode: {e}");
+                true
+            }
         }
+    }
+
+    /// The archive database, opened the first time (read only, with the visibility views like every reader).
+    async fn archive(&self) -> Option<ax_db::Db> {
+        if let Some(db) = self.archive.lock().unwrap().clone() {
+            return Some(db);
+        }
+        let v = self.proxy.internal_json("/internal/provider-keys").await.ok()?;
+        let path = PathBuf::from(v.get("db_path")?.as_str().filter(|s| !s.is_empty())?);
+        let db = tokio::task::spawn_blocking(move || ax_db::Db::open_read_only(path)).await.ok()?.map_err(|e| tracing::warn!("archive database: {e}")).ok()?;
+        Some(self.archive.lock().unwrap().get_or_insert(db).clone())
     }
 
     async fn keys(&self) -> Keys {

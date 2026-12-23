@@ -194,7 +194,7 @@ fn setting_one(conn: &Connection, stores: &Stores, key: &str, default: Value) ->
 
 /// `Database._load_persistent_metadata_keys`: move the provider keys of the old provider-keys file (and of old rows) into the secrets file,
 /// then empty the old file so a deleted key cannot come back from it.
-fn load_persistent_metadata_keys(conn: &Connection, stores: &Stores) -> R<()> {
+pub fn load_persistent_metadata_keys(conn: &Connection, stores: &Stores) -> R<()> {
     // The assistant that used this key was removed (v18.9). Python logs a failure here and goes on.
     let _ = conn.execute("DELETE FROM settings WHERE key='anthropic_api_key'", []);
     let payload = stores.secrets.vault.read_json(&stores.provider_keys, PROVIDER_KEYS_PURPOSE, None)?;

@@ -76,6 +76,34 @@ def _warn_if_no_websocket(config) -> None:
         pass
 
 
+
+def exit_controller(app, server, loop):
+    """The app's one way to exit (Exit app, the launcher's shutdown and the parent watch all call it, from any thread, any number of
+    times): what has to happen while the server still serves comes first (`app.state.before_exit`: the Rust job manager stops over
+    this process's calls), bounded, then the server's own exit, once."""
+    exiting = []
+
+    async def _exit():
+        before = getattr(app.state, "before_exit", None)
+        if callable(before):
+            try:
+                await asyncio.wait_for(before(), timeout=EXIT_BEFORE_WAIT)
+            except Exception:
+                pass   # the lifespan's shutdown still checkpoints what it can; the next start's recovery does the rest
+        server.should_exit = True
+
+    def _start_exit():
+        if not exiting:
+            exiting.append(asyncio.ensure_future(_exit()))
+
+    def request_stop():
+        loop.call_soon_threadsafe(_start_exit)
+    return request_stop
+
+
+# How long the exit waits for what must happen while the server still serves; the launcher ends the process tree 12 s after asking.
+EXIT_BEFORE_WAIT = 10.0
+
 def _run_desktop_server(app):
     """Desktop mode: plain HTTP on a bound loopback socket, announced to the shell on stdout.
 
@@ -94,9 +122,7 @@ def _run_desktop_server(app):
         server = uvicorn.Server(config)
         _warn_if_no_websocket(config)
 
-        def _request_stop():
-            loop.call_soon_threadsafe(setattr, server, "should_exit", True)
-
+        _request_stop = exit_controller(app, server, loop)
         app.state.request_shutdown = _request_stop
         desktop_mode.watch_parent(_request_stop)
 

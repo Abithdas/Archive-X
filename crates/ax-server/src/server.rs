@@ -37,6 +37,8 @@ pub struct State {
     pub native: Option<Native>,
     pub names: Option<Arc<Names>>,
     pub learning: Option<Arc<Learning>>,
+    /// The job manager, when this front door runs it: the job routes are then answered here (jobs_routes.rs).
+    pub jobs: crate::jobs::JobsSlot,
     pub files: StaticFiles,
     pub launch_secret: Option<String>,
 }
@@ -73,6 +75,22 @@ pub async fn handle(req: Request<hyper::body::Incoming>, peer: SocketAddr, tls: 
     if req.uri().path().starts_with("/internal/") {
         return Ok(served_by(crate::auth::json_error(hyper::StatusCode::NOT_FOUND, "Not Found"), "rust"));
     }
+    // An address of one item the current SFW / NSFW mode does not show is "Not found", whoever would answer it (content_guard.py runs
+    // the same check in Python, for the backend's own use without the front door). After the desktop guard: without the launch secret
+    // Python's 403 comes first, so nothing tells another program on the PC that such an item exists.
+    if let Some(native) = &state.native {
+        let host = req.headers().get(hyper::header::HOST).and_then(|v| v.to_str().ok()).unwrap_or("");
+        let origin = req.headers().get(hyper::header::ORIGIN).and_then(|v| v.to_str().ok());
+        // Python's cross-site check runs before its content check: a refused cross-site write gets that 403, not this 404
+        let cross_site_ok = crate::guard::allowed(req.method().as_str(), req.uri().path(), origin, host);
+        if cross_site_ok
+            && !req.headers().contains_key(hyper::header::UPGRADE)
+            && crate::desktop_guard::allowed(state.launch_secret.as_deref(), req.headers())
+            && native.hides(req.uri().path()).await
+        {
+            return Ok(served_by(crate::static_files::with_security_headers(crate::auth::json_error(hyper::StatusCode::NOT_FOUND, "Not found"), tls), "rust"));
+        }
+    }
     // The performer name list (see names.rs).
     if let Some(names) = &state.names {
         if let Some(route) = names.route_for(req.method(), req.uri().path()) {
@@ -90,10 +108,59 @@ pub async fn handle(req: Request<hyper::body::Incoming>, peer: SocketAddr, tls: 
             }
         }
     }
+    // The job controls, while this front door runs the jobs (jobs_routes.rs); before the backend gave them, they are its to answer.
+    if let (Some(native), Some(route)) = (&state.native, crate::jobs_routes::route_for(req.method(), req.uri().path())) {
+        if let Some(jobs) = crate::jobs::running(&state.jobs).filter(|_| crate::desktop_guard::allowed(state.launch_secret.as_deref(), req.headers())) {
+            let host = req.headers().get(hyper::header::HOST).and_then(|v| v.to_str().ok()).unwrap_or("").to_string();
+            let origin = req.headers().get(hyper::header::ORIGIN).and_then(|v| v.to_str().ok());
+            if route.mutating() && !crate::guard::allowed("POST", "/api/", origin, &host) {
+                return Ok(served_by(crate::auth::json_error(hyper::StatusCode::FORBIDDEN, "Cross-origin mutation rejected"), "rust"));
+            }
+            let session = match native.auth().require(req.headers()).await {
+                Ok(s) => s,
+                Err(resp) => return Ok(served_by(crate::static_files::with_security_headers(resp, tls), "rust")),
+            };
+            let (parts, body) = req.into_parts();
+            let bytes = if route == crate::jobs_routes::JobRoute::Create {
+                match http_body_util::Limited::new(body, 64 * 1024).collect().await {
+                    Ok(c) => c.to_bytes(),
+                    Err(_) => return Ok(served_by(crate::auth::json_error(hyper::StatusCode::PAYLOAD_TOO_LARGE, "Request body too large"), "rust")),
+                }
+            } else {
+                bytes::Bytes::new()
+            };
+            let resp = crate::jobs_routes::answer(jobs, route, bytes, &parts.headers).await;
+            native.keep_session_alive(&parts.headers, peer, &session.username);
+            return Ok(served_by(crate::static_files::with_security_headers(resp, tls), "rust"));
+        }
+    }
+    // The live updates, while this front door runs the jobs (jobs_ws.rs): Python builds them from its own manager, which does not run
+    // then. Only a connection Python would take is taken here; any other goes on to it, to be refused and written to its log as before.
+    if let (Some(native), Some(key)) = (&state.native, crate::jobs_ws::handshake_key(req.method(), req.uri().path(), req.headers())) {
+        if crate::jobs_ws::served_here(&state.jobs) && crate::desktop_guard::allowed(state.launch_secret.as_deref(), req.headers()) && crate::jobs_ws::same_origin(req.headers()) {
+            let auth = native.auth();
+            if auth.require(req.headers()).await.is_ok() {
+                return Ok(served_by(crate::jobs_ws::accept(req, &key, auth, state.jobs.clone()), "rust"));
+            }
+        }
+    }
+    // The status, the bootstrap, the watchdogs and the diagnostics summary, while this front door runs the jobs (jobs_status.rs): they
+    // read the manager, which the backend then does not run.
+    if let (Some(native), Some(route)) = (&state.native, crate::jobs_status::route_for(req.method(), req.uri().path())) {
+        if let Some(jobs) = crate::jobs::running(&state.jobs).filter(|_| crate::desktop_guard::allowed(state.launch_secret.as_deref(), req.headers())) {
+            let session = match native.auth().require(req.headers()).await {
+                Ok(s) => s,
+                Err(resp) => return Ok(served_by(crate::static_files::with_security_headers(resp, tls), "rust")),
+            };
+            let resp = crate::jobs_status::answer(jobs, route, req.headers()).await;
+            native.keep_session_alive(req.headers(), peer, &session.username);
+            return Ok(served_by(crate::static_files::with_security_headers(resp, tls), "rust"));
+        }
+    }
     // Routes switched on in --native-routes are answered here (see native.rs).
     if let Some(native) = &state.native {
         let guarded = crate::desktop_guard::allowed(state.launch_secret.as_deref(), req.headers());
-        if let Some(route) = native.route_for(req.method(), req.uri().path()).filter(|_| guarded) {
+        if let Some(route) = native.route_for(req.method(), req.uri().path()).filter(|r| guarded || r.name == "desktop_session") {
             let host = req.headers().get(hyper::header::HOST).and_then(|v| v.to_str().ok()).unwrap_or("").to_string();
             if route.needs_body {
                 // A POST: read the (small) body first; if the route declines it, the same body goes on to Python.
@@ -102,14 +169,14 @@ pub async fn handle(req: Request<hyper::body::Incoming>, peer: SocketAddr, tls: 
                     Ok(c) => c.to_bytes(),
                     Err(_) => return Ok(served_by(crate::auth::json_error(hyper::StatusCode::PAYLOAD_TOO_LARGE, "Request body too large"), "rust")),
                 };
-                let ctx = crate::native::Ctx { body: &bytes, host: &host };
+                let ctx = crate::native::Ctx { body: &bytes, host: &host, secret: state.launch_secret.as_deref(), tls };
                 if let Some(resp) = native.handle(&route, parts.uri.query(), &parts.headers, peer, &ctx).await {
                     return Ok(served_by(crate::static_files::with_security_headers(resp, tls), "rust"));
                 }
                 let again = Request::from_parts(parts, http_body_util::Full::new(bytes));
                 return Ok(served_by(state.proxy.forward(again, peer).await, "python"));
             }
-            let ctx = crate::native::Ctx { body: &[], host: &host };
+            let ctx = crate::native::Ctx { body: &[], host: &host, secret: state.launch_secret.as_deref(), tls };
             if let Some(resp) = native.handle(&route, req.uri().query(), req.headers(), peer, &ctx).await {
                 return Ok(served_by(crate::static_files::with_security_headers(resp, tls), "rust"));
             }
@@ -194,7 +261,18 @@ pub async fn serve_with_fetch(
     if let Some(n) = &native {
         info!("answering these routes itself: {}", n.names().join(", "));
     }
-    let state = Arc::new(State { proxy, native, names, learning, files: StaticFiles::new(cfg.dist.clone()), launch_secret: cfg.launch_secret.clone() });
+    // The job manager (jobs.rs), when switched on: it claims the jobs from the backend beside the requests, not before them.
+    let jobs: crate::jobs::JobsSlot = Arc::default();
+    let jobs_start = if cfg.rust_jobs {
+        let (proxy, jobs) = (proxy.clone(), jobs.clone());
+        Some(tokio::spawn(async move {
+            let started = crate::jobs::RustJobs::start(proxy, ax_jobs::manager::ManagerConfig::default()).await;
+            *jobs.lock().unwrap_or_else(|p| p.into_inner()) = started.map(Arc::new);
+        }))
+    } else {
+        None
+    };
+    let state = Arc::new(State { proxy, native, names, learning, jobs: jobs.clone(), files: StaticFiles::new(cfg.dist.clone()), launch_secret: cfg.launch_secret.clone() });
     info!(
         "front door on {}{} -> backend {}{}",
         if acceptor.is_some() { "https://" } else { "http://" },
@@ -257,9 +335,22 @@ pub async fn serve_with_fetch(
                 info!("shutting down; waiting up to {:?} for requests in flight", cfg.limits.shutdown_grace);
                 let _ = stop_tx.send(true); // every connection finishes its current request and then closes
                 // Each connection holds a permit; once all are back, nothing is left in flight.
-                if tokio::time::timeout(cfg.limits.shutdown_grace, permits.acquire_many(cfg.limits.max_connections as u32)).await.is_err() {
-                    warn!("some connections were still open after the grace period");
-                }
+                let drained = async {
+                    if tokio::time::timeout(cfg.limits.shutdown_grace, permits.acquire_many(cfg.limits.max_connections as u32)).await.is_err() {
+                        warn!("some connections were still open after the grace period");
+                    }
+                };
+                // beside the requests in flight, the job manager stops: the engines' runs end on the backend, its marker is written
+                let jobs_stopped = async {
+                    if let Some(start) = jobs_start {
+                        start.abort();
+                    }
+                    let running = jobs.lock().unwrap_or_else(|p| p.into_inner()).take();
+                    if let Some(running) = running {
+                        running.stop().await;
+                    }
+                };
+                tokio::join!(drained, jobs_stopped);
                 return Ok(());
             }
         }

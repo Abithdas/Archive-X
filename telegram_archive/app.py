@@ -164,6 +164,10 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
         db.log(f"Could not restore saved resource controls: {type(exc).__name__}: {exc}", "WARN")
     telegram = TelegramService(db, governor)
     jobs = JobManager(db, telegram, governor, resources=resources)
+    # With ARCHIVE_X_RUST_JOBS=1 the Rust job manager runs the jobs and this process only runs the engines it asks for
+    # (`jobs/engine_host.py`); the manager's own worker, lifecycle watch and start-up recovery are then the Rust manager's.
+    from .jobs.engine_host import EngineHost, engines_running, rust_manager_enabled
+    jobs.engine_host = EngineHost(jobs) if rust_manager_enabled() else None
     page_enricher = PageEnricher(db, telegram, priority_gate=jobs.background_priority, resources=resources, metadata_blocked=lambda: jobs.is_active("METADATA_SYNC"))
     # Production keeps sessions in SQLite by default. Tests may inject an
     # in-memory store so authenticated UI fixtures never persist into user data.
@@ -190,7 +194,12 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
         from .core import shutdown_flag as _shutdown_flag
         _shutdown_flag.STOPPING.clear()   # a new run of the application (and of a test client) starts with the flag down
         content_automation.disarm_on_boot(db)
-        jobs.start()          # restores interrupted jobs; Content Automation and Upload Local require explicit Resume/Cancel
+        claim_wait = None
+        if jobs.engine_host is None:
+            jobs.start()          # restores interrupted jobs; Content Automation and Upload Local require explicit Resume/Cancel
+        else:
+            # the front door claims the jobs when its manager starts; without a claim this process runs them after all
+            claim_wait = asyncio.create_task(jobs.engine_host.claim_or_fall_back(), name="rust-jobs-claim")
         from .core import db_maintenance
         db_maintenance.start_background(db)   # gives free space back and refreshes statistics when idle (first pass after two minutes)
 
@@ -228,13 +237,8 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
         # Keep the MP4 moov/index segments and keyframe manifests intact; normal
         # playback range caching remains the only persistent video-byte cache.
         try:
-            with db.lock:
-                removed_setting = db.conn.execute(
-                    "DELETE FROM settings WHERE key=?",
-                    ("playback_first_seconds_cache_enabled",),
-                ).rowcount
-                if removed_setting:
-                    db.conn.commit()
+            from .core import settings_writes
+            settings_writes.remove(db, "playback_first_seconds_cache_enabled")
         except Exception as exc:
             db.log(f"Legacy playback-setting cleanup failed: {type(exc).__name__}: {exc}", "WARN")
 
@@ -399,7 +403,7 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
                             continue
                     expected = browser_streams + (1 if external_active else 0)
                     # Slots that nothing holds: no job running, nobody watching, and yet counted as taken for two minutes (a stream that ended without handing its slot back).
-                    holding = resources.background_active > 0 and not resources.playback_active and not any(not t.done() for t in jobs.running.values())
+                    holding = resources.background_active > 0 and not resources.playback_active and not engines_running(jobs)
                     if holding:
                         idle_holds_since = idle_holds_since or time.monotonic()
                         if time.monotonic() - idle_holds_since >= 120.0:
@@ -590,7 +594,12 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
         # So: the job checkpoint and its marker come first; everything else is stopped side by side under one overall limit.
         try:
             # Interrupted work is persisted; Upload Local resumes only after explicit operator choice.
-            await asyncio.wait_for(jobs.stop(), timeout=5)   # a slow job must not hold the window shut: its checkpoint is what the next start resumes from
+            if claim_wait is not None and not claim_wait.done():
+                claim_wait.cancel()   # no fallback start while the app is stopping
+            if jobs.engine_host is None:
+                await asyncio.wait_for(jobs.stop(), timeout=5)   # a slow job must not hold the window shut: its checkpoint is what the next start resumes from
+            else:
+                await asyncio.wait_for(jobs.engine_host.stop(), timeout=5)   # the Rust manager writes the marker; the engines end as at a shutdown
         except Exception as exc:
             db.log(f"Job manager shutdown error: {type(exc).__name__}: {exc}", "ERROR", event="shutdown.jobs_failed")
             try:
@@ -663,6 +672,8 @@ def create_app(db: Database | None = None, *, session_store: SessionStore | None
                 pass
 
     app = FastAPI(title="Archive X", lifespan=lifespan)
+    if jobs.engine_host is not None:
+        app.state.before_exit = jobs.engine_host.stop_manager   # main.py runs it before the server stops serving the front door's calls
 
     @app.exception_handler(json.JSONDecodeError)
     async def _malformed_json_handler(request, exc):

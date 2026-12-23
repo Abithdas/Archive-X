@@ -1592,7 +1592,8 @@ def register_screen_routes(router: APIRouter, *, db, require_auth, fetch=None):
     @router.get("/api/screen/of-media")
     async def titles_of_media(request: Request, ids: str = ""):
         """The movies and shows that a set of videos belong to (for a cast member's or a studio's page): one entry for each title, never one for each
-        episode or copy, and the videos that have no title yet (`loose`)."""
+        episode or copy, and the videos that have no title yet (`loose`). Only the mode's videos count (`media` is the mode's view here): an id
+        of the other mode is never named, it comes back in `loose` like any unknown id."""
         require_auth(request)
         media_ids = list(dict.fromkeys(int(x) for x in ids.split(",") if x.strip().isdigit()))[:5000]
         if not media_ids:
@@ -1605,7 +1606,7 @@ def register_screen_routes(router: APIRouter, *, db, require_auth, fetch=None):
                 for i in range(0, len(media_ids), 400):
                     part = media_ids[i:i + 400]
                     rows = c.execute(
-                        f"SELECT s.media_id,t.id,t.kind,t.title,t.year,t.poster FROM media_screen s JOIN screen_titles t ON t.id=s.title_id "
+                        f"SELECT s.media_id,t.id,t.kind,t.title,t.year,t.poster FROM media_screen s JOIN media m ON m.id=s.media_id JOIN screen_titles t ON t.id=s.title_id "
                         f"WHERE s.state='MATCHED' AND s.media_id IN ({','.join('?' for _ in part)})", part).fetchall()
                     for r in rows:
                         matched.add(int(r["media_id"]))

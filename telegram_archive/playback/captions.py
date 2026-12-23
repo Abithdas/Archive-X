@@ -269,6 +269,12 @@ class CaptionService:
         try:
             await asyncio.to_thread(self._engine().prepare)   # type: ignore[attr-defined]
             self.model_state = "ready"
+        except asyncio.CancelledError:
+            # the loop that ran it went away (or the model was changed): back to idle, so the next ensure_ready starts it again instead of
+            # "preparing" for good
+            if self.model_state == "preparing":
+                self.model_state = "idle"
+            raise
         except Exception as exc:
             self.model_state, self.model_error = "error", f"{type(exc).__name__}: {exc}"[:300]
 

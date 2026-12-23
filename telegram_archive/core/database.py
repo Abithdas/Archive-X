@@ -1273,9 +1273,8 @@ class Database:
                         "INFO" if not result.get("errors") else "WARN",
                     )
                     if not result.get("errors"):
-                        with self.lock:
-                            self.conn.execute("INSERT OR REPLACE INTO settings(key,value) VALUES('archive_x_delivery_reconcile_v168','1')")
-                            self.conn.commit()
+                        from . import settings_writes
+                        settings_writes.put(self, "archive_x_delivery_reconcile_v168", "1")
             except Exception as exc:
                 self.log(f"Verified delivery history reconcile was deferred: {type(exc).__name__}: {exc}", "WARN")
 
@@ -1300,9 +1299,8 @@ class Database:
                         "INFO" if not delivery_result.get("errors") else "WARN",
                     )
                     if not delivery_result.get("errors"):
-                        with self.lock:
-                            self.conn.execute("INSERT OR REPLACE INTO settings(key,value) VALUES('archive_x_peer_identity_snapshots_v197','1')")
-                            self.conn.commit()
+                        from . import settings_writes
+                        settings_writes.put(self, "archive_x_peer_identity_snapshots_v197", "1")
             except Exception as exc:
                 self.log(f"Channel identity/preview repair was deferred: {type(exc).__name__}: {exc}", "WARN")
 
@@ -2084,6 +2082,9 @@ class Database:
             "thumbnail_cache": {"visual_hash": "TEXT"},
             "ai_chat_messages": {"investigation_id": "INTEGER"},
             "ai_observations": {"investigation_id": "INTEGER"},
+            # the content mode an investigation or a finding was made in: each mode has its own (one written before counts as NSFW)
+            "ai_investigations": {"content_mode": "TEXT NOT NULL DEFAULT 'nsfw'"},
+            "ai_findings": {"content_mode": "TEXT NOT NULL DEFAULT 'nsfw'"},
             "timeline_preview_cache": {"frame_times": "TEXT", "frames_path": "TEXT"},
             "local_playback_snapshots": {
                 "duration": "REAL DEFAULT 0", "width": "INTEGER DEFAULT 0", "height": "INTEGER DEFAULT 0",
@@ -2254,9 +2255,10 @@ class Database:
                             )
                         merged_provider = _merge_provider_maps(survivor["provider_ids"], row["provider_ids"])
                         merged_aliases = _merge_alias_list(survivor["aliases"], row["name"])
-                        survivor_locked_image = bool(survivor.get("image_locked", 0))
-                        survivor_locked_name = bool(survivor.get("name_locked", 0))
-                        survivor_locked_profile = bool(survivor.get("profile_locked", 0)) if table == "performers" else False
+                        # a sqlite3.Row has no .get: reading the locks from it stopped an old database with such duplicates from opening at all
+                        survivor_fields = dict(survivor)
+                        survivor_locked_image = bool(survivor_fields.get("image_locked", 0))
+                        survivor_locked_profile = bool(survivor_fields.get("profile_locked", 0)) if table == "performers" else False
                         fields = ["provider_ids=?", "aliases=?"]
                         vals = [merged_provider, merged_aliases]
                         if not survivor_locked_image:
@@ -2777,9 +2779,8 @@ class Database:
                     value = row["value"]
                 if value not in (None, ""):
                     config.set_secret(key, value)
-                    with self.lock:
-                        self.conn.execute("DELETE FROM settings WHERE key=?", (key,))
-                        self.conn.commit()
+                    from . import settings_writes
+                    settings_writes.remove(self, key)
                     return value
             return default
 
@@ -2802,19 +2803,14 @@ class Database:
             return row["value"]
 
     def set_setting(self, key: str, value: Any):
+        # The row is written by the table's owner, Rust, while the front door runs (core/settings_writes.py); a secret lives in the
+        # sealed secrets file, written here, and only its row's removal is handed over.
+        from . import settings_writes
         if config.is_secret_key(key):
             config.set_secret(key, value)
-            with self.lock:
-                self.conn.execute("DELETE FROM settings WHERE key=?", (key,))
-                self.conn.commit()
+            settings_writes.remove(self, key)
             return
-        with self.lock:
-            self.conn.execute(
-                "INSERT INTO settings(key,value) VALUES(?,?) "
-                "ON CONFLICT(key) DO UPDATE SET value=excluded.value",
-                (key, json.dumps(value)),
-            )
-            self.conn.commit()
+        settings_writes.put(self, key, json.dumps(value))
         if key in self._PERSISTENT_METADATA_KEYS and value:
             self._persist_metadata_key(key, value)
 
@@ -3287,12 +3283,13 @@ class Database:
     def _append_job_journal_locked(self, jid, event_type, *, status=None, from_status=None, checkpoint=None, operation=None, detail=None, payload=None, error_type=None, retry_count=None, launch_id=None, created_at=None):
         import uuid
         ts = created_at or config.now_iso()
-        row = self.conn.execute("SELECT COALESCE(MAX(sequence),0)+1 AS n FROM job_journal WHERE job_id=?", (jid,)).fetchone()
         encode = lambda value: None if value is None else json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+        # the number is taken in the insert itself: with the front door's job manager writing the journal on its own connection, a
+        # read and then an insert could take the number it just took
         self.conn.execute("""INSERT INTO job_journal
             (event_id,job_id,sequence,event_type,from_status,status,checkpoint,operation,detail,payload,error_type,retry_count,launch_id,created_at)
-            VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-            (uuid.uuid4().hex,jid,int(row["n"]),str(event_type),from_status,status,encode(checkpoint),operation,detail,encode(payload),error_type,retry_count,launch_id,ts))
+            VALUES(?1,?2,(SELECT COALESCE(MAX(sequence),0)+1 FROM job_journal WHERE job_id=?2),?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13)""",
+            (uuid.uuid4().hex,jid,str(event_type),from_status,status,encode(checkpoint),operation,detail,encode(payload),error_type,retry_count,launch_id,ts))
 
     def append_job_journal(self, jid, event_type, **kwargs):
         """Append a semantic event to the canonical durable job journal."""

@@ -3,7 +3,7 @@ use std::path::PathBuf;
 use std::time::Duration;
 
 pub const USAGE: &str = "usage: ax-server --listen 0.0.0.0:8443 --upstream 127.0.0.1:18443 --dist apps/web/dist \
-[--cert cert.pem --key key.pem] [--upstream-plain] [--print-ready] [--db archive.db --native-routes photos_channels|all]\n\
+[--cert cert.pem --key key.pem] [--upstream-plain] [--print-ready] [--db archive.db --native-routes photos_channels|all] [--rust-jobs]\n\
 environment: ARCHIVE_X_PROXY_KEY  secret shared with the Python backend (required)";
 
 /// Protection against clients that connect and then do nothing, or that open too many connections.
@@ -45,6 +45,9 @@ pub struct Config {
     /// How often a session used only on routes answered here is reported to Python, so it keeps sliding (Python writes the new expiry
     /// to its database at most every 10 minutes).
     pub session_touch_interval: Duration,
+    /// Run the job manager here (`--rust-jobs`, or `ARCHIVE_X_RUST_JOBS=1`): it claims the jobs from a backend started with the same
+    /// switch (see jobs.rs). Off by default.
+    pub rust_jobs: bool,
 }
 
 impl Config {
@@ -57,6 +60,7 @@ impl Config {
         let mut print_ready = false;
         let mut db = std::env::var("ARCHIVE_X_DB").ok().filter(|v| !v.is_empty()).map(PathBuf::from);
         let mut native = std::env::var("ARCHIVE_X_NATIVE_ROUTES").unwrap_or_default();
+        let mut rust_jobs = std::env::var("ARCHIVE_X_RUST_JOBS").map(|v| v.trim() == "1").unwrap_or(false);
         let mut args = args.peekable();
         while let Some(a) = args.next() {
             let mut value = |name: &str| args.next().ok_or_else(|| format!("{name} needs a value"));
@@ -68,6 +72,7 @@ impl Config {
                 "--key" => key = Some(PathBuf::from(value("--key")?)),
                 "--upstream-plain" => upstream_plain = true,
                 "--print-ready" => print_ready = true,
+                "--rust-jobs" => rust_jobs = true,
                 "--db" => db = Some(PathBuf::from(value("--db")?)),
                 "--native-routes" => native = value("--native-routes")?,
                 "-h" | "--help" => return Err("help".into()),
@@ -106,6 +111,7 @@ impl Config {
             native_routes,
             launch_secret: std::env::var("ARCHIVE_X_LAUNCH_SECRET").ok().map(|s| s.trim().to_string()).filter(|s| !s.is_empty()),
             session_touch_interval: Duration::from_secs(300),
+            rust_jobs,
         })
     }
 }
@@ -120,6 +126,20 @@ mod tests {
         let _g = LOCK.lock().unwrap_or_else(|e| e.into_inner());
         std::env::set_var("ARCHIVE_X_PROXY_KEY", key);
         Config::from_env_and_args(args.iter().map(|s| s.to_string()))
+    }
+
+    #[test]
+    fn the_job_manager_is_switched_on_by_its_flag_or_the_environment() {
+        assert!(!parse(&[], "0123456789abcdef").unwrap().rust_jobs, "off by default");
+        assert!(parse(&["--rust-jobs"], "0123456789abcdef").unwrap().rust_jobs);
+        static ENV: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        let _g = ENV.lock().unwrap_or_else(|e| e.into_inner());
+        std::env::set_var("ARCHIVE_X_RUST_JOBS", " 1 ");
+        let on = parse(&[], "0123456789abcdef").unwrap().rust_jobs;
+        std::env::set_var("ARCHIVE_X_RUST_JOBS", "0");
+        let off = parse(&[], "0123456789abcdef").unwrap().rust_jobs;
+        std::env::remove_var("ARCHIVE_X_RUST_JOBS");
+        assert!(on && !off);
     }
 
     #[test]

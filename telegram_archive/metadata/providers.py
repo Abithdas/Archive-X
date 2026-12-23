@@ -1094,31 +1094,16 @@ async def sync_media_markers(db, media_id: int, *, force: bool = False) -> dict:
         with db.lock:
             rows = [dict(r) for r in db.conn.execute("SELECT * FROM scene_markers WHERE media_id=? ORDER BY position,id", (int(media_id),)).fetchall()]
         return {"ok": True, "status": "SYNCED_LOCAL_EMPTY", "media_id": int(media_id), "markers": rows, "source": provider_name, "provider_scene_id": scene_id}
+    from ..core import play_writes
     if not provider_rows:
-        now = config.now_iso()
-        with db.lock:
-            db.conn.execute(
-                "INSERT INTO provider_sync_state(provider,entity_type,last_sync_at,status,error,request_count,updated_at) VALUES(?,?,?,?,?,?,?) "
-                "ON CONFLICT(provider,entity_type) DO UPDATE SET last_sync_at=excluded.last_sync_at,status=excluded.status,error=excluded.error,request_count=provider_sync_state.request_count+1,updated_at=excluded.updated_at",
-                ("theporndb", f"scene_markers:{int(media_id)}", now, "NO_MARKERS" if tried else "NO_TPDB_SCENE", "", 1, now),
-            )
-            db.conn.commit()
+        status = "NO_MARKERS" if tried else "NO_TPDB_SCENE"
+        await asyncio.to_thread(play_writes.write, db, {"op": "provider_markers_none", "media_id": int(media_id), "status": status, "now": config.now_iso()})
         return {"ok": True, "status": "NO_MARKERS" if tried else "NO_TPDB_SCENE", "media_id": int(media_id), "markers": [], "providers_tried": tried}
-    now = config.now_iso()
+    # Provider refresh is additive and idempotent: it never overwrites or deletes user-created local markers (written by the owner of
+    # `scene_markers`, Rust, while the front door runs).
+    markers = [play_writes.provider_marker(m) for m in provider_rows]
+    await asyncio.to_thread(play_writes.write, db, {"op": "provider_markers", "media_id": int(media_id), "provider": provider_name, "markers": markers, "now": config.now_iso()})
     with db.lock:
-        # Provider refresh is additive and idempotent. It never overwrites or
-        # deletes user-created local markers.
-        for m in provider_rows:
-            db.conn.execute(
-                "INSERT OR IGNORE INTO scene_markers(media_id,position,title,note,tag,source,provider,provider_marker_id,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
-                (int(media_id), float(m["position"]), m["title"], m["note"], m["tag"], "provider", provider_name, str(m["provider_marker_id"]), now, now),
-            )
-        db.conn.execute(
-            "INSERT INTO provider_sync_state(provider,entity_type,last_sync_at,status,error,request_count,updated_at) VALUES(?,?,?,?,?,?,?) "
-            "ON CONFLICT(provider,entity_type) DO UPDATE SET last_sync_at=excluded.last_sync_at,status=excluded.status,error=excluded.error,request_count=provider_sync_state.request_count+1,updated_at=excluded.updated_at",
-            ("theporndb", f"scene_markers:{int(media_id)}", now, "SYNCED", "", 1, now),
-        )
-        db.conn.commit()
         rows = [dict(r) for r in db.conn.execute("SELECT * FROM scene_markers WHERE media_id=? ORDER BY position,id", (int(media_id),)).fetchall()]
     return {"ok": True, "status": "SYNCED", "media_id": int(media_id), "markers": rows, "source": provider_name, "provider_scene_id": scene_id, "provider_count": len(provider_rows), "providers_tried": tried}
 

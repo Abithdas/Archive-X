@@ -1713,14 +1713,11 @@ def register_library_routes(
     def toggle_favorite(media_id: int, request: Request):
         """POST /api/library/{media_id}/favorite: Toggle favorite."""
         require_auth(request)
-        with db.lock:
-            row = db.conn.execute(
-                "UPDATE media SET favorite = CASE WHEN favorite THEN 0 ELSE 1 END WHERE id=? RETURNING favorite",
-                (media_id,)
-            ).fetchone()
-            if not row: raise HTTPException(404, "Not found")
-            db.conn.commit()
-        return {"ok": True, "favorite": bool(row[0])}
+        from ..core import play_writes
+        out = play_writes.write(db, {"op": "video_favorite", "media_id": int(media_id)})
+        if not out.get("found"):
+            raise HTTPException(404, "Not found")
+        return {"ok": True, "favorite": bool(out.get("favorite"))}
 
 
     @router.post("/api/library/bulk-favorite")
@@ -1749,17 +1746,9 @@ def register_library_routes(
                 raise HTTPException(413, "At most 500 media items may be updated at once")
             if not ids:
                 raise HTTPException(400, "media_ids must contain positive integers")
-            marks = ",".join("?" for _ in ids)
-            with db.lock:
-                rows = db.conn.execute(f"SELECT id FROM media WHERE id IN ({marks})", ids).fetchall()
-                valid_ids = [int(row["id"]) for row in rows]
-                if valid_ids:
-                    valid_marks = ",".join("?" for _ in valid_ids)
-                    db.conn.execute(
-                        f"UPDATE media SET favorite=?, updated_at=? WHERE id IN ({valid_marks})",
-                        [1 if favorite else 0, config.now_iso(), *valid_ids],
-                    )
-                db.conn.commit()
+            from ..core import play_writes
+            out = play_writes.write(db, {"op": "video_favorites", "media_ids": ids, "favorite": favorite, "now": config.now_iso()})
+            valid_ids = [int(v) for v in out.get("media_ids") or []]
             valid_set = set(valid_ids)
             return {"ok": True, "favorite": favorite, "updated": len(valid_ids),
                     "media_ids": valid_ids, "missing_ids": [value for value in ids if value not in valid_set]}

@@ -1,0 +1,147 @@
+{
+ "scenarios": [
+  {
+   "sql": "",
+   "sfw": [
+    200,
+    "{\"running\":false,\"status\":\"idle\",\"id\":null,\"completed\":0,\"total\":0,\"current\":\"\",\"error\":\"\"}"
+   ],
+   "nsfw": [
+    200,
+    "{\"running\":false,\"status\":\"idle\",\"id\":null,\"completed\":0,\"total\":0,\"current\":\"\",\"error\":\"\"}"
+   ]
+  },
+  {
+   "sql": "INSERT INTO jobs(id,job_type,status,completed,total,current_item,error,created_at,updated_at) VALUES ('j1','THUMBNAIL_INDEXER','RUNNING',3,10,'Main Archive','','2026-01-02','t');",
+   "sfw": [
+    200,
+    "{\"running\":true,\"status\":\"RUNNING\",\"id\":\"j1\",\"completed\":3,\"total\":10,\"current\":\"Main Archive\",\"error\":\"\"}"
+   ],
+   "nsfw": [
+    200,
+    "{\"running\":true,\"status\":\"RUNNING\",\"id\":\"j1\",\"completed\":3,\"total\":10,\"current\":\"Main Archive\",\"error\":\"\"}"
+   ]
+  },
+  {
+   "sql": "INSERT INTO jobs(id,job_type,status,completed,total,current_item,error,created_at,updated_at) VALUES ('j1','THUMBNAIL_INDEXER','QUEUED',NULL,NULL,NULL,NULL,'2026-01-02','t');",
+   "sfw": [
+    200,
+    "{\"running\":true,\"status\":\"QUEUED\",\"id\":\"j1\",\"completed\":0,\"total\":0,\"current\":\"\",\"error\":\"\"}"
+   ],
+   "nsfw": [
+    200,
+    "{\"running\":true,\"status\":\"QUEUED\",\"id\":\"j1\",\"completed\":0,\"total\":0,\"current\":\"\",\"error\":\"\"}"
+   ]
+  },
+  {
+   "sql": "INSERT INTO jobs(id,job_type,status,completed,total,current_item,error,created_at,updated_at) VALUES ('j1','THUMBNAIL_INDEXER','PAUSED',2.9,-0.5,0,7,'2026-01-02','t');",
+   "sfw": [
+    200,
+    "{\"running\":true,\"status\":\"PAUSED\",\"id\":\"j1\",\"completed\":2,\"total\":0,\"current\":\"0\",\"error\":\"7\"}"
+   ],
+   "nsfw": [
+    200,
+    "{\"running\":true,\"status\":\"PAUSED\",\"id\":\"j1\",\"completed\":2,\"total\":0,\"current\":\"0\",\"error\":\"7\"}"
+   ]
+  },
+  {
+   "sql": "INSERT INTO jobs(id,job_type,status,completed,total,current_item,error,created_at,updated_at) VALUES ('j1','THUMBNAIL_INDEXER','CANCEL_REQUESTED','',10,'Émile ☕','boom: \"x\"','2026-01-02','t');",
+   "sfw": [
+    200,
+    "{\"running\":true,\"status\":\"CANCEL_REQUESTED\",\"id\":\"j1\",\"completed\":0,\"total\":10,\"current\":\"Émile ☕\",\"error\":\"boom: \\\"x\\\"\"}"
+   ],
+   "nsfw": [
+    200,
+    "{\"running\":true,\"status\":\"CANCEL_REQUESTED\",\"id\":\"j1\",\"completed\":0,\"total\":10,\"current\":\"Émile ☕\",\"error\":\"boom: \\\"x\\\"\"}"
+   ]
+  },
+  {
+   "sql": "INSERT INTO jobs(id,job_type,status,completed,total,current_item,error,created_at,updated_at) VALUES ('j1','THUMBNAIL_INDEXER','COMPLETED',3,10,'Main Archive','','2026-01-02','t');INSERT INTO jobs(id,job_type,status,completed,total,current_item,error,created_at,updated_at) VALUES ('j2','THUMBNAIL_INDEXER','FAILED',3,10,'Main Archive','','2026-01-02','t');",
+   "sfw": [
+    200,
+    "{\"running\":false,\"status\":\"idle\",\"id\":null,\"completed\":0,\"total\":0,\"current\":\"\",\"error\":\"\"}"
+   ],
+   "nsfw": [
+    200,
+    "{\"running\":false,\"status\":\"idle\",\"id\":null,\"completed\":0,\"total\":0,\"current\":\"\",\"error\":\"\"}"
+   ]
+  },
+  {
+   "sql": "INSERT INTO jobs(id,job_type,status,completed,total,current_item,error,created_at,updated_at) VALUES ('j1','THUMBNAIL_INDEXER','COMPLETED',3,10,'Main Archive','','2026-01-02','t');INSERT INTO jobs(id,job_type,status,completed,total,current_item,error,created_at,updated_at) VALUES ('j2','THUMBNAIL_INDEXER','RECOVERING',3,10,'Main Archive','','2026-01-03','t');",
+   "sfw": [
+    200,
+    "{\"running\":true,\"status\":\"RECOVERING\",\"id\":\"j2\",\"completed\":3,\"total\":10,\"current\":\"Main Archive\",\"error\":\"\"}"
+   ],
+   "nsfw": [
+    200,
+    "{\"running\":true,\"status\":\"RECOVERING\",\"id\":\"j2\",\"completed\":3,\"total\":10,\"current\":\"Main Archive\",\"error\":\"\"}"
+   ]
+  },
+  {
+   "sql": "INSERT INTO jobs(id,job_type,status,completed,total,current_item,error,created_at,updated_at) VALUES ('j1','THUMBNAIL_INDEXER','RUNNING',3,10,'Main Archive','','2026-01-05','t');INSERT INTO jobs(id,job_type,status,completed,total,current_item,error,created_at,updated_at) VALUES ('j2','THUMBNAIL_INDEXER','INTERRUPTED',3,10,'Main Archive','','2026-01-04','t');",
+   "sfw": [
+    200,
+    "{\"running\":true,\"status\":\"INTERRUPTED\",\"id\":\"j2\",\"completed\":3,\"total\":10,\"current\":\"Main Archive\",\"error\":\"\"}"
+   ],
+   "nsfw": [
+    200,
+    "{\"running\":true,\"status\":\"INTERRUPTED\",\"id\":\"j2\",\"completed\":3,\"total\":10,\"current\":\"Main Archive\",\"error\":\"\"}"
+   ]
+  },
+  {
+   "sql": "INSERT INTO jobs(id,job_type,status,completed,total,current_item,error,created_at,updated_at) VALUES ('j2','THUMBNAIL_INDEXER','RUNNING',3,10,'second','','2026-01-05','t');INSERT INTO jobs(id,job_type,status,completed,total,current_item,error,created_at,updated_at) VALUES ('j1','THUMBNAIL_INDEXER','RUNNING',3,10,'first','','2026-01-05','t');",
+   "sfw": [
+    200,
+    "{\"running\":true,\"status\":\"RUNNING\",\"id\":\"j2\",\"completed\":3,\"total\":10,\"current\":\"second\",\"error\":\"\"}"
+   ],
+   "nsfw": [
+    200,
+    "{\"running\":true,\"status\":\"RUNNING\",\"id\":\"j2\",\"completed\":3,\"total\":10,\"current\":\"second\",\"error\":\"\"}"
+   ]
+  },
+  {
+   "sql": "INSERT INTO jobs(id,job_type,status,completed,total,current_item,error,created_at,updated_at) VALUES ('j1','THUMBNAILS','RUNNING',3,10,'Main Archive','','2026-01-02','t');INSERT INTO jobs(id,job_type,status,completed,total,current_item,error,created_at,updated_at) VALUES ('j2','thumbnail_indexer','RUNNING',3,10,'Main Archive','','2026-01-02','t');",
+   "sfw": [
+    200,
+    "{\"running\":false,\"status\":\"idle\",\"id\":null,\"completed\":0,\"total\":0,\"current\":\"\",\"error\":\"\"}"
+   ],
+   "nsfw": [
+    200,
+    "{\"running\":false,\"status\":\"idle\",\"id\":null,\"completed\":0,\"total\":0,\"current\":\"\",\"error\":\"\"}"
+   ]
+  },
+  {
+   "sql": "INSERT INTO jobs(id,job_type,status,completed,total,current_item,error,created_at,updated_at) VALUES ('j1','THUMBNAIL_INDEXER','PAUSING',3,10,'Main Archive','',NULL,'t');INSERT INTO jobs(id,job_type,status,completed,total,current_item,error,created_at,updated_at) VALUES ('j2','THUMBNAIL_INDEXER','RUNNING',3,10,'Main Archive','','2026-01-01','t');",
+   "sfw": [
+    200,
+    "{\"running\":true,\"status\":\"PAUSING\",\"id\":\"j1\",\"completed\":3,\"total\":10,\"current\":\"Main Archive\",\"error\":\"\"}"
+   ],
+   "nsfw": [
+    200,
+    "{\"running\":true,\"status\":\"PAUSING\",\"id\":\"j1\",\"completed\":3,\"total\":10,\"current\":\"Main Archive\",\"error\":\"\"}"
+   ]
+  },
+  {
+   "sql": "INSERT INTO jobs(id,job_type,status,completed,total,current_item,error,created_at,updated_at) VALUES (42,'THUMBNAIL_INDEXER','RUNNING',9223372036854775807,-3,'Main Archive','','2026-01-02','t');",
+   "sfw": [
+    200,
+    "{\"running\":true,\"status\":\"RUNNING\",\"id\":\"42\",\"completed\":9223372036854775807,\"total\":-3,\"current\":\"Main Archive\",\"error\":\"\"}"
+   ],
+   "nsfw": [
+    200,
+    "{\"running\":true,\"status\":\"RUNNING\",\"id\":\"42\",\"completed\":9223372036854775807,\"total\":-3,\"current\":\"Main Archive\",\"error\":\"\"}"
+   ]
+  },
+  {
+   "sql": "INSERT INTO jobs(id,job_type,status,completed,total,current_item,error,created_at,updated_at) VALUES (NULL,'THUMBNAIL_INDEXER','RUNNING',3,10,'Main Archive','','2026-01-02','t');",
+   "sfw": [
+    200,
+    "{\"running\":true,\"status\":\"RUNNING\",\"id\":null,\"completed\":3,\"total\":10,\"current\":\"Main Archive\",\"error\":\"\"}"
+   ],
+   "nsfw": [
+    200,
+    "{\"running\":true,\"status\":\"RUNNING\",\"id\":null,\"completed\":3,\"total\":10,\"current\":\"Main Archive\",\"error\":\"\"}"
+   ]
+  }
+ ]
+}
