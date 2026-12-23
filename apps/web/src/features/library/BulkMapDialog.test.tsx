@@ -37,7 +37,13 @@ const mount = (mapping: (n: number) => Response = () => json({ ok: true, changed
   render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><SelectionBar visible={VISIBLE} /></QueryClientProvider>)
   return calls
 }
-const item = (menu: string, name: string) => within(screen.getByRole('menu', { name, hidden: true })).getByRole('menuitem', { name: menu, hidden: true })
+// A closed menu is a hidden popover, and a hidden element has no accessible name, so the menu is found by its label.
+const closedMenu = (name: string) => {
+  const m = screen.getAllByRole('menu', { hidden: true }).find((e) => e.getAttribute('aria-label') === name)
+  if (!m) throw new Error(`no menu labelled ${name}`)
+  return m
+}
+const item = (menu: string, name: string) => within(closedMenu(name)).getByRole('menuitem', { name: menu, hidden: true })
 const saves = (c: Call[]) => c.filter((x) => x.url === '/api/mapping/bulk')
 const opt = (dlg: HTMLElement, name: RegExp) => within(dlg).findByRole('option', { name })
 
