@@ -6,6 +6,7 @@ pub mod guard;
 pub mod jobs;
 pub mod jobs_routes;
 pub mod jobs_status;
+pub mod jobs_ws;
 pub mod learning;
 pub mod names;
 pub mod native;

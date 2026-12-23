@@ -7,14 +7,18 @@
 3. Starts a backup (`POST /api/backup/create`, a job that needs no Telegram) and waits until it finishes: the job row must end
    `COMPLETED`, its file must be written, `/api/status` must be answered by the front door all the while, and the job's completion
    line must reach the backend's log (as `SUCCESS`, as Python's manager logs it).
-4. Checks that the backend has the front door's watchdog view (its `/api/jobs/{id}` reads the watchdog).
+4. Checks that the backend has the front door's watchdog view (its `/api/jobs/{id}` reads the watchdog). Opens the live updates
+   (`/ws`): the front door must answer them, their first status must be `/api/status`'s, and a pause and a resume asked of the
+   backend (`/api/control/pause`, `resume`) must be heard on them within 5 s.
 5. Exits as the launcher does: `POST /desktop/shutdown` to the backend while the front door runs. The backend has the front door's
    manager stop first (it ends the runs over the backend's calls and writes the clean-shutdown marker), then exits by itself, in
-   the launcher's 12 s, with no traceback in its log. The front door is then ended.
+   the launcher's 12 s, with no traceback in its log; the open live connection is closed as a restart (1012). The front door is
+   then ended.
 
 Exit code 0 only when every step holds. The scratch data is removed afterwards unless `--keep` is given.
 """
 import argparse
+import contextlib
 import json
 import shutil
 import sqlite3
@@ -66,6 +70,7 @@ def main() -> None:
 
     scratch = Path(tempfile.mkdtemp(prefix="ax-rust-jobs-"))
     procs = []
+    closing = contextlib.ExitStack()
     import os
     os.environ["ARCHIVE_X_RUST_JOBS"] = "1"  # read by the backend run_parity starts, and by the front door
     try:
@@ -130,6 +135,29 @@ def main() -> None:
             sys.exit(f"FAIL: the watchdog snapshot has no jobs: {wd!r}")
         print(f"watchdog snapshot from the front door: {len(wd['jobs'])} job(s)")
 
+        # the live updates: answered by the front door from its manager; a pause asked of the backend reaches the page through them
+        from websockets.sync.client import connect as ws_connect
+        live = closing.enter_context(ws_connect(f"ws://127.0.0.1:{fport}/ws", open_timeout=10,
+                                                additional_headers={"Cookie": client.cookie, "Origin": f"http://127.0.0.1:{fport}"}))
+        if (live.response.headers.get("x-served-by") or "") != "rust":
+            sys.exit(f"FAIL: /ws was answered by {live.response.headers.get('x-served-by')!r}, not the front door")
+        first = json.loads(live.recv(timeout=5))
+        _, _, route = get(client, "/api/status")
+        if sorted(first) != sorted(route) or first.get("paused") is not False:
+            sys.exit(f"FAIL: the first live status is not /api/status's: {sorted(set(first) ^ set(route))}, paused={first.get('paused')!r}")
+
+        def heard(paused: bool):
+            deadline = time.time() + 5
+            while time.time() < deadline:
+                if json.loads(live.recv(timeout=max(0.1, deadline - time.time()))).get("paused") is paused:
+                    return True
+            return False
+        for action, paused in (("pause", True), ("resume", False)):
+            st, _, _ = client.request("POST", f"/api/control/{action}", "{}", {"Content-Type": "application/json", "Origin": f"http://127.0.0.1:{fport}"})
+            if st != 200 or not heard(paused):
+                sys.exit(f"FAIL: the {action} ({st}) did not reach the live updates")
+        print("live updates: served by the front door, the pause and the resume heard")
+
         # the launcher's exit: the backend is asked to stop (the front door still runs), then the front door is ended
         status, _, _ = direct.request("POST", "/desktop/shutdown", "", {"X-Archive-X-Desktop": run_parity.SECRET, "Content-Length": "0"})
         if status != 202:
@@ -140,6 +168,15 @@ def main() -> None:
             sys.exit("FAIL: the backend did not exit within the launcher's 12 s")
         procs.remove(backend)
         print(f"backend exited {backend.returncode}")
+        # the open live connection was closed as a restart (1012) when the manager stopped, and the page connects again
+        try:
+            while True:
+                live.recv(timeout=5)
+        except Exception as exc:
+            code = getattr(getattr(exc, "rcvd", None), "code", None)
+            if code != 1012:
+                sys.exit(f"FAIL: the live connection ended with {code!r} ({type(exc).__name__}), not 1012")
+        print("live updates closed as a restart at the exit")
         if backend.returncode != 0:
             sys.exit("FAIL: the backend's exit was not clean")
         c = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
@@ -174,6 +211,7 @@ def main() -> None:
         print("the completion line reached the backend's log; the front door's log has no refusals")
         print("OK")
     finally:
+        closing.close()
         for p in procs:
             p.terminate()
         for p in procs:

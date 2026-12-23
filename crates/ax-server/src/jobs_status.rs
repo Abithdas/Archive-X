@@ -83,8 +83,29 @@ const SERVER_ERROR: &str = "Internal Server Error";
 
 /// The route's answer, done off the runtime's threads (the host waits on the database and on the backend).
 pub async fn answer(jobs: Arc<RustJobs>, route: StatusRoute, request: &HeaderMap) -> Response<Body> {
+    let out = done(jobs, route, STATUS_TTL).await;
+    match out {
+        // `Response(content=payload, media_type="application/json", headers={"Cache-Control": "no-store"})`
+        Answer::Status(text) => crate::optimize::typed_response(request, "application/json", &[("Cache-Control", "no-store")], text.into_bytes()),
+        Answer::Text(text) => crate::optimize::json_response(request, text.into_bytes()),
+        Answer::Reply(reply) => crate::jobs_routes::respond(reply, request),
+        Answer::Error => crate::jobs_routes::respond(Reply { status: 500, body: json!(SERVER_ERROR) }, request),
+    }
+}
+
+/// The status body as `/api/status` sends it, shared with that route's answers for up to `max_age` seconds per mode (the live updates
+/// ask with `OPERATIONS_STATUS_CACHE_SECONDS`, 0.25 s, the route with 1 s: Python's `status_snapshot(max_age=...)`). `None` when it
+/// could not be made (the route's 500).
+pub async fn status_text(jobs: Arc<RustJobs>, max_age: f64) -> Option<String> {
+    match done(jobs, StatusRoute::Status, max_age).await {
+        Answer::Status(text) => Some(text),
+        _ => None,
+    }
+}
+
+async fn done(jobs: Arc<RustJobs>, route: StatusRoute, max_age: f64) -> Answer {
     let rt = Handle::current();
-    let out = tokio::task::spawn_blocking(move || {
+    tokio::task::spawn_blocking(move || {
         let mut host = match Side::open(&jobs, rt, route.parts()) {
             Ok(h) => h,
             Err(e) => {
@@ -92,7 +113,7 @@ pub async fn answer(jobs: Arc<RustJobs>, route: StatusRoute, request: &HeaderMap
                 return Answer::Error;
             }
         };
-        let out = run(&mut host, route);
+        let out = run(&mut host, route, max_age);
         match host.failed {
             Some(e) => {
                 tracing::error!("status route {route:?}: {e}");
@@ -102,14 +123,7 @@ pub async fn answer(jobs: Arc<RustJobs>, route: StatusRoute, request: &HeaderMap
         }
     })
     .await
-    .unwrap_or(Answer::Error);
-    match out {
-        // `Response(content=payload, media_type="application/json", headers={"Cache-Control": "no-store"})`
-        Answer::Status(text) => crate::optimize::typed_response(request, "application/json", &[("Cache-Control", "no-store")], text.into_bytes()),
-        Answer::Text(text) => crate::optimize::json_response(request, text.into_bytes()),
-        Answer::Reply(reply) => crate::jobs_routes::respond(reply, request),
-        Answer::Error => crate::jobs_routes::respond(Reply { status: 500, body: json!(SERVER_ERROR) }, request),
-    }
+    .unwrap_or(Answer::Error)
 }
 
 enum Answer {
@@ -121,13 +135,13 @@ enum Answer {
     Error,
 }
 
-fn run(host: &mut Side, route: StatusRoute) -> Answer {
+fn run(host: &mut Side, route: StatusRoute, max_age: f64) -> Answer {
     match route {
         StatusRoute::Status => {
             let mode = job_rows::content_mode(&host.c);
             let now = monotonic();
             if let Some((at, text)) = host.jobs.kept().status.get(&mode) {
-                if now - at < STATUS_TTL {
+                if now - at < max_age {
                     return Answer::Status(text.clone());
                 }
             }

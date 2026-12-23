@@ -134,6 +134,16 @@ pub async fn handle(req: Request<hyper::body::Incoming>, peer: SocketAddr, tls: 
             return Ok(served_by(crate::static_files::with_security_headers(resp, tls), "rust"));
         }
     }
+    // The live updates, while this front door runs the jobs (jobs_ws.rs): Python builds them from its own manager, which does not run
+    // then. Only a connection Python would take is taken here; any other goes on to it, to be refused and written to its log as before.
+    if let (Some(native), Some(key)) = (&state.native, crate::jobs_ws::handshake_key(req.method(), req.uri().path(), req.headers())) {
+        if crate::jobs_ws::served_here(&state.jobs) && crate::desktop_guard::allowed(state.launch_secret.as_deref(), req.headers()) && crate::jobs_ws::same_origin(req.headers()) {
+            let auth = native.auth();
+            if auth.require(req.headers()).await.is_ok() {
+                return Ok(served_by(crate::jobs_ws::accept(req, &key, auth, state.jobs.clone()), "rust"));
+            }
+        }
+    }
     // The status, the bootstrap, the watchdogs and the diagnostics summary, while this front door runs the jobs (jobs_status.rs): they
     // read the manager, which the backend then does not run.
     if let (Some(native), Some(route)) = (&state.native, crate::jobs_status::route_for(req.method(), req.uri().path())) {

@@ -22,6 +22,8 @@ ax-core = { path = "../ax-core" }
 md5 = "0.7"
 sha2 = "0.10"
 sha1 = "0.10"
+tokio-tungstenite = "0.26"
+futures-util = { version = "0.3", default-features = false, features = ["sink"] }
 pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
 ax-db = { path = "../ax-db" }
 ax-names = { path = "../ax-names" }

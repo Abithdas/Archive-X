@@ -77,6 +77,8 @@ watchdogs, pause and queue, with what only the backend knows read from it in one
 It sends the watchdog's view to the backend every 2 s (`/internal/engine/watchdogs`), for what reads the watchdog there (a job's page, the
 runtime snapshot). At the exit the backend first asks the manager to stop (a `stop` request, before it stops serving): the engines' runs
 end over the backend's calls and the manager writes the clean-shutdown marker; then the backend exits and the launcher ends the front door.
+It also answers the live updates, `/ws` (`jobs_ws.rs`): the same status, sent when it changed (the watchdog's heartbeat ages left out)
+or every 10 s, the session looked at again every 0.25 s; a connection the backend would refuse goes on to it, to be refused and logged.
 `tools/parity/run_rust_jobs.py` checks it end to end (a job run through the manager, then the exit in the launcher's order).
 
 ## ax-db, sessions and the cross-site guard (steps 3 and 4)

@@ -804,7 +804,131 @@ async fn the_status_stays_the_backends_until_it_gives_the_jobs() {
         let (_, h, _) = send(addr, "GET", p, SIGNED_IN, "").await;
         assert_eq!(h["x-served-by"], "python", "{p}");
     }
+    let (_, h, _) = send(addr, "GET", "/ws", &format!("{SIGNED_IN}{WS_HANDSHAKE}"), "").await;
+    assert_eq!(h["x-served-by"], "python", "the live updates are the backend's while it runs the jobs");
     assert!(shared.lock().unwrap().parts_asked.is_empty());
+    stop.send(()).unwrap();
+    served.await.unwrap();
+}
+
+const WS_HANDSHAKE: &str = "Connection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n"; // gitleaks:allow (RFC 6455's example nonce)
+
+/// The live updates, as the page opens them: `/ws` with the session cookie.
+async fn live(addr: SocketAddr) -> tokio_tungstenite::WebSocketStream<tokio::net::TcpStream> {
+    use tokio_tungstenite::tungstenite::client::IntoClientRequest;
+    let mut req = format!("ws://{addr}/ws").into_client_request().unwrap();
+    req.headers_mut().insert("cookie", "session=tok".parse().unwrap());
+    req.headers_mut().insert("origin", format!("http://{addr}").parse().unwrap());
+    let stream = tokio::net::TcpStream::connect(addr).await.unwrap();
+    let (ws, resp) = tokio_tungstenite::client_async(req, stream).await.expect("the handshake");
+    assert_eq!(resp.headers()["x-served-by"], "rust");
+    ws
+}
+
+/// The next status the live updates send, within `wait`.
+async fn next_status(ws: &mut tokio_tungstenite::WebSocketStream<tokio::net::TcpStream>, wait: Duration) -> Option<Value> {
+    use futures_util::StreamExt;
+    use tokio_tungstenite::tungstenite::Message;
+    match tokio::time::timeout(wait, ws.next()).await {
+        Ok(Some(Ok(Message::Text(t)))) => Some(serde_json::from_str(t.as_str()).unwrap()),
+        Ok(other) => panic!("not a status: {other:?}"),
+        Err(_) => None,
+    }
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn the_front_door_sends_the_live_updates_from_the_manager_it_runs() {
+    use futures_util::StreamExt;
+    use tokio_tungstenite::tungstenite::Message;
+    let (_dir, path) = database();
+    set_mode(&path, "nsfw");
+    let shared: Shared = Arc::default();
+    {
+        let mut b = shared.lock().unwrap();
+        b.claim = Some(claimed(&path));
+        b.runner = json!({"last_job_id": null, "running": false, "error": null, "finished": false, "snapshot": null});
+        b.parts.insert("status".into(), status_parts("nsfw"));
+    }
+    let (addr, stop, served) = door(shared.clone(), &path).await;
+    for _ in 0..200 {
+        if send(addr, "GET", "/api/watchdogs", SIGNED_IN, "").await.1.get("x-served-by").map(String::as_str) == Some("rust") {
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(20)).await;
+    }
+
+    // what Python would refuse goes on to it, to be refused and logged there: signed out, another site, a broken handshake
+    for (extra, why) in [
+        (WS_HANDSHAKE.to_string(), "signed out"),
+        (format!("{SIGNED_IN}Origin: http://evil.test\r\n{WS_HANDSHAKE}"), "another site"),
+        (format!("{SIGNED_IN}{}", WS_HANDSHAKE.replace("Version: 13", "Version: 8")), "an old protocol version"),
+    ] {
+        let (_, h, _) = send(addr, "GET", "/ws", &extra, "").await;
+        assert_eq!(h["x-served-by"], "python", "{why}");
+    }
+
+    // the first status is what /api/status answers: the manager's pause, queue and runs
+    let mut ws = live(addr).await;
+    let first = next_status(&mut ws, Duration::from_secs(3)).await.expect("a status at once");
+    let (_, _, body) = send(addr, "GET", "/api/status", SIGNED_IN, "").await;
+    let route: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(first["paused"], false);
+    assert_eq!(first["job_orchestration"]["queue_depth"], json!(0), "the manager's queue, not the backend's 99");
+    assert_eq!(first["stats"], route["stats"]);
+    assert_eq!(first.as_object().unwrap().keys().collect::<Vec<_>>(), route.as_object().unwrap().keys().collect::<Vec<_>>());
+    assert!(!first["events"].as_array().unwrap().is_empty(), "NSFW: the events are shown");
+
+    // nothing changed: nothing is sent until the heartbeat
+    assert_eq!(next_status(&mut ws, Duration::from_millis(1200)).await, None, "an unchanged status is not sent again");
+
+    // the backend asks the manager to pause all: the page hears it
+    shared.lock().unwrap().requests.push(json!({"id": 1, "op": "set_paused", "paused": true, "wait": false}));
+    let paused = next_status(&mut ws, Duration::from_secs(3)).await.expect("the pause sent");
+    assert_eq!(paused["paused"], true);
+
+    // the mode switched to SFW (both sides): the next status is SFW's
+    set_mode(&path, "sfw");
+    shared.lock().unwrap().parts.insert("status".into(), status_parts("sfw"));
+    let sfw = next_status(&mut ws, Duration::from_secs(3)).await.expect("the SFW status");
+    assert_eq!(sfw["events"], json!([]), "SFW: no event text");
+    assert_eq!(sfw["channel_scans"], json!([]));
+
+    // a status that cannot be made (the backend fails its parts) ends the connection as an error, as an exception in Python's loop
+    shared.lock().unwrap().failing = vec!["/internal/engine/status-parts"];
+    shared.lock().unwrap().requests.push(json!({"id": 9, "op": "set_paused", "paused": false, "wait": false}));
+    let end = tokio::time::timeout(Duration::from_secs(3), ws.next()).await.expect("closed");
+    match end {
+        Some(Ok(Message::Close(Some(f)))) => assert_eq!(u16::from(f.code), 1011),
+        other => panic!("{other:?}"),
+    }
+    shared.lock().unwrap().failing.clear();
+    let mut ws = live(addr).await;
+    assert_eq!(next_status(&mut ws, Duration::from_secs(3)).await.expect("a status again")["paused"], false);
+
+    // signed out on another page: the connection ends as Python ends it
+    Connection::open(&path).unwrap().execute("DELETE FROM web_sessions", []).unwrap();
+    let end = tokio::time::timeout(Duration::from_secs(3), ws.next()).await.expect("closed");
+    match end {
+        Some(Ok(Message::Close(Some(f)))) => assert_eq!(u16::from(f.code), 4401),
+        other => panic!("{other:?}"),
+    }
+
+    // the app is stopping: an open connection is closed as a restart, and the page connects again, to the backend
+    Connection::open(&path)
+        .unwrap()
+        .execute("INSERT INTO web_sessions VALUES (?1,'admin',?2)", (ax_db::sessions::token_hash("tok"), 4_000_000_000.0))
+        .unwrap();
+    let mut ws = live(addr).await;
+    assert!(next_status(&mut ws, Duration::from_secs(3)).await.is_some());
+    // the backend's exit asks the manager to stop first (`stop_manager`), while the front door still runs
+    shared.lock().unwrap().requests.push(json!({"id": 10, "op": "stop", "wait": true}));
+    let end = tokio::time::timeout(Duration::from_secs(8), ws.next()).await.expect("closed");
+    match end {
+        Some(Ok(Message::Close(Some(f)))) => assert_eq!(u16::from(f.code), 1012),
+        other => panic!("{other:?}"),
+    }
+    let (_, h, _) = send(addr, "GET", "/ws", &format!("{SIGNED_IN}{WS_HANDSHAKE}"), "").await;
+    assert_eq!(h["x-served-by"], "python", "a stopped manager's live updates are the backend's again");
     stop.send(()).unwrap();
     served.await.unwrap();
 }
