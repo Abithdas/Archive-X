@@ -3,8 +3,9 @@
 //! Content Automation, joined from the durable job rows, a few counts and the recent structured events.
 //!
 //! What they read from the database and the event stream is behind [`AreaHost`]. Python collects inside one `try`: when something
-//! raises, what was gathered so far is kept and `collection_error` names the exception (`"AttributeError: 'list' object has no
-//! attribute 'get'"`; for Metadata & Assets, `{"type", "message"}`); the same happens here, with the messages Python writes for what the port can raise itself. A job detail Python's
+//! raises, what was gathered so far is kept and `collection_error` says so ([`COLLECTION_ERROR`]; for Metadata & Assets,
+//! `{"type": "error", "message": ...}`), the exception itself going to the log, not to the page; the same happens here when the port
+//! meets what makes Python raise. A job detail Python's
 //! `json` reads and serde does not, or a number `int()` reads that this port does not, gives [`Unsure`].
 //!
 //! Recorded from Python over a real database by `tools/parity/gen_areas_vectors.py` and replayed by `tests/areas.rs`; Metadata & Assets
@@ -46,8 +47,9 @@ pub trait AreaHost {
 
 /// Why collecting stopped.
 enum Stop {
-    /// Python raised: `"Type: message"`, kept as `collection_error`.
-    Raised(String),
+    /// Python raised: `"Type: message"`. The page is told only [`COLLECTION_ERROR`] (Python logs the exception); the text stays so the
+    /// tests can check the port stops where, and as, Python raises.
+    Raised(#[cfg_attr(not(test), allow(dead_code))] String),
     Unsure,
 }
 
@@ -143,6 +145,9 @@ fn text_or_blank(job: &Map<String, Value>, key: &str) -> Value {
     or(&field(job, key), json!(""))
 }
 
+/// `COLLECTION_ERROR`: what an area says when its collection stopped; the reason goes to Python's log, not to the page.
+pub const COLLECTION_ERROR: &str = "Recent events could not be gathered: the reason is in the logs";
+
 const TRANSFER_TYPES: [&str; 3] = ["TELEGRAM_TRANSFER", "UPLOAD_LOCAL", "MEDIA_MANAGER"];
 const ISSUE_LEVELS: [&str; 3] = ["WARN", "ERROR", "CRITICAL"];
 
@@ -150,8 +155,8 @@ const ISSUE_LEVELS: [&str; 3] = ["WARN", "ERROR", "CRITICAL"];
 fn finish(mut result: Map<String, Value>, stopped: Option<Stop>, cuts: &[(&str, usize)]) -> Result<Value, Unsure> {
     match stopped {
         Some(Stop::Unsure) => return Err(Unsure),
-        Some(Stop::Raised(text)) => {
-            result.insert("collection_error".into(), json!(text));
+        Some(Stop::Raised(_)) => {
+            result.insert("collection_error".into(), json!(COLLECTION_ERROR));
         }
         None => {}
     }
@@ -180,9 +185,8 @@ pub fn metadata_assets(host: &mut dyn AreaHost, limit: i64) -> Result<Value, Uns
     match collect_metadata(host, limit, &mut result) {
         Ok(()) => {}
         Err(Stop::Unsure) => return Err(Unsure),
-        Err(Stop::Raised(text)) => {
-            let (kind, message) = text.split_once(": ").unwrap_or((text.as_str(), ""));
-            result.insert("collection_error".into(), json!({"type": kind, "message": head(message, 1000)}));
+        Err(Stop::Raised(_)) => {
+            result.insert("collection_error".into(), json!({"type": "error", "message": COLLECTION_ERROR}));
         }
     }
     Ok(safe(&Value::Object(result)))

@@ -2783,7 +2783,13 @@ class Database:
                     settings_writes.remove(self, key)
                     return value
             return default
+        return self.plain_setting(key, default)
 
+    def plain_setting(self, key: str, default: Any = None) -> Any:
+        """A setting from the settings table, never a secret: a secret key is refused, so what this returns can be logged or written to
+        a file. Readers of job state, diagnostics and folders use it rather than `setting()`, which also reads the secrets store."""
+        if config.is_secret_key(key):
+            raise ValueError(f"{key} is a secret: read it with setting()")
         # A setting is read by almost every request, on the web server's own thread: the read connection (the database is in WAL mode, so a reader never
         # waits for a writer) keeps those reads from queuing behind whatever holds the one write lock.
         with self.reading() as rconn:

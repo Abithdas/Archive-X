@@ -30,6 +30,8 @@ MODELS: dict[str, dict] = {
     "large-v3-turbo": {"label": "Accurate", "size": "1.6 GB", "note": "The best words. Quick with an NVIDIA card; on a processor it is about half as fast as Fast, so it may fall behind on a slow PC."},
 }
 DEFAULT_MODEL = "small"
+# What the player is told when the speech model could not be loaded; the reason is logged (swallowed.note), not sent to the page.
+MODEL_FAILED = "the speech model could not be loaded (the reason is in the logs)"
 
 
 class CaptionEngine(Protocol):
@@ -275,8 +277,10 @@ class CaptionService:
             if self.model_state == "preparing":
                 self.model_state = "idle"
             raise
-        except Exception as exc:
-            self.model_state, self.model_error = "error", f"{type(exc).__name__}: {exc}"[:300]
+        except Exception:
+            from ..core.swallowed import note
+            note("captions.prepare")   # the reason goes to the log; the player says it could not start
+            self.model_state, self.model_error = "error", MODEL_FAILED
 
     def set_model(self, name: str) -> None:
         """Use another speech model from now on: the next window loads it (downloading it the first time). Windows already made are kept, per model."""

@@ -450,6 +450,10 @@ def test_a_scan_in_progress_shows_as_a_lane_with_time_and_a_guess(tmp_path):
     c, H = _client(db)
     sid = c.post("/api/local-folders", json={"path": str(tmp_path), "content_rating": "sfw"}, headers=H).json()["id"]   # a lane shows in the mode its folder belongs to
     time.sleep(0.5)
+    # the scan states are one dict for the whole process: a scan another test left running, under a folder id this database does not have,
+    # would count as the other mode's (an unknown folder is NSFW), so only this test's scan is in it while it runs
+    others = dict(lv._state)
+    lv._state.clear()
     lv._state[sid] = {"running": True, "total": 10, "done": 4, "failed": 0, "workers": 2, "started": time.time() - 40}
     try:
         rows = [r for r in c.get("/api/telegram-transfer/lanes").json()["jobs"] if r["type"] == "LOCAL_SCAN"]
@@ -463,6 +467,7 @@ def test_a_scan_in_progress_shows_as_a_lane_with_time_and_a_guess(tmp_path):
         assert [r for r in other["jobs"] if r["type"] == "LOCAL_SCAN"] == [] and other["other_mode_jobs"] == {"count": 1, "running": 1}
     finally:
         lv._state.pop(sid, None)
+        lv._state.update({k: v for k, v in others.items() if k not in lv._state})
 
 
 def test_snapshots_can_be_made_on_request_only_for_videos_on_this_pc(tmp_path, folder):

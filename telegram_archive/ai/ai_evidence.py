@@ -61,7 +61,9 @@ def _tail_lines(path: Path, limit: int = 250) -> list[str]:
         lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
         return [redact_text(x) for x in lines[-max(1, min(int(limit), 500)) :]]
     except Exception as exc:
-        return [f"<read error: {type(exc).__name__}: {exc}>"]
+        from ..core.swallowed import note
+        note("ai_evidence._tail_lines")   # the reason goes to the log, not to the page
+        return ["<this log could not be read: the reason is in the other logs>"]
 
 
 def collect_diagnostics(*, db, requested_items: list[str] | None = None, max_chars: int = 120_000, launch_id: str | None = None, playback_status: dict[str, Any] | None = None) -> dict[str, Any]:

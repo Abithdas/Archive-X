@@ -82,6 +82,7 @@ def _answers() -> dict:
             _PERSISTENT_METADATA_KEYS = Database._PERSISTENT_METADATA_KEYS
             setting = Database.setting
             _setting_one = Database._setting_one
+            plain_setting = Database.plain_setting
             active_jobs = Database.active_jobs
 
             def _load_persistent_metadata_keys(self):

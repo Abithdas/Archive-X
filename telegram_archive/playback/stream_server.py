@@ -174,14 +174,15 @@ def parse_byte_range(header: str | None, size: int) -> tuple[int, int] | None | 
     if not header or not header.strip().lower().startswith("bytes="):
         return None
     spec = header.strip()[6:].split(",")[0].strip()
-    m = re.fullmatch(r"(\d*)-(\d*)", spec)
-    if not m or (not m.group(1) and not m.group(2)):
+    # "first-last", either side digits or empty (what the pattern (\d*)-(\d*) took), read without a regex over the client's header
+    start, dash, end = spec.partition("-")
+    if not dash or not (start or end) or (start and not start.isdecimal()) or (end and not end.isdecimal()):
         return None
-    if not m.group(1):                                   # "-N": the last N bytes
-        n = int(m.group(2))
+    if not start:                                        # "-N": the last N bytes
+        n = int(end)
         return "bad" if n == 0 or size == 0 else (max(0, size - n), size - 1)
-    first = int(m.group(1))
-    last = min(int(m.group(2)), size - 1) if m.group(2) else size - 1
+    first = int(start)
+    last = min(int(end), size - 1) if end else size - 1
     return "bad" if first >= size or first > last else (first, last)
 
 

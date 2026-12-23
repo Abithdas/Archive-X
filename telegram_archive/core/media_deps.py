@@ -17,12 +17,18 @@ from .. import config
 from . import pyav_support
 
 
+# What the status says of a module that could not be imported; the reason is logged (swallowed.note), not sent to the page.
+IMPORT_FAILED = "could not be imported (the reason is in the logs)"
+
+
 def _try_import(name: str) -> tuple[bool, str, Optional[str]]:
     try:
         mod = importlib.import_module(name)
         return True, "", str(getattr(mod, "__version__", "") or getattr(mod, "VERSION", "") or "")
-    except BaseException as exc:          # ImportError, OSError (DLL), etc.
-        return False, f"{type(exc).__name__}: {exc}", None
+    except BaseException:                 # ImportError, OSError (DLL), etc.
+        from .swallowed import note
+        note(f"media_deps.import {name}")   # the reason goes to the log; the status says the import failed
+        return False, IMPORT_FAILED, None
 
 
 def preflight() -> dict:

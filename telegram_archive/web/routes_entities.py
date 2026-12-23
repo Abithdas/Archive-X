@@ -327,7 +327,9 @@ def register_entity_routes(
                 source = await telegram.client.get_entity(channel_id)
                 loop = asyncio.get_running_loop()
             except Exception as exc:
-                fingerprint_errors.append(f"Could not open the Telegram channel ({str(exc)[:120]}), so files without a saved fingerprint were not compared.")
+                db.log(f"Duplicate scan: the Telegram channel {channel_id} could not be opened: {type(exc).__name__}: {exc}"[:400], "WARN",
+                       event="duplicates.channel_unavailable")
+                fingerprint_errors.append("Could not open the Telegram channel (the reason is in the activity log), so files without a saved fingerprint were not compared.")
                 candidate_buckets = []
 
             def _compute_oshash(message):

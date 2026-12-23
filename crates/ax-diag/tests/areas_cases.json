@@ -79,7 +79,7 @@
    ]
   },
   {
-   "answer": "{\"job_type\": \"TELEGRAM_TRANSFER\", \"active\": [{\"job_id\": \"t1\", \"job_type\": \"TELEGRAM_TRANSFER\", \"status\": \"RUNNING\", \"created_at\": \"2026-01-01T00:09:00\", \"updated_at\": \"2026-01-02T00:09:00\", \"completed\": 0, \"total\": 0, \"current_operation\": \"\", \"current_item\": \"\", \"error\": \"first\", \"source\": \"\", \"source_channels\": [], \"destination_channel\": \"\", \"preparation\": \"\", \"preparation_jobs\": {}}], \"recent\": [], \"verified_transfers\": 0, \"issues\": [{\"job_id\": \"t1\", \"source\": \"job\", \"level\": \"ERROR\", \"message\": \"first\"}], \"collection_error\": \"AttributeError: 'list' object has no attribute 'get'\"}",
+   "answer": "{\"job_type\": \"TELEGRAM_TRANSFER\", \"active\": [{\"job_id\": \"t1\", \"job_type\": \"TELEGRAM_TRANSFER\", \"status\": \"RUNNING\", \"created_at\": \"2026-01-01T00:09:00\", \"updated_at\": \"2026-01-02T00:09:00\", \"completed\": 0, \"total\": 0, \"current_operation\": \"\", \"current_item\": \"\", \"error\": \"first\", \"source\": \"\", \"source_channels\": [], \"destination_channel\": \"\", \"preparation\": \"\", \"preparation_jobs\": {}}], \"recent\": [], \"verified_transfers\": 0, \"issues\": [{\"job_id\": \"t1\", \"source\": \"job\", \"level\": \"ERROR\", \"message\": \"first\"}], \"collection_error\": \"Recent events could not be gathered: the reason is in the logs\"}",
    "area": "telegram_transfer",
    "events": "[{\"ts\": \"1\", \"event\": \"transfer.item\", \"level\": \"WARN\", \"message\": \"slow\", \"job_id\": \"t1\"}, {\"ts\": \"2\", \"event\": \"job.progress\", \"level\": \"error\", \"message\": \"Telegram Transfer stalled\", \"details\": {\"job_id\": \"t5\"}}, {\"ts\": \"3\", \"event\": \"TRANSFER.done\", \"level\": \"INFO\", \"message\": \"ok\"}, {\"ts\": \"3b\", \"event\": \"TRANSFER.retry\", \"level\": \"WARN\", \"message\": \"retrying\"}, {\"ts\": \"4\", \"event\": \"upload\", \"level\": null, \"message\": \"telegram TRANSFER fine\"}, {\"ts\": \"5\", \"event\": \"x.transfer\", \"level\": \"critical\", \"message\": \"mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm\", \"details\": \"not an object\", \"job_id\": 0}, {\"ts\": \"6\", \"event\": \"content_automation.tick\", \"level\": \"WARN\", \"message\": \"item stuck\", \"job_id\": \"c1\"}, {\"ts\": \"7\", \"event\": \"Content_Automation\", \"level\": \"ERROR\", \"message\": \"\"}, {\"ts\": \"8\", \"event\": \"other\", \"level\": \"WARN\", \"message\": \"CONTENT AUTOMATION failed for Stra\\u00dfe\"}, {\"ts\": \"9\", \"event\": \"other\", \"level\": \"DEBUG\", \"message\": \"content automation\"}, {\"ts\": \"10\", \"event\": null, \"message\": null, \"level\": \"ERROR\"}]",
    "limit": 8,
@@ -90,7 +90,7 @@
    "tail_asked": []
   },
   {
-   "answer": "{\"job_type\": \"TELEGRAM_TRANSFER\", \"active\": [], \"recent\": [], \"verified_transfers\": 0, \"issues\": [], \"collection_error\": \"AttributeError: 'int' object has no attribute 'get'\"}",
+   "answer": "{\"job_type\": \"TELEGRAM_TRANSFER\", \"active\": [], \"recent\": [], \"verified_transfers\": 0, \"issues\": [], \"collection_error\": \"Recent events could not be gathered: the reason is in the logs\"}",
    "area": "telegram_transfer",
    "events": "[]",
    "limit": 8,
@@ -101,7 +101,7 @@
    "tail_asked": []
   },
   {
-   "answer": "{\"job_type\": \"TELEGRAM_TRANSFER\", \"active\": [], \"recent\": [], \"verified_transfers\": 0, \"issues\": [], \"collection_error\": \"AttributeError: 'NoneType' object has no attribute 'get'\"}",
+   "answer": "{\"job_type\": \"TELEGRAM_TRANSFER\", \"active\": [], \"recent\": [], \"verified_transfers\": 0, \"issues\": [], \"collection_error\": \"Recent events could not be gathered: the reason is in the logs\"}",
    "area": "telegram_transfer",
    "events": "[]",
    "limit": 8,
@@ -112,7 +112,7 @@
    "tail_asked": []
   },
   {
-   "answer": "{\"job_type\": \"TELEGRAM_TRANSFER\", \"active\": [], \"recent\": [], \"verified_transfers\": 0, \"issues\": [], \"collection_error\": \"ValueError: invalid literal for int() with base 10: 'abc'\"}",
+   "answer": "{\"job_type\": \"TELEGRAM_TRANSFER\", \"active\": [], \"recent\": [], \"verified_transfers\": 0, \"issues\": [], \"collection_error\": \"Recent events could not be gathered: the reason is in the logs\"}",
    "area": "telegram_transfer",
    "events": "[]",
    "limit": 8,
@@ -136,7 +136,7 @@
    ]
   },
   {
-   "answer": "{\"job_type\": \"TELEGRAM_TRANSFER\", \"active\": [], \"recent\": [], \"verified_transfers\": 0, \"issues\": [], \"collection_error\": \"OperationalError: database is locked\"}",
+   "answer": "{\"job_type\": \"TELEGRAM_TRANSFER\", \"active\": [], \"recent\": [], \"verified_transfers\": 0, \"issues\": [], \"collection_error\": \"Recent events could not be gathered: the reason is in the logs\"}",
    "area": "telegram_transfer",
    "events": "[]",
    "limit": 8,
@@ -147,7 +147,7 @@
    "tail_asked": []
   },
   {
-   "answer": "{\"job_type\": \"TELEGRAM_TRANSFER\", \"active\": [{\"job_id\": \"t1\", \"job_type\": \"TELEGRAM_TRANSFER\", \"status\": \"RUNNING\", \"created_at\": \"2026-01-01T00:09:00\", \"updated_at\": \"2026-01-02T00:09:00\", \"completed\": 3, \"total\": 10, \"current_operation\": \"Moving\", \"current_item\": \"Film.mkv\", \"error\": \"\", \"source\": \"channels\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"preparation\": \"metadata\", \"preparation_jobs\": {\"metadata\": {\"job_id\": \"p1\", \"status\": \"MISSING\", \"error\": \"\"}, \"thumbs\": {\"job_id\": \"gone\", \"status\": \"MISSING\", \"error\": \"\"}, \"\": {\"job_id\": \"5\", \"status\": \"MISSING\", \"error\": \"\"}}}], \"recent\": [], \"verified_transfers\": 0, \"issues\": [], \"collection_error\": \"OperationalError: no such table: transfer_locations\"}",
+   "answer": "{\"job_type\": \"TELEGRAM_TRANSFER\", \"active\": [{\"job_id\": \"t1\", \"job_type\": \"TELEGRAM_TRANSFER\", \"status\": \"RUNNING\", \"created_at\": \"2026-01-01T00:09:00\", \"updated_at\": \"2026-01-02T00:09:00\", \"completed\": 3, \"total\": 10, \"current_operation\": \"Moving\", \"current_item\": \"Film.mkv\", \"error\": \"\", \"source\": \"channels\", \"source_channels\": [\"-1001\"], \"destination_channel\": \"-1002\", \"preparation\": \"metadata\", \"preparation_jobs\": {\"metadata\": {\"job_id\": \"p1\", \"status\": \"MISSING\", \"error\": \"\"}, \"thumbs\": {\"job_id\": \"gone\", \"status\": \"MISSING\", \"error\": \"\"}, \"\": {\"job_id\": \"5\", \"status\": \"MISSING\", \"error\": \"\"}}}], \"recent\": [], \"verified_transfers\": 0, \"issues\": [], \"collection_error\": \"Recent events could not be gathered: the reason is in the logs\"}",
    "area": "telegram_transfer",
    "events": "[]",
    "limit": 8,
@@ -223,7 +223,7 @@
    ]
   },
   {
-   "answer": "{\"job_type\": \"CONTENT_AUTOMATION\", \"active\": [], \"recent\": [], \"children\": [{\"job_id\": \"k1\", \"parent_job_id\": \"c1\", \"job_type\": \"TELEGRAM_TRANSFER\", \"status\": \"RUNNING\", \"created_at\": \"2026-01-01T00:08:00\", \"updated_at\": \"2026-01-02T00:08:00\", \"current_operation\": \"\", \"error\": \"\"}], \"issues\": [], \"counts\": {}, \"prepared\": 0, \"published\": 0, \"cleaned\": 0, \"collection_error\": \"AttributeError: 'list' object has no attribute 'get'\"}",
+   "answer": "{\"job_type\": \"CONTENT_AUTOMATION\", \"active\": [], \"recent\": [], \"children\": [{\"job_id\": \"k1\", \"parent_job_id\": \"c1\", \"job_type\": \"TELEGRAM_TRANSFER\", \"status\": \"RUNNING\", \"created_at\": \"2026-01-01T00:08:00\", \"updated_at\": \"2026-01-02T00:08:00\", \"current_operation\": \"\", \"error\": \"\"}], \"issues\": [], \"counts\": {}, \"prepared\": 0, \"published\": 0, \"cleaned\": 0, \"collection_error\": \"Recent events could not be gathered: the reason is in the logs\"}",
    "area": "content_automation",
    "events": "[]",
    "limit": 8,
@@ -234,7 +234,7 @@
    "tail_asked": []
   },
   {
-   "answer": "{\"job_type\": \"CONTENT_AUTOMATION\", \"active\": [], \"recent\": [], \"children\": [], \"issues\": [], \"counts\": {}, \"prepared\": 0, \"published\": 0, \"cleaned\": 0, \"collection_error\": \"DatabaseError: database disk image is malformed\"}",
+   "answer": "{\"job_type\": \"CONTENT_AUTOMATION\", \"active\": [], \"recent\": [], \"children\": [], \"issues\": [], \"counts\": {}, \"prepared\": 0, \"published\": 0, \"cleaned\": 0, \"collection_error\": \"Recent events could not be gathered: the reason is in the logs\"}",
    "area": "content_automation",
    "events": "[]",
    "limit": 8,
@@ -245,7 +245,7 @@
    "tail_asked": []
   },
   {
-   "answer": "{\"job_type\": \"CONTENT_AUTOMATION\", \"active\": [{\"job_id\": \"c1\", \"status\": \"RUNNING\", \"created_at\": \"2026-01-01T00:20:00\", \"updated_at\": \"2026-01-02T00:20:00\", \"completed\": 1, \"total\": 3, \"current_operation\": \"\", \"current_item\": \"Release\", \"error\": \"\"}], \"recent\": [{\"job_id\": \"c2\", \"status\": \"FAILED\", \"created_at\": \"2026-01-01T00:19:00\", \"updated_at\": \"2026-01-02T00:19:00\", \"completed\": 0, \"total\": 0, \"current_operation\": \"\", \"current_item\": \"\", \"error\": \"no space\"}], \"children\": [{\"job_id\": \"k1\", \"parent_job_id\": \"c1\", \"job_type\": \"METADATA_CHANNEL_PIPELINE\", \"status\": \"RUNNING\", \"created_at\": \"2026-01-01T00:18:00\", \"updated_at\": \"2026-01-02T00:18:00\", \"current_operation\": \"Matching\", \"error\": \"\"}, {\"job_id\": \"k2\", \"parent_job_id\": \"c2\", \"job_type\": \"TELEGRAM_TRANSFER\", \"status\": \"FAILED\", \"created_at\": \"2026-01-01T00:17:00\", \"updated_at\": \"2026-01-02T00:17:00\", \"current_operation\": \"\", \"error\": \"lost\"}], \"issues\": [{\"job_id\": \"c2\", \"source\": \"job\", \"level\": \"ERROR\", \"message\": \"no space\"}], \"counts\": {}, \"prepared\": 0, \"published\": 0, \"cleaned\": 0, \"collection_error\": \"RuntimeError: counts stopped\"}",
+   "answer": "{\"job_type\": \"CONTENT_AUTOMATION\", \"active\": [{\"job_id\": \"c1\", \"status\": \"RUNNING\", \"created_at\": \"2026-01-01T00:20:00\", \"updated_at\": \"2026-01-02T00:20:00\", \"completed\": 1, \"total\": 3, \"current_operation\": \"\", \"current_item\": \"Release\", \"error\": \"\"}], \"recent\": [{\"job_id\": \"c2\", \"status\": \"FAILED\", \"created_at\": \"2026-01-01T00:19:00\", \"updated_at\": \"2026-01-02T00:19:00\", \"completed\": 0, \"total\": 0, \"current_operation\": \"\", \"current_item\": \"\", \"error\": \"no space\"}], \"children\": [{\"job_id\": \"k1\", \"parent_job_id\": \"c1\", \"job_type\": \"METADATA_CHANNEL_PIPELINE\", \"status\": \"RUNNING\", \"created_at\": \"2026-01-01T00:18:00\", \"updated_at\": \"2026-01-02T00:18:00\", \"current_operation\": \"Matching\", \"error\": \"\"}, {\"job_id\": \"k2\", \"parent_job_id\": \"c2\", \"job_type\": \"TELEGRAM_TRANSFER\", \"status\": \"FAILED\", \"created_at\": \"2026-01-01T00:17:00\", \"updated_at\": \"2026-01-02T00:17:00\", \"current_operation\": \"\", \"error\": \"lost\"}], \"issues\": [{\"job_id\": \"c2\", \"source\": \"job\", \"level\": \"ERROR\", \"message\": \"no space\"}], \"counts\": {}, \"prepared\": 0, \"published\": 0, \"cleaned\": 0, \"collection_error\": \"Recent events could not be gathered: the reason is in the logs\"}",
    "area": "content_automation",
    "events": "[]",
    "limit": 8,
@@ -256,7 +256,7 @@
    "tail_asked": []
   },
   {
-   "answer": "{\"job_type\": \"CONTENT_AUTOMATION\", \"active\": [], \"recent\": [], \"children\": [], \"issues\": [], \"counts\": {}, \"prepared\": 0, \"published\": 0, \"cleaned\": 0, \"collection_error\": \"ValueError: invalid literal for int() with base 10: '[1]'\"}",
+   "answer": "{\"job_type\": \"CONTENT_AUTOMATION\", \"active\": [], \"recent\": [], \"children\": [], \"issues\": [], \"counts\": {}, \"prepared\": 0, \"published\": 0, \"cleaned\": 0, \"collection_error\": \"Recent events could not be gathered: the reason is in the logs\"}",
    "area": "content_automation",
    "events": "[]",
    "limit": 8,

@@ -51,7 +51,7 @@ def record(db, job_id, *, status: str = "COMPLETED", progress: float | None = No
 
 def read(db, job_id) -> dict | None:
     try:
-        raw = db.setting(_key(job_id))
+        raw = db.plain_setting(_key(job_id))
         if not raw:
             return None
         return json.loads(raw) if isinstance(raw, str) else dict(raw)

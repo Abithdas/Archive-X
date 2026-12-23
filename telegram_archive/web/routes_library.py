@@ -2158,7 +2158,9 @@ def register_library_routes(
                 # The video itself has moved; never leave its contact sheet
                 # behind in the old channel. Delete it there (the destination
                 # copy could not be made, Archive X regenerates contact sheets).
-                companion_error = f"Contact sheet could not be copied ({type(exc).__name__}: {exc})"
+                db.log(f"Library move: the contact sheet {old_channel}/{old_thumbnail} could not be copied: {type(exc).__name__}: {exc}"[:500], "WARN",
+                       event="library.move_thumbnail_copy_failed")
+                companion_error = "The contact sheet could not be copied (the reason is in the activity log)"
                 try:
                     await telegram.client.delete_messages(source, [old_thumbnail])
                     remaining = await telegram.client.get_messages(source, ids=old_thumbnail)

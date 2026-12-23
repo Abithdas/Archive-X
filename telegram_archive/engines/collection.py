@@ -70,13 +70,13 @@ def default_dir() -> str:
 
 def settings(db) -> dict:
     def get(key):
-        v = db.setting(key)
+        v = db.plain_setting(key)
         return str(v if v not in (None, "") else DEFAULTS[key])
     quality = int(get("collection_quality")) if get("collection_quality").isdigit() else rules.DEFAULT_QUALITY
-    return {"on": get("collection_on") in ("1", "true", "True"), "dir": str(db.setting("collection_dir") or default_dir()),
+    return {"on": get("collection_on") in ("1", "true", "True"), "dir": str(db.plain_setting("collection_dir") or default_dir()),
             "quality": quality if quality in rules.QUALITIES else rules.DEFAULT_QUALITY,
             "max_gb_movie": _num(get("collection_max_gb_movie"), 12), "max_gb_episode": _num(get("collection_max_gb_episode"), 4),
-            "parallel": _parallel(db.setting("collection_parallel"))}
+            "parallel": _parallel(db.plain_setting("collection_parallel"))}
 
 
 def _parallel(v) -> int:

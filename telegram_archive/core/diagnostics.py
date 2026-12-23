@@ -58,6 +58,10 @@ def _redact_text(value: str) -> str:
     return text
 
 
+# What a summary says when its events could not be gathered; the reason is logged (swallowed.note), not sent to the page.
+COLLECTION_ERROR = "Recent events could not be gathered: the reason is in the logs"
+
+
 def _safe(value: Any) -> Any:
     if isinstance(value, dict):
         out = {}
@@ -237,7 +241,8 @@ def _tail_file(path: Path, limit: int = 300) -> list[str]:
         lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
         return [_redact_text(x) for x in lines[-max(1, min(int(limit), 1000)):]]
     except Exception as exc:
-        return [f"<read error: {type(exc).__name__}: {exc}>"]
+        _swallowed_note("diagnostics.tail")   # the reason goes to the log, not to the page
+        return ["<this log could not be read: the reason is in the other logs>"]
 
 
 def event_path() -> Path:
@@ -423,8 +428,9 @@ def telegram_transfer_diagnostics(db, *, limit: int = 12) -> dict[str, Any]:
                 level = str(event.get("level") or "INFO").upper()
                 if level in {"WARN", "ERROR", "CRITICAL"}:
                     result["issues"].append({"job_id": str(event.get("job_id") or details.get("job_id") or ""), "source": "structured_event", "level": level, "event": event_name, "message": message[:1000]})
-    except Exception as exc:
-        result["collection_error"] = f"{type(exc).__name__}: {exc}"
+    except Exception:
+        _swallowed_note("diagnostics.issues")
+        result["collection_error"] = COLLECTION_ERROR
     result["active"] = result["active"][:max(1, min(int(limit), 25))]
     result["recent"] = result["recent"][:max(1, min(int(limit), 25))]
     result["issues"] = result["issues"][:max(1, min(int(limit) * 2, 50))]
@@ -493,8 +499,9 @@ def content_automation_diagnostics(db, *, limit: int = 12) -> dict[str, Any]:
                 level = str(event.get("level") or "INFO").upper()
                 if level in {"WARN", "ERROR", "CRITICAL"}:
                     result["issues"].append({"job_id": str(event.get("job_id") or ""), "source": "structured_event", "level": level, "event": name, "message": message[:1000]})
-    except Exception as exc:
-        result["collection_error"] = f"{type(exc).__name__}: {exc}"
+    except Exception:
+        _swallowed_note("diagnostics.issues")
+        result["collection_error"] = COLLECTION_ERROR
     cap = max(1, min(int(limit), 25))
     result["active"] = result["active"][:cap]
     result["recent"] = result["recent"][:cap]
@@ -579,8 +586,9 @@ def metadata_assets_diagnostics(db, *, limit: int = 12) -> dict[str, Any]:
                     "details": _safe(event.get("details") or {}),
                 })
         result["issues"] = result["issues"][-100:]
-    except Exception as exc:
-        result["collection_error"] = {"type": type(exc).__name__, "message": str(exc)[:1000]}
+    except Exception:
+        _swallowed_note("diagnostics.issues")
+        result["collection_error"] = {"type": "error", "message": COLLECTION_ERROR}
     return _safe(result)
 
 

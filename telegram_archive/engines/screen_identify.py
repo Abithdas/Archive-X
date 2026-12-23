@@ -134,18 +134,19 @@ def http_fetch(url: str, params: dict, headers: dict) -> dict | list:
 
 
 def key_trouble(provider: str, exc: Exception) -> str:
-    """What to tell the person when a provider refused its key, in the provider's own terms."""
-    detail = str(getattr(exc, "detail", "") or exc)
+    """What to tell the person when a provider refused its key: Archive X's own words, chosen by what the provider said. What it said
+    is logged by the caller, not repeated here (the page is never sent an error's text)."""
+    detail = str(getattr(exc, "detail", "") or exc).lower()
     status = getattr(exc, "status", 0)
-    if provider == "omdb" and ("api key" in detail.lower() or status == 401):
-        return "OMDb does not recognise this key (it said: " + detail.rstrip("!.") + "). OMDb emails you an activation link when you ask for a key: open it, then test again."
+    if provider == "omdb" and ("api key" in detail or status == 401):
+        return "OMDb does not recognise this key. OMDb emails you an activation link when you ask for a key: open it, then test again."
     if provider == "tmdb" and status in (401, 403):
         return "TMDB did not accept the key. Use the v3 API key, or the long v4 read token, from themoviedb.org → Settings → API."
     if provider == "opensubtitles" and status in (401, 403):
-        return "OpenSubtitles did not accept the key (it said: " + detail.rstrip("!.") + ")."
+        return "OpenSubtitles did not accept the key."
     if status:
-        return f"The provider answered {status}: {detail}"
-    return "Could not reach the provider: " + detail[:120]
+        return f"The provider answered {int(status)}. What it said is in the activity log."
+    return "Could not reach the provider. The reason is in the activity log."
 
 
 class DbCache:

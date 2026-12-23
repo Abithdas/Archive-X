@@ -458,7 +458,7 @@ class JobContext:
             return checkpoint["payload"]
         # One-way compatibility fallback for jobs created before the generic
         # checkpoint store existed. New writes never use the settings table.
-        return self.db.setting(f"job_state:{self.job_id}", default)
+        return self.db.plain_setting(f"job_state:{self.job_id}", default)
 
     def save_state(self, state: Any):
         job = self.db.get_job(self.job_id) or {}

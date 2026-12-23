@@ -298,7 +298,7 @@ def test_a_refused_key_says_why_and_the_refusal_is_never_kept(tmp_path, monkeypa
     monkeypatch.setattr(sid, "http_fetch", omdb)
     c, H = _client()(db)
     r = c.post("/api/screen/check", json={"provider": "omdb"}, headers=H).json()
-    assert r["ok"] is False and "activation link" in r["error"] and "Invalid API key" in r["error"]
+    assert r["ok"] is False and "activation link" in r["error"] and "Invalid API key" not in r["error"]   # OMDb's reply goes to the log
     state["key_ok"] = True                                                   # the person clicks the link in OMDb's email
     assert c.post("/api/screen/check", json={"provider": "omdb"}, headers=H).json() == {"ok": True}   # the test asks again: nothing was remembered
     # an invalid-key reply that arrives as a normal answer is not written to the cache either

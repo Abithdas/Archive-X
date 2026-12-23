@@ -32,9 +32,18 @@ IDLE_MINUTES = 20              # the server is stopped after this long unused, t
 DEFAULT_MAX_TOKENS = 900
 
 
+AI_FAILED = "The assistant could not answer. The reason is in the activity log."
+
+
 class LocalAIError(RuntimeError):
-    """The local AI runtime failed or is unavailable."""
-    pass
+    """The local AI runtime failed or is unavailable.
+
+    `str(error)` is the whole reason, for the log: it can carry what the model server or the system said. `public` is what the page is
+    shown, always words Archive X wrote: given where the reason is plain words already, otherwise a sentence that sends to the log."""
+
+    def __init__(self, message: str, *, public: str | None = None):
+        super().__init__(message)
+        self.public = public or AI_FAILED
 
 
 def _clean_path(value: str | Path | None) -> Path:
@@ -180,7 +189,7 @@ class LocalAIRuntime:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 raw = resp.read(8 * 1024 * 1024 + 1)
                 if len(raw) > 8 * 1024 * 1024:
-                    raise LocalAIError("Local AI response exceeded 8 MiB")
+                    raise LocalAIError("Local AI response exceeded 8 MiB", public="Local AI response exceeded 8 MiB")
                 return json.loads(raw.decode("utf-8"))
         except urllib.error.HTTPError as exc:
             try:
@@ -191,7 +200,7 @@ class LocalAIRuntime:
         except urllib.error.URLError as exc:
             raise LocalAIError(f"Local AI connection failed: {exc.reason}") from exc
         except TimeoutError as exc:
-            raise LocalAIError("Local AI request timed out") from exc
+            raise LocalAIError("Local AI request timed out", public="The local model did not answer in time.") from exc
         except json.JSONDecodeError as exc:
             raise LocalAIError(f"Local AI returned invalid JSON: {exc}") from exc
 
@@ -275,9 +284,9 @@ class LocalAIRuntime:
         runtime = self.runtime_path
         model = self.model_path
         if runtime is None or not runtime.is_file():
-            raise LocalAIError("The assistant engine is not set up yet")
+            raise LocalAIError("The assistant engine is not set up yet", public="The assistant engine is not set up yet")
         if not model.is_file():
-            raise LocalAIError("The assistant model is not set up yet")
+            raise LocalAIError("The assistant model is not set up yet", public="The assistant model is not set up yet")
         config.AI_DIR.mkdir(parents=True, exist_ok=True)
         self._use_a_free_port()
         args = [
@@ -304,7 +313,8 @@ class LocalAIRuntime:
                 code = self._process.returncode
                 self._process = None
                 tail = self.log_tail(6)
-                raise LocalAIError(f"The assistant engine stopped while starting (exit code {code})." + (f" Its last words: {tail}" if tail else ""))
+                stopped = f"The assistant engine stopped while starting (exit code {code})."
+                raise LocalAIError(stopped + (f" Its last words: {tail}" if tail else ""), public=stopped + " What it said is in the activity log.")
             reachable, _, _ = self._reachable(fresh=True)
             if reachable:
                 self.touch()
@@ -314,7 +324,8 @@ class LocalAIRuntime:
                 on_wait(int(time.monotonic() - began))
             time.sleep(0.5)
         self.stop()
-        raise LocalAIError(f"The assistant did not finish loading within {START_TIMEOUT_S // 60} minutes.")
+        late = f"The assistant did not finish loading within {START_TIMEOUT_S // 60} minutes."
+        raise LocalAIError(late, public=late)
 
     def _watch_idle(self) -> None:
         """Stop the server we started once it has been left alone for `idle_minutes`, so a model is not holding gigabytes of memory all day."""
@@ -450,7 +461,7 @@ class LocalAIRuntime:
         except urllib.error.URLError as exc:
             raise LocalAIError(f"Local AI connection failed: {exc.reason}") from exc
         except TimeoutError as exc:
-            raise LocalAIError("Local AI request timed out") from exc
+            raise LocalAIError("Local AI request timed out", public="The local model did not answer in time.") from exc
 
     def close(self) -> None:
         self.stop()
