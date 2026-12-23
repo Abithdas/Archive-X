@@ -444,12 +444,18 @@ def test_each_mode_lists_only_its_own_folders(tmp_path):
     assert [f["title"] for f in r["folders"]] == ["Films"] and r["hidden"] == 1
 
 
-def test_a_scan_in_progress_shows_as_a_lane_with_time_and_a_guess(tmp_path):
+def test_a_scan_in_progress_shows_as_a_lane_with_time_and_a_guess(tmp_path, monkeypatch):
+    from conftest import wait_for_scans
     from telegram_archive.engines import local_videos as lv
     db = Database(tmp_path / "l.db")
     c, H = _client(db)
     sid = c.post("/api/local-folders", json={"path": str(tmp_path), "content_rating": "sfw"}, headers=H).json()["id"]   # a lane shows in the mode its folder belongs to
-    time.sleep(0.5)
+    wait_for_scans()   # the scan the add started has ended: it would otherwise write its own lane state over the one set below
+    # The scan states are module-wide and keyed by folder number, which every test's database reuses: start from none, so only this folder's scan is on the lanes
+    monkeypatch.setattr(ls, "_progress", {})
+    monkeypatch.setattr(lv, "_state", {})
+    idle = c.get("/api/telegram-transfer/lanes").json()
+    assert [r for r in idle["jobs"] if r["type"] == "LOCAL_SCAN"] == [] and idle["other_mode_jobs"] == {"count": 0, "running": 0}
     key = int(ls.channel_id(sid))            # the key local_videos.process stores a folder's preparation under
     lv._state[key] = {"running": True, "total": 10, "done": 4, "failed": 0, "workers": 2, "started": time.time() - 40}
     try:
@@ -467,7 +473,8 @@ def test_a_scan_in_progress_shows_as_a_lane_with_time_and_a_guess(tmp_path):
         lv._state.pop(key, None)
 
 
-def test_an_nsfw_folders_preparation_is_hidden_and_counted_in_sfw_mode(tmp_path):
+def test_an_nsfw_folders_preparation_is_hidden_and_counted_in_sfw_mode(tmp_path, monkeypatch):
+    from conftest import wait_for_scans
     from telegram_archive.engines import local_videos as lv
     private = tmp_path / "Private"
     private.mkdir()
@@ -475,7 +482,9 @@ def test_an_nsfw_folders_preparation_is_hidden_and_counted_in_sfw_mode(tmp_path)
     c, H = _client(db)
     assert c.post("/api/content-mode", json={"mode": "nsfw", "new_pin": "2468"}, headers=H).status_code == 200
     sid = c.post("/api/local-folders", json={"path": str(private), "content_rating": "nsfw"}, headers=H).json()["id"]
-    time.sleep(0.5)
+    wait_for_scans()   # as in the test above: the add's own scan has ended and no other folder's state is on the lanes
+    monkeypatch.setattr(ls, "_progress", {})
+    monkeypatch.setattr(lv, "_state", {})
     key = int(ls.channel_id(sid))
     lv._state[key] = {"running": True, "total": 8, "done": 2, "failed": 0, "workers": 2, "started": time.time() - 10}
     try:
