@@ -33,10 +33,6 @@ function mount(over: (u: string) => Response | undefined = () => undefined) {
   return urls
 }
 
-// These two mount the whole Home page and switch through its parts, several seconds of work in the test DOM when the suite runs in
-// parallel, so they get more than the default 5 s.
-const SLOW = 15_000
-
 describe('SFW Home', () => {
   const CARD = { cid: '', mid: 0, title: 'The Matrix', sub: '1999', image: '', pct: 60, left: 7, resume: true, addon: { kind: 'movie', ident: 'tt0133093', season: null, episode: null } }
   const withCard = (resume: Response) => mount((url) => url.startsWith('/api/screen/home') ? json({ ...HOME, continue: [CARD] }) : url === '/api/screen/stream-resume' ? resume : undefined)
@@ -53,7 +49,7 @@ describe('SFW Home', () => {
     const dialog = await screen.findByRole('dialog', { name: 'Downloads' })
     expect(within(dialog).getByRole('tab', { name: /^Kept/ })).toBeInTheDocument()        // what used to be the Collection page lives in the window
     expect(within(dialog).getByRole('tab', { name: 'Settings' })).toBeInTheDocument()
-  }, SLOW)
+  })
   it('starts a remembered add-on title again at once, in full screen, instead of opening its title page', async () => {
     const request = vi.fn(async () => undefined)
     document.documentElement.requestFullscreen = request as never
@@ -118,7 +114,7 @@ describe('SFW Home', () => {
     expect(screen.queryByRole('list', { name: 'Catalogue' })).not.toBeInTheDocument()          // prepared, but not shown
     await toDiscover()
     expect(screen.getByRole('list', { name: 'Catalogue' })).toBeInTheDocument()                  // there at once
-  }, SLOW)
+  })
 
   it('has one tab bar, at the same place whichever part is open, and one page heading', async () => {
     mount()

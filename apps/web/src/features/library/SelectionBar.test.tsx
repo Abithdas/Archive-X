@@ -39,13 +39,10 @@ const mount = (reply: (url: string, body: Record<string, unknown> | undefined, n
   render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><SelectionBar visible={VISIBLE} /></QueryClientProvider>)
   return calls
 }
-// A closed menu is a hidden popover, and a hidden element has no accessible name, so the menu is found by its label.
-const closedMenu = (name: string) => {
-  const m = screen.getAllByRole('menu', { hidden: true }).find((e) => e.getAttribute('aria-label') === name)
-  if (!m) throw new Error(`no menu labelled ${name}`)
-  return m
+const menuItem = (menu: string, name: string) => {
+  const m = screen.getByRole('menu', { name, hidden: true })
+  return within(m).getByRole('menuitem', { name: menu, hidden: true })
 }
-const menuItem = (menu: string, name: string) => within(closedMenu(name)).getByRole('menuitem', { name: menu, hidden: true })
 const posts = (c: Call[], url: string) => c.filter((x) => x.url === url && x.method === 'POST')
 
 describe('selection bar', () => {
