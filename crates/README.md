@@ -69,6 +69,8 @@ Python's own function on the Python fake and `tests/range.rs` replays it on the 
 parts, and the pins of a scan; `gen_range_cache_vectors.py` records Python's and `tests/range_cache.rs` replays it.
 `ax_telegram::transport::RangeSource` is the reader of one file built on both (`core/telegram_range_transport.py`): blocks, retries,
 the fingerprint lane; `gen_range_transport_vectors.py` records Python's and `tests/transport.rs` replays it.
+`ax_telegram::channels` holds the marked peer ids, the channel index's freshness and a channel sync's checks; `gen_channel_helpers_vectors.py`
+records Python's and `tests/channel_helpers.rs` replays it.
 
 ```bash
 python tools/parity/gen_fake_telegram_vectors.py     # record the Python fake's answers
