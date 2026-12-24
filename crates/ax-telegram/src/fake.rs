@@ -172,7 +172,15 @@ impl World {
     }
 
     fn message(&self, m: &StoredMessage) -> Message {
-        Message { id: m.id, peer: m.peer, text: m.text.clone(), date: m.date.clone(), document: m.document.map(|id| self.document(id)), forwarded_from: m.forwarded_from }
+        Message {
+            id: m.id,
+            peer: m.peer,
+            text: m.text.clone(),
+            date: m.date.clone(),
+            document: m.document.map(|id| self.document(id)),
+            photo: None,
+            forwarded_from: m.forwarded_from,
+        }
     }
 
     fn post(&mut self, peer: i64, mut stored: StoredMessage) -> Message {

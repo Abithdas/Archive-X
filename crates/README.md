@@ -73,6 +73,8 @@ the fingerprint lane; `gen_range_transport_vectors.py` records Python's and `tes
 records Python's and `tests/channel_helpers.rs` replays it.
 `ax_telegram::media_range::MediaRangeSource` is the media reader (`core/telegram_media_range_resource.py`): precise reads and whole-MiB
 chunks; `gen_media_range_vectors.py` records Python's and `tests/media_range.rs` replays it.
+`ax_telegram::move_cleanup` deletes the sources of verified moves (`telegram_registry.retry_pending_move_deletions`) on the rows of
+`ax_db::telegram_registry`; `gen_telegram_registry_vectors.py` records both and `tests/move_cleanup.rs` replays the passes.
 
 ```bash
 python tools/parity/gen_fake_telegram_vectors.py     # record the Python fake's answers

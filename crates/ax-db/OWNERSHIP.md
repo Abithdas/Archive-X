@@ -52,6 +52,10 @@ These crates are ports of Python code. They were replayed against Python on a te
 | `ai_evidence_history` | `archive.db` | Python | `crates/ax-ai/src/persistence.rs` | Phase 5 |
 | `ai_findings` | `archive.db` | Python | `crates/ax-ai/src/findings.rs` | Phase 5 |
 | `ai_knowledge` | `archive.db` | Python | `crates/ax-ai/src/knowledge.rs` | Phase 5 |
+| `telegram_document_registry` | `archive.db` | Python | `crates/ax-db/src/telegram_registry.rs` | Phase 4 (the Telegram scan and move routes) |
+| `telegram_document_locations` | `archive.db` | Python | `crates/ax-db/src/telegram_registry.rs` | Phase 4 (the Telegram scan and move routes) |
+| `telegram_channel_registry_state` | `archive.db` | Python | `crates/ax-db/src/telegram_registry.rs` | Phase 4 (the Telegram scan and move routes) |
+| `telegram_move_cleanup` | `archive.db` | Python | `crates/ax-db/src/telegram_registry.rs` | Phase 4 (the Telegram scan and move routes) |
 
 ## Opening an old database
 

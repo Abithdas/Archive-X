@@ -11,6 +11,7 @@
 pub mod channels;
 pub mod fake;
 pub mod media_range;
+pub mod move_cleanup;
 pub mod range;
 pub mod range_cache;
 pub mod transport;
@@ -108,6 +109,8 @@ pub struct Message {
     pub text: String,
     pub date: String,
     pub document: Option<Document>,
+    /// The photo's Telegram id, when the message is a photo (the fake has none).
+    pub photo: Option<i64>,
     pub forwarded_from: Option<i64>,
 }
 

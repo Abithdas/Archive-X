@@ -6,6 +6,8 @@ license = "GPL-3.0-or-later"
 description = "Telegram for the Rust backend: the TelegramApi trait every Telegram call goes through, and a fake Telegram for tests"
 
 [dependencies]
+# the registry's rows of moved sources still to be deleted (move_cleanup)
+ax-db = { path = "../ax-db" }
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 tokio = { version = "1", features = ["sync", "time"] }
 # the photo a channel sync sends (channels::normalize_telegram_photo)
