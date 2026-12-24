@@ -107,3 +107,38 @@ def test_upload_forward_edit_and_delete_change_the_world():
     sent, moved, gone = asyncio.run(go())
     assert sent.file.size == 4 * 1024**3 and gone is None
     assert moved.text == "Big (2026)" and moved.document.id == sent.document.id and moved.fwd_from is not None
+
+
+def test_the_blocking_range_reader_reaches_telegram_and_shares_its_blocks():
+    """`DirectTelegramRangeSource` (core/telegram_range_transport.py), the reader of metadata matching, page enrichment and the
+    settings and entity probes. It used to claim a block in the shared cache, then ask for it with `cache_policy="coalesce"`,
+    which saw its own claim and waited 90 s for itself, retried, and never asked Telegram."""
+    import importlib
+    import threading
+
+    from telegram_archive.core import scan_range_cache
+    from telegram_archive.core.telegram_range_transport import DirectTelegramRangeSource
+
+    importlib.reload(scan_range_cache)
+    tg = FakeTelegram(world())
+    loop = asyncio.new_event_loop()
+    thread = threading.Thread(target=loop.run_forever, daemon=True)
+    thread.start()
+    try:
+        msg = asyncio.run_coroutine_threadsafe(message(tg), loop).result(5)
+        source = DirectTelegramRangeSource(tg, msg, loop)
+        got: list = []
+        reader = threading.Thread(target=lambda: got.append(source.get_range_sync(1000, 600_000)), daemon=True)
+        reader.start()
+        reader.join(10)
+        assert got, "the reader is still waiting after 10 s"
+        assert got[0] == document_bytes(DOC, 1000, 600_000)
+        assert tg.calls["get_file"] == 2                     # two 512 KiB blocks
+        again = DirectTelegramRangeSource(tg, msg, loop)     # another reader: the shared cache answers
+        assert again.get_range_sync(5000, 10_000) == document_bytes(DOC, 5000, 10_000)
+        assert tg.calls["get_file"] == 2
+        assert scan_range_cache.stats()["inflight_ranges"] == 0
+    finally:
+        loop.call_soon_threadsafe(loop.stop)
+        thread.join(5)
+        importlib.reload(scan_range_cache)
