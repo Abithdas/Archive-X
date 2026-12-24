@@ -8,12 +8,19 @@ description = "Telegram for the Rust backend: the TelegramApi trait every Telegr
 [dependencies]
 # the registry's rows of moved sources still to be deleted (move_cleanup)
 ax-db = { path = "../ax-db" }
+# Python's casefold (safe_message_move's file-name checks)
+ax-core = { path = "../ax-core" }
+# Python's repr of a name in an error text (safe_move)
+ax-config = { path = "../ax-config" }
+# a copied message's file reference, as Python's base64 (safe_message_move)
+base64 = "0.22"
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 tokio = { version = "1", features = ["sync", "time"] }
 # the photo a channel sync sends (channels::normalize_telegram_photo)
 image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif"] }
 
 [dev-dependencies]
+regex = "1"
 base64 = "0.22"
 sha2 = "0.10"
 tokio = { version = "1", features = ["sync", "rt", "macros", "time"] }

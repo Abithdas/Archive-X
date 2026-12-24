@@ -77,6 +77,8 @@ chunks; `gen_media_range_vectors.py` records Python's and `tests/media_range.rs`
 `ax_db::telegram_registry`; `gen_telegram_registry_vectors.py` records both and `tests/move_cleanup.rs` replays the passes.
 `ax_telegram::transfer` times and paces a transfer (`transfer_timing.py`, `transfer_progress.py`); `gen_transfer_vectors.py` records
 Python's and `tests/transfer.rs` replays it.
+`ax_telegram::safe_move` moves messages copy-first (`safe_message_move.py`), with the names of `ax_telegram::media_names`;
+`gen_safe_move_vectors.py` records Python's and `tests/safe_move.rs` replays it.
 
 ```bash
 python tools/parity/gen_fake_telegram_vectors.py     # record the Python fake's answers

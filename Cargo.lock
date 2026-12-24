@@ -456,9 +456,12 @@ dependencies = [
 name = "ax-telegram"
 version = "0.1.0"
 dependencies = [
+ "ax-config",
+ "ax-core",
  "ax-db",
  "base64 0.22.1",
  "image",
+ "regex",
  "serde_json",
  "sha2",
  "tokio",

@@ -10,10 +10,12 @@
 
 pub mod channels;
 pub mod fake;
+pub mod media_names;
 pub mod media_range;
 pub mod move_cleanup;
 pub mod range;
 pub mod range_cache;
+pub mod safe_move;
 pub mod transfer;
 pub mod transport;
 

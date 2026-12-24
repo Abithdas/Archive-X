@@ -276,6 +276,13 @@ impl FakeTelegram {
         self.world().reads.clone()
     }
 
+    /// What a channel holds now, oldest first: (message id, document id, the channel it was forwarded from). Not a call: nothing is
+    /// counted or logged. Empty for a channel the world does not have.
+    pub fn held(&self, peer: i64) -> Vec<(i64, Option<i64>, Option<i64>)> {
+        let w = self.world();
+        w.channels.get(&peer).map(|ch| ch.messages.values().map(|m| (m.id, m.document, m.forwarded_from)).collect()).unwrap_or_default()
+    }
+
     /// The file reference a document has now.
     pub fn reference(&self, document_id: i64) -> Option<Vec<u8>> {
         let w = self.world();
