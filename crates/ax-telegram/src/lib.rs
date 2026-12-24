@@ -11,6 +11,7 @@
 pub mod fake;
 pub mod range;
 pub mod range_cache;
+pub mod transport;
 
 use std::fmt;
 use std::future::Future;
