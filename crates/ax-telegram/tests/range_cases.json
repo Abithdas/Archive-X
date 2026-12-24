@@ -6,6 +6,11 @@
     "len": 2100000,
     "sha256": "de0da34d60fab6827d5db13b42469773dae6a5d829f30813911f3e7a3c616f53"
    },
+   "cache": {
+    "files": [],
+    "inflight": 0
+   },
+   "cached": [],
    "calls": {
     "get_file": 3,
     "get_messages": 1
@@ -14,6 +19,7 @@
    "governor": false,
    "name": "across mebibytes at an odd offset",
    "offset": 1000001,
+   "policy": "none",
    "reads": [
     [
      7001,
@@ -59,6 +65,11 @@
     "len": 3146228,
     "sha256": "852fc8ec16a3029373f1f2e6338abf7c094eaf2542a07519ead863a20e658dae"
    },
+   "cache": {
+    "files": [],
+    "inflight": 0
+   },
+   "cached": [],
    "calls": {
     "get_file": 4,
     "get_messages": 1
@@ -67,6 +78,7 @@
    "governor": false,
    "name": "whole file",
    "offset": 0,
+   "policy": "none",
    "reads": [
     [
      7001,
@@ -117,6 +129,11 @@
     "len": 100,
     "sha256": "ad9f6b4c4eca6df653933f83990457323d4dc2990395a41e85c25501f9550361"
    },
+   "cache": {
+    "files": [],
+    "inflight": 0
+   },
+   "cached": [],
    "calls": {
     "get_file": 1,
     "get_messages": 1
@@ -125,6 +142,7 @@
    "governor": false,
    "name": "past the end is clipped",
    "offset": 3146128,
+   "policy": "none",
    "reads": [
     [
      7001,
@@ -160,6 +178,11 @@
     "len": 0,
     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
    },
+   "cache": {
+    "files": [],
+    "inflight": 0
+   },
+   "cached": [],
    "calls": {
     "get_messages": 1
    },
@@ -167,6 +190,7 @@
    "governor": false,
    "name": "at the end is empty",
    "offset": 3146228,
+   "policy": "none",
    "reads": [],
    "scoped": false,
    "world": {
@@ -196,6 +220,11 @@
     "len": 0,
     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
    },
+   "cache": {
+    "files": [],
+    "inflight": 0
+   },
+   "cached": [],
    "calls": {
     "get_messages": 1
    },
@@ -203,6 +232,7 @@
    "governor": false,
    "name": "nothing asked",
    "offset": 5,
+   "policy": "none",
    "reads": [],
    "scoped": false,
    "world": {
@@ -232,6 +262,11 @@
     "len": 1,
     "sha256": "6e3faf1e27d45fca70234ae8f6f0a734622cff8a6ea824b7f60d3ffafa2a4654"
    },
+   "cache": {
+    "files": [],
+    "inflight": 0
+   },
+   "cached": [],
    "calls": {
     "get_file": 1,
     "get_messages": 1
@@ -240,6 +275,7 @@
    "governor": false,
    "name": "one byte inside a kibibyte",
    "offset": 1500,
+   "policy": "none",
    "reads": [
     [
      7001,
@@ -274,6 +310,11 @@
    "answer": {
     "error": "no_document"
    },
+   "cache": {
+    "files": [],
+    "inflight": 0
+   },
+   "cached": [],
    "calls": {
     "get_messages": 1
    },
@@ -281,6 +322,7 @@
    "governor": false,
    "name": "a message with no document",
    "offset": 0,
+   "policy": "none",
    "reads": [],
    "scoped": false,
    "world": {
@@ -304,6 +346,11 @@
     "len": 3145728,
     "sha256": "3552c16725aa7d1e0fb9c4842a31613485bcd43e608bb882988430b9a7d329d4"
    },
+   "cache": {
+    "files": [],
+    "inflight": 0
+   },
+   "cached": [],
    "calls": {
     "get_file": 4,
     "get_messages": 2
@@ -318,6 +365,7 @@
    "governor": true,
    "name": "reference expires, governor told",
    "offset": 0,
+   "policy": "none",
    "reads": [
     [
      7001,
@@ -369,6 +417,11 @@
     "len": 3145728,
     "sha256": "3552c16725aa7d1e0fb9c4842a31613485bcd43e608bb882988430b9a7d329d4"
    },
+   "cache": {
+    "files": [],
+    "inflight": 0
+   },
+   "cached": [],
    "calls": {
     "get_file": 4,
     "get_messages": 2
@@ -377,6 +430,7 @@
    "governor": false,
    "name": "reference expires, no governor",
    "offset": 0,
+   "policy": "none",
    "reads": [
     [
      7001,
@@ -427,6 +481,11 @@
    "answer": {
     "error": "file_reference_expired"
    },
+   "cache": {
+    "files": [],
+    "inflight": 0
+   },
+   "cached": [],
    "calls": {
     "get_file": 4,
     "get_messages": 2
@@ -435,6 +494,7 @@
    "governor": false,
    "name": "reference expires twice",
    "offset": 0,
+   "policy": "none",
    "reads": [
     [
      7001,
@@ -485,6 +545,11 @@
    "answer": {
     "error": "file_reference_expired"
    },
+   "cache": {
+    "files": [],
+    "inflight": 0
+   },
+   "cached": [],
    "calls": {
     "get_file": 1,
     "get_messages": 2
@@ -493,6 +558,7 @@
    "governor": false,
    "name": "refresh fails",
    "offset": 0,
+   "policy": "none",
    "reads": [],
    "scoped": false,
    "world": {
@@ -535,6 +601,11 @@
     "len": 2097152,
     "sha256": "349e122a6768c4e69658c0da58966664021578160e32ab7fb4da8c6a44a8d6ba"
    },
+   "cache": {
+    "files": [],
+    "inflight": 0
+   },
+   "cached": [],
    "calls": {
     "get_file": 3,
     "get_messages": 1
@@ -553,6 +624,7 @@
    "governor": false,
    "name": "floodwait slept once",
    "offset": 0,
+   "policy": "none",
    "reads": [
     [
      7001,
@@ -601,6 +673,11 @@
     "len": 2097152,
     "sha256": "349e122a6768c4e69658c0da58966664021578160e32ab7fb4da8c6a44a8d6ba"
    },
+   "cache": {
+    "files": [],
+    "inflight": 0
+   },
+   "cached": [],
    "calls": {
     "get_file": 3,
     "get_messages": 1
@@ -621,6 +698,7 @@
    "governor": true,
    "name": "floodwait noted by the governor",
    "offset": 0,
+   "policy": "none",
    "reads": [
     [
      7001,
@@ -669,6 +747,11 @@
     "error": "flood_wait",
     "seconds": 9
    },
+   "cache": {
+    "files": [],
+    "inflight": 0
+   },
+   "cached": [],
    "calls": {
     "get_file": 2,
     "get_messages": 1
@@ -687,6 +770,7 @@
    "governor": false,
    "name": "two floodwaits: the second is raised",
    "offset": 0,
+   "policy": "none",
    "reads": [],
    "scoped": false,
    "world": {
@@ -730,6 +814,11 @@
     "error": "flood_wait",
     "seconds": 5
    },
+   "cache": {
+    "files": [],
+    "inflight": 0
+   },
+   "cached": [],
    "calls": {
     "get_file": 3,
     "get_messages": 1
@@ -757,6 +846,7 @@
    "governor": true,
    "name": "scoped: two waited, the third raised",
    "offset": 0,
+   "policy": "none",
    "reads": [],
    "scoped": true,
    "world": {
@@ -806,6 +896,11 @@
     "len": 1048576,
     "sha256": "be479517bed462aa35c21eb743c1dad2cbe0d1eec0109bb6df7ab39d817c1f7a"
    },
+   "cache": {
+    "files": [],
+    "inflight": 0
+   },
+   "cached": [],
    "calls": {
     "get_file": 3,
     "get_messages": 1
@@ -833,6 +928,7 @@
    "governor": false,
    "name": "scoped: two waited, then read",
    "offset": 0,
+   "policy": "none",
    "reads": [
     [
      7001,
@@ -882,6 +978,11 @@
     "error": "flood_wait",
     "seconds": 0
    },
+   "cache": {
+    "files": [],
+    "inflight": 0
+   },
+   "cached": [],
    "calls": {
     "get_file": 1,
     "get_messages": 1
@@ -890,6 +991,7 @@
    "governor": false,
    "name": "a floodwait of 0 s is not waited",
    "offset": 0,
+   "policy": "none",
    "reads": [],
    "scoped": false,
    "world": {
@@ -926,6 +1028,11 @@
    "answer": {
     "error": "channel_private"
    },
+   "cache": {
+    "files": [],
+    "inflight": 0
+   },
+   "cached": [],
    "calls": {
     "get_file": 2,
     "get_messages": 1
@@ -934,6 +1041,7 @@
    "governor": false,
    "name": "another error goes back",
    "offset": 0,
+   "policy": "none",
    "reads": [
     [
      7001,
@@ -966,6 +1074,719 @@
       "call": 2,
       "error": "channel_private",
       "method": "get_file"
+     }
+    ]
+   }
+  },
+  {
+   "amount": 5000,
+   "answer": {
+    "len": 5000,
+    "sha256": "587cf1463b3b6d3a083242ef1d49440c95c8241f2513978eb57b6137dbaf3f52"
+   },
+   "cache": {
+    "files": [
+     [
+      [
+       -1001000000001,
+       10,
+       3146228
+      ],
+      [
+       [
+        0,
+        8192
+       ]
+      ]
+     ]
+    ],
+    "inflight": 0
+   },
+   "cached": [
+    [
+     0,
+     8192
+    ]
+   ],
+   "calls": {
+    "get_messages": 1
+   },
+   "events": [],
+   "governor": false,
+   "name": "caller: a whole hit makes no request",
+   "offset": 1000,
+   "policy": "caller",
+   "reads": [],
+   "scoped": false,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 3146228
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ]
+   }
+  },
+  {
+   "amount": 5000,
+   "answer": {
+    "len": 5000,
+    "sha256": "587cf1463b3b6d3a083242ef1d49440c95c8241f2513978eb57b6137dbaf3f52"
+   },
+   "cache": {
+    "files": [
+     [
+      [
+       -1001000000001,
+       10,
+       3146228
+      ],
+      [
+       [
+        0,
+        2048
+       ]
+      ]
+     ]
+    ],
+    "inflight": 0
+   },
+   "cached": [
+    [
+     0,
+     2048
+    ]
+   ],
+   "calls": {
+    "get_file": 1,
+    "get_messages": 1
+   },
+   "events": [],
+   "governor": false,
+   "name": "caller: a partial hit reads all and stores nothing",
+   "offset": 1000,
+   "policy": "caller",
+   "reads": [
+    [
+     7001,
+     0,
+     6144
+    ]
+   ],
+   "scoped": false,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 3146228
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ]
+   }
+  },
+  {
+   "amount": 5000,
+   "answer": {
+    "len": 5000,
+    "sha256": "587cf1463b3b6d3a083242ef1d49440c95c8241f2513978eb57b6137dbaf3f52"
+   },
+   "cache": {
+    "files": [
+     [
+      [
+       -1001000000001,
+       10,
+       3146228
+      ],
+      [
+       [
+        0,
+        8192
+       ]
+      ]
+     ]
+    ],
+    "inflight": 0
+   },
+   "cached": [
+    [
+     0,
+     8192
+    ]
+   ],
+   "calls": {
+    "get_file": 1,
+    "get_messages": 1
+   },
+   "events": [],
+   "governor": false,
+   "name": "none: the cache is not looked at",
+   "offset": 1000,
+   "policy": "none",
+   "reads": [
+    [
+     7001,
+     0,
+     6144
+    ]
+   ],
+   "scoped": false,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 3146228
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ]
+   }
+  },
+  {
+   "amount": 5000,
+   "answer": {
+    "len": 5000,
+    "sha256": "587cf1463b3b6d3a083242ef1d49440c95c8241f2513978eb57b6137dbaf3f52"
+   },
+   "cache": {
+    "files": [
+     [
+      [
+       -1001000000001,
+       10,
+       3146228
+      ],
+      [
+       [
+        512,
+        6000
+       ]
+      ]
+     ]
+    ],
+    "inflight": 0
+   },
+   "cached": [
+    [
+     512,
+     6000
+    ]
+   ],
+   "calls": {
+    "get_messages": 1
+   },
+   "events": [],
+   "governor": false,
+   "name": "coalesce: a whole hit makes no request",
+   "offset": 1000,
+   "policy": "coalesce",
+   "reads": [],
+   "scoped": false,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 3146228
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ]
+   }
+  },
+  {
+   "amount": 3145728,
+   "answer": {
+    "len": 3145728,
+    "sha256": "3552c16725aa7d1e0fb9c4842a31613485bcd43e608bb882988430b9a7d329d4"
+   },
+   "cache": {
+    "files": [
+     [
+      [
+       -1001000000001,
+       10,
+       3146228
+      ],
+      [
+       [
+        0,
+        3145728
+       ]
+      ]
+     ]
+    ],
+    "inflight": 0
+   },
+   "cached": [
+    [
+     4096,
+     1000000
+    ],
+    [
+     2097162,
+     300
+    ]
+   ],
+   "calls": {
+    "get_file": 5,
+    "get_messages": 1
+   },
+   "events": [],
+   "governor": false,
+   "name": "coalesce: only the missing parts are fetched and stored",
+   "offset": 0,
+   "policy": "coalesce",
+   "reads": [
+    [
+     7001,
+     0,
+     4096
+    ],
+    [
+     7001,
+     1003520,
+     45056
+    ],
+    [
+     7001,
+     1048576,
+     1048576
+    ],
+    [
+     7001,
+     2097152,
+     1024
+    ],
+    [
+     7001,
+     2097152,
+     1048576
+    ]
+   ],
+   "scoped": false,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 3146228
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ]
+   }
+  },
+  {
+   "amount": 2100000,
+   "answer": {
+    "len": 2100000,
+    "sha256": "de0da34d60fab6827d5db13b42469773dae6a5d829f30813911f3e7a3c616f53"
+   },
+   "cache": {
+    "files": [
+     [
+      [
+       -1001000000001,
+       10,
+       3146228
+      ],
+      [
+       [
+        999424,
+        2101248
+       ]
+      ]
+     ]
+    ],
+    "inflight": 0
+   },
+   "cached": [],
+   "calls": {
+    "get_file": 3,
+    "get_messages": 1
+   },
+   "events": [],
+   "governor": false,
+   "name": "coalesce: nothing cached",
+   "offset": 1000001,
+   "policy": "coalesce",
+   "reads": [
+    [
+     7001,
+     999424,
+     49152
+    ],
+    [
+     7001,
+     1048576,
+     1048576
+    ],
+    [
+     7001,
+     2097152,
+     1003520
+    ]
+   ],
+   "scoped": false,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 3146228
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ]
+   }
+  },
+  {
+   "amount": 3000,
+   "answer": {
+    "len": 3000,
+    "sha256": "30612cd8d08743636d5faba3ab8f23032e06ff4f1ac3ffa425d8f538ba3fb60b"
+   },
+   "cache": {
+    "files": [
+     [
+      [
+       -1001000000001,
+       10,
+       3146228
+      ],
+      [
+       [
+        3142656,
+        3572
+       ]
+      ]
+     ]
+    ],
+    "inflight": 0
+   },
+   "cached": [
+    [
+     3143228,
+     1000
+    ]
+   ],
+   "calls": {
+    "get_file": 3,
+    "get_messages": 1
+   },
+   "events": [],
+   "governor": false,
+   "name": "coalesce: a gap past the cached end of the file",
+   "offset": 3143228,
+   "policy": "coalesce",
+   "reads": [
+    [
+     7001,
+     3142656,
+     1024
+    ],
+    [
+     7001,
+     3143680,
+     2048
+    ],
+    [
+     7001,
+     3145728,
+     1024
+    ]
+   ],
+   "scoped": false,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 3146228
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ]
+   }
+  },
+  {
+   "amount": 2097152,
+   "answer": {
+    "error": "channel_private"
+   },
+   "cache": {
+    "files": [
+     [
+      [
+       -1001000000001,
+       10,
+       3146228
+      ],
+      [
+       [
+        0,
+        1052672
+       ]
+      ]
+     ]
+    ],
+    "inflight": 0
+   },
+   "cached": [
+    [
+     1048576,
+     4096
+    ]
+   ],
+   "calls": {
+    "get_file": 2,
+    "get_messages": 1
+   },
+   "events": [],
+   "governor": false,
+   "name": "coalesce: an error releases the claim",
+   "offset": 0,
+   "policy": "coalesce",
+   "reads": [
+    [
+     7001,
+     0,
+     1048576
+    ]
+   ],
+   "scoped": false,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 3146228
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ],
+    "faults": [
+     {
+      "call": 2,
+      "error": "channel_private",
+      "method": "get_file"
+     }
+    ]
+   }
+  },
+  {
+   "amount": 3145728,
+   "answer": {
+    "len": 3145728,
+    "sha256": "3552c16725aa7d1e0fb9c4842a31613485bcd43e608bb882988430b9a7d329d4"
+   },
+   "cache": {
+    "files": [
+     [
+      [
+       -1001000000001,
+       10,
+       3146228
+      ],
+      [
+       [
+        0,
+        3145728
+       ]
+      ]
+     ]
+    ],
+    "inflight": 0
+   },
+   "cached": [
+    [
+     1048576,
+     4096
+    ]
+   ],
+   "calls": {
+    "get_file": 4,
+    "get_messages": 2
+   },
+   "events": [
+    [
+     "reference_refreshed",
+     -1001000000001,
+     10
+    ]
+   ],
+   "governor": true,
+   "name": "coalesce: an expired reference inside a gap",
+   "offset": 0,
+   "policy": "coalesce",
+   "reads": [
+    [
+     7001,
+     0,
+     1048576
+    ],
+    [
+     7001,
+     1052672,
+     1044480
+    ],
+    [
+     7001,
+     2097152,
+     1048576
+    ],
+    [
+     7001,
+     2097152,
+     1048576
+    ]
+   ],
+   "scoped": false,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 3146228
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ],
+    "reference_lifetime": 2
+   }
+  },
+  {
+   "amount": 100,
+   "answer": {
+    "error": "short_read"
+   },
+   "cache": {
+    "files": [],
+    "inflight": 0
+   },
+   "cached": [],
+   "calls": {
+    "get_file": 1,
+    "get_messages": 1
+   },
+   "events": [],
+   "governor": false,
+   "name": "coalesce: no key without a size",
+   "offset": 0,
+   "policy": "coalesce",
+   "reads": [
+    [
+     7001,
+     0,
+     1024
+    ]
+   ],
+   "scoped": false,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 0
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
      }
     ]
    }

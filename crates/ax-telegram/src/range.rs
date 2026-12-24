@@ -11,14 +11,25 @@
 //!   expiry, or a message that is gone or cannot be read, gives the error back. (A message read again that has lost its document
 //!   also gives the expiry back; Python then fails on the missing document instead.)
 //! - Any other error goes back to the caller as it is.
+//! - **The shared read cache** ([`RangeCache`], with [`CachePolicy`]). With `Caller` or `Coalesce`, a range already cached whole is
+//!   answered from it with no request. With `Coalesce`, the read also claims the parts of the aligned range that are missing, waits
+//!   when another reader is fetching an overlapping part (at most 90 s in all, looking again every 5 s), fetches only its own parts,
+//!   stores every answer, and answers from the cache, or from what it fetched when the cache has already let it go. When neither
+//!   covers the range, it reads the whole range directly.
 //!
-//! Not ported here, each with its own unit: the shared read cache (`scan_range_cache`, the `cache_policy` of Python), the
-//! governor's download lanes and per-DC slots (`ax_jobs::governor_runtime`), the move to another DC (`FILE_MIGRATE`) and Telethon's
-//! CDN fallback, which belong to the real client.
+//! Not ported here: the governor's download lanes and per-DC slots (`ax_jobs::governor_runtime`), and the move to another DC
+//! (`FILE_MIGRATE`) and Telethon's CDN fallback, which belong to the real client.
 
 use std::future::Future;
+use std::time::{Duration, Instant};
 
+use crate::range_cache::{key_for, Claim, Key, RangeCache};
 use crate::{Message, TelegramApi, TelegramError, ONE_KIB, ONE_MIB};
+
+/// How long a read waits in all for another reader's overlapping part.
+pub const CACHE_WAIT: Duration = Duration::from_secs(90);
+/// How often a waiting read looks again.
+pub const CACHE_LOOK_AGAIN: Duration = Duration::from_secs(5);
 
 /// How the caller waits for Telegram. The tests record each call; the app's governor implements it.
 pub trait RangePacing: Send + Sync {
@@ -45,6 +56,8 @@ pub enum RangeError {
     NoDocument,
     /// Telegram answered fewer bytes than the range has (`got` of `expected` at `offset`).
     ShortRead { got: usize, expected: usize, offset: i64 },
+    /// Another reader held an overlapping part for longer than [`CACHE_WAIT`].
+    CacheWaitTimeout,
 }
 
 impl From<TelegramError> for RangeError {
@@ -59,17 +72,33 @@ impl std::fmt::Display for RangeError {
             Self::Telegram(e) => e.fmt(f),
             Self::NoDocument => f.write_str("Selected Telegram video has no document backing"),
             Self::ShortRead { got, expected, offset } => write!(f, "Telegram aligned range short read {got}/{expected} at offset {offset}"),
+            Self::CacheWaitTimeout => f.write_str("Timed out waiting for overlapping Telegram byte-range download"),
         }
     }
 }
 
 impl std::error::Error for RangeError {}
 
+/// How a read uses the shared cache (Python's `cache_policy`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum CachePolicy {
+    /// Not at all.
+    #[default]
+    None,
+    /// Answer from it when it has the whole range; the caller stores what it wants.
+    Caller,
+    /// Answer from it, claim and fetch only the missing parts, and store every answer.
+    Coalesce,
+}
+
 /// The options of a read.
-#[derive(Clone, Copy, Debug, Default)]
-pub struct RangeOptions {
+#[derive(Clone, Copy, Default)]
+pub struct RangeOptions<'a> {
     /// A FloodWait throttles this file only, not every reader in the lane: it is slept here, and two are waited out, not one.
     pub message_scoped_floodwait: bool,
+    pub cache_policy: CachePolicy,
+    /// The shared cache; with none, the policy is `None`.
+    pub cache: Option<&'a RangeCache>,
 }
 
 /// The precise requests a read of `[start, end)` makes, as (offset, limit): whole KiB, split at every MiB boundary, the last one
@@ -105,7 +134,7 @@ pub async fn fetch_aligned_range<T: TelegramApi, P: RangePacing>(
     message: &mut Message,
     offset: i64,
     amount: i64,
-    options: RangeOptions,
+    options: RangeOptions<'_>,
     pacing: &P,
 ) -> Result<Vec<u8>, RangeError> {
     let start = offset.max(0);
@@ -124,7 +153,60 @@ pub async fn fetch_aligned_range<T: TelegramApi, P: RangePacing>(
     let aligned_start = (start / ONE_KIB) * ONE_KIB;
     let aligned_end = (end + ONE_KIB - 1) / ONE_KIB * ONE_KIB;
     let span_end = if size > 0 { size.min(aligned_end) } else { aligned_end };
-    let data = fetch_span(api, message, aligned_start, span_end, size, options, pacing).await?;
+    let cached = match (options.cache, options.cache_policy) {
+        (Some(cache), CachePolicy::Caller | CachePolicy::Coalesce) => key_for(message.peer, message.id, size).map(|key| (cache, key)),
+        _ => None,
+    };
+    let whole = |cache: &RangeCache, key: Key| cache.read(Some(key), start, length).filter(|hit| hit.len() as i64 == length);
+    if let Some(hit) = cached.and_then(|(cache, key)| whole(cache, key)) {
+        return Ok(hit);
+    }
+    let store = cached.filter(|_| options.cache_policy == CachePolicy::Coalesce);
+    if let Some((cache, key)) = store {
+        let claim_end = span_end;
+        let started = Instant::now();
+        let reservations = loop {
+            match cache.claim_missing(Some(key), aligned_start, (claim_end - aligned_start).max(0)) {
+                Claim::Reserved(reservations) => break reservations,
+                Claim::Wait(mut waiter) => {
+                    let remaining = CACHE_WAIT.saturating_sub(started.elapsed());
+                    if remaining.is_zero() {
+                        return Err(RangeError::CacheWaitTimeout);
+                    }
+                    let _ = tokio::time::timeout(remaining.min(CACHE_LOOK_AGAIN), waiter.wait()).await;
+                    if let Some(hit) = whole(cache, key) {
+                        return Ok(hit);
+                    }
+                }
+            }
+        };
+        let mut fetched = Vec::new();
+        let mut failed = None;
+        for r in &reservations {
+            match fetch_span(api, message, r.start, r.end, size, options, pacing, store).await {
+                Ok(data) => fetched.push((r.start, data)),
+                Err(e) => {
+                    failed = Some(e);
+                    break;
+                }
+            }
+        }
+        cache.release_reservations(Some(key), &reservations);
+        if let Some(e) = failed {
+            return Err(e);
+        }
+        if let Some(hit) = whole(cache, key) {
+            return Ok(hit);
+        }
+        // the cache let the bytes go already: answer from what was fetched, when one part covers the range
+        for (part_start, data) in &fetched {
+            if *part_start <= start && part_start + data.len() as i64 >= end {
+                let local = (start - part_start) as usize;
+                return Ok(data[local..local + length as usize].to_vec());
+            }
+        }
+    }
+    let data = fetch_span(api, message, aligned_start, span_end, size, options, pacing, store).await?;
     let local = (start - aligned_start) as usize;
     let output: Vec<u8> = data.get(local..).unwrap_or_default().iter().take(length as usize).copied().collect();
     if output.len() as i64 != length {
@@ -133,14 +215,16 @@ pub async fn fetch_aligned_range<T: TelegramApi, P: RangePacing>(
     Ok(output)
 }
 
+#[allow(clippy::too_many_arguments)]
 async fn fetch_span<T: TelegramApi, P: RangePacing>(
     api: &T,
     message: &mut Message,
     span_start: i64,
     span_end: i64,
     size: i64,
-    options: RangeOptions,
+    options: RangeOptions<'_>,
     pacing: &P,
+    store: Option<(&RangeCache, Key)>,
 ) -> Result<Vec<u8>, RangeError> {
     let mut cursor = (span_start.max(0) / ONE_KIB) * ONE_KIB;
     let stop = (span_end + ONE_KIB - 1) / ONE_KIB * ONE_KIB;
@@ -165,6 +249,9 @@ async fn fetch_span<T: TelegramApi, P: RangePacing>(
                         return Err(RangeError::ShortRead { got: data.len(), expected: expected as usize, offset: cursor });
                     }
                     out.extend_from_slice(data);
+                    if let Some((cache, key)) = store {
+                        cache.store(Some(key), cursor, data);
+                    }
                     break;
                 }
                 Err(TelegramError::FloodWait { seconds }) if seconds > 0 => {
