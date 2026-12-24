@@ -444,31 +444,50 @@ def test_each_mode_lists_only_its_own_folders(tmp_path):
     assert [f["title"] for f in r["folders"]] == ["Films"] and r["hidden"] == 1
 
 
-def test_a_scan_in_progress_shows_as_a_lane_with_time_and_a_guess(tmp_path, monkeypatch):
+def _preparing_lane(c, H, monkeypatch, path: Path, rating: str, *, total: int, done: int, started_ago: float) -> int:
+    """Add ``path`` as a folder, wait for its scan, then mark its videos as being prepared, as ``local_videos.process`` does. Returns the folder's id."""
     from conftest import wait_for_scans
     from telegram_archive.engines import local_videos as lv
-    db = Database(tmp_path / "l.db")
-    c, H = _client(db)
-    sid = c.post("/api/local-folders", json={"path": str(tmp_path), "content_rating": "sfw"}, headers=H).json()["id"]   # a lane shows in the mode its folder belongs to
+    sid = c.post("/api/local-folders", json={"path": str(path), "content_rating": rating}, headers=H).json()["id"]
     wait_for_scans()   # the scan the add started has ended: it would otherwise write its own lane state over the one set below
-    # The scan states are module-wide and keyed by folder number, which every test's database reuses: start from none, so only this folder's scan is on the lanes
+    # The scan states are module-wide and keyed by folder number, which every test's database reuses: start from none (monkeypatch puts them back), so only this folder is on the lanes
     monkeypatch.setattr(ls, "_progress", {})
     monkeypatch.setattr(lv, "_state", {})
     idle = c.get("/api/telegram-transfer/lanes").json()
     assert [r for r in idle["jobs"] if r["type"] == "LOCAL_SCAN"] == [] and idle["other_mode_jobs"] == {"count": 0, "running": 0}
-    lv._state[sid] = {"running": True, "total": 10, "done": 4, "failed": 0, "workers": 2, "started": time.time() - 40}
-    try:
-        rows = [r for r in c.get("/api/telegram-transfer/lanes").json()["jobs"] if r["type"] == "LOCAL_SCAN"]
-        assert len(rows) == 1
-        row = rows[0]
-        assert (row["completed"], row["total"], row["progress"]) == (4, 10, 40.0)
-        assert 35 <= row["metrics"]["elapsed_s"] <= 50 and 50 <= row["metrics"]["eta_s"] <= 75      # 40 s for 4, so about 60 s for the other 6
-        assert c.get("/api/telegram-transfer/lanes").json()["other_mode_jobs"] == {"count": 0, "running": 0}
-        assert c.post("/api/content-mode", json={"mode": "nsfw"}, headers=H).json()["mode"] == "nsfw"        # in the other mode this SFW folder's scan is only counted
-        other = c.get("/api/telegram-transfer/lanes").json()
-        assert [r for r in other["jobs"] if r["type"] == "LOCAL_SCAN"] == [] and other["other_mode_jobs"] == {"count": 1, "running": 1}
-    finally:
-        lv._state.pop(sid, None)
+    lv._state[int(ls.channel_id(sid))] = {"running": True, "total": total, "done": done, "failed": 0, "workers": 2, "started": time.time() - started_ago}   # the key process stores a folder's preparation under
+    return sid
+
+
+def test_a_scan_in_progress_shows_as_a_lane_with_time_and_a_guess(tmp_path, monkeypatch):
+    db = Database(tmp_path / "l.db")
+    c, H = _client(db)
+    sid = _preparing_lane(c, H, monkeypatch, tmp_path, "sfw", total=10, done=4, started_ago=40)   # a lane shows in the mode its folder belongs to
+    rows = [r for r in c.get("/api/telegram-transfer/lanes").json()["jobs"] if r["type"] == "LOCAL_SCAN"]
+    assert len(rows) == 1
+    row = rows[0]
+    assert row["id"] == f"local:{sid}" and row["source_channel"] == tmp_path.name     # named by its folder, not by a raw number
+    assert (row["completed"], row["total"], row["progress"]) == (4, 10, 40.0)
+    assert 35 <= row["metrics"]["elapsed_s"] <= 50 and 50 <= row["metrics"]["eta_s"] <= 75      # 40 s for 4, so about 60 s for the other 6
+    assert c.get("/api/telegram-transfer/lanes").json()["other_mode_jobs"] == {"count": 0, "running": 0}
+    assert c.post("/api/content-mode", json={"mode": "nsfw"}, headers=H).json()["mode"] == "nsfw"        # in the other mode this SFW folder's scan is only counted
+    other = c.get("/api/telegram-transfer/lanes").json()
+    assert [r for r in other["jobs"] if r["type"] == "LOCAL_SCAN"] == [] and other["other_mode_jobs"] == {"count": 1, "running": 1}
+
+
+def test_an_nsfw_folders_preparation_is_hidden_and_counted_in_sfw_mode(tmp_path, monkeypatch):
+    private = tmp_path / "Private"
+    private.mkdir()
+    db = Database(tmp_path / "n.db")
+    c, H = _client(db)
+    assert c.post("/api/content-mode", json={"mode": "nsfw", "new_pin": "2468"}, headers=H).status_code == 200
+    sid = _preparing_lane(c, H, monkeypatch, private, "nsfw", total=8, done=2, started_ago=10)
+    here = [r for r in c.get("/api/telegram-transfer/lanes").json()["jobs"] if r["type"] == "LOCAL_SCAN"]
+    assert [r["id"] for r in here] == [f"local:{sid}"]                                          # listed in its own mode
+    assert c.post("/api/content-mode", json={"mode": "sfw"}, headers=H).json()["mode"] == "sfw"
+    other = c.get("/api/telegram-transfer/lanes").json()
+    assert [r for r in other["jobs"] if r["type"] == "LOCAL_SCAN"] == []                         # not shown in SFW mode
+    assert other["other_mode_jobs"] == {"count": 1, "running": 1}                                # only counted
 
 
 def test_snapshots_can_be_made_on_request_only_for_videos_on_this_pc(tmp_path, folder):
