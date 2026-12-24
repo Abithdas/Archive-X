@@ -142,3 +142,33 @@ def test_the_blocking_range_reader_reaches_telegram_and_shares_its_blocks():
         loop.call_soon_threadsafe(loop.stop)
         thread.join(5)
         importlib.reload(scan_range_cache)
+
+
+def test_the_blocking_range_reader_refreshes_an_expired_file_reference():
+    """Telegram expires a file reference; the reader reads the message again and goes on. It used to look up `self.entity`, which
+    it never had: the refresh failed quietly and so did the read."""
+    import importlib
+    import threading
+
+    from telegram_archive.core import scan_range_cache
+    from telegram_archive.core.telegram_range_transport import DirectTelegramRangeSource
+
+    importlib.reload(scan_range_cache)
+    tg = FakeTelegram(world(reference_lifetime=1))
+    loop = asyncio.new_event_loop()
+    thread = threading.Thread(target=loop.run_forever, daemon=True)
+    thread.start()
+    try:
+        msg = asyncio.run_coroutine_threadsafe(message(tg), loop).result(5)
+        source = DirectTelegramRangeSource(tg, msg, loop)
+        got: list = []
+        reader = threading.Thread(target=lambda: got.append(source.get_range_sync(0, 2 * ONE_MIB)), daemon=True)
+        reader.start()
+        reader.join(10)
+        assert got, "the reader failed, or is still busy after 10 s"
+        assert got[0] == document_bytes(DOC, 0, 2 * ONE_MIB)
+        assert tg.calls["get_messages"] >= 2                 # the first read, then one refresh per expiry
+    finally:
+        loop.call_soon_threadsafe(loop.stop)
+        thread.join(5)
+        importlib.reload(scan_range_cache)

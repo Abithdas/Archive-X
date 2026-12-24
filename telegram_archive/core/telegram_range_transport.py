@@ -328,7 +328,9 @@ class DirectTelegramRangeSource:
     async def _refresh_message(self):
         """Resolve one fresh message/file_reference after Telegram invalidates it."""
         try:
-            entity = self.entity or getattr(self.message, "chat_id", None) or self.message.peer_id
+            # (no self.entity here: this reader is built from the message alone; reading one raised, was swallowed,
+            # and every expired file reference failed the read)
+            entity = getattr(self.message, "chat_id", None) or self.message.peer_id
             fresh = await self.client.get_messages(entity, ids=int(self.message.id))
             if fresh:
                 self.message = fresh
