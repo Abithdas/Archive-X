@@ -14,6 +14,7 @@ pub mod media_range;
 pub mod move_cleanup;
 pub mod range;
 pub mod range_cache;
+pub mod transfer;
 pub mod transport;
 
 use std::fmt;
