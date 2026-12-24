@@ -9,6 +9,7 @@
 //! place that decides how long to wait (lesson of `governed_client.py`).
 
 pub mod fake;
+pub mod range;
 
 use std::fmt;
 use std::future::Future;

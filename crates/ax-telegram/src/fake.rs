@@ -80,6 +80,7 @@ struct World {
     next_document: i64,
     calls: BTreeMap<String, u64>,
     log: Vec<(String, Option<i64>)>,
+    reads: Vec<(i64, i64, i64)>,
 }
 
 /// The fake Telegram. Every call is counted ([`FakeTelegram::calls`]) and logged with its channel ([`FakeTelegram::log`]).
@@ -243,6 +244,7 @@ impl FakeTelegram {
             next_document: (top + 1).max(FIRST_DOCUMENT_ID),
             calls: BTreeMap::new(),
             log: Vec::new(),
+            reads: Vec::new(),
         };
         Self { world: Mutex::new(world) }
     }
@@ -259,6 +261,11 @@ impl FakeTelegram {
     /// Every call in order, with the marked channel id it was for.
     pub fn log(&self) -> Vec<(String, Option<i64>)> {
         self.world().log.clone()
+    }
+
+    /// Every `get_file` in order as (document id, offset, limit), refused ones included.
+    pub fn reads(&self) -> Vec<(i64, i64, i64)> {
+        self.world().reads.clone()
     }
 
     /// The file reference a document has now.
@@ -353,6 +360,7 @@ impl TelegramApi for FakeTelegram {
     async fn get_file(&self, location: &FileLocation, offset: i64, limit: i64) -> Result<Vec<u8>> {
         let mut w = self.world();
         w.enter("get_file", None)?;
+        w.reads.push((location.id, offset, limit));
         check_precise(offset, limit)?;
         let id = location.id;
         if location.access_hash != ACCESS_HASH || !w.documents.contains_key(&id) {

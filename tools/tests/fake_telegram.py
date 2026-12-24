@@ -95,6 +95,7 @@ class FakeTelegram:
         self._document_ids = itertools.count(max(top + 1, FIRST_DOCUMENT_ID))
         self.calls: dict[str, int] = {}
         self.log: list[tuple] = []
+        self.reads: list[tuple[int, int, int]] = []   # every upload.getFile as (document id, offset, limit), refused ones included
         self.connected = False
 
     # ------------------------------------------------------------------ the world
@@ -294,6 +295,7 @@ class FakeTelegram:
     def get_file(self, location, offset: int, limit: int) -> bytes:
         """`upload.getFile` with `precise=True` on a document's location."""
         self._enter("get_file")
+        self.reads.append((int(location.id), int(offset), int(limit)))
         if offset < 0 or offset % ONE_KIB:
             raise errors.OffsetInvalidError(request=None)
         if limit <= 0 or limit > ONE_MIB or limit % ONE_KIB or offset // ONE_MIB != (offset + limit - 1) // ONE_MIB:

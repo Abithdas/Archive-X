@@ -62,8 +62,13 @@ A document's bytes are computed from its id and the offset (`fake::byte_at`), so
 ranges only (`check_precise`), and a file reference expires after `reference_lifetime` reads. A fault is raised on the N-th call of its
 method.
 
+The first unit on top of it is `ax_telegram::range::fetch_aligned_range`, the shared byte-range read of `core/aligned_telegram_range.py`
+(precise requests, FloodWait through the caller's `RangePacing`, one refresh of an expired file reference). `gen_range_vectors.py` records
+Python's own function on the Python fake and `tests/range.rs` replays it on the Rust fake.
+
 ```bash
 python tools/parity/gen_fake_telegram_vectors.py     # record the Python fake's answers
+python tools/parity/gen_range_vectors.py             # record Python's range read on the fake
 cargo test -p ax-telegram                           # replay them on the Rust fake
 python -m pytest tools/tests/test_fake_telegram.py  # Archive X's range reader on the Python fake
 ```
