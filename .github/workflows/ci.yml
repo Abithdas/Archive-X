@@ -81,6 +81,8 @@ jobs:
       - run: python tools/parity/gen_manager_policy_vectors.py --check
       - run: python tools/parity/gen_scene_parser_vectors.py --check
       - run: python tools/parity/gen_screen_names_vectors.py --check
+      # ax-telegram (the fake Telegram) answers as tools/tests/fake_telegram.py does
+      - run: python tools/parity/gen_fake_telegram_vectors.py --check
       # ax-config (data folder, start-up, queued moves and restores) replays what Python's config.py and main.py did in temporary folders
       - run: python tools/parity/gen_config_constants.py --check
       - run: python tools/parity/gen_layout_vectors.py --check
@@ -119,8 +121,8 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       # The desktop shell (archive-x-desktop) needs the Linux web-view libraries, so it is built and tested on Windows in desktop.yml.
       - run: cargo fmt --all --check
-      - run: cargo test -p ax-server -p ax-db -p ax-names -p ax-faces -p ax-core -p ax-jobs -p ax-diag -p ax-backup -p ax-config -p ax-ai
-      - run: cargo clippy -p ax-server -p ax-db -p ax-names -p ax-faces -p ax-core -p ax-jobs -p ax-diag -p ax-backup -p ax-config -p ax-ai -p archive-x-launcher-core --all-targets -- -D warnings
+      - run: cargo test -p ax-server -p ax-db -p ax-names -p ax-faces -p ax-core -p ax-jobs -p ax-diag -p ax-telegram -p ax-backup -p ax-config -p ax-ai
+      - run: cargo clippy -p ax-server -p ax-db -p ax-names -p ax-faces -p ax-core -p ax-jobs -p ax-diag -p ax-telegram -p ax-backup -p ax-config -p ax-ai -p archive-x-launcher-core --all-targets -- -D warnings
 
   parity:
     # The Rust front door must answer like the Python backend: the same seeded library behind both, SFW and NSFW, reads and writes.
@@ -160,7 +162,7 @@ jobs:
         with: { toolchain: stable }
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       - run: cargo build --release -p ax-server
-      - run: cargo test -p ax-server -p ax-db -p ax-names -p ax-faces -p ax-core -p ax-jobs -p ax-diag -p ax-backup -p ax-config -p ax-ai
+      - run: cargo test -p ax-server -p ax-db -p ax-names -p ax-faces -p ax-core -p ax-jobs -p ax-diag -p ax-telegram -p ax-backup -p ax-config -p ax-ai
       # The per-user key Python writes on Windows is DPAPI-wrapped: the Rust backup tool must open it (no fallback to Python)
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: "3.12", cache: pip }

@@ -41,6 +41,33 @@ How it behaves:
 - Responses are streamed, never buffered; WebSocket and other Upgrade requests are tunnelled; idle backend connections are
   kept and reused.
 
+## ax-telegram (Phase 0.2: the Telegram trait and the fake Telegram)
+
+`ax_telegram::TelegramApi` is the one way Rust code reaches Telegram: the calls Archive X makes through Telethon today (the account, a
+channel, messages by id, a history page, send, edit, forward, delete, and a precise `upload.getFile` range), answering a result or one of
+Telegram's errors (`TelegramError`). A FloodWait goes back to the caller: only the governor decides how long to wait.
+
+`ax_telegram::fake::FakeTelegram` implements it over a world in memory, and `tools/tests/fake_telegram.py` is the same fake for Python
+tests (with Telethon's own types and errors, so Archive X's code runs on it unpatched). Both read the same JSON world:
+
+```json
+{"channels": [{"id": -1001000000001, "title": "Source", "messages": [
+   {"id": 10, "text": "caption", "document": {"id": 7001, "name": "a.mp4", "mime": "video/mp4", "size": 3000000,
+                                             "video": {"w": 1280, "h": 720, "duration": 30.0}}}]}],
+ "reference_lifetime": 3,
+ "faults": [{"method": "send_file", "call": 1, "error": "flood_wait", "seconds": 30}]}
+```
+
+A document's bytes are computed from its id and the offset (`fake::byte_at`), so a 4 GB file costs nothing. `get_file` takes precise
+ranges only (`check_precise`), and a file reference expires after `reference_lifetime` reads. A fault is raised on the N-th call of its
+method.
+
+```bash
+python tools/parity/gen_fake_telegram_vectors.py     # record the Python fake's answers
+cargo test -p ax-telegram                           # replay them on the Rust fake
+python -m pytest tools/tests/test_fake_telegram.py  # Archive X's range reader on the Python fake
+```
+
 ## Comparing against Python
 
 `tools/parity/compare.py` sends the same GET requests to two servers and reports every difference:

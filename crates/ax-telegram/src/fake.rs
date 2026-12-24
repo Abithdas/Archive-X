@@ -1,0 +1,374 @@
+//! A fake Telegram: one world of channels, messages and documents in memory, behind [`TelegramApi`].
+//!
+//! It is the Rust half of the fake. The Python half (`tools/tests/fake_telegram.py`) reads the same world and gives the same answers:
+//! `tools/parity/gen_fake_telegram_vectors.py` records them from Python and `tests/fake.rs` replays them here. See the Python file
+//! for the world's JSON form. In short, as Telegram does:
+//! - a document's bytes are computed ([`byte_at`]), so a 4 GB file costs nothing to hold;
+//! - `get_file` takes precise ranges only ([`check_precise`]) and checks the access hash and the current file reference;
+//! - a file reference expires after `reference_lifetime` reads (0: never), or by a fault; reading the message again gives the new one;
+//! - history comes newest first, older than `offset_id`, at most 100 a page;
+//! - a fault is raised on the `call`-th call of its method, counting from 1 and counting failed calls too. It is never retried here.
+
+use std::collections::{BTreeMap, HashMap};
+use std::sync::{Mutex, MutexGuard};
+
+use serde_json::Value;
+
+use crate::{bare, check_precise, marked, Channel, Document, FileLocation, Me, Message, Result, TelegramApi, TelegramError, Upload, Video, HISTORY_PAGE};
+
+/// The access hash of every fake document.
+pub const ACCESS_HASH: i64 = 0x5EED;
+/// The id of the first document the fake creates, unless the world already has higher ones.
+pub const FIRST_DOCUMENT_ID: i64 = 90000;
+const DEFAULT_DATE: &str = "2026-01-01T00:00:00+00:00";
+const SENT_DATE: &str = "2026-01-02T00:00:00+00:00";
+
+/// The byte at `offset` of document `document_id` (the same function as `byte_at` in `fake_telegram.py`).
+pub fn byte_at(document_id: i64, offset: i64) -> u8 {
+    let (d, o) = (document_id as u64, offset as u64);
+    (d.wrapping_mul(131).wrapping_add(o.wrapping_mul(7)).wrapping_add((o >> 10).wrapping_mul(13)) & 0xFF) as u8
+}
+
+/// `length` bytes of document `document_id` from `offset`.
+pub fn document_bytes(document_id: i64, offset: i64, length: i64) -> Vec<u8> {
+    (offset..offset + length.max(0)).map(|i| byte_at(document_id, i)).collect()
+}
+
+#[derive(Clone, Debug)]
+struct StoredDocument {
+    name: String,
+    mime: String,
+    size: i64,
+    video: Option<Video>,
+    generation: u64,
+    reads: u64,
+}
+
+#[derive(Clone, Debug)]
+struct StoredMessage {
+    id: i64,
+    peer: i64,
+    date: String,
+    text: String,
+    document: Option<i64>,
+    forwarded_from: Option<i64>,
+}
+
+#[derive(Debug)]
+struct StoredChannel {
+    title: String,
+    messages: BTreeMap<i64, StoredMessage>,
+    next_id: i64,
+}
+
+#[derive(Clone, Debug)]
+struct Fault {
+    method: String,
+    call: u64,
+    error: String,
+    seconds: u32,
+    document: i64,
+}
+
+#[derive(Debug)]
+struct World {
+    me: (i64, String, bool),
+    reference_lifetime: u64,
+    faults: Vec<Fault>,
+    channels: HashMap<i64, StoredChannel>,
+    documents: HashMap<i64, StoredDocument>,
+    next_document: i64,
+    calls: BTreeMap<String, u64>,
+    log: Vec<(String, Option<i64>)>,
+}
+
+/// The fake Telegram. Every call is counted ([`FakeTelegram::calls`]) and logged with its channel ([`FakeTelegram::log`]).
+#[derive(Debug)]
+pub struct FakeTelegram {
+    world: Mutex<World>,
+}
+
+fn int(v: &Value, key: &str) -> i64 {
+    match &v[key] {
+        Value::Number(n) => n.as_i64().or_else(|| n.as_f64().map(|f| f as i64)).unwrap_or(0),
+        _ => 0,
+    }
+}
+
+fn text(v: &Value, key: &str) -> String {
+    match &v[key] {
+        Value::String(s) => s.clone(),
+        Value::Null => String::new(),
+        other => other.to_string(),
+    }
+}
+
+/// Python's `str(x or default)`: a missing, empty or null value gives the default.
+fn text_or(v: &Value, key: &str, default: &str) -> String {
+    let t = text(v, key);
+    if t.is_empty() {
+        default.to_string()
+    } else {
+        t
+    }
+}
+
+fn video(v: &Value) -> Option<Video> {
+    match v {
+        Value::Object(m) if !m.is_empty() => Some(Video { w: int(v, "w"), h: int(v, "h"), duration: v["duration"].as_f64().unwrap_or(0.0) }),
+        _ => None,
+    }
+}
+
+impl World {
+    fn reference(&self, document_id: i64) -> Vec<u8> {
+        format!("ref-{document_id}-{}", self.documents[&document_id].generation).into_bytes()
+    }
+
+    fn enter(&mut self, method: &str, peer: Option<i64>) -> Result<()> {
+        let n = {
+            let count = self.calls.entry(method.to_string()).or_insert(0);
+            *count += 1;
+            *count
+        };
+        self.log.push((method.to_string(), peer));
+        let Some(fault) = self.faults.iter().find(|f| f.method == method && f.call == n).cloned() else {
+            return Ok(());
+        };
+        Err(match fault.error.as_str() {
+            "flood_wait" => TelegramError::FloodWait { seconds: fault.seconds },
+            "file_reference_expired" => {
+                if let Some(d) = self.documents.get_mut(&fault.document) {
+                    d.generation += 1;
+                    d.reads = 0;
+                }
+                TelegramError::FileReferenceExpired
+            }
+            "channel_private" => TelegramError::ChannelPrivate,
+            "connection" => TelegramError::Connection("Connection to Telegram failed".into()),
+            other => panic!("unknown fault {other:?}"),
+        })
+    }
+
+    /// Count and log the call (with its scripted fault), then find the channel.
+    fn channel(&mut self, method: &str, peer: i64) -> Result<i64> {
+        let peer = marked(peer);
+        self.enter(method, Some(peer))?;
+        self.lookup(peer)
+    }
+
+    fn lookup(&self, peer: i64) -> Result<i64> {
+        if self.channels.contains_key(&peer) {
+            Ok(peer)
+        } else {
+            Err(TelegramError::ChannelInvalid)
+        }
+    }
+
+    fn document(&self, id: i64) -> Document {
+        let d = &self.documents[&id];
+        Document { id, access_hash: ACCESS_HASH, file_reference: self.reference(id), name: d.name.clone(), mime: d.mime.clone(), size: d.size, video: d.video.clone() }
+    }
+
+    fn message(&self, m: &StoredMessage) -> Message {
+        Message { id: m.id, peer: m.peer, text: m.text.clone(), date: m.date.clone(), document: m.document.map(|id| self.document(id)), forwarded_from: m.forwarded_from }
+    }
+
+    fn post(&mut self, peer: i64, mut stored: StoredMessage) -> Message {
+        let ch = self.channels.get_mut(&peer).expect("looked up");
+        stored.id = ch.next_id;
+        stored.peer = peer;
+        ch.next_id += 1;
+        ch.messages.insert(stored.id, stored.clone());
+        self.message(&stored)
+    }
+}
+
+impl FakeTelegram {
+    /// A fake Telegram over `world` (the JSON form described in `fake_telegram.py`).
+    pub fn new(world: &Value) -> Self {
+        let me = &world["me"];
+        let me = if me.is_object() {
+            (int(me, "id"), text(me, "username"), me.get("authorized").and_then(Value::as_bool).unwrap_or(true))
+        } else {
+            (777, "archive_test".to_string(), true)
+        };
+        let mut documents = HashMap::new();
+        let mut channels = HashMap::new();
+        for ch in world["channels"].as_array().into_iter().flatten() {
+            let peer = marked(int(ch, "id"));
+            let mut messages = BTreeMap::new();
+            for m in ch["messages"].as_array().into_iter().flatten() {
+                let doc = &m["document"];
+                let document = if doc.is_null() {
+                    None
+                } else {
+                    let id = int(doc, "id");
+                    documents.entry(id).or_insert_with(|| StoredDocument {
+                        name: text(doc, "name"),
+                        mime: text_or(doc, "mime", "application/octet-stream"),
+                        size: int(doc, "size"),
+                        video: video(&doc["video"]),
+                        generation: 0,
+                        reads: 0,
+                    });
+                    Some(id)
+                };
+                let id = int(m, "id");
+                let forwarded_from = m["forwarded_from"].as_i64().map(marked);
+                messages.insert(id, StoredMessage { id, peer, date: text_or(m, "date", DEFAULT_DATE), text: text(m, "text"), document, forwarded_from });
+            }
+            let next_id = messages.keys().next_back().copied().unwrap_or(0) + 1;
+            channels.insert(peer, StoredChannel { title: text(ch, "title"), messages, next_id });
+        }
+        let faults = world["faults"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .map(|f| Fault {
+                method: text(f, "method"),
+                call: int(f, "call").max(0) as u64,
+                error: text(f, "error"),
+                seconds: int(f, "seconds").max(0) as u32,
+                document: int(f, "document"),
+            })
+            .collect();
+        let top = documents.keys().max().copied().unwrap_or(FIRST_DOCUMENT_ID - 1);
+        let world = World {
+            me,
+            reference_lifetime: int(world, "reference_lifetime").max(0) as u64,
+            faults,
+            channels,
+            documents,
+            next_document: (top + 1).max(FIRST_DOCUMENT_ID),
+            calls: BTreeMap::new(),
+            log: Vec::new(),
+        };
+        Self { world: Mutex::new(world) }
+    }
+
+    fn world(&self) -> MutexGuard<'_, World> {
+        self.world.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+    }
+
+    /// How many times each method was called, failed calls included.
+    pub fn calls(&self) -> BTreeMap<String, u64> {
+        self.world().calls.clone()
+    }
+
+    /// Every call in order, with the marked channel id it was for.
+    pub fn log(&self) -> Vec<(String, Option<i64>)> {
+        self.world().log.clone()
+    }
+
+    /// The file reference a document has now.
+    pub fn reference(&self, document_id: i64) -> Option<Vec<u8>> {
+        let w = self.world();
+        w.documents.contains_key(&document_id).then(|| w.reference(document_id))
+    }
+}
+
+impl TelegramApi for FakeTelegram {
+    async fn me(&self) -> Result<Me> {
+        let mut w = self.world();
+        w.enter("get_me", None)?;
+        let (id, username, authorized) = w.me.clone();
+        if !authorized {
+            return Err(TelegramError::AuthKeyUnregistered);
+        }
+        Ok(Me { id, username })
+    }
+
+    async fn channel(&self, peer: i64) -> Result<Channel> {
+        let peer = marked(peer);
+        let mut w = self.world();
+        w.enter("get_entity", Some(peer))?;
+        match w.channels.get(&peer) {
+            Some(ch) => Ok(Channel { id: bare(peer), title: ch.title.clone() }),
+            None => Err(TelegramError::NotFound(format!("PeerChannel(channel_id={})", bare(peer)))),
+        }
+    }
+
+    async fn messages(&self, peer: i64, ids: &[i64]) -> Result<Vec<Option<Message>>> {
+        let mut w = self.world();
+        let peer = w.channel("get_messages", peer)?;
+        let ch = &w.channels[&peer];
+        Ok(ids.iter().map(|id| ch.messages.get(id).map(|m| w.message(m))).collect())
+    }
+
+    async fn history(&self, peer: i64, offset_id: i64, limit: usize) -> Result<Vec<Message>> {
+        let mut w = self.world();
+        let peer = w.channel("get_history", peer)?;
+        let ch = &w.channels[&peer];
+        Ok(ch.messages.values().rev().filter(|m| offset_id <= 0 || m.id < offset_id).take(limit.min(HISTORY_PAGE)).map(|m| w.message(m)).collect())
+    }
+
+    async fn send_file(&self, peer: i64, upload: &Upload, caption: &str) -> Result<Message> {
+        let mut w = self.world();
+        let peer = w.channel("send_file", peer)?;
+        let doc_id = w.next_document;
+        w.next_document += 1;
+        w.documents.insert(
+            doc_id,
+            StoredDocument { name: upload.name.clone(), mime: upload.mime.clone(), size: upload.size, video: upload.video.clone(), generation: 0, reads: 0 },
+        );
+        let stored = StoredMessage { id: 0, peer, date: SENT_DATE.into(), text: caption.into(), document: Some(doc_id), forwarded_from: None };
+        Ok(w.post(peer, stored))
+    }
+
+    async fn edit_text(&self, peer: i64, id: i64, text: &str) -> Result<Message> {
+        let mut w = self.world();
+        let peer = w.channel("edit_message", peer)?;
+        let stored = w.channels.get_mut(&peer).expect("looked up").messages.get_mut(&id).ok_or(TelegramError::MessageIdInvalid)?;
+        if stored.text == text {
+            return Err(TelegramError::MessageNotModified);
+        }
+        stored.text = text.to_string();
+        let stored = stored.clone();
+        Ok(w.message(&stored))
+    }
+
+    async fn forward(&self, to: i64, from: i64, ids: &[i64]) -> Result<Vec<Option<Message>>> {
+        let mut w = self.world();
+        let to = w.channel("forward_messages", to)?;
+        let from = w.lookup(marked(from))?;
+        let mut out = Vec::with_capacity(ids.len());
+        for id in ids {
+            let Some(original) = w.channels[&from].messages.get(id).cloned() else {
+                out.push(None);
+                continue;
+            };
+            out.push(Some(w.post(to, StoredMessage { forwarded_from: Some(from), ..original })));
+        }
+        Ok(out)
+    }
+
+    async fn delete(&self, peer: i64, ids: &[i64]) -> Result<usize> {
+        let mut w = self.world();
+        let peer = w.channel("delete_messages", peer)?;
+        let messages = &mut w.channels.get_mut(&peer).expect("looked up").messages;
+        Ok(ids.iter().filter(|id| messages.remove(id).is_some()).count())
+    }
+
+    async fn get_file(&self, location: &FileLocation, offset: i64, limit: i64) -> Result<Vec<u8>> {
+        let mut w = self.world();
+        w.enter("get_file", None)?;
+        check_precise(offset, limit)?;
+        let id = location.id;
+        if location.access_hash != ACCESS_HASH || !w.documents.contains_key(&id) {
+            return Err(TelegramError::MediaEmpty);
+        }
+        if location.file_reference != w.reference(id) {
+            return Err(TelegramError::FileReferenceExpired);
+        }
+        let lifetime = w.reference_lifetime;
+        let d = w.documents.get_mut(&id).expect("checked");
+        let data = document_bytes(id, offset, limit.min(d.size - offset));
+        d.reads += 1;
+        if lifetime > 0 && d.reads >= lifetime {
+            d.generation += 1;
+            d.reads = 0;
+        }
+        Ok(data)
+    }
+}

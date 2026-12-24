@@ -262,7 +262,7 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
    - forward/move and delete;
    - read channel history in pages of 100;
    - SOCKS proxy.
-2. **Fake Telegram (`TelegramApi` trait).** A recorded-fixture version of the client, used by Rust tests and by a Python adapter, so transfers, uploads and streams can be replayed without a live account.
+2. ~~**Fake Telegram (`TelegramApi` trait).**~~ A recorded-fixture version of the client, used by Rust tests and by a Python adapter, so transfers, uploads and streams can be replayed without a live account. Done (see the log): the new `ax-telegram` crate has the trait (the Telegram calls Archive X makes through Telethon, and Telegram's errors; a FloodWait goes back to the caller) and `ax_telegram::fake::FakeTelegram`. The Python half is `tools/tests/fake_telegram.py`, which answers through Telethon's own types and errors, so Archive X's code runs on it unpatched. Both read the same world (channels, messages, documents whose bytes are computed, faults on a chosen call, file references that expire). `gen_fake_telegram_vectors.py` records the Python half and `tests/fake.rs` replays it on the Rust half. Recorded scenarios of real transfers and uploads (Phase 4 step 7) are written on top of it.
 3. **Route usage from a real install.** Add a "copy route statistics" item to the log bundle (the data is already in `route_usage`). The next log bundle then shows which of the 154 routes the text search did not find are really unused.
 4. **Old databases.** Collect an anonymised `archive.db` from each schema era you still have, needed for the migrations in Phase 2. Without them the migrations would be guesses.
 5. **Write the ADRs** for D2, D10–D13 in `docs/adr/`.

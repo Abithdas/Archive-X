@@ -1,0 +1,13 @@
+[package]
+name = "ax-telegram"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Telegram for the Rust backend: the TelegramApi trait every Telegram call goes through, and a fake Telegram for tests"
+
+[dependencies]
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+
+[dev-dependencies]
+sha2 = "0.10"
+tokio = { version = "1", features = ["rt", "macros"] }
