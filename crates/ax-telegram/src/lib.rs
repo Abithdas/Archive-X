@@ -10,6 +10,7 @@
 
 pub mod fake;
 pub mod range;
+pub mod range_cache;
 
 use std::fmt;
 use std::future::Future;

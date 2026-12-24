@@ -7,7 +7,8 @@ description = "Telegram for the Rust backend: the TelegramApi trait every Telegr
 
 [dependencies]
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+tokio = { version = "1", features = ["sync"] }
 
 [dev-dependencies]
 sha2 = "0.10"
-tokio = { version = "1", features = ["rt", "macros"] }
+tokio = { version = "1", features = ["sync", "rt", "macros", "time"] }

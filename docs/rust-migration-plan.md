@@ -348,6 +348,7 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
    - `aligned_telegram_range`, `telegram_range_transport`, `telegram_media_range_resource`;
    - Batch 1 done (see the log): `aligned_telegram_range` as `ax_telegram::range`, over `TelegramApi`: the precise requests, FloodWait (one waited, two when scoped to the message; slept or noted by the governor through `RangePacing`), one refresh of an expired file reference, the clipping at the end of the file. Recorded from Python's own function on the fake Telegram and replayed on the Rust one. The shared read cache, the governor's download lanes and slots, the DC move and the CDN fallback are not in it (their own units, or the real client's).
    - `scan_range_cache`, `channel_sync`, `channel_index_state`.
+   - Batch 2 done (see the log): `scan_range_cache` as `ax_telegram::range_cache::RangeCache`, one value the app owns instead of module globals: the bounded memory cache (least recently used files first, a file's own limit, 15 minutes), claims of missing parts with a waiter, the pins of a scan in a temporary folder. Recorded from Python with small limits and a clock the case moves, and replayed operation by operation.
 3. **Delivery:**
    - `delivery_ledger` (1,359 lines);
    - `delivery_pipeline`, `safe_message_move`;

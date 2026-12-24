@@ -65,6 +65,8 @@ method.
 The first unit on top of it is `ax_telegram::range::fetch_aligned_range`, the shared byte-range read of `core/aligned_telegram_range.py`
 (precise requests, FloodWait through the caller's `RangePacing`, one refresh of an expired file reference). `gen_range_vectors.py` records
 Python's own function on the Python fake and `tests/range.rs` replays it on the Rust fake.
+`ax_telegram::range_cache::RangeCache` is the read cache they share (`core/scan_range_cache.py`): bounded memory, claims of missing
+parts, and the pins of a scan; `gen_range_cache_vectors.py` records Python's and `tests/range_cache.rs` replays it.
 
 ```bash
 python tools/parity/gen_fake_telegram_vectors.py     # record the Python fake's answers
