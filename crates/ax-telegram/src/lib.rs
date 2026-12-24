@@ -10,6 +10,7 @@
 
 pub mod channels;
 pub mod fake;
+pub mod media_range;
 pub mod range;
 pub mod range_cache;
 pub mod transport;

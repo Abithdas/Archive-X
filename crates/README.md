@@ -71,6 +71,8 @@ parts, and the pins of a scan; `gen_range_cache_vectors.py` records Python's and
 the fingerprint lane; `gen_range_transport_vectors.py` records Python's and `tests/transport.rs` replays it.
 `ax_telegram::channels` holds the marked peer ids, the channel index's freshness and a channel sync's checks; `gen_channel_helpers_vectors.py`
 records Python's and `tests/channel_helpers.rs` replays it.
+`ax_telegram::media_range::MediaRangeSource` is the media reader (`core/telegram_media_range_resource.py`): precise reads and whole-MiB
+chunks; `gen_media_range_vectors.py` records Python's and `tests/media_range.rs` replays it.
 
 ```bash
 python tools/parity/gen_fake_telegram_vectors.py     # record the Python fake's answers

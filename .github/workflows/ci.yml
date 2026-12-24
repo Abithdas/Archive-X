@@ -87,6 +87,7 @@ jobs:
       - run: python tools/parity/gen_range_cache_vectors.py --check
       - run: python tools/parity/gen_range_transport_vectors.py --check
       - run: python tools/parity/gen_channel_helpers_vectors.py --check
+      - run: python tools/parity/gen_media_range_vectors.py --check
       # ax-config (data folder, start-up, queued moves and restores) replays what Python's config.py and main.py did in temporary folders
       - run: python tools/parity/gen_config_constants.py --check
       - run: python tools/parity/gen_layout_vectors.py --check
