@@ -56,7 +56,7 @@ impl From<SettingsError> for RegistryError {
     }
 }
 
-type R<T> = Result<T, RegistryError>;
+pub type R<T> = Result<T, RegistryError>;
 
 /// `json.dumps(value, ensure_ascii=False, separators=(",", ":"))`.
 fn compact(value: &Value) -> String {
