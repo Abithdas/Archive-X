@@ -15,7 +15,7 @@
 
 mod catalogue;
 mod channels;
-mod delivery;
+pub mod delivery;
 mod frames;
 mod identity;
 pub mod py;
@@ -156,14 +156,47 @@ pub fn legacy_repairs(conn: &Connection, ctx: &Context) -> R<()> {
     in_transaction(conn, |files| delivery::run(conn, ctx, files))
 }
 
+/// A verified Telegram post recorded in the Library (`delivery_ledger.record_verified_delivery`), for the senders and uploaders once
+/// the video and its cover are verified on Telegram. The database must have been opened ([`upgrade`]), which made the ledger's,
+/// the resource and the registry tables; a missing state row of any video is added first, as `ensure_resource_tables`' full sweep does.
+///
+/// It is one transaction: the Library row, its state, relationships, snapshot asset and copied frames, and the two history rows are all
+/// written or, on an error, none of them (Python commits once at the end too, but leaves what came before an exception in its open
+/// transaction). `Ok(Err(..))` is the exception Python raises for the data: no destination, or no Library row could be made.
+pub fn record_verified_delivery(conn: &Connection, ctx: &Context, delivery: &delivery::Delivery) -> R<Result<delivery::Recorded, String>> {
+    in_transaction(conn, |files| {
+        exec(conn, "delivery_ledger.ensure_delivery_ledger_schema:script")?;
+        let mut run = delivery::Run { conn, ctx, files, synced_max: 0 };
+        run.record_verified_delivery(delivery)
+    })
+}
+
+/// `delivery_ledger.mark_verified_transfer_source_hidden`: once a transfer's destination is verified, its source is hidden from the
+/// Library and its Telegram location retired (`source_deleted`: Telegram confirmed the source message is gone; otherwise its deletion
+/// is queued when the document is known). The database must have been opened ([`upgrade`]). One transaction.
+pub fn mark_verified_transfer_source_hidden(
+    conn: &Connection,
+    ctx: &Context,
+    source_channel: &str,
+    source_message_id: i64,
+    destination_channel: &str,
+    destination_message_id: i64,
+    source_deleted: bool,
+) -> R<delivery::Hidden> {
+    in_transaction(conn, |files| {
+        let mut run = delivery::Run { conn, ctx, files, synced_max: 0 };
+        run.mark_transfer_source_hidden(source_channel, source_message_id, destination_channel, destination_message_id, source_deleted)
+    })
+}
+
 /// `work` in one transaction, with its file moves undone when it fails and what it deleted removed once it has committed.
-fn in_transaction(conn: &Connection, work: impl FnOnce(&mut frames::Files) -> R<()>) -> R<()> {
+fn in_transaction<T>(conn: &Connection, work: impl FnOnce(&mut frames::Files) -> R<T>) -> R<T> {
     conn.execute_batch("BEGIN IMMEDIATE")?;
     let mut files = frames::Files::default();
-    match work(&mut files).and_then(|()| Ok(conn.execute_batch("COMMIT")?)) {
-        Ok(()) => {
+    match work(&mut files).and_then(|v| Ok((v, conn.execute_batch("COMMIT")?))) {
+        Ok((v, ())) => {
             files.finish();
-            Ok(())
+            Ok(v)
         }
         Err(e) => {
             let _ = conn.execute_batch("ROLLBACK");

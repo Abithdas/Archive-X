@@ -83,6 +83,7 @@ Python's and `tests/transfer.rs` replays it.
 `ax_telegram::split` reads, groups, maps and cuts split videos; `gen_split_files_vectors.py` records Python's and `tests/split.rs` replays it.
 `ax_db::split_groups` stores, verifies and reads split uploads; `gen_split_groups_vectors.py` records Python's and `tests/split_groups.rs` replays it.
 `ax_telegram::optimize` compresses a too-large video to the upload limit; `gen_size_optimizer_vectors.py` records Python's and `tests/optimize.rs` replays it.
+`ax_db::upgrade::record_verified_delivery` and `mark_verified_transfer_source_hidden` write the delivery ledger once a post is verified; `check_delivery_ledger.py` compares them with Python through `ax-server tool db-deliveries`.
 
 ```bash
 python tools/parity/gen_fake_telegram_vectors.py     # record the Python fake's answers

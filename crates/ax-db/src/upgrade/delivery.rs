@@ -99,13 +99,100 @@ fn frames_ready(dir: &Path) -> bool {
     dir.is_dir() && frames::quality(dir).ready
 }
 
+/// A verified Telegram post to record (`record_verified_delivery`'s arguments). Zero and empty mean "not given", as Python's
+/// `x or ...` reads them; the reconcile gives only the history's fields.
+#[derive(Clone, Debug, Default)]
+pub struct Delivery {
+    pub destination_channel: String,
+    pub destination_video_message_id: i64,
+    pub destination_thumbnail_message_id: i64,
+    /// Empty is `"local"`.
+    pub source_channel: String,
+    pub source_message_id: i64,
+    pub source_media_id: Option<i64>,
+    pub identity_key: String,
+    pub filename: String,
+    /// The local file that was uploaded: its size and name when not given, and its 36 frames when already made.
+    pub file_path: Option<PathBuf>,
+    pub file_size: i64,
+    pub duration: f64,
+    pub width: i64,
+    pub height: i64,
+    pub fps: f64,
+    pub bitrate: i64,
+    pub codec: String,
+    pub audio_codec: String,
+    pub caption: String,
+    /// Empty is `"TRANSFER"`.
+    pub action: String,
+}
+
+/// What `record_verified_delivery` answers (its status is always `VERIFIED`).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Recorded {
+    pub library_media_id: i64,
+    pub destination_channel: String,
+    pub destination_video_message_id: i64,
+    /// `READY` once the representative, its asset, the cached cover and the 36 frames are all there, else `PENDING`.
+    pub snapshot_state: String,
+    pub filename: String,
+}
+
+impl Recorded {
+    /// Python's answer dict.
+    pub fn to_json(&self) -> serde_json::Value {
+        serde_json::json!({
+            "library_media_id": self.library_media_id, "destination_channel": self.destination_channel,
+            "destination_video_message_id": self.destination_video_message_id, "status": "VERIFIED",
+            "snapshot_state": self.snapshot_state, "filename": self.filename,
+        })
+    }
+}
+
+/// What `mark_verified_transfer_source_hidden` answers.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Hidden {
+    /// The destination has a verified delivery of this source.
+    pub verified: bool,
+    pub source_rows_hidden: i64,
+    pub locations_retired: i64,
+    pub cleanup_queued: i64,
+    /// The source location's state now (`MOVED_BY_ARCHIVE_X` or `MOVED_PENDING_DELETE`), when verified.
+    pub location_state: Option<String>,
+}
+
+impl Hidden {
+    /// Python's answer dict.
+    pub fn to_json(&self) -> serde_json::Value {
+        let mut v = serde_json::json!({
+            "verified": self.verified, "source_rows_hidden": self.source_rows_hidden, "locations_retired": self.locations_retired,
+            "cleanup_queued": self.cleanup_queued,
+        });
+        if let Some(state) = &self.location_state {
+            v["location_state"] = state.clone().into();
+        }
+        v
+    }
+}
+
+/// `local_playback_snapshot_frames_path(video_path)`: the 36 frames Archive X keeps for a local file, under `THUMBNAIL_DIR/local`.
+pub fn local_frames_path(thumbnail_dir: &Path, video: &Path) -> PathBuf {
+    use sha2::Digest;
+    let text = video.to_string_lossy();
+    let canonical = resolved(&text).unwrap_or_else(|_| video.to_path_buf());
+    let key = ax_core::text::casefold(&canonical.to_string_lossy());
+    let digest = sha2::Sha256::digest(key.as_bytes());
+    let hex: String = digest.iter().map(|b| format!("{b:02x}")).collect();
+    thumbnail_dir.join("local").join(&hex[..24]).join("frames")
+}
+
 /// What the repairs keep between deliveries.
-struct Run<'a> {
-    conn: &'a Connection,
-    ctx: &'a Context,
-    files: &'a mut Files,
+pub(super) struct Run<'a> {
+    pub(super) conn: &'a Connection,
+    pub(super) ctx: &'a Context,
+    pub(super) files: &'a mut Files,
     /// `db._resource_state_synced_max`: the last video `ensure_resource_tables` gave a state row.
-    synced_max: i64,
+    pub(super) synced_max: i64,
 }
 
 /// A delivery Python's code stops on with an exception that the reconcile catches, counts and logs: `"<type>: <message>"`.
@@ -317,9 +404,10 @@ impl Run<'_> {
         Ok(asset_ok && cache_ok)
     }
 
-    /// `_source_frame_directories(db, source_row=..., identity_key=..., file_path=None)`: frame folders already made for the source.
-    fn source_frame_directories(&self, source_row: Option<&Row>, identity_key: &str) -> R<Vec<PathBuf>> {
+    /// `_source_frame_directories(db, source_row=..., identity_key=..., file_path=...)`: frame folders already made for the source.
+    fn source_frame_directories(&self, source_row: Option<&Row>, identity_key: &str, file_path: Option<&Path>) -> R<Vec<PathBuf>> {
         let conn = self.conn;
+        let local = file_path.map(|p| local_frames_path(&self.ctx.thumbnail_dir, p));
         let mut candidates: Vec<String> = Vec::new();
         let mut frames_dirs: Vec<PathBuf> = Vec::new();
         let (src_channel, src_message_id) = match source_row {
@@ -361,6 +449,9 @@ impl Run<'_> {
             }
         }
         let mut ordered: Vec<PathBuf> = Vec::new();
+        if let Some(p) = local {
+            ordered.push(resolved(&p.to_string_lossy())?);
+        }
         for c in candidates {
             ordered.push(resolved(&c)?);
         }
@@ -396,7 +487,17 @@ impl Run<'_> {
 
     /// `copy_delivery_preview_frames(db, ...)`: the source's 36 frames copied under the destination's id, and its preview row and snapshot state.
     #[allow(clippy::too_many_arguments)]
-    fn copy_delivery_preview_frames(&mut self, channel: &str, message_id: i64, source_row: Option<&Row>, identity_key: &str, duration: f64, width: i64, height: i64) -> R<bool> {
+    fn copy_delivery_preview_frames(
+        &mut self,
+        channel: &str,
+        message_id: i64,
+        source_row: Option<&Row>,
+        identity_key: &str,
+        file_path: Option<&Path>,
+        duration: f64,
+        width: i64,
+        height: i64,
+    ) -> R<bool> {
         let stripped = channel.trim_start_matches('-');
         if channel.is_empty() || message_id <= 0 || !is_digits(stripped)? {
             return Ok(false);
@@ -406,7 +507,7 @@ impl Run<'_> {
         let target_rep = frames::representative_path(&player_cache, channel, message_id)?;
         let mut target_ready = frames_ready(&target);
         if !target_ready {
-            let source = self.source_frame_directories(source_row, identity_key)?.into_iter().find(|c| frames_ready(c));
+            let source = self.source_frame_directories(source_row, identity_key, file_path)?.into_iter().find(|c| frames_ready(c));
             if let Some(source) = source {
                 let name = target.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
                 let building = target.with_file_name(format!("{name}.building"));
@@ -477,36 +578,41 @@ impl Run<'_> {
         Ok(ready)
     }
 
-    /// `record_verified_delivery(db, ...)` as the reconcile calls it (no local file, no probed facts): the Library row of a verified post,
-    /// its snapshot, frames and state inherited from the source, and its delivery history. Returns the Library video's id.
-    #[allow(clippy::too_many_arguments)]
-    fn record_verified_delivery(
-        &mut self,
-        destination_channel: &str,
-        destination_message_id: i64,
-        destination_thumbnail_id: i64,
-        source_channel: &str,
-        source_message_id: i64,
-        source_media_id: Option<i64>,
-        identity_key: &str,
-        filename: &str,
-        caption: &str,
-        action: &str,
-    ) -> R<Result<i64, Failed>> {
+    /// `record_verified_delivery(db, ...)`: the Library row of a verified post, its relationships, snapshot and frames from the prepared
+    /// source, its state and its two history rows. `Err` is the exception Python raises (`"<type>: <message>"`).
+    pub(super) fn record_verified_delivery(&mut self, d: &Delivery) -> R<Result<Recorded, Failed>> {
         self.sync_resource_state()?;
         let conn = self.conn;
-        let destination_channel = self.canonical_destination(destination_channel)?;
+        let destination_channel = self.canonical_destination(&d.destination_channel)?;
+        let destination_message_id = d.destination_video_message_id;
+        let destination_thumbnail_id = d.destination_thumbnail_message_id;
         if destination_channel.is_empty() || destination_message_id <= 0 {
             return Ok(Err("ValueError: A verified delivery requires destination channel and video message ID".into()));
         }
-        let source_channel = if source_channel.is_empty() { "local".to_string() } else { source_channel.to_string() };
-        let mut source_message_id = source_message_id;
-        let mut source_media_id = source_media_id.filter(|id| *id != 0);
-        let mut identity_key = ax_config::pyfmt::py_strip(identity_key).to_string();
+        let source_channel = if d.source_channel.is_empty() { "local".to_string() } else { d.source_channel.clone() };
+        let mut source_message_id = d.source_message_id;
+        let mut source_media_id = d.source_media_id.filter(|id| *id != 0);
+        let mut identity_key = ax_config::pyfmt::py_strip(&d.identity_key).to_string();
         let at = now();
-        let mut filename = ax_config::pyfmt::py_strip(filename).to_string();
-        let (mut file_size, mut duration, mut width, mut height, mut fps, mut bitrate) = (0i64, 0f64, 0i64, 0i64, 0f64, 0i64);
-        let (mut codec, mut audio_codec, mut caption) = (String::new(), String::new(), caption.to_string());
+        let (mut file_size, mut duration, mut width, mut height, mut fps, mut bitrate) = (d.file_size, d.duration, d.width, d.height, d.fps, d.bitrate);
+        let mut filename = d.filename.clone();
+        let path = match &d.file_path {
+            Some(p) if !p.as_os_str().is_empty() => Some(expanduser(&p.to_string_lossy())?),
+            _ => None,
+        };
+        if let Some(p) = path.as_deref().filter(|p| p.is_file()) {
+            if file_size == 0 {
+                if let Ok(m) = std::fs::metadata(p) {
+                    file_size = m.len() as i64;
+                }
+            }
+            if filename.is_empty() {
+                filename = p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+            }
+        }
+        let mut filename = ax_config::pyfmt::py_strip(&filename).to_string();
+        let (mut codec, mut audio_codec, mut caption) = (d.codec.clone(), d.audio_codec.clone(), d.caption.clone());
+        let action = if d.action.is_empty() { "TRANSFER" } else { d.action.as_str() };
         let source_kind = match source_channel.as_str() {
             "content_automation" => "content_automation",
             "local" | "local_files" | "upload_local" | "local_upload" => "local_upload",
@@ -523,14 +629,30 @@ impl Run<'_> {
             if caption.is_empty() {
                 caption = py::text_or_empty(current.get("caption"))?;
             }
-            file_size = py::int_or_zero(current.get("size"))?;
-            duration = py::float_or_zero(current.get("duration"))?;
-            width = py::int_or_zero(current.get("width"))?;
-            height = py::int_or_zero(current.get("height"))?;
-            fps = py::float_or_zero(current.get("fps"))?;
-            bitrate = py::int_or_zero(current.get("bitrate"))?;
-            codec = py::text_or_empty(current.get("codec"))?;
-            audio_codec = py::text_or_empty(current.get("audio_codec"))?;
+            if file_size == 0 {
+                file_size = py::int_or_zero(current.get("size"))?;
+            }
+            if duration == 0.0 {
+                duration = py::float_or_zero(current.get("duration"))?;
+            }
+            if width == 0 {
+                width = py::int_or_zero(current.get("width"))?;
+            }
+            if height == 0 {
+                height = py::int_or_zero(current.get("height"))?;
+            }
+            if fps == 0.0 {
+                fps = py::float_or_zero(current.get("fps"))?;
+            }
+            if bitrate == 0 {
+                bitrate = py::int_or_zero(current.get("bitrate"))?;
+            }
+            if codec.is_empty() {
+                codec = py::text_or_empty(current.get("codec"))?;
+            }
+            if audio_codec.is_empty() {
+                audio_codec = py::text_or_empty(current.get("audio_codec"))?;
+            }
             if identity_key.is_empty() {
                 identity_key = first_text(current, &["oshash", "identity_key"])?;
             }
@@ -699,7 +821,8 @@ impl Run<'_> {
             library_media_id,
             &at,
         )?;
-        let frames_ready = self.copy_delivery_preview_frames(&destination_channel, destination_message_id, source_row.as_ref(), &identity_key, duration, width, height)?;
+        let frames_ready =
+            self.copy_delivery_preview_frames(&destination_channel, destination_message_id, source_row.as_ref(), &identity_key, path.as_deref(), duration, width, height)?;
         let conn = self.conn;
         let asset = if has_table(conn, "asset_registry")? {
             one(
@@ -781,7 +904,7 @@ impl Run<'_> {
                 Value::Text(codec),
                 Value::Text(audio_codec),
                 Value::Text(caption),
-                Value::Text(action.into()),
+                Value::Text(action.to_string()),
                 Value::Text("VERIFIED".into()),
                 Value::Text(at.clone()),
                 Value::Integer(library_media_id),
@@ -789,7 +912,13 @@ impl Run<'_> {
                 Value::Text(at),
             ]),
         )?;
-        Ok(Ok(library_media_id))
+        Ok(Ok(Recorded {
+            library_media_id,
+            destination_channel,
+            destination_video_message_id: destination_message_id,
+            snapshot_state: snapshot_state.into(),
+            filename,
+        }))
     }
 
     /// `reconcile_verified_deliveries(db)`: (checked, registered, errors).
@@ -872,7 +1001,7 @@ impl Run<'_> {
             };
             if let (Some(a), Some(d)) = (&already, &dest_exists) {
                 if py::truthy(a.get("library_media_id")) {
-                    self.copy_delivery_preview_frames(&destination_channel, destination_id, source_row.as_ref(), &identity_key, 0.0, 0, 0)?;
+                    self.copy_delivery_preview_frames(&destination_channel, destination_id, source_row.as_ref(), &identity_key, None, 0.0, 0, 0)?;
                     if one(self.conn, "SELECT 1 FROM archive_x_published_media WHERE id=? LIMIT 1", [py::int(d.get("id"))?])?.is_some() {
                         continue;
                     }
@@ -920,20 +1049,21 @@ impl Run<'_> {
             if action.is_empty() {
                 action = "TRANSFER".into();
             }
-            let recorded = self.record_verified_delivery(
-                &destination_channel,
-                destination_id,
-                py::int_or_zero(row.get("destination_thumbnail_id"))?,
-                &source_channel,
+            let recorded = self.record_verified_delivery(&Delivery {
+                destination_channel: destination_channel.clone(),
+                destination_video_message_id: destination_id,
+                destination_thumbnail_message_id: py::int_or_zero(row.get("destination_thumbnail_id"))?,
+                source_channel: source_channel.clone(),
                 source_message_id,
                 source_media_id,
-                &identity_key,
-                &filename,
-                &caption,
-                &action,
-            )?;
+                identity_key: identity_key.clone(),
+                filename,
+                caption,
+                action,
+                ..Delivery::default()
+            })?;
             let library_media_id = match recorded {
-                Ok(id) => id,
+                Ok(r) => r.library_media_id,
                 Err(failure) => {
                     errors += 1;
                     let (ch, mid) = (py::text(row.get("destination_channel"))?, py::text(row.get("destination_message_id"))?);
@@ -955,14 +1085,21 @@ impl Run<'_> {
     }
 
     /// `mark_verified_transfer_source_hidden(db, ..., source_deleted=False)`: (source_rows_hidden, locations_retired, cleanup_queued).
-    fn mark_transfer_source_hidden(&mut self, source_channel: &str, source_message_id: i64, destination_channel: &str, destination_message_id: i64) -> R<(i64, i64, i64)> {
+    pub(super) fn mark_transfer_source_hidden(
+        &mut self,
+        source_channel: &str,
+        source_message_id: i64,
+        destination_channel: &str,
+        destination_message_id: i64,
+        source_deleted: bool,
+    ) -> R<Hidden> {
         let conn = self.conn;
         exec(conn, "delivery_ledger.ensure_delivery_ledger_schema:script")?;
         // ensure_telegram_registry(db) ran on this connection already: it returns at once
         let (sc, dc) = (ax_config::pyfmt::py_strip(source_channel).to_string(), ax_config::pyfmt::py_strip(destination_channel).to_string());
         let (sm, dm) = (source_message_id, destination_message_id);
         if sc.is_empty() || dc.is_empty() || sm <= 0 || dm <= 0 || (sc == dc && sm == dm) {
-            return Ok((0, 0, 0));
+            return Ok(Hidden::default());
         }
         let at = now();
         if one(
@@ -973,7 +1110,7 @@ impl Run<'_> {
         )?
         .is_none()
         {
-            return Ok((0, 0, 0));
+            return Ok(Hidden::default());
         }
         let mut hidden = 0;
         for row in rows(conn, "SELECT id,status FROM media WHERE source_channel=? AND source_message_id=?", params![sc, sm])? {
@@ -1005,7 +1142,7 @@ impl Run<'_> {
             Some(l) => py::text_or_empty(l.get("location_state"))?,
             None => String::new(),
         };
-        let already_deleted = previous_state == "MOVED_BY_ARCHIVE_X";
+        let already_deleted = source_deleted || previous_state == "MOVED_BY_ARCHIVE_X";
         let target_state = if already_deleted { "MOVED_BY_ARCHIVE_X" } else { "MOVED_PENDING_DELETE" };
         let mut locations_retired = 0;
         if location.is_some() && previous_state != target_state {
@@ -1022,8 +1159,15 @@ impl Run<'_> {
         };
         let has_cleanup = has_table(conn, "telegram_move_cleanup")?;
         let settled = hidden == 0 && locations_retired == 0;
+        let answer = |hidden, retired, queued| Hidden {
+            verified: true,
+            source_rows_hidden: hidden,
+            locations_retired: retired,
+            cleanup_queued: queued,
+            location_state: Some(target_state.to_string()),
+        };
         if settled && has_cleanup && one(conn, "SELECT 1 FROM telegram_move_cleanup WHERE source_channel=? AND source_message_id=?", params![sc, sm])?.is_some() {
-            return Ok((0, 0, 0));
+            return Ok(answer(0, 0, 0));
         }
         if already_deleted {
             if has_cleanup {
@@ -1054,7 +1198,7 @@ impl Run<'_> {
                 &format!("Verified transfer source reconciled {sc}:{sm} -> {dc}:{dm}; hidden={hidden}, location_state={target_state}, cleanup_queued={cleanup_queued}"),
             )?;
         }
-        Ok((hidden, locations_retired, cleanup_queued))
+        Ok(answer(hidden, locations_retired, cleanup_queued))
     }
 
     /// `telegram_registry.mark_prepared(db, ...)`.
@@ -1092,15 +1236,16 @@ impl Run<'_> {
             totals[0] += 1;
             let destination_channel = py::text(row.get("destination_channel"))?;
             let destination_message_id = py::int(row.get("destination_video_message_id"))?;
-            let (hidden, retired, queued) = self.mark_transfer_source_hidden(
+            let done = self.mark_transfer_source_hidden(
                 &py::text_or_empty(row.get("source_channel"))?,
                 py::int(row.get("source_message_id"))?,
                 &py::text_or_empty(row.get("destination_channel"))?,
                 destination_message_id,
+                false,
             )?;
-            totals[1] += hidden;
-            totals[2] += retired;
-            totals[3] += queued;
+            totals[1] += done.source_rows_hidden;
+            totals[2] += done.locations_retired;
+            totals[3] += done.cleanup_queued;
             let Some(dest) = one(
                 self.conn,
                 "SELECT m.id,m.oshash,m.video_phash FROM media m JOIN archive_x_published_media pm ON pm.id=m.id \

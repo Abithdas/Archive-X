@@ -87,6 +87,7 @@ pub fn run(name: &str, request: &Value) -> Value {
         "settings" => settings_rows(request),
         "db-upgrade" => db_open(request, "db-upgrade", ax_db::upgrade::upgrade),
         "db-legacy-repairs" => db_open(request, "db-legacy-repairs", ax_db::upgrade::legacy_repairs),
+        "db-deliveries" => db_deliveries(request),
         other => failure(&format!("unknown tool: {other}"), "internal"),
     }
 }
@@ -165,9 +166,89 @@ fn backup(r: &Value) -> Value {
 /// "thumbnail_dir"}` (the paths of `config`). Kinds: `vault` when the secrets file could not be used, `internal` otherwise; the database,
 /// the player cache and the thumbnails are then as they were, and the caller lets Python do it.
 fn db_open(r: &Value, name: &str, work: fn(&ax_db::rusqlite::Connection, &ax_db::upgrade::Context) -> Result<(), ax_db::upgrade::UpgradeError>) -> Value {
+    let (conn, ctx) = match db_context(r, name) {
+        Ok(v) => v,
+        Err(answer) => return answer,
+    };
+    match work(&conn, &ctx) {
+        Ok(()) => json!({"ok": true, "result": null}),
+        Err(e) => upgrade_failure(e),
+    }
+}
+
+fn upgrade_failure(e: ax_db::upgrade::UpgradeError) -> Value {
+    match e {
+        ax_db::upgrade::UpgradeError::Settings(ax_db::settings::SettingsError::Vault(e)) => failure(&e.0, "vault"),
+        e => failure(&e.to_string(), "internal"),
+    }
+}
+
+/// `db-deliveries`: the delivery ledger's writes on a database already opened (`db-upgrade`), in order. The request is `db-upgrade`'s
+/// with `"calls"`: `{"op": "record", <record_verified_delivery's arguments>}` or `{"op": "hide", <mark_verified_transfer_source_hidden's
+/// arguments>}`. The result is each call's answer, or `{"error": "<type>: <message>"}` for the exception Python raises. An error of
+/// the database stops the calls; what it was writing is rolled back.
+fn db_deliveries(r: &Value) -> Value {
+    let (conn, ctx) = match db_context(r, "db-deliveries") {
+        Ok(v) => v,
+        Err(answer) => return answer,
+    };
+    let num = |c: &Value, k: &str| c.get(k).and_then(|v| v.as_i64().or_else(|| v.as_f64().map(|f| f as i64))).unwrap_or(0);
+    let real = |c: &Value, k: &str| c.get(k).and_then(Value::as_f64).unwrap_or(0.0);
+    let mut answers = Vec::new();
+    for c in r.get("calls").and_then(Value::as_array).into_iter().flatten() {
+        let done = match text(c, "op") {
+            "record" => {
+                let d = ax_db::upgrade::delivery::Delivery {
+                    destination_channel: text(c, "destination_channel").into(),
+                    destination_video_message_id: num(c, "destination_video_message_id"),
+                    destination_thumbnail_message_id: num(c, "destination_thumbnail_message_id"),
+                    source_channel: text(c, "source_channel").into(),
+                    source_message_id: num(c, "source_message_id"),
+                    source_media_id: Some(num(c, "source_media_id")).filter(|v| *v != 0),
+                    identity_key: text(c, "identity_key").into(),
+                    filename: text(c, "filename").into(),
+                    file_path: opt_text(c, "file_path").map(PathBuf::from),
+                    file_size: num(c, "file_size"),
+                    duration: real(c, "duration"),
+                    width: num(c, "width"),
+                    height: num(c, "height"),
+                    fps: real(c, "fps"),
+                    bitrate: num(c, "bitrate"),
+                    codec: text(c, "codec").into(),
+                    audio_codec: text(c, "audio_codec").into(),
+                    caption: text(c, "caption").into(),
+                    action: text(c, "action").into(),
+                };
+                ax_db::upgrade::record_verified_delivery(&conn, &ctx, &d).map(|got| match got {
+                    Ok(recorded) => recorded.to_json(),
+                    Err(raised) => json!({"error": raised}),
+                })
+            }
+            "hide" => ax_db::upgrade::mark_verified_transfer_source_hidden(
+                &conn,
+                &ctx,
+                text(c, "source_channel"),
+                num(c, "source_message_id"),
+                text(c, "destination_channel"),
+                num(c, "destination_message_id"),
+                c.get("source_deleted").and_then(Value::as_bool).unwrap_or(false),
+            )
+            .map(|h| h.to_json()),
+            other => return failure(&format!("unknown delivery call: {other}"), "internal"),
+        };
+        match done {
+            Ok(v) => answers.push(v),
+            Err(e) => return upgrade_failure(e),
+        }
+    }
+    json!({"ok": true, "result": answers})
+}
+
+/// The database and the paths of `config` a `db-*` request names.
+fn db_context(r: &Value, name: &str) -> Result<(ax_db::rusqlite::Connection, ax_db::upgrade::Context), Value> {
     let db = path(r, "db");
     if db.as_os_str().is_empty() {
-        return failure(&format!("{name} needs the database path"), "internal");
+        return Err(failure(&format!("{name} needs the database path"), "internal"));
     }
     let vault = ax_core::vault::Vault {
         secret: ax_core::vault::secret_from_env(),
@@ -183,18 +264,9 @@ fn db_open(r: &Value, name: &str, work: fn(&ax_db::rusqlite::Connection, &ax_db:
         player_cache_dir: path(r, "player_cache_dir"),
         thumbnail_dir: path(r, "thumbnail_dir"),
     };
-    let conn = match ax_db::rusqlite::Connection::open(&db) {
-        Ok(c) => c,
-        Err(e) => return failure(&format!("cannot open the database: {e}"), "internal"),
-    };
-    if let Err(e) = conn.busy_timeout(ax_db::BUSY_TIMEOUT) {
-        return failure(&e.to_string(), "internal");
-    }
-    match work(&conn, &ctx) {
-        Ok(()) => json!({"ok": true, "result": null}),
-        Err(ax_db::upgrade::UpgradeError::Settings(ax_db::settings::SettingsError::Vault(e))) => failure(&e.0, "vault"),
-        Err(e) => failure(&e.to_string(), "internal"),
-    }
+    let conn = ax_db::rusqlite::Connection::open(&db).map_err(|e| failure(&format!("cannot open the database: {e}"), "internal"))?;
+    conn.busy_timeout(ax_db::BUSY_TIMEOUT).map_err(|e| failure(&e.to_string(), "internal"))?;
+    Ok((conn, ctx))
 }
 
 /// `sessions`: one write to the login sessions table, for Python's `SessionStore` while the front door runs (the table then has one

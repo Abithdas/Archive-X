@@ -166,6 +166,8 @@ jobs:
       - run: python tools/parity/check_db_upgrade.py target/release/ax-server
       # The repairs of older data (Database.run_legacy_repairs) run by Python and by `ax-server tool db-legacy-repairs` must leave the same library
       - run: python tools/parity/check_legacy_repairs.py target/release/ax-server
+      # The delivery ledger's live writes (a verified post recorded, a transfer's source retired) by Python and by `ax-server tool db-deliveries`
+      - run: python tools/parity/check_delivery_ledger.py target/release/ax-server
 
   front-door-windows:
     # The front door ships in the Windows installer: make sure it builds there.
@@ -184,6 +186,7 @@ jobs:
       - run: python tools/parity/check_backup_tool.py target/release/ax-server.exe --local-key
       - run: python tools/parity/check_db_upgrade.py target/release/ax-server.exe
       - run: python tools/parity/check_legacy_repairs.py target/release/ax-server.exe
+      - run: python tools/parity/check_delivery_ledger.py target/release/ax-server.exe
       # The Rust start-up must choose the same data folder and paths as Python on Windows
       - run: python -m pytest tools/tests/test_rust_layout_shadow.py -q -p no:cacheprovider
 
