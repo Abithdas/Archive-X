@@ -8,6 +8,7 @@
 //! Telegram's errors ([`TelegramError`]). A FloodWait is returned to the caller and never waited out here: the governor is the only
 //! place that decides how long to wait (lesson of `governed_client.py`).
 
+pub mod caption;
 pub mod channels;
 pub mod fake;
 pub mod limits;
@@ -18,6 +19,7 @@ pub mod optimize;
 pub mod range;
 pub mod range_cache;
 pub mod safe_move;
+pub mod send_settings;
 pub mod split;
 pub mod transfer;
 pub mod transport;
