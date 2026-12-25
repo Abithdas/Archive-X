@@ -94,6 +94,7 @@ jobs:
       - run: python tools/parity/gen_upload_limits_vectors.py --check
       - run: python tools/parity/gen_split_files_vectors.py --check
       - run: python tools/parity/gen_split_groups_vectors.py --check
+      - run: python tools/parity/gen_size_optimizer_vectors.py --check
       # ax-config (data folder, start-up, queued moves and restores) replays what Python's config.py and main.py did in temporary folders
       - run: python tools/parity/gen_config_constants.py --check
       - run: python tools/parity/gen_layout_vectors.py --check
@@ -132,7 +133,7 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       # The desktop shell (archive-x-desktop) needs the Linux web-view libraries, so it is built and tested on Windows in desktop.yml.
       - run: cargo fmt --all --check
-      # ax-telegram's split test cuts a real video with the real FFmpeg
+      # ax-telegram's split and size-optimizer tests cut and compress a real video with the real FFmpeg
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
       - run: cargo test -p ax-server -p ax-db -p ax-names -p ax-faces -p ax-core -p ax-jobs -p ax-diag -p ax-telegram -p ax-backup -p ax-config -p ax-ai
       - run: cargo clippy -p ax-server -p ax-db -p ax-names -p ax-faces -p ax-core -p ax-jobs -p ax-diag -p ax-telegram -p ax-backup -p ax-config -p ax-ai -p archive-x-launcher-core --all-targets -- -D warnings

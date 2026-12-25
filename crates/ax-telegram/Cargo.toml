@@ -15,7 +15,7 @@ ax-config = { path = "../ax-config" }
 # a copied message's file reference, as Python's base64 (safe_message_move)
 base64 = "0.22"
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
-tokio = { version = "1", features = ["sync", "time"] }
+tokio = { version = "1", features = ["sync", "time", "process", "io-util", "rt"] }
 # the photo a channel sync sends (channels::normalize_telegram_photo)
 image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif"] }
 

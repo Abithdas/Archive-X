@@ -14,6 +14,7 @@ pub mod limits;
 pub mod media_names;
 pub mod media_range;
 pub mod move_cleanup;
+pub mod optimize;
 pub mod range;
 pub mod range_cache;
 pub mod safe_move;

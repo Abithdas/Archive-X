@@ -292,6 +292,7 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
    - Batch 9 done (see the log): `safe_message_move` as `ax_telegram::safe_move` (copy and verify, delete a verified source, move a split group whole, find a video's contact sheet), with the name rules it needs in `ax_telegram::media_names`.
    - Batch 10 done (see the log): the account tier and `upload_limits` as `ax_telegram::limits` (step 1's capabilities and step 4's `upload_limits`, taken early because the sender and the uploader both need them).
    - Batch 11 done (see the log): `split_files` as `ax_telegram::split` (volume names, groups found in a channel, byte ranges over volumes, the FFmpeg cut into playable parts). Batch 12 done (see the log): its registry writes (`store_split_group`, `finalize_split_group`, `load_split_group`) as `ax_db::split_groups`, with the volume names moved to `ax_core::split_names` so both crates check the same ones.
+   - Batch 13 done (see the log): `size_optimizer`'s encode loop (`optimize_for_limit`, `_run_encode`'s progress) as `ax_telegram::optimize`, on the maths already in `ax_core::size_optimizer`.
    - Batch 4 done (see the log): one long-lived Rust process (`ax-server tool serve`) takes Python's hand-overs, so a write costs a line on a pipe, not a process start.
 2. ~~**Migrations:** the 42 `_migrate_*` / `ensure_*` steps, one test per step:~~ Done (see the log, two batches):
    - run each old database through Python and through Rust, then compare the schema and every row;
