@@ -88,6 +88,7 @@ Python's and `tests/transfer.rs` replays it.
 `ax_telegram::local_videos` walks a local folder and keeps the index of its videos (`media` and `local_video_files` rows, a moved file keeping its row); `gen_local_videos_vectors.py` records Python's and `tests/local_videos.rs` replays it.
 `ax_db::resource_state` sets a video's readiness states (and the Telegram registry's PREPARED mark once it is ready), and `ax_telegram::local_upload` carries a folder video's identity to its copy in a channel; `gen_local_upload_vectors.py` records Python's and `tests/local_upload.rs` replays it on Python's whole schema, triggers included.
 `ax_telegram::local_scan` scans a local folder: its photos (a moved photo keeps its row), its videos through `local_videos`, and the folder's status; `gen_local_scan_vectors.py` records Python's and `tests/local_scan.rs` replays it.
+`ax_telegram::photo_upload` is the local half of a photo upload: the photos of a folder in Python's order, what a folder holds, a photo's fingerprint and key, and how a name is compared with a document in the channel; `gen_photo_upload_vectors.py` records Python's and `tests/photo_upload.rs` replays it.
 
 ```bash
 python tools/parity/gen_fake_telegram_vectors.py     # record the Python fake's answers
