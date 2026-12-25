@@ -295,6 +295,7 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
    - Batch 13 done (see the log): `size_optimizer`'s encode loop (`optimize_for_limit`, `_run_encode`'s progress) as `ax_telegram::optimize`, on the maths already in `ax_core::size_optimizer`.
    - Batch 14 done (see the log): the delivery ledger's live writes, `record_verified_delivery` and `mark_verified_transfer_source_hidden`, as `ax_db::upgrade::{record_verified_delivery, mark_verified_transfer_source_hidden}` on the code the repairs of older data already used, compared with Python by `check_delivery_ledger.py` through `ax-server tool db-deliveries`.
    - Batch 15 done (see the log): the sender's caption and settings (`render_caption` and its template rules, `settings`, `save_settings`, `already_sent`, `_video_fields`) as `ax_telegram::caption` and `ax_telegram::send_settings`.
+   - Batch 16 done (see the log): local folders as sources (`local_scanner`'s channel ids and `walk_files`, `local_videos.index_videos` and `drop_snapshots`) as `ax_telegram::local_videos`.
    - Batch 4 done (see the log): one long-lived Rust process (`ax-server tool serve`) takes Python's hand-overs, so a write costs a line on a pipe, not a process start.
 2. ~~**Migrations:** the 42 `_migrate_*` / `ensure_*` steps, one test per step:~~ Done (see the log, two batches):
    - run each old database through Python and through Rust, then compare the schema and every row;

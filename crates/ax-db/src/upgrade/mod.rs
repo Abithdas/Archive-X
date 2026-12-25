@@ -139,6 +139,12 @@ pub(crate) fn now() -> String {
 }
 
 /// Open `conn`'s database as Python's `Database()` would. On an error the database and the player cache are left as they were.
+/// `preview_prefetch.preview_frames_path(channel, message)`: a video's snapshot folder under the player cache (`None` when the channel is not
+/// a whole number, where Python's `int(channel)` raises).
+pub fn preview_frames_path(player_cache: &std::path::Path, channel: &str, message_id: i64) -> Option<std::path::PathBuf> {
+    frames::frames_path(player_cache, channel, message_id).ok()
+}
+
 pub fn upgrade(conn: &Connection, ctx: &Context) -> R<()> {
     // db_maintenance.make_new_database_incremental: only possible before the first table exists
     let objects: i64 = conn.query_row("SELECT COUNT(*) FROM sqlite_master", [], |r| r.get(0))?;

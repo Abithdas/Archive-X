@@ -141,7 +141,7 @@ DB_CASES = [
 ]
 
 
-def template(base: Path) -> tuple[Path, list]:
+def template(base: Path, tables: list[str] = SCHEMA_TABLES) -> tuple[Path, list]:
     from telegram_archive.core.database import Database
     data = base / "data"
     config.SECRETS_PATH, config.METADATA_KEYS_PATH = data / "auth" / "credentials.json", data / "auth" / "provider_keys.json"
@@ -158,8 +158,8 @@ def template(base: Path) -> tuple[Path, list]:
     conn = sqlite3.connect(path)
     schema = [row[0] for row in conn.execute(
         "SELECT sql FROM sqlite_master WHERE sql IS NOT NULL AND type IN ('table','index') AND tbl_name IN (%s) ORDER BY type='index', name"
-        % ",".join("?" * len(SCHEMA_TABLES)), SCHEMA_TABLES)]
-    for table in SCHEMA_TABLES:
+        % ",".join("?" * len(tables)), tables)]
+    for table in tables:
         conn.execute(f"DELETE FROM {table}")
     conn.commit()
     conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")

@@ -85,6 +85,7 @@ Python's and `tests/transfer.rs` replays it.
 `ax_telegram::optimize` compresses a too-large video to the upload limit; `gen_size_optimizer_vectors.py` records Python's and `tests/optimize.rs` replays it.
 `ax_db::upgrade::record_verified_delivery` and `mark_verified_transfer_source_hidden` write the delivery ledger once a post is verified; `check_delivery_ledger.py` compares them with Python through `ax-server tool db-deliveries`.
 `ax_telegram::caption` renders a Telegram caption and `ax_telegram::send_settings` keeps Send to Telegram's settings and reads a video's caption fields; `gen_send_caption_vectors.py` records Python's and `tests/send_caption.rs` replays it.
+`ax_telegram::local_videos` walks a local folder and keeps the index of its videos (`media` and `local_video_files` rows, a moved file keeping its row); `gen_local_videos_vectors.py` records Python's and `tests/local_videos.rs` replays it.
 
 ```bash
 python tools/parity/gen_fake_telegram_vectors.py     # record the Python fake's answers
