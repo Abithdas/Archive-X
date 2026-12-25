@@ -10,6 +10,7 @@
 
 pub mod channels;
 pub mod fake;
+pub mod limits;
 pub mod media_names;
 pub mod media_range;
 pub mod move_cleanup;
@@ -67,6 +68,8 @@ pub fn check_precise(offset: i64, limit: i64) -> Result<()> {
 pub struct Me {
     pub id: i64,
     pub username: String,
+    /// A Telegram Premium account (larger uploads, more parallel reads).
+    pub premium: bool,
 }
 
 /// A channel, by its bare id.

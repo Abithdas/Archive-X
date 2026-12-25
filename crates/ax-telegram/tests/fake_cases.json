@@ -10,6 +10,7 @@
     {
      "answer": {
       "id": 42,
+      "premium": false,
       "username": "tester"
      },
      "call": {
@@ -63,6 +64,43 @@
      "authorized": true,
      "id": 42,
      "username": "tester"
+    }
+   }
+  },
+  {
+   "calls": {
+    "get_me": 1
+   },
+   "name": "premium account",
+   "results": [
+    {
+     "answer": {
+      "id": 43,
+      "premium": true,
+      "username": "paid"
+     },
+     "call": {
+      "op": "me"
+     }
+    }
+   ],
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [],
+      "title": "Source"
+     },
+     {
+      "id": -1001000000002,
+      "messages": [],
+      "title": "Destination"
+     }
+    ],
+    "me": {
+     "id": 43,
+     "premium": true,
+     "username": "paid"
     }
    }
   },

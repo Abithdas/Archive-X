@@ -290,6 +290,7 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
    - Batch 7 done (see the log): `telegram_registry` as `ax_db::telegram_registry` (the document registry's writes and reads, the scan records and the high-water mark, the thumbnail links, a moved location) and `ax_telegram::move_cleanup` (deleting the sources of verified moves after checking their identity).
    - Batch 8 done (see the log), the first of step 3 (delivery): `transfer_timing` and `transfer_progress` as `ax_telegram::transfer` (a video's step clock, the job's timer, the rolling speed and time left).
    - Batch 9 done (see the log): `safe_message_move` as `ax_telegram::safe_move` (copy and verify, delete a verified source, move a split group whole, find a video's contact sheet), with the name rules it needs in `ax_telegram::media_names`.
+   - Batch 10 done (see the log): the account tier and `upload_limits` as `ax_telegram::limits` (step 1's capabilities and step 4's `upload_limits`, taken early because the sender and the uploader both need them).
    - Batch 4 done (see the log): one long-lived Rust process (`ax-server tool serve`) takes Python's hand-overs, so a write costs a line on a pipe, not a process start.
 2. ~~**Migrations:** the 42 `_migrate_*` / `ensure_*` steps, one test per step:~~ Done (see the log, two batches):
    - run each old database through Python and through Rust, then compare the schema and every row;

@@ -10,7 +10,7 @@ errors raised are Telethon's (`FloodWaitError`, `FileReferenceExpiredError`, ...
 The world::
 
     {
-      "me": {"id": 777, "username": "archive_test", "authorized": true},
+      "me": {"id": 777, "username": "archive_test", "authorized": true, "premium": false},
       "channels": [{"id": -1001000000001, "title": "Source", "messages": [
           {"id": 10, "date": "2026-01-01T00:00:00+00:00", "text": "caption",
            "document": {"id": 7001, "name": "a.mp4", "mime": "video/mp4", "size": 3000000, "video": {"w": 1280, "h": 720, "duration": 30.0}}}
@@ -193,7 +193,8 @@ class FakeTelegram:
         self._enter("get_me")
         if not self.me.get("authorized", True):
             raise errors.AuthKeyUnregisteredError(request=None)
-        return SimpleNamespace(id=int(self.me["id"]), username=str(self.me.get("username") or ""), bot=False)
+        return SimpleNamespace(id=int(self.me["id"]), username=str(self.me.get("username") or ""), bot=False,
+                               premium=bool(self.me.get("premium", False)))
 
     async def get_entity(self, entity):
         peer = marked(getattr(entity, "id", entity))

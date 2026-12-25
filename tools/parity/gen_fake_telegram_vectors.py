@@ -40,6 +40,7 @@ def two_channels(*messages, **extra):
 CASES = [
     {"name": "account and channels", "world": {**two_channels(), "me": {"id": 42, "username": "tester", "authorized": True}},
      "calls": [{"op": "me"}, {"op": "entity", "peer": SRC}, {"op": "entity", "peer": 1000000002}, {"op": "entity", "peer": -1009}]},
+    {"name": "premium account", "world": {**two_channels(), "me": {"id": 43, "username": "paid", "premium": True}}, "calls": [{"op": "me"}]},
     {"name": "signed out", "world": {**two_channels(), "me": {"id": 42, "authorized": False}}, "calls": [{"op": "me"}]},
     {"name": "messages by id", "world": two_channels({"id": 10, "text": "a", "document": video(7001, "a.mp4", 5000)},
                                                      {"id": 11, "text": "no media", "date": "2025-05-05T05:05:05+00:00"}),
@@ -127,7 +128,7 @@ async def call(tg: fake.FakeTelegram, c: dict):
     op = c["op"]
     if op == "me":
         me = await tg.get_me()
-        return {"id": me.id, "username": me.username}
+        return {"id": me.id, "username": me.username, "premium": me.premium}
     if op == "entity":
         e = await tg.get_entity(c["peer"])
         return {"id": e.id, "title": e.title}

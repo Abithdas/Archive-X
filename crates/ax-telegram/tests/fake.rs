@@ -34,7 +34,7 @@ async fn call(tg: &FakeTelegram, c: &Value) -> Result<Value, TelegramError> {
     Ok(match c["op"].as_str().unwrap() {
         "me" => {
             let me = tg.me().await?;
-            json!({"id": me.id, "username": me.username})
+            json!({"id": me.id, "username": me.username, "premium": me.premium})
         }
         "entity" => {
             let ch = tg.channel(peer).await?;

@@ -72,7 +72,7 @@ struct Fault {
 
 #[derive(Debug)]
 struct World {
-    me: (i64, String, bool),
+    me: (i64, String, bool, bool),
     reference_lifetime: u64,
     faults: Vec<Fault>,
     channels: HashMap<i64, StoredChannel>,
@@ -198,9 +198,14 @@ impl FakeTelegram {
     pub fn new(world: &Value) -> Self {
         let me = &world["me"];
         let me = if me.is_object() {
-            (int(me, "id"), text(me, "username"), me.get("authorized").and_then(Value::as_bool).unwrap_or(true))
+            (
+                int(me, "id"),
+                text(me, "username"),
+                me.get("authorized").and_then(Value::as_bool).unwrap_or(true),
+                me.get("premium").and_then(Value::as_bool).unwrap_or(false),
+            )
         } else {
-            (777, "archive_test".to_string(), true)
+            (777, "archive_test".to_string(), true, false)
         };
         let mut documents = HashMap::new();
         let mut channels = HashMap::new();
@@ -294,11 +299,11 @@ impl TelegramApi for FakeTelegram {
     async fn me(&self) -> Result<Me> {
         let mut w = self.world();
         w.enter("get_me", None)?;
-        let (id, username, authorized) = w.me.clone();
+        let (id, username, authorized, premium) = w.me.clone();
         if !authorized {
             return Err(TelegramError::AuthKeyUnregistered);
         }
-        Ok(Me { id, username })
+        Ok(Me { id, username, premium })
     }
 
     async fn channel(&self, peer: i64) -> Result<Channel> {

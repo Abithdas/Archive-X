@@ -315,6 +315,7 @@ CASES = [
     case("a local upload of the old split setting", "POST", TT + "/start", dict(LOCAL, split_upload=True)),
     case("a local upload that skips large files", "POST", TT + "/start", dict(LOCAL, oversized_file_policy="skip", split_upload=True, delete_local_after_delivery=0)),
     case("a local upload with a bad large-file choice", "POST", TT + "/start", dict(LOCAL, oversized_file_policy="shrink")),
+    case("a large-file choice in another letter case", "POST", TT + "/start", dict(LOCAL, oversized_file_policy="ſkip")),
     case("a local upload with no folder", "POST", TT + "/start", dict(LOCAL, folder="  ")),
     case("a local upload with no destination", "POST", TT + "/start", dict(LOCAL, destination_channel=None)),
     case("a local upload from a refused folder", "POST", TT + "/start", LOCAL, folder_error="That folder is inside the archive"),

@@ -744,7 +744,7 @@ fn normalize_resolution_filter(value: Option<&Value>) -> Result<String, &'static
 
 /// `core/upload_limits.py` `normalize_oversized_file_policy(value, legacy_split_upload=..., default="optimize")`.
 fn normalize_oversized_file_policy(value: Option<&Value>, legacy_split_upload: bool) -> Result<String, &'static str> {
-    let mut raw = text(or(value, None), "").trim().to_lowercase();
+    let mut raw = ax_core::text::casefold(text(or(value, None), "").trim());
     if raw.is_empty() {
         raw = if legacy_split_upload { "split" } else { "optimize" }.to_string();
     }
