@@ -16,8 +16,8 @@ ax-config = { path = "../ax-config" }
 base64 = "0.22"
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 tokio = { version = "1", features = ["sync", "time", "process", "io-util", "rt"] }
-# the photo a channel sync sends (channels::normalize_telegram_photo)
-image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif"] }
+# the photo a channel sync sends (channels::normalize_telegram_photo), and a local photo's header (local_scan::image_info)
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp", "tiff"] }
 # the HTML5 named character references, for Python's html.unescape (caption length)
 web_atoms = "0.2"
 

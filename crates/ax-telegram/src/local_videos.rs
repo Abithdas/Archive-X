@@ -70,7 +70,29 @@ fn kind_of(name: &str) -> Option<&'static str> {
 }
 
 /// `os.path.realpath(path)`: the links resolved where the path exists; the rest, which does not, joined on with `.` and `..` worked out.
+/// On Windows the `\\?\` prefix the system answers with is left out, as Python's `realpath` does (`\\?\UNC\` as `\\`).
 pub fn realpath(path: &Path) -> PathBuf {
+    plain(realpath_verbatim(path))
+}
+
+#[cfg(windows)]
+fn plain(p: PathBuf) -> PathBuf {
+    let text = p.to_string_lossy().into_owned();
+    if let Some(rest) = text.strip_prefix(r"\\?\UNC\") {
+        return PathBuf::from(format!(r"\\{rest}"));
+    }
+    match text.strip_prefix(r"\\?\") {
+        Some(rest) if rest.as_bytes().get(1) == Some(&b':') => PathBuf::from(rest),
+        _ => p,
+    }
+}
+
+#[cfg(not(windows))]
+fn plain(p: PathBuf) -> PathBuf {
+    p
+}
+
+fn realpath_verbatim(path: &Path) -> PathBuf {
     if let Ok(real) = fs::canonicalize(path) {
         return real;
     }

@@ -12,6 +12,7 @@ pub mod caption;
 pub mod channels;
 pub mod fake;
 pub mod limits;
+pub mod local_scan;
 pub mod local_upload;
 pub mod local_videos;
 pub mod media_names;

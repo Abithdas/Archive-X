@@ -1,0 +1,1929 @@
+{
+ "cases": [
+  {
+   "name": "a folder scanned, changed, scanned again and gone",
+   "results": [
+    {
+     "answer": {
+      "added": 8,
+      "moved": 0,
+      "photos": 8,
+      "removed": 0,
+      "videos": 2
+     },
+     "photos": [
+      [
+       "<folder>/a.jpg",
+       "a.jpg",
+       "image/jpeg",
+       631,
+       3,
+       2,
+       "2023-11-14T22:13:20",
+       "local",
+       "<folder>/a.jpg",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/b.png",
+       "b.png",
+       "image/png",
+       69,
+       4,
+       5,
+       "2023-11-14T22:13:20",
+       "local",
+       "<folder>/b.png",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/c.webp",
+       "c.webp",
+       "image/webp",
+       44,
+       6,
+       3,
+       "2023-11-14T22:15:00",
+       "local",
+       "<folder>/c.webp",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/d.gif",
+       "d.gif",
+       "image/gif",
+       41,
+       2,
+       7,
+       "2023-11-14T22:15:00",
+       "local",
+       "<folder>/d.gif",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/e.bmp",
+       "e.bmp",
+       "image/bmp",
+       118,
+       5,
+       4,
+       "2023-11-14T22:16:40",
+       "local",
+       "<folder>/e.bmp",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/f.tiff",
+       "f.tiff",
+       "image/tiff",
+       167,
+       3,
+       3,
+       "2023-11-14T22:16:40",
+       "local",
+       "<folder>/f.tiff",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/sub/g.JPG",
+       "g.JPG",
+       "image/jpeg",
+       631,
+       3,
+       2,
+       "2023-11-14T22:18:21",
+       "local",
+       "<folder>/sub/g.JPG",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/wrong.jpg",
+       "wrong.jpg",
+       "image/png",
+       69,
+       4,
+       5,
+       "2023-11-14T22:18:20",
+       "local",
+       "<folder>/wrong.jpg",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ]
+     ],
+     "progress": {
+      "added": 8,
+      "running": false,
+      "seen": 8
+     },
+     "source": [
+      [
+       1,
+       "<folder>",
+       "COMPLETE",
+       "",
+       "2026-12-25T12:00:00+00:00",
+       8,
+       2
+      ]
+     ],
+     "state": [
+      [
+       "-9000000000001",
+       "COMPLETE",
+       "2026-12-25T12:00:00+00:00",
+       8,
+       8,
+       "",
+       "2026-12-25T12:00:00+00:00"
+      ]
+     ],
+     "videos": [
+      [
+       "v1.mp4",
+       "v1.mp4",
+       64
+      ],
+      [
+       "v2.mkv",
+       "v2.mkv",
+       65
+      ]
+     ]
+    },
+    {
+     "answer": {
+      "added": 2,
+      "moved": 2,
+      "photos": 8,
+      "removed": 2,
+      "videos": 1
+     },
+     "photos": [
+      [
+       "<folder>/a.jpg",
+       "a_moved.jpg",
+       "image/jpeg",
+       631,
+       3,
+       2,
+       "2023-11-14T22:13:20",
+       "local",
+       "<folder>/sub/a_moved.jpg",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/b.png",
+       "b.png",
+       "image/png",
+       69,
+       4,
+       5,
+       "2023-11-14T22:13:25",
+       "local",
+       "<folder>/b.png",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/d2.gif",
+       "d2.gif",
+       "image/gif",
+       41,
+       2,
+       7,
+       "2023-11-14T22:15:00",
+       "local",
+       "<folder>/d2.gif",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/d3.gif",
+       "d3.gif",
+       "image/gif",
+       41,
+       2,
+       7,
+       "2023-11-14T22:15:00",
+       "local",
+       "<folder>/d3.gif",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/e.bmp",
+       "e2.bmp",
+       "image/bmp",
+       118,
+       5,
+       4,
+       "2023-11-14T22:16:40",
+       "local",
+       "<folder>/e2.bmp",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/f.tiff",
+       "f.tiff",
+       "image/tiff",
+       167,
+       3,
+       3,
+       "2023-11-14T22:16:40",
+       "local",
+       "<folder>/f.tiff",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/sub/g.JPG",
+       "g.JPG",
+       "image/jpeg",
+       631,
+       3,
+       2,
+       "2023-11-14T22:18:21",
+       "local",
+       "<folder>/sub/g.JPG",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/wrong.jpg",
+       "wrong.jpg",
+       "image/png",
+       69,
+       4,
+       5,
+       "2023-11-14T22:18:20",
+       "local",
+       "<folder>/wrong.jpg",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ]
+     ],
+     "progress": {
+      "added": 2,
+      "running": false,
+      "seen": 8
+     },
+     "source": [
+      [
+       1,
+       "<folder>",
+       "COMPLETE",
+       "",
+       "2026-12-25T12:00:00+00:00",
+       8,
+       1
+      ]
+     ],
+     "state": [
+      [
+       "-9000000000001",
+       "COMPLETE",
+       "2026-12-25T12:00:00+00:00",
+       8,
+       8,
+       "",
+       "2026-12-25T12:00:00+00:00"
+      ]
+     ],
+     "videos": [
+      [
+       "v2.mkv",
+       "v2.mkv",
+       65
+      ]
+     ]
+    },
+    {
+     "answer": {
+      "added": 0,
+      "moved": 0,
+      "photos": 8,
+      "removed": 0,
+      "videos": 1
+     },
+     "photos": [
+      [
+       "<folder>/a.jpg",
+       "a_moved.jpg",
+       "image/jpeg",
+       631,
+       3,
+       2,
+       "2023-11-14T22:13:20",
+       "local",
+       "<folder>/sub/a_moved.jpg",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/b.png",
+       "b.png",
+       "image/png",
+       69,
+       4,
+       5,
+       "2023-11-14T22:13:25",
+       "local",
+       "<folder>/b.png",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/d2.gif",
+       "d2.gif",
+       "image/gif",
+       41,
+       2,
+       7,
+       "2023-11-14T22:15:00",
+       "local",
+       "<folder>/d2.gif",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/d3.gif",
+       "d3.gif",
+       "image/gif",
+       41,
+       2,
+       7,
+       "2023-11-14T22:15:00",
+       "local",
+       "<folder>/d3.gif",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/e.bmp",
+       "e2.bmp",
+       "image/bmp",
+       118,
+       5,
+       4,
+       "2023-11-14T22:16:40",
+       "local",
+       "<folder>/e2.bmp",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/f.tiff",
+       "f.tiff",
+       "image/tiff",
+       167,
+       3,
+       3,
+       "2023-11-14T22:16:40",
+       "local",
+       "<folder>/f.tiff",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/sub/g.JPG",
+       "g.JPG",
+       "image/jpeg",
+       631,
+       3,
+       2,
+       "2023-11-14T22:18:21",
+       "local",
+       "<folder>/sub/g.JPG",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/wrong.jpg",
+       "wrong.jpg",
+       "image/png",
+       69,
+       4,
+       5,
+       "2023-11-14T22:18:20",
+       "local",
+       "<folder>/wrong.jpg",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ]
+     ],
+     "progress": {
+      "added": 0,
+      "running": false,
+      "seen": 8
+     },
+     "source": [
+      [
+       1,
+       "<folder>",
+       "COMPLETE",
+       "",
+       "2026-12-25T12:00:00+00:00",
+       8,
+       1
+      ]
+     ],
+     "state": [
+      [
+       "-9000000000001",
+       "COMPLETE",
+       "2026-12-25T12:00:00+00:00",
+       8,
+       8,
+       "",
+       "2026-12-25T12:00:00+00:00"
+      ]
+     ],
+     "videos": [
+      [
+       "v2.mkv",
+       "v2.mkv",
+       65
+      ]
+     ]
+    },
+    {
+     "answer": "FileNotFoundError: The folder is not there: <folder>",
+     "photos": [
+      [
+       "<folder>/a.jpg",
+       "a_moved.jpg",
+       "image/jpeg",
+       631,
+       3,
+       2,
+       "2023-11-14T22:13:20",
+       "local",
+       "<folder>/sub/a_moved.jpg",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/b.png",
+       "b.png",
+       "image/png",
+       69,
+       4,
+       5,
+       "2023-11-14T22:13:25",
+       "local",
+       "<folder>/b.png",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/d2.gif",
+       "d2.gif",
+       "image/gif",
+       41,
+       2,
+       7,
+       "2023-11-14T22:15:00",
+       "local",
+       "<folder>/d2.gif",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/d3.gif",
+       "d3.gif",
+       "image/gif",
+       41,
+       2,
+       7,
+       "2023-11-14T22:15:00",
+       "local",
+       "<folder>/d3.gif",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/e.bmp",
+       "e2.bmp",
+       "image/bmp",
+       118,
+       5,
+       4,
+       "2023-11-14T22:16:40",
+       "local",
+       "<folder>/e2.bmp",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/f.tiff",
+       "f.tiff",
+       "image/tiff",
+       167,
+       3,
+       3,
+       "2023-11-14T22:16:40",
+       "local",
+       "<folder>/f.tiff",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/sub/g.JPG",
+       "g.JPG",
+       "image/jpeg",
+       631,
+       3,
+       2,
+       "2023-11-14T22:18:21",
+       "local",
+       "<folder>/sub/g.JPG",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/wrong.jpg",
+       "wrong.jpg",
+       "image/png",
+       69,
+       4,
+       5,
+       "2023-11-14T22:18:20",
+       "local",
+       "<folder>/wrong.jpg",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ]
+     ],
+     "progress": {
+      "added": 0,
+      "running": false,
+      "seen": 0
+     },
+     "source": [
+      [
+       1,
+       "<folder>",
+       "FAILED",
+       "FileNotFoundError: The folder is not there: <folder>",
+       "2026-12-25T12:00:00+00:00",
+       8,
+       1
+      ]
+     ],
+     "state": [
+      [
+       "-9000000000001",
+       "FAILED",
+       "2026-12-25T12:00:00+00:00",
+       8,
+       8,
+       "FileNotFoundError: The folder is not there: <folder>",
+       "2026-12-25T12:00:00+00:00"
+      ]
+     ],
+     "videos": [
+      [
+       "v2.mkv",
+       "v2.mkv",
+       65
+      ]
+     ]
+    }
+   ],
+   "rows": [
+    "INSERT INTO local_sources(id,path,recursive,excluded,created_at) VALUES(1,'<folder>',1,'[\"skip\"]','t')"
+   ],
+   "steps": [
+    {
+     "files": [
+      [
+       "a.jpg",
+       "jpeg",
+       1700000000.0
+      ],
+      [
+       "b.png",
+       "png",
+       1700000000.0
+      ],
+      [
+       "c.webp",
+       "webp",
+       1700000100.0
+      ],
+      [
+       "d.gif",
+       "gif",
+       1700000100.0
+      ],
+      [
+       "e.bmp",
+       "bmp",
+       1700000200.0
+      ],
+      [
+       "f.tiff",
+       "tiff",
+       1700000200.0
+      ],
+      [
+       "wrong.jpg",
+       "png",
+       1700000300.0
+      ],
+      [
+       "bad.png",
+       "text",
+       1700000300.0
+      ],
+      [
+       "sub/g.JPG",
+       "jpeg",
+       1700000301.0
+      ],
+      [
+       "skip/h.jpg",
+       "jpeg",
+       1700000300.0
+      ],
+      [
+       ".hidden.jpg",
+       "jpeg",
+       1700000300.0
+      ],
+      [
+       "v1.mp4",
+       "video",
+       1700000000.0
+      ],
+      [
+       "sub/v2.mkv",
+       "video2",
+       1700000100.0
+      ],
+      [
+       "noext",
+       "jpeg",
+       1700000000.0
+      ]
+     ],
+     "op": "write"
+    },
+    {
+     "op": "scan",
+     "source": 1
+    },
+    {
+     "from": "a.jpg",
+     "op": "move",
+     "to": "sub/a_moved.jpg"
+    },
+    {
+     "from": "e.bmp",
+     "op": "move",
+     "to": "e2.bmp"
+    },
+    {
+     "files": [
+      [
+       "b.png",
+       "png",
+       1700000005.0
+      ],
+      [
+       "d2.gif",
+       "gif",
+       1700000100.0
+      ],
+      [
+       "d3.gif",
+       "gif",
+       1700000100.0
+      ]
+     ],
+     "op": "write"
+    },
+    {
+     "op": "delete",
+     "paths": [
+      "c.webp",
+      "d.gif",
+      "v1.mp4"
+     ]
+    },
+    {
+     "op": "scan",
+     "source": 1
+    },
+    {
+     "op": "scan",
+     "source": 1
+    },
+    {
+     "op": "remove_folder"
+    },
+    {
+     "op": "scan",
+     "source": 1
+    }
+   ]
+  },
+  {
+   "name": "not recursive, exclusions that are not JSON",
+   "results": [
+    {
+     "answer": {
+      "added": 7,
+      "moved": 0,
+      "photos": 7,
+      "removed": 0,
+      "videos": 1
+     },
+     "photos": [
+      [
+       "<folder>/a.jpg",
+       "a.jpg",
+       "image/jpeg",
+       631,
+       3,
+       2,
+       "2023-11-14T22:13:20",
+       "local",
+       "<folder>/a.jpg",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/b.png",
+       "b.png",
+       "image/png",
+       69,
+       4,
+       5,
+       "2023-11-14T22:13:20",
+       "local",
+       "<folder>/b.png",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/c.webp",
+       "c.webp",
+       "image/webp",
+       44,
+       6,
+       3,
+       "2023-11-14T22:15:00",
+       "local",
+       "<folder>/c.webp",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/d.gif",
+       "d.gif",
+       "image/gif",
+       41,
+       2,
+       7,
+       "2023-11-14T22:15:00",
+       "local",
+       "<folder>/d.gif",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/e.bmp",
+       "e.bmp",
+       "image/bmp",
+       118,
+       5,
+       4,
+       "2023-11-14T22:16:40",
+       "local",
+       "<folder>/e.bmp",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/f.tiff",
+       "f.tiff",
+       "image/tiff",
+       167,
+       3,
+       3,
+       "2023-11-14T22:16:40",
+       "local",
+       "<folder>/f.tiff",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/wrong.jpg",
+       "wrong.jpg",
+       "image/png",
+       69,
+       4,
+       5,
+       "2023-11-14T22:18:20",
+       "local",
+       "<folder>/wrong.jpg",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ]
+     ],
+     "progress": {
+      "added": 7,
+      "running": false,
+      "seen": 7
+     },
+     "source": [
+      [
+       2,
+       "<folder>",
+       "COMPLETE",
+       "",
+       "2026-12-25T12:00:00+00:00",
+       7,
+       1
+      ]
+     ],
+     "state": [
+      [
+       "-9000000000002",
+       "COMPLETE",
+       "2026-12-25T12:00:00+00:00",
+       7,
+       7,
+       "",
+       "2026-12-25T12:00:00+00:00"
+      ]
+     ],
+     "videos": [
+      [
+       "v1.mp4",
+       "v1.mp4",
+       64
+      ]
+     ]
+    }
+   ],
+   "rows": [
+    "INSERT INTO local_sources(id,path,recursive,excluded,created_at) VALUES(2,'<folder>',0,'not json','t')"
+   ],
+   "steps": [
+    {
+     "files": [
+      [
+       "a.jpg",
+       "jpeg",
+       1700000000.0
+      ],
+      [
+       "b.png",
+       "png",
+       1700000000.0
+      ],
+      [
+       "c.webp",
+       "webp",
+       1700000100.0
+      ],
+      [
+       "d.gif",
+       "gif",
+       1700000100.0
+      ],
+      [
+       "e.bmp",
+       "bmp",
+       1700000200.0
+      ],
+      [
+       "f.tiff",
+       "tiff",
+       1700000200.0
+      ],
+      [
+       "wrong.jpg",
+       "png",
+       1700000300.0
+      ],
+      [
+       "bad.png",
+       "text",
+       1700000300.0
+      ],
+      [
+       "sub/g.JPG",
+       "jpeg",
+       1700000301.0
+      ],
+      [
+       "skip/h.jpg",
+       "jpeg",
+       1700000300.0
+      ],
+      [
+       ".hidden.jpg",
+       "jpeg",
+       1700000300.0
+      ],
+      [
+       "v1.mp4",
+       "video",
+       1700000000.0
+      ],
+      [
+       "sub/v2.mkv",
+       "video2",
+       1700000100.0
+      ],
+      [
+       "noext",
+       "jpeg",
+       1700000000.0
+      ]
+     ],
+     "op": "write"
+    },
+    {
+     "op": "scan",
+     "source": 2
+    }
+   ]
+  },
+  {
+   "name": "exclusions that are a string, an object, a number",
+   "results": [
+    {
+     "answer": {
+      "added": 9,
+      "moved": 0,
+      "photos": 9,
+      "removed": 0,
+      "videos": 2
+     },
+     "photos": [
+      [
+       "<folder>/a.jpg",
+       "a.jpg",
+       "image/jpeg",
+       631,
+       3,
+       2,
+       "2023-11-14T22:13:20",
+       "local",
+       "<folder>/a.jpg",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/b.png",
+       "b.png",
+       "image/png",
+       69,
+       4,
+       5,
+       "2023-11-14T22:13:20",
+       "local",
+       "<folder>/b.png",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/c.webp",
+       "c.webp",
+       "image/webp",
+       44,
+       6,
+       3,
+       "2023-11-14T22:15:00",
+       "local",
+       "<folder>/c.webp",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/d.gif",
+       "d.gif",
+       "image/gif",
+       41,
+       2,
+       7,
+       "2023-11-14T22:15:00",
+       "local",
+       "<folder>/d.gif",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/e.bmp",
+       "e.bmp",
+       "image/bmp",
+       118,
+       5,
+       4,
+       "2023-11-14T22:16:40",
+       "local",
+       "<folder>/e.bmp",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/f.tiff",
+       "f.tiff",
+       "image/tiff",
+       167,
+       3,
+       3,
+       "2023-11-14T22:16:40",
+       "local",
+       "<folder>/f.tiff",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/skip/h.jpg",
+       "h.jpg",
+       "image/jpeg",
+       631,
+       3,
+       2,
+       "2023-11-14T22:18:20",
+       "local",
+       "<folder>/skip/h.jpg",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/sub/g.JPG",
+       "g.JPG",
+       "image/jpeg",
+       631,
+       3,
+       2,
+       "2023-11-14T22:18:21",
+       "local",
+       "<folder>/sub/g.JPG",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/wrong.jpg",
+       "wrong.jpg",
+       "image/png",
+       69,
+       4,
+       5,
+       "2023-11-14T22:18:20",
+       "local",
+       "<folder>/wrong.jpg",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ]
+     ],
+     "progress": {
+      "added": 9,
+      "running": false,
+      "seen": 9
+     },
+     "source": [
+      [
+       3,
+       "<folder>",
+       "COMPLETE",
+       "",
+       "2026-12-25T12:00:00+00:00",
+       9,
+       2
+      ]
+     ],
+     "state": [
+      [
+       "-9000000000003",
+       "COMPLETE",
+       "2026-12-25T12:00:00+00:00",
+       9,
+       9,
+       "",
+       "2026-12-25T12:00:00+00:00"
+      ]
+     ],
+     "videos": [
+      [
+       "v1.mp4",
+       "v1.mp4",
+       64
+      ],
+      [
+       "v2.mkv",
+       "v2.mkv",
+       65
+      ]
+     ]
+    },
+    {
+     "answer": {
+      "added": 7,
+      "moved": 0,
+      "photos": 7,
+      "removed": 0,
+      "videos": 1
+     },
+     "photos": [
+      [
+       "<folder>/a.jpg",
+       "a.jpg",
+       "image/jpeg",
+       631,
+       3,
+       2,
+       "2023-11-14T22:13:20",
+       "local",
+       "<folder>/a.jpg",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/b.png",
+       "b.png",
+       "image/png",
+       69,
+       4,
+       5,
+       "2023-11-14T22:13:20",
+       "local",
+       "<folder>/b.png",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/c.webp",
+       "c.webp",
+       "image/webp",
+       44,
+       6,
+       3,
+       "2023-11-14T22:15:00",
+       "local",
+       "<folder>/c.webp",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/d.gif",
+       "d.gif",
+       "image/gif",
+       41,
+       2,
+       7,
+       "2023-11-14T22:15:00",
+       "local",
+       "<folder>/d.gif",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/e.bmp",
+       "e.bmp",
+       "image/bmp",
+       118,
+       5,
+       4,
+       "2023-11-14T22:16:40",
+       "local",
+       "<folder>/e.bmp",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/f.tiff",
+       "f.tiff",
+       "image/tiff",
+       167,
+       3,
+       3,
+       "2023-11-14T22:16:40",
+       "local",
+       "<folder>/f.tiff",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/wrong.jpg",
+       "wrong.jpg",
+       "image/png",
+       69,
+       4,
+       5,
+       "2023-11-14T22:18:20",
+       "local",
+       "<folder>/wrong.jpg",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ]
+     ],
+     "progress": {
+      "added": 7,
+      "running": false,
+      "seen": 7
+     },
+     "source": [
+      [
+       4,
+       "<folder>/",
+       "COMPLETE",
+       "",
+       "2026-12-25T12:00:00+00:00",
+       7,
+       1
+      ]
+     ],
+     "state": [
+      [
+       "-9000000000004",
+       "COMPLETE",
+       "2026-12-25T12:00:00+00:00",
+       7,
+       7,
+       "",
+       "2026-12-25T12:00:00+00:00"
+      ]
+     ],
+     "videos": [
+      [
+       "v1.mp4",
+       "v1.mp4",
+       64
+      ]
+     ]
+    },
+    {
+     "answer": "TypeError: 'int' object is not iterable",
+     "photos": [],
+     "progress": {
+      "added": 0,
+      "running": false,
+      "seen": 0
+     },
+     "source": [
+      [
+       5,
+       "<folder>/.",
+       "FAILED",
+       "TypeError: 'int' object is not iterable",
+       null,
+       0,
+       0
+      ]
+     ],
+     "state": [
+      [
+       "-9000000000005",
+       "FAILED",
+       "2026-12-25T12:00:00+00:00",
+       0,
+       0,
+       "TypeError: 'int' object is not iterable",
+       "2026-12-25T12:00:00+00:00"
+      ]
+     ],
+     "videos": []
+    },
+    {
+     "answer": "TypeError: 'NoneType' object is not iterable",
+     "photos": [],
+     "progress": {
+      "added": 0,
+      "running": false,
+      "seen": 0
+     },
+     "source": [
+      [
+       6,
+       "<folder>//",
+       "FAILED",
+       "TypeError: 'NoneType' object is not iterable",
+       null,
+       0,
+       0
+      ]
+     ],
+     "state": [
+      [
+       "-9000000000006",
+       "FAILED",
+       "2026-12-25T12:00:00+00:00",
+       0,
+       0,
+       "TypeError: 'NoneType' object is not iterable",
+       "2026-12-25T12:00:00+00:00"
+      ]
+     ],
+     "videos": []
+    },
+    {
+     "answer": {
+      "added": 9,
+      "moved": 0,
+      "photos": 9,
+      "removed": 0,
+      "videos": 2
+     },
+     "photos": [
+      [
+       "<folder>/a.jpg",
+       "a.jpg",
+       "image/jpeg",
+       631,
+       3,
+       2,
+       "2023-11-14T22:13:20",
+       "local",
+       "<folder>/a.jpg",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/b.png",
+       "b.png",
+       "image/png",
+       69,
+       4,
+       5,
+       "2023-11-14T22:13:20",
+       "local",
+       "<folder>/b.png",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/c.webp",
+       "c.webp",
+       "image/webp",
+       44,
+       6,
+       3,
+       "2023-11-14T22:15:00",
+       "local",
+       "<folder>/c.webp",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/d.gif",
+       "d.gif",
+       "image/gif",
+       41,
+       2,
+       7,
+       "2023-11-14T22:15:00",
+       "local",
+       "<folder>/d.gif",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/e.bmp",
+       "e.bmp",
+       "image/bmp",
+       118,
+       5,
+       4,
+       "2023-11-14T22:16:40",
+       "local",
+       "<folder>/e.bmp",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/f.tiff",
+       "f.tiff",
+       "image/tiff",
+       167,
+       3,
+       3,
+       "2023-11-14T22:16:40",
+       "local",
+       "<folder>/f.tiff",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/skip/h.jpg",
+       "h.jpg",
+       "image/jpeg",
+       631,
+       3,
+       2,
+       "2023-11-14T22:18:20",
+       "local",
+       "<folder>/skip/h.jpg",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/sub/g.JPG",
+       "g.JPG",
+       "image/jpeg",
+       631,
+       3,
+       2,
+       "2023-11-14T22:18:21",
+       "local",
+       "<folder>/sub/g.JPG",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ],
+      [
+       "<folder>/wrong.jpg",
+       "wrong.jpg",
+       "image/png",
+       69,
+       4,
+       5,
+       "2023-11-14T22:18:20",
+       "local",
+       "<folder>/wrong.jpg",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ]
+     ],
+     "progress": {
+      "added": 9,
+      "running": false,
+      "seen": 9
+     },
+     "source": [
+      [
+       7,
+       "<folder>/sub/..",
+       "COMPLETE",
+       "",
+       "2026-12-25T12:00:00+00:00",
+       9,
+       2
+      ]
+     ],
+     "state": [
+      [
+       "-9000000000007",
+       "COMPLETE",
+       "2026-12-25T12:00:00+00:00",
+       9,
+       9,
+       "",
+       "2026-12-25T12:00:00+00:00"
+      ]
+     ],
+     "videos": [
+      [
+       "v1.mp4",
+       "v1.mp4",
+       64
+      ],
+      [
+       "v2.mkv",
+       "v2.mkv",
+       65
+      ]
+     ]
+    }
+   ],
+   "rows": [
+    "INSERT INTO local_sources(id,path,recursive,excluded,created_at) VALUES(3,'<folder>',1,'\"sub\"','t')",
+    "INSERT INTO local_sources(id,path,recursive,excluded,created_at) VALUES(4,'<folder>/',1,'{\"skip\": 1, \"sub\": 2}','t')",
+    "INSERT INTO local_sources(id,path,recursive,excluded,created_at) VALUES(5,'<folder>/.',1,'5','t')",
+    "INSERT INTO local_sources(id,path,recursive,excluded,created_at) VALUES(6,'<folder>//',1,'null','t')",
+    "INSERT INTO local_sources(id,path,recursive,excluded,created_at) VALUES(7,'<folder>/sub/..',1,'','t')"
+   ],
+   "steps": [
+    {
+     "files": [
+      [
+       "a.jpg",
+       "jpeg",
+       1700000000.0
+      ],
+      [
+       "b.png",
+       "png",
+       1700000000.0
+      ],
+      [
+       "c.webp",
+       "webp",
+       1700000100.0
+      ],
+      [
+       "d.gif",
+       "gif",
+       1700000100.0
+      ],
+      [
+       "e.bmp",
+       "bmp",
+       1700000200.0
+      ],
+      [
+       "f.tiff",
+       "tiff",
+       1700000200.0
+      ],
+      [
+       "wrong.jpg",
+       "png",
+       1700000300.0
+      ],
+      [
+       "bad.png",
+       "text",
+       1700000300.0
+      ],
+      [
+       "sub/g.JPG",
+       "jpeg",
+       1700000301.0
+      ],
+      [
+       "skip/h.jpg",
+       "jpeg",
+       1700000300.0
+      ],
+      [
+       ".hidden.jpg",
+       "jpeg",
+       1700000300.0
+      ],
+      [
+       "v1.mp4",
+       "video",
+       1700000000.0
+      ],
+      [
+       "sub/v2.mkv",
+       "video2",
+       1700000100.0
+      ],
+      [
+       "noext",
+       "jpeg",
+       1700000000.0
+      ]
+     ],
+     "op": "write"
+    },
+    {
+     "op": "scan",
+     "source": 3
+    },
+    {
+     "op": "scan",
+     "source": 4
+    },
+    {
+     "op": "scan",
+     "source": 5
+    },
+    {
+     "op": "scan",
+     "source": 6
+    },
+    {
+     "op": "scan",
+     "source": 7
+    }
+   ]
+  },
+  {
+   "name": "a folder that is not there, or not a folder",
+   "results": [
+    {
+     "answer": "FileNotFoundError: The folder is not there: <folder>/missing/x",
+     "photos": [],
+     "progress": {
+      "added": 0,
+      "running": false,
+      "seen": 0
+     },
+     "source": [
+      [
+       8,
+       "<folder>/missing//x/",
+       "FAILED",
+       "FileNotFoundError: The folder is not there: <folder>/missing/x",
+       null,
+       0,
+       0
+      ]
+     ],
+     "state": [
+      [
+       "-9000000000008",
+       "FAILED",
+       "2026-12-25T12:00:00+00:00",
+       0,
+       0,
+       "FileNotFoundError: The folder is not there: <folder>/missing/x",
+       "2026-12-25T12:00:00+00:00"
+      ]
+     ],
+     "videos": []
+    },
+    {
+     "answer": "FileNotFoundError: The folder is not there: <folder>/a.jpg",
+     "photos": [],
+     "progress": {
+      "added": 0,
+      "running": false,
+      "seen": 0
+     },
+     "source": [
+      [
+       9,
+       "<folder>/./a.jpg",
+       "FAILED",
+       "FileNotFoundError: The folder is not there: <folder>/a.jpg",
+       null,
+       0,
+       0
+      ]
+     ],
+     "state": [
+      [
+       "-9000000000009",
+       "FAILED",
+       "2026-12-25T12:00:00+00:00",
+       0,
+       0,
+       "FileNotFoundError: The folder is not there: <folder>/a.jpg",
+       "2026-12-25T12:00:00+00:00"
+      ]
+     ],
+     "videos": []
+    },
+    {
+     "answer": "FileNotFoundError: The folder is not there: <folder>/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long",
+     "photos": [],
+     "progress": {
+      "added": 0,
+      "running": false,
+      "seen": 0
+     },
+     "source": [
+      [
+       10,
+       "<folder>/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/",
+       "FAILED",
+       "FileNotFoundError: The folder is not there: <folder>/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/",
+       null,
+       0,
+       0
+      ]
+     ],
+     "state": [
+      [
+       "-9000000000010",
+       "FAILED",
+       "2026-12-25T12:00:00+00:00",
+       0,
+       0,
+       "FileNotFoundError: The folder is not there: <folder>/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/",
+       "2026-12-25T12:00:00+00:00"
+      ]
+     ],
+     "videos": []
+    },
+    {
+     "answer": "KeyError: 'no local folder 99'",
+     "photos": [],
+     "progress": {},
+     "source": [],
+     "state": [],
+     "videos": []
+    },
+    {
+     "answer": {
+      "added": 1,
+      "moved": 0,
+      "photos": 1,
+      "removed": 0,
+      "videos": 0
+     },
+     "photos": [
+      [
+       "<folder>/missing/x/back.png",
+       "back.png",
+       "image/png",
+       69,
+       4,
+       5,
+       "2023-11-14T22:15:00",
+       "local",
+       "<folder>/missing/x/back.png",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00",
+       "2026-12-25T12:00:00+00:00"
+      ]
+     ],
+     "progress": {
+      "added": 1,
+      "running": false,
+      "seen": 1
+     },
+     "source": [
+      [
+       8,
+       "<folder>/missing//x/",
+       "COMPLETE",
+       "",
+       "2026-12-25T12:00:00+00:00",
+       1,
+       0
+      ]
+     ],
+     "state": [
+      [
+       "-9000000000008",
+       "COMPLETE",
+       "2026-12-25T12:00:00+00:00",
+       1,
+       1,
+       "",
+       "2026-12-25T12:00:00+00:00"
+      ]
+     ],
+     "videos": []
+    }
+   ],
+   "rows": [
+    "INSERT INTO local_sources(id,path,recursive,excluded,created_at) VALUES(8,'<folder>/missing//x/',1,'[\"skip\"]','t')",
+    "INSERT INTO local_sources(id,path,recursive,excluded,created_at) VALUES(9,'<folder>/./a.jpg',1,'[\"skip\"]','t')",
+    "INSERT INTO local_sources(id,path,recursive,excluded,created_at) VALUES(10,'<folder>/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/long/',1,'[\"skip\"]','t')"
+   ],
+   "steps": [
+    {
+     "files": [
+      [
+       "a.jpg",
+       "jpeg",
+       1700000000.0
+      ]
+     ],
+     "op": "write"
+    },
+    {
+     "op": "scan",
+     "source": 8
+    },
+    {
+     "op": "scan",
+     "source": 9
+    },
+    {
+     "op": "scan",
+     "source": 10
+    },
+    {
+     "op": "scan",
+     "source": 99
+    },
+    {
+     "files": [
+      [
+       "missing/x/back.png",
+       "png",
+       1700000100.0
+      ]
+     ],
+     "op": "write"
+    },
+    {
+     "op": "scan",
+     "source": 8
+    }
+   ]
+  }
+ ],
+ "folder_length": 120,
+ "now": "2026-12-25T12:00:00+00:00",
+ "pictures": {
+  "bmp": "Qk12AAAAAAAAADYAAAAoAAAABQAAAAQAAAABABgAAAAAAEAAAADEDgAAxA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+  "gif": "R0lGODdhAgAHAIAAAAAAAAAAACwAAAAAAgAHAAAICAABCBxIkGBAADs=",
+  "jpeg": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAACAAMDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD5/ooooA//2Q==",
+  "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAFCAYAAABirU3bAAAADElEQVR4nGNgoAEAAABVAAHMDny0AAAAAElFTkSuQmCC",
+  "text": "bm90IGEgcGljdHVyZSBhdCBhbGw=",
+  "tiff": "SUkqAAgAAAAKAAABBAABAAAAAwAAAAEBBAABAAAAAwAAAAIBAwADAAAAhgAAAAMBAwABAAAAAQAAAAYBAwABAAAAAgAAABEBBAABAAAAjAAAABUBAwABAAAAAwAAABYBBAABAAAAAwAAABcBBAABAAAAGwAAABwBAwABAAAAAQAAAAAAAAAIAAgACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "video": "dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dg==",
+  "video2": "d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3c=",
+  "webp": "UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoGAAMAAUAmJaQAA3AA/v02aAA="
+ },
+ "schema": [
+  "CREATE TABLE local_sources (\n            id INTEGER PRIMARY KEY AUTOINCREMENT,\n            path TEXT NOT NULL UNIQUE,\n            recursive INTEGER NOT NULL DEFAULT 1,\n            excluded TEXT NOT NULL DEFAULT '[]',\n            created_at TEXT NOT NULL,\n            last_scan_at TEXT,\n            last_status TEXT NOT NULL DEFAULT 'NEVER',\n            last_error TEXT NOT NULL DEFAULT '',\n            photos INTEGER NOT NULL DEFAULT 0,\n            videos INTEGER NOT NULL DEFAULT 0\n        )",
+  "CREATE TABLE local_video_files (\n            channel_id TEXT NOT NULL,\n            message_id INTEGER NOT NULL,\n            path TEXT NOT NULL,\n            size INTEGER NOT NULL DEFAULT 0,\n            mtime TEXT NOT NULL DEFAULT '',\n            probed INTEGER NOT NULL DEFAULT 0,\n            snapshots INTEGER NOT NULL DEFAULT 0,\n            PRIMARY KEY (channel_id, message_id)\n        )",
+  "CREATE TABLE media (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                source_channel TEXT,\n                source_message_id INTEGER,\n                filename TEXT,\n                title TEXT,\n                size INTEGER,\n                duration REAL,\n                width INTEGER,\n                height INTEGER,\n                fps REAL,\n                bitrate INTEGER,\n                codec TEXT,\n                audio_codec TEXT,\n                orientation TEXT,\n                resolution_category TEXT,\n                streamable INTEGER,\n                thumbnail_message_id INTEGER,\n                thumbnail_status TEXT,\n                caption TEXT,\n                identity_key TEXT,\n                oshash TEXT,\n                upload_date TEXT,\n                release_date TEXT,\n                favorite INTEGER DEFAULT 0,\n                status TEXT,\n                created_at TEXT,\n                updated_at TEXT, metadata_source TEXT, provider_scene_id TEXT, provider_updated_at TEXT, metadata_synced_at TEXT, scene_type TEXT, site_name TEXT, site_url TEXT, provider_url TEXT, provider_payload TEXT, identification_state TEXT, video_phash TEXT, uploaded_oshash TEXT, uploaded_probe_json TEXT,\n                UNIQUE(source_channel, source_message_id)\n            )",
+  "CREATE TABLE photo_library_items (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                channel_id TEXT NOT NULL,\n                message_id INTEGER NOT NULL,\n                filename TEXT NOT NULL DEFAULT '',\n                caption TEXT NOT NULL DEFAULT '',\n                mime_type TEXT NOT NULL DEFAULT 'image/jpeg',\n                size INTEGER NOT NULL DEFAULT 0,\n                width INTEGER NOT NULL DEFAULT 0,\n                height INTEGER NOT NULL DEFAULT 0,\n                message_date TEXT,\n                source_kind TEXT NOT NULL DEFAULT 'channel_scan',\n                content_hash TEXT NOT NULL DEFAULT '',\n                -- Durable local cache reference. Image bytes live on disk under\n                -- USER_DATA_DIR/cache/photo_library, never in temporary HTTP buffers.\n                local_path TEXT NOT NULL DEFAULT '',\n                local_sha256 TEXT NOT NULL DEFAULT '',\n                cached_at TEXT,\n                created_at TEXT NOT NULL,\n                updated_at TEXT NOT NULL,\n                UNIQUE(channel_id, message_id)\n            )",
+  "CREATE TABLE photo_library_scan_state (\n                channel_id TEXT PRIMARY KEY,\n                status TEXT NOT NULL DEFAULT 'NEVER',\n                last_scan_at TEXT,\n                messages_scanned INTEGER NOT NULL DEFAULT 0,\n                photos_found INTEGER NOT NULL DEFAULT 0,\n                last_error TEXT NOT NULL DEFAULT '',\n                updated_at TEXT NOT NULL\n            )",
+  "CREATE TABLE thumbnail_cache (\n                source_channel TEXT NOT NULL,\n                video_message_id INTEGER NOT NULL,\n                thumbnail_message_id INTEGER,\n                mime TEXT NOT NULL,\n                width INTEGER DEFAULT 0,\n                height INTEGER DEFAULT 0,\n                data BLOB NOT NULL,\n                source TEXT DEFAULT 'telegram',\n                updated_at TEXT NOT NULL, visual_hash TEXT,\n                PRIMARY KEY (source_channel, video_message_id)\n            )",
+  "CREATE TABLE timeline_preview_cache (\n                source_channel TEXT NOT NULL,\n                video_message_id INTEGER NOT NULL,\n                path TEXT NOT NULL,\n                status TEXT NOT NULL DEFAULT 'READY',\n                duration REAL DEFAULT 0,\n                width INTEGER DEFAULT 0,\n                height INTEGER DEFAULT 0,\n                frame_count INTEGER DEFAULT 36,\n                version INTEGER DEFAULT 6,\n                error TEXT,\n                updated_at TEXT NOT NULL, frame_times TEXT, frames_path TEXT,\n                PRIMARY KEY (source_channel, video_message_id)\n            )",
+  "CREATE INDEX idx_media_channel_msg ON media(source_channel, source_message_id)",
+  "CREATE INDEX idx_media_duration_id ON media(duration DESC, id DESC)",
+  "CREATE INDEX idx_media_effective_date_id ON media(COALESCE(NULLIF(upload_date,''),created_at) DESC, id DESC)",
+  "CREATE INDEX idx_media_favorite_upload_date_id ON media(favorite, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_filename_nocase ON media(filename COLLATE NOCASE, id)",
+  "CREATE INDEX idx_media_height_upload_date_id ON media(height, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_identification_state ON media(identification_state)",
+  "CREATE INDEX idx_media_identity ON media(identity_key)",
+  "CREATE INDEX idx_media_metadata_source ON media(metadata_source)",
+  "CREATE INDEX idx_media_resolution ON media(resolution_category)",
+  "CREATE INDEX idx_media_resolution_upload_date_id ON media(resolution_category, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_size_id ON media(size DESC, id DESC)",
+  "CREATE INDEX idx_media_source_channel_date ON media(source_channel, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_source_effective_date_id ON media(source_channel, COALESCE(NULLIF(upload_date,''),created_at) DESC, id DESC)",
+  "CREATE INDEX idx_media_thumbnail_status_id ON media(thumbnail_status, id)",
+  "CREATE INDEX idx_media_thumbnail_updated ON media(thumbnail_status, updated_at)",
+  "CREATE INDEX idx_media_upload ON media(upload_date)",
+  "CREATE INDEX idx_media_upload_date_id ON media(upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_video_phash ON media(video_phash)",
+  "CREATE INDEX idx_photo_library_cached ON photo_library_items(cached_at, channel_id, message_id)",
+  "CREATE INDEX idx_photo_library_channel_date\n                ON photo_library_items(channel_id, message_date DESC, message_id DESC)",
+  "CREATE INDEX idx_photo_library_filename\n                ON photo_library_items(filename COLLATE NOCASE, id)",
+  "CREATE INDEX idx_photo_library_local_path ON photo_library_items(channel_id, local_path)",
+  "CREATE INDEX idx_thumbnail_cache_updated ON thumbnail_cache(updated_at)",
+  "CREATE INDEX idx_timeline_preview_status\n                ON timeline_preview_cache(status, updated_at)"
+ ]
+}

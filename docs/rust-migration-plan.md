@@ -297,6 +297,7 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
    - Batch 15 done (see the log): the sender's caption and settings (`render_caption` and its template rules, `settings`, `save_settings`, `already_sent`, `_video_fields`) as `ax_telegram::caption` and `ax_telegram::send_settings`.
    - Batch 16 done (see the log): local folders as sources (`local_scanner`'s channel ids and `walk_files`, `local_videos.index_videos` and `drop_snapshots`) as `ax_telegram::local_videos`.
    - Batch 17 done (see the log): a video's readiness record (`resource_registry.sync_media_state`, `sync_message_state`) as `ax_db::resource_state`, and the identity of a folder video carried to its Telegram copy (`local_upload_bridge.required_width`, `carry_identity`) as `ax_telegram::local_upload`; `seed` waits for the local playback snapshots.
+   - Batch 18 done (see the log): the scan of a local folder (`local_scanner.scan_source`, `_image_info`, `progress`) as `ax_telegram::local_scan`.
    - Batch 4 done (see the log): one long-lived Rust process (`ax-server tool serve`) takes Python's hand-overs, so a write costs a line on a pipe, not a process start.
 2. ~~**Migrations:** the 42 `_migrate_*` / `ensure_*` steps, one test per step:~~ Done (see the log, two batches):
    - run each old database through Python and through Rust, then compare the schema and every row;

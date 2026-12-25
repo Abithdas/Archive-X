@@ -67,6 +67,9 @@ These crates are ports of Python code. They were replayed against Python on a te
 | `media_screen` | `archive.db` | Python | `crates/ax-telegram/src/local_upload.rs` | Phase 4 (the local folder uploads) |
 | `resource_state` | `archive.db` | Python | `crates/ax-db/src/resource_state.rs` | Phase 4 (the uploads and scans that set a video's readiness) |
 | `resource_events` | `archive.db` | Python | `crates/ax-db/src/resource_state.rs` | Phase 4 (the uploads and scans that set a video's readiness) |
+| `local_sources` | `archive.db` | Python | `crates/ax-telegram/src/local_scan.rs` | Phase 4 (the local folder scans) |
+| `photo_library_items` | `archive.db` | Python | `crates/ax-telegram/src/local_scan.rs` | Phase 4 (the local folder scans) |
+| `photo_library_scan_state` | `archive.db` | Python | `crates/ax-telegram/src/local_scan.rs` | Phase 4 (the local folder scans) |
 
 ## Opening an old database
 
