@@ -58,15 +58,30 @@ pub fn legacy_volume_name(logical: &str, index: i64) -> String {
 
 /// The playable part of current builds, `Movie.part01.mp4` (an MP4 family source stays MP4, any other becomes Matroska).
 pub fn playable_part_name(logical: &str, index: i64) -> String {
-    let (stem, suffix) = stem_suffix(logical);
+    let (stem, suffix) = stem_suffix(path_name(logical));
     let ext = if [".mp4", ".m4v", ".mov"].contains(&suffix.to_lowercase().as_str()) { ".mp4" } else { ".mkv" };
     format!("{stem}.part{index:02}{ext}")
 }
 
+/// A letter or digit of `[A-Za-z0-9]` as Python's case-blind `re` reads it: also `ſ`, `K` (Kelvin), `İ` and `ı`, whose case
+/// partners are ASCII letters.
+fn is_ext_alnum(c: char) -> bool {
+    c.is_ascii_alphanumeric() || matches!(c, 'ſ' | '\u{212a}' | 'İ' | 'ı')
+}
+
+/// `[A-Za-z0-9][A-Za-z0-9_-]{0,31}` with `re.IGNORECASE`: the extension of a volume's name (1 to 32 characters).
+pub fn is_volume_extension(ext: &str) -> bool {
+    let n = ext.chars().count();
+    (1..=32).contains(&n) && ext.chars().next().is_some_and(is_ext_alnum) && ext.chars().all(|c| is_ext_alnum(c) || c == '_' || c == '-')
+}
+
 /// `_PLAYABLE_PART_RE`: `<stem>.part<2 or more digits>.<extension>`, `part` in any letter case.
 pub fn is_playable_part_name(name: &str) -> bool {
+    if name.contains('\n') {
+        return false;
+    }
     let Some((rest, ext)) = name.rsplit_once('.') else { return false };
-    let ext_ok = ext.len() <= 32 && ext.chars().next().is_some_and(|c| c.is_ascii_alphanumeric()) && ext.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-');
+    let ext_ok = is_volume_extension(ext);
     let digits = rest.len() - rest.trim_end_matches(|c: char| c.is_ascii_digit()).len();
     let before = &rest[..rest.len() - digits];
     ext_ok && digits >= 2 && before.len() > 5 && before.is_char_boundary(before.len() - 5) && before[before.len() - 5..].eq_ignore_ascii_case(".part")

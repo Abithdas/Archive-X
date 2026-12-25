@@ -17,6 +17,7 @@ pub mod move_cleanup;
 pub mod range;
 pub mod range_cache;
 pub mod safe_move;
+pub mod split;
 pub mod transfer;
 pub mod transport;
 
