@@ -12,6 +12,7 @@ pub mod schema;
 pub mod sessions;
 pub mod settings;
 pub mod settings_rows;
+pub mod split_groups;
 pub mod telegram_registry;
 pub mod upgrade;
 

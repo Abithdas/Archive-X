@@ -15,6 +15,7 @@ pub mod safe_paths;
 pub mod scene_parser;
 pub mod screen_names;
 pub mod size_optimizer;
+pub mod split_names;
 pub mod sql_batches;
 pub mod tag_taxonomy;
 pub mod text;

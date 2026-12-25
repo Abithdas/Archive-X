@@ -81,6 +81,7 @@ Python's and `tests/transfer.rs` replays it.
 `gen_safe_move_vectors.py` records Python's and `tests/safe_move.rs` replays it.
 `ax_telegram::limits` has the account tier and the upload size limits; `gen_upload_limits_vectors.py` records Python's and `tests/limits.rs` replays it.
 `ax_telegram::split` reads, groups, maps and cuts split videos; `gen_split_files_vectors.py` records Python's and `tests/split.rs` replays it.
+`ax_db::split_groups` stores, verifies and reads split uploads; `gen_split_groups_vectors.py` records Python's and `tests/split_groups.rs` replays it.
 
 ```bash
 python tools/parity/gen_fake_telegram_vectors.py     # record the Python fake's answers

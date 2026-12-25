@@ -56,6 +56,8 @@ These crates are ports of Python code. They were replayed against Python on a te
 | `telegram_document_locations` | `archive.db` | Python | `crates/ax-db/src/telegram_registry.rs` | Phase 4 (the Telegram scan and move routes) |
 | `telegram_channel_registry_state` | `archive.db` | Python | `crates/ax-db/src/telegram_registry.rs` | Phase 4 (the Telegram scan and move routes) |
 | `telegram_move_cleanup` | `archive.db` | Python | `crates/ax-db/src/telegram_registry.rs` | Phase 4 (the Telegram scan and move routes) |
+| `split_file_groups` | `archive.db` | Python | `crates/ax-db/src/split_groups.rs` | Phase 4 (the uploads and the transfers) |
+| `split_file_parts` | `archive.db` | Python | `crates/ax-db/src/split_groups.rs` | Phase 4 (the uploads and the transfers) |
 
 ## Opening an old database
 
