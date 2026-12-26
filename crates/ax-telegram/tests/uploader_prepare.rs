@@ -12,7 +12,7 @@ use ax_telegram::uploader::*;
 use serde_json::{json, Map, Value};
 
 const CASES: &str = include_str!("uploader_prepare_cases.json");
-const OSHASH: &str = "0123456789abcdef";
+const OSHASH: &str = "clip-one-oshash";
 
 fn cases() -> Value {
     serde_json::from_str(CASES).unwrap()

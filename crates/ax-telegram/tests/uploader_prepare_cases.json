@@ -2656,7 +2656,7 @@
      "metadata_signature": {
       "size": 5
      },
-     "oshash": "0123456789abcdef",
+     "oshash": "clip-one-oshash",
      "path": "{f}/Clip One.mp4"
     }
    ],
@@ -2667,11 +2667,11 @@
      "filename": "Shown.mp4",
      "identity_preflight": null,
      "media_id": 7,
-     "message_id": 1564084219865159730,
+     "message_id": 7112504754826420391,
      "metadata": {
       "title": "x"
      },
-     "oshash": "0123456789abcdef",
+     "oshash": "clip-one-oshash",
      "path": "<folder>/Clip One.mp4"
     }
    }
@@ -2692,7 +2692,7 @@
      "metadata_signature": {
       "size": "5"
      },
-     "oshash": "0123456789abcdef",
+     "oshash": "clip-one-oshash",
      "path": "{f}/./Clip One.mp4"
     }
    ],
@@ -2703,9 +2703,9 @@
      "filename": "Clip One.mp4",
      "identity_preflight": null,
      "media_id": 7,
-     "message_id": 1564084219865159730,
+     "message_id": 7112504754826420391,
      "metadata": {},
-     "oshash": "0123456789abcdef",
+     "oshash": "clip-one-oshash",
      "path": "<folder>/Clip One.mp4"
     }
    }
@@ -2722,7 +2722,7 @@
      "metadata_signature": {
       "size": 6
      },
-     "oshash": "0123456789abcdef",
+     "oshash": "clip-one-oshash",
      "path": "{f}/Clip One.mp4"
     }
    ],
@@ -2738,7 +2738,7 @@
    "done": 1,
    "items": [
     {
-     "oshash": "0123456789abcdef",
+     "oshash": "clip-one-oshash",
      "path": "{f}/Clip One.mp4"
     }
    ],
@@ -2754,7 +2754,7 @@
    "done": 1,
    "items": [
     {
-     "oshash": "0123456789abcdef",
+     "oshash": "clip-one-oshash",
      "path": "{f}/Clip One.mp4"
     }
    ],
@@ -2774,7 +2774,7 @@
      "metadata_signature": {
       "size": 0
      },
-     "oshash": "0123456789abcdef",
+     "oshash": "clip-one-oshash",
      "path": "{f}/Clip One.mp4"
     }
    ],
@@ -2798,7 +2798,7 @@
      "metadata_signature": {
       "size": 5
      },
-     "oshash": "  0123456789abcdef ",
+     "oshash": "  clip-one-oshash ",
      "path": "{f}/Clip One.mp4"
     }
    ],
@@ -2809,9 +2809,9 @@
      "filename": "Clip One.mp4",
      "identity_preflight": null,
      "media_id": 7,
-     "message_id": 1564084219865159730,
+     "message_id": 7112504754826420391,
      "metadata": {},
-     "oshash": "0123456789abcdef",
+     "oshash": "clip-one-oshash",
      "path": "<folder>/Clip One.mp4"
     }
    }
@@ -2847,7 +2847,7 @@
      "metadata_signature": {
       "size": 5
      },
-     "oshash": "0123456789abcdef"
+     "oshash": "clip-one-oshash"
     }
    ],
    "label": "no path",
@@ -2865,7 +2865,7 @@
      "metadata_signature": {
       "size": 5
      },
-     "oshash": "fedcba9876543210",
+     "oshash": "other-oshash",
      "path": "{f}/Clip One.mp4"
     }
    ],
@@ -2888,7 +2888,7 @@
      "metadata_signature": {
       "size": 5
      },
-     "oshash": "0123456789abcdef",
+     "oshash": "clip-one-oshash",
      "path": "{f}/Clip One.mp4"
     }
    ],
@@ -2915,7 +2915,7 @@
      "metadata_signature": {
       "size": 5
      },
-     "oshash": "0123456789abcdef",
+     "oshash": "clip-one-oshash",
      "path": "{f}/Clip One.mp4"
     }
    ],
@@ -2929,11 +2929,11 @@
     ],
     [
      "frame_quality",
-     "<folder>/sub/../frames/Clip One.mp4"
+     "<folder>/frames/Clip One.mp4"
     ],
     [
      "frame_quality",
-     "<folder>/frames/Clip One.mp4"
+     "<folder>/sub/../frames/Clip One.mp4"
     ]
    ],
    "done": 3,
@@ -2943,7 +2943,7 @@
      "metadata_signature": {
       "size": 5
      },
-     "oshash": "0123456789abcdef",
+     "oshash": "clip-one-oshash",
      "path": "{f}/Clip One.mp4"
     },
     {
@@ -2951,7 +2951,7 @@
      "metadata_signature": {
       "size": 5
      },
-     "oshash": "0123456789abcdef",
+     "oshash": "clip-one-oshash",
      "path": "{f}/sub/../Clip One.mp4"
     },
     "not an item"
@@ -2963,9 +2963,9 @@
      "filename": "Second.mp4",
      "identity_preflight": null,
      "media_id": 7,
-     "message_id": 1564084219865159730,
+     "message_id": 7112504754826420391,
      "metadata": {},
-     "oshash": "0123456789abcdef",
+     "oshash": "clip-one-oshash",
      "path": "<folder>/sub/../Clip One.mp4"
     }
    }

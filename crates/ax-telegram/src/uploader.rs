@@ -1036,3 +1036,315 @@ pub fn filter_local_upload_candidates(conn: &Connection, videos: &[PathBuf]) -> 
     let owned = automation_owned_paths(conn);
     videos.iter().cloned().partition(|v| !owned.contains(&norm_source_path(v)))
 }
+
+/// What committing a verified local upload needs beside the database and Telegram: the job's saved state, the stores the ledger and
+/// the registry are written through, and the job's log (`ReadyHost::log`) and activity.
+pub trait CommitHost: ReadyHost {
+    /// `ctx.load_state({})`
+    fn load_state(&self) -> Value;
+    /// `delivery_pipeline.prepare_local_delivery_assets(ctx.db, source, source_oshash=, video_meta=, ctx=ctx)`: the representative still.
+    fn prepare_assets(&self, source: &Path, oshash: Option<&str>, meta: &Value) -> impl std::future::Future<Output = Result<PathBuf, TransferError>> + Send;
+    /// `build_local_upload_caption(ctx.db, source, meta, oshash_value=, media_id=)`
+    fn build_caption(&self, source: &Path, meta: &Value, oshash: Option<&str>, media_id: i64) -> impl std::future::Future<Output = Result<String, TransferError>> + Send;
+    /// `thumbnail_cache._store_thumb_sync(ctx.db, channel, video_id, thumb_id, "image/jpeg", 0, 0, image, "playback-snapshot")`
+    fn store_thumb(&self, channel: &str, video_id: i64, thumb_id: i64, image: &[u8]) -> Result<(), TransferError>;
+    /// `split_files.store_split_group(ctx.db, **group)`
+    fn store_split_group(&self, group: &Value) -> Result<(), TransferError>;
+    /// `delivery_ledger.record_verified_delivery(ctx.db, **delivery)`: the ledger's record (with its `library_media_id`).
+    fn record_verified_delivery(&self, delivery: &Value) -> Result<Value, TransferError>;
+    /// `local_upload_bridge.carry_identity(ctx.db, source, media_id)`
+    fn carry_identity(&self, source: &Path, media_id: i64) -> Result<(), TransferError>;
+    /// `register_verified_playback_assets(ctx.db, client, destination, channel, video_id, **registration, destination_message=)`
+    fn register_playback_assets(&self, registration: &Value, message: Option<&crate::Message>) -> impl std::future::Future<Output = Result<(), TransferError>> + Send;
+    /// `telegram_registry.register_known_message(ctx.db, channel_id=, message_id=, record=, media_id=, thumbnail_message_id=)`
+    fn register_known_message(&self, channel: &str, message_id: i64, record: &Value, media_id: Option<i64>, thumb_id: i64) -> Result<(), TransferError>;
+    /// `telegram_registry.mark_prepared(ctx.db, channel_id=, message_id=, prepared=, oshash=, phash=)`
+    fn mark_prepared(&self, channel: &str, message_id: i64, prepared: &Value, oshash: &str, phash: &str) -> Result<(), TransferError>;
+    /// `INSERT OR IGNORE INTO channels(telegram_id,title,username,updated_at)` (now).
+    fn remember_channel(&self, channel: &str, title: &str, username: &str) -> Result<(), TransferError>;
+    /// `telegram_registry.advance_channel_high_water(ctx.db, channel, message_id, status=)`
+    fn advance_high_water(&self, channel: &str, message_id: i64, status: &str) -> Result<(), TransferError>;
+    /// `caption_sync.sync_verified_delivery_caption(ctx.db, ctx.telegram, media_id)`: `{status, ok, detail}`.
+    fn sync_caption(&self, media_id: i64) -> impl std::future::Future<Output = Result<Value, TransferError>> + Send;
+    /// `ctx.activity(message, operation=, current_item=, level=, event=, details=, progress=True)`
+    fn activity(&self, message: &str, operation: &str, current_item: &str, level: &str, event: &str, details: Value);
+    /// `split_files.finalize_split_group(ctx.db, group_id, status=)`
+    fn finalize_split_group(&self, group_id: &str, status: &str) -> Result<(), TransferError>;
+}
+
+/// What `_commit_verified_local_delivery` is given: the verified post (its video and contact-sheet ids, the message when the caller
+/// has it, the split checkpoint), the local source and what is known of it.
+pub struct LocalCommit<'a> {
+    pub destination: &'a crate::transfer_manager::Destination,
+    pub destination_channel: &'a str,
+    pub source_path: &'a Path,
+    pub upload_path: Option<&'a Path>,
+    pub prepared_media_id: i64,
+    pub source_message_id: i64,
+    pub source_oshash: &'a str,
+    pub video_id: i64,
+    pub thumb_id: i64,
+    pub video_meta: &'a Value,
+    pub caption: &'a str,
+    pub manifest_entry: Option<&'a Value>,
+    pub representative_path: Option<&'a Path>,
+    pub destination_message: Option<&'a crate::Message>,
+    pub split_delivery: Option<&'a Value>,
+}
+
+/// `dict(value or {})` of a value that must be a dict when it is truthy.
+fn dict_or_empty(v: Option<&Value>) -> Result<Map<String, Value>, TransferError> {
+    match v {
+        Some(Value::Object(m)) => Ok(m.clone()),
+        Some(v) if py_truthy(v) => Err(TransferError::new("ValueError", format!("dictionary update sequence element #0 has length 1; 2 is required ({})", py_type_name(v)))),
+        _ => Ok(Map::new()),
+    }
+}
+
+fn mtime_ns(meta: &fs::Metadata) -> i128 {
+    match meta.modified().map(|t| t.duration_since(std::time::UNIX_EPOCH)) {
+        Ok(Ok(d)) => d.as_nanos() as i128,
+        Ok(Err(e)) => -(e.duration().as_nanos() as i128),
+        Err(_) => 0,
+    }
+}
+
+/// `_commit_verified_local_delivery(ctx, ...)`: finish, idempotently, the Library, ledger, caption and registry for a local video whose
+/// post Telegram verified. The source must still be there and unchanged since it was prepared (its manifest's size and modified time),
+/// its staging row found (by id, else by content hash) and ready to send. The probe is completed from Telegram's message (read when the
+/// caller has not got it), the representative still made when missing, the caption built when none is given; then the thumbnail
+/// cache, the split group (`PREPARING`), the delivery ledger (whose failure fails the commit), the Library name's extension, the
+/// identity carried to the copy, the playback assets (not for a split), the document registry, the caption sync (a failure reported
+/// as an activity for a retry) and the split group `VERIFIED`. The carried identity, the playback assets and the registry log a
+/// failure as a warning and go on. Returns `{"delivery": the ledger's record, "caption_sync": its answer}`.
+pub async fn commit_verified_local_delivery<T: TelegramApi, H: CommitHost>(api: &T, conn: &Connection, host: &H, c: &LocalCommit<'_>) -> Result<Value, TransferError> {
+    let source = c.source_path;
+    let name = name_of(source);
+    let runtime = |text: String| TransferError::new("RuntimeError", text);
+    if !nonempty_file(source) {
+        return Err(runtime(format!("Verified Telegram post is still pending registration, but its local source is missing: {name}")));
+    }
+    let mut manifest = dict_or_empty(c.manifest_entry)?;
+    if manifest.is_empty() {
+        let state = host.load_state();
+        let files = state.get("file_manifest").filter(|v| py_truthy(v)).cloned().unwrap_or(json!({}));
+        let entry = get_or(&files, &source.to_string_lossy(), Value::Null).map_err(|e| TransferError::new("AttributeError", e))?;
+        manifest = dict_or_empty(Some(&entry))?;
+    }
+    let pick_int = |given: i64, key: &str| -> Result<i64, TransferError> {
+        if given != 0 {
+            return Ok(given);
+        }
+        int_or0(manifest.get(key)).map_err(conversion)
+    };
+    let mut media_id = pick_int(c.prepared_media_id, "media_id")?;
+    let oshash = if c.source_oshash.is_empty() { text_of(manifest.get("oshash")) } else { c.source_oshash.to_string() }.trim().to_lowercase();
+    let mut source_message_id = c.source_message_id;
+    if media_id == 0 && !oshash.is_empty() {
+        let row: Option<(Value, Value)> = conn
+            .query_row(
+                "SELECT id,source_message_id FROM media WHERE source_channel='local_upload' AND (lower(oshash)=? OR lower(identity_key)=?) ORDER BY id DESC LIMIT 1",
+                [&oshash, &oshash],
+                |r| Ok((cell(r.get_ref(0)?), cell(r.get_ref(1)?))),
+            )
+            .optional()
+            .map_err(db_error)?;
+        if let Some((id, smid)) = row {
+            media_id = int_or0(Some(&id)).map_err(conversion)?;
+            if source_message_id == 0 {
+                source_message_id = int_or0(Some(&smid)).map_err(conversion)?;
+            }
+        }
+    }
+    if media_id == 0 {
+        return Err(runtime(format!("Verified Telegram post for {name} has no local staging record to register.")));
+    }
+    if source_message_id == 0 {
+        let row: Option<Value> = conn
+            .query_row("SELECT source_message_id FROM media WHERE id=? LIMIT 1", [media_id], |r| Ok(cell(r.get_ref(0)?)))
+            .optional()
+            .map_err(db_error)?;
+        source_message_id = match row {
+            Some(v) => int_or0(Some(&v)).map_err(conversion)?,
+            None => 0,
+        };
+    }
+    require_local_upload_assets_ready(conn, host, media_id, source, true, true)?;
+    if let Some(Value::Object(signature)) = manifest.get("metadata_signature") {
+        if !signature.is_empty() {
+            let stat = fs::metadata(source).map_err(|e| runtime(format!("Could not verify the prepared local source {name}: {}", os_error(&e, source, None))))?;
+            let size = int_or0(signature.get("size")).map_err(conversion)?;
+            if size != stat.len() as i64 || i128::from(int_or0(signature.get("mtime_ns")).map_err(conversion)?) != mtime_ns(&stat) {
+                return Err(runtime(format!("Local source changed after delivery was prepared: {name}")));
+            }
+        }
+    }
+    let given_meta = if py_truthy(c.video_meta) { Some(c.video_meta) } else { manifest.get("probe") };
+    let mut meta = dict_or_empty(given_meta)?;
+    let split = dict_or_empty(c.split_delivery)?;
+    let is_split = split.get("parts").is_some_and(py_truthy);
+    let delivered_path = match c.upload_path {
+        Some(p) if p.is_file() => p.to_path_buf(),
+        _ => source.to_path_buf(),
+    };
+    // Python compares the given message's id (0 without one) with the video's, so a video id of 0 and no message reads nothing
+    let message = match c.destination_message {
+        Some(m) if m.id == c.video_id => Some(m.clone()),
+        None if c.video_id == 0 => None,
+        _ => api.messages(c.destination.peer, &[c.video_id]).await.ok().and_then(|found| found.into_iter().next().flatten()),
+    };
+    let document = message.as_ref().and_then(|m| m.document.as_ref());
+    let remote = document.map(|d| d.video.clone().unwrap_or(crate::Video { w: 0, h: 0, duration: 0.0 }));
+    if !meta.get("duration").is_some_and(py_truthy) {
+        let d = remote.as_ref().map_or(0.0, |v| v.duration);
+        meta.insert("duration".into(), if d == 0.0 { json!(0) } else { json!(d) });
+    }
+    if !meta.get("width").is_some_and(py_truthy) {
+        meta.insert("width".into(), json!(remote.as_ref().map_or(0, |v| v.w)));
+    }
+    if !meta.get("height").is_some_and(py_truthy) {
+        meta.insert("height".into(), json!(remote.as_ref().map_or(0, |v| v.h)));
+    }
+    meta.entry("audio_codec").or_insert(json!(""));
+    let meta = Value::Object(meta);
+    let oshash_arg = (!oshash.is_empty()).then_some(oshash.as_str());
+    let representative = match c.representative_path {
+        Some(p) if nonempty_file(p) => p.to_path_buf(),
+        _ => host.prepare_assets(source, oshash_arg, &meta).await?,
+    };
+    let mut caption = if c.caption.is_empty() { text_of(manifest.get("caption")) } else { c.caption.to_string() }.trim().to_string();
+    if caption.is_empty() {
+        caption = host.build_caption(source, &meta, oshash_arg, media_id).await?;
+    }
+    let channel = c.destination_channel;
+    let image = fs::read(&representative).map_err(|e| TransferError::new(os_class(&e), os_error(&e, &representative, None)))?;
+    host.store_thumb(channel, c.video_id, c.thumb_id, &image)?;
+    let delivered_size = if is_split {
+        int_or0(split.get("total_size")).map_err(conversion)?
+    } else {
+        match document.map(|d| d.size).filter(|s| *s != 0) {
+            Some(s) => s,
+            None => fs::metadata(&delivered_path).map_err(|e| TransferError::new(os_class(&e), os_error(&e, &delivered_path, None)))?.len() as i64,
+        }
+    };
+    let logical = match split.get("logical_filename") {
+        Some(v) if py_truthy(v) => py_str(v),
+        _ => name.clone(),
+    };
+    let parts = match split.get("parts") {
+        Some(Value::Array(p)) => p.clone(),
+        _ => Vec::new(),
+    };
+    if is_split {
+        let mut metadata = meta.as_object().cloned().unwrap_or_default();
+        metadata.insert(
+            "mime_type".into(),
+            json!(match split.get("mime_type") {
+                Some(v) if py_truthy(v) => py_str(v),
+                _ => "application/octet-stream".into(),
+            }),
+        );
+        metadata.insert("caption".into(), json!(caption));
+        host.store_split_group(&json!({
+            "group_id": text_of(split.get("group_id")), "destination_channel": channel, "logical_filename": logical,
+            "primary_message_id": c.video_id, "thumbnail_message_id": c.thumb_id, "total_size": delivered_size, "parts": parts,
+            "metadata": metadata, "identity_key": oshash, "status": "PREPARING",
+        }))?;
+    }
+    let ledger_message_id = pick_int(source_message_id, "media_message_id")?;
+    let delivered_name = delivered_filename(source);
+    let codec = first_text(&meta, &["video_codec", "codec"]);
+    let record = host.record_verified_delivery(&json!({
+        "destination_channel": channel, "destination_video_message_id": c.video_id, "destination_thumbnail_message_id": c.thumb_id,
+        "source_channel": "local_upload", "source_message_id": ledger_message_id, "source_media_id": media_id, "identity_key": oshash,
+        "filename": delivered_name, "file_path": delivered_path.to_string_lossy(), "file_size": delivered_size,
+        "duration": float_or0(meta.get("duration")).map_err(conversion)?, "width": int_or0(meta.get("width")).map_err(conversion)?,
+        "height": int_or0(meta.get("height")).map_err(conversion)?, "fps": float_or0(meta.get("fps")).map_err(conversion)?,
+        "bitrate": int_or0(meta.get("bitrate")).map_err(conversion)?, "codec": codec, "audio_codec": first_text(&meta, &["audio_codec"]),
+        "caption": caption, "action": "UPLOAD_LOCAL",
+    }))?;
+    if !is_split {
+        fix_library_extension(conn, channel, c.video_id, &delivered_name).map_err(db_error)?;
+    }
+    let library_media_id = || int_or0(record.get("library_media_id")).map_err(conversion);
+    let carried = library_media_id().and_then(|id| host.carry_identity(source, id));
+    if let Err(e) = carried {
+        host.log(&format!("Could not carry the identification of {name} onto its Telegram copy: {}", e.named()), "WARN");
+    }
+    if !is_split {
+        let registration = json!({
+            "destination_channel": channel, "video_id": c.video_id, "source_channel": "local_upload", "source_message_id": ledger_message_id,
+            "file_path": delivered_path.to_string_lossy(), "original_oshash": oshash, "video_meta": meta,
+        });
+        if let Err(e) = host.register_playback_assets(&registration, message.as_ref()).await {
+            host.log(&format!("Verified local upload playback-cache registration incomplete for {name}: {}", e.named()), "WARN");
+        }
+    }
+    let registry = || -> Result<(), TransferError> {
+        let mut entry = match message.as_ref().and_then(crate::transfer_manager::make_record) {
+            Some(found) => found,
+            None => json!({
+                "id": c.video_id, "name": delivered_name, "size": delivered_size, "duration": float_or0(meta.get("duration")).map_err(conversion)?,
+                "width": int_or0(meta.get("width")).map_err(conversion)?, "height": int_or0(meta.get("height")).map_err(conversion)?,
+                "mime": "video/mp4", "caption": caption,
+            }),
+        };
+        let phash = first_text(&meta, &["video_phash", "phash"]);
+        entry["oshash"] = json!(oshash);
+        entry["phash"] = json!(phash);
+        let id = library_media_id()?;
+        let media = (id != 0).then_some(id);
+        host.register_known_message(channel, c.video_id, &entry, media, c.thumb_id)?;
+        let assets: &[&str] = if is_split {
+            &["36_snapshots", "sprite", "contact_sheet", "probe_details", "split_file_group"]
+        } else {
+            &["36_snapshots", "sprite", "contact_sheet", "mp4_index", "keyframe_index", "probe_details"]
+        };
+        let mut prepared = json!({
+            "source": "verified_local_upload", "media_id": media, "probe": meta, "uploaded_file": name,
+            "prepared_assets": assets, "contact_sheet_message_id": c.thumb_id,
+        });
+        if is_split {
+            prepared["split_group_id"] = json!(text_of(split.get("group_id")));
+            prepared["logical_filename"] = json!(logical);
+            prepared["split_part_count"] = json!(parts.len());
+        }
+        host.mark_prepared(channel, c.video_id, &prepared, &oshash, &phash)?;
+        let d = c.destination;
+        let title = d
+            .title
+            .clone()
+            .filter(|t| !t.is_empty())
+            .or_else(|| d.username.clone().filter(|u| !u.is_empty()))
+            .unwrap_or_else(|| format!("Channel {channel}"));
+        host.remember_channel(channel, &title, d.username.as_deref().unwrap_or(""))?;
+        host.advance_high_water(channel, c.video_id, "DELIVERY_REGISTERED")
+    };
+    if let Err(e) = registry() {
+        host.log(&format!("Verified local upload for {name} succeeded, but document registry reconciliation needs retry: {}", e.named()), "WARN");
+    }
+    let mut caption_sync = json!({"status": "not_started", "ok": false});
+    let id = library_media_id()?;
+    if id != 0 {
+        caption_sync = host.sync_caption(id).await?;
+        if !caption_sync.get("ok").is_some_and(py_truthy) {
+            let detail = match caption_sync.get("detail") {
+                Some(Value::String(s)) => s.chars().take(500).collect::<String>(),
+                None => String::new(),
+                Some(other) => return Err(TransferError::new("TypeError", format!("'{}' object is not subscriptable", py_type_name(other)))),
+            };
+            host.activity(
+                &format!("Telegram caption needs retry for {name}"),
+                "Local Upload · caption sync needs retry",
+                &name,
+                "WARN",
+                "local_upload.caption_sync_failed",
+                json!({"media_id": id, "status": caption_sync.get("status"), "detail": detail}),
+            );
+        }
+    }
+    if is_split {
+        host.finalize_split_group(&text_of(split.get("group_id")), "VERIFIED")?;
+    }
+    Ok(json!({"delivery": record, "caption_sync": caption_sync}))
+}

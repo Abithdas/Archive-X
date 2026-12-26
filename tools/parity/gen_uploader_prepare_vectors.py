@@ -136,7 +136,7 @@ READY = [
     {"label": "the validation failing", "quality": "raise"},
 ]
 
-OSHASH = "0123456789abcdef"
+OSHASH = "clip-one-oshash"   # any text: the inventory id is its digest (a hex one reads as a key to the secret scan)
 PREPARED = [
     {"label": "reused", "items": [{"oshash": OSHASH, "path": "{f}/Clip One.mp4", "metadata_signature": {"size": 5}, "metadata": {"title": "x"},
                                    "filename": "Shown.mp4"}]},
@@ -148,7 +148,7 @@ PREPARED = [
     {"label": "a hash with spaces", "items": [{"oshash": f"  {OSHASH} ", "path": "{f}/Clip One.mp4", "metadata_signature": {"size": 5}}]},
     {"label": "no hash", "items": [{"oshash": "  ", "path": "{f}/Clip One.mp4", "metadata_signature": {"size": 5}}]},
     {"label": "no path", "items": [{"oshash": OSHASH, "metadata_signature": {"size": 5}}]},
-    {"label": "another hash", "items": [{"oshash": "fedcba9876543210", "path": "{f}/Clip One.mp4", "metadata_signature": {"size": 5}}]},
+    {"label": "another hash", "items": [{"oshash": "other-oshash", "path": "{f}/Clip One.mp4", "metadata_signature": {"size": 5}}]},
     {"label": "not ready", "quality": {"ready": False}, "items": [{"oshash": OSHASH, "path": "{f}/Clip One.mp4", "metadata_signature": {"size": 5}}]},
     {"label": "metadata of the wrong kind", "items": [{"oshash": OSHASH, "path": "{f}/Clip One.mp4", "metadata_signature": {"size": 5}, "metadata": "x"}]},
     {"label": "the same file twice", "items": [
@@ -371,6 +371,8 @@ def prepared_case(case: dict, folder: Path) -> dict:
              for i in case["items"]]
     with checks(case, calls):
         got = u._already_prepared_local_media(db, items, counter)
+    # the checks run eight at a time, so the order of their calls is not fixed: they are kept sorted
+    calls = sorted(calls, key=lambda c: json.dumps(norm(c, folder)))
     return norm({**case, "ready": got, "done": counter.get("done", 0), "calls": calls}, folder)
 
 
