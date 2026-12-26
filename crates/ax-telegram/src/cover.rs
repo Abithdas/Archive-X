@@ -58,7 +58,8 @@ pub struct Sending<'a, P: Pause> {
 }
 
 impl<P: Pause> Sending<'_, P> {
-    async fn stage<T>(&self, work: impl std::future::Future<Output = T>, stage: &str) -> T {
+    /// `_await_upload_stage(work, status, stage)`: the stage said, and again while Telegram takes long.
+    pub async fn stage<T>(&self, work: impl std::future::Future<Output = T>, stage: &str) -> T {
         match self.status {
             Some(status) => {
                 let mut say = |m: &str| status(m, 0);

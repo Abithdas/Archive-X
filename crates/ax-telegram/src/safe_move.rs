@@ -81,6 +81,8 @@ fn rpc_class(name: &str) -> &'static str {
         "MEDIA_INVALID" => "MediaInvalidError",
         "PHOTO_INVALID" => "PhotoInvalidError",
         "IMAGE_PROCESS_FAILED" => "ImageProcessFailedError",
+        "RANDOM_ID_DUPLICATE" => "RandomIdDuplicateError",
+        n if n.starts_with("FILE_PART_") && n.ends_with("_MISSING") => "FilePartMissingError",
         _ => "RPCError",
     }
 }

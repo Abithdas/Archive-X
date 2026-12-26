@@ -12,8 +12,10 @@ pub mod caption;
 pub mod channels;
 pub mod cover;
 pub mod fake;
+pub mod html;
 pub mod limits;
 pub mod local_scan;
+pub mod local_send;
 pub mod local_upload;
 pub mod local_videos;
 pub mod media_names;
@@ -157,6 +159,26 @@ impl InputFile {
     }
 }
 
+/// The video attributes a sent document carries (`DocumentAttributeVideo`).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct VideoAttributes {
+    pub duration: i64,
+    pub w: i64,
+    pub h: i64,
+    pub supports_streaming: bool,
+    pub nosound: bool,
+}
+
+/// What `messages.sendMedia` posts.
+#[derive(Clone, Copy, Debug)]
+pub enum OutgoingMedia<'a> {
+    /// A file uploaded in parts (`InputMediaUploadedDocument`), with its type, its file name and, for a video, its attributes and cover
+    /// (a photo id).
+    Uploaded { file: &'a InputFile, mime: &'a str, name: &'a str, video: Option<VideoAttributes>, cover: Option<i64> },
+    /// A document Telegram already has (`InputMediaDocument`), with a cover. Python sends it through `send_file`.
+    Existing { document: &'a Document, cover: Option<i64> },
+}
+
 /// A file to send. The real client reads its bytes from `path`; the fake only needs the name, size and type.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Upload {
@@ -269,6 +291,14 @@ pub trait TelegramApi: Send + Sync {
     fn save_file_part(&self, file_id: i64, part: i64, bytes: &[u8]) -> impl Future<Output = Result<bool>> + Send {
         let _ = (file_id, part, bytes);
         std::future::ready(Err(TelegramError::NotFound("upload.saveFilePart".into())))
+    }
+
+    /// Post media with a caption (`messages.sendMedia`; the caption's text and entities, see [`html::parse`]). `random_id` makes the
+    /// request safe to send again: a `random_id` used before is refused (`RANDOM_ID_DUPLICATE`). Answers the new message's id when
+    /// Telegram's answer names it (`UpdateMessageID`).
+    fn send_media(&self, peer: i64, media: &OutgoingMedia<'_>, caption: &html::Caption, random_id: i64) -> impl Future<Output = Result<Option<i64>>> + Send {
+        let _ = (peer, media, caption, random_id);
+        std::future::ready(Err(TelegramError::NotFound("messages.sendMedia".into())))
     }
 
     /// Upload bytes held in memory, in 512 KiB parts (Telethon's `upload_file`, used for covers).

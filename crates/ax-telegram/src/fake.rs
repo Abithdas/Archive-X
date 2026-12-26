@@ -16,12 +16,18 @@ use std::sync::{Mutex, MutexGuard};
 
 use serde_json::Value;
 
-use crate::{bare, check_precise, marked, Channel, Document, FileLocation, InputFile, Me, Message, Result, TelegramApi, TelegramError, Upload, Video, HISTORY_PAGE};
+use crate::html::Caption;
+use crate::{bare, check_precise, marked, Channel, Document, FileLocation, InputFile, Me, Message, OutgoingMedia, Result, TelegramApi, TelegramError, Upload, Video, HISTORY_PAGE};
 
 /// The access hash of every fake document.
 pub const ACCESS_HASH: i64 = 0x5EED;
 /// The id of the first document the fake creates, unless the world already has higher ones.
 pub const FIRST_DOCUMENT_ID: i64 = 90000;
+/// The faults that are not errors: `refused` (a part answered false), `unpersisted` (an edit answered, not kept), and of `send_media`
+/// `lost` (posted, then the answer lost), `no_id` (posted, no id answered), `phantom` (nothing posted, no id answered), `uncovered`
+/// (posted without its cover).
+const SOFT_FAULTS: [&str; 6] = ["refused", "unpersisted", "lost", "no_id", "phantom", "uncovered"];
+
 /// The file id of the first file the fake's `upload_bytes` makes.
 pub const FIRST_UPLOAD_ID: i64 = 700000;
 /// The id of the first photo the fake makes of an upload.
@@ -103,6 +109,9 @@ struct World {
     next_upload: i64,
     photos: std::collections::BTreeSet<i64>,
     next_photo: i64,
+    /// `(peer, random_id)` of each message `send_media` posted.
+    random_ids: std::collections::BTreeSet<(i64, i64)>,
+    sent: Vec<Value>,
 }
 
 /// The fake Telegram. Every call is counted ([`FakeTelegram::calls`]) and logged with its channel ([`FakeTelegram::log`]).
@@ -175,7 +184,7 @@ impl World {
         let Some(fault) = self.faults.iter().find(hit).cloned() else {
             return Ok(None);
         };
-        if fault.error == "refused" || fault.error == "unpersisted" {
+        if SOFT_FAULTS.contains(&fault.error.as_str()) {
             return Ok(Some(fault.error));
         }
         Err(match fault.error.as_str() {
@@ -191,6 +200,8 @@ impl World {
             "connection" => TelegramError::Connection("Connection to Telegram failed".into()),
             "timeout" => TelegramError::Timeout,
             "file_parts_invalid" => TelegramError::Rpc("FILE_PARTS_INVALID".into()),
+            "file_part_missing" => TelegramError::Rpc("FILE_PART_0_MISSING".into()),
+            "random_id_duplicate" => TelegramError::Rpc("RANDOM_ID_DUPLICATE".into()),
             "message_not_modified" => TelegramError::MessageNotModified,
             other => panic!("unknown fault {other:?}"),
         })
@@ -312,6 +323,8 @@ impl FakeTelegram {
             next_upload: FIRST_UPLOAD_ID,
             photos: Default::default(),
             next_photo: FIRST_PHOTO_ID,
+            random_ids: Default::default(),
+            sent: Vec::new(),
         };
         Self { world: Mutex::new(world) }
     }
@@ -321,6 +334,11 @@ impl FakeTelegram {
     }
 
     /// How many times each method was called, failed calls included.
+    /// What each `send_media` Telegram took asked for (name, type, video attributes, cover, text, `random_id`, file id and parts).
+    pub fn sent(&self) -> Vec<Value> {
+        self.world().sent.clone()
+    }
+
     pub fn calls(&self) -> BTreeMap<String, u64> {
         self.world().calls.clone()
     }
@@ -466,6 +484,64 @@ impl TelegramApi for FakeTelegram {
         up.total_parts = Some(total_parts);
         up.parts.insert(part, bytes.to_vec());
         Ok(true)
+    }
+
+    async fn send_media(&self, peer: i64, media: &OutgoingMedia<'_>, caption: &Caption, random_id: i64) -> Result<Option<i64>> {
+        let mut w = self.world();
+        let peer = marked(peer);
+        let method = match media {
+            OutgoingMedia::Uploaded { .. } => "send_media",
+            OutgoingMedia::Existing { .. } => "send_file",
+        };
+        let soft = w.enter_soft(method, Some(peer))?;
+        w.lookup(peer)?;
+        let (doc_id, cover) = match media {
+            OutgoingMedia::Existing { document, cover } => {
+                if !w.documents.contains_key(&document.id) {
+                    return Err(TelegramError::Rpc("MEDIA_INVALID".into()));
+                }
+                (document.id, *cover)
+            }
+            OutgoingMedia::Uploaded { file, mime, name, video, cover } => {
+                if w.random_ids.contains(&(peer, random_id)) {
+                    return Err(TelegramError::Rpc("RANDOM_ID_DUPLICATE".into()));
+                }
+                let size = match w.uploads.get(&file.id) {
+                    Some(u) if u.parts.len() as i64 == file.parts && (0..file.parts).all(|i| u.parts.contains_key(&i)) => u.parts.values().map(|b| b.len() as i64).sum::<i64>(),
+                    _ => return Err(TelegramError::Rpc("FILE_PARTS_INVALID".into())),
+                };
+                if cover.is_some_and(|c| !w.photos.contains(&c)) {
+                    return Err(TelegramError::Rpc("PHOTO_INVALID".into()));
+                }
+                let asked = video.map(|v| serde_json::json!({"w": v.w, "h": v.h, "duration": v.duration, "supports_streaming": v.supports_streaming, "nosound": v.nosound}));
+                w.sent.push(serde_json::json!({"name": name, "mime": mime, "video": asked, "cover": cover, "text": caption.text, "random_id": random_id, "file": file.id, "parts": file.parts}));
+                if soft.as_deref() == Some("phantom") {
+                    return Ok(None);
+                }
+                let doc_id = w.next_document;
+                w.next_document += 1;
+                let video = video.map(|v| Video { w: v.w, h: v.h, duration: v.duration as f64 });
+                w.documents.insert(doc_id, StoredDocument { name: name.to_string(), mime: mime.to_string(), size, video, generation: 0, reads: 0 });
+                (doc_id, *cover)
+            }
+        };
+        if let OutgoingMedia::Existing { cover: Some(c), .. } = media {
+            if !w.photos.contains(c) {
+                return Err(TelegramError::Rpc("PHOTO_INVALID".into()));
+            }
+        }
+        let cover = if soft.as_deref() == Some("uncovered") { None } else { cover };
+        let stored = StoredMessage { id: 0, peer, date: SENT_DATE.into(), text: caption.text.clone(), document: Some(doc_id), forwarded_from: None, cover };
+        let id = w.post(peer, stored).id;
+        if matches!(media, OutgoingMedia::Existing { .. }) {
+            return Ok(Some(id));
+        }
+        w.random_ids.insert((peer, random_id));
+        match soft.as_deref() {
+            Some("lost") => Err(TelegramError::Timeout),
+            Some("no_id") => Ok(None),
+            _ => Ok(Some(id)),
+        }
     }
 
     async fn upload_bytes(&self, name: &str, bytes: &[u8]) -> Result<InputFile> {

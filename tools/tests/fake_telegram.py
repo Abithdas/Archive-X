@@ -32,7 +32,12 @@ What it models, as Telegram does:
 * `upload.saveFilePart` and `upload.saveBigFilePart` keep an upload's parts by file id (`uploads`); `upload_file` uploads bytes in
   512 KiB parts under ids from 700000;
 * `messages.uploadMedia` makes a whole uploaded file a photo (ids from 800000), and `messages.editMessage` with `InputMediaDocument` gives
-  a video message that photo as its custom cover (`video_cover`): the same cover again is `MESSAGE_NOT_MODIFIED`.
+  a video message that photo as its custom cover (`video_cover`): the same cover again is `MESSAGE_NOT_MODIFIED`;
+* `messages.sendMedia` posts a whole upload (`InputMediaUploadedDocument`: its name, type, video attributes and cover) and answers the
+  new message's id for its `random_id` (`UpdateMessageID`); a `random_id` used before is `RANDOM_ID_DUPLICATE`. Its soft faults:
+  `"lost"` posts and then raises `TimeoutError` (the answer lost), `"no_id"` posts and answers no id, `"phantom"` answers no id and
+  posts nothing, `"uncovered"` posts without the cover. `send_file` with `InputMediaDocument` posts that document again (with its cover,
+  `"uncovered"` too), and an HTML caption is parsed as Telethon parses it.
 """
 from __future__ import annotations
 
@@ -44,6 +49,7 @@ from types import SimpleNamespace
 from typing import Any
 
 from telethon import errors, functions, types
+from telethon.extensions import html as telethon_html
 
 ONE_KIB = 1024
 ONE_MIB = 1024 * 1024
@@ -54,6 +60,7 @@ FIRST_UPLOAD_ID = 700000
 FIRST_PHOTO_ID = 800000
 UPLOAD_PART = 512 * ONE_KIB
 UPLOAD_SMALL_FILE = 10 * ONE_MIB
+SOFT_FAULTS = ("refused", "unpersisted", "lost", "no_id", "phantom", "uncovered")
 
 
 def byte_at(document_id: int, offset: int) -> int:
@@ -108,6 +115,8 @@ class FakeTelegram:
         self._upload_ids = itertools.count(FIRST_UPLOAD_ID)
         self._photo_ids = itertools.count(FIRST_PHOTO_ID)
         self.photos: set[int] = set()
+        self.random_ids: dict[tuple[int, int], int] = {}   # (peer, random_id) -> message id
+        self.sent: list[dict] = []   # what each accepted messages.sendMedia asked for
         self.log: list[tuple] = []
         self.reads: list[tuple[int, int, int]] = []   # every upload.getFile as (document id, offset, limit), refused ones included
         self.connected = False
@@ -155,7 +164,7 @@ class FakeTelegram:
             else:
                 hit = int(fault.get("call") or 0) == n
             if hit:
-                if fault.get("error") in ("refused", "unpersisted"):
+                if fault.get("error") in SOFT_FAULTS:
                     return fault["error"]
                 raise self._error(fault)
         return None
@@ -176,6 +185,10 @@ class FakeTelegram:
             return ConnectionError("Connection to Telegram failed")
         if kind == "timeout":
             return TimeoutError()
+        if kind == "file_part_missing":
+            return errors.FilePartMissingError(request=None, capture=0)
+        if kind == "random_id_duplicate":
+            return errors.RandomIdDuplicateError(request=None)
         if kind == "file_parts_invalid":
             return errors.FilePartsInvalidError(request=None)
         if kind == "message_not_modified":
@@ -274,8 +287,20 @@ class FakeTelegram:
             if left is not None:
                 left -= len(page)
 
-    async def send_file(self, entity, file, *, caption: str = "", **_ignored):
-        peer, ch = self._channel("send_file", entity)
+    async def send_file(self, entity, file, *, caption: str = "", parse_mode=None, **_ignored):
+        peer = self._peer(entity)
+        soft = self._enter("send_file", peer)
+        ch = self._lookup(peer)
+        if parse_mode == "html":
+            caption = telethon_html.parse(str(caption or ""))[0]
+        if isinstance(file, types.InputMediaDocument):
+            doc_id = int(file.id.id)
+            if doc_id not in self.documents:
+                raise errors.MediaInvalidError(request=None)
+            cover = int(file.video_cover.id) if file.video_cover is not None else None
+            if cover is not None and cover not in self.photos:
+                raise errors.PhotoInvalidError(request=None)
+            return self._message(self._post(peer, ch, caption, doc_id, None if soft == "uncovered" else cover))
         if isinstance(file, FakeUpload):
             upload = file
         elif isinstance(file, (bytes, bytearray)):
@@ -289,6 +314,53 @@ class FakeTelegram:
         ch["messages"][mid] = {"id": mid, "peer": peer, "date": "2026-01-02T00:00:00+00:00", "text": str(caption or ""), "document": doc_id,
                                "forwarded_from": None}
         return self._message(ch["messages"][mid])
+
+    def _post(self, peer: int, ch: dict, text: str, doc_id: int, cover: int | None) -> dict:
+        mid = ch["next_id"]
+        ch["next_id"] += 1
+        ch["messages"][mid] = {"id": mid, "peer": peer, "date": "2026-01-02T00:00:00+00:00", "text": str(text or ""), "document": doc_id,
+                               "forwarded_from": None, "cover": cover}
+        return ch["messages"][mid]
+
+    def _send_media(self, request):
+        """`messages.sendMedia` with an uploaded document."""
+        peer = self._peer(request.peer)
+        soft = self._enter("send_media", peer)
+        ch = self._lookup(peer)
+        key = (peer, int(request.random_id))
+        if key in self.random_ids:
+            raise errors.RandomIdDuplicateError(request=None)
+        media = request.media
+        f = media.file
+        up = self.uploads.get(int(f.id))
+        whole = up is not None and len(up["parts"]) == int(f.parts) and all(i in up["parts"] for i in range(int(f.parts)))
+        if not whole:
+            raise errors.FilePartsInvalidError(request=None)
+        name, video, asked = "", None, None
+        for a in media.attributes or []:
+            if isinstance(a, types.DocumentAttributeFilename):
+                name = a.file_name
+            elif isinstance(a, types.DocumentAttributeVideo):
+                video = {"w": int(a.w), "h": int(a.h), "duration": float(a.duration)}
+                asked = {"w": int(a.w), "h": int(a.h), "duration": int(a.duration), "supports_streaming": bool(a.supports_streaming),
+                         "nosound": bool(a.nosound)}
+        cover = int(media.video_cover.id) if getattr(media, "video_cover", None) is not None else None
+        if cover is not None and cover not in self.photos:
+            raise errors.PhotoInvalidError(request=None)
+        self.sent.append({"name": name, "mime": media.mime_type, "video": asked, "cover": cover, "text": request.message,
+                          "random_id": int(request.random_id), "file": int(f.id), "parts": int(f.parts)})
+        date = datetime.datetime(2026, 1, 2, tzinfo=datetime.timezone.utc)
+        if soft == "phantom":
+            return types.Updates(updates=[], users=[], chats=[], date=date, seq=0)
+        doc_id = next(self._document_ids)
+        self.documents[doc_id] = {"name": name, "mime": media.mime_type, "size": sum(len(b) for b in up["parts"].values()), "video": video,
+                                  "generation": 0, "reads": 0}
+        stored = self._post(peer, ch, request.message, doc_id, None if soft == "uncovered" else cover)
+        self.random_ids[key] = stored["id"]
+        if soft == "lost":
+            raise TimeoutError()
+        updates = [] if soft == "no_id" else [types.UpdateMessageID(id=stored["id"], random_id=int(request.random_id))]
+        return types.Updates(updates=updates, users=[], chats=[], date=date, seq=0)
 
     async def edit_message(self, entity, message, text: str | None = None, **_ignored):
         peer, ch = self._channel("edit_message", entity)
@@ -330,6 +402,8 @@ class FakeTelegram:
     async def __call__(self, request, *_args, **_kwargs):
         if isinstance(request, functions.upload.GetFileRequest):
             return SimpleNamespace(bytes=self.get_file(request.location, int(request.offset), int(request.limit)))
+        if isinstance(request, functions.messages.SendMediaRequest):
+            return self._send_media(request)
         if isinstance(request, functions.messages.UploadMediaRequest):
             return self._upload_media(request)
         if isinstance(request, functions.messages.EditMessageRequest) and isinstance(request.media, types.InputMediaDocument):

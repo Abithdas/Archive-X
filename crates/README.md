@@ -94,6 +94,8 @@ Python's and `tests/transfer.rs` replays it.
 
 `ax_telegram::cover` gives a video its custom cover: the contact sheet uploaded (once for both its uses while Telegram accepts that), registered as a photo and attached, and Telegram must show it afterwards; it also finds the one message an upload made after a lost answer. `gen_cover_vectors.py` records Python's through the Python fake Telegram and `tests/cover.rs` replays it on the Rust one.
 
+`ax_telegram::local_send` sends a local contact sheet, a local video with its cover set in the request that makes the message, and an existing video again with a cover; a lost answer is reconciled through the request's `random_id` and the saved watermark, and nothing counts as sent until Telegram shows the message and its cover. `ax_telegram::html` reads an HTML caption as Telethon does (the text and its entities in UTF-16 units). `gen_local_send_vectors.py` and `gen_html_vectors.py` record Python's; `tests/local_send.rs` and `tests/html.rs` replay them.
+
 ```bash
 python tools/parity/gen_fake_telegram_vectors.py     # record the Python fake's answers
 python tools/parity/gen_range_vectors.py             # record Python's range read on the fake
