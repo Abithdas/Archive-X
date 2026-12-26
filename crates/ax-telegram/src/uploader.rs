@@ -10,7 +10,7 @@ use std::fs;
 use std::io::{Read, Seek, SeekFrom};
 use std::path::{Component, Path, PathBuf};
 
-use ax_config::pyfmt::{py_repr_str, py_truthy, py_type_name};
+use ax_config::pyfmt::{py_repr_str, py_strip, py_truthy, py_type_name};
 use ax_db::rusqlite::{params, Connection, OptionalExtension};
 use serde_json::{json, Map, Value};
 use sha2::{Digest, Sha256};
@@ -1898,4 +1898,494 @@ pub fn prefetch_local_upload_manifest<H: PrefetchHost>(
     );
     host.save_state(&Value::Object(state.clone()));
     Ok(manifest)
+}
+
+/// What planning a local upload needs from the job beyond the prefetch and catalogue: its saved state, the folder check, the
+/// media tools and the wall clock.
+pub trait PlanHost: PrefetchHost + CatalogueHost {
+    /// `ctx.load_state(default)`
+    fn load_state(&self, default: &Value) -> Value;
+    /// `workspace_guard.validate_local_upload_folder(db, folder)`: `Err` is why the folder may not be used.
+    fn validate_folder(&self, folder: &Path) -> Result<(), String>;
+    /// `ffmpeg_tools()`: ffmpeg and ffprobe, when found.
+    fn ffmpeg_tools(&self) -> (Option<String>, Option<String>);
+    /// `time.time()`
+    fn wall_now(&self) -> f64;
+}
+
+/// A local upload as planned before the first send: the job's settings, its saved progress, and the videos to send in order.
+#[derive(Clone, Debug)]
+pub struct UploadPlan {
+    pub folder: PathBuf,
+    pub destination: crate::transfer_manager::Destination,
+    /// `canonical_peer_id(destination)`
+    pub dest_id: String,
+    pub resolution_filter: String,
+    pub max_minutes: Option<f64>,
+    /// `HORIZONTAL`, `VERTICAL` or `BOTH`.
+    pub orientation: String,
+    pub include_subfolders: bool,
+    pub delete_local_after_delivery: bool,
+    /// `skip`, `optimize` or `split`.
+    pub oversized_file_policy: String,
+    pub split_upload: bool,
+    pub ffmpeg: Option<String>,
+    pub ffprobe: Option<String>,
+    pub policy: crate::limits::UploadPolicy,
+    pub state: Map<String, Value>,
+    /// The files already verified on Telegram (by path).
+    pub uploaded: HashSet<String>,
+    /// The content hashes already delivered (stripped, lower case).
+    pub uploaded_hashes: HashSet<String>,
+    pub skipped_limit: HashSet<String>,
+    pub failed: Map<String, Value>,
+    pub pending_delivery: Map<String, Value>,
+    /// Every video found (Content Automation's left out).
+    pub videos: Vec<PathBuf>,
+    pub automation_owned: usize,
+    pub manifest: Map<String, Value>,
+    /// The videos to send, smallest first.
+    pub pending: Vec<PathBuf>,
+    pub work_root: PathBuf,
+    pub total: usize,
+}
+
+/// `set(saved list)`: its texts as they are; anything else kept too (it counts, as in Python's set) under a key no path can be.
+fn text_set(v: Option<&Value>) -> HashSet<String> {
+    v.and_then(Value::as_array)
+        .map(|items| {
+            items
+                .iter()
+                .map(|x| match x {
+                    Value::String(s) => s.clone(),
+                    other => format!("{NOT_A_PATH}{}", py_str(other)),
+                })
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+/// What a saved item that is not a text is keyed by in [`text_set`]'s set: no path starts with a NUL.
+pub const NOT_A_PATH: char = '\0';
+
+/// The probe noted for a video in the manifest (`(manifest.get(path) or {}).get("probe") or {}`).
+fn probe_of(manifest: &Map<String, Value>, video: &Path) -> Value {
+    manifest.get(&*video.to_string_lossy()).and_then(|e| e.get("probe")).filter(|p| py_truthy(p)).cloned().unwrap_or(json!({}))
+}
+
+/// `sum(int((manifest.get(path) or {}).get("size") or 0) for path in videos)`
+fn manifest_bytes(manifest: &Map<String, Value>, videos: &[PathBuf]) -> Result<i64, TransferError> {
+    let mut total = 0;
+    for v in videos {
+        total += int_or0(manifest.get(&*v.to_string_lossy()).and_then(|e| e.get("size"))).map_err(conversion)?;
+    }
+    Ok(total)
+}
+
+/// Python's `f"{n:,}"` of a count.
+fn count(n: usize) -> String {
+    thousands(n)
+}
+
+/// `Path(text)`: pathlib's reading of a path, `.` parts and doubled or trailing separators dropped (`.` when nothing is left).
+pub fn py_path(text: &str) -> PathBuf {
+    let parts: PathBuf = Path::new(text).components().filter(|c| !matches!(c, Component::CurDir)).collect();
+    if parts.as_os_str().is_empty() {
+        PathBuf::from(".")
+    } else {
+        parts
+    }
+}
+
+/// `path / name` as pathlib makes it: `.` joined to a name is the name alone.
+pub fn py_join(path: &Path, name: &str) -> PathBuf {
+    if path == Path::new(".") {
+        PathBuf::from(name)
+    } else {
+        path.join(name)
+    }
+}
+
+fn runtime(text: impl Into<String>) -> TransferError {
+    TransferError::new("RuntimeError", text)
+}
+
+/// The first part of the uploader's `run(ctx)`, up to the first send: the job's settings read and checked (resolution, duration and
+/// orientation filters, folder, destination, oversized-file policy), its saved progress loaded, the folder scanned (Content
+/// Automation's videos left out, those already verified skipped, sizes noted, smallest first, files still being copied left for the
+/// next run), every file's details prefetched, the filters applied (each noted in the state and logged), the catalogue made and
+/// every ready file checked once more; the plan is what the sends then work through.
+pub async fn plan_local_upload<T: TelegramApi, H: PlanHost>(api: &T, conn: &Connection, host: &H) -> Result<UploadPlan, TransferError> {
+    let job = CatalogueHost::job(host);
+    let cfg = match job.get("detail") {
+        Some(Value::String(s)) if !s.is_empty() => serde_json::from_str(s).unwrap_or(json!({})),
+        _ => json!({}),
+    };
+    let Value::Object(cfg) = cfg else { return Err(TransferError::new("AttributeError", no_get(&cfg))) };
+    let truthy_str = |k: &str| cfg.get(k).filter(|v| py_truthy(v)).map(py_str);
+    let value_error = |e: &str| TransferError::new("ValueError", e);
+    let resolution_filter = ax_core::resolution_filter::normalize_resolution_filter(truthy_str("resolution_filter").as_deref()).map_err(value_error)?;
+    let max_minutes = match cfg.get("max_duration_minutes") {
+        None | Some(Value::Null) | Some(Value::Bool(_)) => None,
+        Some(v) => ax_core::duration_filter::normalize_max_minutes(Some(&py_str(v))).map_err(|e| value_error(&e))?,
+    };
+    let mut orientation = truthy_str("orientation").unwrap_or_else(|| "BOTH".into()).to_uppercase();
+    if !matches!(orientation.as_str(), "HORIZONTAL" | "VERTICAL" | "BOTH") {
+        orientation = "BOTH".into();
+    }
+    let folder = py_path(&truthy_str("folder").unwrap_or_else(|| ".".into()));
+    host.validate_folder(&folder).map_err(runtime)?;
+    let dest = job.get("destination_channel").cloned().unwrap_or(json!(""));
+    let include_subfolders = cfg.get("include_subfolders").is_some_and(py_truthy);
+    if !py_truthy(&dest) {
+        return Err(runtime("Uploader job requires a destination channel."));
+    }
+    if !folder.is_dir() {
+        return Err(runtime(format!("Folder not found: {}", folder.to_string_lossy())));
+    }
+    let channel = api.channel(int_or0(Some(&dest)).map_err(conversion)?).await.map_err(|e| match e {
+        // Telethon's `get_entity` of a channel it cannot find
+        TelegramError::NotFound(what) => TransferError::new("ValueError", format!("Could not find the input entity for {what}")),
+        other => TransferError::from(other),
+    })?;
+    let destination = crate::transfer_manager::Destination { peer: crate::marked(channel.id), title: Some(channel.title), username: None };
+    let dest_id = destination.key();
+    let delete_local_after_delivery = cfg.get("delete_local_after_delivery").is_none_or(py_truthy);
+    let oversized_file_policy =
+        crate::limits::normalize_oversized_file_policy(&truthy_str("oversized_file_policy").unwrap_or_default(), cfg.get("split_upload").is_some_and(py_truthy), "optimize")
+            .map_err(value_error)?;
+    let split_upload = oversized_file_policy == "split";
+    let (ffmpeg, ffprobe) = host.ffmpeg_tools();
+    let default = json!({"uploaded": [], "uploaded_hashes": [], "skipped_upload_limit": [], "failed": {}, "pending_delivery": {}, "file_manifest": {}, "manifest_summary": {}});
+    let mut state = match host.load_state(&default) {
+        Value::Object(m) => m,
+        other => return Err(TransferError::new("AttributeError", no_get(&other))),
+    };
+    let uploaded = text_set(state.get("uploaded"));
+    let uploaded_hashes: HashSet<String> = state
+        .get("uploaded_hashes")
+        .filter(|v| py_truthy(v))
+        .and_then(Value::as_array)
+        .map(|items| items.iter().map(|x| py_strip(&py_str(x)).to_lowercase()).filter(|x| !x.is_empty()).collect())
+        .unwrap_or_default();
+    let mut skipped_limit = text_set(state.get("skipped_upload_limit"));
+    let mut failed = Map::new();
+    if let Some(Value::Object(m)) = state.get("failed") {
+        for (k, v) in m {
+            failed.insert(k.clone(), json!(py_str(v)));
+        }
+    }
+    let pending_delivery = dict_or_empty(state.get("pending_delivery"))?;
+    let policy = crate::limits::UploadPolicyCache::new().get(api, None, 0.0).await;
+    CatalogueHost::log_event(host, &format!("Upload Local Files: {}", policy.describe()), "INFO", "", Value::Null);
+    CatalogueHost::report(host, 0, 0, "", "Scanning folder for videos", None, true);
+    let found = find_videos(&folder, include_subfolders).map_err(|e| TransferError::new(os_class(&e), os_error(&e, &folder, None)))?;
+    let (videos, owned) = filter_local_upload_candidates(conn, &found);
+    if !owned.is_empty() {
+        CatalogueHost::log_event(
+            host,
+            &format!("Upload Local Files: excluded {} Content Automation-owned video(s); torrent downloads stay in the Content Automation pipeline", owned.len()),
+            "INFO",
+            "",
+            Value::Null,
+        );
+    }
+    let key = |v: &PathBuf| v.to_string_lossy().into_owned();
+    let mut candidates: Vec<PathBuf> = videos
+        .iter()
+        .filter(|v| !uploaded.contains(&key(v)) && (oversized_file_policy != "skip" || !skipped_limit.contains(&key(v))))
+        .cloned()
+        .collect();
+    if oversized_file_policy != "skip" {
+        for v in &candidates {
+            skipped_limit.remove(&key(v));
+        }
+        let mut kept: Vec<&String> = skipped_limit.iter().collect();
+        kept.sort();
+        state.insert("skipped_upload_limit".into(), json!(kept));
+        CatalogueHost::save_state(host, &Value::Object(state.clone()));
+    }
+    let mut manifest = dict_or_empty(state.get("file_manifest"))?;
+    CatalogueHost::report(host, 0, candidates.len() as i64, "", &format!("Reading the size of {} file(s)", count(candidates.len())), None, true);
+    for v in &candidates {
+        let size = fs::metadata(v).map(|m| m.len() as i64).unwrap_or(0);
+        let mut entry = dict_or_empty(manifest.get(&key(v)))?;
+        for (k, val) in [("path", json!(key(v))), ("name", json!(name_of(v))), ("size", json!(size)), ("size_human", json!(media_human_size(size)))] {
+            entry.insert(k.into(), val);
+        }
+        manifest.insert(key(v), Value::Object(entry));
+    }
+    state.insert("file_manifest".into(), Value::Object(manifest.clone()));
+    state.insert(
+        "manifest_summary".into(),
+        json!({"files": candidates.len(), "total_bytes": manifest_bytes(&manifest, &candidates)?, "order": "size_ascending", "captured_before_upload": true}),
+    );
+    CatalogueHost::save_state(host, &Value::Object(state.clone()));
+    candidates = sort_local_upload_candidates(&candidates, &manifest).map_err(conversion)?;
+    let now = host.wall_now();
+    let busy: Vec<PathBuf> = candidates.iter().filter(|v| is_still_changing(v, now)).cloned().collect();
+    let mut pending: Vec<PathBuf> = candidates.iter().filter(|v| !busy.contains(v)).cloned().collect();
+    for k in ["resolution_filter_summary", "orientation_filter_summary", "duration_filter_summary"] {
+        state.remove(k);
+    }
+    let mut summary = dict_or_empty(state.get("manifest_summary"))?;
+    for k in ["resolution_filter", "orientation_filter", "duration_filter"] {
+        summary.remove(k);
+    }
+    state.insert("manifest_summary".into(), Value::Object(summary));
+    if !busy.is_empty() {
+        let names: Vec<String> = busy.iter().take(5).map(|v| name_of(v)).collect();
+        CatalogueHost::log_event(
+            host,
+            &format!(
+                "Upload Local Files: {} file(s) changed in the last {STABLE_AFTER_SECONDS}s (probably still copying) and were left for the next run: {}{}",
+                busy.len(),
+                names.join(", "),
+                if busy.len() > 5 { " ..." } else { "" }
+            ),
+            "WARN",
+            "",
+            Value::Null,
+        );
+    }
+    if !pending.is_empty() {
+        CatalogueHost::report(host, 0, pending.len() as i64, "", "Prefetching file metadata before upload", None, true);
+        let options = PrefetchOptions {
+            ffprobe: ffprobe.as_deref(),
+            total: pending.len() as i64,
+            resolution_filter: Some(&resolution_filter),
+            orientation: Some(&orientation),
+            parallel: LOCAL_PREFETCH_PARALLEL,
+        };
+        prefetch_local_upload_manifest(host, &pending, &mut state, &options)?;
+        manifest = dict_or_empty(state.get("file_manifest"))?;
+        pending = sort_local_upload_candidates(&pending, &manifest).map_err(conversion)?;
+        let summarize = |state: &mut Map<String, Value>, name: &str, filter: Value, files_scanned: Option<usize>, pending: &[PathBuf]| -> Result<(), TransferError> {
+            let mut summary = dict_or_empty(state.get("manifest_summary"))?;
+            if let Some(n) = files_scanned {
+                summary.insert("files_scanned".into(), json!(n));
+            }
+            summary.insert("files".into(), json!(pending.len()));
+            summary.insert("total_bytes".into(), json!(manifest_bytes(&manifest, pending)?));
+            summary.insert(name.into(), filter.clone());
+            state.insert(format!("{name}_summary"), filter);
+            state.insert("manifest_summary".into(), Value::Object(summary));
+            Ok(())
+        };
+        if resolution_filter != "ANY" {
+            let checked = pending.len();
+            let mut unknown = 0;
+            let mut kept = Vec::new();
+            for v in &pending {
+                let probe = probe_of(&manifest, v);
+                if meta_matches_resolution(&probe, &resolution_filter) {
+                    kept.push(v.clone());
+                } else {
+                    let dim = |k: &str| int_or0(probe.get(k)).ok();
+                    let tier = match (dim("width"), dim("height")) {
+                        (Some(w), Some(h)) => ax_core::resolution_filter::resolution_tier_for_dimensions(w, h),
+                        _ => None,
+                    };
+                    if tier.is_none() {
+                        unknown += 1;
+                    }
+                }
+            }
+            pending = kept;
+            let filter = json!({"selection": resolution_filter, "checked": checked, "selected": pending.len(), "excluded": checked - pending.len(), "unknown_dimensions": unknown});
+            summarize(&mut state, "resolution_filter", filter, Some(checked), &pending)?;
+            CatalogueHost::log_event(
+                host,
+                &format!(
+                    "Upload Local Files: source-resolution filter {resolution_filter} kept {}/{} video(s); {} had unknown dimensions.",
+                    count(pending.len()),
+                    count(checked),
+                    count(unknown)
+                ),
+                "INFO",
+                "",
+                Value::Null,
+            );
+        }
+        if orientation != "BOTH" {
+            let checked = pending.len();
+            let mut unknown = 0;
+            let mut kept = Vec::new();
+            for v in &pending {
+                let probe = probe_of(&manifest, v);
+                let rotation = int_or0(probe.get("rotation")).map_err(conversion)?;
+                match display_orientation(probe.get("width").unwrap_or(&Value::Null), probe.get("height").unwrap_or(&Value::Null), rotation) {
+                    "UNKNOWN" => unknown += 1,
+                    actual if actual == orientation => kept.push(v.clone()),
+                    _ => {}
+                }
+            }
+            pending = kept;
+            let filter = json!({"selection": orientation, "checked": checked, "selected": pending.len(), "excluded": checked - pending.len(), "unknown_dimensions": unknown});
+            summarize(&mut state, "orientation_filter", filter, None, &pending)?;
+            CatalogueHost::log_event(
+                host,
+                &format!(
+                    "Upload Local Files: orientation filter {} kept {}/{} video(s); {} had unknown dimensions.",
+                    orientation.to_lowercase(),
+                    count(pending.len()),
+                    count(checked),
+                    count(unknown)
+                ),
+                "INFO",
+                "",
+                Value::Null,
+            );
+        }
+        if max_minutes.is_some() {
+            let checked = pending.len();
+            let mut unknown = 0;
+            let mut kept = Vec::new();
+            for v in &pending {
+                let seconds = float_or0(probe_of(&manifest, v).get("duration")).ok();
+                if seconds.is_some_and(|s| ax_core::duration_filter::within_limit(Some(s), max_minutes)) {
+                    kept.push(v.clone());
+                } else if !seconds.is_some_and(|s| ax_core::duration_filter::known(Some(s))) {
+                    unknown += 1;
+                }
+            }
+            pending = kept;
+            let described = ax_core::duration_filter::describe(max_minutes);
+            let filter = json!({"selection": described, "checked": checked, "selected": pending.len(), "excluded": checked - pending.len(), "unknown_duration": unknown});
+            summarize(&mut state, "duration_filter", filter, None, &pending)?;
+            CatalogueHost::log_event(
+                host,
+                &format!(
+                    "Upload Local Files: duration filter ({described}) kept {}/{} video(s); {} had no duration and were left out.",
+                    count(pending.len()),
+                    count(checked),
+                    count(unknown)
+                ),
+                "INFO",
+                "",
+                Value::Null,
+            );
+        }
+        if !pending.is_empty() {
+            CatalogueHost::log_event(
+                host,
+                &format!(
+                    "Upload Local Files: technical preflight captured {} file(s); local inventory and validated snapshots will finish before the first send. Scene and performer/studio identification may complete later.",
+                    count(pending.len())
+                ),
+                "INFO",
+                "",
+                Value::Null,
+            );
+            prepare_local_upload_catalogue(conn, host, &pending, &mut manifest, &mut state, &mut failed, LOCAL_PREFLIGHT_PARALLEL).await?;
+        }
+        state.insert("file_manifest".into(), Value::Object(manifest.clone()));
+        CatalogueHost::save_state(host, &Value::Object(state.clone()));
+        if !pending.is_empty() {
+            // Each ready file checked once more just before the sends: one that lost its readiness stays local, the others go on.
+            let mut to_check: Vec<(PathBuf, Map<String, Value>)> = Vec::new();
+            for v in &pending {
+                let entry = dict_or_empty(manifest.get(&key(v)))?;
+                if entry.get("upload_ready").is_some_and(py_truthy) {
+                    to_check.push((v.clone(), entry));
+                }
+            }
+            if !to_check.is_empty() {
+                CatalogueHost::report(host, 0, to_check.len() as i64, "", &format!("Local Upload · last check before sending {} video(s)", count(to_check.len())), None, false);
+                for (v, entry) in &mut to_check {
+                    let checked = (|| {
+                        let media_id = int_or0(entry.get("media_id")).map_err(conversion)?;
+                        if media_id == 0 {
+                            return Err(runtime("Local inventory did not create a staging record"));
+                        }
+                        require_local_upload_assets_ready(conn, host, media_id, v, true, true).map(|_| ())
+                    })();
+                    let Err(e) = checked else { continue };
+                    let reason = if e.text.is_empty() { format!("Local preflight failed: {}", e.class) } else { format!("Local preflight failed: {}", e.named()) };
+                    let cut = |n: usize| reason.chars().take(n).collect::<String>();
+                    entry.insert("upload_ready".into(), json!(false));
+                    entry.insert("preparation_error".into(), json!(cut(1000)));
+                    manifest.insert(key(v), Value::Object(entry.clone()));
+                    failed.insert(key(v), json!(reason));
+                    let media_id = int_or0(entry.get("media_id")).map_err(conversion)?;
+                    CatalogueHost::log_event(
+                        host,
+                        &format!("Upload Local Files: {} lost snapshot readiness before sending; keeping the source and continuing: {}", name_of(v), cut(600)),
+                        "WARN",
+                        "telegram_upload.preflight_skipped",
+                        json!({"filename": name_of(v), "media_id": media_id, "error": cut(1000)}),
+                    );
+                }
+            }
+            state.insert("file_manifest".into(), Value::Object(manifest.clone()));
+            state.insert("failed".into(), Value::Object(failed.clone()));
+            CatalogueHost::save_state(host, &Value::Object(state.clone()));
+        }
+    }
+    let work_root = py_join(&folder, WORK_DIR_NAME);
+    let total = pending.len();
+    if !failed.is_empty() {
+        CatalogueHost::log_event(
+            host,
+            &format!("Upload Local Files: resuming {} previously failed file(s); failure state is not treated as successful upload.", failed.len()),
+            "INFO",
+            "",
+            Value::Null,
+        );
+    }
+    let scope = if include_subfolders { "including subfolders" } else { "selected folder only" };
+    CatalogueHost::log_event(
+        host,
+        &format!(
+            "Upload Local Files: {total} local videos to upload from {} ({scope}; {} previously verified, {} skipped by size, {} delivered fingerprints, {} pending deliveries, {} Content Automation-owned excluded)",
+            folder.to_string_lossy(),
+            uploaded.len(),
+            skipped_limit.len(),
+            uploaded_hashes.len(),
+            pending_delivery.len(),
+            owned.len()
+        ),
+        "INFO",
+        "",
+        Value::Null,
+    );
+    let checked = |name: &str| state.get(name).and_then(|s| s.get("checked")).map(|c| int_or0(Some(c)).unwrap_or(0)).unwrap_or(0) > 0;
+    let mut empty = "No videos found".to_string();
+    if total == 0 && resolution_filter != "ANY" && checked("resolution_filter_summary") {
+        empty = format!("No videos matched {resolution_filter}");
+    }
+    if total == 0 && orientation != "BOTH" && checked("orientation_filter_summary") {
+        empty = format!("No {} videos found", orientation.to_lowercase());
+    }
+    if total == 0 && max_minutes.is_some() && checked("duration_filter_summary") {
+        empty = format!("No videos {}", ax_core::duration_filter::describe(max_minutes));
+    }
+    CatalogueHost::report(host, 0, total as i64, "", if total > 0 { "Preparing first file" } else { &empty }, None, true);
+    Ok(UploadPlan {
+        folder,
+        destination,
+        dest_id,
+        resolution_filter,
+        max_minutes,
+        orientation,
+        include_subfolders,
+        delete_local_after_delivery,
+        oversized_file_policy,
+        split_upload,
+        ffmpeg,
+        ffprobe,
+        policy,
+        state,
+        uploaded,
+        uploaded_hashes,
+        skipped_limit,
+        failed,
+        pending_delivery,
+        videos,
+        automation_owned: owned.len(),
+        manifest,
+        pending,
+        work_root,
+        total,
+    })
 }
