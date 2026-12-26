@@ -50,7 +50,13 @@ impl std::fmt::Display for TransferError {
 
 impl From<TelegramError> for TransferError {
     fn from(e: TelegramError) -> Self {
-        Self::new(telegram_class(&e), e.to_string())
+        // as Python shows them: a `TimeoutError()` has no text ("TimeoutError: "), a `ConnectionError` only its own
+        let text = match &e {
+            TelegramError::Timeout => String::new(),
+            TelegramError::Connection(what) => what.clone(),
+            other => other.to_string(),
+        };
+        Self::new(telegram_class(&e), text)
     }
 }
 

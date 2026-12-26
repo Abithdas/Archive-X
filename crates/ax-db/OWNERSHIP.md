@@ -70,7 +70,7 @@ These crates are ports of Python code. They were replayed against Python on a te
 | `resource_state` | `archive.db` | Python | `crates/ax-db/src/resource_state.rs`, `crates/ax-telegram/src/delivery_assets.rs` (a delivered video's catalogue state) | Phase 4 (the uploads and scans that set a video's readiness) |
 | `resource_events` | `archive.db` | Python | `crates/ax-db/src/resource_state.rs` | Phase 4 (the uploads and scans that set a video's readiness) |
 | `local_sources` | `archive.db` | Python | `crates/ax-telegram/src/local_scan.rs` | Phase 4 (the local folder scans) |
-| `photo_library_items` | `archive.db` | Python | `crates/ax-telegram/src/local_scan.rs` | Phase 4 (the local folder scans) |
+| `photo_library_items` | `archive.db` | Python | `crates/ax-telegram/src/local_scan.rs`, `crates/ax-telegram/src/photo_upload.rs` | Phase 4 (the local folder scans, and the photo uploads) |
 | `photo_library_scan_state` | `archive.db` | Python | `crates/ax-telegram/src/local_scan.rs` | Phase 4 (the local folder scans) |
 
 ## Opening an old database
