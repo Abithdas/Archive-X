@@ -38,13 +38,15 @@ What it models, as Telegram does:
   `RANDOM_ID_DUPLICATE`. Its soft faults:
   `"lost"` posts and then raises `TimeoutError` (the answer lost), `"no_id"` posts and answers no id, `"phantom"` answers no id and
   posts nothing, `"uncovered"` posts without the cover. `send_file` with `InputMediaDocument` posts that document again (with its cover,
-  `"uncovered"` too), and an HTML caption is parsed as Telethon parses it.
+  `"uncovered"` too); with a message's own media it posts that document without a cover; an in-memory file (`io.BytesIO` with a
+  name) becomes a document of that name, size and type; and an HTML caption is parsed as Telethon parses it.
 """
 from __future__ import annotations
 
 import datetime
 import hashlib
 import itertools
+import mimetypes
 import os
 from types import SimpleNamespace
 from typing import Any
@@ -257,7 +259,12 @@ class FakeTelegram:
             raise ValueError(f"Could not find the input entity for PeerChannel(channel_id={bare(peer)})")
         return SimpleNamespace(id=bare(peer), title=ch["title"], _archive_x_peer=peer)
 
-    get_input_entity = get_entity
+    async def get_input_entity(self, entity):
+        """An `InputPeerChannel`, as Telethon answers (`utils.get_peer_id` reads it), counted as `get_entity`."""
+        found = await self.get_entity(entity)
+        peer = types.InputPeerChannel(channel_id=found.id, access_hash=0)
+        peer._archive_x_peer = found._archive_x_peer
+        return peer
 
     # ------------------------------------------------------------------ messages
     async def get_messages(self, entity, limit: int | None = None, *, ids=None, offset_id: int = 0):
@@ -302,8 +309,18 @@ class FakeTelegram:
             if cover is not None and cover not in self.photos:
                 raise errors.PhotoInvalidError(request=None)
             return self._message(self._post(peer, ch, caption, doc_id, None if soft == "uncovered" else cover))
+        if isinstance(file, types.MessageMediaDocument):
+            # a message's own media sent again: Telethon sends its document, not its cover
+            doc_id = int(file.document.id)
+            if doc_id not in self.documents:
+                raise errors.MediaInvalidError(request=None)
+            return self._message(self._post(peer, ch, caption, doc_id, None))
         if isinstance(file, FakeUpload):
             upload = file
+        elif hasattr(file, "getvalue"):
+            # an in-memory file (`io.BytesIO` with a name), as Telethon reads it
+            name = os.path.basename(str(getattr(file, "name", "") or "file"))
+            upload = FakeUpload(name, len(file.getvalue()), mimetypes.guess_type(name)[0] or "application/octet-stream")
         elif isinstance(file, (bytes, bytearray)):
             upload = FakeUpload("file", len(file), "application/octet-stream")
         else:

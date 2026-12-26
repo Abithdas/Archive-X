@@ -30,6 +30,7 @@ pub mod safe_move;
 pub mod send_copy;
 pub mod send_retry;
 pub mod send_settings;
+pub mod send_video;
 pub mod split;
 pub mod split_send;
 pub mod transfer;
@@ -307,6 +308,13 @@ pub trait TelegramApi: Send + Sync {
     fn upload_bytes(&self, name: &str, bytes: &[u8]) -> impl Future<Output = Result<InputFile>> + Send {
         let _ = (name, bytes);
         std::future::ready(Err(TelegramError::NotFound("upload_file".into())))
+    }
+
+    /// Send bytes held in memory as a document of this name (Telethon's `send_file` of an `io.BytesIO`: uploaded, then sent; its type
+    /// from the name).
+    fn send_document(&self, peer: i64, name: &str, bytes: &[u8], caption: &str) -> impl Future<Output = Result<Message>> + Send {
+        let _ = (peer, name, bytes, caption);
+        std::future::ready(Err(TelegramError::NotFound("send_file".into())))
     }
 
     /// Make an uploaded file a photo of this account (`messages.uploadMedia` with `InputMediaUploadedPhoto`); answers the photo's id.

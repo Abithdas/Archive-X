@@ -430,6 +430,11 @@ impl TelegramApi for FakeTelegram {
         Ok(w.post(peer, stored))
     }
 
+    async fn send_document(&self, peer: i64, name: &str, bytes: &[u8], caption: &str) -> Result<Message> {
+        let mime = crate::split::guess_mime(name).unwrap_or("application/octet-stream");
+        self.send_file(peer, &Upload { name: name.into(), size: bytes.len() as i64, mime: mime.into(), video: None }, caption).await
+    }
+
     async fn edit_text(&self, peer: i64, id: i64, text: &str) -> Result<Message> {
         let mut w = self.world();
         let peer = w.channel("edit_message", peer)?;

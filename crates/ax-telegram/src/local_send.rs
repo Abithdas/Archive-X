@@ -49,6 +49,8 @@ pub enum SendError {
     Runtime(String),
     /// `FileNotFoundError`
     Missing(String),
+    /// A database error (Python's `sqlite3` errors).
+    Db(String),
     Upload(UploadError),
     Refused(UploadRefused),
     Telegram(TelegramError),
@@ -64,6 +66,7 @@ impl SendError {
             Self::Value(_) => "ValueError",
             Self::Runtime(_) => "RuntimeError",
             Self::Missing(_) => "FileNotFoundError",
+            Self::Db(_) => "DatabaseError",
             Self::Upload(e) => e.py_class(),
             Self::Refused(UploadRefused::TooLarge { .. }) => "UploadLimitExceeded",
             Self::Refused(UploadRefused::Missing(_)) => "RuntimeError",
@@ -80,7 +83,7 @@ impl SendError {
 impl std::fmt::Display for SendError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::Value(t) | Self::Runtime(t) | Self::Missing(t) => f.write_str(t),
+            Self::Value(t) | Self::Runtime(t) | Self::Missing(t) | Self::Db(t) => f.write_str(t),
             Self::Upload(e) => e.fmt(f),
             Self::Refused(e) => e.fmt(f),
             Self::Telegram(e) => e.fmt(f),
@@ -403,6 +406,22 @@ pub async fn send_existing_video_with_cover<T: TelegramApi, P: Pause>(
     cover_upload: Option<&InputFile>,
 ) -> Result<Message, SendError> {
     api.channel(peer).await.map_err(SendError::Telegram)?;
+    send_existing_video_with_cover_to(api, sending, reuse, random_bits, peer, source, thumb, caption, cover_upload).await
+}
+
+/// `_send_existing_video_with_cover(client, target_entity, …)`: [`send_existing_video_with_cover`] to a channel already looked up.
+#[allow(clippy::too_many_arguments)]
+pub async fn send_existing_video_with_cover_to<T: TelegramApi, P: Pause>(
+    api: &T,
+    sending: &Sending<'_, P>,
+    reuse: &CoverReuse,
+    random_bits: &(dyn Fn() -> u64 + Sync),
+    peer: i64,
+    source: &Message,
+    thumb: &[u8],
+    caption: &str,
+    cover_upload: Option<&InputFile>,
+) -> Result<Message, SendError> {
     let Some(document) = &source.document else {
         return Err(SendError::Runtime("Source message has no Telegram document".into()));
     };

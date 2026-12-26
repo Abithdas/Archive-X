@@ -1,0 +1,5376 @@
+{
+ "cases": [
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "aac",
+     "bitrate": 4000000,
+     "caption": "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+     "codec": "h264",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 3,
+     "destination_video_message_id": 2,
+     "duration": 125.5,
+     "file_path": null,
+     "file_size": 123456,
+     "filename": "Movie One.mp4",
+     "fps": 29.97,
+     "height": 1080,
+     "identity_key": "abc123",
+     "source_channel": "-1001000000008",
+     "source_media_id": 1,
+     "source_message_id": 10,
+     "width": 1920
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "send_file": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "identified": [],
+   "label": "sent",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ],
+    [
+     2,
+     true,
+     800000,
+     "clip.mp4"
+    ],
+    [
+     3,
+     true,
+     null,
+     "Movie One.jpg"
+    ]
+   ],
+   "logs": [],
+   "result": {
+    "ok": {
+     "caption": "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+     "filename": "Movie One.mp4",
+     "library_media_id": 77,
+     "library_ready": true,
+     "notes": [
+      "metadata refresh skipped: LOCAL_CATALOGUE_COMPLETE",
+      "thumbnail: playback-contact-sheet-36"
+     ],
+     "ok": true,
+     "sent_message_id": 2,
+     "thumb_message_id": 3,
+     "thumbnail_source": "playback-contact-sheet-36"
+    }
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      2,
+      "Movie One.mp4",
+      "  Proper Title  ",
+      123456,
+      125.5,
+      1920,
+      1080,
+      29.97,
+      null,
+      "h264",
+      "aac",
+      "landscape",
+      "1080p",
+      1,
+      3,
+      "COVER",
+      "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      "2023-05-06",
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      "stashdb",
+      "scene-1",
+      "2024-01-01",
+      "2024-01-02",
+      "scene",
+      "Site",
+      "https://site",
+      "https://p",
+      "{\"a\":1}",
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      2,
+      3,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      2,
+      3,
+      "image/jpeg",
+      0,
+      0,
+      "020B141D262F38414A535C656E778089929BA4ADB6BFC8D1DAE3ECF5FE071019222B343D464F58616A737C858E97A0A9B2BBC4CDD6DFE8F1FA030C151E273039424B545D666F78818A939CA5AEB7C0C9D2DBE4EDF6FF08111A232C353E475059626B747D868F98A1AAB3BCC5CED7E0E9F2FB040D161F28313A434C555E677079",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ],
+     [
+      3,
+      3,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "aac",
+     "bitrate": 4000000,
+     "caption": "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+     "codec": "h264",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 3,
+     "destination_video_message_id": 2,
+     "duration": 125.5,
+     "file_path": null,
+     "file_size": 123456,
+     "filename": "Movie One.mp4",
+     "fps": 29.97,
+     "height": 1080,
+     "identity_key": "abc123",
+     "source_channel": "-1001000000008",
+     "source_media_id": 1,
+     "source_message_id": 10,
+     "width": 1920
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "send_file": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "identified": [],
+   "label": "the cover mode alone",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ],
+    [
+     2,
+     true,
+     800000,
+     "clip.mp4"
+    ],
+    [
+     3,
+     true,
+     null,
+     "Movie One.jpg"
+    ]
+   ],
+   "logs": [],
+   "mode": "cover",
+   "result": {
+    "ok": {
+     "caption": "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+     "filename": "Movie One.mp4",
+     "library_media_id": 77,
+     "library_ready": true,
+     "notes": [
+      "metadata refresh skipped: LOCAL_CATALOGUE_COMPLETE",
+      "thumbnail: playback-contact-sheet-36"
+     ],
+     "ok": true,
+     "sent_message_id": 2,
+     "thumb_message_id": 3,
+     "thumbnail_source": "playback-contact-sheet-36"
+    }
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      2,
+      "Movie One.mp4",
+      "  Proper Title  ",
+      123456,
+      125.5,
+      1920,
+      1080,
+      29.97,
+      null,
+      "h264",
+      "aac",
+      "landscape",
+      "1080p",
+      1,
+      3,
+      "COVER",
+      "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      "2023-05-06",
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      "stashdb",
+      "scene-1",
+      "2024-01-01",
+      "2024-01-02",
+      "scene",
+      "Site",
+      "https://site",
+      "https://p",
+      "{\"a\":1}",
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      2,
+      3,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      2,
+      3,
+      "image/jpeg",
+      0,
+      0,
+      "020B141D262F38414A535C656E778089929BA4ADB6BFC8D1DAE3ECF5FE071019222B343D464F58616A737C858E97A0A9B2BBC4CDD6DFE8F1FA030C151E273039424B545D666F78818A939CA5AEB7C0C9D2DBE4EDF6FF08111A232C353E475059626B747D868F98A1AAB3BCC5CED7E0E9F2FB040D161F28313A434C555E677079",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ],
+     [
+      3,
+      3,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [],
+   "calls": {
+    "delete_messages": 1,
+    "get_entity": 1,
+    "get_messages": 3,
+    "send_file": 1
+   },
+   "identified": [],
+   "label": "no cover asked",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ]
+   ],
+   "logs": [],
+   "mode": "first",
+   "result": {
+    "error": "RuntimeError",
+    "text": "Telegram video exists but the custom video cover was not persisted"
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "",
+     "bitrate": 0,
+     "caption": "🎬 <b>Other Clip.v2</b>\n📅 2026-01-01",
+     "codec": "",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 3,
+     "destination_video_message_id": 2,
+     "duration": 30.0,
+     "file_path": null,
+     "file_size": 0,
+     "filename": "dir/Other Clip.v2.mkv",
+     "fps": 0.0,
+     "height": 0,
+     "identity_key": "",
+     "source_channel": "-1001000000008",
+     "source_media_id": null,
+     "source_message_id": 13,
+     "width": 0
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "send_file": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "identified": [
+    [
+     -1001000000008,
+     13,
+     "dir/Other Clip.v2.mkv",
+     null
+    ]
+   ],
+   "identify": {
+    "action": "applied",
+    "method": "stashdb"
+   },
+   "label": "a video without a Library row",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ],
+    [
+     2,
+     true,
+     800000,
+     "dir/Other Clip.v2.mkv"
+    ],
+    [
+     3,
+     true,
+     null,
+     "Other Clip.v2.jpg"
+    ]
+   ],
+   "logs": [],
+   "message": 13,
+   "result": {
+    "ok": {
+     "caption": "🎬 <b>Other Clip.v2</b>\n📅 2026-01-01",
+     "filename": "dir/Other Clip.v2.mkv",
+     "library_media_id": 77,
+     "library_ready": true,
+     "notes": [
+      "metadata applied: stashdb",
+      "thumbnail: playback-contact-sheet-36"
+     ],
+     "ok": true,
+     "sent_message_id": 2,
+     "thumb_message_id": 3,
+     "thumbnail_source": "playback-contact-sheet-36"
+    }
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      2,
+      "dir/Other Clip.v2.mkv",
+      "Other Clip.v2",
+      4096,
+      30.0,
+      0,
+      0,
+      0.0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      3,
+      "COVER",
+      "🎬 <b>Other Clip.v2</b>\n📅 2026-01-01",
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      null,
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      13,
+      "-1001000000009",
+      2,
+      3,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      2,
+      3,
+      "image/jpeg",
+      0,
+      0,
+      "020B141D262F38414A535C656E778089929BA4ADB6BFC8D1DAE3ECF5FE071019222B343D464F58616A737C858E97A0A9B2BBC4CDD6DFE8F1FA030C151E273039424B545D666F78818A939CA5AEB7C0C9D2DBE4EDF6FF08111A232C353E475059626B747D868F98A1AAB3BCC5CED7E0E9F2FB040D161F28313A434C555E677079",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "",
+     "bitrate": 0,
+     "caption": "🎬 <b>Other Clip.v2</b>\n📅 2026-01-01",
+     "codec": "",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 3,
+     "destination_video_message_id": 2,
+     "duration": 30.0,
+     "file_path": null,
+     "file_size": 0,
+     "filename": "dir/Other Clip.v2.mkv",
+     "fps": 0.0,
+     "height": 0,
+     "identity_key": "",
+     "source_channel": "-1001000000008",
+     "source_media_id": null,
+     "source_message_id": 13,
+     "width": 0
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "send_file": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "identified": [
+    [
+     -1001000000008,
+     13,
+     "dir/Other Clip.v2.mkv",
+     null
+    ]
+   ],
+   "identify": {
+    "action": "suggested",
+    "source": "tpdb"
+   },
+   "label": "a suggestion",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ],
+    [
+     2,
+     true,
+     800000,
+     "dir/Other Clip.v2.mkv"
+    ],
+    [
+     3,
+     true,
+     null,
+     "Other Clip.v2.jpg"
+    ]
+   ],
+   "logs": [],
+   "message": 13,
+   "result": {
+    "ok": {
+     "caption": "🎬 <b>Other Clip.v2</b>\n📅 2026-01-01",
+     "filename": "dir/Other Clip.v2.mkv",
+     "library_media_id": 77,
+     "library_ready": true,
+     "notes": [
+      "metadata suggested: tpdb",
+      "thumbnail: playback-contact-sheet-36"
+     ],
+     "ok": true,
+     "sent_message_id": 2,
+     "thumb_message_id": 3,
+     "thumbnail_source": "playback-contact-sheet-36"
+    }
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      2,
+      "dir/Other Clip.v2.mkv",
+      "Other Clip.v2",
+      4096,
+      30.0,
+      0,
+      0,
+      0.0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      3,
+      "COVER",
+      "🎬 <b>Other Clip.v2</b>\n📅 2026-01-01",
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      null,
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      13,
+      "-1001000000009",
+      2,
+      3,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      2,
+      3,
+      "image/jpeg",
+      0,
+      0,
+      "020B141D262F38414A535C656E778089929BA4ADB6BFC8D1DAE3ECF5FE071019222B343D464F58616A737C858E97A0A9B2BBC4CDD6DFE8F1FA030C151E273039424B545D666F78818A939CA5AEB7C0C9D2DBE4EDF6FF08111A232C353E475059626B747D868F98A1AAB3BCC5CED7E0E9F2FB040D161F28313A434C555E677079",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "",
+     "bitrate": 0,
+     "caption": "🎬 <b>Other Clip.v2</b>\n📅 2026-01-01",
+     "codec": "",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 3,
+     "destination_video_message_id": 2,
+     "duration": 30.0,
+     "file_path": null,
+     "file_size": 0,
+     "filename": "dir/Other Clip.v2.mkv",
+     "fps": 0.0,
+     "height": 0,
+     "identity_key": "",
+     "source_channel": "-1001000000008",
+     "source_media_id": null,
+     "source_message_id": 13,
+     "width": 0
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "send_file": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "identified": [
+    [
+     -1001000000008,
+     13,
+     "dir/Other Clip.v2.mkv",
+     null
+    ]
+   ],
+   "identify": "raise",
+   "label": "identification failing",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ],
+    [
+     2,
+     true,
+     800000,
+     "dir/Other Clip.v2.mkv"
+    ],
+    [
+     3,
+     true,
+     null,
+     "Other Clip.v2.jpg"
+    ]
+   ],
+   "logs": [],
+   "message": 13,
+   "result": {
+    "ok": {
+     "caption": "🎬 <b>Other Clip.v2</b>\n📅 2026-01-01",
+     "filename": "dir/Other Clip.v2.mkv",
+     "library_media_id": 77,
+     "library_ready": true,
+     "notes": [
+      "metadata refresh unavailable: RuntimeError",
+      "thumbnail: playback-contact-sheet-36"
+     ],
+     "ok": true,
+     "sent_message_id": 2,
+     "thumb_message_id": 3,
+     "thumbnail_source": "playback-contact-sheet-36"
+    }
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      2,
+      "dir/Other Clip.v2.mkv",
+      "Other Clip.v2",
+      4096,
+      30.0,
+      0,
+      0,
+      0.0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      3,
+      "COVER",
+      "🎬 <b>Other Clip.v2</b>\n📅 2026-01-01",
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      null,
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      13,
+      "-1001000000009",
+      2,
+      3,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      2,
+      3,
+      "image/jpeg",
+      0,
+      0,
+      "020B141D262F38414A535C656E778089929BA4ADB6BFC8D1DAE3ECF5FE071019222B343D464F58616A737C858E97A0A9B2BBC4CDD6DFE8F1FA030C151E273039424B545D666F78818A939CA5AEB7C0C9D2DBE4EDF6FF08111A232C353E475059626B747D868F98A1AAB3BCC5CED7E0E9F2FB040D161F28313A434C555E677079",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "",
+     "bitrate": 0,
+     "caption": "🎬 <b>Other Clip.v2</b>\n📅 2026-01-01",
+     "codec": "",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 3,
+     "destination_video_message_id": 2,
+     "duration": 30.0,
+     "file_path": null,
+     "file_size": 0,
+     "filename": "dir/Other Clip.v2.mkv",
+     "fps": 0.0,
+     "height": 0,
+     "identity_key": "",
+     "source_channel": "-1001000000008",
+     "source_media_id": null,
+     "source_message_id": 13,
+     "width": 0
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "send_file": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "identified": [
+    [
+     -1001000000008,
+     13,
+     "dir/Other Clip.v2.mkv",
+     null
+    ]
+   ],
+   "identify": {
+    "action": "none",
+    "method": "stashdb"
+   },
+   "label": "identification finding nothing",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ],
+    [
+     2,
+     true,
+     800000,
+     "dir/Other Clip.v2.mkv"
+    ],
+    [
+     3,
+     true,
+     null,
+     "Other Clip.v2.jpg"
+    ]
+   ],
+   "logs": [],
+   "message": 13,
+   "result": {
+    "ok": {
+     "caption": "🎬 <b>Other Clip.v2</b>\n📅 2026-01-01",
+     "filename": "dir/Other Clip.v2.mkv",
+     "library_media_id": 77,
+     "library_ready": true,
+     "notes": [
+      "metadata refresh required: PROVIDER_REQUIRED",
+      "thumbnail: playback-contact-sheet-36"
+     ],
+     "ok": true,
+     "sent_message_id": 2,
+     "thumb_message_id": 3,
+     "thumbnail_source": "playback-contact-sheet-36"
+    }
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      2,
+      "dir/Other Clip.v2.mkv",
+      "Other Clip.v2",
+      4096,
+      30.0,
+      0,
+      0,
+      0.0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      3,
+      "COVER",
+      "🎬 <b>Other Clip.v2</b>\n📅 2026-01-01",
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      null,
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      13,
+      "-1001000000009",
+      2,
+      3,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      2,
+      3,
+      "image/jpeg",
+      0,
+      0,
+      "020B141D262F38414A535C656E778089929BA4ADB6BFC8D1DAE3ECF5FE071019222B343D464F58616A737C858E97A0A9B2BBC4CDD6DFE8F1FA030C151E273039424B545D666F78818A939CA5AEB7C0C9D2DBE4EDF6FF08111A232C353E475059626B747D868F98A1AAB3BCC5CED7E0E9F2FB040D161F28313A434C555E677079",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "aac",
+     "bitrate": 4000000,
+     "caption": "Movie One.mp4 Proper Title",
+     "codec": "h264",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 3,
+     "destination_video_message_id": 2,
+     "duration": 125.5,
+     "file_path": null,
+     "file_size": 123456,
+     "filename": "Movie One.mp4",
+     "fps": 29.97,
+     "height": 1080,
+     "identity_key": "abc123",
+     "source_channel": "-1001000000008",
+     "source_media_id": 1,
+     "source_message_id": 10,
+     "width": 1920
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "send_file": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "identified": [],
+   "label": "a template the Library fills",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ],
+    [
+     2,
+     true,
+     800000,
+     "clip.mp4"
+    ],
+    [
+     3,
+     true,
+     null,
+     "Movie One.jpg"
+    ]
+   ],
+   "logs": [],
+   "result": {
+    "ok": {
+     "caption": "Movie One.mp4 Proper Title",
+     "filename": "Movie One.mp4",
+     "library_media_id": 77,
+     "library_ready": true,
+     "notes": [
+      "metadata refresh skipped: LOCAL_CATALOGUE_COMPLETE",
+      "thumbnail: playback-contact-sheet-36"
+     ],
+     "ok": true,
+     "sent_message_id": 2,
+     "thumb_message_id": 3,
+     "thumbnail_source": "playback-contact-sheet-36"
+    }
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      2,
+      "Movie One.mp4",
+      "  Proper Title  ",
+      123456,
+      125.5,
+      1920,
+      1080,
+      29.97,
+      null,
+      "h264",
+      "aac",
+      "landscape",
+      "1080p",
+      1,
+      3,
+      "COVER",
+      "Movie One.mp4 Proper Title",
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      "2023-05-06",
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      "stashdb",
+      "scene-1",
+      "2024-01-01",
+      "2024-01-02",
+      "scene",
+      "Site",
+      "https://site",
+      "https://p",
+      "{\"a\":1}",
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      2,
+      3,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      2,
+      3,
+      "image/jpeg",
+      0,
+      0,
+      "020B141D262F38414A535C656E778089929BA4ADB6BFC8D1DAE3ECF5FE071019222B343D464F58616A737C858E97A0A9B2BBC4CDD6DFE8F1FA030C151E273039424B545D666F78818A939CA5AEB7C0C9D2DBE4EDF6FF08111A232C353E475059626B747D868F98A1AAB3BCC5CED7E0E9F2FB040D161F28313A434C555E677079",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ],
+     [
+      3,
+      3,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "{filename} {title}"
+  },
+  {
+   "asked": [],
+   "calls": {
+    "get_messages": 1
+   },
+   "identified": [],
+   "label": "no message",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ]
+   ],
+   "logs": [],
+   "message": 99,
+   "result": {
+    "error": "FileNotFoundError",
+    "text": "The video message no longer exists"
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [],
+   "calls": {
+    "get_messages": 1
+   },
+   "identified": [],
+   "label": "a text message",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ]
+   ],
+   "logs": [],
+   "message": 11,
+   "result": {
+    "error": "FileNotFoundError",
+    "text": "The video message no longer exists"
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1
+   },
+   "identified": [],
+   "label": "an unknown target",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ]
+   ],
+   "logs": [],
+   "result": {
+    "error": "ValueError",
+    "text": "Could not find the input entity for PeerChannel(channel_id=9999999999)"
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "target": -1009999999999,
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1
+   },
+   "identified": [],
+   "label": "no sheet",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ]
+   ],
+   "logs": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Archive X 36-frame Telegram contact sheet is unavailable"
+   },
+   "sheet": null,
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1
+   },
+   "identified": [],
+   "label": "a sheet that is not an image",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ]
+   ],
+   "logs": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Archive X 36-frame Telegram contact sheet is unavailable"
+   },
+   "sheet_mime": "text/plain",
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1
+   },
+   "identified": [],
+   "label": "an empty sheet",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ]
+   ],
+   "logs": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Archive X 36-frame Telegram contact sheet is unavailable"
+   },
+   "sheet": "",
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1
+   },
+   "identified": [],
+   "label": "no still",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ]
+   ],
+   "logs": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Canonical representative snapshot is missing after contact-sheet preparation"
+   },
+   "sleeps": [],
+   "still": null,
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [],
+   "calls": {
+    "delete_messages": 1,
+    "get_entity": 1,
+    "get_messages": 2,
+    "send_file": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "uncovered",
+     "method": "send_file"
+    }
+   ],
+   "identified": [],
+   "label": "the cover not kept",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ]
+   ],
+   "logs": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Telegram accepted the video but did not attach the custom video cover"
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [],
+   "calls": {
+    "delete_messages": 1,
+    "get_entity": 1,
+    "get_messages": 3,
+    "send_file": 4,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 2,
+     "error": "connection",
+     "method": "send_file"
+    },
+    {
+     "call": 3,
+     "error": "connection",
+     "method": "send_file"
+    },
+    {
+     "call": 4,
+     "error": "connection",
+     "method": "send_file"
+    }
+   ],
+   "identified": [],
+   "label": "the sheet document failing",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ]
+   ],
+   "logs": [],
+   "result": {
+    "error": "ConnectionError",
+    "text": "Connection to Telegram failed"
+   },
+   "sleeps": [
+    1.0,
+    2.0
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "aac",
+     "bitrate": 4000000,
+     "caption": "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+     "codec": "h264",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 3,
+     "destination_video_message_id": 2,
+     "duration": 125.5,
+     "file_path": null,
+     "file_size": 123456,
+     "filename": "Movie One.mp4",
+     "fps": 29.97,
+     "height": 1080,
+     "identity_key": "abc123",
+     "source_channel": "-1001000000008",
+     "source_media_id": 1,
+     "source_message_id": 10,
+     "width": 1920
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "send_file": 3,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 2,
+     "error": "flood_wait",
+     "method": "send_file",
+     "seconds": 3
+    }
+   ],
+   "identified": [],
+   "label": "a FloodWait on the sheet document",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ],
+    [
+     2,
+     true,
+     800000,
+     "clip.mp4"
+    ],
+    [
+     3,
+     true,
+     null,
+     "Movie One.jpg"
+    ]
+   ],
+   "logs": [],
+   "result": {
+    "ok": {
+     "caption": "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+     "filename": "Movie One.mp4",
+     "library_media_id": 77,
+     "library_ready": true,
+     "notes": [
+      "metadata refresh skipped: LOCAL_CATALOGUE_COMPLETE",
+      "thumbnail: playback-contact-sheet-36"
+     ],
+     "ok": true,
+     "sent_message_id": 2,
+     "thumb_message_id": 3,
+     "thumbnail_source": "playback-contact-sheet-36"
+    }
+   },
+   "sleeps": [
+    4.0
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      2,
+      "Movie One.mp4",
+      "  Proper Title  ",
+      123456,
+      125.5,
+      1920,
+      1080,
+      29.97,
+      null,
+      "h264",
+      "aac",
+      "landscape",
+      "1080p",
+      1,
+      3,
+      "COVER",
+      "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      "2023-05-06",
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      "stashdb",
+      "scene-1",
+      "2024-01-01",
+      "2024-01-02",
+      "scene",
+      "Site",
+      "https://site",
+      "https://p",
+      "{\"a\":1}",
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      2,
+      3,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      2,
+      3,
+      "image/jpeg",
+      0,
+      0,
+      "020B141D262F38414A535C656E778089929BA4ADB6BFC8D1DAE3ECF5FE071019222B343D464F58616A737C858E97A0A9B2BBC4CDD6DFE8F1FA030C151E273039424B545D666F78818A939CA5AEB7C0C9D2DBE4EDF6FF08111A232C353E475059626B747D868F98A1AAB3BCC5CED7E0E9F2FB040D161F28313A434C555E677079",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ],
+     [
+      3,
+      3,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "aac",
+     "bitrate": 4000000,
+     "caption": "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+     "codec": "h264",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 3,
+     "destination_video_message_id": 2,
+     "duration": 125.5,
+     "file_path": null,
+     "file_size": 123456,
+     "filename": "Movie One.mp4",
+     "fps": 29.97,
+     "height": 1080,
+     "identity_key": "abc123",
+     "source_channel": "-1001000000008",
+     "source_media_id": 1,
+     "source_message_id": 10,
+     "width": 1920
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "send_file": 3,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "flood_wait",
+     "method": "send_file",
+     "seconds": 5
+    }
+   ],
+   "identified": [],
+   "label": "a FloodWait on the video",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ],
+    [
+     2,
+     true,
+     800000,
+     "clip.mp4"
+    ],
+    [
+     3,
+     true,
+     null,
+     "Movie One.jpg"
+    ]
+   ],
+   "logs": [],
+   "result": {
+    "ok": {
+     "caption": "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+     "filename": "Movie One.mp4",
+     "library_media_id": 77,
+     "library_ready": true,
+     "notes": [
+      "metadata refresh skipped: LOCAL_CATALOGUE_COMPLETE",
+      "thumbnail: playback-contact-sheet-36"
+     ],
+     "ok": true,
+     "sent_message_id": 2,
+     "thumb_message_id": 3,
+     "thumbnail_source": "playback-contact-sheet-36"
+    }
+   },
+   "sleeps": [
+    6.0
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      2,
+      "Movie One.mp4",
+      "  Proper Title  ",
+      123456,
+      125.5,
+      1920,
+      1080,
+      29.97,
+      null,
+      "h264",
+      "aac",
+      "landscape",
+      "1080p",
+      1,
+      3,
+      "COVER",
+      "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      "2023-05-06",
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      "stashdb",
+      "scene-1",
+      "2024-01-01",
+      "2024-01-02",
+      "scene",
+      "Site",
+      "https://site",
+      "https://p",
+      "{\"a\":1}",
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      2,
+      3,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      2,
+      3,
+      "image/jpeg",
+      0,
+      0,
+      "020B141D262F38414A535C656E778089929BA4ADB6BFC8D1DAE3ECF5FE071019222B343D464F58616A737C858E97A0A9B2BBC4CDD6DFE8F1FA030C151E273039424B545D666F78818A939CA5AEB7C0C9D2DBE4EDF6FF08111A232C353E475059626B747D868F98A1AAB3BCC5CED7E0E9F2FB040D161F28313A434C555E677079",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ],
+     [
+      3,
+      3,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [],
+   "calls": {
+    "delete_messages": 2,
+    "get_entity": 1,
+    "get_messages": 4,
+    "send_file": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 4,
+     "error": "connection",
+     "method": "get_messages"
+    }
+   ],
+   "identified": [],
+   "label": "the sheet read back failing",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ]
+   ],
+   "logs": [],
+   "result": {
+    "error": "ConnectionError",
+    "text": "Connection to Telegram failed"
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "aac",
+     "bitrate": 4000000,
+     "caption": "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+     "codec": "h264",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 3,
+     "destination_video_message_id": 2,
+     "duration": 125.5,
+     "file_path": null,
+     "file_size": 123456,
+     "filename": "Movie One.mp4",
+     "fps": 29.97,
+     "height": 1080,
+     "identity_key": "abc123",
+     "source_channel": "-1001000000008",
+     "source_media_id": 1,
+     "source_message_id": 10,
+     "width": 1920
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "send_file": 2,
+    "upload_file": 1,
+    "upload_media": 2
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "file_parts_invalid",
+     "method": "upload_media"
+    }
+   ],
+   "identified": [],
+   "label": "the photo refused once",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ],
+    [
+     2,
+     true,
+     800000,
+     "clip.mp4"
+    ],
+    [
+     3,
+     true,
+     null,
+     "Movie One.jpg"
+    ]
+   ],
+   "logs": [],
+   "result": {
+    "ok": {
+     "caption": "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+     "filename": "Movie One.mp4",
+     "library_media_id": 77,
+     "library_ready": true,
+     "notes": [
+      "metadata refresh skipped: LOCAL_CATALOGUE_COMPLETE",
+      "thumbnail: playback-contact-sheet-36"
+     ],
+     "ok": true,
+     "sent_message_id": 2,
+     "thumb_message_id": 3,
+     "thumbnail_source": "playback-contact-sheet-36"
+    }
+   },
+   "sleeps": [
+    1.0
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      2,
+      "Movie One.mp4",
+      "  Proper Title  ",
+      123456,
+      125.5,
+      1920,
+      1080,
+      29.97,
+      null,
+      "h264",
+      "aac",
+      "landscape",
+      "1080p",
+      1,
+      3,
+      "COVER",
+      "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      "2023-05-06",
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      "stashdb",
+      "scene-1",
+      "2024-01-01",
+      "2024-01-02",
+      "scene",
+      "Site",
+      "https://site",
+      "https://p",
+      "{\"a\":1}",
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      2,
+      3,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      2,
+      3,
+      "image/jpeg",
+      0,
+      0,
+      "020B141D262F38414A535C656E778089929BA4ADB6BFC8D1DAE3ECF5FE071019222B343D464F58616A737C858E97A0A9B2BBC4CDD6DFE8F1FA030C151E273039424B545D666F78818A939CA5AEB7C0C9D2DBE4EDF6FF08111A232C353E475059626B747D868F98A1AAB3BCC5CED7E0E9F2FB040D161F28313A434C555E677079",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ],
+     [
+      3,
+      3,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "aac",
+     "bitrate": 4000000,
+     "caption": "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+     "codec": "h264",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 3,
+     "destination_video_message_id": 2,
+     "duration": 125.5,
+     "file_path": null,
+     "file_size": 123456,
+     "filename": "Movie One.mp4",
+     "fps": 29.97,
+     "height": 1080,
+     "identity_key": "abc123",
+     "source_channel": "-1001000000008",
+     "source_media_id": 1,
+     "source_message_id": 10,
+     "width": 1920
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "send_file": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "identified": [],
+   "label": "the Library preview pending",
+   "ledger": "PENDING",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ],
+    [
+     2,
+     true,
+     800000,
+     "clip.mp4"
+    ],
+    [
+     3,
+     true,
+     null,
+     "Movie One.jpg"
+    ]
+   ],
+   "logs": [
+    [
+     "Telegram send succeeded but the destination Library preview is still pending for Movie One.mp4",
+     "WARN",
+     "telegram.send.library_registration_pending"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption": "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+     "filename": "Movie One.mp4",
+     "library_media_id": 77,
+     "library_ready": false,
+     "notes": [
+      "Library preview is still preparing",
+      "metadata refresh skipped: LOCAL_CATALOGUE_COMPLETE",
+      "thumbnail: playback-contact-sheet-36"
+     ],
+     "ok": true,
+     "sent_message_id": 2,
+     "thumb_message_id": 3,
+     "thumbnail_source": "playback-contact-sheet-36"
+    }
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      2,
+      "Movie One.mp4",
+      "  Proper Title  ",
+      123456,
+      125.5,
+      1920,
+      1080,
+      29.97,
+      null,
+      "h264",
+      "aac",
+      "landscape",
+      "1080p",
+      1,
+      3,
+      "COVER",
+      "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      "2023-05-06",
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      "stashdb",
+      "scene-1",
+      "2024-01-01",
+      "2024-01-02",
+      "scene",
+      "Site",
+      "https://site",
+      "https://p",
+      "{\"a\":1}",
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      2,
+      3,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      2,
+      3,
+      "image/jpeg",
+      0,
+      0,
+      "020B141D262F38414A535C656E778089929BA4ADB6BFC8D1DAE3ECF5FE071019222B343D464F58616A737C858E97A0A9B2BBC4CDD6DFE8F1FA030C151E273039424B545D666F78818A939CA5AEB7C0C9D2DBE4EDF6FF08111A232C353E475059626B747D868F98A1AAB3BCC5CED7E0E9F2FB040D161F28313A434C555E677079",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ],
+     [
+      3,
+      3,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "aac",
+     "bitrate": 4000000,
+     "caption": "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+     "codec": "h264",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 3,
+     "destination_video_message_id": 2,
+     "duration": 125.5,
+     "file_path": null,
+     "file_size": 123456,
+     "filename": "Movie One.mp4",
+     "fps": 29.97,
+     "height": 1080,
+     "identity_key": "abc123",
+     "source_channel": "-1001000000008",
+     "source_media_id": 1,
+     "source_message_id": 10,
+     "width": 1920
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "send_file": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "identified": [],
+   "label": "the ledger refusing",
+   "ledger": "raise",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ],
+    [
+     2,
+     true,
+     800000,
+     "clip.mp4"
+    ],
+    [
+     3,
+     true,
+     null,
+     "Movie One.jpg"
+    ]
+   ],
+   "logs": [
+    [
+     "Telegram send succeeded but Library registration is pending for Movie One.mp4: ValueError: no destination channel",
+     "WARN",
+     "telegram.send.library_registration_pending"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption": "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+     "filename": "Movie One.mp4",
+     "library_media_id": null,
+     "library_ready": false,
+     "notes": [
+      "Library registration is pending",
+      "metadata refresh skipped: LOCAL_CATALOGUE_COMPLETE",
+      "thumbnail: playback-contact-sheet-36"
+     ],
+     "ok": true,
+     "sent_message_id": 2,
+     "thumb_message_id": 3,
+     "thumbnail_source": "playback-contact-sheet-36"
+    }
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      2,
+      "Movie One.mp4",
+      "  Proper Title  ",
+      123456,
+      125.5,
+      1920,
+      1080,
+      29.97,
+      null,
+      "h264",
+      "aac",
+      "landscape",
+      "1080p",
+      1,
+      3,
+      "COVER",
+      "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      "2023-05-06",
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      "stashdb",
+      "scene-1",
+      "2024-01-01",
+      "2024-01-02",
+      "scene",
+      "Site",
+      "https://site",
+      "https://p",
+      "{\"a\":1}",
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      2,
+      3,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      2,
+      3,
+      "image/jpeg",
+      0,
+      0,
+      "020B141D262F38414A535C656E778089929BA4ADB6BFC8D1DAE3ECF5FE071019222B343D464F58616A737C858E97A0A9B2BBC4CDD6DFE8F1FA030C151E273039424B545D666F78818A939CA5AEB7C0C9D2DBE4EDF6FF08111A232C353E475059626B747D868F98A1AAB3BCC5CED7E0E9F2FB040D161F28313A434C555E677079",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ],
+     [
+      3,
+      3,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "aac",
+     "bitrate": 4000000,
+     "caption": "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+     "codec": "h264",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 3,
+     "destination_video_message_id": 2,
+     "duration": 125.5,
+     "file_path": null,
+     "file_size": 123456,
+     "filename": "Movie One.mp4",
+     "fps": 29.97,
+     "height": 1080,
+     "identity_key": "abc123",
+     "source_channel": "-1001000000008",
+     "source_media_id": 1,
+     "source_message_id": 10,
+     "width": 1920
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "send_file": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "cleanup": "raise",
+   "identified": [],
+   "label": "the clean-up failing",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ],
+    [
+     2,
+     true,
+     800000,
+     "clip.mp4"
+    ],
+    [
+     3,
+     true,
+     null,
+     "Movie One.jpg"
+    ]
+   ],
+   "logs": [
+    [
+     "Verified send but delivery contact-sheet cleanup failed for -1001000000008/10: OSError: the sheet is in use",
+     "WARN",
+     null
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption": "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+     "filename": "Movie One.mp4",
+     "library_media_id": 77,
+     "library_ready": true,
+     "notes": [
+      "metadata refresh skipped: LOCAL_CATALOGUE_COMPLETE",
+      "thumbnail: playback-contact-sheet-36"
+     ],
+     "ok": true,
+     "sent_message_id": 2,
+     "thumb_message_id": 3,
+     "thumbnail_source": "playback-contact-sheet-36"
+    }
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      2,
+      "Movie One.mp4",
+      "  Proper Title  ",
+      123456,
+      125.5,
+      1920,
+      1080,
+      29.97,
+      null,
+      "h264",
+      "aac",
+      "landscape",
+      "1080p",
+      1,
+      3,
+      "COVER",
+      "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      "2023-05-06",
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      "stashdb",
+      "scene-1",
+      "2024-01-01",
+      "2024-01-02",
+      "scene",
+      "Site",
+      "https://site",
+      "https://p",
+      "{\"a\":1}",
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      2,
+      3,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      2,
+      3,
+      "image/jpeg",
+      0,
+      0,
+      "020B141D262F38414A535C656E778089929BA4ADB6BFC8D1DAE3ECF5FE071019222B343D464F58616A737C858E97A0A9B2BBC4CDD6DFE8F1FA030C151E273039424B545D666F78818A939CA5AEB7C0C9D2DBE4EDF6FF08111A232C353E475059626B747D868F98A1AAB3BCC5CED7E0E9F2FB040D161F28313A434C555E677079",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ],
+     [
+      3,
+      3,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "aac",
+     "bitrate": 4000000,
+     "caption": "Proper Title xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
+     "codec": "h264",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 3,
+     "destination_video_message_id": 2,
+     "duration": 125.5,
+     "file_path": null,
+     "file_size": 123456,
+     "filename": "Movie One.mp4",
+     "fps": 29.97,
+     "height": 1080,
+     "identity_key": "abc123",
+     "source_channel": "-1001000000008",
+     "source_media_id": 1,
+     "source_message_id": 10,
+     "width": 1920
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "send_file": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "identified": [],
+   "label": "a long caption",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ],
+    [
+     2,
+     true,
+     800000,
+     "clip.mp4"
+    ],
+    [
+     3,
+     true,
+     null,
+     "Movie One.jpg"
+    ]
+   ],
+   "logs": [],
+   "result": {
+    "ok": {
+     "caption": "Proper Title xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
+     "filename": "Movie One.mp4",
+     "library_media_id": 77,
+     "library_ready": true,
+     "notes": [
+      "metadata refresh skipped: LOCAL_CATALOGUE_COMPLETE",
+      "thumbnail: playback-contact-sheet-36"
+     ],
+     "ok": true,
+     "sent_message_id": 2,
+     "thumb_message_id": 3,
+     "thumbnail_source": "playback-contact-sheet-36"
+    }
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      2,
+      "Movie One.mp4",
+      "  Proper Title  ",
+      123456,
+      125.5,
+      1920,
+      1080,
+      29.97,
+      null,
+      "h264",
+      "aac",
+      "landscape",
+      "1080p",
+      1,
+      3,
+      "COVER",
+      "Proper Title xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…",
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      "2023-05-06",
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      "stashdb",
+      "scene-1",
+      "2024-01-01",
+      "2024-01-02",
+      "scene",
+      "Site",
+      "https://site",
+      "https://p",
+      "{\"a\":1}",
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      2,
+      3,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      2,
+      3,
+      "image/jpeg",
+      0,
+      0,
+      "020B141D262F38414A535C656E778089929BA4ADB6BFC8D1DAE3ECF5FE071019222B343D464F58616A737C858E97A0A9B2BBC4CDD6DFE8F1FA030C151E273039424B545D666F78818A939CA5AEB7C0C9D2DBE4EDF6FF08111A232C353E475059626B747D868F98A1AAB3BCC5CED7E0E9F2FB040D161F28313A434C555E677079",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ],
+     [
+      3,
+      3,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "{title} xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "aac",
+     "bitrate": 4000000,
+     "caption": "Proper Title xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "codec": "h264",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 3,
+     "destination_video_message_id": 2,
+     "duration": 125.5,
+     "file_path": null,
+     "file_size": 123456,
+     "filename": "Movie One.mp4",
+     "fps": 29.97,
+     "height": 1080,
+     "identity_key": "abc123",
+     "source_channel": "-1001000000008",
+     "source_media_id": 1,
+     "source_message_id": 10,
+     "width": 1920
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "send_file": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "identified": [],
+   "label": "a long caption on Premium",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ],
+    [
+     2,
+     true,
+     800000,
+     "clip.mp4"
+    ],
+    [
+     3,
+     true,
+     null,
+     "Movie One.jpg"
+    ]
+   ],
+   "logs": [],
+   "premium": true,
+   "result": {
+    "ok": {
+     "caption": "Proper Title xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "filename": "Movie One.mp4",
+     "library_media_id": 77,
+     "library_ready": true,
+     "notes": [
+      "metadata refresh skipped: LOCAL_CATALOGUE_COMPLETE",
+      "thumbnail: playback-contact-sheet-36"
+     ],
+     "ok": true,
+     "sent_message_id": 2,
+     "thumb_message_id": 3,
+     "thumbnail_source": "playback-contact-sheet-36"
+    }
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      2,
+      "Movie One.mp4",
+      "  Proper Title  ",
+      123456,
+      125.5,
+      1920,
+      1080,
+      29.97,
+      null,
+      "h264",
+      "aac",
+      "landscape",
+      "1080p",
+      1,
+      3,
+      "COVER",
+      "Proper Title xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      "2023-05-06",
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      "stashdb",
+      "scene-1",
+      "2024-01-01",
+      "2024-01-02",
+      "scene",
+      "Site",
+      "https://site",
+      "https://p",
+      "{\"a\":1}",
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      2,
+      3,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      2,
+      3,
+      "image/jpeg",
+      0,
+      0,
+      "020B141D262F38414A535C656E778089929BA4ADB6BFC8D1DAE3ECF5FE071019222B343D464F58616A737C858E97A0A9B2BBC4CDD6DFE8F1FA030C151E273039424B545D666F78818A939CA5AEB7C0C9D2DBE4EDF6FF08111A232C353E475059626B747D868F98A1AAB3BCC5CED7E0E9F2FB040D161F28313A434C555E677079",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ],
+     [
+      3,
+      3,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "{title} xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "aac",
+     "bitrate": 4000000,
+     "caption": "{mapping_locks} Proper Title",
+     "codec": "h264",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 3,
+     "destination_video_message_id": 2,
+     "duration": 125.5,
+     "file_path": null,
+     "file_size": 123456,
+     "filename": "Movie One.mp4",
+     "fps": 29.97,
+     "height": 1080,
+     "identity_key": "abc123",
+     "source_channel": "-1001000000008",
+     "source_media_id": 1,
+     "source_message_id": 10,
+     "width": 1920
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "send_file": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "identified": [
+    [
+     -1001000000008,
+     10,
+     "Movie One.mp4",
+     "abc123"
+    ]
+   ],
+   "identify": {
+    "action": "applied",
+    "method": "x"
+   },
+   "label": "a template naming the locks",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ],
+    [
+     2,
+     true,
+     800000,
+     "clip.mp4"
+    ],
+    [
+     3,
+     true,
+     null,
+     "Movie One.jpg"
+    ]
+   ],
+   "logs": [],
+   "result": {
+    "ok": {
+     "caption": "{mapping_locks} Proper Title",
+     "filename": "Movie One.mp4",
+     "library_media_id": 77,
+     "library_ready": true,
+     "notes": [
+      "metadata applied: x",
+      "thumbnail: playback-contact-sheet-36"
+     ],
+     "ok": true,
+     "sent_message_id": 2,
+     "thumb_message_id": 3,
+     "thumbnail_source": "playback-contact-sheet-36"
+    }
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      2,
+      "Movie One.mp4",
+      "  Proper Title  ",
+      123456,
+      125.5,
+      1920,
+      1080,
+      29.97,
+      null,
+      "h264",
+      "aac",
+      "landscape",
+      "1080p",
+      1,
+      3,
+      "COVER",
+      "{mapping_locks} Proper Title",
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      "2023-05-06",
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      "stashdb",
+      "scene-1",
+      "2024-01-01",
+      "2024-01-02",
+      "scene",
+      "Site",
+      "https://site",
+      "https://p",
+      "{\"a\":1}",
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      2,
+      3,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      2,
+      3,
+      "image/jpeg",
+      0,
+      0,
+      "020B141D262F38414A535C656E778089929BA4ADB6BFC8D1DAE3ECF5FE071019222B343D464F58616A737C858E97A0A9B2BBC4CDD6DFE8F1FA030C151E273039424B545D666F78818A939CA5AEB7C0C9D2DBE4EDF6FF08111A232C353E475059626B747D868F98A1AAB3BCC5CED7E0E9F2FB040D161F28313A434C555E677079",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ],
+     [
+      3,
+      3,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "{mapping_locks} {title}"
+  },
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "",
+     "bitrate": 0,
+     "caption": "",
+     "codec": "",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 3,
+     "destination_video_message_id": 2,
+     "duration": 30.0,
+     "file_path": null,
+     "file_size": 0,
+     "filename": "dir/Other Clip.v2.mkv",
+     "fps": 0.0,
+     "height": 0,
+     "identity_key": "",
+     "source_channel": "-1001000000008",
+     "source_media_id": null,
+     "source_message_id": 13,
+     "width": 0
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "send_file": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "identified": [
+    [
+     -1001000000008,
+     13,
+     "dir/Other Clip.v2.mkv",
+     null
+    ]
+   ],
+   "label": "only the performers missing",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ],
+    [
+     2,
+     true,
+     800000,
+     "dir/Other Clip.v2.mkv"
+    ],
+    [
+     3,
+     true,
+     null,
+     "Other Clip.v2.jpg"
+    ]
+   ],
+   "logs": [],
+   "message": 13,
+   "result": {
+    "ok": {
+     "caption": "",
+     "filename": "dir/Other Clip.v2.mkv",
+     "library_media_id": 77,
+     "library_ready": true,
+     "notes": [
+      "metadata refresh required: PROVIDER_REQUIRED",
+      "thumbnail: playback-contact-sheet-36"
+     ],
+     "ok": true,
+     "sent_message_id": 2,
+     "thumb_message_id": 3,
+     "thumbnail_source": "playback-contact-sheet-36"
+    }
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      2,
+      "dir/Other Clip.v2.mkv",
+      "Other Clip.v2",
+      4096,
+      30.0,
+      0,
+      0,
+      0.0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      3,
+      "COVER",
+      null,
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      null,
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      13,
+      "-1001000000009",
+      2,
+      3,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      2,
+      3,
+      "image/jpeg",
+      0,
+      0,
+      "020B141D262F38414A535C656E778089929BA4ADB6BFC8D1DAE3ECF5FE071019222B343D464F58616A737C858E97A0A9B2BBC4CDD6DFE8F1FA030C151E273039424B545D666F78818A939CA5AEB7C0C9D2DBE4EDF6FF08111A232C353E475059626B747D868F98A1AAB3BCC5CED7E0E9F2FB040D161F28313A434C555E677079",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "{performers}"
+  },
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "",
+     "bitrate": 0,
+     "caption": "🎬 <b>video_14</b>\n📅 2026-01-01",
+     "codec": "",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 3,
+     "destination_video_message_id": 2,
+     "duration": 30.0,
+     "file_path": null,
+     "file_size": 0,
+     "filename": "video_14.mp4",
+     "fps": 0.0,
+     "height": 0,
+     "identity_key": "",
+     "source_channel": "-1001000000008",
+     "source_media_id": null,
+     "source_message_id": 14,
+     "width": 0
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "send_file": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "identified": [
+    [
+     -1001000000008,
+     14,
+     "video_14.mp4",
+     null
+    ]
+   ],
+   "label": "a video with no name",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ],
+    [
+     2,
+     true,
+     800000,
+     ""
+    ],
+    [
+     3,
+     true,
+     null,
+     "video_14.jpg"
+    ]
+   ],
+   "logs": [],
+   "message": 14,
+   "result": {
+    "ok": {
+     "caption": "🎬 <b>video_14</b>\n📅 2026-01-01",
+     "filename": "video_14.mp4",
+     "library_media_id": 77,
+     "library_ready": true,
+     "notes": [
+      "metadata refresh required: PROVIDER_REQUIRED",
+      "thumbnail: playback-contact-sheet-36"
+     ],
+     "ok": true,
+     "sent_message_id": 2,
+     "thumb_message_id": 3,
+     "thumbnail_source": "playback-contact-sheet-36"
+    }
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      2,
+      "video_14.mp4",
+      "video_14",
+      4096,
+      30.0,
+      0,
+      0,
+      0.0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      3,
+      "COVER",
+      "🎬 <b>video_14</b>\n📅 2026-01-01",
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      null,
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      14,
+      "-1001000000009",
+      2,
+      3,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      2,
+      3,
+      "image/jpeg",
+      0,
+      0,
+      "020B141D262F38414A535C656E778089929BA4ADB6BFC8D1DAE3ECF5FE071019222B343D464F58616A737C858E97A0A9B2BBC4CDD6DFE8F1FA030C151E273039424B545D666F78818A939CA5AEB7C0C9D2DBE4EDF6FF08111A232C353E475059626B747D868F98A1AAB3BCC5CED7E0E9F2FB040D161F28313A434C555E677079",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "",
+     "bitrate": 0,
+     "caption": "🎬 <b>Odd name.</b>\n📅 2026-01-01",
+     "codec": "",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 3,
+     "destination_video_message_id": 2,
+     "duration": 30.0,
+     "file_path": null,
+     "file_size": 0,
+     "filename": "Odd name.",
+     "fps": 0.0,
+     "height": 0,
+     "identity_key": "",
+     "source_channel": "-1001000000008",
+     "source_media_id": null,
+     "source_message_id": 15,
+     "width": 0
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "send_file": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "identified": [
+    [
+     -1001000000008,
+     15,
+     "Odd name.",
+     null
+    ]
+   ],
+   "label": "a name ending in a dot",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ],
+    [
+     2,
+     true,
+     800000,
+     "Odd name."
+    ],
+    [
+     3,
+     true,
+     null,
+     "Odd name..jpg"
+    ]
+   ],
+   "logs": [],
+   "message": 15,
+   "result": {
+    "ok": {
+     "caption": "🎬 <b>Odd name.</b>\n📅 2026-01-01",
+     "filename": "Odd name.",
+     "library_media_id": 77,
+     "library_ready": true,
+     "notes": [
+      "metadata refresh required: PROVIDER_REQUIRED",
+      "thumbnail: playback-contact-sheet-36"
+     ],
+     "ok": true,
+     "sent_message_id": 2,
+     "thumb_message_id": 3,
+     "thumbnail_source": "playback-contact-sheet-36"
+    }
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      2,
+      "Odd name.",
+      "Odd name.",
+      4096,
+      30.0,
+      0,
+      0,
+      0.0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      3,
+      "COVER",
+      "🎬 <b>Odd name.</b>\n📅 2026-01-01",
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      null,
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      15,
+      "-1001000000009",
+      2,
+      3,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      2,
+      3,
+      "image/jpeg",
+      0,
+      0,
+      "020B141D262F38414A535C656E778089929BA4ADB6BFC8D1DAE3ECF5FE071019222B343D464F58616A737C858E97A0A9B2BBC4CDD6DFE8F1FA030C151E273039424B545D666F78818A939CA5AEB7C0C9D2DBE4EDF6FF08111A232C353E475059626B747D868F98A1AAB3BCC5CED7E0E9F2FB040D161F28313A434C555E677079",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "aac",
+     "bitrate": 4000000,
+     "caption": "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+     "codec": "h264",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 3,
+     "destination_video_message_id": 2,
+     "duration": 125.5,
+     "file_path": null,
+     "file_size": 123456,
+     "filename": "Movie One.mp4",
+     "fps": 29.97,
+     "height": 1080,
+     "identity_key": "abc123",
+     "source_channel": "-1001000000008",
+     "source_media_id": 1,
+     "source_message_id": 10,
+     "width": 1920
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "send_file": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "identified": [],
+   "label": "the target as a bare id",
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ],
+    [
+     2,
+     true,
+     800000,
+     "clip.mp4"
+    ],
+    [
+     3,
+     true,
+     null,
+     "Movie One.jpg"
+    ]
+   ],
+   "logs": [],
+   "result": {
+    "ok": {
+     "caption": "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+     "filename": "Movie One.mp4",
+     "library_media_id": 77,
+     "library_ready": true,
+     "notes": [
+      "metadata refresh skipped: LOCAL_CATALOGUE_COMPLETE",
+      "thumbnail: playback-contact-sheet-36"
+     ],
+     "ok": true,
+     "sent_message_id": 2,
+     "thumb_message_id": 3,
+     "thumbnail_source": "playback-contact-sheet-36"
+    }
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      2,
+      "Movie One.mp4",
+      "  Proper Title  ",
+      123456,
+      125.5,
+      1920,
+      1080,
+      29.97,
+      null,
+      "h264",
+      "aac",
+      "landscape",
+      "1080p",
+      1,
+      3,
+      "COVER",
+      "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      "2023-05-06",
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      "stashdb",
+      "scene-1",
+      "2024-01-01",
+      "2024-01-02",
+      "scene",
+      "Site",
+      "https://site",
+      "https://p",
+      "{\"a\":1}",
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      2,
+      3,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      2,
+      3,
+      "image/jpeg",
+      0,
+      0,
+      "020B141D262F38414A535C656E778089929BA4ADB6BFC8D1DAE3ECF5FE071019222B343D464F58616A737C858E97A0A9B2BBC4CDD6DFE8F1FA030C151E273039424B545D666F78818A939CA5AEB7C0C9D2DBE4EDF6FF08111A232C353E475059626B747D868F98A1AAB3BCC5CED7E0E9F2FB040D161F28313A434C555E677079",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ],
+     [
+      3,
+      3,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "target": 1000000009,
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  },
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "aac",
+     "bitrate": 4000000,
+     "caption": "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+     "codec": "h264",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 3,
+     "destination_video_message_id": 2,
+     "duration": 125.5,
+     "file_path": null,
+     "file_size": 123456,
+     "filename": "Movie One.mp4",
+     "fps": 29.97,
+     "height": 1080,
+     "identity_key": "abc123",
+     "source_channel": "-1001000000008",
+     "source_media_id": 1,
+     "source_message_id": 10,
+     "width": 1920
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "send_file": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "identified": [],
+   "label": "the ledger without an id",
+   "ledger_id": 0,
+   "left": [
+    [
+     1,
+     false,
+     null,
+     null
+    ],
+    [
+     2,
+     true,
+     800000,
+     "clip.mp4"
+    ],
+    [
+     3,
+     true,
+     null,
+     "Movie One.jpg"
+    ]
+   ],
+   "logs": [],
+   "result": {
+    "ok": {
+     "caption": "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+     "filename": "Movie One.mp4",
+     "library_media_id": null,
+     "library_ready": true,
+     "notes": [
+      "metadata refresh skipped: LOCAL_CATALOGUE_COMPLETE",
+      "thumbnail: playback-contact-sheet-36"
+     ],
+     "ok": true,
+     "sent_message_id": 2,
+     "thumb_message_id": 3,
+     "thumbnail_source": "playback-contact-sheet-36"
+    }
+   },
+   "sleeps": [],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      2,
+      "Movie One.mp4",
+      "  Proper Title  ",
+      123456,
+      125.5,
+      1920,
+      1080,
+      29.97,
+      null,
+      "h264",
+      "aac",
+      "landscape",
+      "1080p",
+      1,
+      3,
+      "COVER",
+      "🎬 <b>Proper Title</b>\n🏢 Big Studio\n👤 Ann, Bo, Cy\n📅 2023-05-06",
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      "2023-05-06",
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      "stashdb",
+      "scene-1",
+      "2024-01-01",
+      "2024-01-02",
+      "scene",
+      "Site",
+      "https://site",
+      "https://p",
+      "{\"a\":1}",
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      2,
+      3,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      2,
+      3,
+      "image/jpeg",
+      0,
+      0,
+      "020B141D262F38414A535C656E778089929BA4ADB6BFC8D1DAE3ECF5FE071019222B343D464F58616A737C858E97A0A9B2BBC4CDD6DFE8F1FA030C151E273039424B545D666F78818A939CA5AEB7C0C9D2DBE4EDF6FF08111A232C353E475059626B747D868F98A1AAB3BCC5CED7E0E9F2FB040D161F28313A434C555E677079",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ],
+     [
+      3,
+      3,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ]
+    ]
+   },
+   "template": "🎬 <b>{title}</b>\n🏢 {studio}\n👤 {performers}\n📅 {date}"
+  }
+ ],
+ "library_view": "CREATE TABLE archive_x_library_media (source_channel TEXT, source_message_id INTEGER)",
+ "now": "2026-01-02T03:04:05+00:00",
+ "rows": [
+  "INSERT INTO media(id,source_channel,source_message_id,filename,title,size,duration,width,height,fps,codec,audio_codec,orientation,resolution_category,streamable,release_date,metadata_source,provider_scene_id,provider_updated_at,metadata_synced_at,scene_type,site_name,site_url,provider_url,provider_payload,status,oshash,bitrate,created_at,updated_at) VALUES(1,'-1001000000008',10,'Movie One.mp4','  Proper Title  ',123456,125.5,1920,1080,29.97,'h264','aac','landscape','1080p',1,'2023-05-06','stashdb','scene-1','2024-01-01','2024-01-02','scene','Site','https://site','https://p','{\"a\":1}','INDEXED',' abc123 ',4000000,'t','t'),(2,'-1001000000008',12,'',NULL,NULL,NULL,NULL,'720',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'INDEXED',NULL,NULL,'t','t')",
+  "INSERT INTO performers(id,name) VALUES(1,'Ann'),(2,'Bo'),(3,'Cy')",
+  "INSERT INTO studios(id,name) VALUES(1,'Big Studio')",
+  "INSERT INTO tags(id,name) VALUES(1,'tag1'),(2,'tag2')",
+  "INSERT INTO video_performers(video_id,performer_id) VALUES(1,1),(1,2)",
+  "INSERT INTO local_video_performers(video_id,performer_id,created_at) VALUES(1,3,'t'),(1,1,'t')",
+  "INSERT INTO video_studios(video_id,studio_id) VALUES(1,1)",
+  "INSERT INTO video_tags(video_id,tag_id) VALUES(1,1),(1,2)",
+  "INSERT INTO channels(telegram_id,title,updated_at) VALUES('-1001000000009','Target','old'),('-1001000000008','Source','old')"
+ ],
+ "schema": [
+  "CREATE TABLE channels (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                telegram_id TEXT UNIQUE,\n                title TEXT NOT NULL,\n                username TEXT,\n                image TEXT,\n                image_source TEXT,\n                title_locked INTEGER DEFAULT 0,\n                image_locked INTEGER DEFAULT 0,\n                role TEXT DEFAULT 'available',  -- available/intake/library/trash/archive\n                updated_at TEXT NOT NULL\n            , in_library INTEGER NOT NULL DEFAULT 1, content_rating TEXT NOT NULL DEFAULT 'nsfw', holds TEXT NOT NULL DEFAULT 'both')",
+  "CREATE TABLE local_video_performers (\n                video_id INTEGER NOT NULL,\n                performer_id INTEGER NOT NULL,\n                created_at TEXT NOT NULL,\n                PRIMARY KEY (video_id, performer_id)\n            )",
+  "CREATE TABLE media (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                source_channel TEXT,\n                source_message_id INTEGER,\n                filename TEXT,\n                title TEXT,\n                size INTEGER,\n                duration REAL,\n                width INTEGER,\n                height INTEGER,\n                fps REAL,\n                bitrate INTEGER,\n                codec TEXT,\n                audio_codec TEXT,\n                orientation TEXT,\n                resolution_category TEXT,\n                streamable INTEGER,\n                thumbnail_message_id INTEGER,\n                thumbnail_status TEXT,\n                caption TEXT,\n                identity_key TEXT,\n                oshash TEXT,\n                upload_date TEXT,\n                release_date TEXT,\n                favorite INTEGER DEFAULT 0,\n                status TEXT,\n                created_at TEXT,\n                updated_at TEXT, metadata_source TEXT, provider_scene_id TEXT, provider_updated_at TEXT, metadata_synced_at TEXT, scene_type TEXT, site_name TEXT, site_url TEXT, provider_url TEXT, provider_payload TEXT, identification_state TEXT, video_phash TEXT, uploaded_oshash TEXT, uploaded_probe_json TEXT,\n                UNIQUE(source_channel, source_message_id)\n            )",
+  "CREATE TABLE metadata_mapping_locks (\n            video_id INTEGER NOT NULL, field TEXT NOT NULL, locked INTEGER NOT NULL DEFAULT 1,\n            reason TEXT, updated_at TEXT NOT NULL, PRIMARY KEY(video_id, field)\n        )",
+  "CREATE TABLE performers (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                name TEXT UNIQUE NOT NULL,\n                image TEXT,\n                profile TEXT,\n                provider_ids TEXT\n            , bio TEXT, gender TEXT, normalized_name TEXT, canonical_key TEXT, aliases TEXT, image_source TEXT, image_locked INTEGER DEFAULT 0, image_crop_version INTEGER NOT NULL DEFAULT 0, name_locked INTEGER DEFAULT 0, profile_locked INTEGER DEFAULT 0, content_rating TEXT NOT NULL DEFAULT 'nsfw', tmdb_id TEXT)",
+  "CREATE TABLE sent_log (source_channel TEXT NOT NULL, message_id INTEGER NOT NULL, target_channel TEXT NOT NULL, sent_message_id INTEGER, thumb_message_id INTEGER, sent_at TEXT NOT NULL)",
+  "CREATE TABLE settings (\n                key TEXT PRIMARY KEY,\n                value TEXT NOT NULL\n            )",
+  "CREATE TABLE studios (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                name TEXT UNIQUE NOT NULL,\n                provider_ids TEXT\n            , normalized_name TEXT, canonical_key TEXT, aliases TEXT, image TEXT, image_source TEXT, image_locked INTEGER DEFAULT 0, name_locked INTEGER DEFAULT 0, content_rating TEXT NOT NULL DEFAULT 'nsfw', tmdb_id TEXT)",
+  "CREATE TABLE tags (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                name TEXT UNIQUE NOT NULL\n            , normalized_name TEXT, content_rating TEXT NOT NULL DEFAULT 'nsfw')",
+  "CREATE TABLE thumbnail_cache (\n                source_channel TEXT NOT NULL,\n                video_message_id INTEGER NOT NULL,\n                thumbnail_message_id INTEGER,\n                mime TEXT NOT NULL,\n                width INTEGER DEFAULT 0,\n                height INTEGER DEFAULT 0,\n                data BLOB NOT NULL,\n                source TEXT DEFAULT 'telegram',\n                updated_at TEXT NOT NULL, visual_hash TEXT,\n                PRIMARY KEY (source_channel, video_message_id)\n            )",
+  "CREATE TABLE video_performers (\n                video_id INTEGER NOT NULL,\n                performer_id INTEGER NOT NULL,\n                confidence REAL DEFAULT 1.0,\n                PRIMARY KEY (video_id, performer_id)\n            )",
+  "CREATE TABLE video_studios (\n                video_id INTEGER NOT NULL,\n                studio_id INTEGER NOT NULL,\n                confidence REAL DEFAULT 1.0,\n                PRIMARY KEY (video_id, studio_id)\n            )",
+  "CREATE TABLE video_tags (\n                video_id INTEGER NOT NULL,\n                tag_id INTEGER NOT NULL,\n                confidence REAL DEFAULT 1.0,\n                PRIMARY KEY (video_id, tag_id)\n            )",
+  "CREATE INDEX idx_local_video_performers_performer ON local_video_performers(performer_id)",
+  "CREATE INDEX idx_local_video_performers_performer_video ON local_video_performers(performer_id, video_id)",
+  "CREATE INDEX idx_media_channel_msg ON media(source_channel, source_message_id)",
+  "CREATE INDEX idx_media_duration_id ON media(duration DESC, id DESC)",
+  "CREATE INDEX idx_media_effective_date_id ON media(COALESCE(NULLIF(upload_date,''),created_at) DESC, id DESC)",
+  "CREATE INDEX idx_media_favorite_upload_date_id ON media(favorite, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_filename_nocase ON media(filename COLLATE NOCASE, id)",
+  "CREATE INDEX idx_media_height_upload_date_id ON media(height, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_identification_state ON media(identification_state)",
+  "CREATE INDEX idx_media_identity ON media(identity_key)",
+  "CREATE INDEX idx_media_metadata_source ON media(metadata_source)",
+  "CREATE INDEX idx_media_resolution ON media(resolution_category)",
+  "CREATE INDEX idx_media_resolution_upload_date_id ON media(resolution_category, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_size_id ON media(size DESC, id DESC)",
+  "CREATE INDEX idx_media_source_channel_date ON media(source_channel, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_source_effective_date_id ON media(source_channel, COALESCE(NULLIF(upload_date,''),created_at) DESC, id DESC)",
+  "CREATE INDEX idx_media_thumbnail_status_id ON media(thumbnail_status, id)",
+  "CREATE INDEX idx_media_thumbnail_updated ON media(thumbnail_status, updated_at)",
+  "CREATE INDEX idx_media_upload ON media(upload_date)",
+  "CREATE INDEX idx_media_upload_date_id ON media(upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_video_phash ON media(video_phash)",
+  "CREATE INDEX idx_performers_image_state ON performers(image_locked, image, id)",
+  "CREATE INDEX idx_sent_log_src ON sent_log(source_channel, message_id)",
+  "CREATE INDEX idx_studios_image_state ON studios(image_locked, image, id)",
+  "CREATE INDEX idx_studios_name_id ON studios(name, id)",
+  "CREATE INDEX idx_tags_name_id ON tags(name, id)",
+  "CREATE INDEX idx_thumbnail_cache_updated ON thumbnail_cache(updated_at)",
+  "CREATE INDEX idx_video_performers_performer_video ON video_performers(performer_id, video_id)",
+  "CREATE INDEX idx_video_performers_video_performer ON video_performers(video_id, performer_id)",
+  "CREATE INDEX idx_video_studios_studio_video ON video_studios(studio_id, video_id)",
+  "CREATE INDEX idx_video_studios_video_studio ON video_studios(video_id, studio_id)",
+  "CREATE INDEX idx_video_tags_tag_video ON video_tags(tag_id, video_id)",
+  "CREATE INDEX idx_video_tags_video_tag ON video_tags(video_id, tag_id)",
+  "CREATE UNIQUE INDEX uq_performers_canonical_key ON performers(canonical_key) WHERE canonical_key<>''",
+  "CREATE UNIQUE INDEX uq_studios_canonical_key ON studios(canonical_key) WHERE canonical_key<>''"
+ ],
+ "sheet_size": 3000,
+ "still_size": 128,
+ "world": {
+  "channels": [
+   {
+    "id": -1001000000008,
+    "messages": [
+     {
+      "document": {
+       "id": 5001,
+       "mime": "video/mp4",
+       "name": "clip.mp4",
+       "size": 4096,
+       "video": {
+        "duration": 30,
+        "h": 720,
+        "w": 1280
+       }
+      },
+      "id": 10,
+      "text": ""
+     },
+     {
+      "id": 11,
+      "text": "words"
+     },
+     {
+      "document": {
+       "id": 5010,
+       "mime": "video/x-matroska",
+       "name": "dir/Other Clip.v2.mkv",
+       "size": 4096,
+       "video": {
+        "duration": 30,
+        "h": 720,
+        "w": 1280
+       }
+      },
+      "id": 13,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 5011,
+       "mime": "video/mp4",
+       "name": "",
+       "size": 4096,
+       "video": {
+        "duration": 30,
+        "h": 720,
+        "w": 1280
+       }
+      },
+      "id": 14,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 5012,
+       "mime": "video/mp4",
+       "name": "Odd name.",
+       "size": 4096,
+       "video": {
+        "duration": 30,
+        "h": 720,
+        "w": 1280
+       }
+      },
+      "id": 15,
+      "text": ""
+     }
+    ],
+    "title": "Source"
+   },
+   {
+    "id": -1001000000009,
+    "messages": [
+     {
+      "id": 1,
+      "text": "older"
+     }
+    ],
+    "title": "Target"
+   }
+  ]
+ }
+}
