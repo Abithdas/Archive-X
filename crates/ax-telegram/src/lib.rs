@@ -42,6 +42,7 @@ pub mod snapshot_frames;
 pub mod split;
 pub mod split_send;
 pub mod thumbnail_capture;
+pub mod thumbnail_entry;
 pub mod transfer;
 pub mod transfer_manager;
 pub mod transport;

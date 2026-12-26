@@ -1,0 +1,1843 @@
+{
+ "entries": [
+  {
+   "events": [
+    [
+     "source",
+     7
+    ],
+    [
+     "smart",
+     "Movie.mp4",
+     "<tmp>/Movie.jpg"
+    ],
+    [
+     "close"
+    ]
+   ],
+   "file": "Movie.mp4",
+   "label": "mp4, direct run",
+   "ok": "<tmp>/Movie.jpg",
+   "safe_name": "Movie.mp4",
+   "smart": true
+  },
+  {
+   "events": [
+    [
+     "source",
+     7
+    ],
+    [
+     "smart",
+     "Movie.mp4",
+     "<tmp>/Movie.jpg"
+    ],
+    [
+     "print",
+     "Falling back to FFmpeg HTTP-range mode for this video..."
+    ],
+    [
+     "still",
+     "Movie.mp4",
+     "<tmp>/Movie.jpg"
+    ],
+    [
+     "close"
+    ]
+   ],
+   "file": "Movie.mp4",
+   "label": "mp4, direct run says no",
+   "ok": "<tmp>/Movie.jpg",
+   "safe_name": "Movie.mp4",
+   "smart": false
+  },
+  {
+   "events": [
+    [
+     "source",
+     7
+    ],
+    [
+     "smart",
+     "Movie.mp4",
+     "<tmp>/Movie.jpg"
+    ],
+    [
+     "print",
+     "Smart MP4 path unavailable: ValueError: bad index"
+    ],
+    [
+     "print",
+     "Falling back to FFmpeg HTTP-range mode for this video..."
+    ],
+    [
+     "still",
+     "Movie.mp4",
+     "<tmp>/Movie.jpg"
+    ],
+    [
+     "close"
+    ]
+   ],
+   "file": "Movie.mp4",
+   "label": "mp4, direct run fails",
+   "ok": "<tmp>/Movie.jpg",
+   "safe_name": "Movie.mp4",
+   "smart": "ValueError:bad index"
+  },
+  {
+   "error": "RuntimeError",
+   "events": [
+    [
+     "source",
+     7
+    ],
+    [
+     "smart",
+     "Movie.mp4",
+     "<tmp>/Movie.jpg"
+    ],
+    [
+     "close"
+    ]
+   ],
+   "file": "Movie.mp4",
+   "label": "mp4, direct run floods",
+   "safe_name": "Movie.mp4",
+   "smart": "flood",
+   "text": "Telegram rate-limited video byte-range reads; thumbnail generation stopped for this video without using a placeholder"
+  },
+  {
+   "error": "RuntimeError",
+   "events": [
+    [
+     "source",
+     7
+    ],
+    [
+     "smart",
+     "Movie.mp4",
+     "<tmp>/Movie.jpg"
+    ],
+    [
+     "print",
+     "Smart MP4 path unavailable: ValueError: x"
+    ],
+    [
+     "print",
+     "Falling back to FFmpeg HTTP-range mode for this video..."
+    ],
+    [
+     "still",
+     "Movie.mp4",
+     "<tmp>/Movie.jpg"
+    ],
+    [
+     "close"
+    ]
+   ],
+   "file": "Movie.mp4",
+   "label": "mp4, direct run fails, still fails",
+   "safe_name": "Movie.mp4",
+   "smart": "ValueError:x",
+   "still": [
+    "RuntimeError:no frame"
+   ],
+   "text": "no frame"
+  },
+  {
+   "events": [
+    [
+     "source",
+     7
+    ],
+    [
+     "smart",
+     "clip.MOV",
+     "<tmp>/clip.jpg"
+    ],
+    [
+     "close"
+    ]
+   ],
+   "file": "clip.MOV",
+   "label": "mov upper case",
+   "ok": "<tmp>/clip.jpg",
+   "safe_name": "clip.MOV",
+   "smart": true
+  },
+  {
+   "events": [
+    [
+     "source",
+     7
+    ],
+    [
+     "smart",
+     "clip.m4v",
+     "<tmp>/clip.jpg"
+    ],
+    [
+     "close"
+    ]
+   ],
+   "file": "clip.m4v",
+   "label": "m4v",
+   "ok": "<tmp>/clip.jpg",
+   "safe_name": "clip.m4v",
+   "smart": true
+  },
+  {
+   "events": [
+    [
+     "source",
+     7
+    ],
+    [
+     "print",
+     "  Using fast sequential thumbnail mode for legacy container..."
+    ],
+    [
+     "still",
+     "clip.mkv",
+     "<tmp>/clip.jpg"
+    ],
+    [
+     "close"
+    ]
+   ],
+   "file": "clip.mkv",
+   "label": "mkv, still",
+   "ok": "<tmp>/clip.jpg",
+   "safe_name": "clip.mkv"
+  },
+  {
+   "events": [
+    [
+     "source",
+     7
+    ],
+    [
+     "print",
+     "  Using fast sequential thumbnail mode for legacy container..."
+    ],
+    [
+     "still",
+     "clip.wmv",
+     "<tmp>/clip.jpg"
+    ],
+    [
+     "print",
+     "  Fast legacy thumbnail failed: RuntimeError: boom"
+    ],
+    [
+     "smart",
+     "clip.wmv",
+     "<tmp>/clip.jpg"
+    ],
+    [
+     "close"
+    ]
+   ],
+   "file": "clip.wmv",
+   "label": "wmv, still fails, direct run",
+   "ok": "<tmp>/clip.jpg",
+   "safe_name": "clip.wmv",
+   "smart": true,
+   "still": [
+    "RuntimeError:boom"
+   ]
+  },
+  {
+   "events": [
+    [
+     "source",
+     7
+    ],
+    [
+     "print",
+     "  Using fast sequential thumbnail mode for legacy container..."
+    ],
+    [
+     "still",
+     "clip.avi",
+     "<tmp>/clip.jpg"
+    ],
+    [
+     "print",
+     "  Fast legacy thumbnail failed: OSError: a"
+    ],
+    [
+     "smart",
+     "clip.avi",
+     "<tmp>/clip.jpg"
+    ],
+    [
+     "print",
+     "Smart MP4 path unavailable: MoovNotFoundError: no moov"
+    ],
+    [
+     "print",
+     "Falling back to FFmpeg HTTP-range mode for this video..."
+    ],
+    [
+     "still",
+     "clip.avi",
+     "<tmp>/clip.jpg"
+    ],
+    [
+     "close"
+    ]
+   ],
+   "file": "clip.avi",
+   "label": "avi, still fails, direct run fails",
+   "ok": "<tmp>/clip.jpg",
+   "safe_name": "clip.avi",
+   "smart": "MoovNotFoundError:no moov",
+   "still": [
+    "OSError:a"
+   ]
+  },
+  {
+   "error": "RuntimeError",
+   "events": [
+    [
+     "source",
+     7
+    ],
+    [
+     "print",
+     "  Using fast sequential thumbnail mode for legacy container..."
+    ],
+    [
+     "still",
+     "clip.avi",
+     "<tmp>/clip.jpg"
+    ],
+    [
+     "print",
+     "  Fast legacy thumbnail failed: OSError: a"
+    ],
+    [
+     "smart",
+     "clip.avi",
+     "<tmp>/clip.jpg"
+    ],
+    [
+     "print",
+     "Falling back to FFmpeg HTTP-range mode for this video..."
+    ],
+    [
+     "still",
+     "clip.avi",
+     "<tmp>/clip.jpg"
+    ],
+    [
+     "close"
+    ]
+   ],
+   "file": "clip.avi",
+   "label": "avi, everything fails",
+   "safe_name": "clip.avi",
+   "smart": false,
+   "still": [
+    "OSError:a",
+    "RuntimeError:b"
+   ],
+   "text": "b"
+  },
+  {
+   "events": [
+    [
+     "source",
+     42
+    ],
+    [
+     "smart",
+     "telegram_42.mp4",
+     "<tmp>/telegram_42.jpg"
+    ],
+    [
+     "close"
+    ]
+   ],
+   "file": null,
+   "id": 42,
+   "label": "no name",
+   "ok": "<tmp>/telegram_42.jpg",
+   "safe_name": "telegram_42.mp4",
+   "smart": true
+  },
+  {
+   "events": [
+    [
+     "source",
+     7
+    ],
+    [
+     "smart",
+     "notes.txt.mp4",
+     "<tmp>/notes.txt.jpg"
+    ],
+    [
+     "close"
+    ]
+   ],
+   "file": "notes.txt",
+   "label": "a name without a video extension",
+   "ok": "<tmp>/notes.txt.jpg",
+   "safe_name": "notes.txt.mp4",
+   "smart": true
+  },
+  {
+   "events": [
+    [
+     "source",
+     7
+    ],
+    [
+     "print",
+     "  Pillow unavailable; using FFmpeg single-frame fallback..."
+    ],
+    [
+     "still",
+     "Movie.mp4",
+     "<tmp>/Movie.jpg"
+    ],
+    [
+     "close"
+    ]
+   ],
+   "file": "Movie.mp4",
+   "label": "no pillow",
+   "ok": "<tmp>/Movie.jpg",
+   "pillow": false,
+   "safe_name": "Movie.mp4"
+  },
+  {
+   "error": "RuntimeError",
+   "events": [
+    [
+     "source",
+     7
+    ],
+    [
+     "print",
+     "  Pillow unavailable; using FFmpeg single-frame fallback..."
+    ],
+    [
+     "still",
+     "Movie.mp4",
+     "<tmp>/Movie.jpg"
+    ],
+    [
+     "close"
+    ]
+   ],
+   "file": "Movie.mp4",
+   "label": "no pillow, still fails",
+   "pillow": false,
+   "safe_name": "Movie.mp4",
+   "still": [
+    "RuntimeError:nope"
+   ],
+   "text": "nope"
+  },
+  {
+   "events": [
+    [
+     "source",
+     7
+    ],
+    [
+     "print",
+     "  Using fast sequential thumbnail mode for legacy container..."
+    ],
+    [
+     "still",
+     "clip.flv",
+     "<tmp>/clip.jpg"
+    ],
+    [
+     "print",
+     "  Fast legacy thumbnail failed: RuntimeError: first"
+    ],
+    [
+     "print",
+     "  Pillow unavailable; using FFmpeg single-frame fallback..."
+    ],
+    [
+     "still",
+     "clip.flv",
+     "<tmp>/clip.jpg"
+    ],
+    [
+     "close"
+    ]
+   ],
+   "file": "clip.flv",
+   "label": "no pillow, legacy",
+   "ok": "<tmp>/clip.jpg",
+   "pillow": false,
+   "safe_name": "clip.flv",
+   "still": [
+    "RuntimeError:first"
+   ]
+  },
+  {
+   "error": "RuntimeError",
+   "events": [],
+   "file": "Movie.mp4",
+   "label": "thumbnails unavailable",
+   "safe_name": "Movie.mp4",
+   "text": "FFmpeg is missing",
+   "unavailable": "FFmpeg is missing"
+  },
+  {
+   "error": "RuntimeError",
+   "events": [
+    [
+     "source",
+     7
+    ]
+   ],
+   "file": "Movie.mp4",
+   "label": "no size",
+   "safe_name": "Movie.mp4",
+   "size": 0,
+   "text": "Telegram did not report a usable video size"
+  },
+  {
+   "events": [
+    [
+     "source",
+     7
+    ],
+    [
+     "smart",
+     "Movie.mp4",
+     "<tmp>/Movie.jpg"
+    ],
+    [
+     "close"
+    ]
+   ],
+   "file": "Movie.mp4",
+   "label": "an empty unavailable reason",
+   "ok": "<tmp>/Movie.jpg",
+   "safe_name": "Movie.mp4",
+   "smart": true,
+   "unavailable": ""
+  },
+  {
+   "error": "RuntimeError",
+   "events": [
+    [
+     "source",
+     7
+    ]
+   ],
+   "file": "Movie.mp4",
+   "label": "a negative size",
+   "safe_name": "Movie.mp4",
+   "size": -1,
+   "text": "Telegram did not report a usable video size"
+  },
+  {
+   "close_fault": true,
+   "events": [
+    [
+     "source",
+     7
+    ],
+    [
+     "smart",
+     "Movie.mp4",
+     "<tmp>/Movie.jpg"
+    ],
+    [
+     "close"
+    ]
+   ],
+   "file": "Movie.mp4",
+   "label": "close raises",
+   "ok": "<tmp>/Movie.jpg",
+   "safe_name": "Movie.mp4",
+   "smart": true
+  },
+  {
+   "events": [
+    [
+     "source",
+     7
+    ],
+    [
+     "smart",
+     "dir/sub/Movie.mp4",
+     "<tmp>/Movie.jpg"
+    ],
+    [
+     "close"
+    ]
+   ],
+   "file": "dir/sub/Movie.mp4",
+   "label": "a nested name",
+   "ok": "<tmp>/Movie.jpg",
+   "safe_name": "dir/sub/Movie.mp4",
+   "smart": true
+  }
+ ],
+ "names": [
+  [
+   "Movie.mp4",
+   "Movie.jpg"
+  ],
+  [
+   "movie.MKV",
+   "movie.jpg"
+  ],
+  [
+   "a/b/c.mov",
+   "c.jpg"
+  ],
+  [
+   "",
+   "thumbnail.jpg"
+  ],
+  [
+   "   ",
+   "thumbnail.jpg"
+  ],
+  [
+   "noext",
+   "noext.jpg"
+  ],
+  [
+   ".hidden",
+   ".hidden.jpg"
+  ],
+  [
+   "a.",
+   "a..jpg"
+  ],
+  [
+   "..",
+   "...jpg"
+  ],
+  [
+   "/",
+   "/.jpg"
+  ],
+  [
+   "x.tar.gz",
+   "x.tar.jpg"
+  ],
+  [
+   " spaced name.mp4 ",
+   "spaced name.jpg"
+  ],
+  [
+   "dir/",
+   "dir.jpg"
+  ],
+  [
+   "日本語.wmv",
+   "日本語.jpg"
+  ],
+  [
+   "a.b.c",
+   "a.b.jpg"
+  ],
+  [
+   "trailing.dot.",
+   "trailing.dot..jpg"
+  ],
+  [
+   "./x.avi",
+   "x.jpg"
+  ],
+  [
+   "\tTabbed.mp4\n",
+   "Tabbed.jpg"
+  ],
+  [
+   "　wide.mkv",
+   "wide.jpg"
+  ]
+ ],
+ "probe_ok": "{\"streams\": [{\"codec_type\": \"video\", \"width\": 1280, \"height\": 720, \"codec_name\": \"h264\", \"avg_frame_rate\": \"25/1\"}], \"format\": {\"duration\": \"100.0\", \"start_time\": \"0.0\", \"format_name\": \"mov,mp4\"}}",
+ "stills": [
+  {
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "probe",
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5000/stream"
+     ],
+     20
+    ],
+    [
+     "run",
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "35.000",
+      "-i",
+      "http://127.0.0.1:5000/stream",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<tmp>/still.jpg"
+     ],
+     60
+    ],
+    [
+     "verify",
+     "<tmp>/still.jpg"
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [
+    "<tmp>/still.jpg"
+   ],
+   "label": "probed length",
+   "ok": "<tmp>/still.jpg"
+  },
+  {
+   "error": "RuntimeError",
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "probe",
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5000/stream"
+     ],
+     20
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [],
+   "label": "probed length, no duration",
+   "probe": "{\"streams\": [{\"codec_type\": \"video\", \"width\": 1, \"height\": 1}], \"format\": {}}",
+   "text": "ffprobe did not return usable video dimensions/duration"
+  },
+  {
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "run",
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "1.000",
+      "-i",
+      "http://127.0.0.1:5000/stream",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<tmp>/still.jpg"
+     ],
+     60
+    ],
+    [
+     "verify",
+     "<tmp>/still.jpg"
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [
+    "<tmp>/still.jpg"
+   ],
+   "label": "no ffprobe",
+   "no_ffprobe": true,
+   "ok": "<tmp>/still.jpg"
+  },
+  {
+   "error": "RuntimeError",
+   "events": [],
+   "files": [],
+   "label": "no ffmpeg",
+   "no_ffmpeg": true,
+   "text": "FFmpeg is required for thumbnail generation"
+  },
+  {
+   "bridge_fault": true,
+   "error": "OSError",
+   "events": [
+    [
+     "start"
+    ]
+   ],
+   "files": [],
+   "label": "the bridge fails",
+   "text": "address in use"
+  },
+  {
+   "error": "RuntimeError",
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "probe",
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5000/stream"
+     ],
+     20
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [],
+   "label": "probe fails",
+   "probe_code": 1,
+   "probe_err": "  bad stream \n",
+   "text": "bad stream"
+  },
+  {
+   "error": "RuntimeError",
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "probe",
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5000/stream"
+     ],
+     20
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [],
+   "label": "probe fails silently",
+   "probe_code": 2,
+   "probe_err": "",
+   "text": "ffprobe exited with code 2"
+  },
+  {
+   "error": "TimeoutExpired",
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "probe",
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5000/stream"
+     ],
+     20
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [],
+   "label": "probe times out",
+   "probe_timeout": true,
+   "text": "Command '['ffprobe-bin', '-v', 'error', '-print_format', 'json', '-show_streams', '-show_format', 'http://127.0.0.1:5000/stream']' timed out after 20 seconds"
+  },
+  {
+   "error": "RuntimeError",
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "probe",
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5000/stream"
+     ],
+     20
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [],
+   "label": "probe not json",
+   "probe": "{nope",
+   "text": "ffprobe returned invalid JSON"
+  },
+  {
+   "error": "RuntimeError",
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "probe",
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5000/stream"
+     ],
+     20
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [],
+   "label": "probe nan",
+   "probe": "{\"streams\": [{\"codec_type\": \"video\"}], \"format\": {\"duration\": \"nan\"}}",
+   "text": "ffprobe did not return usable video dimensions/duration"
+  },
+  {
+   "error": "RuntimeError",
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "probe",
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5000/stream"
+     ],
+     20
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [],
+   "label": "probe negative",
+   "probe": "{\"streams\": [{\"codec_type\": \"video\"}], \"format\": {\"duration\": \"-5\"}}",
+   "text": "ffprobe did not return usable video dimensions/duration"
+  },
+  {
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "run",
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "14.000",
+      "-i",
+      "http://127.0.0.1:5000/stream",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<tmp>/still.jpg"
+     ],
+     60
+    ],
+    [
+     "verify",
+     "<tmp>/still.jpg"
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [
+    "<tmp>/still.jpg"
+   ],
+   "label": "metadata length",
+   "metadata": {
+    "duration": 40
+   },
+   "ok": "<tmp>/still.jpg"
+  },
+  {
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "run",
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "4.375",
+      "-i",
+      "http://127.0.0.1:5000/stream",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<tmp>/still.jpg"
+     ],
+     60
+    ],
+    [
+     "verify",
+     "<tmp>/still.jpg"
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [
+    "<tmp>/still.jpg"
+   ],
+   "label": "metadata length as text",
+   "metadata": {
+    "duration": "12.5"
+   },
+   "ok": "<tmp>/still.jpg"
+  },
+  {
+   "error": "ValueError",
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [],
+   "label": "metadata length broken",
+   "metadata": {
+    "duration": "abc"
+   },
+   "text": "could not convert string to float: 'abc'"
+  },
+  {
+   "error": "TypeError",
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [],
+   "label": "metadata length a list",
+   "metadata": {
+    "duration": [
+     1
+    ]
+   },
+   "text": "float() argument must be a string or a real number, not 'list'"
+  },
+  {
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "run",
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "1.000",
+      "-i",
+      "http://127.0.0.1:5000/stream",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<tmp>/still.jpg"
+     ],
+     60
+    ],
+    [
+     "verify",
+     "<tmp>/still.jpg"
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [
+    "<tmp>/still.jpg"
+   ],
+   "label": "metadata without length",
+   "metadata": {
+    "width": 5
+   },
+   "ok": "<tmp>/still.jpg"
+  },
+  {
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "run",
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "1.000",
+      "-i",
+      "http://127.0.0.1:5000/stream",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<tmp>/still.jpg"
+     ],
+     60
+    ],
+    [
+     "verify",
+     "<tmp>/still.jpg"
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [
+    "<tmp>/still.jpg"
+   ],
+   "label": "metadata length zero",
+   "metadata": {
+    "duration": 0
+   },
+   "ok": "<tmp>/still.jpg"
+  },
+  {
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "probe",
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5000/stream"
+     ],
+     20
+    ],
+    [
+     "run",
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "7.250",
+      "-i",
+      "http://127.0.0.1:5000/stream",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<tmp>/still.jpg"
+     ],
+     60
+    ],
+    [
+     "verify",
+     "<tmp>/still.jpg"
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [
+    "<tmp>/still.jpg"
+   ],
+   "label": "a target",
+   "ok": "<tmp>/still.jpg",
+   "target": 7.25
+  },
+  {
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "probe",
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5000/stream"
+     ],
+     20
+    ],
+    [
+     "run",
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "0.000",
+      "-i",
+      "http://127.0.0.1:5000/stream",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<tmp>/still.jpg"
+     ],
+     60
+    ],
+    [
+     "verify",
+     "<tmp>/still.jpg"
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [
+    "<tmp>/still.jpg"
+   ],
+   "label": "a negative target",
+   "ok": "<tmp>/still.jpg",
+   "target": -3
+  },
+  {
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "run",
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "2.000",
+      "-i",
+      "http://127.0.0.1:5000/stream",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<tmp>/still.jpg"
+     ],
+     60
+    ],
+    [
+     "verify",
+     "<tmp>/still.jpg"
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [
+    "<tmp>/still.jpg"
+   ],
+   "label": "a target with metadata",
+   "metadata": {
+    "duration": 10
+   },
+   "ok": "<tmp>/still.jpg",
+   "target": 2
+  },
+  {
+   "error": "TimeoutExpired",
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "probe",
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5000/stream"
+     ],
+     20
+    ],
+    [
+     "run",
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "35.000",
+      "-i",
+      "http://127.0.0.1:5000/stream",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<tmp>/still.jpg"
+     ],
+     60
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [],
+   "label": "ffmpeg times out",
+   "run": "timeout",
+   "text": "Command '['ffmpeg-bin', '-hide_banner', '-loglevel', 'error', '-nostdin', '-ss', '35.000', '-i', 'http://127.0.0.1:5000/stream', '-an', '-sn', '-frames:v', '1', '-vf', 'scale=640:360:force_original_aspect_ratio=decrease', '-q:v', '5', '-y', '<tmp>/still.jpg']' timed out after 60 seconds"
+  },
+  {
+   "err": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "error": "RuntimeError",
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "probe",
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5000/stream"
+     ],
+     20
+    ],
+    [
+     "run",
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "35.000",
+      "-i",
+      "http://127.0.0.1:5000/stream",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<tmp>/still.jpg"
+     ],
+     60
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [],
+   "label": "ffmpeg fails",
+   "run": "fail",
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "err": "   ",
+   "error": "RuntimeError",
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "probe",
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5000/stream"
+     ],
+     20
+    ],
+    [
+     "run",
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "35.000",
+      "-i",
+      "http://127.0.0.1:5000/stream",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<tmp>/still.jpg"
+     ],
+     60
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [],
+   "label": "ffmpeg fails silently",
+   "run": "fail",
+   "text": "FFmpeg produced no representative frame"
+  },
+  {
+   "error": "RuntimeError",
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "probe",
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5000/stream"
+     ],
+     20
+    ],
+    [
+     "run",
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "35.000",
+      "-i",
+      "http://127.0.0.1:5000/stream",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<tmp>/still.jpg"
+     ],
+     60
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [
+    "<tmp>/still.jpg"
+   ],
+   "label": "a small output",
+   "size": 255,
+   "text": "FFmpeg produced no representative frame"
+  },
+  {
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "probe",
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5000/stream"
+     ],
+     20
+    ],
+    [
+     "run",
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "35.000",
+      "-i",
+      "http://127.0.0.1:5000/stream",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<tmp>/still.jpg"
+     ],
+     60
+    ],
+    [
+     "verify",
+     "<tmp>/still.jpg"
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [
+    "<tmp>/still.jpg"
+   ],
+   "label": "an output just large enough",
+   "ok": "<tmp>/still.jpg",
+   "size": 256
+  },
+  {
+   "error": "RuntimeError",
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "probe",
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5000/stream"
+     ],
+     20
+    ],
+    [
+     "run",
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "35.000",
+      "-i",
+      "http://127.0.0.1:5000/stream",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<tmp>/still.jpg"
+     ],
+     60
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [],
+   "label": "no output",
+   "size": null,
+   "text": "FFmpeg produced no representative frame"
+  },
+  {
+   "bad_image": true,
+   "error": "OSError",
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "probe",
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5000/stream"
+     ],
+     20
+    ],
+    [
+     "run",
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "35.000",
+      "-i",
+      "http://127.0.0.1:5000/stream",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<tmp>/still.jpg"
+     ],
+     60
+    ],
+    [
+     "verify",
+     "<tmp>/still.jpg"
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [
+    "<tmp>/still.jpg"
+   ],
+   "label": "not an image",
+   "text": "image file is truncated"
+  },
+  {
+   "events": [
+    [
+     "start"
+    ],
+    [
+     "probe",
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5000/stream"
+     ],
+     20
+    ],
+    [
+     "run",
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "35.000",
+      "-i",
+      "http://127.0.0.1:5000/stream",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<tmp>/a/b/still.jpg"
+     ],
+     60
+    ],
+    [
+     "verify",
+     "<tmp>/a/b/still.jpg"
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "files": [
+    "<tmp>/a",
+    "<tmp>/a/b",
+    "<tmp>/a/b/still.jpg"
+   ],
+   "label": "a nested output",
+   "nested": true,
+   "ok": "<tmp>/a/b/still.jpg"
+  }
+ ]
+}

@@ -75,7 +75,7 @@ fn runtime(text: impl Into<String>) -> PyError {
 }
 
 /// `float(v or 0)` with Python's exception.
-fn float_or0(v: Option<&Value>) -> Result<f64, PyError> {
+pub(crate) fn float_or0(v: Option<&Value>) -> Result<f64, PyError> {
     match v.filter(|v| py_truthy(v)) {
         None => Ok(0.0),
         Some(Value::Number(n)) => Ok(n.as_f64().unwrap_or(0.0)),
