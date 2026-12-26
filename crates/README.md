@@ -102,6 +102,8 @@ Python's and `tests/transfer.rs` replays it.
 
 `ax_telegram::send_video` is Send to Telegram: an existing Telegram video sent to another channel by reference with Archive X's 36-frame contact sheet as its cover, the sheet sent after it as a document, both read back, and the copy booked; when either is not verified, the video sent is deleted again. Identification runs only when the caption needs a value the Library lacks. What the app does besides Telegram and the database comes from a `SendHost`. `gen_send_video_vectors.py` records Python's; `tests/send_video.rs` replays it.
 
+`ax_telegram::delivery_pipeline` is the Telegram half of the delivery facade: a local video sent by the oversized-file policy (within the safe limit with its cover; above it skipped, split into verified volumes, or re-encoded by an `Optimizer` in a temporary folder), the contact sheet published, and the delivered pair or split read back and checked. `gen_delivery_vectors.py` records Python's; `tests/delivery_pipeline.rs` replays it.
+
 ```bash
 python tools/parity/gen_fake_telegram_vectors.py     # record the Python fake's answers
 python tools/parity/gen_range_vectors.py             # record Python's range read on the fake

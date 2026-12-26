@@ -38,8 +38,8 @@ What it models, as Telegram does:
   `RANDOM_ID_DUPLICATE`. Its soft faults:
   `"lost"` posts and then raises `TimeoutError` (the answer lost), `"no_id"` posts and answers no id, `"phantom"` answers no id and
   posts nothing, `"uncovered"` posts without the cover. `send_file` with `InputMediaDocument` posts that document again (with its cover,
-  `"uncovered"` too); with a message's own media it posts that document without a cover; an in-memory file (`io.BytesIO` with a
-  name) becomes a document of that name, size and type; and an HTML caption is parsed as Telethon parses it.
+  `"uncovered"` too); with a message's own media it posts that document without a cover; a file by path or in memory (`io.BytesIO`
+  with a name) becomes a document of its name, size and type (guessed from the name); and an HTML caption is parsed as Telethon parses it.
 """
 from __future__ import annotations
 
@@ -324,7 +324,8 @@ class FakeTelegram:
         elif isinstance(file, (bytes, bytearray)):
             upload = FakeUpload("file", len(file), "application/octet-stream")
         else:
-            upload = FakeUpload(os.path.basename(str(file)), os.path.getsize(str(file)), "application/octet-stream")
+            name = os.path.basename(str(file))
+            upload = FakeUpload(name, os.path.getsize(str(file)), mimetypes.guess_type(name)[0] or "application/octet-stream")
         doc_id = next(self._document_ids)
         self.documents[doc_id] = {"name": upload.name, "mime": upload.mime, "size": upload.size, "video": upload.video, "generation": 0, "reads": 0}
         mid = ch["next_id"]
