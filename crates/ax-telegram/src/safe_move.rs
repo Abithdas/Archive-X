@@ -68,7 +68,20 @@ pub fn telegram_class(e: &TelegramError) -> &'static str {
         TelegramError::MediaEmpty => "MediaEmptyError",
         TelegramError::Connection(_) => "ConnectionError",
         TelegramError::Timeout => "TimeoutError",
+        TelegramError::Rpc(name) => rpc_class(name),
         TelegramError::NotFound(_) => "ValueError",
+    }
+}
+
+/// Telethon's class for a refusal by its name: `FILE_PARTS_INVALID` is `FilePartsInvalidError`.
+fn rpc_class(name: &str) -> &'static str {
+    match name {
+        "FILE_PARTS_INVALID" => "FilePartsInvalidError",
+        "FILE_ID_INVALID" => "FileIdInvalidError",
+        "MEDIA_INVALID" => "MediaInvalidError",
+        "PHOTO_INVALID" => "PhotoInvalidError",
+        "IMAGE_PROCESS_FAILED" => "ImageProcessFailedError",
+        _ => "RPCError",
     }
 }
 

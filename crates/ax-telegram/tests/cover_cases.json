@@ -1,0 +1,1704 @@
+{
+ "covers": [
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1
+   },
+   "faults": [],
+   "label": "a cover already there",
+   "message": 17,
+   "result": {
+    "ok": {
+     "cover": 555,
+     "id": 17
+    }
+   },
+   "reuse": true,
+   "sleeps": [],
+   "statuses": [
+    "Checking the existing Telegram video cover"
+   ],
+   "step": "ensure",
+   "told": []
+  },
+  {
+   "calls": {
+    "edit_media": 1,
+    "get_entity": 1,
+    "get_messages": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [],
+   "label": "a cover made",
+   "message": 11,
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "id": 11
+    }
+   },
+   "reuse": true,
+   "sleeps": [],
+   "statuses": [
+    "Checking the existing Telegram video cover",
+    "Uploading Telegram video cover",
+    "Registering Telegram video cover",
+    "Repairing the Telegram video cover",
+    "Verifying the repaired Telegram video cover"
+   ],
+   "step": "ensure",
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1
+   },
+   "faults": [],
+   "label": "a message that is not there",
+   "message": 99,
+   "result": {
+    "error": "LocalVideoCoverError",
+    "message_id": 99,
+    "text": "Cover verification failed: Telegram video 99 was not found."
+   },
+   "reuse": true,
+   "sleeps": [],
+   "statuses": [
+    "Checking the existing Telegram video cover"
+   ],
+   "step": "ensure",
+   "told": []
+  },
+  {
+   "calls": {
+    "edit_media": 1,
+    "get_entity": 1,
+    "get_messages": 2,
+    "upload_file": 1,
+    "upload_media": 2
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "flood_wait",
+     "method": "upload_media",
+     "seconds": 5
+    }
+   ],
+   "label": "a FloodWait while registering",
+   "message": 11,
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "id": 11
+    }
+   },
+   "reuse": true,
+   "sleeps": [
+    6.0
+   ],
+   "statuses": [
+    "Checking the existing Telegram video cover",
+    "Uploading Telegram video cover",
+    "Registering Telegram video cover",
+    "Registering Telegram video cover",
+    "Repairing the Telegram video cover",
+    "Verifying the repaired Telegram video cover"
+   ],
+   "step": "ensure",
+   "told": [
+    [
+     "flood",
+     5
+    ]
+   ]
+  },
+  {
+   "calls": {
+    "edit_media": 1,
+    "get_entity": 1,
+    "get_messages": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "unpersisted",
+     "method": "edit_media"
+    }
+   ],
+   "label": "Telegram does not keep the cover",
+   "message": 11,
+   "result": {
+    "error": "LocalVideoCoverError",
+    "message_id": 11,
+    "text": "Cover verification failed for Telegram video 11: RuntimeError: Telegram did not persist the repaired custom cover"
+   },
+   "reuse": true,
+   "sleeps": [],
+   "statuses": [
+    "Checking the existing Telegram video cover",
+    "Uploading Telegram video cover",
+    "Registering Telegram video cover",
+    "Repairing the Telegram video cover",
+    "Verifying the repaired Telegram video cover"
+   ],
+   "step": "ensure",
+   "told": []
+  },
+  {
+   "calls": {
+    "edit_media": 1,
+    "get_entity": 1,
+    "get_messages": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "message_not_modified",
+     "method": "edit_media"
+    }
+   ],
+   "label": "not modified, and no cover",
+   "message": 11,
+   "result": {
+    "error": "LocalVideoCoverError",
+    "message_id": 11,
+    "text": "Cover verification failed for Telegram video 11: RuntimeError: Telegram did not persist the repaired custom cover"
+   },
+   "reuse": true,
+   "sleeps": [],
+   "statuses": [
+    "Checking the existing Telegram video cover",
+    "Uploading Telegram video cover",
+    "Registering Telegram video cover",
+    "Repairing the Telegram video cover",
+    "Verifying the repaired Telegram video cover"
+   ],
+   "step": "ensure",
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1,
+    "upload_file": 1,
+    "upload_media": 3
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "file_parts_invalid",
+     "method": "upload_media"
+    },
+    {
+     "call": 2,
+     "error": "file_parts_invalid",
+     "method": "upload_media"
+    },
+    {
+     "call": 3,
+     "error": "file_parts_invalid",
+     "method": "upload_media"
+    }
+   ],
+   "label": "the upload refused three times",
+   "message": 11,
+   "result": {
+    "error": "LocalVideoCoverError",
+    "message_id": 11,
+    "text": "Cover upload failed while repairing Telegram video 11: FilePartsInvalidError: The number of file parts is invalid (caused by NoneType)"
+   },
+   "reuse": true,
+   "sleeps": [
+    1.0,
+    2.0
+   ],
+   "statuses": [
+    "Checking the existing Telegram video cover",
+    "Uploading Telegram video cover",
+    "Registering Telegram video cover",
+    "Registering Telegram video cover",
+    "Registering Telegram video cover"
+   ],
+   "step": "ensure",
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [],
+   "label": "a message without a video",
+   "message": 15,
+   "result": {
+    "error": "LocalVideoCoverError",
+    "message_id": 15,
+    "text": "Cover verification failed: the created Telegram video could not be edited."
+   },
+   "reuse": true,
+   "sleeps": [],
+   "statuses": [
+    "Checking the existing Telegram video cover",
+    "Uploading Telegram video cover",
+    "Registering Telegram video cover"
+   ],
+   "step": "ensure",
+   "told": []
+  },
+  {
+   "calls": {
+    "edit_media": 3,
+    "get_entity": 1,
+    "get_messages": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "connection",
+     "method": "edit_media"
+    },
+    {
+     "call": 2,
+     "error": "connection",
+     "method": "edit_media"
+    }
+   ],
+   "label": "the edit retried",
+   "message": 11,
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "id": 11
+    }
+   },
+   "reuse": true,
+   "sleeps": [
+    1.0,
+    2.0
+   ],
+   "statuses": [
+    "Checking the existing Telegram video cover",
+    "Uploading Telegram video cover",
+    "Registering Telegram video cover",
+    "Repairing the Telegram video cover",
+    "Repairing the Telegram video cover",
+    "Repairing the Telegram video cover",
+    "Verifying the repaired Telegram video cover"
+   ],
+   "step": "ensure",
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1
+   },
+   "faults": [],
+   "label": "an unknown channel",
+   "message": 11,
+   "peer": -1009999999999,
+   "result": {
+    "error": "ValueError",
+    "message_id": null,
+    "text": "Could not find the input entity for PeerChannel(channel_id=9999999999)"
+   },
+   "reuse": true,
+   "sleeps": [],
+   "statuses": [],
+   "step": "ensure",
+   "told": []
+  },
+  {
+   "calls": {
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [],
+   "label": "a shared sheet used",
+   "result": {
+    "ok": {
+     "photo": 800000
+    },
+    "preuploaded": {
+     "id": 700000,
+     "md5": "247f031b5d1d8cc86afdce4b8c3d80bf",
+     "name": "cover.jpg",
+     "parts": 2
+    }
+   },
+   "reuse": true,
+   "sleeps": [],
+   "statuses": [
+    "Registering Telegram video cover"
+   ],
+   "step": "upload_shared",
+   "told": []
+  },
+  {
+   "calls": {
+    "upload_file": 2,
+    "upload_media": 2
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "file_parts_invalid",
+     "method": "upload_media"
+    }
+   ],
+   "label": "a shared sheet refused",
+   "result": {
+    "ok": {
+     "photo": 800000
+    },
+    "preuploaded": {
+     "id": 700000,
+     "md5": "247f031b5d1d8cc86afdce4b8c3d80bf",
+     "name": "cover.jpg",
+     "parts": 2
+    }
+   },
+   "reuse": false,
+   "sleeps": [],
+   "statuses": [
+    "Registering Telegram video cover",
+    "Uploading Telegram video cover",
+    "Registering Telegram video cover"
+   ],
+   "step": "upload_shared",
+   "told": [
+    [
+     "reuse",
+     false
+    ]
+   ]
+  },
+  {
+   "calls": {
+    "upload_file": 1,
+    "upload_media": 3
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "connection",
+     "method": "upload_media"
+    },
+    {
+     "call": 2,
+     "error": "connection",
+     "method": "upload_media"
+    },
+    {
+     "call": 3,
+     "error": "connection",
+     "method": "upload_media"
+    }
+   ],
+   "label": "a shared sheet's other fault",
+   "result": {
+    "error": "ConnectionError",
+    "preuploaded": {
+     "id": 700000,
+     "md5": "247f031b5d1d8cc86afdce4b8c3d80bf",
+     "name": "cover.jpg",
+     "parts": 2
+    },
+    "text": "Connection to Telegram failed"
+   },
+   "reuse": true,
+   "sleeps": [
+    1.0,
+    2.0
+   ],
+   "statuses": [
+    "Registering Telegram video cover",
+    "Registering Telegram video cover",
+    "Registering Telegram video cover"
+   ],
+   "step": "upload_shared",
+   "told": []
+  },
+  {
+   "calls": {},
+   "faults": [],
+   "label": "no sharing when reuse is off",
+   "result": {
+    "preuploaded": null
+   },
+   "reuse": false,
+   "sleeps": [],
+   "statuses": [],
+   "step": "preupload_off",
+   "told": []
+  },
+  {
+   "calls": {},
+   "faults": [],
+   "label": "no sheet to share",
+   "result": {
+    "preuploaded": null
+   },
+   "reuse": true,
+   "sleeps": [],
+   "statuses": [],
+   "step": "preupload_empty",
+   "told": []
+  },
+  {
+   "calls": {
+    "upload_file": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "connection",
+     "method": "upload_file"
+    }
+   ],
+   "label": "the sheet upload fails",
+   "result": {
+    "preuploaded": null
+   },
+   "reuse": true,
+   "sleeps": [],
+   "statuses": [],
+   "step": "preupload",
+   "told": []
+  }
+ ],
+ "expectations": [
+  {
+   "baseline": 0,
+   "file_name": "clip.mp4"
+  },
+  {
+   "baseline": 0,
+   "file_name": "CLIP.MP4"
+  },
+  {
+   "baseline": 17,
+   "file_name": "clip.mp4"
+  },
+  {
+   "baseline": 0,
+   "file_name": "/tmp/up/clip.mp4"
+  },
+  {
+   "baseline": 0,
+   "file_name": "clip.ts"
+  },
+  {
+   "baseline": 0,
+   "file_name": "holiday clip.mp4"
+  },
+  {
+   "baseline": 0,
+   "file_name": "elsewhere.mp4",
+   "size": 3000
+  },
+  {
+   "baseline": 0,
+   "file_name": "elsewhere.mp4",
+   "size": 0
+  },
+  {
+   "baseline": 0,
+   "caption": "caption A",
+   "file_name": "clip.mp4"
+  },
+  {
+   "baseline": 0,
+   "caption": "other",
+   "file_name": "clip.mp4"
+  },
+  {
+   "baseline": 0,
+   "caption": "caption B",
+   "file_name": "other.ts"
+  },
+  {
+   "baseline": 0,
+   "file_name": "picture.jpg",
+   "image": true
+  },
+  {
+   "baseline": 0,
+   "file_name": "picture.jpg"
+  },
+  {
+   "baseline": 0,
+   "file_name": "sheet.webp",
+   "image": true
+  },
+  {
+   "baseline": 0,
+   "file_name": "cover.png",
+   "image": true
+  },
+  {
+   "baseline": 0,
+   "file_name": "clip.mp4.jpg",
+   "image": true
+  },
+  {
+   "baseline": 0,
+   "file_name": "clip.mp4",
+   "image": true
+  },
+  {
+   "baseline": 0,
+   "file_name": "noext"
+  },
+  {
+   "baseline": 0,
+   "file_name": "spaced.mov"
+  },
+  {
+   "baseline": 0,
+   "file_name": "C:\\dir\\clip.mp4"
+  },
+  {
+   "baseline": 0,
+   "file_name": ""
+  },
+  {
+   "baseline": 0,
+   "file_name": "",
+   "size": 3000
+  },
+  {
+   "baseline": 0,
+   "file_name": "only text"
+  },
+  {
+   "baseline": -5,
+   "file_name": "clip.mp4"
+  },
+  {
+   "baseline": 0,
+   "file_name": "trailing"
+  },
+  {
+   "baseline": 0,
+   "file_name": "attribute only"
+  },
+  {
+   "baseline": 0,
+   "file_name": "STRASSE.MP4"
+  },
+  {
+   "baseline": 0,
+   "file_name": "中文"
+  },
+  {
+   "baseline": 0,
+   "file_name": "pic.jpg",
+   "image": true
+  }
+ ],
+ "latest": {
+  "empty": 0,
+  "uploads": 29
+ },
+ "messages": [
+  {
+   "cover": false,
+   "file_name": "clip.mp4",
+   "id": 10,
+   "matches": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "cover": false,
+   "file_name": "clip.mp4",
+   "id": 11,
+   "matches": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "cover": false,
+   "file_name": "Holiday Clip.MKV",
+   "id": 12,
+   "matches": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "cover": false,
+   "file_name": "picture.JPG",
+   "id": 13,
+   "matches": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "cover": false,
+   "file_name": "sheet.webp",
+   "id": 14,
+   "matches": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "cover": false,
+   "file_name": "",
+   "id": 15,
+   "matches": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "cover": false,
+   "file_name": "other.ts",
+   "id": 16,
+   "matches": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "cover": true,
+   "file_name": "clip.mp4",
+   "id": 17,
+   "matches": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "cover": false,
+   "file_name": "noext",
+   "id": 18,
+   "matches": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "cover": false,
+   "file_name": "C:\\dir\\clip.mp4",
+   "id": 19,
+   "matches": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "cover": false,
+   "file_name": "clip.mp4",
+   "id": 20,
+   "matches": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "cover": false,
+   "file_name": "spaced.MOV",
+   "id": 21,
+   "matches": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "cover": false,
+   "file_name": "cover.png",
+   "id": 22,
+   "matches": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "cover": false,
+   "file_name": "clip.mp4.jpg",
+   "id": 23,
+   "matches": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "cover": false,
+   "file_name": "",
+   "id": 24,
+   "matches": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "cover": false,
+   "file_name": "trailing",
+   "id": 25,
+   "matches": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "cover": false,
+   "file_name": "attribute only",
+   "id": 26,
+   "matches": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "cover": false,
+   "file_name": "Straße.mp4",
+   "id": 27,
+   "matches": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "cover": false,
+   "file_name": "日本",
+   "id": 28,
+   "matches": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "cover": false,
+   "file_name": "pic.jpg",
+   "id": 29,
+   "matches": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ]
+  }
+ ],
+ "refusals": [
+  {
+   "class": "FilePartsInvalidError",
+   "refused": true,
+   "text": "The number of file parts is invalid"
+  },
+  {
+   "class": "RPCError",
+   "refused": true,
+   "text": "FILE_ID_INVALID"
+  },
+  {
+   "class": "RPCError",
+   "refused": true,
+   "text": "file part 3 missing"
+  },
+  {
+   "class": "BadRequestError",
+   "refused": true,
+   "text": "MEDIA_INVALID"
+  },
+  {
+   "class": "RPCError",
+   "refused": true,
+   "text": "Image process failed"
+  },
+  {
+   "class": "RPCError",
+   "refused": true,
+   "text": "the file was ALREADY USED"
+  },
+  {
+   "class": "FileReferenceExpiredError",
+   "refused": true,
+   "text": ""
+  },
+  {
+   "class": "ConnectionError",
+   "refused": false,
+   "text": "reset"
+  },
+  {
+   "class": "FloodWaitError",
+   "refused": false,
+   "text": "A wait of 5 seconds is required"
+  },
+  {
+   "class": "RPCError",
+   "refused": true,
+   "text": "FILE_REFERENCE_EMPTY"
+  },
+  {
+   "class": "RPCError",
+   "refused": true,
+   "text": "file reference"
+  },
+  {
+   "class": "MessageNotModifiedError",
+   "refused": false,
+   "text": ""
+  },
+  {
+   "class": "ImageProcessFailedError",
+   "refused": true,
+   "text": ""
+  }
+ ],
+ "resolve": [
+  {
+   "baseline": 9,
+   "error": "RuntimeError",
+   "file_name": "clip.mp4",
+   "text": "Multiple Telegram messages match 'clip.mp4' after checkpoint 9; delivery remains ambiguous."
+  },
+  {
+   "baseline": 17,
+   "error": "RuntimeError",
+   "file_name": "clip.mp4",
+   "text": "Multiple Telegram messages match 'clip.mp4' after checkpoint 17; delivery remains ambiguous."
+  },
+  {
+   "baseline": 20,
+   "file_name": "clip.mp4",
+   "found": null
+  },
+  {
+   "baseline": 0,
+   "file_name": "/x/Holiday Clip.mkv",
+   "found": 12
+  },
+  {
+   "baseline": 0,
+   "file_name": "picture.jpg",
+   "found": 13,
+   "image": true
+  },
+  {
+   "baseline": 0,
+   "file_name": "nothing.mp4",
+   "found": null
+  },
+  {
+   "baseline": 0,
+   "caption": "caption A",
+   "error": "RuntimeError",
+   "file_name": "clip.mp4",
+   "size": 3000,
+   "text": "Multiple Telegram messages match 'clip.mp4' after checkpoint 0; delivery remains ambiguous."
+  },
+  {
+   "baseline": 0,
+   "error": "RuntimeError",
+   "file_name": "x.mp4",
+   "size": 3000,
+   "text": "Multiple Telegram messages match 'x.mp4' after checkpoint 0; delivery remains ambiguous."
+  }
+ ],
+ "thumb_size": 716800,
+ "world": {
+  "channels": [
+   {
+    "id": -1001000000001,
+    "messages": [
+     {
+      "document": {
+       "id": 7001,
+       "mime": "video/mp4",
+       "name": "clip.mp4",
+       "size": 3000,
+       "video": {
+        "duration": 30.0,
+        "h": 720,
+        "w": 1280
+       }
+      },
+      "id": 10,
+      "text": "caption A"
+     },
+     {
+      "document": {
+       "id": 7002,
+       "mime": "video/mp4",
+       "name": "clip.mp4",
+       "size": 4000,
+       "video": {
+        "duration": 30.0,
+        "h": 720,
+        "w": 1280
+       }
+      },
+      "id": 11,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 7003,
+       "mime": "application/octet-stream",
+       "name": "Holiday Clip.MKV",
+       "size": 5555,
+       "video": null
+      },
+      "id": 12,
+      "text": "x"
+     },
+     {
+      "document": {
+       "id": 7004,
+       "mime": "image/jpeg",
+       "name": "picture.JPG",
+       "size": 100,
+       "video": null
+      },
+      "id": 13,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 7005,
+       "mime": "application/octet-stream",
+       "name": "sheet.webp",
+       "size": 200,
+       "video": null
+      },
+      "id": 14,
+      "text": ""
+     },
+     {
+      "id": 15,
+      "text": "only text"
+     },
+     {
+      "document": {
+       "id": 7006,
+       "mime": "video/mp2t",
+       "name": "other.ts",
+       "size": 6000,
+       "video": null
+      },
+      "id": 16,
+      "text": "  caption B  "
+     },
+     {
+      "cover": 555,
+      "document": {
+       "id": 7007,
+       "mime": "video/mp4",
+       "name": "clip.mp4",
+       "size": 7000,
+       "video": {
+        "duration": 30.0,
+        "h": 720,
+        "w": 1280
+       }
+      },
+      "id": 17,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 7008,
+       "mime": " VIDEO/MP4 ",
+       "name": "noext",
+       "size": 8000,
+       "video": null
+      },
+      "id": 18,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 7009,
+       "mime": "application/octet-stream",
+       "name": "C:\\dir\\clip.mp4",
+       "size": 9000,
+       "video": null
+      },
+      "id": 19,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 7010,
+       "mime": "application/octet-stream",
+       "name": "folder/clip.mp4",
+       "size": 3000,
+       "video": null
+      },
+      "id": 20,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 7011,
+       "mime": "",
+       "name": " spaced.MOV ",
+       "size": 9100,
+       "video": null
+      },
+      "id": 21,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 7012,
+       "mime": "",
+       "name": "cover.png",
+       "size": 50,
+       "video": null
+      },
+      "id": 22,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 7013,
+       "mime": "image/jpeg",
+       "name": "clip.mp4.jpg",
+       "size": 60,
+       "video": null
+      },
+      "id": 23,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 7014,
+       "mime": "video/mp4",
+       "name": "",
+       "size": 3000,
+       "video": {
+        "duration": 30.0,
+        "h": 720,
+        "w": 1280
+       }
+      },
+      "id": 24,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 7015,
+       "mime": "video/mp4",
+       "name": "dir/trailing/",
+       "size": 9200,
+       "video": null
+      },
+      "id": 25,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 7016,
+       "mime": "application/octet-stream",
+       "name": "attribute only",
+       "size": 9300,
+       "video": {
+        "duration": 30.0,
+        "h": 720,
+        "w": 1280
+       }
+      },
+      "id": 26,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 7017,
+       "mime": "video/mp4",
+       "name": "Straße.mp4",
+       "size": 9400,
+       "video": null
+      },
+      "id": 27,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 7018,
+       "mime": "video/mp4",
+       "name": "日本",
+       "size": 9500,
+       "video": null
+      },
+      "id": 28,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 7019,
+       "mime": "application/octet-stream",
+       "name": " pic.jpg ",
+       "size": 9600,
+       "video": null
+      },
+      "id": 29,
+      "text": ""
+     }
+    ],
+    "title": "Uploads"
+   },
+   {
+    "id": -1001000000002,
+    "messages": [],
+    "title": "Empty"
+   }
+  ]
+ }
+}

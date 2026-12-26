@@ -28,8 +28,11 @@ What it models, as Telegram does:
 * history newest first, `offset_id` exclusive, at most 100 a page;
 * a fault is raised on the `call`-th call of its method (counted from 1, failing calls included: a call to an unknown channel counts), or
   with `part`, on the `call`-th call for that part of an upload, and never retried here: a FloodWait reaches the caller, who decides;
-  `"refused"` makes the call answer False, `"timeout"` raises `TimeoutError`;
-* `upload.saveFilePart` and `upload.saveBigFilePart` keep an upload's parts by file id (`uploads`).
+  `"refused"` makes the call answer False, `"timeout"` raises `TimeoutError`, `"unpersisted"` answers an edit without keeping it;
+* `upload.saveFilePart` and `upload.saveBigFilePart` keep an upload's parts by file id (`uploads`); `upload_file` uploads bytes in
+  512 KiB parts under ids from 700000;
+* `messages.uploadMedia` makes a whole uploaded file a photo (ids from 800000), and `messages.editMessage` with `InputMediaDocument` gives
+  a video message that photo as its custom cover (`video_cover`): the same cover again is `MESSAGE_NOT_MODIFIED`.
 """
 from __future__ import annotations
 
@@ -47,6 +50,10 @@ ONE_MIB = 1024 * 1024
 HISTORY_PAGE = 100
 FIRST_DOCUMENT_ID = 90000
 ACCESS_HASH = 0x5EED
+FIRST_UPLOAD_ID = 700000
+FIRST_PHOTO_ID = 800000
+UPLOAD_PART = 512 * ONE_KIB
+UPLOAD_SMALL_FILE = 10 * ONE_MIB
 
 
 def byte_at(document_id: int, offset: int) -> int:
@@ -98,6 +105,9 @@ class FakeTelegram:
         self.calls: dict[str, int] = {}
         self.part_calls: dict[tuple[str, int], int] = {}
         self.uploads: dict[int, dict] = {}   # file id -> {"big", "total_parts", "parts": {part: bytes}}
+        self._upload_ids = itertools.count(FIRST_UPLOAD_ID)
+        self._photo_ids = itertools.count(FIRST_PHOTO_ID)
+        self.photos: set[int] = set()
         self.log: list[tuple] = []
         self.reads: list[tuple[int, int, int]] = []   # every upload.getFile as (document id, offset, limit), refused ones included
         self.connected = False
@@ -111,7 +121,7 @@ class FakeTelegram:
                                                "size": int(doc.get("size") or 0), "video": dict(doc["video"]) if doc.get("video") else None,
                                                "generation": 0, "reads": 0})
         return {"id": int(m["id"]), "peer": peer, "date": str(m.get("date") or "2026-01-01T00:00:00+00:00"), "text": str(m.get("text") or ""),
-                "document": int(doc["id"]) if doc is not None else None, "forwarded_from": m.get("forwarded_from")}
+                "document": int(doc["id"]) if doc is not None else None, "forwarded_from": m.get("forwarded_from"), "cover": m.get("cover")}
 
     @staticmethod
     def _peer(entity) -> int:
@@ -129,9 +139,9 @@ class FakeTelegram:
             raise errors.ChannelInvalidError(request=None)
         return ch
 
-    def _enter(self, method: str, peer: int | None = None, part: int | None = None) -> bool:
-        """Count the call, log it, and raise the fault scripted for it. A fault with `part` counts that part's calls. False when the
-        scripted answer is a refusal."""
+    def _enter(self, method: str, peer: int | None = None, part: int | None = None) -> str | None:
+        """Count the call, log it, and raise the fault scripted for it. A fault with `part` counts that part's calls. A fault that is not
+        an error (`"refused"`, `"unpersisted"`) is returned by its name."""
         n = self.calls[method] = self.calls.get(method, 0) + 1
         n_part = None
         if part is not None:
@@ -145,10 +155,10 @@ class FakeTelegram:
             else:
                 hit = int(fault.get("call") or 0) == n
             if hit:
-                if fault.get("error") == "refused":
-                    return False
+                if fault.get("error") in ("refused", "unpersisted"):
+                    return fault["error"]
                 raise self._error(fault)
-        return True
+        return None
 
     def _error(self, fault: dict) -> Exception:
         kind = fault.get("error")
@@ -166,7 +176,16 @@ class FakeTelegram:
             return ConnectionError("Connection to Telegram failed")
         if kind == "timeout":
             return TimeoutError()
+        if kind == "file_parts_invalid":
+            return errors.FilePartsInvalidError(request=None)
+        if kind == "message_not_modified":
+            return errors.MessageNotModifiedError(request=None)
         raise ValueError(f"unknown fault {kind!r}")
+
+    @staticmethod
+    def _photo(photo_id: int) -> types.Photo:
+        return types.Photo(id=int(photo_id), access_hash=ACCESS_HASH, file_reference=b"", date=datetime.datetime(2026, 1, 1, tzinfo=datetime.timezone.utc),
+                           sizes=[], dc_id=2)
 
     def reference(self, document_id: int) -> bytes:
         return f"ref-{document_id}-{self.documents[document_id]['generation']}".encode()
@@ -189,7 +208,8 @@ class FakeTelegram:
         return SimpleNamespace(
             id=stored["id"], chat_id=stored["peer"], peer_id=types.PeerChannel(bare(stored["peer"])), message=stored["text"], text=stored["text"],
             date=datetime.datetime.fromisoformat(stored["date"]), document=doc, video=doc if video else None, photo=None,
-            media=types.MessageMediaDocument(document=doc) if doc is not None else None,
+            media=types.MessageMediaDocument(document=doc, video_cover=self._photo(stored["cover"]) if stored.get("cover") else None)
+            if doc is not None else None,
             file=SimpleNamespace(name=d["name"], size=d["size"], mime_type=d["mime"], width=int((video or {}).get("w") or 0),
                                  height=int((video or {}).get("h") or 0), duration=float((video or {}).get("duration") or 0)) if d else None,
             fwd_from=SimpleNamespace(from_id=types.PeerChannel(bare(stored["forwarded_from"]))) if stored.get("forwarded_from") else None,
@@ -310,16 +330,63 @@ class FakeTelegram:
     async def __call__(self, request, *_args, **_kwargs):
         if isinstance(request, functions.upload.GetFileRequest):
             return SimpleNamespace(bytes=self.get_file(request.location, int(request.offset), int(request.limit)))
+        if isinstance(request, functions.messages.UploadMediaRequest):
+            return self._upload_media(request)
+        if isinstance(request, functions.messages.EditMessageRequest) and isinstance(request.media, types.InputMediaDocument):
+            return self._edit_cover(request)
         if isinstance(request, functions.upload.SaveFilePartRequest):
             return self.save_part(int(request.file_id), int(request.file_part), None, bytes(request.bytes))
         if isinstance(request, functions.upload.SaveBigFilePartRequest):
             return self.save_part(int(request.file_id), int(request.file_part), int(request.file_total_parts), bytes(request.bytes))
         raise NotImplementedError(f"the fake Telegram does not answer {type(request).__name__}")
 
+    async def upload_file(self, file, *, file_name: str | None = None, **_ignored):
+        """Telethon's `upload_file` for bytes: 512 KiB parts under a new file id."""
+        self._enter("upload_file")
+        data = file.read() if hasattr(file, "read") else bytes(file)
+        fid = next(self._upload_ids)
+        big = len(data) > UPLOAD_SMALL_FILE
+        chunks = [data[i:i + UPLOAD_PART] for i in range(0, len(data), UPLOAD_PART)] or [b""]
+        self.uploads[fid] = {"big": big, "total_parts": len(chunks) if big else None, "parts": dict(enumerate(chunks))}
+        name = file_name or "file"
+        if big:
+            return types.InputFileBig(id=fid, parts=len(chunks), name=name)
+        return types.InputFile(id=fid, parts=len(chunks), name=name, md5_checksum=hashlib.md5(data).hexdigest())
+
+    def _upload_media(self, request):
+        """`messages.uploadMedia` with `InputMediaUploadedPhoto`: a whole uploaded file becomes a photo."""
+        self._channel("upload_media", request.peer)
+        f = request.media.file
+        up = self.uploads.get(int(f.id))
+        if up is None or len(up["parts"]) != int(f.parts) or any(i not in up["parts"] for i in range(int(f.parts))):
+            raise errors.FilePartsInvalidError(request=None)
+        pid = next(self._photo_ids)
+        self.photos.add(pid)
+        return types.MessageMediaPhoto(photo=self._photo(pid))
+
+    def _edit_cover(self, request):
+        """`messages.editMessage` with `InputMediaDocument(video_cover=…)`."""
+        peer = self._peer(request.peer)
+        soft = self._enter("edit_media", peer)
+        ch = self._lookup(peer)
+        stored = ch["messages"].get(int(request.id))
+        if stored is None:
+            raise errors.MessageIdInvalidError(request=None)
+        if stored["document"] != int(request.media.id.id):
+            raise errors.MediaInvalidError(request=None)
+        cover = int(request.media.video_cover.id)
+        if cover not in self.photos:
+            raise errors.PhotoInvalidError(request=None)
+        if stored.get("cover") == cover:
+            raise errors.MessageNotModifiedError(request=None)
+        if soft != "unpersisted":
+            stored["cover"] = cover
+        return types.Updates(updates=[], users=[], chats=[], date=datetime.datetime(2026, 1, 2, tzinfo=datetime.timezone.utc), seq=0)
+
     def save_part(self, file_id: int, part: int, total_parts: int | None, data: bytes) -> bool:
         """`upload.saveFilePart` (`total_parts` None) or `upload.saveBigFilePart`: keep the part under its file id."""
         method = "save_file_part" if total_parts is None else "save_big_file_part"
-        if not self._enter(method, part=part):
+        if self._enter(method, part=part) is not None:
             return False
         up = self.uploads.setdefault(file_id, {"big": False, "total_parts": None, "parts": {}})
         if total_parts is not None:

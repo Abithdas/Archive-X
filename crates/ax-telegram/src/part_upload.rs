@@ -23,6 +23,7 @@ use crate::safe_move::telegram_class;
 use crate::send_retry::{
     flood_wait_seconds, Pause, UploadKey, UploadLedger, UPLOAD_MAX_WORKERS, UPLOAD_PART_BYTES, UPLOAD_PART_MAX_ATTEMPTS, UPLOAD_PART_STALL_SECONDS, UPLOAD_SMALL_FILE_BYTES,
 };
+pub use crate::InputFile;
 use crate::{TelegramApi, TelegramError};
 
 /// What the governor says about uploads.
@@ -54,22 +55,6 @@ impl PartPacing for NoPacing {
     type Slot = ();
 
     async fn slot(&self) {}
-}
-
-/// The uploaded file, for the message that uses it (`InputFile` with its MD5 for a small file, `InputFileBig` for a big one).
-#[derive(Clone, Debug, PartialEq)]
-pub struct InputFile {
-    pub id: i64,
-    pub parts: i64,
-    pub name: String,
-    /// The file's MD5 (hex) for a small file; `None` for a big one.
-    pub md5: Option<String>,
-}
-
-impl InputFile {
-    pub fn big(&self) -> bool {
-        self.md5.is_none()
-    }
 }
 
 /// Why an upload did not go through (Python's exceptions, with their texts).

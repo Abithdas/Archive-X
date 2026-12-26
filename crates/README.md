@@ -92,6 +92,8 @@ Python's and `tests/transfer.rs` replays it.
 `ax_telegram::send_retry` holds the sender's retries (a short fault tried again after a growing pause, a FloodWait of up to 90 s waited out), the status said while Telegram finishes an upload, the ledger that lets a failed upload continue from its last good part, and the check that Telegram dropped an upload's parts; `gen_send_retry_vectors.py` records Python's on a fake clock and `tests/send_retry.rs` replays it on Tokio's paused one.
 `ax_telegram::part_upload` sends a file in 512 KiB parts under one file id (`saveFilePart` up to 10 MiB, `saveBigFilePart` above), several parts at once within the governor's limit, each part tried again on its own, and continues a failed upload from its last good part through the ledger; `gen_part_upload_vectors.py` records Python's through the Python fake Telegram and `tests/part_upload.rs` replays it on the Rust one.
 
+`ax_telegram::cover` gives a video its custom cover: the contact sheet uploaded (once for both its uses while Telegram accepts that), registered as a photo and attached, and Telegram must show it afterwards; it also finds the one message an upload made after a lost answer. `gen_cover_vectors.py` records Python's through the Python fake Telegram and `tests/cover.rs` replays it on the Rust one.
+
 ```bash
 python tools/parity/gen_fake_telegram_vectors.py     # record the Python fake's answers
 python tools/parity/gen_range_vectors.py             # record Python's range read on the fake

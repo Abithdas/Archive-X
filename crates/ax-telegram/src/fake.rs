@@ -16,12 +16,16 @@ use std::sync::{Mutex, MutexGuard};
 
 use serde_json::Value;
 
-use crate::{bare, check_precise, marked, Channel, Document, FileLocation, Me, Message, Result, TelegramApi, TelegramError, Upload, Video, HISTORY_PAGE};
+use crate::{bare, check_precise, marked, Channel, Document, FileLocation, InputFile, Me, Message, Result, TelegramApi, TelegramError, Upload, Video, HISTORY_PAGE};
 
 /// The access hash of every fake document.
 pub const ACCESS_HASH: i64 = 0x5EED;
 /// The id of the first document the fake creates, unless the world already has higher ones.
 pub const FIRST_DOCUMENT_ID: i64 = 90000;
+/// The file id of the first file the fake's `upload_bytes` makes.
+pub const FIRST_UPLOAD_ID: i64 = 700000;
+/// The id of the first photo the fake makes of an upload.
+pub const FIRST_PHOTO_ID: i64 = 800000;
 const DEFAULT_DATE: &str = "2026-01-01T00:00:00+00:00";
 const SENT_DATE: &str = "2026-01-02T00:00:00+00:00";
 
@@ -54,6 +58,8 @@ struct StoredMessage {
     text: String,
     document: Option<i64>,
     forwarded_from: Option<i64>,
+    /// The photo id of the video's custom cover.
+    cover: Option<i64>,
 }
 
 #[derive(Debug)]
@@ -94,6 +100,9 @@ struct World {
     log: Vec<(String, Option<i64>)>,
     reads: Vec<(i64, i64, i64)>,
     uploads: BTreeMap<i64, Uploaded>,
+    next_upload: i64,
+    photos: std::collections::BTreeSet<i64>,
+    next_photo: i64,
 }
 
 /// The fake Telegram. Every call is counted ([`FakeTelegram::calls`]) and logged with its channel ([`FakeTelegram::log`]).
@@ -143,9 +152,14 @@ impl World {
         self.enter_part(method, peer, None).map(|_| ())
     }
 
-    /// [`World::enter`] for a call about one part of an upload: a fault with `part` counts that part's calls. `Ok(false)` when the
-    /// scripted answer is a refusal (`"refused"`).
-    fn enter_part(&mut self, method: &str, peer: Option<i64>, part: Option<i64>) -> Result<bool> {
+    /// [`World::enter_part`] for a call that is not about a part.
+    fn enter_soft(&mut self, method: &str, peer: Option<i64>) -> Result<Option<String>> {
+        self.enter_part(method, peer, None)
+    }
+
+    /// [`World::enter`] for a call about one part of an upload: a fault with `part` counts that part's calls. A fault that is not an
+    /// error (`"refused"`: the call answers false; `"unpersisted"`: an edit is answered but not kept) is returned by its name.
+    fn enter_part(&mut self, method: &str, peer: Option<i64>, part: Option<i64>) -> Result<Option<String>> {
         let n = {
             let count = self.calls.entry(method.to_string()).or_insert(0);
             *count += 1;
@@ -159,10 +173,10 @@ impl World {
         self.log.push((method.to_string(), peer));
         let hit = |f: &&Fault| f.method == method && if f.part.is_some() { f.part == part && Some(f.call) == n_part } else { f.call == n };
         let Some(fault) = self.faults.iter().find(hit).cloned() else {
-            return Ok(true);
+            return Ok(None);
         };
-        if fault.error == "refused" {
-            return Ok(false);
+        if fault.error == "refused" || fault.error == "unpersisted" {
+            return Ok(Some(fault.error));
         }
         Err(match fault.error.as_str() {
             "flood_wait" => TelegramError::FloodWait { seconds: fault.seconds },
@@ -176,6 +190,8 @@ impl World {
             "channel_private" => TelegramError::ChannelPrivate,
             "connection" => TelegramError::Connection("Connection to Telegram failed".into()),
             "timeout" => TelegramError::Timeout,
+            "file_parts_invalid" => TelegramError::Rpc("FILE_PARTS_INVALID".into()),
+            "message_not_modified" => TelegramError::MessageNotModified,
             other => panic!("unknown fault {other:?}"),
         })
     }
@@ -195,9 +211,9 @@ impl World {
         }
     }
 
-    fn document(&self, id: i64) -> Document {
+    fn document(&self, id: i64, cover: Option<i64>) -> Document {
         let d = &self.documents[&id];
-        Document { id, access_hash: ACCESS_HASH, file_reference: self.reference(id), name: d.name.clone(), mime: d.mime.clone(), size: d.size, video: d.video.clone() }
+        Document { id, access_hash: ACCESS_HASH, file_reference: self.reference(id), name: d.name.clone(), mime: d.mime.clone(), size: d.size, video: d.video.clone(), cover }
     }
 
     fn message(&self, m: &StoredMessage) -> Message {
@@ -206,7 +222,7 @@ impl World {
             peer: m.peer,
             text: m.text.clone(),
             date: m.date.clone(),
-            document: m.document.map(|id| self.document(id)),
+            document: m.document.map(|id| self.document(id, m.cover)),
             photo: None,
             forwarded_from: m.forwarded_from,
         }
@@ -259,7 +275,10 @@ impl FakeTelegram {
                 };
                 let id = int(m, "id");
                 let forwarded_from = m["forwarded_from"].as_i64().map(marked);
-                messages.insert(id, StoredMessage { id, peer, date: text_or(m, "date", DEFAULT_DATE), text: text(m, "text"), document, forwarded_from });
+                messages.insert(
+                    id,
+                    StoredMessage { id, peer, date: text_or(m, "date", DEFAULT_DATE), text: text(m, "text"), document, forwarded_from, cover: m["cover"].as_i64() },
+                );
             }
             let next_id = messages.keys().next_back().copied().unwrap_or(0) + 1;
             channels.insert(peer, StoredChannel { title: text(ch, "title"), messages, next_id });
@@ -290,6 +309,9 @@ impl FakeTelegram {
             log: Vec::new(),
             reads: Vec::new(),
             uploads: BTreeMap::new(),
+            next_upload: FIRST_UPLOAD_ID,
+            photos: Default::default(),
+            next_photo: FIRST_PHOTO_ID,
         };
         Self { world: Mutex::new(world) }
     }
@@ -386,7 +408,7 @@ impl TelegramApi for FakeTelegram {
             doc_id,
             StoredDocument { name: upload.name.clone(), mime: upload.mime.clone(), size: upload.size, video: upload.video.clone(), generation: 0, reads: 0 },
         );
-        let stored = StoredMessage { id: 0, peer, date: SENT_DATE.into(), text: caption.into(), document: Some(doc_id), forwarded_from: None };
+        let stored = StoredMessage { id: 0, peer, date: SENT_DATE.into(), text: caption.into(), document: Some(doc_id), forwarded_from: None, cover: None };
         Ok(w.post(peer, stored))
     }
 
@@ -426,7 +448,7 @@ impl TelegramApi for FakeTelegram {
 
     async fn save_file_part(&self, file_id: i64, part: i64, bytes: &[u8]) -> Result<bool> {
         let mut w = self.world();
-        if !w.enter_part("save_file_part", None, Some(part))? {
+        if w.enter_part("save_file_part", None, Some(part))?.is_some() {
             return Ok(false);
         }
         let up = w.uploads.entry(file_id).or_default();
@@ -436,7 +458,7 @@ impl TelegramApi for FakeTelegram {
 
     async fn save_big_file_part(&self, file_id: i64, part: i64, total_parts: i64, bytes: &[u8]) -> Result<bool> {
         let mut w = self.world();
-        if !w.enter_part("save_big_file_part", None, Some(part))? {
+        if w.enter_part("save_big_file_part", None, Some(part))?.is_some() {
             return Ok(false);
         }
         let up = w.uploads.entry(file_id).or_default();
@@ -444,6 +466,58 @@ impl TelegramApi for FakeTelegram {
         up.total_parts = Some(total_parts);
         up.parts.insert(part, bytes.to_vec());
         Ok(true)
+    }
+
+    async fn upload_bytes(&self, name: &str, bytes: &[u8]) -> Result<InputFile> {
+        let mut w = self.world();
+        w.enter("upload_file", None)?;
+        let id = w.next_upload;
+        w.next_upload += 1;
+        let part = crate::send_retry::UPLOAD_PART_BYTES as usize;
+        let big = bytes.len() as i64 > crate::send_retry::UPLOAD_SMALL_FILE_BYTES;
+        let parts: BTreeMap<i64, Vec<u8>> =
+            if bytes.is_empty() { BTreeMap::from([(0, Vec::new())]) } else { bytes.chunks(part).enumerate().map(|(i, c)| (i as i64, c.to_vec())).collect() };
+        let count = parts.len() as i64;
+        w.uploads.insert(id, Uploaded { big, total_parts: big.then_some(count), parts });
+        let name = if name.is_empty() { "file".to_string() } else { name.to_string() };
+        let md5 = (!big).then(|| format!("{:x}", md5::compute(bytes)));
+        Ok(InputFile { id, parts: count, name, md5 })
+    }
+
+    async fn upload_photo(&self, peer: i64, file: &InputFile) -> Result<i64> {
+        let mut w = self.world();
+        w.channel("upload_media", peer)?;
+        let whole = w.uploads.get(&file.id).is_some_and(|u| u.parts.len() as i64 == file.parts && (0..file.parts).all(|i| u.parts.contains_key(&i)));
+        if !whole {
+            return Err(TelegramError::Rpc("FILE_PARTS_INVALID".into()));
+        }
+        let id = w.next_photo;
+        w.next_photo += 1;
+        w.photos.insert(id);
+        Ok(id)
+    }
+
+    async fn edit_cover(&self, peer: i64, id: i64, document: &Document, cover: i64) -> Result<Message> {
+        let mut w = self.world();
+        let peer = marked(peer);
+        let soft = w.enter_soft("edit_media", Some(peer))?;
+        w.lookup(peer)?;
+        let known_photo = w.photos.contains(&cover);
+        let stored = w.channels.get_mut(&peer).expect("looked up").messages.get_mut(&id).ok_or(TelegramError::MessageIdInvalid)?;
+        if stored.document != Some(document.id) {
+            return Err(TelegramError::Rpc("MEDIA_INVALID".into()));
+        }
+        if !known_photo {
+            return Err(TelegramError::Rpc("PHOTO_INVALID".into()));
+        }
+        if stored.cover == Some(cover) {
+            return Err(TelegramError::MessageNotModified);
+        }
+        if soft.as_deref() != Some("unpersisted") {
+            stored.cover = Some(cover);
+        }
+        let stored = stored.clone();
+        Ok(w.message(&stored))
     }
 
     async fn get_file(&self, location: &FileLocation, offset: i64, limit: i64) -> Result<Vec<u8>> {

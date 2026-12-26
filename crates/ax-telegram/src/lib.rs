@@ -10,6 +10,7 @@
 
 pub mod caption;
 pub mod channels;
+pub mod cover;
 pub mod fake;
 pub mod limits;
 pub mod local_scan;
@@ -108,6 +109,8 @@ pub struct Document {
     pub mime: String,
     pub size: i64,
     pub video: Option<Video>,
+    /// The photo id of the video's custom cover (`MessageMediaDocument.video_cover`), when it has one.
+    pub cover: Option<i64>,
 }
 
 impl Document {
@@ -136,6 +139,22 @@ pub struct FileLocation {
     pub id: i64,
     pub access_hash: i64,
     pub file_reference: Vec<u8>,
+}
+
+/// A file uploaded in parts, for the request that uses it (`InputFile` with its MD5 for a file of up to 10 MiB, `InputFileBig` above).
+#[derive(Clone, Debug, PartialEq)]
+pub struct InputFile {
+    pub id: i64,
+    pub parts: i64,
+    pub name: String,
+    /// The file's MD5 (hex) for a small file; `None` for a big one.
+    pub md5: Option<String>,
+}
+
+impl InputFile {
+    pub fn big(&self) -> bool {
+        self.md5.is_none()
+    }
 }
 
 /// A file to send. The real client reads its bytes from `path`; the fake only needs the name, size and type.
@@ -168,6 +187,8 @@ pub enum TelegramError {
     Connection(String),
     /// No answer came in time (Python's `TimeoutError`).
     Timeout,
+    /// Another of Telegram's refusals, by its name (`FILE_PARTS_INVALID`, `MEDIA_INVALID`, `PHOTO_INVALID`, …).
+    Rpc(String),
     /// No such channel or user is known to this account.
     NotFound(String),
 }
@@ -188,6 +209,7 @@ impl TelegramError {
             Self::MediaEmpty => "media_empty",
             Self::Connection(_) => "connection",
             Self::Timeout => "timeout",
+            Self::Rpc(_) => "rpc",
             Self::NotFound(_) => "not_found",
         }
     }
@@ -200,6 +222,7 @@ impl fmt::Display for TelegramError {
             Self::Connection(what) => write!(f, "Connection to Telegram failed: {what}"),
             Self::NotFound(what) => write!(f, "Not found on Telegram: {what}"),
             Self::Timeout => write!(f, "Telegram did not answer in time"),
+            Self::Rpc(name) => write!(f, "Telegram refused the request ({name})"),
             other => write!(f, "Telegram refused the request ({})", other.kind().to_uppercase()),
         }
     }
@@ -246,6 +269,25 @@ pub trait TelegramApi: Send + Sync {
     fn save_file_part(&self, file_id: i64, part: i64, bytes: &[u8]) -> impl Future<Output = Result<bool>> + Send {
         let _ = (file_id, part, bytes);
         std::future::ready(Err(TelegramError::NotFound("upload.saveFilePart".into())))
+    }
+
+    /// Upload bytes held in memory, in 512 KiB parts (Telethon's `upload_file`, used for covers).
+    fn upload_bytes(&self, name: &str, bytes: &[u8]) -> impl Future<Output = Result<InputFile>> + Send {
+        let _ = (name, bytes);
+        std::future::ready(Err(TelegramError::NotFound("upload_file".into())))
+    }
+
+    /// Make an uploaded file a photo of this account (`messages.uploadMedia` with `InputMediaUploadedPhoto`); answers the photo's id.
+    fn upload_photo(&self, peer: i64, file: &InputFile) -> impl Future<Output = Result<i64>> + Send {
+        let _ = (peer, file);
+        std::future::ready(Err(TelegramError::NotFound("messages.uploadMedia".into())))
+    }
+
+    /// Give a video message a custom cover, keeping its document (`messages.editMessage` with `InputMediaDocument(video_cover=…)`).
+    /// The same cover again is refused ([`TelegramError::MessageNotModified`]).
+    fn edit_cover(&self, peer: i64, id: i64, document: &Document, cover: i64) -> impl Future<Output = Result<Message>> + Send {
+        let _ = (peer, id, document, cover);
+        std::future::ready(Err(TelegramError::NotFound("messages.editMessage".into())))
     }
 
     /// One part of a larger file (`upload.saveBigFilePart`), which also says how many parts the file has.
