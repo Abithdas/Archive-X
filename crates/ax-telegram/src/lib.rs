@@ -16,6 +16,7 @@ pub mod delivery_pipeline;
 pub mod fake;
 pub mod html;
 pub mod limits;
+pub mod local_prepare;
 pub mod local_scan;
 pub mod local_send;
 pub mod local_upload;
