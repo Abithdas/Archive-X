@@ -127,6 +127,7 @@ jobs:
       - run: python tools/parity/gen_snapshot_frames_vectors.py --check
       - run: python tools/parity/gen_smart_thumbnail_vectors.py --check
       - run: python tools/parity/gen_thumbnail_entry_vectors.py --check
+      - run: python tools/parity/gen_snapshot_tools_vectors.py --check
       # ax-config (data folder, start-up, queued moves and restores) replays what Python's config.py and main.py did in temporary folders
       - run: python tools/parity/gen_config_constants.py --check
       - run: python tools/parity/gen_layout_vectors.py --check

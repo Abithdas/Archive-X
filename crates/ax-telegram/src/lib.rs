@@ -39,6 +39,7 @@ pub mod send_settings;
 pub mod send_video;
 pub mod smart_thumbnail;
 pub mod snapshot_frames;
+pub mod snapshot_tools;
 pub mod split;
 pub mod split_send;
 pub mod thumbnail_capture;

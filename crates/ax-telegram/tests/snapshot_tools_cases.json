@@ -1,0 +1,372 @@
+{
+ "folders": [
+  {
+   "distinct": 1,
+   "diversity": [
+    2,
+    1
+   ],
+   "frames": [
+    "red.jpg",
+    "red_copy.jpg"
+   ],
+   "label": "one picture twice"
+  },
+  {
+   "distinct": 2,
+   "diversity": [
+    2,
+    2
+   ],
+   "frames": [
+    "red.jpg",
+    "red_q50.jpg"
+   ],
+   "label": "re-encoded"
+  },
+  {
+   "distinct": 6,
+   "diversity": [
+    6,
+    6
+   ],
+   "frames": [
+    "red.jpg",
+    "blue.jpg",
+    "gradient.jpg",
+    "gray.jpg",
+    "olive.jpg",
+    "stripes.png"
+   ],
+   "label": "all different"
+  },
+  {
+   "distinct": 2,
+   "diversity": [
+    2,
+    2
+   ],
+   "frames": [
+    "gradient.jpg",
+    "gradient_big.jpg"
+   ],
+   "label": "the same picture larger"
+  },
+  {
+   "distinct": 2,
+   "diversity": [
+    0,
+    0
+   ],
+   "frames": [
+    "red.jpg",
+    "text.jpg",
+    "blue.jpg"
+   ],
+   "label": "an unreadable frame"
+  },
+  {
+   "distinct": 1,
+   "diversity": [
+    0,
+    0
+   ],
+   "frames": [
+    "red.jpg",
+    "olive_cut_half.jpg"
+   ],
+   "label": "a truncated frame"
+  },
+  {
+   "distinct": 0,
+   "diversity": [
+    0,
+    0
+   ],
+   "frames": [
+    "zeros.jpg",
+    "tiny.jpg"
+   ],
+   "label": "only unreadable"
+  },
+  {
+   "distinct": 2,
+   "diversity": [
+    2,
+    2
+   ],
+   "frames": [
+    "red.jpg"
+   ],
+   "label": "other names ignored",
+   "others": {
+    "Frame_03.jpg": "blue.jpg",
+    "frame_.jpg": "gray.jpg",
+    "frame_02.png": "blue.jpg",
+    "other.jpg": "blue.jpg"
+   }
+  },
+  {
+   "distinct": 0,
+   "diversity": [
+    0,
+    0
+   ],
+   "frames": [],
+   "label": "empty"
+  },
+  {
+   "distinct": 0,
+   "diversity": [
+    0,
+    0
+   ],
+   "label": "missing",
+   "missing": true
+  },
+  {
+   "distinct": 1,
+   "diversity": [
+    0,
+    0
+   ],
+   "frames": [
+    "red.jpg",
+    "stripes_bad_crc.png"
+   ],
+   "label": "a broken png frame"
+  }
+ ],
+ "runs": [
+  {
+   "cmd": [
+    "sh",
+    "-c",
+    "printf out; printf err >&2"
+   ],
+   "code": 0,
+   "label": "success",
+   "stderr": "err",
+   "stderr_len": 3,
+   "stdout": "out",
+   "stdout_len": 3,
+   "timeout": 5
+  },
+  {
+   "cmd": [
+    "sh",
+    "-c",
+    "printf boom >&2; exit 3"
+   ],
+   "code": 3,
+   "label": "an exit code",
+   "stderr": "boom",
+   "stderr_len": 4,
+   "stdout": "",
+   "stdout_len": 0,
+   "timeout": 5
+  },
+  {
+   "cmd": [
+    "sh",
+    "-c",
+    "kill -TERM $$"
+   ],
+   "code": -15,
+   "label": "a signal",
+   "stderr": "",
+   "stderr_len": 0,
+   "stdout": "",
+   "stdout_len": 0,
+   "timeout": 5
+  },
+  {
+   "cmd": [
+    "sh",
+    "-c",
+    "head -c 300000 /dev/zero; head -c 200000 /dev/zero >&2"
+   ],
+   "code": 0,
+   "label": "a large output",
+   "stderr": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+   "stderr_len": 200000,
+   "stdout": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+   "stdout_len": 300000,
+   "timeout": 5
+  },
+  {
+   "cmd": [
+    "sh",
+    "-c",
+    "sleep 5"
+   ],
+   "error": "TimeoutExpired",
+   "label": "a timeout",
+   "text": "Command '['sh', '-c', 'sleep 5']' timed out after 1 seconds",
+   "timeout": 1
+  },
+  {
+   "cmd": [
+    "/nonexistent/ffmpeg",
+    "-y"
+   ],
+   "error": "FileNotFoundError",
+   "label": "no such program",
+   "text": "[Errno 2] No such file or directory: '/nonexistent/ffmpeg'",
+   "timeout": 5
+  },
+  {
+   "cmd": [
+    "sh",
+    "-c",
+    "printf ok"
+   ],
+   "code": 0,
+   "control": "never",
+   "label": "watchdog, success",
+   "stderr": "",
+   "stderr_len": 0,
+   "stdout": "ok",
+   "stdout_len": 2,
+   "timeout": 5
+  },
+  {
+   "cmd": [
+    "sh",
+    "-c",
+    "exit 7"
+   ],
+   "code": 7,
+   "control": "never",
+   "label": "watchdog, an exit code",
+   "stderr": "",
+   "stderr_len": 0,
+   "stdout": "",
+   "stdout_len": 0,
+   "timeout": 5
+  },
+  {
+   "cmd": [
+    "sh",
+    "-c",
+    "sleep 5"
+   ],
+   "control": "always",
+   "error": "RuntimeError",
+   "label": "watchdog, cancelled",
+   "text": "Snapshot FFmpeg stopped by the per-video watchdog",
+   "timeout": 5
+  },
+  {
+   "cmd": [
+    "sh",
+    "-c",
+    "sleep 5"
+   ],
+   "control": 3,
+   "error": "RuntimeError",
+   "label": "watchdog, cancelled later",
+   "text": "Snapshot FFmpeg stopped by the per-video watchdog",
+   "timeout": 5
+  },
+  {
+   "cmd": [
+    "sh",
+    "-c",
+    "sleep 5"
+   ],
+   "control": "never",
+   "error": "TimeoutExpired",
+   "label": "watchdog, a timeout",
+   "text": "Command '['sh', '-c', 'sleep 5']' timed out after 1 seconds",
+   "timeout": 1
+  },
+  {
+   "cmd": [
+    "/nonexistent/ffmpeg"
+   ],
+   "control": "never",
+   "error": "FileNotFoundError",
+   "label": "watchdog, no such program",
+   "text": "[Errno 2] No such file or directory: '/nonexistent/ffmpeg'",
+   "timeout": 5
+  }
+ ],
+ "validate": [
+  {
+   "name": "blue.jpg",
+   "ok": true
+  },
+  {
+   "name": "gradient.jpg",
+   "ok": true
+  },
+  {
+   "name": "gradient_big.jpg",
+   "ok": true
+  },
+  {
+   "name": "gradient_dot.jpg",
+   "ok": true
+  },
+  {
+   "name": "gray.jpg",
+   "ok": true
+  },
+  {
+   "name": "olive.jpg",
+   "ok": true
+  },
+  {
+   "error": "OSError",
+   "name": "olive_cut_half.jpg",
+   "text": "Truncated File Read"
+  },
+  {
+   "error": "OSError",
+   "name": "olive_cut_header.jpg",
+   "text": "Truncated File Read"
+  },
+  {
+   "name": "red.jpg",
+   "ok": true
+  },
+  {
+   "name": "red_copy.jpg",
+   "ok": true
+  },
+  {
+   "name": "red_q50.jpg",
+   "ok": true
+  },
+  {
+   "name": "stripes.png",
+   "ok": true
+  },
+  {
+   "error": "SyntaxError",
+   "name": "stripes_bad_crc.png",
+   "text": "broken PNG file (bad header checksum in b'IDAT')"
+  },
+  {
+   "error": "UnidentifiedImageError",
+   "name": "text.jpg",
+   "text": "cannot identify image file '<path>'"
+  },
+  {
+   "error": "RuntimeError",
+   "name": "tiny.jpg",
+   "text": "snapshot JPEG is missing or too small"
+  },
+  {
+   "error": "UnidentifiedImageError",
+   "name": "zeros.jpg",
+   "text": "cannot identify image file '<path>'"
+  },
+  {
+   "error": "RuntimeError",
+   "name": "(missing)",
+   "text": "snapshot JPEG is missing or too small"
+  }
+ ]
+}
