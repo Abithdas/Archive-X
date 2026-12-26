@@ -1,0 +1,6395 @@
+{
+ "clock": 1767000000.25,
+ "good": {
+  "corrupt_frames": [],
+  "frame_count": 36,
+  "ready": true
+ },
+ "meta": {
+  "audio_codec": "aac",
+  "duration": 12.5,
+  "height": 720,
+  "width": 1280
+ },
+ "names": [
+  {
+   "mtime_ns": 1767000000123456789,
+   "name": "fe8cb8e9d8d43d54b235900005c8e0ee895e5ee8310b7d52988a64730422eec7.json",
+   "resolved": "/data/Videos/movie.mp4",
+   "size": 400000
+  },
+  {
+   "mtime_ns": 1767000000123456789,
+   "name": "fe8cb8e9d8d43d54b235900005c8e0ee895e5ee8310b7d52988a64730422eec7.json",
+   "resolved": "/data/Videos/Movie.MP4",
+   "size": 400000
+  },
+  {
+   "mtime_ns": 0,
+   "name": "504d1ba023953e26a633c91ca3220765bc74d85cd171d06493947346bdec4b96.json",
+   "resolved": "C:\\Users\\Ann\\Videos\\Holiday Film.mkv",
+   "size": 1
+  },
+  {
+   "mtime_ns": 1600000000000000001,
+   "name": "fc298a05fef31f0bb84c927afd75a1350d146ad224339a51108c9cf20d0e7ad7.json",
+   "resolved": "/srv/Ünïcode Straße/ﬁlm.mp4",
+   "size": 5000000000
+  }
+ ],
+ "now": "2026-12-26T10:00:00+00:00",
+ "prepares": [
+  {
+   "activity": [],
+   "calls": [
+    [
+     "ensure_assets",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false
+    ],
+    [
+     "ensure_contact_sheet",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false,
+     null
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames"
+    ],
+    [
+     "save_frame_validation",
+     "<folder>/frames",
+     {
+      "corrupt_frames": [],
+      "frame_count": 36,
+      "ready": true
+     }
+    ],
+    [
+     "build_grid_sprite",
+     "<folder>/frames"
+    ],
+    [
+     "oshash_file",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "phash",
+     "<folder>/frames",
+     12.5
+    ],
+    [
+     "prepare_index",
+     "<folder>/movie.mp4"
+    ]
+   ],
+   "label": "without a job",
+   "logs": [],
+   "manifests": [
+    {
+     "index_stage": {
+      "message_id": 77,
+      "source_channel": -5,
+      "source_size": 400000
+     },
+     "mtime_ns": "<mtime>",
+     "path": "<path>",
+     "prepared_at": 1767000000.25,
+     "size": 400000,
+     "uploaded_oshash": "up-hash",
+     "video_meta": {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     "video_phash": "up-ph"
+    }
+   ],
+   "result": {
+    "ok": [
+     "<folder>/rep.jpg",
+     "<folder>/sheet.jpg"
+    ]
+   }
+  },
+  {
+   "activity": [
+    [
+     "Preparing snapshot assets for movie.mp4",
+     "Transfer preparation · snapshots and contact sheet",
+     "movie.mp4",
+     "telegram_transfer.assets_prepare_started",
+     {
+      "metadata": {
+       "audio_codec": "aac",
+       "duration": 12.5,
+       "height": 720,
+       "width": 1280
+      },
+      "source_bytes": 400000,
+      "source_filename": "movie.mp4",
+      "source_path": "<folder>/movie.mp4"
+     }
+    ],
+    [
+     "Transfer assets verified for movie.mp4",
+     "Transfer preparation · assets verified",
+     "movie.mp4",
+     "telegram_transfer.assets_prepare_completed",
+     {
+      "contact_sheet_bytes": 2500,
+      "contact_sheet_columns": 6,
+      "contact_sheet_path": "<folder>/sheet.jpg",
+      "contact_sheet_rows": 6,
+      "metadata": {
+       "audio_codec": "aac",
+       "duration": 12.5,
+       "height": 720,
+       "width": 1280
+      },
+      "representative_bytes": 1500,
+      "representative_path": "<folder>/rep.jpg",
+      "snapshot_frames": 36,
+      "source_filename": "movie.mp4"
+     }
+    ]
+   ],
+   "calls": [
+    [
+     "ensure_assets",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     true
+    ],
+    [
+     "ensure_contact_sheet",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     true,
+     null
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames"
+    ],
+    [
+     "save_frame_validation",
+     "<folder>/frames",
+     {
+      "corrupt_frames": [],
+      "frame_count": 36,
+      "ready": true
+     }
+    ],
+    [
+     "build_grid_sprite",
+     "<folder>/frames"
+    ],
+    [
+     "oshash_file",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "phash",
+     "<folder>/frames",
+     12.5
+    ],
+    [
+     "prepare_index",
+     "<folder>/movie.mp4"
+    ]
+   ],
+   "ctx": true,
+   "label": "with a job",
+   "logs": [],
+   "manifests": [
+    {
+     "index_stage": {
+      "message_id": 77,
+      "source_channel": -5,
+      "source_size": 400000
+     },
+     "mtime_ns": "<mtime>",
+     "path": "<path>",
+     "prepared_at": 1767000000.25,
+     "size": 400000,
+     "uploaded_oshash": "up-hash",
+     "video_meta": {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     "video_phash": "up-ph"
+    }
+   ],
+   "result": {
+    "ok": [
+     "<folder>/rep.jpg",
+     "<folder>/sheet.jpg"
+    ]
+   }
+  },
+  {
+   "activity": [
+    [
+     "Preparing snapshot assets for movie.mp4",
+     "Transfer preparation · snapshots and contact sheet",
+     "movie.mp4",
+     "telegram_transfer.assets_prepare_started",
+     {
+      "metadata": {
+       "audio_codec": "aac",
+       "duration": 12.5,
+       "height": 720,
+       "width": 1280
+      },
+      "source_bytes": 400000,
+      "source_filename": "movie.mp4",
+      "source_path": "<folder>/movie.mp4"
+     }
+    ],
+    [
+     "Transfer assets verified for movie.mp4",
+     "Transfer preparation · assets verified",
+     "movie.mp4",
+     "telegram_transfer.assets_prepare_completed",
+     {
+      "contact_sheet_bytes": 2500,
+      "contact_sheet_columns": 6,
+      "contact_sheet_path": "<folder>/sheet.jpg",
+      "contact_sheet_rows": 6,
+      "metadata": {
+       "audio_codec": "aac",
+       "duration": 12.5,
+       "height": 720,
+       "width": 1280
+      },
+      "representative_bytes": 1500,
+      "representative_path": "<folder>/rep.jpg",
+      "snapshot_frames": 36,
+      "source_filename": "movie.mp4"
+     }
+    ]
+   ],
+   "calls": [
+    [
+     "ensure_assets",
+     "<folder>/movie.mp4",
+     "abc",
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     true,
+     true
+    ],
+    [
+     "ensure_contact_sheet",
+     "<folder>/movie.mp4",
+     "abc",
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     true,
+     true,
+     "Shown Name.mp4"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames"
+    ],
+    [
+     "save_frame_validation",
+     "<folder>/frames",
+     {
+      "corrupt_frames": [],
+      "frame_count": 36,
+      "ready": true
+     }
+    ],
+    [
+     "build_grid_sprite",
+     "<folder>/frames"
+    ],
+    [
+     "oshash_file",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "phash",
+     "<folder>/frames",
+     12.5
+    ],
+    [
+     "prepare_index",
+     "<folder>/movie.mp4"
+    ]
+   ],
+   "ctx": true,
+   "display": "Shown Name.mp4",
+   "force": true,
+   "label": "forced, with a shown name",
+   "logs": [],
+   "manifests": [
+    {
+     "index_stage": {
+      "message_id": 77,
+      "source_channel": -5,
+      "source_size": 400000
+     },
+     "mtime_ns": "<mtime>",
+     "path": "<path>",
+     "prepared_at": 1767000000.25,
+     "size": 400000,
+     "uploaded_oshash": "up-hash",
+     "video_meta": {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     "video_phash": "up-ph"
+    }
+   ],
+   "oshash": "abc",
+   "result": {
+    "ok": [
+     "<folder>/rep.jpg",
+     "<folder>/sheet.jpg"
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [],
+   "ctx": true,
+   "label": "no source",
+   "logs": [],
+   "manifests": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Local video source is missing or empty: <folder>/movie.mp4"
+   },
+   "source": null
+  },
+  {
+   "activity": [],
+   "calls": [],
+   "label": "an empty source",
+   "logs": [],
+   "manifests": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Local video source is missing or empty: <folder>/movie.mp4"
+   },
+   "source": 0
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "ensure_assets",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false
+    ]
+   ],
+   "label": "the still failing",
+   "logs": [],
+   "manifests": [],
+   "result": {
+    "error": "OSError",
+    "text": "still failed"
+   },
+   "still": "raise"
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "ensure_assets",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false
+    ],
+    [
+     "ensure_contact_sheet",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false,
+     null
+    ]
+   ],
+   "label": "no still",
+   "logs": [],
+   "manifests": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Archive X representative snapshot is unavailable for movie.mp4"
+   },
+   "still": null
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "ensure_assets",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false
+    ],
+    [
+     "ensure_contact_sheet",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false,
+     null
+    ]
+   ],
+   "label": "an empty contact sheet",
+   "logs": [],
+   "manifests": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Archive X 36-frame contact sheet is unavailable for movie.mp4"
+   },
+   "sheet": 0
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "ensure_assets",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false
+    ],
+    [
+     "ensure_contact_sheet",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false,
+     null
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames"
+    ]
+   ],
+   "label": "the frames not ready",
+   "logs": [],
+   "manifests": [],
+   "quality": {
+    "corrupt_frames": [],
+    "frame_count": 36,
+    "ready": false
+   },
+   "result": {
+    "error": "RuntimeError",
+    "text": "Archive X snapshot validation failed for movie.mp4: 36/36 valid frames"
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "ensure_assets",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false
+    ],
+    [
+     "ensure_contact_sheet",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false,
+     null
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames"
+    ]
+   ],
+   "label": "35 frames",
+   "logs": [],
+   "manifests": [],
+   "quality": {
+    "corrupt_frames": [],
+    "frame_count": 35,
+    "ready": true
+   },
+   "result": {
+    "error": "RuntimeError",
+    "text": "Archive X snapshot validation failed for movie.mp4: 35/36 valid frames"
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "ensure_assets",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false
+    ],
+    [
+     "ensure_contact_sheet",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false,
+     null
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames"
+    ]
+   ],
+   "label": "no frame count",
+   "logs": [],
+   "manifests": [],
+   "quality": {
+    "ready": true
+   },
+   "result": {
+    "error": "RuntimeError",
+    "text": "Archive X snapshot validation failed for movie.mp4: 0/36 valid frames"
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "ensure_assets",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false
+    ],
+    [
+     "ensure_contact_sheet",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false,
+     null
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames"
+    ]
+   ],
+   "label": "a corrupt frame",
+   "logs": [],
+   "manifests": [],
+   "quality": {
+    "corrupt_frames": [
+     "f07.jpg"
+    ],
+    "frame_count": 36,
+    "ready": true
+   },
+   "result": {
+    "error": "RuntimeError",
+    "text": "Archive X snapshot validation failed for movie.mp4: 36/36 valid frames"
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "ensure_assets",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false
+    ],
+    [
+     "ensure_contact_sheet",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false,
+     null
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames"
+    ],
+    [
+     "save_frame_validation",
+     "<folder>/frames",
+     {
+      "corrupt_frames": [],
+      "frame_count": "36",
+      "ready": true
+     }
+    ],
+    [
+     "build_grid_sprite",
+     "<folder>/frames"
+    ],
+    [
+     "oshash_file",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "phash",
+     "<folder>/frames",
+     12.5
+    ],
+    [
+     "prepare_index",
+     "<folder>/movie.mp4"
+    ]
+   ],
+   "label": "the count as text",
+   "logs": [],
+   "manifests": [
+    {
+     "index_stage": {
+      "message_id": 77,
+      "source_channel": -5,
+      "source_size": 400000
+     },
+     "mtime_ns": "<mtime>",
+     "path": "<path>",
+     "prepared_at": 1767000000.25,
+     "size": 400000,
+     "uploaded_oshash": "up-hash",
+     "video_meta": {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     "video_phash": "up-ph"
+    }
+   ],
+   "quality": {
+    "corrupt_frames": [],
+    "frame_count": "36",
+    "ready": true
+   },
+   "result": {
+    "ok": [
+     "<folder>/rep.jpg",
+     "<folder>/sheet.jpg"
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "ensure_assets",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false
+    ],
+    [
+     "ensure_contact_sheet",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false,
+     null
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames"
+    ]
+   ],
+   "label": "the frame check failing",
+   "logs": [],
+   "manifests": [],
+   "quality": "raise",
+   "result": {
+    "error": "OSError",
+    "text": "quality failed"
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "ensure_assets",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false
+    ],
+    [
+     "ensure_contact_sheet",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false,
+     null
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames"
+    ],
+    [
+     "save_frame_validation",
+     "<folder>/frames",
+     {
+      "corrupt_frames": [],
+      "frame_count": 36,
+      "ready": true
+     }
+    ]
+   ],
+   "label": "the receipt not saved",
+   "logs": [],
+   "manifests": [],
+   "receipt": false,
+   "result": {
+    "error": "RuntimeError",
+    "text": "Archive X could not save the 36-frame validation receipt for movie.mp4"
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "ensure_assets",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false
+    ],
+    [
+     "ensure_contact_sheet",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false,
+     null
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames"
+    ],
+    [
+     "save_frame_validation",
+     "<folder>/frames",
+     {
+      "corrupt_frames": [],
+      "frame_count": 36,
+      "ready": true
+     }
+    ],
+    [
+     "build_grid_sprite",
+     "<folder>/frames"
+    ]
+   ],
+   "label": "no grid sprite",
+   "logs": [],
+   "manifests": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Archive X could not build the 36-frame grid sprite for movie.mp4"
+   },
+   "sprite": false
+  },
+  {
+   "activity": [
+    [
+     "Preparing snapshot assets for movie.mp4",
+     "Transfer preparation · snapshots and contact sheet",
+     "movie.mp4",
+     "telegram_transfer.assets_prepare_started",
+     {
+      "metadata": {
+       "audio_codec": "aac",
+       "duration": 12.5,
+       "height": 720,
+       "width": 1280
+      },
+      "source_bytes": 400000,
+      "source_filename": "movie.mp4",
+      "source_path": "<folder>/movie.mp4"
+     }
+    ],
+    [
+     "Transfer assets verified for movie.mp4",
+     "Transfer preparation · assets verified",
+     "movie.mp4",
+     "telegram_transfer.assets_prepare_completed",
+     {
+      "contact_sheet_bytes": 2500,
+      "contact_sheet_columns": 6,
+      "contact_sheet_path": "<folder>/sheet.jpg",
+      "contact_sheet_rows": 6,
+      "metadata": {
+       "audio_codec": "aac",
+       "duration": 12.5,
+       "height": 720,
+       "width": 1280
+      },
+      "representative_bytes": 1500,
+      "representative_path": "<folder>/rep.jpg",
+      "snapshot_frames": 36,
+      "source_filename": "movie.mp4"
+     }
+    ]
+   ],
+   "calls": [
+    [
+     "ensure_assets",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     true
+    ],
+    [
+     "ensure_contact_sheet",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     true,
+     null
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames"
+    ],
+    [
+     "save_frame_validation",
+     "<folder>/frames",
+     {
+      "corrupt_frames": [],
+      "frame_count": 36,
+      "ready": true
+     }
+    ],
+    [
+     "build_grid_sprite",
+     "<folder>/frames"
+    ],
+    [
+     "oshash_file",
+     "<folder>/movie.mp4"
+    ]
+   ],
+   "ctx": true,
+   "hash": "raise",
+   "label": "the fingerprint failing, with a job",
+   "logs": [
+    [
+     "Local delivery playback precompute incomplete for movie.mp4: OSError: hash failed",
+     "WARN"
+    ]
+   ],
+   "manifests": [],
+   "result": {
+    "ok": [
+     "<folder>/rep.jpg",
+     "<folder>/sheet.jpg"
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "ensure_assets",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false
+    ],
+    [
+     "ensure_contact_sheet",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false,
+     null
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames"
+    ],
+    [
+     "save_frame_validation",
+     "<folder>/frames",
+     {
+      "corrupt_frames": [],
+      "frame_count": 36,
+      "ready": true
+     }
+    ],
+    [
+     "build_grid_sprite",
+     "<folder>/frames"
+    ],
+    [
+     "oshash_file",
+     "<folder>/movie.mp4"
+    ]
+   ],
+   "hash": "raise",
+   "label": "the fingerprint failing, without a job",
+   "logs": [],
+   "manifests": [],
+   "result": {
+    "ok": [
+     "<folder>/rep.jpg",
+     "<folder>/sheet.jpg"
+    ]
+   }
+  },
+  {
+   "activity": [
+    [
+     "Preparing snapshot assets for movie.mp4",
+     "Transfer preparation · snapshots and contact sheet",
+     "movie.mp4",
+     "telegram_transfer.assets_prepare_started",
+     {
+      "metadata": {
+       "audio_codec": "aac",
+       "duration": 12.5,
+       "height": 720,
+       "width": 1280
+      },
+      "source_bytes": 400000,
+      "source_filename": "movie.mp4",
+      "source_path": "<folder>/movie.mp4"
+     }
+    ],
+    [
+     "Transfer assets verified for movie.mp4",
+     "Transfer preparation · assets verified",
+     "movie.mp4",
+     "telegram_transfer.assets_prepare_completed",
+     {
+      "contact_sheet_bytes": 2500,
+      "contact_sheet_columns": 6,
+      "contact_sheet_path": "<folder>/sheet.jpg",
+      "contact_sheet_rows": 6,
+      "metadata": {
+       "audio_codec": "aac",
+       "duration": 12.5,
+       "height": 720,
+       "width": 1280
+      },
+      "representative_bytes": 1500,
+      "representative_path": "<folder>/rep.jpg",
+      "snapshot_frames": 36,
+      "source_filename": "movie.mp4"
+     }
+    ]
+   ],
+   "calls": [
+    [
+     "ensure_assets",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     true
+    ],
+    [
+     "ensure_contact_sheet",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     true,
+     null
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames"
+    ],
+    [
+     "save_frame_validation",
+     "<folder>/frames",
+     {
+      "corrupt_frames": [],
+      "frame_count": 36,
+      "ready": true
+     }
+    ],
+    [
+     "build_grid_sprite",
+     "<folder>/frames"
+    ],
+    [
+     "oshash_file",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "phash",
+     "<folder>/frames",
+     12.5
+    ],
+    [
+     "prepare_index",
+     "<folder>/movie.mp4"
+    ]
+   ],
+   "ctx": true,
+   "label": "the index failing",
+   "logs": [
+    [
+     "Local delivery playback precompute incomplete for movie.mp4: OSError: stage failed",
+     "WARN"
+    ]
+   ],
+   "manifests": [],
+   "result": {
+    "ok": [
+     "<folder>/rep.jpg",
+     "<folder>/sheet.jpg"
+    ]
+   },
+   "stage": "raise"
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "ensure_assets",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false
+    ],
+    [
+     "ensure_contact_sheet",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false,
+     null
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames"
+    ],
+    [
+     "save_frame_validation",
+     "<folder>/frames",
+     {
+      "corrupt_frames": [],
+      "frame_count": 36,
+      "ready": true
+     }
+    ],
+    [
+     "build_grid_sprite",
+     "<folder>/frames"
+    ],
+    [
+     "oshash_file",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "phash",
+     "<folder>/frames",
+     12.5
+    ],
+    [
+     "prepare_index",
+     "<folder>/movie.mp4"
+    ]
+   ],
+   "label": "no index staged",
+   "logs": [],
+   "manifests": [
+    {
+     "index_stage": {},
+     "mtime_ns": "<mtime>",
+     "path": "<path>",
+     "prepared_at": 1767000000.25,
+     "size": 400000,
+     "uploaded_oshash": "up-hash",
+     "video_meta": {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     "video_phash": "up-ph"
+    }
+   ],
+   "result": {
+    "ok": [
+     "<folder>/rep.jpg",
+     "<folder>/sheet.jpg"
+    ]
+   },
+   "stage": null
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "ensure_assets",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false
+    ],
+    [
+     "ensure_contact_sheet",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false,
+     null
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames"
+    ],
+    [
+     "save_frame_validation",
+     "<folder>/frames",
+     {
+      "corrupt_frames": [],
+      "frame_count": 36,
+      "ready": true
+     }
+    ],
+    [
+     "build_grid_sprite",
+     "<folder>/frames"
+    ],
+    [
+     "oshash_file",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "phash",
+     "<folder>/frames",
+     12.5
+    ],
+    [
+     "prepare_index",
+     "<folder>/movie.mp4"
+    ]
+   ],
+   "label": "no perceptual hash",
+   "logs": [],
+   "manifests": [
+    {
+     "index_stage": {
+      "message_id": 77,
+      "source_channel": -5,
+      "source_size": 400000
+     },
+     "mtime_ns": "<mtime>",
+     "path": "<path>",
+     "prepared_at": 1767000000.25,
+     "size": 400000,
+     "uploaded_oshash": "up-hash",
+     "video_meta": {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     "video_phash": ""
+    }
+   ],
+   "phash": null,
+   "result": {
+    "ok": [
+     "<folder>/rep.jpg",
+     "<folder>/sheet.jpg"
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "ensure_assets",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": "7.25",
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false
+    ],
+    [
+     "ensure_contact_sheet",
+     "<folder>/movie.mp4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": "7.25",
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false,
+     null
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames"
+    ],
+    [
+     "save_frame_validation",
+     "<folder>/frames",
+     {
+      "corrupt_frames": [],
+      "frame_count": 36,
+      "ready": true
+     }
+    ],
+    [
+     "build_grid_sprite",
+     "<folder>/frames"
+    ],
+    [
+     "oshash_file",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "phash",
+     "<folder>/frames",
+     7.25
+    ],
+    [
+     "prepare_index",
+     "<folder>/movie.mp4"
+    ]
+   ],
+   "label": "the duration as text",
+   "logs": [],
+   "manifests": [
+    {
+     "index_stage": {
+      "message_id": 77,
+      "source_channel": -5,
+      "source_size": 400000
+     },
+     "mtime_ns": "<mtime>",
+     "path": "<path>",
+     "prepared_at": 1767000000.25,
+     "size": 400000,
+     "uploaded_oshash": "up-hash",
+     "video_meta": {
+      "audio_codec": "aac",
+      "duration": "7.25",
+      "height": 720,
+      "width": 1280
+     },
+     "video_phash": "up-ph"
+    }
+   ],
+   "meta": {
+    "audio_codec": "aac",
+    "duration": "7.25",
+    "height": 720,
+    "width": 1280
+   },
+   "result": {
+    "ok": [
+     "<folder>/rep.jpg",
+     "<folder>/sheet.jpg"
+    ]
+   }
+  },
+  {
+   "activity": [
+    [
+     "Preparing snapshot assets for movie.mp4",
+     "Transfer preparation · snapshots and contact sheet",
+     "movie.mp4",
+     "telegram_transfer.assets_prepare_started",
+     {
+      "metadata": {},
+      "source_bytes": 400000,
+      "source_filename": "movie.mp4",
+      "source_path": "<folder>/movie.mp4"
+     }
+    ],
+    [
+     "Transfer assets verified for movie.mp4",
+     "Transfer preparation · assets verified",
+     "movie.mp4",
+     "telegram_transfer.assets_prepare_completed",
+     {
+      "contact_sheet_bytes": 2500,
+      "contact_sheet_columns": 6,
+      "contact_sheet_path": "<folder>/sheet.jpg",
+      "contact_sheet_rows": 6,
+      "metadata": {},
+      "representative_bytes": 1500,
+      "representative_path": "<folder>/rep.jpg",
+      "snapshot_frames": 36,
+      "source_filename": "movie.mp4"
+     }
+    ]
+   ],
+   "calls": [
+    [
+     "ensure_assets",
+     "<folder>/movie.mp4",
+     null,
+     null,
+     false,
+     true
+    ],
+    [
+     "ensure_contact_sheet",
+     "<folder>/movie.mp4",
+     null,
+     null,
+     false,
+     true,
+     null
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames"
+    ],
+    [
+     "save_frame_validation",
+     "<folder>/frames",
+     {
+      "corrupt_frames": [],
+      "frame_count": 36,
+      "ready": true
+     }
+    ],
+    [
+     "build_grid_sprite",
+     "<folder>/frames"
+    ],
+    [
+     "oshash_file",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "phash",
+     "<folder>/frames",
+     0.0
+    ],
+    [
+     "prepare_index",
+     "<folder>/movie.mp4"
+    ]
+   ],
+   "ctx": true,
+   "label": "no facts",
+   "logs": [],
+   "manifests": [
+    {
+     "index_stage": {
+      "message_id": 77,
+      "source_channel": -5,
+      "source_size": 400000
+     },
+     "mtime_ns": "<mtime>",
+     "path": "<path>",
+     "prepared_at": 1767000000.25,
+     "size": 400000,
+     "uploaded_oshash": "up-hash",
+     "video_meta": {},
+     "video_phash": "up-ph"
+    }
+   ],
+   "meta": null,
+   "result": {
+    "ok": [
+     "<folder>/rep.jpg",
+     "<folder>/sheet.jpg"
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "ensure_assets",
+     "<folder>/Movie.MP4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false
+    ],
+    [
+     "ensure_contact_sheet",
+     "<folder>/Movie.MP4",
+     null,
+     {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     false,
+     false,
+     null
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames"
+    ],
+    [
+     "save_frame_validation",
+     "<folder>/frames",
+     {
+      "corrupt_frames": [],
+      "frame_count": 36,
+      "ready": true
+     }
+    ],
+    [
+     "build_grid_sprite",
+     "<folder>/frames"
+    ],
+    [
+     "oshash_file",
+     "<folder>/Movie.MP4"
+    ],
+    [
+     "phash",
+     "<folder>/frames",
+     12.5
+    ],
+    [
+     "prepare_index",
+     "<folder>/Movie.MP4"
+    ]
+   ],
+   "label": "a name in capitals",
+   "logs": [],
+   "manifests": [
+    {
+     "index_stage": {
+      "message_id": 77,
+      "source_channel": -5,
+      "source_size": 400000
+     },
+     "mtime_ns": "<mtime>",
+     "path": "<path>",
+     "prepared_at": 1767000000.25,
+     "size": 400000,
+     "uploaded_oshash": "up-hash",
+     "video_meta": {
+      "audio_codec": "aac",
+      "duration": 12.5,
+      "height": 720,
+      "width": 1280
+     },
+     "video_phash": "up-ph"
+    }
+   ],
+   "name": "Movie.MP4",
+   "result": {
+    "ok": [
+     "<folder>/rep.jpg",
+     "<folder>/sheet.jpg"
+    ]
+   }
+  }
+ ],
+ "registers": [
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "remove_stage",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "label": "a local upload, the index copied",
+   "logs": [],
+   "manifest": {
+    "index_stage": {
+     "message_id": 77,
+     "source_channel": -5,
+     "source_size": 400000
+    },
+    "mtime_ns": "<mtime>",
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": "<size>",
+    "uploaded_oshash": "up-hash",
+    "video_meta": {
+     "height": 1080,
+     "width": 1920
+    },
+    "video_phash": "up-ph"
+   },
+   "manifest_left": false,
+   "result": {
+    "index_copied": true,
+    "location_saved": true,
+    "prepared_manifest": true
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      "up-hash",
+      "{\"height\":1080,\"width\":1920}",
+      "up-ph",
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "persist_index",
+     -1001000000011,
+     25,
+     "<folder>/movie.mp4",
+     25
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "copy": false,
+   "label": "the copy failing, rebuilt",
+   "logs": [],
+   "manifest": {
+    "index_stage": {
+     "message_id": 77,
+     "source_channel": -5,
+     "source_size": 400000
+    },
+    "mtime_ns": "<mtime>",
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": "<size>",
+    "uploaded_oshash": "up-hash",
+    "video_meta": {
+     "height": 1080,
+     "width": 1920
+    },
+    "video_phash": "up-ph"
+   },
+   "manifest_left": false,
+   "result": {
+    "index_copied": true,
+    "index_rebuilt_from_uploaded_file": true,
+    "location_saved": true,
+    "prepared_manifest": true
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      "up-hash",
+      "{\"height\":1080,\"width\":1920}",
+      "up-ph",
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "persist_index",
+     -1001000000011,
+     25,
+     "<folder>/movie.mp4",
+     25
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "copy": false,
+   "label": "the copy failing, not rebuilt",
+   "logs": [],
+   "manifest": {
+    "index_stage": {
+     "message_id": 77,
+     "source_channel": -5,
+     "source_size": 400000
+    },
+    "mtime_ns": "<mtime>",
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": "<size>",
+    "uploaded_oshash": "up-hash",
+    "video_meta": {
+     "height": 1080,
+     "width": 1920
+    },
+    "video_phash": "up-ph"
+   },
+   "manifest_left": true,
+   "persist": false,
+   "result": {
+    "index_copied": false,
+    "index_rebuilt_from_uploaded_file": false,
+    "location_saved": true,
+    "prepared_manifest": true
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      "up-hash",
+      "{\"height\":1080,\"width\":1920}",
+      "up-ph",
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "persist_index",
+     -1001000000011,
+     25,
+     "<folder>/movie.mp4",
+     25
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "label": "no staged message",
+   "logs": [],
+   "manifest": {
+    "index_stage": {
+     "message_id": 0,
+     "source_channel": -5,
+     "source_size": 400000
+    },
+    "mtime_ns": "<mtime>",
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": "<size>",
+    "uploaded_oshash": "up-hash",
+    "video_meta": {
+     "height": 1080,
+     "width": 1920
+    },
+    "video_phash": "up-ph"
+   },
+   "manifest_left": false,
+   "result": {
+    "index_copied": true,
+    "index_rebuilt_from_uploaded_file": true,
+    "location_saved": true,
+    "prepared_manifest": true
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      "up-hash",
+      "{\"height\":1080,\"width\":1920}",
+      "up-ph",
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "persist_index",
+     -1001000000011,
+     25,
+     "<folder>/movie.mp4",
+     25
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "label": "no stage",
+   "logs": [],
+   "manifest": {
+    "index_stage": null,
+    "mtime_ns": "<mtime>",
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": "<size>",
+    "uploaded_oshash": "up-hash",
+    "video_meta": {
+     "height": 1080,
+     "width": 1920
+    },
+    "video_phash": "up-ph"
+   },
+   "manifest_left": false,
+   "result": {
+    "index_copied": true,
+    "index_rebuilt_from_uploaded_file": true,
+    "location_saved": true,
+    "prepared_manifest": true
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      "up-hash",
+      "{\"height\":1080,\"width\":1920}",
+      "up-ph",
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     26,
+     26
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     26,
+     26
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "label": "another size sent",
+   "logs": [],
+   "manifest": {
+    "index_stage": {
+     "message_id": 77,
+     "source_channel": -5,
+     "source_size": 9
+    },
+    "mtime_ns": "<mtime>",
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": "<size>",
+    "uploaded_oshash": "up-hash",
+    "video_meta": {
+     "height": 1080,
+     "width": 1920
+    },
+    "video_phash": "up-ph"
+   },
+   "manifest_left": true,
+   "message": 26,
+   "result": {
+    "index_copied": false,
+    "location_saved": true,
+    "prepared_manifest": true
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      null,
+      null,
+      null,
+      "orig-hash",
+      null
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      "up-hash",
+      "{\"height\":1080,\"width\":1920}",
+      "up-ph",
+      "",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "PARTIAL",
+      "PENDING",
+      "",
+      "old"
+     ],
+     [
+      2,
+      "COMPLETE",
+      "PENDING",
+      "KEPT",
+      "2026-12-26T10:00:00+00:00"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "remove_stage",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "label": "the stage without its size",
+   "logs": [],
+   "manifest": {
+    "index_stage": {
+     "message_id": 77,
+     "source_channel": -5
+    },
+    "mtime_ns": "<mtime>",
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": "<size>",
+    "uploaded_oshash": "up-hash",
+    "video_meta": {
+     "height": 1080,
+     "width": 1920
+    },
+    "video_phash": "up-ph"
+   },
+   "manifest_left": false,
+   "result": {
+    "index_copied": true,
+    "location_saved": true,
+    "prepared_manifest": true
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      "up-hash",
+      "{\"height\":1080,\"width\":1920}",
+      "up-ph",
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "label": "a stage size unreadable",
+   "logs": [
+    [
+     "Verified delivery playback-cache registration incomplete: ValueError: invalid literal for int() with base 10: 'big'",
+     "WARN"
+    ]
+   ],
+   "manifest": {
+    "index_stage": {
+     "message_id": 77,
+     "source_channel": -5,
+     "source_size": "big"
+    },
+    "mtime_ns": "<mtime>",
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": "<size>",
+    "uploaded_oshash": "up-hash",
+    "video_meta": {
+     "height": 1080,
+     "width": 1920
+    },
+    "video_phash": "up-ph"
+   },
+   "manifest_left": true,
+   "result": {
+    "index_copied": false,
+    "location_saved": true,
+    "prepared_manifest": false
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      null,
+      null,
+      null,
+      "orig-hash",
+      null
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "PARTIAL",
+      "PENDING",
+      "",
+      "old"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "remove_stage",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "label": "no facts in the manifest",
+   "logs": [],
+   "manifest": {
+    "index_stage": {
+     "message_id": 77,
+     "source_channel": -5,
+     "source_size": 400000
+    },
+    "mtime_ns": "<mtime>",
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": "<size>",
+    "uploaded_oshash": "up-hash",
+    "video_meta": {},
+    "video_phash": "up-ph"
+   },
+   "manifest_left": false,
+   "result": {
+    "index_copied": true,
+    "location_saved": true,
+    "prepared_manifest": true
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      "up-hash",
+      "{\"audio_codec\":\"aac\",\"duration\":12.5,\"height\":720,\"width\":1280}",
+      "up-ph",
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "remove_stage",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "label": "no facts anywhere",
+   "logs": [],
+   "manifest": {
+    "index_stage": {
+     "message_id": 77,
+     "source_channel": -5,
+     "source_size": 400000
+    },
+    "mtime_ns": "<mtime>",
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": "<size>",
+    "uploaded_oshash": "up-hash",
+    "video_meta": null,
+    "video_phash": "up-ph"
+   },
+   "manifest_left": false,
+   "meta": null,
+   "result": {
+    "index_copied": true,
+    "location_saved": true,
+    "prepared_manifest": true
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      "up-hash",
+      "{}",
+      "up-ph",
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "remove_stage",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "label": "an empty fingerprint in the manifest",
+   "logs": [],
+   "manifest": {
+    "index_stage": {
+     "message_id": 77,
+     "source_channel": -5,
+     "source_size": 400000
+    },
+    "mtime_ns": "<mtime>",
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": "<size>",
+    "uploaded_oshash": "",
+    "video_meta": {
+     "height": 1080,
+     "width": 1920
+    },
+    "video_phash": null
+   },
+   "manifest_left": false,
+   "result": {
+    "index_copied": true,
+    "location_saved": true,
+    "prepared_manifest": true
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      null,
+      "{\"height\":1080,\"width\":1920}",
+      null,
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "prepare_index",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "oshash_file",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "phash",
+     "<folder>/frames",
+     12.5
+    ],
+    [
+     "remove_stage",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "label": "the manifest for another size",
+   "logs": [],
+   "manifest": {
+    "index_stage": {
+     "message_id": 77,
+     "source_channel": -5,
+     "source_size": 400000
+    },
+    "mtime_ns": "<mtime>",
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": 1,
+    "uploaded_oshash": "up-hash",
+    "video_meta": {
+     "height": 1080,
+     "width": 1920
+    },
+    "video_phash": "up-ph"
+   },
+   "manifest_left": true,
+   "result": {
+    "index_copied": true,
+    "location_saved": true,
+    "prepared_manifest": false
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      "up-hash",
+      "{\"audio_codec\":\"aac\",\"duration\":12.5,\"height\":720,\"width\":1280}",
+      "up-ph",
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "prepare_index",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "oshash_file",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "phash",
+     "<folder>/frames",
+     12.5
+    ],
+    [
+     "remove_stage",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "label": "the manifest for another time",
+   "logs": [],
+   "manifest": {
+    "index_stage": {
+     "message_id": 77,
+     "source_channel": -5,
+     "source_size": 400000
+    },
+    "mtime_ns": 5,
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": "<size>",
+    "uploaded_oshash": "up-hash",
+    "video_meta": {
+     "height": 1080,
+     "width": 1920
+    },
+    "video_phash": "up-ph"
+   },
+   "manifest_left": true,
+   "result": {
+    "index_copied": true,
+    "location_saved": true,
+    "prepared_manifest": false
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      "up-hash",
+      "{\"audio_codec\":\"aac\",\"duration\":12.5,\"height\":720,\"width\":1280}",
+      "up-ph",
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "prepare_index",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "oshash_file",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "phash",
+     "<folder>/frames",
+     12.5
+    ],
+    [
+     "remove_stage",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "label": "the manifest unreadable",
+   "logs": [],
+   "manifest": "not json",
+   "manifest_left": true,
+   "result": {
+    "index_copied": true,
+    "location_saved": true,
+    "prepared_manifest": false
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      "up-hash",
+      "{\"audio_codec\":\"aac\",\"duration\":12.5,\"height\":720,\"width\":1280}",
+      "up-ph",
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "prepare_index",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "oshash_file",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "phash",
+     "<folder>/frames",
+     12.5
+    ],
+    [
+     "remove_stage",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "label": "the manifest a list",
+   "logs": [],
+   "manifest": [
+    1,
+    2
+   ],
+   "manifest_left": true,
+   "result": {
+    "index_copied": true,
+    "location_saved": true,
+    "prepared_manifest": false
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      "up-hash",
+      "{\"audio_codec\":\"aac\",\"duration\":12.5,\"height\":720,\"width\":1280}",
+      "up-ph",
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "prepare_index",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "oshash_file",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "phash",
+     "<folder>/frames",
+     12.5
+    ],
+    [
+     "remove_stage",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "label": "no manifest, the index staged",
+   "logs": [],
+   "manifest": null,
+   "manifest_left": null,
+   "result": {
+    "index_copied": true,
+    "location_saved": true,
+    "prepared_manifest": false
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      "up-hash",
+      "{\"audio_codec\":\"aac\",\"duration\":12.5,\"height\":720,\"width\":1280}",
+      "up-ph",
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "prepare_index",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "persist_index",
+     -1001000000011,
+     25,
+     "<folder>/movie.mp4",
+     25
+    ],
+    [
+     "oshash_file",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "phash",
+     "<folder>/frames",
+     12.5
+    ],
+    [
+     "remove_stage",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "copy": false,
+   "label": "no manifest, the copy failing",
+   "logs": [],
+   "manifest": null,
+   "manifest_left": null,
+   "result": {
+    "index_copied": true,
+    "index_rebuilt_from_uploaded_file": true,
+    "location_saved": true,
+    "prepared_manifest": false
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      "up-hash",
+      "{\"audio_codec\":\"aac\",\"duration\":12.5,\"height\":720,\"width\":1280}",
+      "up-ph",
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "prepare_index",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "persist_index",
+     -1001000000011,
+     25,
+     "<folder>/movie.mp4",
+     25
+    ],
+    [
+     "oshash_file",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "phash",
+     "<folder>/frames",
+     12.5
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "label": "no manifest, nothing staged",
+   "logs": [],
+   "manifest": null,
+   "manifest_left": null,
+   "result": {
+    "index_copied": true,
+    "index_rebuilt_from_uploaded_file": true,
+    "location_saved": true,
+    "prepared_manifest": false
+   },
+   "stage": null,
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      "up-hash",
+      "{\"audio_codec\":\"aac\",\"duration\":12.5,\"height\":720,\"width\":1280}",
+      "up-ph",
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "prepare_index",
+     "<folder>/movie.mp4"
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "label": "no manifest, the index failing",
+   "logs": [
+    [
+     "Verified delivery playback-cache registration incomplete: OSError: stage failed",
+     "WARN"
+    ]
+   ],
+   "manifest": null,
+   "manifest_left": null,
+   "result": {
+    "index_copied": false,
+    "location_saved": true,
+    "prepared_manifest": false
+   },
+   "stage": "raise",
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      null,
+      null,
+      null,
+      "orig-hash",
+      null
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "PARTIAL",
+      "PENDING",
+      "",
+      "old"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "prepare_index",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "oshash_file",
+     "<folder>/movie.mp4"
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "hash": "raise",
+   "label": "no manifest, the fingerprint failing",
+   "logs": [
+    [
+     "Verified delivery playback-cache registration incomplete: OSError: hash failed",
+     "WARN"
+    ]
+   ],
+   "manifest": null,
+   "manifest_left": null,
+   "result": {
+    "index_copied": true,
+    "location_saved": true,
+    "prepared_manifest": false
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      null,
+      null,
+      null,
+      "orig-hash",
+      null
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "PARTIAL",
+      "PENDING",
+      "",
+      "old"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "file": "absent",
+   "label": "the file gone",
+   "logs": [],
+   "manifest_left": null,
+   "result": {
+    "index_copied": false,
+    "location_saved": true,
+    "prepared_manifest": false
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      null,
+      null,
+      null,
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     26,
+     26
+    ],
+    [
+     "copy_index",
+     -1001000000012,
+     10,
+     -1001000000011,
+     26,
+     5000
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     26,
+     26
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "file": null,
+   "label": "a Telegram copy",
+   "logs": [],
+   "manifest_left": null,
+   "message": 26,
+   "result": {
+    "index_copied": true,
+    "location_saved": true,
+    "prepared_manifest": false
+   },
+   "source": [
+    "-1001000000012",
+    10
+   ],
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      null,
+      null,
+      null,
+      "orig-hash",
+      null
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      "src-hash",
+      "{\"width\":640,\"height\":360,\"duration\":9.5,\"fps\":29.97,\"bitrate\":800000,\"codec\":\"h264\",\"audio_codec\":\"aac\",\"size\":5000,\"streamable\":1}",
+      "src-ph",
+      "",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "PARTIAL",
+      "PENDING",
+      "",
+      "old"
+     ],
+     [
+      2,
+      "COMPLETE",
+      "PENDING",
+      "KEPT",
+      "2026-12-26T10:00:00+00:00"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     26,
+     26
+    ],
+    [
+     "copy_index",
+     -1001000000012,
+     11,
+     -1001000000011,
+     26,
+     5000
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     26,
+     26
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "file": null,
+   "label": "a Telegram copy with its probe",
+   "logs": [],
+   "manifest_left": null,
+   "message": 26,
+   "result": {
+    "index_copied": true,
+    "location_saved": true,
+    "prepared_manifest": false
+   },
+   "source": [
+    "-1001000000012",
+    11
+   ],
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      null,
+      null,
+      null,
+      "orig-hash",
+      null
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      "up-src2",
+      "{\"width\": 1}",
+      "old-ph",
+      "",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "PARTIAL",
+      "PENDING",
+      "",
+      "old"
+     ],
+     [
+      2,
+      "COMPLETE",
+      "PENDING",
+      "KEPT",
+      "2026-12-26T10:00:00+00:00"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     26,
+     26
+    ],
+    [
+     "copy_index",
+     -1001000000012,
+     99,
+     -1001000000011,
+     26,
+     5000
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     26,
+     26
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "file": null,
+   "label": "a Telegram copy, the source unknown",
+   "logs": [],
+   "manifest_left": null,
+   "message": 26,
+   "result": {
+    "index_copied": true,
+    "location_saved": true,
+    "prepared_manifest": false
+   },
+   "source": [
+    "-1001000000012",
+    99
+   ],
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      null,
+      null,
+      null,
+      "orig-hash",
+      null
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "PARTIAL",
+      "PENDING",
+      "",
+      "old"
+     ],
+     [
+      2,
+      "COMPLETE",
+      "PENDING",
+      "KEPT",
+      "2026-12-26T10:00:00+00:00"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     26,
+     26
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     26,
+     26
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "file": null,
+   "label": "a Telegram copy, the source not a channel",
+   "logs": [],
+   "manifest_left": null,
+   "message": 26,
+   "result": {
+    "index_copied": false,
+    "location_saved": true,
+    "prepared_manifest": false
+   },
+   "source": [
+    "abc",
+    10
+   ],
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      null,
+      null,
+      null,
+      "orig-hash",
+      null
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "PARTIAL",
+      "PENDING",
+      "",
+      "old"
+     ],
+     [
+      2,
+      "COMPLETE",
+      "PENDING",
+      "KEPT",
+      "2026-12-26T10:00:00+00:00"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     26,
+     26
+    ],
+    [
+     "copy_index",
+     -1001000000012,
+     10,
+     -1001000000011,
+     26,
+     5000
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "copy": "raise",
+   "file": null,
+   "label": "a Telegram copy, the copy failing",
+   "logs": [
+    [
+     "Verified delivery playback-cache registration incomplete: OSError: copy failed",
+     "WARN"
+    ]
+   ],
+   "manifest_left": null,
+   "message": 26,
+   "result": {
+    "index_copied": false,
+    "location_saved": true,
+    "prepared_manifest": false
+   },
+   "source": [
+    "-1001000000012",
+    10
+   ],
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      null,
+      null,
+      null,
+      "orig-hash",
+      null
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "PARTIAL",
+      "PENDING",
+      "",
+      "old"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "remove_stage",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ]
+   ],
+   "calls_telegram": {},
+   "given": true,
+   "label": "the message given",
+   "logs": [],
+   "manifest": {
+    "index_stage": {
+     "message_id": 77,
+     "source_channel": -5,
+     "source_size": 400000
+    },
+    "mtime_ns": "<mtime>",
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": "<size>",
+    "uploaded_oshash": "up-hash",
+    "video_meta": {
+     "height": 1080,
+     "width": 1920
+    },
+    "video_phash": "up-ph"
+   },
+   "manifest_left": false,
+   "result": {
+    "index_copied": true,
+    "location_saved": true,
+    "prepared_manifest": true
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      "up-hash",
+      "{\"height\":1080,\"width\":1920}",
+      "up-ph",
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "remove_stage",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "given": 26,
+   "label": "another message given",
+   "logs": [],
+   "manifest": {
+    "index_stage": {
+     "message_id": 77,
+     "source_channel": -5,
+     "source_size": 400000
+    },
+    "mtime_ns": "<mtime>",
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": "<size>",
+    "uploaded_oshash": "up-hash",
+    "video_meta": {
+     "height": 1080,
+     "width": 1920
+    },
+    "video_phash": "up-ph"
+   },
+   "manifest_left": false,
+   "result": {
+    "index_copied": true,
+    "location_saved": true,
+    "prepared_manifest": true
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      "up-hash",
+      "{\"height\":1080,\"width\":1920}",
+      "up-ph",
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "remove_stage",
+     "<folder>/movie.mp4"
+    ]
+   ],
+   "calls_telegram": {},
+   "client": false,
+   "label": "no client",
+   "logs": [],
+   "manifest": {
+    "index_stage": {
+     "message_id": 77,
+     "source_channel": -5,
+     "source_size": 400000
+    },
+    "mtime_ns": "<mtime>",
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": "<size>",
+    "uploaded_oshash": "up-hash",
+    "video_meta": {
+     "height": 1080,
+     "width": 1920
+    },
+    "video_phash": "up-ph"
+   },
+   "manifest_left": false,
+   "result": {
+    "index_copied": true,
+    "location_saved": false,
+    "prepared_manifest": true
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      "up-hash",
+      "{\"height\":1080,\"width\":1920}",
+      "up-ph",
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     99,
+     400000
+    ],
+    [
+     "remove_stage",
+     "<folder>/movie.mp4"
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "label": "the message gone",
+   "logs": [],
+   "manifest": {
+    "index_stage": {
+     "message_id": 77,
+     "source_channel": -5,
+     "source_size": 400000
+    },
+    "mtime_ns": "<mtime>",
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": "<size>",
+    "uploaded_oshash": "up-hash",
+    "video_meta": {
+     "height": 1080,
+     "width": 1920
+    },
+    "video_phash": "up-ph"
+   },
+   "manifest_left": false,
+   "message": 99,
+   "result": {
+    "index_copied": true,
+    "location_saved": false,
+    "prepared_manifest": true
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      null,
+      null,
+      null,
+      "orig-hash",
+      null
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "PARTIAL",
+      "PENDING",
+      "",
+      "old"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     27,
+     27
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     27,
+     27
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "file": null,
+   "label": "a text message",
+   "logs": [],
+   "manifest_left": null,
+   "message": 27,
+   "result": {
+    "index_copied": false,
+    "location_saved": true,
+    "prepared_manifest": false
+   },
+   "source": [
+    "-1001000000012",
+    10
+   ],
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      null,
+      null,
+      null,
+      "orig-hash",
+      null
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "PARTIAL",
+      "PENDING",
+      "",
+      "old"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "remove_stage",
+     "<folder>/movie.mp4"
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "connection",
+     "method": "get_messages"
+    }
+   ],
+   "label": "the read failing",
+   "logs": [],
+   "manifest": {
+    "index_stage": {
+     "message_id": 77,
+     "source_channel": -5,
+     "source_size": 400000
+    },
+    "mtime_ns": "<mtime>",
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": "<size>",
+    "uploaded_oshash": "up-hash",
+    "video_meta": {
+     "height": 1080,
+     "width": 1920
+    },
+    "video_phash": "up-ph"
+   },
+   "manifest_left": false,
+   "result": {
+    "index_copied": true,
+    "location_saved": false,
+    "prepared_manifest": true
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      "up-hash",
+      "{\"height\":1080,\"width\":1920}",
+      "up-ph",
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "remove_stage",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "label": "the location failing",
+   "location": "raise",
+   "logs": [
+    [
+     "Verified delivery location persistence failed for -1001000000011:25: OSError: location failed",
+     "WARN"
+    ]
+   ],
+   "manifest": {
+    "index_stage": {
+     "message_id": 77,
+     "source_channel": -5,
+     "source_size": 400000
+    },
+    "mtime_ns": "<mtime>",
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": "<size>",
+    "uploaded_oshash": "up-hash",
+    "video_meta": {
+     "height": 1080,
+     "width": 1920
+    },
+    "video_phash": "up-ph"
+   },
+   "manifest_left": false,
+   "result": {
+    "index_copied": true,
+    "location_saved": false,
+    "prepared_manifest": true
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      "up-hash",
+      "{\"height\":1080,\"width\":1920}",
+      "up-ph",
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "remove_stage",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "label": "the location not saved",
+   "location": false,
+   "logs": [],
+   "manifest": {
+    "index_stage": {
+     "message_id": 77,
+     "source_channel": -5,
+     "source_size": 400000
+    },
+    "mtime_ns": "<mtime>",
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": "<size>",
+    "uploaded_oshash": "up-hash",
+    "video_meta": {
+     "height": 1080,
+     "width": 1920
+    },
+    "video_phash": "up-ph"
+   },
+   "manifest_left": false,
+   "result": {
+    "index_copied": true,
+    "location_saved": false,
+    "prepared_manifest": true
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      "up-hash",
+      "{\"height\":1080,\"width\":1920}",
+      "up-ph",
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "remove_stage",
+     "<folder>/movie.mp4"
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "label": "the removal failing",
+   "logs": [
+    [
+     "Verified delivery playback-cache registration incomplete: OSError: remove failed",
+     "WARN"
+    ]
+   ],
+   "manifest": {
+    "index_stage": {
+     "message_id": 77,
+     "source_channel": -5,
+     "source_size": 400000
+    },
+    "mtime_ns": "<mtime>",
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": "<size>",
+    "uploaded_oshash": "up-hash",
+    "video_meta": {
+     "height": 1080,
+     "width": 1920
+    },
+    "video_phash": "up-ph"
+   },
+   "manifest_left": true,
+   "remove": "raise",
+   "result": {
+    "index_copied": true,
+    "location_saved": true,
+    "prepared_manifest": false
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      null,
+      null,
+      null,
+      "orig-hash",
+      null
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "PARTIAL",
+      "PENDING",
+      "",
+      "old"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "persist_index",
+     -1001000000011,
+     25,
+     "<folder>/movie.mp4",
+     25
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "copy": false,
+   "label": "the rebuild failing",
+   "logs": [
+    [
+     "Verified delivery playback-cache registration incomplete: OSError: persist failed",
+     "WARN"
+    ]
+   ],
+   "manifest": {
+    "index_stage": {
+     "message_id": 77,
+     "source_channel": -5,
+     "source_size": 400000
+    },
+    "mtime_ns": "<mtime>",
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": "<size>",
+    "uploaded_oshash": "up-hash",
+    "video_meta": {
+     "height": 1080,
+     "width": 1920
+    },
+    "video_phash": "up-ph"
+   },
+   "manifest_left": true,
+   "persist": "raise",
+   "result": {
+    "index_copied": false,
+    "location_saved": true,
+    "prepared_manifest": true
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      null,
+      null,
+      null,
+      "orig-hash",
+      null
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "PARTIAL",
+      "PENDING",
+      "",
+      "old"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "remove_stage",
+     "<folder>/movie.mp4"
+    ]
+   ],
+   "calls_telegram": {},
+   "channel": "  -1001000000011 ",
+   "destination": null,
+   "label": "by the channel's text",
+   "logs": [],
+   "manifest": {
+    "index_stage": {
+     "message_id": 77,
+     "source_channel": -5,
+     "source_size": 400000
+    },
+    "mtime_ns": "<mtime>",
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": "<size>",
+    "uploaded_oshash": "up-hash",
+    "video_meta": {
+     "height": 1080,
+     "width": 1920
+    },
+    "video_phash": "up-ph"
+   },
+   "manifest_left": false,
+   "result": {
+    "index_copied": true,
+    "location_saved": false,
+    "prepared_manifest": true
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      "up-hash",
+      "{\"height\":1080,\"width\":1920}",
+      "up-ph",
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [],
+   "calls_telegram": {},
+   "channel": "library",
+   "destination": null,
+   "label": "a channel that is not one",
+   "logs": [],
+   "manifest_left": null,
+   "result": {
+    "index_copied": false,
+    "location_saved": false,
+    "prepared_manifest": false
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      null,
+      null,
+      null,
+      "orig-hash",
+      null
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "PARTIAL",
+      "PENDING",
+      "",
+      "old"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [],
+   "calls_telegram": {},
+   "label": "no message id",
+   "logs": [],
+   "manifest_left": null,
+   "message": 0,
+   "result": {
+    "index_copied": false,
+    "location_saved": false,
+    "prepared_manifest": false
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      null,
+      null,
+      null,
+      "orig-hash",
+      null
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "PARTIAL",
+      "PENDING",
+      "",
+      "old"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [],
+   "calls_telegram": {},
+   "channel": "",
+   "destination": null,
+   "label": "no destination",
+   "logs": [],
+   "manifest_left": null,
+   "result": {
+    "index_copied": false,
+    "location_saved": false,
+    "prepared_manifest": false
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      null,
+      null,
+      null,
+      "orig-hash",
+      null
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "PARTIAL",
+      "PENDING",
+      "",
+      "old"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "prepare_index",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     99,
+     0
+    ],
+    [
+     "oshash_file",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "phash",
+     "<folder>/frames",
+     12.5
+    ],
+    [
+     "remove_stage",
+     "<folder>/movie.mp4"
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "copy": false,
+   "file_size": 0,
+   "label": "an empty file, the message gone",
+   "logs": [],
+   "manifest": null,
+   "manifest_left": null,
+   "message": 99,
+   "result": {
+    "index_copied": false,
+    "location_saved": false,
+    "prepared_manifest": false
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      null,
+      null,
+      null,
+      "orig-hash",
+      null
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "PARTIAL",
+      "PENDING",
+      "",
+      "old"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "activity": [],
+   "calls": [
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ],
+    [
+     "copy_index",
+     -5,
+     77,
+     -1001000000011,
+     25,
+     400000
+    ],
+    [
+     "remove_stage",
+     "<folder>/movie.mp4"
+    ],
+    [
+     "update_location",
+     -1001000000011,
+     25,
+     25
+    ]
+   ],
+   "calls_telegram": {
+    "get_messages": 1
+   },
+   "label": "the location saved only first",
+   "location": [
+    true,
+    false
+   ],
+   "logs": [],
+   "manifest": {
+    "index_stage": {
+     "message_id": 77,
+     "source_channel": -5,
+     "source_size": 400000
+    },
+    "mtime_ns": "<mtime>",
+    "path": "<path>",
+    "prepared_at": 1.5,
+    "size": "<size>",
+    "uploaded_oshash": "up-hash",
+    "video_meta": {
+     "height": 1080,
+     "width": 1920
+    },
+    "video_phash": "up-ph"
+   },
+   "manifest_left": false,
+   "result": {
+    "index_copied": true,
+    "location_saved": true,
+    "prepared_manifest": true
+   },
+   "tables": {
+    "media": [
+     [
+      1,
+      "-1001000000011",
+      25,
+      "up-hash",
+      "{\"height\":1080,\"width\":1920}",
+      "up-ph",
+      "orig-hash",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "-1001000000011",
+      26,
+      null,
+      null,
+      "old-ph",
+      "",
+      null
+     ],
+     [
+      3,
+      "-1001000000012",
+      10,
+      "",
+      "",
+      "src-ph",
+      "src-hash",
+      null
+     ],
+     [
+      4,
+      "-1001000000012",
+      11,
+      "up-src2",
+      "{\"width\": 1}",
+      null,
+      "src2",
+      null
+     ]
+    ],
+    "resource_state": [
+     [
+      1,
+      "COMPLETE",
+      "COMPLETE",
+      "VERIFIED_DELIVERY_PREPARED",
+      "2026-12-26T10:00:00+00:00"
+     ],
+     [
+      2,
+      "PARTIAL",
+      "PENDING",
+      "KEPT",
+      "old"
+     ]
+    ]
+   }
+  }
+ ],
+ "rows": [
+  "INSERT INTO media (id, source_channel, source_message_id, filename, oshash) VALUES (1, '-1001000000011', 25, 'movie.mp4', 'orig-hash')",
+  "INSERT INTO media (id, source_channel, source_message_id, filename, oshash, video_phash) VALUES (2, '-1001000000011', 26, 'copy.mp4', '', 'old-ph')",
+  "INSERT INTO media (id, source_channel, source_message_id, filename, oshash, uploaded_oshash, uploaded_probe_json, video_phash, width, height, duration, fps, bitrate, codec, audio_codec, size, streamable) VALUES (3, '-1001000000012', 10, 'copy.mp4', 'src-hash', '', '', 'src-ph', 640, 360, 9.5, 29.97, 800000, 'h264', 'aac', 5000, 1)",
+  "INSERT INTO media (id, source_channel, source_message_id, filename, oshash, uploaded_oshash, uploaded_probe_json) VALUES (4, '-1001000000012', 11, 'copy.mp4', 'src2', 'up-src2', '{\"width\": 1}')",
+  "INSERT INTO resource_state (media_id, catalogue_state, fingerprint_state, last_reason, updated_at) VALUES (1, 'PARTIAL', 'PENDING', '', 'old')",
+  "INSERT INTO resource_state (media_id, catalogue_state, fingerprint_state, last_reason, updated_at) VALUES (2, 'PARTIAL', 'PENDING', 'KEPT', 'old')"
+ ],
+ "schema": [
+  "CREATE TABLE media (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                source_channel TEXT,\n                source_message_id INTEGER,\n                filename TEXT,\n                title TEXT,\n                size INTEGER,\n                duration REAL,\n                width INTEGER,\n                height INTEGER,\n                fps REAL,\n                bitrate INTEGER,\n                codec TEXT,\n                audio_codec TEXT,\n                orientation TEXT,\n                resolution_category TEXT,\n                streamable INTEGER,\n                thumbnail_message_id INTEGER,\n                thumbnail_status TEXT,\n                caption TEXT,\n                identity_key TEXT,\n                oshash TEXT,\n                upload_date TEXT,\n                release_date TEXT,\n                favorite INTEGER DEFAULT 0,\n                status TEXT,\n                created_at TEXT,\n                updated_at TEXT, metadata_source TEXT, provider_scene_id TEXT, provider_updated_at TEXT, metadata_synced_at TEXT, scene_type TEXT, site_name TEXT, site_url TEXT, provider_url TEXT, provider_payload TEXT, identification_state TEXT, video_phash TEXT, uploaded_oshash TEXT, uploaded_probe_json TEXT,\n                UNIQUE(source_channel, source_message_id)\n            )",
+  "CREATE TABLE resource_state (\n            media_id INTEGER PRIMARY KEY,\n            catalogue_state TEXT NOT NULL DEFAULT 'UNKNOWN',\n            metadata_state TEXT NOT NULL DEFAULT 'UNKNOWN',\n            fingerprint_state TEXT NOT NULL DEFAULT 'UNKNOWN',\n            snapshot_state TEXT NOT NULL DEFAULT 'UNKNOWN',\n            entity_state TEXT NOT NULL DEFAULT 'UNKNOWN',\n            provider_state TEXT NOT NULL DEFAULT 'UNKNOWN',\n            content_revision INTEGER NOT NULL DEFAULT 1,\n            metadata_revision INTEGER NOT NULL DEFAULT 1,\n            last_reason TEXT,\n            last_external_access TEXT,\n            updated_at TEXT NOT NULL\n        )",
+  "CREATE INDEX idx_media_channel_msg ON media(source_channel, source_message_id)",
+  "CREATE INDEX idx_media_duration_id ON media(duration DESC, id DESC)",
+  "CREATE INDEX idx_media_effective_date_id ON media(COALESCE(NULLIF(upload_date,''),created_at) DESC, id DESC)",
+  "CREATE INDEX idx_media_favorite_upload_date_id ON media(favorite, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_filename_nocase ON media(filename COLLATE NOCASE, id)",
+  "CREATE INDEX idx_media_height_upload_date_id ON media(height, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_identification_state ON media(identification_state)",
+  "CREATE INDEX idx_media_identity ON media(identity_key)",
+  "CREATE INDEX idx_media_metadata_source ON media(metadata_source)",
+  "CREATE INDEX idx_media_resolution ON media(resolution_category)",
+  "CREATE INDEX idx_media_resolution_upload_date_id ON media(resolution_category, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_size_id ON media(size DESC, id DESC)",
+  "CREATE INDEX idx_media_source_channel_date ON media(source_channel, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_source_effective_date_id ON media(source_channel, COALESCE(NULLIF(upload_date,''),created_at) DESC, id DESC)",
+  "CREATE INDEX idx_media_thumbnail_status_id ON media(thumbnail_status, id)",
+  "CREATE INDEX idx_media_thumbnail_updated ON media(thumbnail_status, updated_at)",
+  "CREATE INDEX idx_media_upload ON media(upload_date)",
+  "CREATE INDEX idx_media_upload_date_id ON media(upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_video_phash ON media(video_phash)",
+  "CREATE INDEX idx_resource_state_catalogue_open ON resource_state(media_id) WHERE catalogue_state='UNKNOWN'",
+  "CREATE INDEX idx_resource_state_metadata_open ON resource_state(media_id) WHERE metadata_state IN ('UNKNOWN','STALE')"
+ ],
+ "size": 400000,
+ "stage": {
+  "message_id": 77,
+  "source_channel": -5,
+  "source_size": 400000
+ },
+ "world": {
+  "channels": [
+   {
+    "id": -1001000000011,
+    "messages": [
+     {
+      "cover": 800700,
+      "document": {
+       "id": 9500,
+       "mime": "video/mp4",
+       "name": "movie.mp4",
+       "size": 400000,
+       "video": {
+        "duration": 12.5,
+        "h": 720,
+        "w": 1280
+       }
+      },
+      "id": 25,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 9501,
+       "mime": "video/mp4",
+       "name": "copy.mp4",
+       "size": 5000,
+       "video": {
+        "duration": 12.5,
+        "h": 720,
+        "w": 1280
+       }
+      },
+      "id": 26,
+      "text": ""
+     },
+     {
+      "id": 27,
+      "text": "a note"
+     }
+    ],
+    "title": "Library"
+   }
+  ]
+ }
+}

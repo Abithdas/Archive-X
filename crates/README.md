@@ -104,6 +104,8 @@ Python's and `tests/transfer.rs` replays it.
 
 `ax_telegram::delivery_pipeline` is the Telegram half of the delivery facade: a local video sent by the oversized-file policy (within the safe limit with its cover; above it skipped, split into verified volumes, or re-encoded by an `Optimizer` in a temporary folder), the contact sheet published, and the delivered pair or split read back and checked. `gen_delivery_vectors.py` records Python's; `tests/delivery_pipeline.rs` replays it.
 
+`ax_telegram::delivery_assets` is the asset half: before a local video is sent, its still, contact sheet and 36 checked frames, and a manifest of its fingerprint, perceptual hash and staged playback index; once Telegram has it, the destination's file location kept and the index copied (or cloned from the source of a Telegram copy, or built again from the uploaded file) without downloading anything, with the fingerprint and probe on its row. The frames, index cache and fingerprints are an `AssetHost`. `gen_delivery_assets_vectors.py` records Python's; `tests/delivery_assets.rs` replays it.
+
 ```bash
 python tools/parity/gen_fake_telegram_vectors.py     # record the Python fake's answers
 python tools/parity/gen_range_vectors.py             # record Python's range read on the fake

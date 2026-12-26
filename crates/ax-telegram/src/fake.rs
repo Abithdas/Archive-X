@@ -333,14 +333,19 @@ impl FakeTelegram {
         self.world.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
     }
 
-    /// How many times each method was called, failed calls included.
     /// What each `send_media` Telegram took asked for (name, type, video attributes, cover, text, `random_id`, file id and parts).
     pub fn sent(&self) -> Vec<Value> {
         self.world().sent.clone()
     }
 
+    /// How many times each method was called, failed calls included.
     pub fn calls(&self) -> BTreeMap<String, u64> {
         self.world().calls.clone()
+    }
+
+    /// Forget the calls counted so far (`fake.calls.clear()`): a scripted fault counts its method's calls from here.
+    pub fn reset_calls(&self) {
+        self.world().calls.clear();
     }
 
     /// Every call in order, with the marked channel id it was for.
