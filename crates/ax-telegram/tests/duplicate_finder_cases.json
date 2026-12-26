@@ -1,0 +1,9502 @@
+{
+ "mains": [
+  {
+   "disk": null,
+   "events": [
+    [
+     "print",
+     "Pillow missing"
+    ],
+    [
+     "print",
+     "Telethon missing"
+    ]
+   ],
+   "label": "startup errors",
+   "ok": null,
+   "startup_errors": [
+    "Pillow missing",
+    "Telethon missing"
+   ]
+  },
+  {
+   "choose": [
+    {
+     "id": 100,
+     "title": "Source A",
+     "username": null
+    },
+    {
+     "id": 900,
+     "title": "Trash",
+     "username": null
+    }
+   ],
+   "copies": [
+    501,
+    502,
+    503
+   ],
+   "disk": {
+    "actions": {
+     "10,11": {
+      "destination_message_ids": [
+       502,
+       503
+      ],
+      "error": "video verification failed: destination is not a video/video-document",
+      "source_message_ids": [
+       10,
+       11
+      ],
+      "status": "DESTINATION_VERIFY_FAILED",
+      "type": "PAIR_DUPLICATE"
+     },
+     "100:10,11": {
+      "error": "RuntimeError: video verification failed: destination is not a video/video-document",
+      "status": "ERROR"
+     },
+     "100:5": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       501
+      ],
+      "source_deleted": true,
+      "source_message_ids": [
+       5
+      ],
+      "status": "COMPLETE",
+      "type": "VIDEO_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM MEDIA MANAGER — DUPLICATE FINDER"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "login"
+    ],
+    [
+     "catalog"
+    ],
+    [
+     "input",
+     "\nHow many source channels? "
+    ],
+    [
+     "print",
+     "\nSOURCE CHANNELS"
+    ],
+    [
+     "choose",
+     "SOURCE CHANNEL 1",
+     [],
+     true,
+     null
+    ],
+    [
+     "choose",
+     "DESTINATION / TRASH CHANNEL",
+     [],
+     false,
+     null
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB CONFIGURATION"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "  1. Source A"
+    ],
+    [
+     "print",
+     "Destination / trash : Trash"
+    ],
+    [
+     "print",
+     "Processing           : ONE SOURCE CHANNEL AT A TIME"
+    ],
+    [
+     "print",
+     "Duplicate policy     : pair first; older duplicate is moved to trash; newest copy is retained"
+    ],
+    [
+     "print",
+     "Safety               : COPY -> VERIFY -> DELETE SOURCE"
+    ],
+    [
+     "ask",
+     "Proceed with this duplicate job?",
+     false
+    ],
+    [
+     "print",
+     "\n################################################################################################"
+    ],
+    [
+     "print",
+     " DUPLICATE SOURCE CHANNEL 1/1"
+    ],
+    [
+     "print",
+     " Source A"
+    ],
+    [
+     "print",
+     "################################################################################################"
+    ],
+    [
+     "scan",
+     100
+    ],
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "\nDUPLICATE ACTION SUMMARY"
+    ],
+    [
+     "print",
+     "  Messages scanned : 1,234"
+    ],
+    [
+     "print",
+     "  Pending actions  : 2"
+    ],
+    [
+     "print",
+     "    1. VIDEO_DUPLICATE              source=[5] | older"
+    ],
+    [
+     "print",
+     "    2. PAIR_DUPLICATE               source=[10, 11] | newer copy kept"
+    ],
+    [
+     "ask",
+     "Move 2 duplicate action(s) from this channel to trash?",
+     false
+    ],
+    [
+     "print",
+     "\n[1/2] VIDEO_DUPLICATE | [5]"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     5
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "5": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         5
+        ],
+        "status": "STARTED",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "delete",
+     100,
+     [
+      5
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      5
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "5": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         5
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "100:5": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         5
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "print",
+     "\n[2/2] PAIR_DUPLICATE | [10, 11]"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         502
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       },
+       "100:5": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         5
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     11,
+     "clip.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         502,
+         503
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       },
+       "100:5": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         5
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     502
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         502,
+         503
+        ],
+        "error": "video verification failed: destination is not a video/video-document",
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "DESTINATION_VERIFY_FAILED",
+        "type": "PAIR_DUPLICATE"
+       },
+       "100:5": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         5
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         502,
+         503
+        ],
+        "error": "video verification failed: destination is not a video/video-document",
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "DESTINATION_VERIFY_FAILED",
+        "type": "PAIR_DUPLICATE"
+       },
+       "100:10,11": {
+        "error": "RuntimeError: video verification failed: destination is not a video/video-document",
+        "status": "ERROR"
+       },
+       "100:5": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         5
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "print",
+     "  ERROR: RuntimeError: video verification failed: destination is not a video/video-document"
+    ],
+    [
+     "print",
+     "  Source retained."
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE SOURCE CHANNEL 1/1 COMPLETE"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Successful moves : 1"
+    ],
+    [
+     "print",
+     "Failed            : 1"
+    ],
+    [
+     "print",
+     "Next source channel starts only now."
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB COMPLETE"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "Messages scanned    : 1,234"
+    ],
+    [
+     "print",
+     "Pending actions     : 2"
+    ],
+    [
+     "print",
+     "Successful moves    : 1"
+    ],
+    [
+     "print",
+     "Failed moves        : 1"
+    ],
+    [
+     "print",
+     "Processing model    : one source channel at a time"
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "inputs": [
+    "1"
+   ],
+   "label": "one source, interactive",
+   "ok": null,
+   "scans": {
+    "100": {
+     "actions": [
+      {
+       "message_ids": [
+        10,
+        11
+       ],
+       "reason": "newer copy kept",
+       "thumbnail": {
+        "document": true,
+        "file_name": "clip.jpg",
+        "id": 11,
+        "photo": false,
+        "size": 40,
+        "video": false
+       },
+       "type": "PAIR_DUPLICATE",
+       "video": {
+        "document": true,
+        "file_name": "clip.mp4",
+        "id": 10,
+        "photo": false,
+        "size": 1000,
+        "video": true
+       }
+      },
+      {
+       "message_ids": [
+        5
+       ],
+       "reason": "older",
+       "thumbnail": null,
+       "type": "VIDEO_DUPLICATE",
+       "video": {
+        "document": true,
+        "file_name": "clip.mp4",
+        "id": 5,
+        "photo": false,
+        "size": 1000,
+        "video": true
+       }
+      }
+     ],
+     "n": 1234
+    }
+   },
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    },
+    "502": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 502,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "503": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 503,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "yes": [
+    true,
+    true
+   ]
+  },
+  {
+   "choose": [
+    {
+     "id": 100,
+     "title": "Source A",
+     "username": null
+    },
+    {
+     "id": 200,
+     "title": null,
+     "username": "src_b"
+    },
+    {
+     "id": 900,
+     "title": "Trash",
+     "username": null
+    }
+   ],
+   "copies": [
+    501,
+    601
+   ],
+   "disk": {
+    "actions": {
+     "100:5": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       501
+      ],
+      "source_deleted": true,
+      "source_message_ids": [
+       5
+      ],
+      "status": "COMPLETE",
+      "type": "VIDEO_DUPLICATE"
+     },
+     "200:5": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       601
+      ],
+      "source_deleted": true,
+      "source_message_ids": [
+       5
+      ],
+      "status": "COMPLETE",
+      "type": "VIDEO_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM MEDIA MANAGER — DUPLICATE FINDER"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "login"
+    ],
+    [
+     "catalog"
+    ],
+    [
+     "input",
+     "\nHow many source channels? "
+    ],
+    [
+     "print",
+     "\nSOURCE CHANNELS"
+    ],
+    [
+     "choose",
+     "SOURCE CHANNEL 1",
+     [],
+     true,
+     null
+    ],
+    [
+     "choose",
+     "SOURCE CHANNEL 2",
+     [
+      100
+     ],
+     false,
+     null
+    ],
+    [
+     "choose",
+     "DESTINATION / TRASH CHANNEL",
+     [],
+     false,
+     null
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB CONFIGURATION"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 2"
+    ],
+    [
+     "print",
+     "  1. Source A"
+    ],
+    [
+     "print",
+     "  2. src_b"
+    ],
+    [
+     "print",
+     "Destination / trash : Trash"
+    ],
+    [
+     "print",
+     "Processing           : ONE SOURCE CHANNEL AT A TIME"
+    ],
+    [
+     "print",
+     "Duplicate policy     : pair first; older duplicate is moved to trash; newest copy is retained"
+    ],
+    [
+     "print",
+     "Safety               : COPY -> VERIFY -> DELETE SOURCE"
+    ],
+    [
+     "ask",
+     "Proceed with this duplicate job?",
+     false
+    ],
+    [
+     "print",
+     "\n################################################################################################"
+    ],
+    [
+     "print",
+     " DUPLICATE SOURCE CHANNEL 1/2"
+    ],
+    [
+     "print",
+     " Source A"
+    ],
+    [
+     "print",
+     "################################################################################################"
+    ],
+    [
+     "scan",
+     100
+    ],
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "\nDUPLICATE ACTION SUMMARY"
+    ],
+    [
+     "print",
+     "  Messages scanned : 3"
+    ],
+    [
+     "print",
+     "  Pending actions  : 1"
+    ],
+    [
+     "print",
+     "    1. VIDEO_DUPLICATE              source=[5] | duplicate video"
+    ],
+    [
+     "ask",
+     "Move 1 duplicate action(s) from this channel to trash?",
+     false
+    ],
+    [
+     "print",
+     "\n[1/1] VIDEO_DUPLICATE | [5]"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     5
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "5": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         5
+        ],
+        "status": "STARTED",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "delete",
+     100,
+     [
+      5
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      5
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "5": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         5
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "100:5": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         5
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE SOURCE CHANNEL 1/2 COMPLETE"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Successful moves : 1"
+    ],
+    [
+     "print",
+     "Failed            : 0"
+    ],
+    [
+     "print",
+     "Next source channel starts only now."
+    ],
+    [
+     "print",
+     "\n################################################################################################"
+    ],
+    [
+     "print",
+     " DUPLICATE SOURCE CHANNEL 2/2"
+    ],
+    [
+     "print",
+     " src_b"
+    ],
+    [
+     "print",
+     "################################################################################################"
+    ],
+    [
+     "scan",
+     200
+    ],
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "\nDUPLICATE ACTION SUMMARY"
+    ],
+    [
+     "print",
+     "  Messages scanned : 4,000,000"
+    ],
+    [
+     "print",
+     "  Pending actions  : 1"
+    ],
+    [
+     "print",
+     "    1. VIDEO_DUPLICATE              source=[5] | duplicate video"
+    ],
+    [
+     "ask",
+     "Move 1 duplicate action(s) from this channel to trash?",
+     false
+    ],
+    [
+     "print",
+     "\n[1/1] VIDEO_DUPLICATE | [5]"
+    ],
+    [
+     "forward",
+     200,
+     900,
+     5
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "100:5": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         5
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       },
+       "5": {
+        "destination_message_ids": [
+         601
+        ],
+        "source_message_ids": [
+         5
+        ],
+        "status": "STARTED",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     601
+    ],
+    [
+     "delete",
+     200,
+     [
+      5
+     ]
+    ],
+    [
+     "get_many",
+     200,
+     [
+      5
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "100:5": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         5
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       },
+       "5": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         601
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         5
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "100:5": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         5
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       },
+       "200:5": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         601
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         5
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE SOURCE CHANNEL 2/2 COMPLETE"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Successful moves : 1"
+    ],
+    [
+     "print",
+     "Failed            : 0"
+    ],
+    [
+     "print",
+     "Next source channel starts only now."
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB COMPLETE"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 2"
+    ],
+    [
+     "print",
+     "Messages scanned    : 4,000,003"
+    ],
+    [
+     "print",
+     "Pending actions     : 2"
+    ],
+    [
+     "print",
+     "Successful moves    : 2"
+    ],
+    [
+     "print",
+     "Failed moves        : 0"
+    ],
+    [
+     "print",
+     "Processing model    : one source channel at a time"
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "inputs": [
+    " 2 "
+   ],
+   "label": "two sources",
+   "ok": null,
+   "scans": {
+    "100": {
+     "actions": [
+      {
+       "message_ids": [
+        5
+       ],
+       "reason": "duplicate video",
+       "thumbnail": null,
+       "type": "VIDEO_DUPLICATE",
+       "video": {
+        "document": true,
+        "file_name": "clip.mp4",
+        "id": 5,
+        "photo": false,
+        "size": 1000,
+        "video": true
+       }
+      }
+     ],
+     "n": 3
+    },
+    "200": {
+     "actions": [
+      {
+       "message_ids": [
+        5
+       ],
+       "reason": "duplicate video",
+       "thumbnail": null,
+       "type": "VIDEO_DUPLICATE",
+       "video": {
+        "document": true,
+        "file_name": "clip.mp4",
+        "id": 5,
+        "photo": false,
+        "size": 1000,
+        "video": true
+       }
+      }
+     ],
+     "n": 4000000
+    }
+   },
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    },
+    "601": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 601,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "yes": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "disk": null,
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM MEDIA MANAGER — DUPLICATE FINDER"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "login"
+    ],
+    [
+     "catalog"
+    ],
+    [
+     "input",
+     "\nHow many source channels? "
+    ],
+    [
+     "print",
+     "Source channel count must be at least 1."
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "inputs": [
+    "x"
+   ],
+   "label": "no count",
+   "ok": null
+  },
+  {
+   "disk": null,
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM MEDIA MANAGER — DUPLICATE FINDER"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "login"
+    ],
+    [
+     "catalog"
+    ],
+    [
+     "input",
+     "\nHow many source channels? "
+    ],
+    [
+     "print",
+     "Source channel count must be at least 1."
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "inputs": [
+    "0"
+   ],
+   "label": "zero sources",
+   "ok": null
+  },
+  {
+   "disk": null,
+   "error": "EOFError",
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM MEDIA MANAGER — DUPLICATE FINDER"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "login"
+    ],
+    [
+     "catalog"
+    ],
+    [
+     "input",
+     "\nHow many source channels? "
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "inputs": [
+    "raise:EOFError:"
+   ],
+   "label": "input ends",
+   "text": ""
+  },
+  {
+   "choose": [
+    {
+     "id": 100,
+     "title": "Source A",
+     "username": null
+    },
+    {
+     "id": 900,
+     "title": "Trash",
+     "username": null
+    }
+   ],
+   "disk": null,
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM MEDIA MANAGER — DUPLICATE FINDER"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "login"
+    ],
+    [
+     "catalog"
+    ],
+    [
+     "input",
+     "\nHow many source channels? "
+    ],
+    [
+     "print",
+     "\nSOURCE CHANNELS"
+    ],
+    [
+     "choose",
+     "SOURCE CHANNEL 1",
+     [],
+     true,
+     null
+    ],
+    [
+     "choose",
+     "DESTINATION / TRASH CHANNEL",
+     [],
+     false,
+     null
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB CONFIGURATION"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "  1. Source A"
+    ],
+    [
+     "print",
+     "Destination / trash : Trash"
+    ],
+    [
+     "print",
+     "Processing           : ONE SOURCE CHANNEL AT A TIME"
+    ],
+    [
+     "print",
+     "Duplicate policy     : pair first; older duplicate is moved to trash; newest copy is retained"
+    ],
+    [
+     "print",
+     "Safety               : COPY -> VERIFY -> DELETE SOURCE"
+    ],
+    [
+     "ask",
+     "Proceed with this duplicate job?",
+     false
+    ],
+    [
+     "print",
+     "Cancelled. No Telegram messages were changed."
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "inputs": [
+    "1"
+   ],
+   "label": "cancelled",
+   "ok": null,
+   "yes": [
+    false
+   ]
+  },
+  {
+   "choose": [
+    {
+     "id": 100,
+     "title": "Source A",
+     "username": null
+    },
+    {
+     "id": 900,
+     "title": "Trash",
+     "username": null
+    }
+   ],
+   "disk": null,
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM MEDIA MANAGER — DUPLICATE FINDER"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "login"
+    ],
+    [
+     "catalog"
+    ],
+    [
+     "input",
+     "\nHow many source channels? "
+    ],
+    [
+     "print",
+     "\nSOURCE CHANNELS"
+    ],
+    [
+     "choose",
+     "SOURCE CHANNEL 1",
+     [],
+     true,
+     null
+    ],
+    [
+     "choose",
+     "DESTINATION / TRASH CHANNEL",
+     [],
+     false,
+     null
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB CONFIGURATION"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "  1. Source A"
+    ],
+    [
+     "print",
+     "Destination / trash : Trash"
+    ],
+    [
+     "print",
+     "Processing           : ONE SOURCE CHANNEL AT A TIME"
+    ],
+    [
+     "print",
+     "Duplicate policy     : pair first; older duplicate is moved to trash; newest copy is retained"
+    ],
+    [
+     "print",
+     "Safety               : COPY -> VERIFY -> DELETE SOURCE"
+    ],
+    [
+     "ask",
+     "Proceed with this duplicate job?",
+     false
+    ],
+    [
+     "print",
+     "\n################################################################################################"
+    ],
+    [
+     "print",
+     " DUPLICATE SOURCE CHANNEL 1/1"
+    ],
+    [
+     "print",
+     " Source A"
+    ],
+    [
+     "print",
+     "################################################################################################"
+    ],
+    [
+     "scan",
+     100
+    ],
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "\nDUPLICATE ACTION SUMMARY"
+    ],
+    [
+     "print",
+     "  Messages scanned : 2"
+    ],
+    [
+     "print",
+     "  Pending actions  : 1"
+    ],
+    [
+     "print",
+     "    1. VIDEO_DUPLICATE              source=[5] | duplicate video"
+    ],
+    [
+     "ask",
+     "Move 1 duplicate action(s) from this channel to trash?",
+     false
+    ],
+    [
+     "print",
+     "Skipped this source channel."
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB COMPLETE"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "Messages scanned    : 2"
+    ],
+    [
+     "print",
+     "Pending actions     : 1"
+    ],
+    [
+     "print",
+     "Successful moves    : 0"
+    ],
+    [
+     "print",
+     "Failed moves        : 0"
+    ],
+    [
+     "print",
+     "Processing model    : one source channel at a time"
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "inputs": [
+    "1"
+   ],
+   "label": "a source skipped",
+   "ok": null,
+   "scans": {
+    "100": {
+     "actions": [
+      {
+       "message_ids": [
+        5
+       ],
+       "reason": "duplicate video",
+       "thumbnail": null,
+       "type": "VIDEO_DUPLICATE",
+       "video": {
+        "document": true,
+        "file_name": "clip.mp4",
+        "id": 5,
+        "photo": false,
+        "size": 1000,
+        "video": true
+       }
+      }
+     ],
+     "n": 2
+    }
+   },
+   "yes": [
+    true,
+    false
+   ]
+  },
+  {
+   "choose": [
+    {
+     "id": 100,
+     "title": "Source A",
+     "username": null
+    },
+    {
+     "id": 900,
+     "title": "Trash",
+     "username": null
+    }
+   ],
+   "disk": null,
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM MEDIA MANAGER — DUPLICATE FINDER"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "login"
+    ],
+    [
+     "catalog"
+    ],
+    [
+     "input",
+     "\nHow many source channels? "
+    ],
+    [
+     "print",
+     "\nSOURCE CHANNELS"
+    ],
+    [
+     "choose",
+     "SOURCE CHANNEL 1",
+     [],
+     true,
+     null
+    ],
+    [
+     "choose",
+     "DESTINATION / TRASH CHANNEL",
+     [],
+     false,
+     null
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB CONFIGURATION"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "  1. Source A"
+    ],
+    [
+     "print",
+     "Destination / trash : Trash"
+    ],
+    [
+     "print",
+     "Processing           : ONE SOURCE CHANNEL AT A TIME"
+    ],
+    [
+     "print",
+     "Duplicate policy     : pair first; older duplicate is moved to trash; newest copy is retained"
+    ],
+    [
+     "print",
+     "Safety               : COPY -> VERIFY -> DELETE SOURCE"
+    ],
+    [
+     "ask",
+     "Proceed with this duplicate job?",
+     false
+    ],
+    [
+     "print",
+     "\n################################################################################################"
+    ],
+    [
+     "print",
+     " DUPLICATE SOURCE CHANNEL 1/1"
+    ],
+    [
+     "print",
+     " Source A"
+    ],
+    [
+     "print",
+     "################################################################################################"
+    ],
+    [
+     "scan",
+     100
+    ],
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "\nDUPLICATE ACTION SUMMARY"
+    ],
+    [
+     "print",
+     "  Messages scanned : 0"
+    ],
+    [
+     "print",
+     "  Pending actions  : 0"
+    ],
+    [
+     "print",
+     "  No duplicate actions are pending in this channel."
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB COMPLETE"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "Messages scanned    : 0"
+    ],
+    [
+     "print",
+     "Pending actions     : 0"
+    ],
+    [
+     "print",
+     "Successful moves    : 0"
+    ],
+    [
+     "print",
+     "Failed moves        : 0"
+    ],
+    [
+     "print",
+     "Processing model    : one source channel at a time"
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "inputs": [
+    "1"
+   ],
+   "label": "nothing pending",
+   "ok": null,
+   "scans": {
+    "100": {
+     "actions": [],
+     "n": 0
+    }
+   },
+   "yes": [
+    true
+   ]
+  },
+  {
+   "choose": [
+    {
+     "id": 100,
+     "title": "Source A",
+     "username": null
+    },
+    {
+     "id": 900,
+     "title": "Trash",
+     "username": null
+    }
+   ],
+   "disk": {
+    "actions": {
+     "100:5": {
+      "source_deleted": true
+     }
+    },
+    "version": 2
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM MEDIA MANAGER — DUPLICATE FINDER"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "login"
+    ],
+    [
+     "catalog"
+    ],
+    [
+     "input",
+     "\nHow many source channels? "
+    ],
+    [
+     "print",
+     "\nSOURCE CHANNELS"
+    ],
+    [
+     "choose",
+     "SOURCE CHANNEL 1",
+     [],
+     true,
+     null
+    ],
+    [
+     "choose",
+     "DESTINATION / TRASH CHANNEL",
+     [],
+     false,
+     null
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB CONFIGURATION"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "  1. Source A"
+    ],
+    [
+     "print",
+     "Destination / trash : Trash"
+    ],
+    [
+     "print",
+     "Processing           : ONE SOURCE CHANNEL AT A TIME"
+    ],
+    [
+     "print",
+     "Duplicate policy     : pair first; older duplicate is moved to trash; newest copy is retained"
+    ],
+    [
+     "print",
+     "Safety               : COPY -> VERIFY -> DELETE SOURCE"
+    ],
+    [
+     "ask",
+     "Proceed with this duplicate job?",
+     false
+    ],
+    [
+     "print",
+     "\n################################################################################################"
+    ],
+    [
+     "print",
+     " DUPLICATE SOURCE CHANNEL 1/1"
+    ],
+    [
+     "print",
+     " Source A"
+    ],
+    [
+     "print",
+     "################################################################################################"
+    ],
+    [
+     "scan",
+     100
+    ],
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "\nDUPLICATE ACTION SUMMARY"
+    ],
+    [
+     "print",
+     "  Messages scanned : 9"
+    ],
+    [
+     "print",
+     "  Pending actions  : 0"
+    ],
+    [
+     "print",
+     "  No duplicate actions are pending in this channel."
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB COMPLETE"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "Messages scanned    : 9"
+    ],
+    [
+     "print",
+     "Pending actions     : 0"
+    ],
+    [
+     "print",
+     "Successful moves    : 0"
+    ],
+    [
+     "print",
+     "Failed moves        : 0"
+    ],
+    [
+     "print",
+     "Processing model    : one source channel at a time"
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "inputs": [
+    "1"
+   ],
+   "label": "done before (namespaced)",
+   "ok": null,
+   "scans": {
+    "100": {
+     "actions": [
+      {
+       "message_ids": [
+        5
+       ],
+       "reason": "duplicate video",
+       "thumbnail": null,
+       "type": "VIDEO_DUPLICATE",
+       "video": {
+        "document": true,
+        "file_name": "clip.mp4",
+        "id": 5,
+        "photo": false,
+        "size": 1000,
+        "video": true
+       }
+      }
+     ],
+     "n": 9
+    }
+   },
+   "state": {
+    "actions": {
+     "100:5": {
+      "source_deleted": true
+     }
+    },
+    "version": 2
+   },
+   "yes": [
+    true
+   ]
+  },
+  {
+   "choose": [
+    {
+     "id": 100,
+     "title": "Source A",
+     "username": null
+    },
+    {
+     "id": 900,
+     "title": "Trash",
+     "username": null
+    }
+   ],
+   "disk": {
+    "actions": {
+     "5": {
+      "source_deleted": true
+     }
+    }
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM MEDIA MANAGER — DUPLICATE FINDER"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "login"
+    ],
+    [
+     "catalog"
+    ],
+    [
+     "input",
+     "\nHow many source channels? "
+    ],
+    [
+     "print",
+     "\nSOURCE CHANNELS"
+    ],
+    [
+     "choose",
+     "SOURCE CHANNEL 1",
+     [],
+     true,
+     null
+    ],
+    [
+     "choose",
+     "DESTINATION / TRASH CHANNEL",
+     [],
+     false,
+     null
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB CONFIGURATION"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "  1. Source A"
+    ],
+    [
+     "print",
+     "Destination / trash : Trash"
+    ],
+    [
+     "print",
+     "Processing           : ONE SOURCE CHANNEL AT A TIME"
+    ],
+    [
+     "print",
+     "Duplicate policy     : pair first; older duplicate is moved to trash; newest copy is retained"
+    ],
+    [
+     "print",
+     "Safety               : COPY -> VERIFY -> DELETE SOURCE"
+    ],
+    [
+     "ask",
+     "Proceed with this duplicate job?",
+     false
+    ],
+    [
+     "print",
+     "\n################################################################################################"
+    ],
+    [
+     "print",
+     " DUPLICATE SOURCE CHANNEL 1/1"
+    ],
+    [
+     "print",
+     " Source A"
+    ],
+    [
+     "print",
+     "################################################################################################"
+    ],
+    [
+     "scan",
+     100
+    ],
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "\nDUPLICATE ACTION SUMMARY"
+    ],
+    [
+     "print",
+     "  Messages scanned : 9"
+    ],
+    [
+     "print",
+     "  Pending actions  : 0"
+    ],
+    [
+     "print",
+     "  No duplicate actions are pending in this channel."
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB COMPLETE"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "Messages scanned    : 9"
+    ],
+    [
+     "print",
+     "Pending actions     : 0"
+    ],
+    [
+     "print",
+     "Successful moves    : 0"
+    ],
+    [
+     "print",
+     "Failed moves        : 0"
+    ],
+    [
+     "print",
+     "Processing model    : one source channel at a time"
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "inputs": [
+    "1"
+   ],
+   "label": "done before (legacy)",
+   "ok": null,
+   "scans": {
+    "100": {
+     "actions": [
+      {
+       "message_ids": [
+        5
+       ],
+       "reason": "duplicate video",
+       "thumbnail": null,
+       "type": "VIDEO_DUPLICATE",
+       "video": {
+        "document": true,
+        "file_name": "clip.mp4",
+        "id": 5,
+        "photo": false,
+        "size": 1000,
+        "video": true
+       }
+      }
+     ],
+     "n": 9
+    }
+   },
+   "state": {
+    "actions": {
+     "5": {
+      "source_deleted": true
+     }
+    }
+   },
+   "yes": [
+    true
+   ]
+  },
+  {
+   "choose": [
+    {
+     "id": 100,
+     "title": "Source A",
+     "username": null
+    },
+    {
+     "id": 900,
+     "title": "Trash",
+     "username": null
+    }
+   ],
+   "disk": {
+    "actions": {
+     "100:5": {},
+     "5": {
+      "source_deleted": true
+     }
+    }
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM MEDIA MANAGER — DUPLICATE FINDER"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "login"
+    ],
+    [
+     "catalog"
+    ],
+    [
+     "input",
+     "\nHow many source channels? "
+    ],
+    [
+     "print",
+     "\nSOURCE CHANNELS"
+    ],
+    [
+     "choose",
+     "SOURCE CHANNEL 1",
+     [],
+     true,
+     null
+    ],
+    [
+     "choose",
+     "DESTINATION / TRASH CHANNEL",
+     [],
+     false,
+     null
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB CONFIGURATION"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "  1. Source A"
+    ],
+    [
+     "print",
+     "Destination / trash : Trash"
+    ],
+    [
+     "print",
+     "Processing           : ONE SOURCE CHANNEL AT A TIME"
+    ],
+    [
+     "print",
+     "Duplicate policy     : pair first; older duplicate is moved to trash; newest copy is retained"
+    ],
+    [
+     "print",
+     "Safety               : COPY -> VERIFY -> DELETE SOURCE"
+    ],
+    [
+     "ask",
+     "Proceed with this duplicate job?",
+     false
+    ],
+    [
+     "print",
+     "\n################################################################################################"
+    ],
+    [
+     "print",
+     " DUPLICATE SOURCE CHANNEL 1/1"
+    ],
+    [
+     "print",
+     " Source A"
+    ],
+    [
+     "print",
+     "################################################################################################"
+    ],
+    [
+     "scan",
+     100
+    ],
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "\nDUPLICATE ACTION SUMMARY"
+    ],
+    [
+     "print",
+     "  Messages scanned : 9"
+    ],
+    [
+     "print",
+     "  Pending actions  : 0"
+    ],
+    [
+     "print",
+     "  No duplicate actions are pending in this channel."
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB COMPLETE"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "Messages scanned    : 9"
+    ],
+    [
+     "print",
+     "Pending actions     : 0"
+    ],
+    [
+     "print",
+     "Successful moves    : 0"
+    ],
+    [
+     "print",
+     "Failed moves        : 0"
+    ],
+    [
+     "print",
+     "Processing model    : one source channel at a time"
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "inputs": [
+    "1"
+   ],
+   "label": "namespaced record empty, legacy done",
+   "ok": null,
+   "scans": {
+    "100": {
+     "actions": [
+      {
+       "message_ids": [
+        5
+       ],
+       "reason": "duplicate video",
+       "thumbnail": null,
+       "type": "VIDEO_DUPLICATE",
+       "video": {
+        "document": true,
+        "file_name": "clip.mp4",
+        "id": 5,
+        "photo": false,
+        "size": 1000,
+        "video": true
+       }
+      }
+     ],
+     "n": 9
+    }
+   },
+   "state": {
+    "actions": {
+     "100:5": {},
+     "5": {
+      "source_deleted": true
+     }
+    }
+   },
+   "yes": [
+    true
+   ]
+  },
+  {
+   "choose": [
+    {
+     "id": 100,
+     "title": "Source A",
+     "username": null
+    },
+    {
+     "id": 900,
+     "title": "Trash",
+     "username": null
+    }
+   ],
+   "copies": [
+    501,
+    "raise:ValueError:bad"
+   ],
+   "disk": {
+    "actions": {
+     "100:3": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       501
+      ],
+      "source_deleted": true,
+      "source_message_ids": [
+       3
+      ],
+      "status": "COMPLETE",
+      "type": "VIDEO_DUPLICATE"
+     },
+     "100:7": {
+      "error": "ValueError: bad",
+      "status": "ERROR"
+     },
+     "7": {
+      "source_message_ids": [
+       7
+      ],
+      "status": "STARTED",
+      "type": "VIDEO_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM MEDIA MANAGER — DUPLICATE FINDER"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "login"
+    ],
+    [
+     "catalog"
+    ],
+    [
+     "input",
+     "\nHow many source channels? "
+    ],
+    [
+     "print",
+     "\nSOURCE CHANNELS"
+    ],
+    [
+     "choose",
+     "SOURCE CHANNEL 1",
+     [],
+     true,
+     null
+    ],
+    [
+     "choose",
+     "DESTINATION / TRASH CHANNEL",
+     [],
+     false,
+     null
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB CONFIGURATION"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "  1. Source A"
+    ],
+    [
+     "print",
+     "Destination / trash : Trash"
+    ],
+    [
+     "print",
+     "Processing           : ONE SOURCE CHANNEL AT A TIME"
+    ],
+    [
+     "print",
+     "Duplicate policy     : pair first; older duplicate is moved to trash; newest copy is retained"
+    ],
+    [
+     "print",
+     "Safety               : COPY -> VERIFY -> DELETE SOURCE"
+    ],
+    [
+     "ask",
+     "Proceed with this duplicate job?",
+     false
+    ],
+    [
+     "print",
+     "\n################################################################################################"
+    ],
+    [
+     "print",
+     " DUPLICATE SOURCE CHANNEL 1/1"
+    ],
+    [
+     "print",
+     " Source A"
+    ],
+    [
+     "print",
+     "################################################################################################"
+    ],
+    [
+     "scan",
+     100
+    ],
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "\nDUPLICATE ACTION SUMMARY"
+    ],
+    [
+     "print",
+     "  Messages scanned : 2"
+    ],
+    [
+     "print",
+     "  Pending actions  : 2"
+    ],
+    [
+     "print",
+     "    1. VIDEO_DUPLICATE              source=[3] | duplicate video"
+    ],
+    [
+     "print",
+     "    2. VIDEO_DUPLICATE              source=[7] | duplicate video"
+    ],
+    [
+     "ask",
+     "Move 2 duplicate action(s) from this channel to trash?",
+     false
+    ],
+    [
+     "print",
+     "\n[1/2] VIDEO_DUPLICATE | [3]"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     3
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "3": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         3
+        ],
+        "status": "STARTED",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "delete",
+     100,
+     [
+      3
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      3
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "3": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         3
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "100:3": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         3
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "print",
+     "\n[2/2] VIDEO_DUPLICATE | [7]"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     7
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "100:3": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         3
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       },
+       "100:7": {
+        "error": "ValueError: bad",
+        "status": "ERROR"
+       },
+       "7": {
+        "source_message_ids": [
+         7
+        ],
+        "status": "STARTED",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "print",
+     "  ERROR: ValueError: bad"
+    ],
+    [
+     "print",
+     "  Source retained."
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE SOURCE CHANNEL 1/1 COMPLETE"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Successful moves : 1"
+    ],
+    [
+     "print",
+     "Failed            : 1"
+    ],
+    [
+     "print",
+     "Next source channel starts only now."
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB COMPLETE"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "Messages scanned    : 2"
+    ],
+    [
+     "print",
+     "Pending actions     : 2"
+    ],
+    [
+     "print",
+     "Successful moves    : 1"
+    ],
+    [
+     "print",
+     "Failed moves        : 1"
+    ],
+    [
+     "print",
+     "Processing model    : one source channel at a time"
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "inputs": [
+    "1"
+   ],
+   "label": "a move fails",
+   "ok": null,
+   "scans": {
+    "100": {
+     "actions": [
+      {
+       "message_ids": [
+        7
+       ],
+       "reason": "duplicate video",
+       "thumbnail": null,
+       "type": "VIDEO_DUPLICATE",
+       "video": {
+        "document": true,
+        "file_name": "clip.mp4",
+        "id": 7,
+        "photo": false,
+        "size": 1000,
+        "video": true
+       }
+      },
+      {
+       "message_ids": [
+        3
+       ],
+       "reason": "duplicate video",
+       "thumbnail": null,
+       "type": "VIDEO_DUPLICATE",
+       "video": {
+        "document": true,
+        "file_name": "clip.mp4",
+        "id": 3,
+        "photo": false,
+        "size": 1000,
+        "video": true
+       }
+      }
+     ],
+     "n": 2
+    }
+   },
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "yes": [
+    true,
+    true
+   ]
+  },
+  {
+   "copies": [
+    501
+   ],
+   "disk": {
+    "actions": {
+     "100:5": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       501
+      ],
+      "source_deleted": true,
+      "source_message_ids": [
+       5
+      ],
+      "status": "COMPLETE",
+      "type": "VIDEO_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM MEDIA MANAGER — DUPLICATE FINDER"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB CONFIGURATION"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "  1. Source A"
+    ],
+    [
+     "print",
+     "Destination / trash : Trash"
+    ],
+    [
+     "print",
+     "Processing           : ONE SOURCE CHANNEL AT A TIME"
+    ],
+    [
+     "print",
+     "Duplicate policy     : pair first; older duplicate is moved to trash; newest copy is retained"
+    ],
+    [
+     "print",
+     "Safety               : COPY -> VERIFY -> DELETE SOURCE"
+    ],
+    [
+     "print",
+     "\n################################################################################################"
+    ],
+    [
+     "print",
+     " DUPLICATE SOURCE CHANNEL 1/1"
+    ],
+    [
+     "print",
+     " Source A"
+    ],
+    [
+     "print",
+     "################################################################################################"
+    ],
+    [
+     "scan",
+     100
+    ],
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "\nDUPLICATE ACTION SUMMARY"
+    ],
+    [
+     "print",
+     "  Messages scanned : 5"
+    ],
+    [
+     "print",
+     "  Pending actions  : 1"
+    ],
+    [
+     "print",
+     "    1. VIDEO_DUPLICATE              source=[5] | duplicate video"
+    ],
+    [
+     "print",
+     "\n[1/1] VIDEO_DUPLICATE | [5]"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     5
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "5": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         5
+        ],
+        "status": "STARTED",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "delete",
+     100,
+     [
+      5
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      5
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "5": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         5
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "100:5": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         5
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE SOURCE CHANNEL 1/1 COMPLETE"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Successful moves : 1"
+    ],
+    [
+     "print",
+     "Failed            : 0"
+    ],
+    [
+     "print",
+     "Next source channel starts only now."
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB COMPLETE"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "Messages scanned    : 5"
+    ],
+    [
+     "print",
+     "Pending actions     : 1"
+    ],
+    [
+     "print",
+     "Successful moves    : 1"
+    ],
+    [
+     "print",
+     "Failed moves        : 0"
+    ],
+    [
+     "print",
+     "Processing model    : one source channel at a time"
+    ]
+   ],
+   "label": "auto, given source and trash",
+   "ok": null,
+   "opts": {
+    "auto_confirm": true,
+    "has_client": true,
+    "source": {
+     "id": 100,
+     "title": "Source A",
+     "username": null
+    },
+    "trash": {
+     "id": 900,
+     "title": "Trash",
+     "username": null
+    }
+   },
+   "scans": {
+    "100": {
+     "actions": [
+      {
+       "message_ids": [
+        5
+       ],
+       "reason": "duplicate video",
+       "thumbnail": null,
+       "type": "VIDEO_DUPLICATE",
+       "video": {
+        "document": true,
+        "file_name": "clip.mp4",
+        "id": 5,
+        "photo": false,
+        "size": 1000,
+        "video": true
+       }
+      }
+     ],
+     "n": 5
+    }
+   },
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   }
+  },
+  {
+   "choose": [
+    {
+     "id": 900,
+     "title": "Trash",
+     "username": null
+    }
+   ],
+   "disk": null,
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM MEDIA MANAGER — DUPLICATE FINDER"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "catalog"
+    ],
+    [
+     "choose",
+     "DESTINATION / TRASH CHANNEL",
+     [
+      300
+     ],
+     false,
+     300
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB CONFIGURATION"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "  1. 300"
+    ],
+    [
+     "print",
+     "Destination / trash : Trash"
+    ],
+    [
+     "print",
+     "Processing           : ONE SOURCE CHANNEL AT A TIME"
+    ],
+    [
+     "print",
+     "Duplicate policy     : pair first; older duplicate is moved to trash; newest copy is retained"
+    ],
+    [
+     "print",
+     "Safety               : COPY -> VERIFY -> DELETE SOURCE"
+    ],
+    [
+     "print",
+     "\n################################################################################################"
+    ],
+    [
+     "print",
+     " DUPLICATE SOURCE CHANNEL 1/1"
+    ],
+    [
+     "print",
+     " 300"
+    ],
+    [
+     "print",
+     "################################################################################################"
+    ],
+    [
+     "scan",
+     300
+    ],
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "\nDUPLICATE ACTION SUMMARY"
+    ],
+    [
+     "print",
+     "  Messages scanned : 5"
+    ],
+    [
+     "print",
+     "  Pending actions  : 0"
+    ],
+    [
+     "print",
+     "  No duplicate actions are pending in this channel."
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB COMPLETE"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "Messages scanned    : 5"
+    ],
+    [
+     "print",
+     "Pending actions     : 0"
+    ],
+    [
+     "print",
+     "Successful moves    : 0"
+    ],
+    [
+     "print",
+     "Failed moves        : 0"
+    ],
+    [
+     "print",
+     "Processing model    : one source channel at a time"
+    ]
+   ],
+   "label": "given source, trash chosen",
+   "ok": null,
+   "opts": {
+    "auto_confirm": true,
+    "has_client": true,
+    "source": {
+     "id": 300,
+     "title": "",
+     "username": ""
+    }
+   },
+   "scans": {
+    "300": {
+     "actions": [],
+     "n": 5
+    }
+   }
+  },
+  {
+   "choose": [
+    {
+     "id": 100,
+     "title": "Source A",
+     "username": null
+    },
+    {
+     "id": 900,
+     "title": "Trash",
+     "username": null
+    }
+   ],
+   "disk": null,
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM MEDIA MANAGER — DUPLICATE FINDER"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "login"
+    ],
+    [
+     "catalog"
+    ],
+    [
+     "input",
+     "\nHow many source channels? "
+    ],
+    [
+     "print",
+     "\nSOURCE CHANNELS"
+    ],
+    [
+     "choose",
+     "SOURCE CHANNEL 1",
+     [],
+     true,
+     null
+    ],
+    [
+     "choose",
+     "DESTINATION / TRASH CHANNEL",
+     [],
+     false,
+     null
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB CONFIGURATION"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "  1. Source A"
+    ],
+    [
+     "print",
+     "Destination / trash : Trash"
+    ],
+    [
+     "print",
+     "Processing           : ONE SOURCE CHANNEL AT A TIME"
+    ],
+    [
+     "print",
+     "Duplicate policy     : pair first; older duplicate is moved to trash; newest copy is retained"
+    ],
+    [
+     "print",
+     "Safety               : COPY -> VERIFY -> DELETE SOURCE"
+    ],
+    [
+     "ask",
+     "Proceed with this duplicate job?",
+     false
+    ],
+    [
+     "print",
+     "Cancelled. No Telegram messages were changed."
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "inputs": [
+    "1"
+   ],
+   "label": "own client disconnected",
+   "ok": null,
+   "opts": {
+    "disconnect": true
+   },
+   "yes": [
+    false
+   ]
+  },
+  {
+   "choose": [
+    {
+     "id": 100,
+     "title": "Source A",
+     "username": null
+    },
+    {
+     "id": 900,
+     "title": "Trash",
+     "username": null
+    }
+   ],
+   "disk": null,
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM MEDIA MANAGER — DUPLICATE FINDER"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "login"
+    ],
+    [
+     "catalog"
+    ],
+    [
+     "input",
+     "\nHow many source channels? "
+    ],
+    [
+     "print",
+     "\nSOURCE CHANNELS"
+    ],
+    [
+     "choose",
+     "SOURCE CHANNEL 1",
+     [],
+     true,
+     null
+    ],
+    [
+     "choose",
+     "DESTINATION / TRASH CHANNEL",
+     [],
+     false,
+     null
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB CONFIGURATION"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "  1. Source A"
+    ],
+    [
+     "print",
+     "Destination / trash : Trash"
+    ],
+    [
+     "print",
+     "Processing           : ONE SOURCE CHANNEL AT A TIME"
+    ],
+    [
+     "print",
+     "Duplicate policy     : pair first; older duplicate is moved to trash; newest copy is retained"
+    ],
+    [
+     "print",
+     "Safety               : COPY -> VERIFY -> DELETE SOURCE"
+    ],
+    [
+     "ask",
+     "Proceed with this duplicate job?",
+     false
+    ],
+    [
+     "print",
+     "Cancelled. No Telegram messages were changed."
+    ]
+   ],
+   "inputs": [
+    "1"
+   ],
+   "label": "own client kept",
+   "ok": null,
+   "opts": {
+    "disconnect": false
+   },
+   "yes": [
+    false
+   ]
+  },
+  {
+   "disk": null,
+   "error": "ConnectionError",
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM MEDIA MANAGER — DUPLICATE FINDER"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "login"
+    ]
+   ],
+   "label": "login fails",
+   "login_fault": "ConnectionError:offline",
+   "text": "offline"
+  },
+  {
+   "choose": [
+    {
+     "id": 100,
+     "title": "Source A",
+     "username": null
+    },
+    {
+     "id": 900,
+     "title": "Trash",
+     "username": null
+    }
+   ],
+   "disk": null,
+   "error": "TimeoutError",
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM MEDIA MANAGER — DUPLICATE FINDER"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "login"
+    ],
+    [
+     "catalog"
+    ],
+    [
+     "input",
+     "\nHow many source channels? "
+    ],
+    [
+     "print",
+     "\nSOURCE CHANNELS"
+    ],
+    [
+     "choose",
+     "SOURCE CHANNEL 1",
+     [],
+     true,
+     null
+    ],
+    [
+     "choose",
+     "DESTINATION / TRASH CHANNEL",
+     [],
+     false,
+     null
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB CONFIGURATION"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "  1. Source A"
+    ],
+    [
+     "print",
+     "Destination / trash : Trash"
+    ],
+    [
+     "print",
+     "Processing           : ONE SOURCE CHANNEL AT A TIME"
+    ],
+    [
+     "print",
+     "Duplicate policy     : pair first; older duplicate is moved to trash; newest copy is retained"
+    ],
+    [
+     "print",
+     "Safety               : COPY -> VERIFY -> DELETE SOURCE"
+    ],
+    [
+     "ask",
+     "Proceed with this duplicate job?",
+     false
+    ],
+    [
+     "print",
+     "\n################################################################################################"
+    ],
+    [
+     "print",
+     " DUPLICATE SOURCE CHANNEL 1/1"
+    ],
+    [
+     "print",
+     " Source A"
+    ],
+    [
+     "print",
+     "################################################################################################"
+    ],
+    [
+     "scan",
+     100
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "inputs": [
+    "1"
+   ],
+   "label": "the scan fails",
+   "opts": {
+    "disconnect": true
+   },
+   "scans": {
+    "100": "raise:TimeoutError:slow"
+   },
+   "text": "slow",
+   "yes": [
+    true
+   ]
+  },
+  {
+   "choose": [
+    {
+     "id": 100,
+     "title": "Source A",
+     "username": null
+    }
+   ],
+   "disk": null,
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM MEDIA MANAGER — DUPLICATE FINDER"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "login"
+    ],
+    [
+     "catalog"
+    ],
+    [
+     "input",
+     "\nHow many source channels? "
+    ],
+    [
+     "print",
+     "\nSOURCE CHANNELS"
+    ],
+    [
+     "choose",
+     "SOURCE CHANNEL 1",
+     [],
+     true,
+     null
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB CONFIGURATION"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "  1. Source A"
+    ],
+    [
+     "print",
+     "Destination / trash : Trash"
+    ],
+    [
+     "print",
+     "Processing           : ONE SOURCE CHANNEL AT A TIME"
+    ],
+    [
+     "print",
+     "Duplicate policy     : pair first; older duplicate is moved to trash; newest copy is retained"
+    ],
+    [
+     "print",
+     "Safety               : COPY -> VERIFY -> DELETE SOURCE"
+    ],
+    [
+     "ask",
+     "Proceed with this duplicate job?",
+     false
+    ],
+    [
+     "print",
+     "Cancelled. No Telegram messages were changed."
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "inputs": [
+    "1"
+   ],
+   "label": "trash given, sources asked",
+   "ok": null,
+   "opts": {
+    "trash": {
+     "id": 900,
+     "title": "Trash",
+     "username": null
+    }
+   },
+   "yes": [
+    false
+   ]
+  },
+  {
+   "choose": [
+    {
+     "id": 100,
+     "title": "Source A",
+     "username": null
+    },
+    {
+     "id": 900,
+     "title": "Trash",
+     "username": null
+    }
+   ],
+   "disk": [
+    1,
+    2
+   ],
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM MEDIA MANAGER — DUPLICATE FINDER"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "login"
+    ],
+    [
+     "catalog"
+    ],
+    [
+     "input",
+     "\nHow many source channels? "
+    ],
+    [
+     "print",
+     "\nSOURCE CHANNELS"
+    ],
+    [
+     "choose",
+     "SOURCE CHANNEL 1",
+     [],
+     true,
+     null
+    ],
+    [
+     "choose",
+     "DESTINATION / TRASH CHANNEL",
+     [],
+     false,
+     null
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB CONFIGURATION"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "  1. Source A"
+    ],
+    [
+     "print",
+     "Destination / trash : Trash"
+    ],
+    [
+     "print",
+     "Processing           : ONE SOURCE CHANNEL AT A TIME"
+    ],
+    [
+     "print",
+     "Duplicate policy     : pair first; older duplicate is moved to trash; newest copy is retained"
+    ],
+    [
+     "print",
+     "Safety               : COPY -> VERIFY -> DELETE SOURCE"
+    ],
+    [
+     "ask",
+     "Proceed with this duplicate job?",
+     false
+    ],
+    [
+     "print",
+     "\n################################################################################################"
+    ],
+    [
+     "print",
+     " DUPLICATE SOURCE CHANNEL 1/1"
+    ],
+    [
+     "print",
+     " Source A"
+    ],
+    [
+     "print",
+     "################################################################################################"
+    ],
+    [
+     "scan",
+     100
+    ],
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "\nDUPLICATE ACTION SUMMARY"
+    ],
+    [
+     "print",
+     "  Messages scanned : 0"
+    ],
+    [
+     "print",
+     "  Pending actions  : 0"
+    ],
+    [
+     "print",
+     "  No duplicate actions are pending in this channel."
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB COMPLETE"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "Messages scanned    : 0"
+    ],
+    [
+     "print",
+     "Pending actions     : 0"
+    ],
+    [
+     "print",
+     "Successful moves    : 0"
+    ],
+    [
+     "print",
+     "Failed moves        : 0"
+    ],
+    [
+     "print",
+     "Processing model    : one source channel at a time"
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "inputs": [
+    "1"
+   ],
+   "label": "state not an object",
+   "ok": null,
+   "scans": {
+    "100": {
+     "actions": [],
+     "n": 0
+    }
+   },
+   "state": [
+    1,
+    2
+   ],
+   "yes": [
+    true
+   ]
+  },
+  {
+   "copies": [
+    501,
+    502,
+    503,
+    504
+   ],
+   "disk": {
+    "actions": {
+     "100:20": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       503
+      ],
+      "source_deleted": true,
+      "source_message_ids": [
+       20
+      ],
+      "status": "COMPLETE",
+      "type": "VIDEO_DUPLICATE"
+     },
+     "100:30": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       504
+      ],
+      "source_deleted": true,
+      "source_message_ids": [
+       30
+      ],
+      "status": "COMPLETE",
+      "type": "VIDEO_DUPLICATE"
+     },
+     "100:8,9": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       501,
+       502
+      ],
+      "source_deleted": true,
+      "source_message_ids": [
+       8,
+       9
+      ],
+      "status": "COMPLETE",
+      "type": "PAIR_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM MEDIA MANAGER — DUPLICATE FINDER"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB CONFIGURATION"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "  1. Source A"
+    ],
+    [
+     "print",
+     "Destination / trash : Trash"
+    ],
+    [
+     "print",
+     "Processing           : ONE SOURCE CHANNEL AT A TIME"
+    ],
+    [
+     "print",
+     "Duplicate policy     : pair first; older duplicate is moved to trash; newest copy is retained"
+    ],
+    [
+     "print",
+     "Safety               : COPY -> VERIFY -> DELETE SOURCE"
+    ],
+    [
+     "print",
+     "\n################################################################################################"
+    ],
+    [
+     "print",
+     " DUPLICATE SOURCE CHANNEL 1/1"
+    ],
+    [
+     "print",
+     " Source A"
+    ],
+    [
+     "print",
+     "################################################################################################"
+    ],
+    [
+     "scan",
+     100
+    ],
+    [
+     "load_state"
+    ],
+    [
+     "print",
+     "\nDUPLICATE ACTION SUMMARY"
+    ],
+    [
+     "print",
+     "  Messages scanned : 12,345"
+    ],
+    [
+     "print",
+     "  Pending actions  : 3"
+    ],
+    [
+     "print",
+     "    1. PAIR_DUPLICATE               source=[8, 9] | newer copy kept"
+    ],
+    [
+     "print",
+     "    2. VIDEO_DUPLICATE              source=[20] | duplicate video"
+    ],
+    [
+     "print",
+     "    3. VIDEO_DUPLICATE              source=[30] | duplicate video"
+    ],
+    [
+     "print",
+     "\n[1/3] PAIR_DUPLICATE | [8, 9]"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     8
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "8,9": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         8,
+         9
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     9,
+     "clip.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "8,9": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_message_ids": [
+         8,
+         9
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "get",
+     900,
+     502
+    ],
+    [
+     "delete",
+     100,
+     [
+      8,
+      9
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      8,
+      9
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "8,9": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         8,
+         9
+        ],
+        "status": "COMPLETE",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "100:8,9": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         8,
+         9
+        ],
+        "status": "COMPLETE",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "print",
+     "\n[2/3] VIDEO_DUPLICATE | [20]"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     20
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "100:8,9": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         8,
+         9
+        ],
+        "status": "COMPLETE",
+        "type": "PAIR_DUPLICATE"
+       },
+       "20": {
+        "destination_message_ids": [
+         503
+        ],
+        "source_message_ids": [
+         20
+        ],
+        "status": "STARTED",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     503
+    ],
+    [
+     "delete",
+     100,
+     [
+      20
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      20
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "100:8,9": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         8,
+         9
+        ],
+        "status": "COMPLETE",
+        "type": "PAIR_DUPLICATE"
+       },
+       "20": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         503
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         20
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "100:20": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         503
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         20
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       },
+       "100:8,9": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         8,
+         9
+        ],
+        "status": "COMPLETE",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "print",
+     "\n[3/3] VIDEO_DUPLICATE | [30]"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     30
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "100:20": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         503
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         20
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       },
+       "100:8,9": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         8,
+         9
+        ],
+        "status": "COMPLETE",
+        "type": "PAIR_DUPLICATE"
+       },
+       "30": {
+        "destination_message_ids": [
+         504
+        ],
+        "source_message_ids": [
+         30
+        ],
+        "status": "STARTED",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     504
+    ],
+    [
+     "delete",
+     100,
+     [
+      30
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      30
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "100:20": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         503
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         20
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       },
+       "100:8,9": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         8,
+         9
+        ],
+        "status": "COMPLETE",
+        "type": "PAIR_DUPLICATE"
+       },
+       "30": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         504
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         30
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "100:20": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         503
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         20
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       },
+       "100:30": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         504
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         30
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       },
+       "100:8,9": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         8,
+         9
+        ],
+        "status": "COMPLETE",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE SOURCE CHANNEL 1/1 COMPLETE"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Successful moves : 3"
+    ],
+    [
+     "print",
+     "Failed            : 0"
+    ],
+    [
+     "print",
+     "Next source channel starts only now."
+    ],
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " DUPLICATE JOB COMPLETE"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Source channels     : 1"
+    ],
+    [
+     "print",
+     "Messages scanned    : 12,345"
+    ],
+    [
+     "print",
+     "Pending actions     : 3"
+    ],
+    [
+     "print",
+     "Successful moves    : 3"
+    ],
+    [
+     "print",
+     "Failed moves        : 0"
+    ],
+    [
+     "print",
+     "Processing model    : one source channel at a time"
+    ]
+   ],
+   "label": "many pending, sorted",
+   "ok": null,
+   "opts": {
+    "auto_confirm": true,
+    "has_client": true,
+    "source": {
+     "id": 100,
+     "title": "Source A",
+     "username": null
+    },
+    "trash": {
+     "id": 900,
+     "title": "Trash",
+     "username": null
+    }
+   },
+   "scans": {
+    "100": {
+     "actions": [
+      {
+       "message_ids": [
+        30
+       ],
+       "reason": "duplicate video",
+       "thumbnail": null,
+       "type": "VIDEO_DUPLICATE",
+       "video": {
+        "document": true,
+        "file_name": "clip.mp4",
+        "id": 30,
+        "photo": false,
+        "size": 1000,
+        "video": true
+       }
+      },
+      {
+       "message_ids": [
+        8,
+        9
+       ],
+       "reason": "newer copy kept",
+       "thumbnail": {
+        "document": true,
+        "file_name": "clip.jpg",
+        "id": 9,
+        "photo": false,
+        "size": 40,
+        "video": false
+       },
+       "type": "PAIR_DUPLICATE",
+       "video": {
+        "document": true,
+        "file_name": "clip.mp4",
+        "id": 8,
+        "photo": false,
+        "size": 1000,
+        "video": true
+       }
+      },
+      {
+       "message_ids": [
+        20
+       ],
+       "reason": "duplicate video",
+       "thumbnail": null,
+       "type": "VIDEO_DUPLICATE",
+       "video": {
+        "document": true,
+        "file_name": "clip.mp4",
+        "id": 20,
+        "photo": false,
+        "size": 1000,
+        "video": true
+       }
+      }
+     ],
+     "n": 12345
+    }
+   },
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    },
+    "502": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 502,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "503": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 503,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    },
+    "504": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 504,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   }
+  }
+ ],
+ "moves": [
+  {
+   "action": {
+    "message_ids": [
+     10,
+     11
+    ],
+    "reason": "newer copy kept",
+    "thumbnail": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 11,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "type": "PAIR_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [
+    501,
+    502
+   ],
+   "disk": {
+    "actions": {
+     "10,11": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       501,
+       502
+      ],
+      "source_deleted": true,
+      "source_message_ids": [
+       10,
+       11
+      ],
+      "status": "COMPLETE",
+      "type": "PAIR_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     11,
+     "clip.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "get",
+     900,
+     502
+    ],
+    [
+     "delete",
+     100,
+     [
+      10,
+      11
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      10,
+      11
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "COMPLETE",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a pair",
+   "ok": true,
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    },
+    "502": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 502,
+     "photo": false,
+     "size": 40,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10,
+     11
+    ],
+    "reason": "newer copy kept",
+    "thumbnail": {
+     "document": false,
+     "file_name": null,
+     "id": 11,
+     "photo": true,
+     "size": 40,
+     "video": false
+    },
+    "type": "PAIR_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [
+    501,
+    502
+   ],
+   "disk": {
+    "actions": {
+     "10,11": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       501,
+       502
+      ],
+      "source_deleted": true,
+      "source_message_ids": [
+       10,
+       11
+      ],
+      "status": "COMPLETE",
+      "type": "PAIR_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     11,
+     "telegram_photo_11.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "get",
+     900,
+     502
+    ],
+    [
+     "delete",
+     100,
+     [
+      10,
+      11
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      10,
+      11
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "COMPLETE",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a pair, a photo thumbnail",
+   "ok": true,
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    },
+    "502": {
+     "document": true,
+     "file_name": "telegram_photo_11.jpg",
+     "id": 502,
+     "photo": false,
+     "size": 40,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10,
+     11
+    ],
+    "reason": "newer copy kept",
+    "thumbnail": {
+     "document": false,
+     "file_name": null,
+     "id": 11,
+     "photo": true,
+     "size": 50,
+     "video": false
+    },
+    "type": "PAIR_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [
+    501,
+    502
+   ],
+   "disk": {
+    "actions": {
+     "10,11": {
+      "destination_message_ids": [
+       501,
+       502
+      ],
+      "error": "thumbnail verification failed: destination thumbnail size mismatch",
+      "source_message_ids": [
+       10,
+       11
+      ],
+      "status": "DESTINATION_VERIFY_FAILED",
+      "type": "PAIR_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "error": "RuntimeError",
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     11,
+     "telegram_photo_11.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "get",
+     900,
+     502
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "error": "thumbnail verification failed: destination thumbnail size mismatch",
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "DESTINATION_VERIFY_FAILED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a pair, photo size differs",
+   "text": "thumbnail verification failed: destination thumbnail size mismatch",
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    },
+    "502": {
+     "document": true,
+     "file_name": "x.jpg",
+     "id": 502,
+     "photo": false,
+     "size": 40,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10,
+     11
+    ],
+    "reason": "newer copy kept",
+    "thumbnail": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 11,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "type": "PAIR_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [
+    501,
+    503
+   ],
+   "disk": {
+    "actions": {
+     "10,11": {
+      "destination_message_ids": [
+       501,
+       503
+      ],
+      "error": "thumbnail is not immediately after video",
+      "source_message_ids": [
+       10,
+       11
+      ],
+      "status": "DESTINATION_VERIFY_FAILED",
+      "type": "PAIR_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "error": "RuntimeError",
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     11,
+     "clip.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         503
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         503
+        ],
+        "error": "thumbnail is not immediately after video",
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "DESTINATION_VERIFY_FAILED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a pair, not adjacent",
+   "text": "thumbnail is not immediately after video",
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    },
+    "503": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 503,
+     "photo": false,
+     "size": 40,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10,
+     11
+    ],
+    "reason": "newer copy kept",
+    "thumbnail": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 11,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "type": "PAIR_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [
+    501,
+    502
+   ],
+   "disk": {
+    "actions": {
+     "10,11": {
+      "destination_message_ids": [
+       501,
+       502
+      ],
+      "error": "video verification failed: destination filename mismatch",
+      "source_message_ids": [
+       10,
+       11
+      ],
+      "status": "DESTINATION_VERIFY_FAILED",
+      "type": "PAIR_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "error": "RuntimeError",
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     11,
+     "clip.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "error": "video verification failed: destination filename mismatch",
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "DESTINATION_VERIFY_FAILED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a pair, the video renamed",
+   "text": "video verification failed: destination filename mismatch",
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "other.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    },
+    "502": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 502,
+     "photo": false,
+     "size": 40,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10,
+     11
+    ],
+    "reason": "newer copy kept",
+    "thumbnail": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 11,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "type": "PAIR_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "Clip.MP4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [
+    501,
+    502
+   ],
+   "disk": {
+    "actions": {
+     "10,11": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       501,
+       502
+      ],
+      "source_deleted": true,
+      "source_message_ids": [
+       10,
+       11
+      ],
+      "status": "COMPLETE",
+      "type": "PAIR_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     11,
+     "clip.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "get",
+     900,
+     502
+    ],
+    [
+     "delete",
+     100,
+     [
+      10,
+      11
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      10,
+      11
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "COMPLETE",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a pair, the name's case differs",
+   "ok": true,
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    },
+    "502": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 502,
+     "photo": false,
+     "size": 40,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10,
+     11
+    ],
+    "reason": "newer copy kept",
+    "thumbnail": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 11,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "type": "PAIR_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [
+    501,
+    502
+   ],
+   "disk": {
+    "actions": {
+     "10,11": {
+      "destination_message_ids": [
+       501,
+       502
+      ],
+      "error": "video verification failed: destination video size mismatch",
+      "source_message_ids": [
+       10,
+       11
+      ],
+      "status": "DESTINATION_VERIFY_FAILED",
+      "type": "PAIR_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "error": "RuntimeError",
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     11,
+     "clip.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "error": "video verification failed: destination video size mismatch",
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "DESTINATION_VERIFY_FAILED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a pair, the video size differs",
+   "text": "video verification failed: destination video size mismatch",
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 999,
+     "video": true
+    },
+    "502": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 502,
+     "photo": false,
+     "size": 40,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10,
+     11
+    ],
+    "reason": "newer copy kept",
+    "thumbnail": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 11,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "type": "PAIR_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 0,
+     "video": true
+    }
+   },
+   "copies": [
+    501,
+    502
+   ],
+   "disk": {
+    "actions": {
+     "10,11": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       501,
+       502
+      ],
+      "source_deleted": true,
+      "source_message_ids": [
+       10,
+       11
+      ],
+      "status": "COMPLETE",
+      "type": "PAIR_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     11,
+     "clip.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "get",
+     900,
+     502
+    ],
+    [
+     "delete",
+     100,
+     [
+      10,
+      11
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      10,
+      11
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "COMPLETE",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a pair, an unknown size",
+   "ok": true,
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 7,
+     "video": true
+    },
+    "502": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 502,
+     "photo": false,
+     "size": 40,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10,
+     11
+    ],
+    "reason": "newer copy kept",
+    "thumbnail": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 11,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "type": "PAIR_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [
+    501,
+    502
+   ],
+   "disk": {
+    "actions": {
+     "10,11": {
+      "destination_message_ids": [
+       501,
+       502
+      ],
+      "error": "video verification failed: destination is not a video/video-document",
+      "source_message_ids": [
+       10,
+       11
+      ],
+      "status": "DESTINATION_VERIFY_FAILED",
+      "type": "PAIR_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "error": "RuntimeError",
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     11,
+     "clip.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "error": "video verification failed: destination is not a video/video-document",
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "DESTINATION_VERIFY_FAILED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a pair, the video not a video",
+   "text": "video verification failed: destination is not a video/video-document",
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 501,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "502": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 502,
+     "photo": false,
+     "size": 40,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10,
+     11
+    ],
+    "reason": "newer copy kept",
+    "thumbnail": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 11,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "type": "PAIR_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [
+    501,
+    502
+   ],
+   "disk": {
+    "actions": {
+     "10,11": {
+      "destination_message_ids": [
+       501,
+       502
+      ],
+      "error": "thumbnail verification failed: destination thumbnail is still a PHOTO",
+      "source_message_ids": [
+       10,
+       11
+      ],
+      "status": "DESTINATION_VERIFY_FAILED",
+      "type": "PAIR_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "error": "RuntimeError",
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     11,
+     "clip.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "get",
+     900,
+     502
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "error": "thumbnail verification failed: destination thumbnail is still a PHOTO",
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "DESTINATION_VERIFY_FAILED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a pair, the thumbnail still a photo",
+   "text": "thumbnail verification failed: destination thumbnail is still a PHOTO",
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    },
+    "502": {
+     "document": false,
+     "file_name": null,
+     "id": 502,
+     "photo": true,
+     "size": 50,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10,
+     11
+    ],
+    "reason": "newer copy kept",
+    "thumbnail": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 11,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "type": "PAIR_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [
+    501,
+    502
+   ],
+   "disk": {
+    "actions": {
+     "10,11": {
+      "destination_message_ids": [
+       501,
+       502
+      ],
+      "error": "thumbnail verification failed: destination thumbnail is not a document",
+      "source_message_ids": [
+       10,
+       11
+      ],
+      "status": "DESTINATION_VERIFY_FAILED",
+      "type": "PAIR_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "error": "RuntimeError",
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     11,
+     "clip.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "get",
+     900,
+     502
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "error": "thumbnail verification failed: destination thumbnail is not a document",
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "DESTINATION_VERIFY_FAILED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a pair, the thumbnail no document",
+   "text": "thumbnail verification failed: destination thumbnail is not a document",
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    },
+    "502": {
+     "document": false,
+     "file_name": null,
+     "id": 502,
+     "photo": false,
+     "size": 0,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10,
+     11
+    ],
+    "reason": "newer copy kept",
+    "thumbnail": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 11,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "type": "PAIR_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [
+    501,
+    502
+   ],
+   "disk": {
+    "actions": {
+     "10,11": {
+      "destination_message_ids": [
+       501,
+       502
+      ],
+      "error": "thumbnail verification failed: destination thumbnail size mismatch",
+      "source_message_ids": [
+       10,
+       11
+      ],
+      "status": "DESTINATION_VERIFY_FAILED",
+      "type": "PAIR_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "error": "RuntimeError",
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     11,
+     "clip.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "get",
+     900,
+     502
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "error": "thumbnail verification failed: destination thumbnail size mismatch",
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "DESTINATION_VERIFY_FAILED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a pair, the thumbnail size differs",
+   "text": "thumbnail verification failed: destination thumbnail size mismatch",
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    },
+    "502": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 502,
+     "photo": false,
+     "size": 41,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10,
+     11
+    ],
+    "reason": "newer copy kept",
+    "thumbnail": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 11,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "type": "PAIR_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [
+    501,
+    502
+   ],
+   "disk": {
+    "actions": {
+     "10,11": {
+      "destination_message_ids": [
+       501,
+       502
+      ],
+      "error": "video verification failed: destination message not found",
+      "source_message_ids": [
+       10,
+       11
+      ],
+      "status": "DESTINATION_VERIFY_FAILED",
+      "type": "PAIR_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "error": "RuntimeError",
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     11,
+     "clip.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "error": "video verification failed: destination message not found",
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "DESTINATION_VERIFY_FAILED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a pair, the video missing",
+   "text": "video verification failed: destination message not found",
+   "trash": {
+    "502": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 502,
+     "photo": false,
+     "size": 40,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10,
+     11
+    ],
+    "reason": "newer copy kept",
+    "thumbnail": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 11,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "type": "PAIR_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [
+    501,
+    502
+   ],
+   "disk": {
+    "actions": {
+     "10,11": {
+      "destination_message_ids": [
+       501,
+       502
+      ],
+      "error": "video verification failed: destination message not found",
+      "source_message_ids": [
+       10,
+       11
+      ],
+      "status": "DESTINATION_VERIFY_FAILED",
+      "type": "PAIR_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "error": "RuntimeError",
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     11,
+     "clip.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "error": "video verification failed: destination message not found",
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "DESTINATION_VERIFY_FAILED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a pair, the video id zero",
+   "text": "video verification failed: destination message not found",
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 0,
+     "photo": false,
+     "size": 0,
+     "video": true
+    },
+    "502": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 502,
+     "photo": false,
+     "size": 40,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10,
+     11
+    ],
+    "reason": "newer copy kept",
+    "thumbnail": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 11,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "type": "PAIR_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [
+    501,
+    502
+   ],
+   "disk": {
+    "actions": {
+     "10,11": {
+      "destination_message_ids": [
+       501,
+       502
+      ],
+      "error": "video verification failed: destination fetch failed: ConnectionError: reset",
+      "source_message_ids": [
+       10,
+       11
+      ],
+      "status": "DESTINATION_VERIFY_FAILED",
+      "type": "PAIR_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "error": "RuntimeError",
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     11,
+     "clip.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "error": "video verification failed: destination fetch failed: ConnectionError: reset",
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "DESTINATION_VERIFY_FAILED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a pair, the fetch fails",
+   "text": "video verification failed: destination fetch failed: ConnectionError: reset",
+   "trash": {
+    "501": "raise:ConnectionError:reset",
+    "502": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 502,
+     "photo": false,
+     "size": 40,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10,
+     11
+    ],
+    "reason": "newer copy kept",
+    "thumbnail": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 11,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "type": "PAIR_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [
+    502
+   ],
+   "disk": {
+    "actions": {
+     "10,11": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       501,
+       502
+      ],
+      "source_deleted": true,
+      "status": "COMPLETE"
+     }
+    },
+    "version": 2
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     11,
+     "clip.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ]
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "get",
+     900,
+     502
+    ],
+    [
+     "delete",
+     100,
+     [
+      10,
+      11
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      10,
+      11
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_deleted": true,
+        "status": "COMPLETE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a pair, resumed after the video",
+   "ok": true,
+   "state": {
+    "actions": {
+     "10,11": {
+      "destination_message_ids": [
+       501
+      ]
+     }
+    }
+   },
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    },
+    "502": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 502,
+     "photo": false,
+     "size": 40,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10,
+     11
+    ],
+    "reason": "newer copy kept",
+    "thumbnail": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 11,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "type": "PAIR_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [],
+   "disk": {
+    "actions": {
+     "10,11": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       501,
+       502
+      ],
+      "source_deleted": true,
+      "status": "COMPLETE"
+     }
+    },
+    "version": 2
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "get",
+     900,
+     502
+    ],
+    [
+     "delete",
+     100,
+     [
+      10,
+      11
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      10,
+      11
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_deleted": true,
+        "status": "COMPLETE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a pair, resumed after both",
+   "ok": true,
+   "state": {
+    "actions": {
+     "10,11": {
+      "destination_message_ids": [
+       501,
+       502
+      ],
+      "status": "X"
+     }
+    }
+   },
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    },
+    "502": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 502,
+     "photo": false,
+     "size": 40,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10,
+     11
+    ],
+    "reason": "newer copy kept",
+    "thumbnail": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 11,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "type": "PAIR_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [],
+   "disk": {
+    "actions": {
+     "10,11": {
+      "source_deleted": true
+     }
+    }
+   },
+   "events": [
+    [
+     "load_state"
+    ]
+   ],
+   "label": "a pair, already done",
+   "ok": true,
+   "state": {
+    "actions": {
+     "10,11": {
+      "source_deleted": true
+     }
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10,
+     11
+    ],
+    "reason": "newer copy kept",
+    "thumbnail": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 11,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "type": "PAIR_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [
+    "raise:RuntimeError:send failed"
+   ],
+   "disk": null,
+   "error": "RuntimeError",
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ]
+   ],
+   "label": "a pair, the copy fails",
+   "text": "send failed"
+  },
+  {
+   "action": {
+    "message_ids": [
+     10,
+     11
+    ],
+    "reason": "newer copy kept",
+    "thumbnail": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 11,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "type": "PAIR_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [
+    501,
+    "raise:OSError:disk"
+   ],
+   "disk": {
+    "actions": {
+     "10,11": {
+      "destination_message_ids": [
+       501
+      ],
+      "source_message_ids": [
+       10,
+       11
+      ],
+      "status": "STARTED",
+      "type": "PAIR_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "error": "OSError",
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     11,
+     "clip.jpg"
+    ]
+   ],
+   "label": "a pair, the thumbnail copy fails",
+   "text": "disk",
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10,
+     11
+    ],
+    "reason": "newer copy kept",
+    "thumbnail": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 11,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "type": "PAIR_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [
+    501,
+    502
+   ],
+   "disk": {
+    "actions": {
+     "10,11": {
+      "destination_message_ids": [
+       501,
+       502
+      ],
+      "error": "Telegram still returned source message(s) after deletion request",
+      "source_message_ids": [
+       10,
+       11
+      ],
+      "status": "SOURCE_DELETE_UNCONFIRMED",
+      "type": "PAIR_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "error": "RuntimeError",
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     11,
+     "clip.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "get",
+     900,
+     502
+    ],
+    [
+     "delete",
+     100,
+     [
+      10,
+      11
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      10,
+      11
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "error": "Telegram still returned source message(s) after deletion request",
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "SOURCE_DELETE_UNCONFIRMED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a pair, the source stays",
+   "remaining": [
+    10
+   ],
+   "text": "Telegram still returned source message(s) after deletion request",
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    },
+    "502": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 502,
+     "photo": false,
+     "size": 40,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10,
+     11
+    ],
+    "reason": "newer copy kept",
+    "thumbnail": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 11,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "type": "PAIR_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [
+    501,
+    502
+   ],
+   "delete_fault": "RuntimeError:not deleted",
+   "disk": {
+    "actions": {
+     "10,11": {
+      "destination_message_ids": [
+       501,
+       502
+      ],
+      "source_message_ids": [
+       10,
+       11
+      ],
+      "status": "STARTED",
+      "type": "PAIR_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "error": "RuntimeError",
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     11,
+     "clip.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_message_ids": [
+         10,
+         11
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "get",
+     900,
+     502
+    ],
+    [
+     "delete",
+     100,
+     [
+      10,
+      11
+     ]
+    ]
+   ],
+   "label": "a pair, the delete fails",
+   "text": "not deleted",
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    },
+    "502": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 502,
+     "photo": false,
+     "size": 40,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     11,
+     10
+    ],
+    "reason": "newer copy kept",
+    "thumbnail": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 11,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "type": "PAIR_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [
+    501,
+    502
+   ],
+   "disk": {
+    "actions": {
+     "10,11": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       501,
+       502
+      ],
+      "source_deleted": true,
+      "source_message_ids": [
+       11,
+       10
+      ],
+      "status": "COMPLETE",
+      "type": "PAIR_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         11,
+         10
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     11,
+     "clip.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_message_ids": [
+         11,
+         10
+        ],
+        "status": "STARTED",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "get",
+     900,
+     502
+    ],
+    [
+     "delete",
+     100,
+     [
+      10,
+      11
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      11,
+      10
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10,11": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501,
+         502
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         11,
+         10
+        ],
+        "status": "COMPLETE",
+        "type": "PAIR_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a pair, ids out of order",
+   "ok": true,
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    },
+    "502": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 502,
+     "photo": false,
+     "size": 40,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10
+    ],
+    "reason": "duplicate video",
+    "thumbnail": null,
+    "type": "VIDEO_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [
+    501
+   ],
+   "disk": {
+    "actions": {
+     "10": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       501
+      ],
+      "source_deleted": true,
+      "source_message_ids": [
+       10
+      ],
+      "status": "COMPLETE",
+      "type": "VIDEO_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         10
+        ],
+        "status": "STARTED",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "delete",
+     100,
+     [
+      10
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      10
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         10
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a video",
+   "ok": true,
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10
+    ],
+    "reason": "duplicate video",
+    "thumbnail": null,
+    "type": "VIDEO_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": null,
+     "id": 10,
+     "photo": false,
+     "size": 5,
+     "video": true
+    }
+   },
+   "copies": [
+    501
+   ],
+   "disk": {
+    "actions": {
+     "10": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       501
+      ],
+      "source_deleted": true,
+      "source_message_ids": [
+       10
+      ],
+      "status": "COMPLETE",
+      "type": "VIDEO_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         10
+        ],
+        "status": "STARTED",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "delete",
+     100,
+     [
+      10
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      10
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         10
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a video, no name",
+   "ok": true,
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "telegram_10.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 5,
+     "video": true
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     12
+    ],
+    "reason": "same thumbnail",
+    "thumbnail": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 12,
+     "photo": false,
+     "size": 40,
+     "video": false
+    },
+    "type": "THUMB_DUPLICATE",
+    "video": null
+   },
+   "copies": [
+    501
+   ],
+   "disk": {
+    "actions": {
+     "12": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       501
+      ],
+      "source_deleted": true,
+      "source_message_ids": [
+       12
+      ],
+      "status": "COMPLETE",
+      "type": "THUMB_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     12,
+     "clip.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "12": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         12
+        ],
+        "status": "STARTED",
+        "type": "THUMB_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "delete",
+     100,
+     [
+      12
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      12
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "12": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         12
+        ],
+        "status": "COMPLETE",
+        "type": "THUMB_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a thumbnail",
+   "ok": true,
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 501,
+     "photo": false,
+     "size": 40,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     12
+    ],
+    "reason": "same photo",
+    "thumbnail": {
+     "document": false,
+     "file_name": null,
+     "id": 12,
+     "photo": true,
+     "size": 50,
+     "video": false
+    },
+    "type": "THUMB_DUPLICATE",
+    "video": null
+   },
+   "copies": [
+    501
+   ],
+   "disk": {
+    "actions": {
+     "12": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       501
+      ],
+      "source_deleted": true,
+      "source_message_ids": [
+       12
+      ],
+      "status": "COMPLETE",
+      "type": "THUMB_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     12,
+     "telegram_photo_12.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "12": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         12
+        ],
+        "status": "STARTED",
+        "type": "THUMB_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "delete",
+     100,
+     [
+      12
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      12
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "12": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         12
+        ],
+        "status": "COMPLETE",
+        "type": "THUMB_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a photo",
+   "ok": true,
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 501,
+     "photo": false,
+     "size": 50,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     12
+    ],
+    "reason": "x",
+    "thumbnail": null,
+    "type": "IMAGE",
+    "video": {
+     "document": true,
+     "file_name": null,
+     "id": 12,
+     "photo": false,
+     "size": 3,
+     "video": false
+    }
+   },
+   "copies": [
+    501
+   ],
+   "disk": {
+    "actions": {
+     "12": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       501
+      ],
+      "source_deleted": true,
+      "source_message_ids": [
+       12
+      ],
+      "status": "COMPLETE",
+      "type": "IMAGE"
+     }
+    },
+    "version": 2
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     12,
+     "telegram_image_12.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "12": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         12
+        ],
+        "status": "STARTED",
+        "type": "IMAGE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "delete",
+     100,
+     [
+      12
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      12
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "12": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         12
+        ],
+        "status": "COMPLETE",
+        "type": "IMAGE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a nameless image",
+   "ok": true,
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 501,
+     "photo": false,
+     "size": 3,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     13
+    ],
+    "reason": "x",
+    "thumbnail": null,
+    "type": "IMAGE",
+    "video": {
+     "document": false,
+     "file_name": null,
+     "id": 13,
+     "photo": false,
+     "size": 0,
+     "video": false
+    }
+   },
+   "copies": [
+    501
+   ],
+   "disk": {
+    "actions": {
+     "13": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       501
+      ],
+      "source_deleted": true,
+      "source_message_ids": [
+       13
+      ],
+      "status": "COMPLETE",
+      "type": "IMAGE"
+     }
+    },
+    "version": 2
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "copy_doc",
+     100,
+     900,
+     13,
+     "telegram_image_13.jpg"
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "13": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         13
+        ],
+        "status": "STARTED",
+        "type": "IMAGE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "delete",
+     100,
+     [
+      13
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      13
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "13": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         13
+        ],
+        "status": "COMPLETE",
+        "type": "IMAGE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a file without a name",
+   "ok": true,
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.jpg",
+     "id": 501,
+     "photo": false,
+     "size": 40,
+     "video": false
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     14
+    ],
+    "reason": "duplicate video",
+    "thumbnail": null,
+    "type": "VIDEO_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "movie.mkv",
+     "id": 14,
+     "photo": false,
+     "size": 9,
+     "video": true
+    }
+   },
+   "copies": [
+    501
+   ],
+   "disk": {
+    "actions": {
+     "14": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       501
+      ],
+      "source_deleted": true,
+      "source_message_ids": [
+       14
+      ],
+      "status": "COMPLETE",
+      "type": "VIDEO_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     14
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "14": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         14
+        ],
+        "status": "STARTED",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "delete",
+     100,
+     [
+      14
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      14
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "14": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         14
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a generic file",
+   "ok": true,
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "movie.mkv",
+     "id": 501,
+     "photo": false,
+     "size": 9,
+     "video": true
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10
+    ],
+    "reason": "duplicate video",
+    "thumbnail": null,
+    "type": "VIDEO_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [],
+   "disk": {
+    "actions": {
+     "10": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       777
+      ],
+      "source_deleted": true,
+      "status": "COMPLETE"
+     }
+    },
+    "version": 2
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "get",
+     900,
+     777
+    ],
+    [
+     "delete",
+     100,
+     [
+      10
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      10
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "10": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         777
+        ],
+        "source_deleted": true,
+        "status": "COMPLETE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a video, resumed",
+   "ok": true,
+   "state": {
+    "actions": {
+     "10": {
+      "destination_message_ids": [
+       777
+      ],
+      "error": "old"
+     }
+    }
+   },
+   "trash": {
+    "777": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 777,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     0
+    ],
+    "reason": "duplicate video",
+    "thumbnail": null,
+    "type": "VIDEO_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [
+    501
+   ],
+   "disk": {
+    "actions": {
+     "0": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       501
+      ],
+      "source_deleted": true,
+      "source_message_ids": [
+       0
+      ],
+      "status": "COMPLETE",
+      "type": "VIDEO_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "0": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         0
+        ],
+        "status": "STARTED",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "get_many",
+     100,
+     [
+      0
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "0": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         0
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "only an id of zero",
+   "ok": true,
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   }
+  },
+  {
+   "action": {
+    "message_ids": [
+     10,
+     0
+    ],
+    "reason": "duplicate video",
+    "thumbnail": null,
+    "type": "VIDEO_DUPLICATE",
+    "video": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 10,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   },
+   "copies": [
+    501
+   ],
+   "disk": {
+    "actions": {
+     "0,10": {
+      "completed_at": "2026-12-26T10:11:12",
+      "destination_message_ids": [
+       501
+      ],
+      "source_deleted": true,
+      "source_message_ids": [
+       10,
+       0
+      ],
+      "status": "COMPLETE",
+      "type": "VIDEO_DUPLICATE"
+     }
+    },
+    "version": 2
+   },
+   "events": [
+    [
+     "load_state"
+    ],
+    [
+     "forward",
+     100,
+     900,
+     10
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "0,10": {
+        "destination_message_ids": [
+         501
+        ],
+        "source_message_ids": [
+         10,
+         0
+        ],
+        "status": "STARTED",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ],
+    [
+     "get",
+     900,
+     501
+    ],
+    [
+     "delete",
+     100,
+     [
+      10
+     ]
+    ],
+    [
+     "get_many",
+     100,
+     [
+      10,
+      0
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "actions": {
+       "0,10": {
+        "completed_at": "2026-12-26T10:11:12",
+        "destination_message_ids": [
+         501
+        ],
+        "source_deleted": true,
+        "source_message_ids": [
+         10,
+         0
+        ],
+        "status": "COMPLETE",
+        "type": "VIDEO_DUPLICATE"
+       }
+      },
+      "version": 2
+     }
+    ]
+   ],
+   "label": "a video, an id of zero kept",
+   "ok": true,
+   "trash": {
+    "501": {
+     "document": true,
+     "file_name": "clip.mp4",
+     "id": 501,
+     "photo": false,
+     "size": 1000,
+     "video": true
+    }
+   }
+  }
+ ],
+ "names": [
+  {
+   "item": {
+    "document": true,
+    "file_name": "clip.mp4",
+    "id": 1,
+    "photo": false,
+    "size": 1000,
+    "video": true
+   },
+   "name": "clip.mp4"
+  },
+  {
+   "item": {
+    "document": true,
+    "file_name": null,
+    "id": 2,
+    "photo": false,
+    "size": 1000,
+    "video": true
+   },
+   "name": "telegram_2.mp4"
+  },
+  {
+   "item": {
+    "document": true,
+    "file_name": "a.mkv",
+    "id": 3,
+    "photo": false,
+    "size": 1000,
+    "video": true
+   },
+   "name": "a.mkv"
+  },
+  {
+   "item": {
+    "document": true,
+    "file_name": "notes.txt",
+    "id": 4,
+    "photo": false,
+    "size": 1000,
+    "video": true
+   },
+   "name": "notes.txt.mp4"
+  },
+  {
+   "item": {
+    "document": true,
+    "file_name": "clip.jpg",
+    "id": 5,
+    "photo": false,
+    "size": 40,
+    "video": false
+   },
+   "name": "clip.jpg"
+  },
+  {
+   "item": {
+    "document": true,
+    "file_name": null,
+    "id": 6,
+    "photo": false,
+    "size": 40,
+    "video": false
+   },
+   "name": "telegram_image_6.jpg"
+  },
+  {
+   "item": {
+    "document": true,
+    "file_name": "",
+    "id": 7,
+    "photo": false,
+    "size": 40,
+    "video": false
+   },
+   "name": "telegram_image_7.jpg"
+  },
+  {
+   "item": {
+    "document": false,
+    "file_name": null,
+    "id": 8,
+    "photo": true,
+    "size": 50,
+    "video": false
+   },
+   "name": "telegram_image_8.jpg"
+  },
+  {
+   "item": {
+    "document": false,
+    "file_name": null,
+    "id": 9,
+    "photo": false,
+    "size": 0,
+    "video": false
+   },
+   "name": "telegram_image_9.jpg"
+  },
+  {
+   "item": {
+    "document": true,
+    "file_name": "x.avi",
+    "id": 10,
+    "photo": false,
+    "size": 0,
+    "video": true
+   },
+   "name": "x.avi"
+  },
+  {
+   "item": {
+    "document": true,
+    "file_name": "x.bin",
+    "id": 11,
+    "photo": false,
+    "size": 0,
+    "video": false
+   },
+   "name": "x.bin"
+  }
+ ]
+}

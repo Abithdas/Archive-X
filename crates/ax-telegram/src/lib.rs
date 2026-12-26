@@ -13,6 +13,7 @@ pub mod channels;
 pub mod cover;
 pub mod delivery_assets;
 pub mod delivery_pipeline;
+pub mod duplicate_finder;
 pub mod fake;
 pub mod html;
 pub mod limits;
