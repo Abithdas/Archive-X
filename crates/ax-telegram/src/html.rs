@@ -3,10 +3,8 @@
 //!
 //! Python reads the HTML with `html.parser.HTMLParser`, fed once and never closed, which decides a few odd cases kept here: text after a
 //! tag that is never finished is dropped, and so is text at the end that holds an `&` no white space or `;` follows (within its last 34
-//! characters); a `<` that opens no tag is text; comments, `<!…>` and `<?…>` are skipped. Character references are read as
-//! `html.unescape` reads them for numbers and for the names the app's captions use (`&amp;`, `&lt;`, `&gt;`, `&quot;`, `&#x27;`,
-//! `&apos;`, `&nbsp;` and a few typographic ones); other HTML5 names are left as written. `<script>` and `<style>` content is read as
-//! markup, not as raw text.
+//! characters); a `<` that opens no tag is text; comments, `<!…>` and `<?…>` are skipped. Character references are read by
+//! `html.unescape` ([`crate::caption::unescape`]). `<script>` and `<style>` content is read as markup, not as raw text.
 
 use ax_config::pyfmt::is_py_space;
 
@@ -309,7 +307,7 @@ impl Parser {
                     text = text[1..text.len() - 1].to_string();
                 }
                 if !text.is_empty() {
-                    text = unescape(&text.chars().collect::<Vec<char>>());
+                    text = unescape_attr(&text.chars().collect::<Vec<char>>());
                 }
                 value = Some(text);
                 k = v;
@@ -369,67 +367,9 @@ fn py_int(v: &str) -> Option<i64> {
     t.parse().ok()
 }
 
-/// The named references read: with their `;`, and the ones HTML also reads without it.
-const NAMED: [(&str, &str, bool); 20] = [
-    ("amp", "&", true),
-    ("lt", "<", true),
-    ("gt", ">", true),
-    ("quot", "\"", true),
-    ("apos", "'", false),
-    ("nbsp", "\u{a0}", true),
-    ("copy", "©", true),
-    ("reg", "®", true),
-    ("hellip", "…", false),
-    ("mdash", "—", false),
-    ("ndash", "–", false),
-    ("laquo", "«", true),
-    ("raquo", "»", true),
-    ("middot", "·", true),
-    ("bull", "•", false),
-    ("trade", "™", false),
-    ("times", "×", true),
-    ("deg", "°", true),
-    ("euro", "€", false),
-    ("rsquo", "’", false),
-];
-
-/// Windows-1252 for the C1 numbers, as `html.unescape` reads `&#128;` to `&#159;`.
-const C1: [(u32, char); 27] = [
-    (0x80, '€'),
-    (0x82, '‚'),
-    (0x83, 'ƒ'),
-    (0x84, '„'),
-    (0x85, '…'),
-    (0x86, '†'),
-    (0x87, '‡'),
-    (0x88, 'ˆ'),
-    (0x89, '‰'),
-    (0x8a, 'Š'),
-    (0x8b, '‹'),
-    (0x8c, 'Œ'),
-    (0x8e, 'Ž'),
-    (0x91, '‘'),
-    (0x92, '’'),
-    (0x93, '“'),
-    (0x94, '”'),
-    (0x95, '•'),
-    (0x96, '–'),
-    (0x97, '—'),
-    (0x98, '˜'),
-    (0x99, '™'),
-    (0x9a, 'š'),
-    (0x9b, '›'),
-    (0x9c, 'œ'),
-    (0x9e, 'ž'),
-    (0x9f, 'Ÿ'),
-];
-
-fn invalid_codepoint(cp: u32) -> bool {
-    (0x1..=0x8).contains(&cp) || (0xe..=0x1f).contains(&cp) || (0x7f..=0x9f).contains(&cp) || (0xfdd0..=0xfdef).contains(&cp) || cp == 0xb || (cp & 0xfffe) == 0xfffe
-}
-
-/// `html.unescape` for numbers and the names above.
-pub fn unescape(raw: &[char]) -> String {
+/// `_unescape_attrvalue`: in an attribute, a number reference is read, and a name only when it is exactly one of HTML5's and no `=`
+/// follows it (`&copy=2` in a link stays as written).
+fn unescape_attr(raw: &[char]) -> String {
     let n = raw.len();
     let mut out = String::with_capacity(n);
     let mut i = 0;
@@ -439,58 +379,49 @@ pub fn unescape(raw: &[char]) -> String {
             i += 1;
             continue;
         }
-        if raw.get(i + 1) == Some(&'#') {
-            let hex = matches!(raw.get(i + 2), Some('x') | Some('X'));
-            let start = if hex { i + 3 } else { i + 2 };
-            let mut k = start;
+        let mut k = i + 1;
+        let numeric = raw.get(k) == Some(&'#');
+        if numeric {
+            k += 1;
+            let hex = matches!(raw.get(k), Some('x') | Some('X'));
+            if hex {
+                k += 1;
+            }
+            let start = k;
             while k < n && (if hex { raw[k].is_ascii_hexdigit() } else { raw[k].is_ascii_digit() }) {
                 k += 1;
             }
-            if k > start {
-                let digits: String = raw[start..k].iter().collect();
-                let cp = u32::from_str_radix(&digits, if hex { 16 } else { 10 }).unwrap_or(u32::MAX);
-                let ch = if let Some((_, c)) = C1.iter().find(|(n, _)| *n == cp) {
-                    Some(*c)
-                } else if (0xd800..=0xdfff).contains(&cp) || cp > 0x10ffff || cp == 0 {
-                    Some('\u{fffd}')
-                } else if invalid_codepoint(cp) {
-                    None
-                } else {
-                    char::from_u32(cp)
-                };
-                if let Some(ch) = ch {
-                    out.push(ch);
-                }
-                i = if raw.get(k) == Some(&';') { k + 1 } else { k };
+            if k == start {
+                out.push('&');
+                i += 1;
                 continue;
             }
+        } else if raw.get(k).is_some_and(|c| c.is_ascii_alphabetic()) {
+            while k < n && raw[k].is_ascii_alphanumeric() {
+                k += 1;
+            }
+        } else {
             out.push('&');
             i += 1;
             continue;
         }
-        let mut k = i + 1;
-        while k < n && raw[k].is_ascii_alphanumeric() && k - i <= 32 {
+        if k < n && (raw[k] == ';' || raw[k] == '=') {
             k += 1;
         }
-        let name: String = raw[i + 1..k].iter().collect();
-        if raw.get(k) == Some(&';') {
-            if let Some((_, text, _)) = NAMED.iter().find(|(nm, _, _)| *nm == name) {
-                out.push_str(text);
-                i = k + 1;
-                continue;
-            }
+        let reference: String = raw[i..k].iter().collect();
+        if numeric || (!reference.ends_with('=') && crate::caption::is_html5_entity(&reference[1..])) {
+            out.push_str(&crate::caption::unescape(&reference));
+        } else {
+            out.push_str(&reference);
         }
-        // Without a `;`, the longest legacy name the text starts with.
-        let legacy = NAMED.iter().filter(|(nm, _, bare)| *bare && name.starts_with(nm)).max_by_key(|(nm, _, _)| nm.len());
-        if let Some((nm, text, _)) = legacy {
-            out.push_str(text);
-            i += 1 + nm.len();
-            continue;
-        }
-        out.push('&');
-        i += 1;
+        i = k;
     }
     out
+}
+
+/// `html.unescape` ([`crate::caption::unescape`]).
+pub fn unescape(raw: &[char]) -> String {
+    crate::caption::unescape(&raw.iter().collect::<String>())
 }
 
 /// `helpers.strip_text`: white space off both ends (Python's), the entities moved with it and the empty ones dropped.

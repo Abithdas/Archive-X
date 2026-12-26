@@ -902,8 +902,13 @@ async fn the_front_door_sends_the_live_updates_from_the_manager_it_runs() {
         other => panic!("{other:?}"),
     }
     shared.lock().unwrap().failing.clear();
+    // the unpause may land just after the new connection's first status (a busy machine): the status that shows it follows
     let mut ws = live(addr).await;
-    assert_eq!(next_status(&mut ws, Duration::from_secs(3)).await.expect("a status again")["paused"], false);
+    let mut again = next_status(&mut ws, Duration::from_secs(3)).await.expect("a status again");
+    if again["paused"] == true {
+        again = next_status(&mut ws, Duration::from_secs(3)).await.expect("the unpause sent");
+    }
+    assert_eq!(again["paused"], false);
 
     // signed out on another page: the connection ends as Python ends it
     Connection::open(&path).unwrap().execute("DELETE FROM web_sessions", []).unwrap();

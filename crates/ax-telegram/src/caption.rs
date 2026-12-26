@@ -95,6 +95,11 @@ fn entities() -> &'static HashMap<&'static str, String> {
     })
 }
 
+/// Whether `name` (after the `&`, with its `;` if it has one) is one of HTML5's named references (`html.entities.html5`).
+pub fn is_html5_entity(name: &str) -> bool {
+    entities().contains_key(name)
+}
+
 /// `html._invalid_charrefs`: the numbers a reference may not name and what they read as.
 fn invalid_charref(num: u32) -> Option<char> {
     const CP1252: [u32; 32] = [

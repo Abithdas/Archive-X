@@ -34,7 +34,8 @@ What it models, as Telegram does:
 * `messages.uploadMedia` makes a whole uploaded file a photo (ids from 800000), and `messages.editMessage` with `InputMediaDocument` gives
   a video message that photo as its custom cover (`video_cover`): the same cover again is `MESSAGE_NOT_MODIFIED`;
 * `messages.sendMedia` posts a whole upload (`InputMediaUploadedDocument`: its name, type, video attributes and cover) and answers the
-  new message's id for its `random_id` (`UpdateMessageID`); a `random_id` used before is `RANDOM_ID_DUPLICATE`. Its soft faults:
+  new message's id for its `random_id` (`UpdateMessageID`) with the message (`UpdateNewChannelMessage`); a `random_id` used before is
+  `RANDOM_ID_DUPLICATE`. Its soft faults:
   `"lost"` posts and then raises `TimeoutError` (the answer lost), `"no_id"` posts and answers no id, `"phantom"` answers no id and
   posts nothing, `"uncovered"` posts without the cover. `send_file` with `InputMediaDocument` posts that document again (with its cover,
   `"uncovered"` too), and an HTML caption is parsed as Telethon parses it.
@@ -359,7 +360,8 @@ class FakeTelegram:
         self.random_ids[key] = stored["id"]
         if soft == "lost":
             raise TimeoutError()
-        updates = [] if soft == "no_id" else [types.UpdateMessageID(id=stored["id"], random_id=int(request.random_id))]
+        updates = [] if soft == "no_id" else [types.UpdateMessageID(id=stored["id"], random_id=int(request.random_id)),
+                                              types.UpdateNewChannelMessage(message=self._message(stored), pts=1, pts_count=1)]
         return types.Updates(updates=updates, users=[], chats=[], date=date, seq=0)
 
     async def edit_message(self, entity, message, text: str | None = None, **_ignored):

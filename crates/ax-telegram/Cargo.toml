@@ -30,8 +30,10 @@ unicode-normalization = "0.1"
 # a photo's fingerprint (photo_upload)
 sha2 = "0.10"
 
-[dev-dependencies]
+# the staging folder of a split upload (split_send)
 tempfile = "3"
+
+[dev-dependencies]
 base64 = "0.22"
 sha2 = "0.10"
 tokio = { version = "1", features = ["sync", "rt", "macros", "time", "test-util"] }

@@ -53,6 +53,7 @@ pub enum SendError {
     Fault(CoverFault),
     Cover(CoverError),
     Resolve(ResolveError),
+    Split(crate::split::SplitError),
 }
 
 impl SendError {
@@ -68,6 +69,7 @@ impl SendError {
             Self::Fault(f) => f.class(),
             Self::Cover(c) => c.class(),
             Self::Resolve(r) => resolve_class(r),
+            Self::Split(e) => e.py_class(),
         }
     }
 }
@@ -82,6 +84,7 @@ impl std::fmt::Display for SendError {
             Self::Fault(e) => e.fmt(f),
             Self::Cover(e) => e.fmt(f),
             Self::Resolve(e) => e.fmt(f),
+            Self::Split(e) => e.fmt(f),
         }
     }
 }
@@ -154,7 +157,7 @@ pub async fn send_local_thumbnail_document<T: TelegramApi, P: Pause, G: PartPaci
             .map_err(SendError::Telegram)
     };
     let id = match sent.await {
-        Ok(id) => id,
+        Ok(m) => m.map(|m| m.id),
         Err(e) => {
             return match resolve_local_upload_message(api, peer, &want).await {
                 Ok(Some(m)) => Ok(m),
@@ -312,8 +315,8 @@ pub async fn send_local_video_with_cover<T: TelegramApi, P: Pause, G: PartPacing
         )
         .await;
         match tried {
-            Ok(id) => {
-                sent = Sent::Id(id);
+            Ok(m) => {
+                sent = Sent::Id(m.map(|m| m.id));
                 break;
             }
             Err(e) if attempt == 0 && missing(&e) => {
@@ -407,7 +410,8 @@ pub async fn send_existing_video_with_cover<T: TelegramApi, P: Pause>(
     let id = retry(|| api.send_media(peer, &media, &caption, (random_bits() >> 1) as i64), 3, 1.0, 30.0, None, sending.pause, &mut |s| flood(sending.timer, s))
         .await
         .map_err(SendError::Telegram)?
-        .ok_or_else(|| SendError::Runtime("Telegram did not return the sent video message".into()))?;
+        .ok_or_else(|| SendError::Runtime("Telegram did not return the sent video message".into()))?
+        .id;
     let checked = match api.messages(peer, &[id]).await {
         Ok(found) => first(found),
         Err(e) => {

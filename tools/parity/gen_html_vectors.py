@@ -46,6 +46,7 @@ EDGES = [
     "a<br/>b", "a<br>b", "<b>a</i>b</b>", "<b attr=\"1\" other>x</b>", "<b\nclass=y>x</b>", "<b/>x", "<unknown>x</unknown>",
     "\n\n<b>\n</b>\n", "<b> </b>x", "x<b> </b>", "<i>a</i>   ", "   <i>a</i>", "<b>a <i>b</i></b>  ", "<a href=\"u\">a <b>b</b></a>",
     "<b>unterminated <i", "<a href=\"open>x", "x</b", "<b>x</b>&", "<b>x</b>& ;", "a&#", "a&#x", "a&#xZ", "&#65&#66;",
+    "&hearts; &frac12; &notin; &NotEqualTilde; &ampx;", "<a href=\"?a=1&copy=2\">c</a>", "<a href=\"?a&amp;b&copy;c&copyd&#38;e&#x26f&zz;\">d</a>", "&#13;&#x80;&#xD800;",
     "x&" + "a" * 40, "x&" + "a" * 20, "&copy &ampx &unknown; & end", "&apos x", "&lt2 &gt;3", "<b/>x</b>", "<b =a>x</b>",
     "<a href=\"u\"\"x\">y</a>", "<b a=\"1\"b=\"2\">x</b>", "<b/ >x</b>", "<b / >x</b>", "<b a=1/>x</b>", "<b a='1' / >x</b>",
 ]

@@ -191,6 +191,11 @@ impl UploadPolicyCache {
         Self::default()
     }
 
+    /// A cache that already holds `policy`, asked at `at`.
+    pub fn seeded(policy: UploadPolicy, at: f64) -> Self {
+        Self { cached: Some((policy, at)) }
+    }
+
     /// The account's policy: from `profile` when one is known, else from asking Telegram (Free when that fails).
     pub async fn get<T: TelegramApi>(&mut self, api: &T, profile: Option<&AccountProfile>, now: f64) -> UploadPolicy {
         if let Some((policy, at)) = self.cached {

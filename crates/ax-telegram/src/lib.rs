@@ -30,6 +30,7 @@ pub mod safe_move;
 pub mod send_retry;
 pub mod send_settings;
 pub mod split;
+pub mod split_send;
 pub mod transfer;
 pub mod transport;
 
@@ -294,9 +295,9 @@ pub trait TelegramApi: Send + Sync {
     }
 
     /// Post media with a caption (`messages.sendMedia`; the caption's text and entities, see [`html::parse`]). `random_id` makes the
-    /// request safe to send again: a `random_id` used before is refused (`RANDOM_ID_DUPLICATE`). Answers the new message's id when
-    /// Telegram's answer names it (`UpdateMessageID`).
-    fn send_media(&self, peer: i64, media: &OutgoingMedia<'_>, caption: &html::Caption, random_id: i64) -> impl Future<Output = Result<Option<i64>>> + Send {
+    /// request safe to send again: a `random_id` used before is refused (`RANDOM_ID_DUPLICATE`). Answers the new message when
+    /// Telegram's answer carries it (`UpdateMessageID` and `UpdateNewChannelMessage`).
+    fn send_media(&self, peer: i64, media: &OutgoingMedia<'_>, caption: &html::Caption, random_id: i64) -> impl Future<Output = Result<Option<Message>>> + Send {
         let _ = (peer, media, caption, random_id);
         std::future::ready(Err(TelegramError::NotFound("messages.sendMedia".into())))
     }

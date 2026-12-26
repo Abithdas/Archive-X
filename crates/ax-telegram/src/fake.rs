@@ -486,7 +486,7 @@ impl TelegramApi for FakeTelegram {
         Ok(true)
     }
 
-    async fn send_media(&self, peer: i64, media: &OutgoingMedia<'_>, caption: &Caption, random_id: i64) -> Result<Option<i64>> {
+    async fn send_media(&self, peer: i64, media: &OutgoingMedia<'_>, caption: &Caption, random_id: i64) -> Result<Option<Message>> {
         let mut w = self.world();
         let peer = marked(peer);
         let method = match media {
@@ -532,15 +532,15 @@ impl TelegramApi for FakeTelegram {
         }
         let cover = if soft.as_deref() == Some("uncovered") { None } else { cover };
         let stored = StoredMessage { id: 0, peer, date: SENT_DATE.into(), text: caption.text.clone(), document: Some(doc_id), forwarded_from: None, cover };
-        let id = w.post(peer, stored).id;
+        let message = w.post(peer, stored);
         if matches!(media, OutgoingMedia::Existing { .. }) {
-            return Ok(Some(id));
+            return Ok(Some(message));
         }
         w.random_ids.insert((peer, random_id));
         match soft.as_deref() {
             Some("lost") => Err(TelegramError::Timeout),
             Some("no_id") => Ok(None),
-            _ => Ok(Some(id)),
+            _ => Ok(Some(message)),
         }
     }
 

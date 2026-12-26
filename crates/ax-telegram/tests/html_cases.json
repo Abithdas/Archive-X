@@ -658,6 +658,40 @@
  },
  {
   "entities": [],
+  "html": "&hearts; &frac12; &notin; &NotEqualTilde; &ampx;",
+  "text": "♥ ½ ∉ ≂̸ &x;"
+ },
+ {
+  "entities": [
+   {
+    "class": "MessageEntityTextUrl",
+    "length": 1,
+    "offset": 0,
+    "url": "?a=1&copy=2"
+   }
+  ],
+  "html": "<a href=\"?a=1&copy=2\">c</a>",
+  "text": "c"
+ },
+ {
+  "entities": [
+   {
+    "class": "MessageEntityTextUrl",
+    "length": 1,
+    "offset": 0,
+    "url": "?a&b©c&copyd&eɯ&zz;"
+   }
+  ],
+  "html": "<a href=\"?a&amp;b&copy;c&copyd&#38;e&#x26f&zz;\">d</a>",
+  "text": "d"
+ },
+ {
+  "entities": [],
+  "html": "&#13;&#x80;&#xD800;",
+  "text": "€�"
+ },
+ {
+  "entities": [],
   "html": "x&aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
   "text": "x&aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
  },

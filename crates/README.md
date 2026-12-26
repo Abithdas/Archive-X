@@ -96,6 +96,8 @@ Python's and `tests/transfer.rs` replays it.
 
 `ax_telegram::local_send` sends a local contact sheet, a local video with its cover set in the request that makes the message, and an existing video again with a cover; a lost answer is reconciled through the request's `random_id` and the saved watermark, and nothing counts as sent until Telegram shows the message and its cover. `ax_telegram::html` reads an HTML caption as Telethon does (the text and its entities in UTF-16 units). `gen_local_send_vectors.py` and `gen_html_vectors.py` record Python's; `tests/local_send.rs` and `tests/html.rs` replay them.
 
+`ax_telegram::split_send` sends a video too large for one Telegram file as playable `name.partNN.ext` videos, one after the other, each read back by name and size; a part that fails takes the parts already posted with it. The split and each part's probe come from a `SplitTools`. `gen_split_send_vectors.py` records Python's; `tests/split_send.rs` replays it.
+
 ```bash
 python tools/parity/gen_fake_telegram_vectors.py     # record the Python fake's answers
 python tools/parity/gen_range_vectors.py             # record Python's range read on the fake
