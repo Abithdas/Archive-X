@@ -25,6 +25,7 @@ pub mod media_manager;
 pub mod media_names;
 pub mod media_range;
 pub mod move_cleanup;
+pub mod mp4_index;
 pub mod optimize;
 pub mod part_upload;
 pub mod photo_upload;
