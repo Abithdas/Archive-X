@@ -23,6 +23,7 @@ pub mod photo_upload;
 pub mod range;
 pub mod range_cache;
 pub mod safe_move;
+pub mod send_retry;
 pub mod send_settings;
 pub mod split;
 pub mod transfer;

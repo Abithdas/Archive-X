@@ -20,6 +20,8 @@ tokio = { version = "1", features = ["sync", "time", "process", "io-util", "rt"]
 image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp", "tiff"] }
 # the HTML5 named character references, for Python's html.unescape (caption length)
 web_atoms = "0.2"
+# the FloodWait and missing-part texts of an error (send_retry)
+regex = "1"
 # NFC and NFKC of a photo's file name (photo_upload)
 unicode-normalization = "0.1"
 # a photo's fingerprint (photo_upload)
@@ -27,7 +29,6 @@ sha2 = "0.10"
 
 [dev-dependencies]
 tempfile = "3"
-regex = "1"
 base64 = "0.22"
 sha2 = "0.10"
-tokio = { version = "1", features = ["sync", "rt", "macros", "time"] }
+tokio = { version = "1", features = ["sync", "rt", "macros", "time", "test-util"] }
