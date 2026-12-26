@@ -1,0 +1,2852 @@
+{
+ "books": [
+  {
+   "asked": [],
+   "calls": {},
+   "label": "a copy registered",
+   "results": [
+    {
+     "ok": null
+    }
+   ],
+   "steps": [
+    {
+     "caption": "Cap",
+     "message": 10,
+     "op": "register",
+     "sent": 20,
+     "size": 4096,
+     "snapshot": "jpeg",
+     "thumb": true,
+     "thumb_message": 30
+    }
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      20,
+      "Movie One.mp4",
+      "  Proper Title  ",
+      123456,
+      125.5,
+      1920,
+      1080,
+      29.97,
+      null,
+      "h264",
+      "aac",
+      "landscape",
+      "1080p",
+      1,
+      30,
+      "COVER",
+      "Cap",
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      "2023-05-06",
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      "stashdb",
+      "scene-1",
+      "2024-01-01",
+      "2024-01-02",
+      "scene",
+      "Site",
+      "https://site",
+      "https://p",
+      "{\"a\":1}",
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      20,
+      30,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      20,
+      30,
+      "image/jpeg",
+      0,
+      0,
+      "6A6B6C6D6E6F707172737475767778797A7B7C7D7E7F808182838485868788898A8B8C8D8E8F909192939495969798999A9B9C9D9E9FA0A1A2A3A4A5A6A7A8A9",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ],
+     [
+      3,
+      3,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "asked": [],
+   "calls": {},
+   "label": "a copy without its row",
+   "results": [
+    {
+     "ok": null
+    }
+   ],
+   "steps": [
+    {
+     "caption": "",
+     "message": 99,
+     "op": "register",
+     "sent": 23,
+     "size": 777,
+     "snapshot": null,
+     "thumb": false,
+     "thumb_message": null
+    }
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      23,
+      "video_99.mp4",
+      "video_99",
+      777,
+      0.0,
+      0,
+      0,
+      0.0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      null,
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      99,
+      "-1001000000009",
+      23,
+      null,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "asked": [],
+   "calls": {},
+   "label": "a sparse row",
+   "results": [
+    {
+     "ok": null
+    }
+   ],
+   "steps": [
+    {
+     "caption": null,
+     "message": 12,
+     "op": "register",
+     "sent": 23,
+     "size": 0,
+     "snapshot": "jpeg",
+     "thumb": true,
+     "thumb_message": 31
+    }
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      23,
+      "video_12.mp4",
+      "video_12",
+      0,
+      0.0,
+      0,
+      720,
+      0.0,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      31,
+      "COVER",
+      null,
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      null,
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      12,
+      "-1001000000009",
+      23,
+      31,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      23,
+      31,
+      "image/jpeg",
+      0,
+      0,
+      "6A6B6C6D6E6F707172737475767778797A7B7C7D7E7F808182838485868788898A8B8C8D8E8F909192939495969798999A9B9C9D9E9FA0A1A2A3A4A5A6A7A8A9",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "asked": [],
+   "calls": {},
+   "label": "registered twice",
+   "results": [
+    {
+     "ok": null
+    },
+    {
+     "ok": null
+    }
+   ],
+   "steps": [
+    {
+     "caption": "One",
+     "message": 10,
+     "op": "register",
+     "sent": 20,
+     "size": 4096,
+     "snapshot": "jpeg",
+     "thumb": true,
+     "thumb_message": 30
+    },
+    {
+     "caption": "Two",
+     "message": 10,
+     "op": "register",
+     "sent": 20,
+     "size": 4096,
+     "snapshot": "png",
+     "thumb": true,
+     "thumb_message": 32
+    }
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      20,
+      "Movie One.mp4",
+      "  Proper Title  ",
+      123456,
+      125.5,
+      1920,
+      1080,
+      29.97,
+      null,
+      "h264",
+      "aac",
+      "landscape",
+      "1080p",
+      1,
+      30,
+      "COVER",
+      "One",
+      null,
+      null,
+      "2026-01-02T03:04:05+00:00",
+      "2023-05-06",
+      0,
+      "SENT",
+      "2026-01-02T03:04:05+00:00",
+      "2026-01-02T03:04:05+00:00",
+      "stashdb",
+      "scene-1",
+      "2024-01-01",
+      "2024-01-02",
+      "scene",
+      "Site",
+      "https://site",
+      "https://p",
+      "{\"a\":1}",
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      20,
+      30,
+      "2026-01-02T03:04:05+00:00"
+     ],
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      20,
+      32,
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "thumbnail_cache": [
+     [
+      "-1001000000009",
+      20,
+      32,
+      "image/jpeg",
+      0,
+      0,
+      "707172737475767778797A7B7C7D7E7F808182838485868788898A8B8C8D8E8F909192939495969798999A9B9C9D9E9FA0A1A2A3A4A5A6A7A8A9AAABACADAEAF",
+      "playback-snapshot",
+      "2026-01-02T03:04:05+00:00"
+     ]
+    ],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ],
+     [
+      3,
+      3,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ],
+     [
+      3,
+      1,
+      1.0
+     ],
+     [
+      3,
+      2,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "aac",
+     "bitrate": 4000000,
+     "caption": "Cap",
+     "codec": "h264",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 30,
+     "destination_video_message_id": 20,
+     "duration": 125.5,
+     "file_path": null,
+     "file_size": 123456,
+     "filename": "Movie One.mp4",
+     "fps": 29.97,
+     "height": 1080,
+     "identity_key": "abc123",
+     "source_channel": "-1001000000008",
+     "source_media_id": 1,
+     "source_message_id": 10,
+     "width": 1920
+    }
+   ],
+   "calls": {},
+   "label": "the delivery of a full row",
+   "results": [
+    {
+     "ok": {
+      "destination_channel": "-1001000000009",
+      "destination_video_message_id": 20,
+      "filename": "Movie One.mp4",
+      "library_media_id": 77,
+      "snapshot_state": "READY",
+      "status": "VERIFIED"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "caption": "Cap",
+     "message": 10,
+     "op": "delivery",
+     "sent": 20,
+     "thumb_message": 30
+    }
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "",
+     "bitrate": 0,
+     "caption": "",
+     "codec": "",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": null,
+     "destination_video_message_id": 23,
+     "duration": 0.0,
+     "file_path": null,
+     "file_size": 0,
+     "filename": "video_12.mp4",
+     "fps": 0.0,
+     "height": 720,
+     "identity_key": "",
+     "source_channel": "-1001000000008",
+     "source_media_id": 2,
+     "source_message_id": 12,
+     "width": 0
+    }
+   ],
+   "calls": {},
+   "label": "the delivery of a sparse row",
+   "results": [
+    {
+     "ok": {
+      "destination_channel": "-1001000000009",
+      "destination_video_message_id": 23,
+      "filename": "video_12.mp4",
+      "library_media_id": 77,
+      "snapshot_state": "READY",
+      "status": "VERIFIED"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "caption": "",
+     "message": 12,
+     "op": "delivery",
+     "sent": 23,
+     "thumb_message": null
+    }
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "",
+     "bitrate": 0,
+     "caption": "x",
+     "codec": "",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": null,
+     "destination_video_message_id": 23,
+     "duration": 0.0,
+     "file_path": null,
+     "file_size": 0,
+     "filename": "video_99.mp4",
+     "fps": 0.0,
+     "height": 0,
+     "identity_key": "",
+     "source_channel": "-1001000000008",
+     "source_media_id": null,
+     "source_message_id": 99,
+     "width": 0
+    }
+   ],
+   "calls": {},
+   "label": "the delivery of no row",
+   "results": [
+    {
+     "ok": {
+      "destination_channel": "-1001000000009",
+      "destination_video_message_id": 23,
+      "filename": "video_99.mp4",
+      "library_media_id": 77,
+      "snapshot_state": "READY",
+      "status": "VERIFIED"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "caption": "x",
+     "message": 99,
+     "op": "delivery",
+     "sent": 23,
+     "thumb_message": 0
+    }
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "asked": [],
+   "calls": {},
+   "label": "nothing sent",
+   "results": [
+    {
+     "ok": null
+    }
+   ],
+   "steps": [
+    {
+     "message": 10,
+     "op": "reconcile"
+    }
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "answer": {
+    "op": "record",
+    "state": "READY"
+   },
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "aac",
+     "bitrate": 4000000,
+     "caption": "Stored caption",
+     "codec": "h264",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 30,
+     "destination_video_message_id": 20,
+     "duration": 125.5,
+     "file_path": null,
+     "file_size": 123456,
+     "filename": "Movie One.mp4",
+     "fps": 29.97,
+     "height": 1080,
+     "identity_key": "abc123",
+     "source_channel": "-1001000000008",
+     "source_media_id": 1,
+     "source_message_id": 10,
+     "width": 1920
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1
+   },
+   "label": "reconciled",
+   "results": [
+    {
+     "ok": {
+      "already_ready": false,
+      "destination_channel": "-1001000000009",
+      "destination_video_message_id": 20,
+      "filename": "Movie One.mp4",
+      "library_media_id": 77,
+      "library_ready": true,
+      "snapshot_state": "READY",
+      "status": "VERIFIED"
+     }
+    }
+   ],
+   "rows": [
+    "INSERT INTO sent_log VALUES('-1001000000008',10,'-1001000000009',20,30,'2025-01-01')",
+    "INSERT INTO media(source_channel,source_message_id,filename,caption,status,created_at,updated_at) VALUES('-1001000000009',20,'Movie One.mp4','Stored caption','SENT','t','t')"
+   ],
+   "steps": [
+    {
+     "message": 10,
+     "op": "reconcile"
+    }
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      20,
+      "Movie One.mp4",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "Stored caption",
+      null,
+      null,
+      null,
+      null,
+      0,
+      "SENT",
+      "t",
+      "t",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      20,
+      30,
+      "2025-01-01"
+     ]
+    ],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "answer": {
+    "op": "record",
+    "state": "PENDING"
+   },
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "aac",
+     "bitrate": 4000000,
+     "caption": "<b>Sent</b> copy",
+     "codec": "h264",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": null,
+     "destination_video_message_id": 20,
+     "duration": 125.5,
+     "file_path": null,
+     "file_size": 123456,
+     "filename": "Movie One.mp4",
+     "fps": 29.97,
+     "height": 1080,
+     "identity_key": "abc123",
+     "source_channel": "-1001000000008",
+     "source_media_id": 1,
+     "source_message_id": 10,
+     "width": 1920
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1
+   },
+   "label": "reconciled, still pending",
+   "results": [
+    {
+     "ok": {
+      "already_ready": false,
+      "destination_channel": "-1001000000009",
+      "destination_video_message_id": 20,
+      "filename": "Movie One.mp4",
+      "library_media_id": 77,
+      "library_ready": false,
+      "snapshot_state": "PENDING",
+      "status": "VERIFIED"
+     }
+    }
+   ],
+   "rows": [
+    "INSERT INTO sent_log VALUES('-1001000000008',10,'-1001000000009',20,NULL,'2025-01-01')"
+   ],
+   "steps": [
+    {
+     "message": 10,
+     "op": "reconcile"
+    }
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      20,
+      null,
+      "2025-01-01"
+     ]
+    ],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "answer": {
+    "op": "record",
+    "state": "READY"
+   },
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "aac",
+     "bitrate": 4000000,
+     "caption": "<b>Sent</b> copy",
+     "codec": "h264",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 30,
+     "destination_video_message_id": 20,
+     "duration": 125.5,
+     "file_path": null,
+     "file_size": 123456,
+     "filename": "Movie One.mp4",
+     "fps": 29.97,
+     "height": 1080,
+     "identity_key": "abc123",
+     "source_channel": "-1001000000008",
+     "source_media_id": 1,
+     "source_message_id": 10,
+     "width": 1920
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1
+   },
+   "label": "the newest send",
+   "results": [
+    {
+     "ok": {
+      "already_ready": false,
+      "destination_channel": "-1001000000009",
+      "destination_video_message_id": 20,
+      "filename": "Movie One.mp4",
+      "library_media_id": 77,
+      "library_ready": true,
+      "snapshot_state": "READY",
+      "status": "VERIFIED"
+     }
+    }
+   ],
+   "rows": [
+    "INSERT INTO sent_log VALUES('-1001000000008',10,'-1001000000009',21,0,'2025-01-01')",
+    "INSERT INTO sent_log VALUES('-1001000000008',10,'-1001000000009',20,30,'2025-02-01')"
+   ],
+   "steps": [
+    {
+     "message": 10,
+     "op": "reconcile"
+    }
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      21,
+      0,
+      "2025-01-01"
+     ],
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      20,
+      30,
+      "2025-02-01"
+     ]
+    ],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "asked": [],
+   "calls": {},
+   "label": "already ready",
+   "results": [
+    {
+     "ok": {
+      "already_ready": true,
+      "filename": "",
+      "library_media_id": null,
+      "library_ready": true
+     }
+    }
+   ],
+   "rows": [
+    "INSERT INTO sent_log VALUES('-1001000000008',10,'-1001000000009',20,30,'2025-01-01')",
+    "INSERT INTO archive_x_library_media VALUES('-1001000000009',20)"
+   ],
+   "steps": [
+    {
+     "message": 10,
+     "op": "reconcile"
+    }
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      20,
+      30,
+      "2025-01-01"
+     ]
+    ],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "answer": {
+    "op": "record",
+    "state": "READY"
+   },
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "aac",
+     "bitrate": 4000000,
+     "caption": "<b>Sent</b> copy",
+     "codec": "h264",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 30,
+     "destination_video_message_id": 20,
+     "duration": 125.5,
+     "file_path": null,
+     "file_size": 123456,
+     "filename": "Movie One.mp4",
+     "fps": 29.97,
+     "height": 1080,
+     "identity_key": "abc123",
+     "source_channel": "-1001000000008",
+     "source_media_id": 1,
+     "source_message_id": 10,
+     "width": 1920
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1
+   },
+   "drop_view": true,
+   "label": "no Library view",
+   "results": [
+    {
+     "ok": {
+      "already_ready": false,
+      "destination_channel": "-1001000000009",
+      "destination_video_message_id": 20,
+      "filename": "Movie One.mp4",
+      "library_media_id": 77,
+      "library_ready": true,
+      "snapshot_state": "READY",
+      "status": "VERIFIED"
+     }
+    }
+   ],
+   "rows": [
+    "INSERT INTO sent_log VALUES('-1001000000008',10,'-1001000000009',20,30,'2025-01-01')"
+   ],
+   "steps": [
+    {
+     "message": 10,
+     "op": "reconcile"
+    }
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      20,
+      30,
+      "2025-01-01"
+     ]
+    ],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "asked": [],
+   "calls": {},
+   "label": "a sent id of 0",
+   "results": [
+    {
+     "ok": null
+    }
+   ],
+   "rows": [
+    "INSERT INTO sent_log VALUES('-1001000000008',10,'-1001000000009',0,30,'2025-01-01')"
+   ],
+   "steps": [
+    {
+     "message": 10,
+     "op": "reconcile"
+    }
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      0,
+      30,
+      "2025-01-01"
+     ]
+    ],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "asked": [],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1
+   },
+   "label": "the copy is gone",
+   "results": [
+    {
+     "ok": null
+    }
+   ],
+   "rows": [
+    "INSERT INTO sent_log VALUES('-1001000000008',10,'-1001000000009',99,30,'2025-01-01')"
+   ],
+   "steps": [
+    {
+     "message": 10,
+     "op": "reconcile"
+    }
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      99,
+      30,
+      "2025-01-01"
+     ]
+    ],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "asked": [],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1
+   },
+   "label": "the copy is text",
+   "results": [
+    {
+     "ok": null
+    }
+   ],
+   "rows": [
+    "INSERT INTO sent_log VALUES('-1001000000008',10,'-1001000000009',22,30,'2025-01-01')"
+   ],
+   "steps": [
+    {
+     "message": 10,
+     "op": "reconcile"
+    }
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      22,
+      30,
+      "2025-01-01"
+     ]
+    ],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "asked": [],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "connection",
+     "method": "get_messages"
+    }
+   ],
+   "label": "Telegram failing",
+   "results": [
+    {
+     "ok": null
+    }
+   ],
+   "rows": [
+    "INSERT INTO sent_log VALUES('-1001000000008',10,'-1001000000009',20,30,'2025-01-01')"
+   ],
+   "steps": [
+    {
+     "message": 10,
+     "op": "reconcile"
+    }
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      20,
+      30,
+      "2025-01-01"
+     ]
+    ],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "asked": [],
+   "calls": {
+    "get_entity": 1
+   },
+   "label": "an unknown target",
+   "results": [
+    {
+     "ok": null
+    }
+   ],
+   "rows": [
+    "INSERT INTO sent_log VALUES('-1001000000008',10,'-1009999999999',20,30,'2025-01-01')"
+   ],
+   "steps": [
+    {
+     "message": 10,
+     "op": "reconcile",
+     "target": -1009999999999
+    }
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1009999999999",
+      20,
+      30,
+      "2025-01-01"
+     ]
+    ],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "asked": [],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1
+   },
+   "label": "no source row",
+   "results": [
+    {
+     "ok": null
+    }
+   ],
+   "rows": [
+    "INSERT INTO sent_log VALUES('-1001000000008',99,'-1001000000009',20,30,'2025-01-01')"
+   ],
+   "steps": [
+    {
+     "message": 99,
+     "op": "reconcile"
+    }
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [
+     [
+      "-1001000000008",
+      99,
+      "-1001000000009",
+      20,
+      30,
+      "2025-01-01"
+     ]
+    ],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "answer": {
+    "op": "record",
+    "state": "READY"
+   },
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "aac",
+     "bitrate": 4000000,
+     "caption": "<b>Sent</b> copy",
+     "codec": "h264",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 30,
+     "destination_video_message_id": 20,
+     "duration": 125.5,
+     "file_path": null,
+     "file_size": 123456,
+     "filename": "Movie One.mp4",
+     "fps": 29.97,
+     "height": 1080,
+     "identity_key": "abc123",
+     "source_channel": "-1001000000008",
+     "source_media_id": 1,
+     "source_message_id": 10,
+     "width": 1920
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1
+   },
+   "label": "the caption from Telegram",
+   "results": [
+    {
+     "ok": {
+      "already_ready": false,
+      "destination_channel": "-1001000000009",
+      "destination_video_message_id": 20,
+      "filename": "Movie One.mp4",
+      "library_media_id": 77,
+      "library_ready": true,
+      "snapshot_state": "READY",
+      "status": "VERIFIED"
+     }
+    }
+   ],
+   "rows": [
+    "INSERT INTO sent_log VALUES('-1001000000008',10,'-1001000000009',20,30,'2025-01-01')",
+    "INSERT INTO media(source_channel,source_message_id,filename,caption,status,created_at,updated_at) VALUES('-1001000000009',20,'Movie One.mp4','','SENT','t','t')"
+   ],
+   "steps": [
+    {
+     "message": 10,
+     "op": "reconcile"
+    }
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [
+     [
+      3,
+      "-1001000000009",
+      20,
+      "Movie One.mp4",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "",
+      null,
+      null,
+      null,
+      null,
+      0,
+      "SENT",
+      "t",
+      "t",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    ],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      20,
+      30,
+      "2025-01-01"
+     ]
+    ],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "answer": {
+    "op": "raise",
+    "text": "no destination channel"
+   },
+   "asked": [
+    {
+     "action": "SEND",
+     "audio_codec": "aac",
+     "bitrate": 4000000,
+     "caption": "<b>Sent</b> copy",
+     "codec": "h264",
+     "destination_channel": "-1001000000009",
+     "destination_thumbnail_message_id": 30,
+     "destination_video_message_id": 20,
+     "duration": 125.5,
+     "file_path": null,
+     "file_size": 123456,
+     "filename": "Movie One.mp4",
+     "fps": 29.97,
+     "height": 1080,
+     "identity_key": "abc123",
+     "source_channel": "-1001000000008",
+     "source_media_id": 1,
+     "source_message_id": 10,
+     "width": 1920
+    }
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1
+   },
+   "label": "the ledger refusing",
+   "results": [
+    {
+     "error": "ValueError",
+     "text": "no destination channel"
+    }
+   ],
+   "rows": [
+    "INSERT INTO sent_log VALUES('-1001000000008',10,'-1001000000009',20,30,'2025-01-01')"
+   ],
+   "steps": [
+    {
+     "message": 10,
+     "op": "reconcile"
+    }
+   ],
+   "tables": {
+    "channels": [
+     [
+      "-1001000000008",
+      "old"
+     ],
+     [
+      "-1001000000009",
+      "old"
+     ]
+    ],
+    "media": [],
+    "sent_log": [
+     [
+      "-1001000000008",
+      10,
+      "-1001000000009",
+      20,
+      30,
+      "2025-01-01"
+     ]
+    ],
+    "thumbnail_cache": [],
+    "video_performers": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ],
+    "video_studios": [
+     [
+      1,
+      1,
+      1.0
+     ]
+    ],
+    "video_tags": [
+     [
+      1,
+      1,
+      1.0
+     ],
+     [
+      1,
+      2,
+      1.0
+     ]
+    ]
+   }
+  }
+ ],
+ "library_view": "CREATE TABLE archive_x_library_media (source_channel TEXT, source_message_id INTEGER)",
+ "now": "2026-01-02T03:04:05+00:00",
+ "repairs": [
+  {
+   "asked": [
+    [
+     -1001000000008,
+     10
+    ]
+   ],
+   "calls": {
+    "edit_media": 1,
+    "get_entity": 1,
+    "get_messages": 3,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "covers": {
+    "20": 800000,
+    "21": 800999,
+    "22": null,
+    "23": null
+   },
+   "label": "repaired",
+   "result": {
+    "ok": {
+     "changed": true,
+     "message_id": 20,
+     "ok": true
+    }
+   },
+   "sleeps": []
+  },
+  {
+   "asked": [],
+   "calls": {
+    "get_messages": 2
+   },
+   "covers": {
+    "20": null,
+    "21": 800999,
+    "22": null,
+    "23": null
+   },
+   "label": "already covered",
+   "result": {
+    "ok": {
+     "changed": false,
+     "detail": "cover already present",
+     "message_id": 21,
+     "ok": true
+    }
+   },
+   "sleeps": [],
+   "target": 21
+  },
+  {
+   "asked": [],
+   "calls": {
+    "get_messages": 2
+   },
+   "covers": {
+    "20": null,
+    "21": 800999,
+    "22": null,
+    "23": null
+   },
+   "label": "no source",
+   "result": {
+    "error": "FileNotFoundError",
+    "text": "Source video no longer exists"
+   },
+   "sleeps": [],
+   "source": 99
+  },
+  {
+   "asked": [],
+   "calls": {
+    "get_messages": 2
+   },
+   "covers": {
+    "20": null,
+    "21": 800999,
+    "22": null,
+    "23": null
+   },
+   "label": "a source without a file",
+   "result": {
+    "error": "FileNotFoundError",
+    "text": "Source video no longer exists"
+   },
+   "sleeps": [],
+   "source": 11
+  },
+  {
+   "asked": [],
+   "calls": {
+    "get_messages": 2
+   },
+   "covers": {
+    "20": null,
+    "21": 800999,
+    "22": null,
+    "23": null
+   },
+   "label": "no destination",
+   "result": {
+    "error": "FileNotFoundError",
+    "text": "Destination video message no longer exists"
+   },
+   "sleeps": [],
+   "target": 99
+  },
+  {
+   "asked": [],
+   "calls": {
+    "get_messages": 2
+   },
+   "covers": {
+    "20": null,
+    "21": 800999,
+    "22": null,
+    "23": null
+   },
+   "label": "a destination without a file",
+   "result": {
+    "error": "FileNotFoundError",
+    "text": "Destination video message no longer exists"
+   },
+   "sleeps": [],
+   "target": 22
+  },
+  {
+   "asked": [
+    [
+     -1001000000008,
+     10
+    ]
+   ],
+   "calls": {
+    "get_messages": 2
+   },
+   "covers": {
+    "20": null,
+    "21": 800999,
+    "22": null,
+    "23": null
+   },
+   "label": "no sheet",
+   "result": {
+    "error": "RuntimeError",
+    "text": "No custom thumbnail is available for this video"
+   },
+   "sleeps": [],
+   "thumb": null
+  },
+  {
+   "asked": [
+    [
+     -1001000000008,
+     10
+    ]
+   ],
+   "calls": {
+    "get_messages": 2
+   },
+   "covers": {
+    "20": null,
+    "21": 800999,
+    "22": null,
+    "23": null
+   },
+   "label": "an empty sheet",
+   "result": {
+    "error": "RuntimeError",
+    "text": "No custom thumbnail is available for this video"
+   },
+   "sleeps": [],
+   "thumb": ""
+  },
+  {
+   "asked": [],
+   "calls": {
+    "get_messages": 2
+   },
+   "covers": {
+    "20": null,
+    "21": 800999,
+    "22": null,
+    "23": null
+   },
+   "label": "an unknown target channel",
+   "result": {
+    "error": "ChannelInvalidError",
+    "text": "Invalid channel object. Make sure to pass the right types, for instance making sure that the request is designed for channels or otherwise look for a different one more suited (caused by NoneType)"
+   },
+   "sleeps": [],
+   "target_channel": -1009999999999
+  },
+  {
+   "asked": [],
+   "calls": {
+    "get_messages": 1
+   },
+   "covers": {
+    "20": null,
+    "21": 800999,
+    "22": null,
+    "23": null
+   },
+   "label": "an unknown source channel",
+   "result": {
+    "error": "ChannelInvalidError",
+    "text": "Invalid channel object. Make sure to pass the right types, for instance making sure that the request is designed for channels or otherwise look for a different one more suited (caused by NoneType)"
+   },
+   "sleeps": [],
+   "source_channel": -1009999999998
+  },
+  {
+   "asked": [
+    [
+     -1001000000008,
+     10
+    ]
+   ],
+   "calls": {
+    "edit_media": 3,
+    "get_entity": 1,
+    "get_messages": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "covers": {
+    "20": null,
+    "21": 800999,
+    "22": null,
+    "23": null
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "connection",
+     "method": "edit_media"
+    },
+    {
+     "call": 2,
+     "error": "connection",
+     "method": "edit_media"
+    },
+    {
+     "call": 3,
+     "error": "connection",
+     "method": "edit_media"
+    }
+   ],
+   "label": "the edit failing",
+   "result": {
+    "error": "ConnectionError",
+    "text": "Connection to Telegram failed"
+   },
+   "sleeps": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "asked": [
+    [
+     -1001000000008,
+     10
+    ]
+   ],
+   "calls": {
+    "edit_media": 2,
+    "get_entity": 1,
+    "get_messages": 3,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "covers": {
+    "20": 800000,
+    "21": 800999,
+    "22": null,
+    "23": null
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "connection",
+     "method": "edit_media"
+    }
+   ],
+   "label": "the edit failing once",
+   "result": {
+    "ok": {
+     "changed": true,
+     "message_id": 20,
+     "ok": true
+    }
+   },
+   "sleeps": [
+    1.0
+   ]
+  },
+  {
+   "asked": [
+    [
+     -1001000000008,
+     10
+    ]
+   ],
+   "calls": {
+    "edit_media": 2,
+    "get_entity": 1,
+    "get_messages": 3,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "covers": {
+    "20": 800000,
+    "21": 800999,
+    "22": null,
+    "23": null
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "flood_wait",
+     "method": "edit_media",
+     "seconds": 4
+    }
+   ],
+   "label": "a FloodWait on the edit",
+   "result": {
+    "ok": {
+     "changed": true,
+     "message_id": 20,
+     "ok": true
+    }
+   },
+   "sleeps": [
+    5.0
+   ]
+  },
+  {
+   "asked": [
+    [
+     -1001000000008,
+     10
+    ]
+   ],
+   "calls": {
+    "edit_media": 1,
+    "get_entity": 1,
+    "get_messages": 3,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "covers": {
+    "20": null,
+    "21": 800999,
+    "22": null,
+    "23": null
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "unpersisted",
+     "method": "edit_media"
+    }
+   ],
+   "label": "the cover not kept",
+   "result": {
+    "error": "RuntimeError",
+    "text": "Telegram did not persist the custom video cover"
+   },
+   "sleeps": []
+  },
+  {
+   "asked": [
+    [
+     -1001000000008,
+     10
+    ]
+   ],
+   "calls": {
+    "edit_media": 1,
+    "get_entity": 1,
+    "get_messages": 3,
+    "upload_file": 1,
+    "upload_media": 2
+   },
+   "covers": {
+    "20": 800000,
+    "21": 800999,
+    "22": null,
+    "23": null
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "file_parts_invalid",
+     "method": "upload_media"
+    }
+   ],
+   "label": "the photo refused",
+   "result": {
+    "ok": {
+     "changed": true,
+     "message_id": 20,
+     "ok": true
+    }
+   },
+   "sleeps": [
+    1.0
+   ]
+  },
+  {
+   "asked": [
+    [
+     -1001000000008,
+     10
+    ]
+   ],
+   "calls": {
+    "edit_media": 1,
+    "get_entity": 1,
+    "get_messages": 3,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "covers": {
+    "20": 800000,
+    "21": 800999,
+    "22": null,
+    "23": null
+   },
+   "faults": [
+    {
+     "call": 3,
+     "error": "connection",
+     "method": "get_messages"
+    }
+   ],
+   "label": "the read back failing",
+   "result": {
+    "error": "ConnectionError",
+    "text": "Connection to Telegram failed"
+   },
+   "sleeps": []
+  }
+ ],
+ "rows": [
+  "INSERT INTO media(id,source_channel,source_message_id,filename,title,size,duration,width,height,fps,codec,audio_codec,orientation,resolution_category,streamable,release_date,metadata_source,provider_scene_id,provider_updated_at,metadata_synced_at,scene_type,site_name,site_url,provider_url,provider_payload,status,oshash,bitrate,created_at,updated_at) VALUES(1,'-1001000000008',10,'Movie One.mp4','  Proper Title  ',123456,125.5,1920,1080,29.97,'h264','aac','landscape','1080p',1,'2023-05-06','stashdb','scene-1','2024-01-01','2024-01-02','scene','Site','https://site','https://p','{\"a\":1}','INDEXED',' abc123 ',4000000,'t','t'),(2,'-1001000000008',12,'',NULL,NULL,NULL,NULL,'720',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,'INDEXED',NULL,NULL,'t','t')",
+  "INSERT INTO performers(id,name) VALUES(1,'Ann'),(2,'Bo'),(3,'Cy')",
+  "INSERT INTO studios(id,name) VALUES(1,'Big Studio')",
+  "INSERT INTO tags(id,name) VALUES(1,'tag1'),(2,'tag2')",
+  "INSERT INTO video_performers(video_id,performer_id) VALUES(1,1),(1,2)",
+  "INSERT INTO local_video_performers(video_id,performer_id,created_at) VALUES(1,3,'t'),(1,1,'t')",
+  "INSERT INTO video_studios(video_id,studio_id) VALUES(1,1)",
+  "INSERT INTO video_tags(video_id,tag_id) VALUES(1,1),(1,2)",
+  "INSERT INTO channels(telegram_id,title,updated_at) VALUES('-1001000000009','Target','old'),('-1001000000008','Source','old')"
+ ],
+ "schema": [
+  "CREATE TABLE channels (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                telegram_id TEXT UNIQUE,\n                title TEXT NOT NULL,\n                username TEXT,\n                image TEXT,\n                image_source TEXT,\n                title_locked INTEGER DEFAULT 0,\n                image_locked INTEGER DEFAULT 0,\n                role TEXT DEFAULT 'available',  -- available/intake/library/trash/archive\n                updated_at TEXT NOT NULL\n            , in_library INTEGER NOT NULL DEFAULT 1, content_rating TEXT NOT NULL DEFAULT 'nsfw', holds TEXT NOT NULL DEFAULT 'both')",
+  "CREATE TABLE local_video_performers (\n                video_id INTEGER NOT NULL,\n                performer_id INTEGER NOT NULL,\n                created_at TEXT NOT NULL,\n                PRIMARY KEY (video_id, performer_id)\n            )",
+  "CREATE TABLE media (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                source_channel TEXT,\n                source_message_id INTEGER,\n                filename TEXT,\n                title TEXT,\n                size INTEGER,\n                duration REAL,\n                width INTEGER,\n                height INTEGER,\n                fps REAL,\n                bitrate INTEGER,\n                codec TEXT,\n                audio_codec TEXT,\n                orientation TEXT,\n                resolution_category TEXT,\n                streamable INTEGER,\n                thumbnail_message_id INTEGER,\n                thumbnail_status TEXT,\n                caption TEXT,\n                identity_key TEXT,\n                oshash TEXT,\n                upload_date TEXT,\n                release_date TEXT,\n                favorite INTEGER DEFAULT 0,\n                status TEXT,\n                created_at TEXT,\n                updated_at TEXT, metadata_source TEXT, provider_scene_id TEXT, provider_updated_at TEXT, metadata_synced_at TEXT, scene_type TEXT, site_name TEXT, site_url TEXT, provider_url TEXT, provider_payload TEXT, identification_state TEXT, video_phash TEXT, uploaded_oshash TEXT, uploaded_probe_json TEXT,\n                UNIQUE(source_channel, source_message_id)\n            )",
+  "CREATE TABLE metadata_mapping_locks (\n            video_id INTEGER NOT NULL, field TEXT NOT NULL, locked INTEGER NOT NULL DEFAULT 1,\n            reason TEXT, updated_at TEXT NOT NULL, PRIMARY KEY(video_id, field)\n        )",
+  "CREATE TABLE performers (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                name TEXT UNIQUE NOT NULL,\n                image TEXT,\n                profile TEXT,\n                provider_ids TEXT\n            , bio TEXT, gender TEXT, normalized_name TEXT, canonical_key TEXT, aliases TEXT, image_source TEXT, image_locked INTEGER DEFAULT 0, image_crop_version INTEGER NOT NULL DEFAULT 0, name_locked INTEGER DEFAULT 0, profile_locked INTEGER DEFAULT 0, content_rating TEXT NOT NULL DEFAULT 'nsfw', tmdb_id TEXT)",
+  "CREATE TABLE sent_log (source_channel TEXT NOT NULL, message_id INTEGER NOT NULL, target_channel TEXT NOT NULL, sent_message_id INTEGER, thumb_message_id INTEGER, sent_at TEXT NOT NULL)",
+  "CREATE TABLE settings (\n                key TEXT PRIMARY KEY,\n                value TEXT NOT NULL\n            )",
+  "CREATE TABLE studios (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                name TEXT UNIQUE NOT NULL,\n                provider_ids TEXT\n            , normalized_name TEXT, canonical_key TEXT, aliases TEXT, image TEXT, image_source TEXT, image_locked INTEGER DEFAULT 0, name_locked INTEGER DEFAULT 0, content_rating TEXT NOT NULL DEFAULT 'nsfw', tmdb_id TEXT)",
+  "CREATE TABLE tags (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                name TEXT UNIQUE NOT NULL\n            , normalized_name TEXT, content_rating TEXT NOT NULL DEFAULT 'nsfw')",
+  "CREATE TABLE thumbnail_cache (\n                source_channel TEXT NOT NULL,\n                video_message_id INTEGER NOT NULL,\n                thumbnail_message_id INTEGER,\n                mime TEXT NOT NULL,\n                width INTEGER DEFAULT 0,\n                height INTEGER DEFAULT 0,\n                data BLOB NOT NULL,\n                source TEXT DEFAULT 'telegram',\n                updated_at TEXT NOT NULL, visual_hash TEXT,\n                PRIMARY KEY (source_channel, video_message_id)\n            )",
+  "CREATE TABLE video_performers (\n                video_id INTEGER NOT NULL,\n                performer_id INTEGER NOT NULL,\n                confidence REAL DEFAULT 1.0,\n                PRIMARY KEY (video_id, performer_id)\n            )",
+  "CREATE TABLE video_studios (\n                video_id INTEGER NOT NULL,\n                studio_id INTEGER NOT NULL,\n                confidence REAL DEFAULT 1.0,\n                PRIMARY KEY (video_id, studio_id)\n            )",
+  "CREATE TABLE video_tags (\n                video_id INTEGER NOT NULL,\n                tag_id INTEGER NOT NULL,\n                confidence REAL DEFAULT 1.0,\n                PRIMARY KEY (video_id, tag_id)\n            )",
+  "CREATE INDEX idx_local_video_performers_performer ON local_video_performers(performer_id)",
+  "CREATE INDEX idx_local_video_performers_performer_video ON local_video_performers(performer_id, video_id)",
+  "CREATE INDEX idx_media_channel_msg ON media(source_channel, source_message_id)",
+  "CREATE INDEX idx_media_duration_id ON media(duration DESC, id DESC)",
+  "CREATE INDEX idx_media_effective_date_id ON media(COALESCE(NULLIF(upload_date,''),created_at) DESC, id DESC)",
+  "CREATE INDEX idx_media_favorite_upload_date_id ON media(favorite, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_filename_nocase ON media(filename COLLATE NOCASE, id)",
+  "CREATE INDEX idx_media_height_upload_date_id ON media(height, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_identification_state ON media(identification_state)",
+  "CREATE INDEX idx_media_identity ON media(identity_key)",
+  "CREATE INDEX idx_media_metadata_source ON media(metadata_source)",
+  "CREATE INDEX idx_media_resolution ON media(resolution_category)",
+  "CREATE INDEX idx_media_resolution_upload_date_id ON media(resolution_category, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_size_id ON media(size DESC, id DESC)",
+  "CREATE INDEX idx_media_source_channel_date ON media(source_channel, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_source_effective_date_id ON media(source_channel, COALESCE(NULLIF(upload_date,''),created_at) DESC, id DESC)",
+  "CREATE INDEX idx_media_thumbnail_status_id ON media(thumbnail_status, id)",
+  "CREATE INDEX idx_media_thumbnail_updated ON media(thumbnail_status, updated_at)",
+  "CREATE INDEX idx_media_upload ON media(upload_date)",
+  "CREATE INDEX idx_media_upload_date_id ON media(upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_video_phash ON media(video_phash)",
+  "CREATE INDEX idx_performers_image_state ON performers(image_locked, image, id)",
+  "CREATE INDEX idx_sent_log_src ON sent_log(source_channel, message_id)",
+  "CREATE INDEX idx_studios_image_state ON studios(image_locked, image, id)",
+  "CREATE INDEX idx_studios_name_id ON studios(name, id)",
+  "CREATE INDEX idx_tags_name_id ON tags(name, id)",
+  "CREATE INDEX idx_thumbnail_cache_updated ON thumbnail_cache(updated_at)",
+  "CREATE INDEX idx_video_performers_performer_video ON video_performers(performer_id, video_id)",
+  "CREATE INDEX idx_video_performers_video_performer ON video_performers(video_id, performer_id)",
+  "CREATE INDEX idx_video_studios_studio_video ON video_studios(studio_id, video_id)",
+  "CREATE INDEX idx_video_studios_video_studio ON video_studios(video_id, studio_id)",
+  "CREATE INDEX idx_video_tags_tag_video ON video_tags(tag_id, video_id)",
+  "CREATE INDEX idx_video_tags_video_tag ON video_tags(video_id, tag_id)",
+  "CREATE UNIQUE INDEX uq_performers_canonical_key ON performers(canonical_key) WHERE canonical_key<>''",
+  "CREATE UNIQUE INDEX uq_studios_canonical_key ON studios(canonical_key) WHERE canonical_key<>''"
+ ],
+ "thumb_size": 2048,
+ "world": {
+  "channels": [
+   {
+    "id": -1001000000008,
+    "messages": [
+     {
+      "document": {
+       "id": 5001,
+       "mime": "video/mp4",
+       "name": "clip.mp4",
+       "size": 4096,
+       "video": {
+        "duration": 30,
+        "h": 720,
+        "w": 1280
+       }
+      },
+      "id": 10,
+      "text": ""
+     },
+     {
+      "id": 11,
+      "text": "words"
+     }
+    ],
+    "title": "Source"
+   },
+   {
+    "id": -1001000000009,
+    "messages": [
+     {
+      "document": {
+       "id": 5002,
+       "mime": "video/mp4",
+       "name": "clip.mp4",
+       "size": 4096,
+       "video": {
+        "duration": 30,
+        "h": 720,
+        "w": 1280
+       }
+      },
+      "id": 20,
+      "text": "<b>Sent</b> copy"
+     },
+     {
+      "cover": 800999,
+      "document": {
+       "id": 5003,
+       "mime": "video/mp4",
+       "name": "clip.mp4",
+       "size": 4096,
+       "video": {
+        "duration": 30,
+        "h": 720,
+        "w": 1280
+       }
+      },
+      "id": 21,
+      "text": ""
+     },
+     {
+      "id": 22,
+      "text": "a note"
+     },
+     {
+      "document": {
+       "id": 5004,
+       "mime": "video/mp4",
+       "name": "clip.mp4",
+       "size": 4096,
+       "video": {
+        "duration": 30,
+        "h": 720,
+        "w": 1280
+       }
+      },
+      "id": 23,
+      "text": ""
+     }
+    ],
+    "title": "Target"
+   }
+  ]
+ }
+}

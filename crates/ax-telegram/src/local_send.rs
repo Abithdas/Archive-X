@@ -47,6 +47,8 @@ pub enum SendError {
     Value(String),
     /// `RuntimeError`
     Runtime(String),
+    /// `FileNotFoundError`
+    Missing(String),
     Upload(UploadError),
     Refused(UploadRefused),
     Telegram(TelegramError),
@@ -61,6 +63,7 @@ impl SendError {
         match self {
             Self::Value(_) => "ValueError",
             Self::Runtime(_) => "RuntimeError",
+            Self::Missing(_) => "FileNotFoundError",
             Self::Upload(e) => e.py_class(),
             Self::Refused(UploadRefused::TooLarge { .. }) => "UploadLimitExceeded",
             Self::Refused(UploadRefused::Missing(_)) => "RuntimeError",
@@ -77,7 +80,7 @@ impl SendError {
 impl std::fmt::Display for SendError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::Value(t) | Self::Runtime(t) => f.write_str(t),
+            Self::Value(t) | Self::Runtime(t) | Self::Missing(t) => f.write_str(t),
             Self::Upload(e) => e.fmt(f),
             Self::Refused(e) => e.fmt(f),
             Self::Telegram(e) => e.fmt(f),

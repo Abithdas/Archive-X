@@ -98,6 +98,8 @@ Python's and `tests/transfer.rs` replays it.
 
 `ax_telegram::split_send` sends a video too large for one Telegram file as playable `name.partNN.ext` videos, one after the other, each read back by name and size; a part that fails takes the parts already posted with it. The split and each part's probe come from a `SplitTools`. `gen_split_send_vectors.py` records Python's; `tests/split_send.rs` replays it.
 
+`ax_telegram::send_copy` gives an already-sent video its custom cover in place, and books a sent copy: the send log, the destination's Library row with the source's studios, tags and performers, its cached still, and what the Library ledger is asked to record (`ax_db::upgrade::record_verified_delivery` writes it); a copy sent before is recorded again unless the Library already shows it. `gen_send_copy_vectors.py` records Python's; `tests/send_copy.rs` replays it.
+
 ```bash
 python tools/parity/gen_fake_telegram_vectors.py     # record the Python fake's answers
 python tools/parity/gen_range_vectors.py             # record Python's range read on the fake
