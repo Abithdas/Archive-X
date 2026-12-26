@@ -34,7 +34,7 @@ sys.path.insert(0, str(ROOT / "tools" / "tests"))
 
 OUT = ROOT / "crates" / "ax-telegram" / "tests" / "delivery_cases.json"
 
-from fake_telegram import FakeTelegram  # noqa: E402
+from fake_telegram import FakeTelegram, progress_shape  # noqa: E402
 
 from telegram_archive.core import size_optimizer, split_files, upload_limits  # noqa: E402
 from telegram_archive.engines import delivery_pipeline as dp  # noqa: E402
@@ -233,6 +233,7 @@ class Patched:
         self.statuses: list[list] = []
         self.told: list[list] = []
         self.reports: list = []
+        self.progress: list = []
 
     def __enter__(self):
         case, patched = self.case, self
@@ -317,6 +318,7 @@ async def run(section: str, case: dict, folder: Path) -> dict:
                 kw = {"file_name": case["file_name"]} if "file_name" in case else {}
                 if "random_id" in case:
                     kw.update(message_random_id=case["random_id"], baseline_message_id=case.get("baseline"))
+                kw["progress_callback"] = lambda sent, total: p.progress.append([int(sent), int(total)])
                 result = {"ok": shown(await dp.publish_snapshot(fake, peer, sheet, **kw))}
             else:
                 name = case.get("file", "movie.mp4")
@@ -332,7 +334,8 @@ async def run(section: str, case: dict, folder: Path) -> dict:
                     fake, peer, source, sheet, caption="<b>Movie</b>", video_meta=dict(META), file_name=case.get("file_name", "movie.mp4"),
                     status_callback=lambda m, s: p.statuses.append([m, int(s)]), split_upload=case.get("split_upload", False),
                     split_group_id="group-1", part_callback=lambda part: told_parts.append([part.part_index, part.message_id]),
-                    message_random_id=5151, baseline_message_id=24, **kw)
+                    message_random_id=5151, baseline_message_id=24, progress_callback=lambda sent, total: p.progress.append([int(sent), int(total)]),
+                    **kw)
                 if isinstance(r, split_files.SplitDeliveryResult):
                     result = {"split": {"parts": [[x.part_index, x.message_id, x.telegram_filename, x.size_bytes] for x in r.parts],
                                         "primary": r.primary_message.id, "logical_filename": r.logical_filename, "total_size": r.total_size}}
@@ -347,6 +350,8 @@ async def run(section: str, case: dict, folder: Path) -> dict:
         floods = [t[1] for t in p.told if t[0] == "flood"]
         sleeps = p.sleeps
     out = {**case, "result": result, "calls": dict(sorted(fake.calls.items())), "sleeps": sleeps, "floods": floods, **extra}
+    if section in ("publishes", "sends"):
+        out["progress"] = progress_shape(p.progress)
     if section in ("publishes", "sends"):
         out["left"] = left(fake)
     return out

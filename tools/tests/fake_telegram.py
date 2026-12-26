@@ -524,3 +524,18 @@ class FakeTelegram:
 def digest(data: bytes) -> dict[str, Any]:
     """How a read is recorded: its length and its SHA-256."""
     return {"len": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+
+def progress_shape(reports: list) -> dict[str, Any]:
+    """How upload progress is recorded: the bytes each report adds (sorted), every report's total, and the last report.
+
+    Parts are read on worker threads, so the order they are acknowledged in, and so each running total, changes from
+    one run to the next; what each report adds, against which total, and where it ends do not. A count that falls is
+    an upload begun again, whose first report adds what it says from nothing.
+    """
+    steps, before = [], 0
+    for sent, _total in reports:
+        before = 0 if int(sent) < before else before
+        steps.append(int(sent) - before)
+        before = int(sent)
+    return {"steps": sorted(steps), "totals": [int(total) for _sent, total in reports], "last": list(reports[-1]) if reports else None}

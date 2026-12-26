@@ -6,7 +6,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Mutex;
 
 use ax_telegram::cover::{CoverReuse, Sending};
-use ax_telegram::fake::FakeTelegram;
+use ax_telegram::fake::{progress_shape, FakeTelegram};
 use ax_telegram::limits::{UploadPolicy, UploadPolicyCache};
 use ax_telegram::local_send::{SendError, Uploader, VideoMeta};
 use ax_telegram::part_upload::NoPacing;
@@ -99,6 +99,8 @@ fn each_split_upload_as_python_makes_it() {
         let timer = Mutex::new(TransferTimer::new());
         let statuses = Mutex::new(Vec::<Value>::new());
         let say = |m: &str, s: i64| statuses.lock().unwrap().push(json!([m, s]));
+        let progress = Mutex::new(Vec::<(i64, i64)>::new());
+        let on_progress = |sent: i64, total: i64| progress.lock().unwrap().push((sent, total));
         let listed: Vec<u64> = case["bits"].as_array().map(|b| b.iter().map(|v| v.as_u64().unwrap()).collect()).unwrap_or_default();
         let bits = AtomicU64::new(0);
         let random_bits = || {
@@ -149,6 +151,7 @@ fn each_split_upload_as_python_makes_it() {
             max_part_bytes: Some(case["max_part"].as_i64().unwrap_or(safe)),
             group_id: if new_group { None } else { Some("group-1") },
             part_callback: Some(&callback),
+            progress: Some(&on_progress),
         };
         let peer = case["peer"].as_i64().unwrap_or(TARGET);
         let got = rt.block_on(send_split_local_video(&api, &up, &tools, peer, &source, &how));
@@ -182,6 +185,7 @@ fn each_split_upload_as_python_makes_it() {
         assert_eq!(serde_json::to_value(api.calls()).unwrap(), case["calls"], "{label}: calls");
         assert_eq!(json!(api.sent()), case["sent"], "{label}: what was sent");
         assert_eq!(json!(*statuses.lock().unwrap()), case["statuses"], "{label}: statuses");
+        assert_eq!(progress_shape(&progress.lock().unwrap()), case["progress"], "{label}: progress");
         assert_eq!(json!(*pauses.0.lock().unwrap()), case["sleeps"], "{label}: sleeps");
         let floods: Vec<f64> = case["told"].as_array().unwrap().iter().filter(|t| t[0] == "flood").map(|t| t[1].as_f64().unwrap()).collect();
         let summary = timer.lock().unwrap().summary();

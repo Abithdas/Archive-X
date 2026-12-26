@@ -85,6 +85,28 @@ struct Fault {
     part: Option<i64>,
 }
 
+/// `progress_shape` of the fake's Python twin: the bytes each upload report adds (sorted), every report's total, and the
+/// last report. Parts are taken concurrently, so their order, and so each running total, is the scheduler's; what each
+/// report adds, against which total, and where it ends are the upload's. A count that falls is an upload begun again,
+/// whose first report adds what it says from nothing.
+pub fn progress_shape(reports: &[(i64, i64)]) -> serde_json::Value {
+    let mut before = 0;
+    let mut steps: Vec<i64> = reports
+        .iter()
+        .map(|(sent, _)| {
+            if *sent < before {
+                before = 0;
+            }
+            let step = sent - before;
+            before = *sent;
+            step
+        })
+        .collect();
+    steps.sort_unstable();
+    let totals: Vec<i64> = reports.iter().map(|(_, total)| *total).collect();
+    serde_json::json!({"steps": steps, "totals": totals, "last": reports.last().map(|(s, t)| vec![*s, *t])})
+}
+
 /// A file being uploaded: whether it goes as a big file, the total its parts gave (big files only), and each part's bytes.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Uploaded {

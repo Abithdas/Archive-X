@@ -29,7 +29,7 @@ sys.path.insert(0, str(ROOT / "tools" / "tests"))
 
 OUT = ROOT / "crates" / "ax-telegram" / "tests" / "split_send_cases.json"
 
-from fake_telegram import FakeTelegram  # noqa: E402
+from fake_telegram import FakeTelegram, progress_shape  # noqa: E402
 
 from telegram_archive.core import split_files, upload_limits  # noqa: E402
 from telegram_archive.engines import telegram_sender as ts  # noqa: E402
@@ -110,6 +110,11 @@ async def run(case: dict, folder: Path) -> dict:
     def status(message, seconds):
         statuses.append([message, int(seconds)])
 
+    progress: list[list] = []
+
+    def on_progress(sent, total):
+        progress.append([int(sent), int(total)])
+
     async def policy(_client):
         safe = case.get("safe", SAFE)
         return upload_limits.UploadPolicy(premium=False, telegram_limit_bytes=safe + 100, safe_limit_bytes=safe)
@@ -152,7 +157,8 @@ async def run(case: dict, folder: Path) -> dict:
             source.write_bytes(content(name, case.get("size", SIZE)))
         r = await ts.send_split_local_video(
             fake, case.get("peer", TARGET), source, caption=case.get("caption", "Movie"), file_name=case.get("file_name", name),
-            status_callback=status, max_part_bytes=case.get("max_part", SAFE), group_id=case.get("group", "group-1"), part_callback=callback)
+            status_callback=status, progress_callback=on_progress, max_part_bytes=case.get("max_part", SAFE), group_id=case.get("group", "group-1"),
+            part_callback=callback)
         group = r.group_id if case.get("group", "group-1") else {"length": len(r.group_id), "hex": all(c in "0123456789abcdef" for c in r.group_id)}
         result = {"ok": {"parts": [{"part_index": p.part_index, "message_id": p.message_id, "logical_filename": p.logical_filename,
                                     "telegram_filename": p.telegram_filename, "size_bytes": p.size_bytes} for p in r.parts],
@@ -163,7 +169,8 @@ async def run(case: dict, folder: Path) -> dict:
     finally:
         (asyncio.sleep, transfer_timing.TIMER, time.monotonic, ts.secrets.randbits, mimetypes.guess_type, upload_limits.get_upload_policy,
          split_files.split_video_into_playable_parts, uploader.probe, uploader.ffmpeg_tools) = saved
-    out = {**case, "result": result, "calls": dict(sorted(fake.calls.items())), "sent": fake.sent, "statuses": statuses, "sleeps": sleeps,
+    out = {**case, "result": result, "calls": dict(sorted(fake.calls.items())), "sent": fake.sent, "statuses": statuses, "progress": progress_shape(progress),
+           "sleeps": sleeps,
            "told": told, "told_parts": told_parts, "left": sorted(fake.channels[TARGET]["messages"]), "kept": len(ts._UPLOAD_LEDGER)}
     ts._UPLOAD_LEDGER.clear()
     return out

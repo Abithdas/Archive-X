@@ -106,6 +106,8 @@ Python's and `tests/transfer.rs` replays it.
 
 `ax_telegram::delivery_assets` is the asset half: before a local video is sent, its still, contact sheet and 36 checked frames, and a manifest of its fingerprint, perceptual hash and staged playback index; once Telegram has it, the destination's file location kept and the index copied (or cloned from the source of a Telegram copy, or built again from the uploaded file) without downloading anything, with the fingerprint and probe on its row. The frames, index cache and fingerprints are an `AssetHost`. `gen_delivery_assets_vectors.py` records Python's; `tests/delivery_assets.rs` replays it.
 
+Upload progress reaches the caller of each send in the delivery path: `progress` on `LocalVideo`, `SplitUpload` and `LocalDelivery`, and as an argument of `send_local_thumbnail_document` and `publish_snapshot`; a split upload reports the whole video's bytes. Parts are acknowledged in the scheduler's order, so the recordings compare `fake::progress_shape` (the bytes each report adds, every total, the last report), which both fakes define.
+
 ```bash
 python tools/parity/gen_fake_telegram_vectors.py     # record the Python fake's answers
 python tools/parity/gen_range_vectors.py             # record Python's range read on the fake

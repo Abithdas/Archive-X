@@ -29,7 +29,7 @@ sys.path.insert(0, str(ROOT / "tools" / "tests"))
 
 OUT = ROOT / "crates" / "ax-telegram" / "tests" / "local_send_cases.json"
 
-from fake_telegram import FakeTelegram  # noqa: E402
+from fake_telegram import FakeTelegram, progress_shape  # noqa: E402
 
 from telegram_archive.core import internal_media  # noqa: E402
 from telegram_archive.engines import telegram_sender as ts  # noqa: E402
@@ -178,6 +178,11 @@ async def run(step: str, case: dict, folder: Path) -> dict:
     def status(message, seconds):
         statuses.append([message, int(seconds)])
 
+    progress: list[list] = []
+
+    def on_progress(sent, total):
+        progress.append([int(sent), int(total)])
+
     def probe(path):
         p = case.get("probe")
         if isinstance(p, str):
@@ -199,14 +204,14 @@ async def run(step: str, case: dict, folder: Path) -> dict:
                 (folder / name).write_bytes(content(name, THUMB_SIZE))
             m = await ts.send_local_thumbnail_document(
                 fake, peer, folder / name, file_name=case.get("file_name", "sheet.jpg"), message_random_id=case.get("random_id", 777),
-                baseline_message_id=case.get("baseline"))
+                baseline_message_id=case.get("baseline"), progress_callback=on_progress)
         elif step == "video":
             name = case.get("file", "clip.mp4")
             if name != "absent.mp4":
                 (folder / name).write_bytes(content(name, CLIP_SIZE))
             m = await ts.send_local_video_with_cover(
                 fake, peer, folder / name, thumb_bytes() if case.get("thumb", True) else b"", caption=case.get("caption", CAPTION),
-                status_callback=status, video_meta=case.get("meta", META), file_name_override=case.get("override"),
+                status_callback=status, progress_callback=on_progress, video_meta=case.get("meta", META), file_name_override=case.get("override"),
                 supports_streaming=case.get("streaming", True),
                 message_random_id=case.get("random_id", 4242), baseline_message_id=case.get("baseline", 3))
         elif step == "existing":
@@ -226,7 +231,7 @@ async def run(step: str, case: dict, folder: Path) -> dict:
     finally:
         asyncio.sleep, transfer_timing.TIMER, time.monotonic, ts.secrets.randbits, mimetypes.guess_type, internal_media.probe = saved
     calls = {k: v - before.get(k, 0) for k, v in sorted(fake.calls.items()) if v - before.get(k, 0)}
-    out = {**case, "result": result, "calls": calls, "sent": fake.sent, "statuses": statuses, "sleeps": sleeps, "told": told,
+    out = {**case, "result": result, "calls": calls, "sent": fake.sent, "statuses": statuses, "progress": progress_shape(progress), "sleeps": sleeps, "told": told,
            "left": sorted(fake.channels[TARGET]["messages"]), "kept": len(ts._UPLOAD_LEDGER), "reuse": ts.CoverReuse.enabled}
     ts._UPLOAD_LEDGER.clear()
     ts.CoverReuse.reset()

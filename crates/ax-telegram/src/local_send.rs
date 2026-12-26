@@ -19,7 +19,7 @@ use crate::cover::{attach_local_video_cover, CoverError, CoverFault, CoverReuse,
 use crate::cover::{latest_message_id, matches_local_upload_message, message_has_custom_cover, resolve_local_upload_message, upload_cover_photo};
 use crate::html::{self, Caption};
 use crate::limits::{AccountProfile, UploadPolicyCache, UploadRefused};
-use crate::part_upload::{upload_file, PartPacing, Report, UploadError};
+use crate::part_upload::{upload_file, PartPacing, ProgressFn, Report, UploadError};
 use crate::safe_move::telegram_class;
 use crate::send_retry::{is_missing_or_expired_upload, retry, Pause};
 use crate::split::guess_mime;
@@ -124,8 +124,15 @@ fn flood(timer: &Mutex<TransferTimer>, seconds: i64) {
     timer.lock().unwrap_or_else(|p| p.into_inner()).flood(seconds as f64);
 }
 
-async fn upload<T: TelegramApi, P: Pause, G: PartPacing>(api: &T, up: &Uploader<'_, P, G>, path: &Path, name: &str, with_status: bool) -> Result<InputFile, SendError> {
-    let report = Report { progress: None, status: if with_status { up.sending.status } else { None } };
+async fn upload<T: TelegramApi, P: Pause, G: PartPacing>(
+    api: &T,
+    up: &Uploader<'_, P, G>,
+    path: &Path,
+    name: &str,
+    with_status: bool,
+    progress: Option<&ProgressFn<'_>>,
+) -> Result<InputFile, SendError> {
+    let report = Report { progress, status: if with_status { up.sending.status } else { None } };
     upload_file(api, up.pacing, up.ledger, up.now, || (up.random_bits)(), up.sending.pause, path, Some(name), &report)
         .await
         .map_err(SendError::Upload)
@@ -133,7 +140,8 @@ async fn upload<T: TelegramApi, P: Pause, G: PartPacing>(api: &T, up: &Uploader<
 
 /// `send_local_thumbnail_document(client, target, path, file_name=, message_random_id=, baseline_message_id=)`: an Upload Local Files
 /// contact sheet posted as a picture. A failed or unanswered send is reconciled against the watermark (the newest message before it,
-/// asked when `baseline_message_id` is `None`).
+/// asked when `baseline_message_id` is `None`). `progress` is told the sheet's bytes as they are taken.
+#[allow(clippy::too_many_arguments)]
 pub async fn send_local_thumbnail_document<T: TelegramApi, P: Pause, G: PartPacing>(
     api: &T,
     up: &Uploader<'_, P, G>,
@@ -142,6 +150,7 @@ pub async fn send_local_thumbnail_document<T: TelegramApi, P: Pause, G: PartPaci
     file_name: &str,
     message_random_id: i64,
     baseline_message_id: Option<i64>,
+    progress: Option<&ProgressFn<'_>>,
 ) -> Result<Message, SendError> {
     api.channel(peer).await.map_err(SendError::Telegram)?;
     let given = if file_name.is_empty() { path_name(&path.to_string_lossy()) } else { file_name.to_string() };
@@ -155,7 +164,7 @@ pub async fn send_local_thumbnail_document<T: TelegramApi, P: Pause, G: PartPaci
     };
     let want = Expected { file_name: &display, baseline_message_id: watermark, caption_text: "", image: true, expected_size: None };
     let sent = async {
-        let file = upload(api, up, path, &display, false).await?;
+        let file = upload(api, up, path, &display, false, progress).await?;
         let media = OutgoingMedia::Uploaded { file: &file, mime: "image/jpeg", name: &display, video: None, cover: None };
         let none = Caption::default();
         retry(|| api.send_media(peer, &media, &none, message_random_id), 3, 1.0, 30.0, None, up.sending.pause, &mut |s| flood(up.sending.timer, s))
@@ -232,6 +241,8 @@ pub struct LocalVideo<'a> {
     pub message_random_id: Option<i64>,
     /// The newest message before the send; asked when `None`.
     pub baseline_message_id: Option<i64>,
+    /// `(bytes acknowledged, file size)` as the video's parts are taken (`progress_callback`).
+    pub progress: Option<&'a ProgressFn<'a>>,
 }
 
 const MISSING_PARTS: &str = "Telegram expired upload parts; re-uploading missing file with a fresh file id";
@@ -290,7 +301,7 @@ pub async fn send_local_video_with_cover<T: TelegramApi, P: Pause, G: PartPacing
     let mime = guess_mime(&path_text).or_else(|| guess_mime(&display)).filter(|m| m.to_lowercase().starts_with("video/")).unwrap_or("video/mp4");
     let caption = html::parse(video.caption);
 
-    let mut file = upload(api, up, video.path, &display, true).await?;
+    let mut file = upload(api, up, video.path, &display, true, video.progress).await?;
     let cover = upload_cover_photo(api, peer, video.thumb, None, up.reuse, &up.sending)
         .await
         .map_err(|e| SendError::Runtime(format!("Native video cover upload failed for {display}: {}: {e}", e.class())))?;
@@ -329,7 +340,7 @@ pub async fn send_local_video_with_cover<T: TelegramApi, P: Pause, G: PartPacing
                 if let Some(status) = up.sending.status {
                     status(MISSING_PARTS, 0);
                 }
-                file = upload(api, up, video.path, &display, true).await?;
+                file = upload(api, up, video.path, &display, true, video.progress).await?;
             }
             Err(e) => match resolve_local_upload_message(api, peer, &want).await {
                 Ok(Some(m)) => {

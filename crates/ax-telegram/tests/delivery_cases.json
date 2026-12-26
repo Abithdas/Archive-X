@@ -655,6 +655,11 @@
      null
     ]
    ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
    "result": {
     "ok": {
      "cover": null,
@@ -808,6 +813,11 @@
      null
     ]
    ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
    "result": {
     "ok": {
      "cover": null,
@@ -961,6 +971,11 @@
      null
     ]
    ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
    "result": {
     "ok": {
      "cover": null,
@@ -1122,6 +1137,11 @@
      null
     ]
    ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
    "result": {
     "ok": {
      "cover": null,
@@ -1284,6 +1304,11 @@
      null
     ]
    ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
    "result": {
     "ok": {
      "cover": null,
@@ -1439,6 +1464,11 @@
      null
     ]
    ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
    "result": {
     "error": "FloodWaitError",
     "text": "A wait of 91 seconds is required (caused by NoneType)"
@@ -1593,6 +1623,11 @@
      null
     ]
    ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
    "result": {
     "error": "FloodWaitError",
     "text": "A wait of 3 seconds is required (caused by NoneType)"
@@ -1742,6 +1777,11 @@
      null
     ]
    ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
    "result": {
     "error": "ConnectionError",
     "text": "Connection to Telegram failed"
@@ -1882,6 +1922,11 @@
      null
     ]
    ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
    "result": {
     "error": "FileNotFoundError",
     "text": "[Errno 2] No such file or directory: '<folder>/sheet_cache.jpg'"
@@ -2023,6 +2068,11 @@
     ]
    ],
    "peer": -1009999999999,
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
    "result": {
     "error": "ChannelInvalidError",
     "text": "Invalid channel object. Make sure to pass the right types, for instance making sure that the request is designed for channels or otherwise look for a different one more suited (caused by NoneType)"
@@ -2175,6 +2225,20 @@
      null
     ]
    ],
+   "progress": {
+    "last": [
+     4000,
+     4000
+    ],
+    "steps": [
+     0,
+     4000
+    ],
+    "totals": [
+     4000,
+     4000
+    ]
+   },
    "random_id": 4242,
    "result": {
     "ok": {
@@ -2332,6 +2396,20 @@
      null
     ]
    ],
+   "progress": {
+    "last": [
+     4000,
+     4000
+    ],
+    "steps": [
+     0,
+     4000
+    ],
+    "totals": [
+     4000,
+     4000
+    ]
+   },
    "random_id": 4242,
    "result": {
     "ok": {
@@ -2490,6 +2568,20 @@
      null
     ]
    ],
+   "progress": {
+    "last": [
+     4000,
+     4000
+    ],
+    "steps": [
+     0,
+     4000
+    ],
+    "totals": [
+     4000,
+     4000
+    ]
+   },
    "random_id": 4242,
    "result": {
     "ok": {
@@ -2637,6 +2729,11 @@
      null
     ]
    ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
    "random_id": 0,
    "result": {
     "error": "ValueError",
@@ -2797,6 +2894,20 @@
      null
     ]
    ],
+   "progress": {
+    "last": [
+     4000,
+     4000
+    ],
+    "steps": [
+     0,
+     4000
+    ],
+    "totals": [
+     4000,
+     4000
+    ]
+   },
    "random_id": 4242,
    "result": {
     "ok": {
@@ -2996,6 +3107,20 @@
      800000
     ]
    ],
+   "progress": {
+    "last": [
+     400000,
+     400000
+    ],
+    "steps": [
+     0,
+     400000
+    ],
+    "totals": [
+     400000,
+     400000
+    ]
+   },
    "reports": [],
    "result": {
     "video": {
@@ -3192,6 +3317,22 @@
      800000
     ]
    ],
+   "progress": {
+    "last": [
+     1000000,
+     1000000
+    ],
+    "steps": [
+     0,
+     475712,
+     524288
+    ],
+    "totals": [
+     1000000,
+     1000000,
+     1000000
+    ]
+   },
    "reports": [],
    "result": {
     "video": {
@@ -3390,6 +3531,20 @@
     ]
    ],
    "policy": "skip",
+   "progress": {
+    "last": [
+     400000,
+     400000
+    ],
+    "steps": [
+     0,
+     400000
+    ],
+    "totals": [
+     400000,
+     400000
+    ]
+   },
    "reports": [],
    "result": {
     "video": {
@@ -3573,6 +3728,11 @@
     ]
    ],
    "policy": "skip",
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
    "reports": [],
    "result": {
     "error": "RuntimeError",
@@ -3744,6 +3904,32 @@
     ]
    ],
    "policy": "split",
+   "progress": {
+    "last": [
+     2500000,
+     2500000
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     475712,
+     475712,
+     500000,
+     524288,
+     524288
+    ],
+    "totals": [
+     2500000,
+     2500000,
+     2500000,
+     2500000,
+     2500000,
+     2500000,
+     2500000,
+     2500000
+    ]
+   },
    "reports": [],
    "result": {
     "split": {
@@ -4016,6 +4202,32 @@
      null
     ]
    ],
+   "progress": {
+    "last": [
+     2500000,
+     2500000
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     475712,
+     475712,
+     500000,
+     524288,
+     524288
+    ],
+    "totals": [
+     2500000,
+     2500000,
+     2500000,
+     2500000,
+     2500000,
+     2500000,
+     2500000,
+     2500000
+    ]
+   },
    "reports": [],
    "result": {
     "split": {
@@ -4264,6 +4476,11 @@
     ]
    ],
    "policy": "Skip ",
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
    "reports": [],
    "result": {
     "error": "RuntimeError",
@@ -4424,6 +4641,22 @@
     ]
    ],
    "optimized": 900000,
+   "progress": {
+    "last": [
+     900000,
+     900000
+    ],
+    "steps": [
+     0,
+     375712,
+     524288
+    ],
+    "totals": [
+     900000,
+     900000,
+     900000
+    ]
+   },
    "reports": [
     [
      "ffmpeg",
@@ -4639,6 +4872,22 @@
    ],
    "optimized": 700000,
    "policy": "OPTIMIZE",
+   "progress": {
+    "last": [
+     700000,
+     700000
+    ],
+    "steps": [
+     0,
+     175712,
+     524288
+    ],
+    "totals": [
+     700000,
+     700000,
+     700000
+    ]
+   },
    "reports": [
     [
      "ffmpeg",
@@ -4853,6 +5102,22 @@
     ]
    ],
    "optimized": 900000,
+   "progress": {
+    "last": [
+     900000,
+     900000
+    ],
+    "steps": [
+     0,
+     375712,
+     524288
+    ],
+    "totals": [
+     900000,
+     900000,
+     900000
+    ]
+   },
    "reports": [
     [
      "ffmpeg",
@@ -5067,6 +5332,22 @@
     ]
    ],
    "optimized": 900000,
+   "progress": {
+    "last": [
+     900000,
+     900000
+    ],
+    "steps": [
+     0,
+     375712,
+     524288
+    ],
+    "totals": [
+     900000,
+     900000,
+     900000
+    ]
+   },
    "reports": [
     [
      "ffmpeg",
@@ -5266,6 +5547,11 @@
     ]
    ],
    "optimized": 1200000,
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
    "reports": [
     [
      "ffmpeg",
@@ -5423,6 +5709,11 @@
     ]
    ],
    "optimized": 0,
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
    "reports": [
     [
      "ffmpeg",
@@ -5580,6 +5871,11 @@
     ]
    ],
    "optimized": "x264 crashed",
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
    "reports": [
     [
      "ffmpeg",
@@ -5737,6 +6033,11 @@
      null
     ]
    ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
    "reports": [],
    "result": {
     "error": "RuntimeError",
@@ -5882,6 +6183,11 @@
     ]
    ],
    "policy": "shrink",
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
    "reports": [],
    "result": {
     "error": "ValueError",
@@ -6026,6 +6332,11 @@
      null
     ]
    ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
    "reports": [],
    "result": {
     "error": "FileNotFoundError",
@@ -6169,6 +6480,11 @@
      null
     ]
    ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
    "reports": [],
    "result": {
     "error": "FileNotFoundError",
@@ -6314,6 +6630,11 @@
     ]
    ],
    "policy": "skip",
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
    "reports": [],
    "result": {
     "error": "RuntimeError",
@@ -6482,6 +6803,20 @@
      null
     ]
    ],
+   "progress": {
+    "last": [
+     400000,
+     400000
+    ],
+    "steps": [
+     0,
+     400000
+    ],
+    "totals": [
+     400000,
+     400000
+    ]
+   },
    "reports": [],
    "result": {
     "error": "ConnectionError",
@@ -6652,6 +6987,11 @@
     ]
    ],
    "peer": -1009999999999,
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
    "reports": [],
    "result": {
     "error": "ValueError",
@@ -6810,6 +7150,20 @@
      800000
     ]
    ],
+   "progress": {
+    "last": [
+     400000,
+     400000
+    ],
+    "steps": [
+     0,
+     400000
+    ],
+    "totals": [
+     400000,
+     400000
+    ]
+   },
    "reports": [],
    "result": {
     "video": {

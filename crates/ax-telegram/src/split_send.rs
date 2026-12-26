@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 use crate::cover::Sending;
 use crate::html;
 use crate::local_send::{path_name, SendError, Uploader, VideoMeta};
-use crate::part_upload::{upload_file, PartPacing, Report};
+use crate::part_upload::{upload_file, PartPacing, ProgressFn, Report};
 use crate::send_retry::{retry, Pause};
 use crate::split::{guess_mime, SplitError, SplitVolumeSet};
 use crate::{Message, OutgoingMedia, TelegramApi, VideoAttributes};
@@ -60,6 +60,8 @@ pub struct SplitUpload<'a> {
     pub group_id: Option<&'a str>,
     /// Told of each part once Telegram shows it; an error ends the upload (and removes the parts posted).
     pub part_callback: Option<&'a PartFn<'a>>,
+    /// `(bytes acknowledged, whole video's size)` across the parts (`progress_callback`).
+    pub progress: Option<&'a ProgressFn<'a>>,
 }
 
 /// The practical MTProto ceiling of one Telegram file.
@@ -169,7 +171,14 @@ async fn deliver<T: TelegramApi, P: Pause, G: PartPacing, S: SplitTools>(
             supports_streaming: true,
             nosound: meta.audio_codec.as_deref().unwrap_or("").is_empty(),
         };
-        let report = Report { progress: None, status: up.sending.status };
+        // `part_progress`: the whole video's bytes, the parts before this one counted in.
+        let (base, combined) = (sent_bytes, split.total_size);
+        let part_progress = move |part_sent: i64, _part_total: i64| {
+            if let Some(progress) = how.progress {
+                progress(combined.min(base + part_sent), combined);
+            }
+        };
+        let report = Report { progress: how.progress.map(|_| &part_progress as &ProgressFn<'_>), status: up.sending.status };
         let volume_path: PathBuf = volume.path.clone();
         let file = upload_file(api, up.pacing, up.ledger, up.now, || (up.random_bits)(), up.sending.pause, &volume_path, Some(&telegram_filename), &report)
             .await

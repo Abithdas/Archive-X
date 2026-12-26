@@ -13,7 +13,7 @@ use crate::cover::{is_image_message, message_has_custom_cover};
 use crate::limits::{human_size, normalize_oversized_file_policy};
 use crate::local_send::{path_name, send_local_thumbnail_document, send_local_video_with_cover, LocalVideo, ProbeFn, SendError, Uploader, VideoMeta};
 use crate::media_names::canonical_media_key;
-use crate::part_upload::PartPacing;
+use crate::part_upload::{PartPacing, ProgressFn};
 use crate::send_retry::{flood_wait_seconds, Pause};
 use crate::split::py_int;
 use crate::split_send::{send_split_local_video, PartFn, SplitDelivery, SplitTools, SplitUpload};
@@ -233,7 +233,9 @@ pub async fn upload_thumbnail_document<T: TelegramApi, P: Pause>(api: &T, pause:
 }
 
 /// `publish_snapshot(client, destination, snapshot_path, file_name=, message_random_id=, baseline_message_id=)`: with a request id,
-/// the contact sheet sent so a lost answer is reconciled ([`send_local_thumbnail_document`]); without one, as a plain document.
+/// the contact sheet sent so a lost answer is reconciled ([`send_local_thumbnail_document`], told `progress`); without one, as a plain
+/// document (which reports none).
+#[allow(clippy::too_many_arguments)]
 pub async fn publish_snapshot<T: TelegramApi, P: Pause, G: PartPacing>(
     api: &T,
     up: &Uploader<'_, P, G>,
@@ -242,11 +244,12 @@ pub async fn publish_snapshot<T: TelegramApi, P: Pause, G: PartPacing>(
     file_name: Option<&str>,
     message_random_id: Option<i64>,
     baseline_message_id: Option<i64>,
+    progress: Option<&ProgressFn<'_>>,
 ) -> Result<Message, SendError> {
     match message_random_id {
         Some(id) => {
             let name = file_name.filter(|n| !n.is_empty()).map(str::to_string).unwrap_or_else(|| path_name(&snapshot_path.to_string_lossy()));
-            send_local_thumbnail_document(api, up, peer, snapshot_path, &name, id, baseline_message_id).await
+            send_local_thumbnail_document(api, up, peer, snapshot_path, &name, id, baseline_message_id, progress).await
         }
         None => upload_thumbnail_document(api, up.sending.pause, peer, snapshot_path, file_name).await,
     }
@@ -283,6 +286,8 @@ pub struct LocalDelivery<'a> {
     pub part_callback: Option<&'a PartFn<'a>>,
     pub message_random_id: Option<i64>,
     pub baseline_message_id: Option<i64>,
+    /// `(bytes acknowledged, size)` of the video, or of all its volumes (`progress_callback`).
+    pub progress: Option<&'a ProgressFn<'a>>,
 }
 
 fn status<P: Pause, G: PartPacing>(up: &Uploader<'_, P, G>, message: &str) {
@@ -320,6 +325,7 @@ pub async fn send_local_video<T: TelegramApi, P: Pause, G: PartPacing, S: SplitT
             file_name_override: Some(how.file_name),
             message_random_id: how.message_random_id,
             baseline_message_id: how.baseline_message_id,
+            progress: how.progress,
         };
         send_local_video_with_cover(api, up, peer, &video, probe).await.map(Delivered::Video)
     };
@@ -335,7 +341,14 @@ pub async fn send_local_video<T: TelegramApi, P: Pause, G: PartPacing, S: SplitT
         )));
     }
     if mode == "split" {
-        let split = SplitUpload { caption: how.caption, file_name: Some(how.file_name), max_part_bytes: None, group_id: how.split_group_id, part_callback: how.part_callback };
+        let split = SplitUpload {
+            caption: how.caption,
+            file_name: Some(how.file_name),
+            max_part_bytes: None,
+            group_id: how.split_group_id,
+            part_callback: how.part_callback,
+            progress: how.progress,
+        };
         return send_split_local_video(api, up, tools, peer, how.path, &split).await.map(Delivered::Split);
     }
     let Some(ffmpeg) = optimizer.ffmpeg() else {

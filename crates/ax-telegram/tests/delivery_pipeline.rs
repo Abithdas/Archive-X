@@ -8,7 +8,7 @@ use std::sync::Mutex;
 
 use ax_telegram::cover::{CoverReuse, Sending};
 use ax_telegram::delivery_pipeline::*;
-use ax_telegram::fake::FakeTelegram;
+use ax_telegram::fake::{progress_shape, FakeTelegram};
 use ax_telegram::limits::{UploadPolicy, UploadPolicyCache};
 use ax_telegram::local_send::{SendError, Uploader, VideoMeta};
 use ax_telegram::part_upload::NoPacing;
@@ -143,6 +143,7 @@ struct Rig {
     ledger: Mutex<UploadLedger>,
     policy: tokio::sync::Mutex<UploadPolicyCache>,
     reuse: CoverReuse,
+    progress: Mutex<Vec<(i64, i64)>>,
 }
 
 impl Rig {
@@ -155,6 +156,7 @@ impl Rig {
             ledger: Mutex::default(),
             policy: tokio::sync::Mutex::new(UploadPolicyCache::seeded(UploadPolicy { premium: false, telegram_limit_bytes: safe + 100, safe_limit_bytes: safe }, 100.0)),
             reuse: CoverReuse::default(),
+            progress: Mutex::default(),
         }
     }
 
@@ -184,6 +186,7 @@ fn each_snapshot_published_as_python_publishes_it() {
         }
         let rig = Rig::new(c["safe"].as_i64().unwrap());
         let say = |m: &str, s: i64| rig.statuses.lock().unwrap().push(json!([m, s]));
+        let on_progress = |sent: i64, total: i64| rig.progress.lock().unwrap().push((sent, total));
         let random_bits = || rig.bits.fetch_add(1, Ordering::SeqCst);
         let up = Uploader {
             sending: Sending { pause: &rig.pauses, timer: &rig.timer, status: Some(&say), interval: 15.0 },
@@ -196,7 +199,16 @@ fn each_snapshot_published_as_python_publishes_it() {
             reuse: &rig.reuse,
         };
         let peer = case["peer"].as_i64().unwrap_or(DST);
-        let got = rt.block_on(publish_snapshot(&api, &up, peer, &sheet, case["file_name"].as_str(), case["random_id"].as_i64(), case["baseline"].as_i64()));
+        let got = rt.block_on(publish_snapshot(
+            &api,
+            &up,
+            peer,
+            &sheet,
+            case["file_name"].as_str(),
+            case["random_id"].as_i64(),
+            case["baseline"].as_i64(),
+            Some(&on_progress),
+        ));
         let result = match got {
             Ok(m) => json!({"ok": shown(&m)}),
             Err(e) => error(&e, folder),
@@ -205,6 +217,7 @@ fn each_snapshot_published_as_python_publishes_it() {
         assert_eq!(serde_json::to_value(api.calls()).unwrap(), case["calls"], "{label}: calls");
         assert_eq!(json!(*rig.pauses.0.lock().unwrap()), case["sleeps"], "{label}: sleeps");
         assert_eq!(rig.floods(), want_floods(case), "{label}: FloodWaits");
+        assert_eq!(progress_shape(&rig.progress.lock().unwrap()), case["progress"], "{label}: progress");
         assert_eq!(left(&rt, &api), case["left"], "{label}: messages left");
     }
 }
@@ -291,6 +304,7 @@ fn each_local_video_sent_as_python_sends_it() {
         }
         let rig = Rig::new(case["safe"].as_i64().unwrap_or(c["safe"].as_i64().unwrap()));
         let say = |m: &str, s: i64| rig.statuses.lock().unwrap().push(json!([m, s]));
+        let on_progress = |sent: i64, total: i64| rig.progress.lock().unwrap().push((sent, total));
         let random_bits = || rig.bits.fetch_add(1, Ordering::SeqCst);
         let up = Uploader {
             sending: Sending { pause: &rig.pauses, timer: &rig.timer, status: Some(&say), interval: 15.0 },
@@ -319,6 +333,7 @@ fn each_local_video_sent_as_python_sends_it() {
             part_callback: Some(&callback),
             message_random_id: Some(5151),
             baseline_message_id: Some(24),
+            progress: Some(&on_progress),
         };
         let optimizer = Optimize { case, reports: Mutex::default() };
         let probe = |_: &Path| -> Result<VideoMeta, String> { panic!("the facts were given") };
@@ -344,6 +359,7 @@ fn each_local_video_sent_as_python_sends_it() {
         let reports: Vec<Value> = case["reports"].as_array().unwrap().iter().map(|r| json!([r[0], r[1], r[2]])).collect();
         assert_eq!(json!(*optimizer.reports.lock().unwrap()), json!(reports), "{label}: optimizer asked");
         assert_eq!(rig.ledger.lock().unwrap().len() as u64, case["kept"].as_u64().unwrap(), "{label}: ledger");
+        assert_eq!(progress_shape(&rig.progress.lock().unwrap()), case["progress"], "{label}: progress");
         assert_eq!(left(&rt, &api), case["left"], "{label}: messages left");
     }
 }

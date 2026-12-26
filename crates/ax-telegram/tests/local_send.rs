@@ -7,7 +7,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Mutex;
 
 use ax_telegram::cover::{message_file_name, preupload_cover_file, CoverError, CoverReuse, Sending};
-use ax_telegram::fake::FakeTelegram;
+use ax_telegram::fake::{progress_shape, FakeTelegram};
 use ax_telegram::limits::UploadPolicyCache;
 use ax_telegram::local_send::*;
 use ax_telegram::part_upload::NoPacing;
@@ -117,6 +117,8 @@ fn each_send_as_python_makes_it() {
             let timer = Mutex::new(TransferTimer::new());
             let statuses = Mutex::new(Vec::<(String, i64)>::new());
             let say = |m: &str, s: i64| statuses.lock().unwrap().push((m.to_string(), s));
+            let progress = Mutex::new(Vec::<(i64, i64)>::new());
+            let on_progress = |sent: i64, total: i64| progress.lock().unwrap().push((sent, total));
             let listed: Vec<u64> = case["bits"].as_array().map(|b| b.iter().map(|v| v.as_u64().unwrap()).collect()).unwrap_or_default();
             let bits = AtomicU64::new(0);
             let random_bits = || {
@@ -148,7 +150,7 @@ fn each_send_as_python_makes_it() {
                         }
                         let random = case.get("random_id").map(|v| v.as_i64().unwrap()).unwrap_or(777);
                         let file_name = case.get("file_name").map(|v| v.as_str().unwrap()).unwrap_or("sheet.jpg");
-                        send_local_thumbnail_document(&api, &up, peer, &folder.join(name), file_name, random, case["baseline"].as_i64()).await
+                        send_local_thumbnail_document(&api, &up, peer, &folder.join(name), file_name, random, case["baseline"].as_i64(), Some(&on_progress)).await
                     }
                     "video" => {
                         let name = case["file"].as_str().unwrap_or("clip.mp4");
@@ -192,6 +194,7 @@ fn each_send_as_python_makes_it() {
                                 None => Some(3),
                                 Some(v) => v.as_i64(),
                             },
+                            progress: Some(&on_progress),
                         };
                         send_local_video_with_cover(&api, &up, peer, &video, &probe).await
                     }
@@ -230,6 +233,7 @@ fn each_send_as_python_makes_it() {
             assert_eq!(json!(api.sent()), case["sent"], "{label}: what was sent");
             let got_statuses: Vec<Value> = statuses.lock().unwrap().iter().map(|(m, s)| json!([m, s])).collect();
             assert_eq!(json!(got_statuses), case["statuses"], "{label}: statuses");
+            assert_eq!(progress_shape(&progress.lock().unwrap()), case["progress"], "{label}: progress");
             assert_eq!(json!(*pauses.0.lock().unwrap()), case["sleeps"], "{label}: sleeps");
             let told = case["told"].as_array().unwrap();
             let floods: Vec<f64> = told.iter().filter(|t| t[0] == "flood").map(|t| t[1].as_f64().unwrap()).collect();
