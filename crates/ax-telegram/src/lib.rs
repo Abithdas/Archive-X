@@ -21,6 +21,7 @@ pub mod local_scan;
 pub mod local_send;
 pub mod local_upload;
 pub mod local_videos;
+pub mod media_manager;
 pub mod media_names;
 pub mod media_range;
 pub mod move_cleanup;
