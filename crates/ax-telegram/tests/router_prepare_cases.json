@@ -1,0 +1,1870 @@
+{
+ "cleans": [
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "cleanup_sheet",
+     -1,
+     5
+    ]
+   ],
+   "label": "telegram",
+   "result": null,
+   "source": -1,
+   "video": {
+    "file": {
+     "name": "Clip.mp4"
+    },
+    "id": 5
+   }
+  },
+  {
+   "calls": [],
+   "label": "no source",
+   "result": null,
+   "video": {
+    "file": {
+     "name": "Clip.mp4"
+    },
+    "id": 5
+   }
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ]
+   ],
+   "label": "no video",
+   "result": null,
+   "source": -1
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ]
+   ],
+   "label": "id zero",
+   "result": null,
+   "source": -1,
+   "video": {
+    "file": {
+     "name": "Clip.mp4"
+    },
+    "id": 0
+   }
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ]
+   ],
+   "label": "peer zero",
+   "peers": {
+    "-1": "0"
+   },
+   "result": null,
+   "source": -1,
+   "video": {
+    "file": {
+     "name": "Clip.mp4"
+    },
+    "id": 5
+   }
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "cleanup_sheet",
+     -1,
+     5
+    ],
+    [
+     "cleanup_local",
+     "m.mkv"
+    ]
+   ],
+   "label": "local",
+   "local": "m.mkv",
+   "result": null,
+   "source": -1,
+   "video": {
+    "file": {
+     "name": "Clip.mp4"
+    },
+    "id": 5
+   }
+  },
+  {
+   "calls": [
+    [
+     "cleanup_set",
+     "m.mkv"
+    ]
+   ],
+   "label": "temporary local",
+   "local": "m.mkv",
+   "result": null,
+   "temporary": true
+  },
+  {
+   "calls": [
+    [
+     "cleanup_local",
+     "m.mkv"
+    ]
+   ],
+   "db": false,
+   "label": "temporary, no database",
+   "local": "m.mkv",
+   "result": null,
+   "temporary": true
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "cleanup_sheet",
+     -1,
+     5
+    ],
+    [
+     "print",
+     "  WARNING: verified transfer auxiliary-file cleanup incomplete: PermissionError: denied"
+    ]
+   ],
+   "cleanup_sheet": "error:PermissionError:denied",
+   "label": "sheet clean fails",
+   "local": "m.mkv",
+   "result": null,
+   "source": -1,
+   "video": {
+    "file": {
+     "name": "Clip.mp4"
+    },
+    "id": 5
+   }
+  },
+  {
+   "calls": [
+    [
+     "cleanup_set",
+     "m.mkv"
+    ],
+    [
+     "print",
+     "  WARNING: verified transfer auxiliary-file cleanup incomplete: OSError: busy"
+    ]
+   ],
+   "cleanup_set": "error:OSError:busy",
+   "label": "set clean fails",
+   "local": "m.mkv",
+   "result": null,
+   "temporary": true
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "print",
+     "  WARNING: verified transfer auxiliary-file cleanup incomplete: ValueError: x"
+    ]
+   ],
+   "label": "peer fails",
+   "peers": {
+    "-1": "error:ValueError:x"
+   },
+   "result": null,
+   "source": -1,
+   "video": {
+    "file": {
+     "name": "Clip.mp4"
+    },
+    "id": 5
+   }
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "print",
+     "  WARNING: verified transfer auxiliary-file cleanup incomplete: ValueError: invalid literal for int() with base 10: 'x'"
+    ]
+   ],
+   "label": "peer not a number",
+   "peers": {
+    "-1": "x"
+   },
+   "result": null,
+   "source": -1,
+   "video": {
+    "file": {
+     "name": "Clip.mp4"
+    },
+    "id": 5
+   }
+  }
+ ],
+ "preps": [
+  {
+   "calls": [],
+   "db": false,
+   "label": "no database",
+   "result": ""
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "stored",
+     "-1",
+     5
+    ],
+    [
+     "identify",
+     -1,
+     5,
+     "Clip.mp4",
+     "abc"
+    ],
+    [
+     "fields",
+     -1,
+     5
+    ],
+    [
+     "render",
+     1024
+    ]
+   ],
+   "identify": {
+    "best": {
+     "performers": [
+      "P"
+     ],
+     "title": "Better"
+    }
+   },
+   "label": "stored",
+   "result": "CAP:{\"performers\":[\"P\"],\"title\":\"Better\"}",
+   "stored": {
+    "oshash": " abc "
+   }
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "stored",
+     "-1",
+     5
+    ],
+    [
+     "identify",
+     -1,
+     5,
+     "Clip.mp4",
+     "12"
+    ],
+    [
+     "fields",
+     -1,
+     5
+    ],
+    [
+     "render",
+     1024
+    ]
+   ],
+   "identify": {
+    "best": null
+   },
+   "label": "stored a number",
+   "result": "CAP:{\"title\":\"T\"}",
+   "stored": {
+    "oshash": 12
+   }
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "stored",
+     "-1",
+     5
+    ],
+    [
+     "oshash_tg",
+     5
+    ],
+    [
+     "print",
+     "  Metadata fingerprint: OSHASH=h1"
+    ],
+    [
+     "save",
+     "h1",
+     "-1",
+     5
+    ],
+    [
+     "identify",
+     -1,
+     5,
+     "Clip.mp4",
+     "h1"
+    ],
+    [
+     "fields",
+     -1,
+     5
+    ],
+    [
+     "render",
+     1024
+    ]
+   ],
+   "identify": {},
+   "label": "stored empty, telegram",
+   "oshash_tg": "h1",
+   "result": "CAP:{\"title\":\"T\"}",
+   "stored": {
+    "oshash": "  "
+   }
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "stored",
+     "-1",
+     5
+    ],
+    [
+     "oshash_tg",
+     5
+    ],
+    [
+     "print",
+     "  Metadata fingerprint: OSHASH=h1"
+    ],
+    [
+     "save",
+     "h1",
+     "-1",
+     5
+    ],
+    [
+     "identify",
+     -1,
+     5,
+     "Clip.mp4",
+     "h1"
+    ],
+    [
+     "fields",
+     -1,
+     5
+    ],
+    [
+     "render",
+     1024
+    ]
+   ],
+   "identify": {
+    "best": {
+     "performers": [
+      "P"
+     ],
+     "title": "Better"
+    }
+   },
+   "label": "no row, telegram",
+   "oshash_tg": "h1",
+   "result": "CAP:{\"performers\":[\"P\"],\"title\":\"Better\"}",
+   "stored": null
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "stored",
+     "-1",
+     5
+    ],
+    [
+     "oshash_file",
+     "m.mkv"
+    ],
+    [
+     "print",
+     "  Metadata fingerprint: OSHASH=h2 (local HIFI file)"
+    ],
+    [
+     "save",
+     "h2",
+     "-1",
+     5
+    ],
+    [
+     "identify",
+     -1,
+     5,
+     "Clip.mp4",
+     "h2"
+    ],
+    [
+     "fields",
+     -1,
+     5
+    ],
+    [
+     "render",
+     1024
+    ]
+   ],
+   "identify": [
+    "not",
+    "a",
+    "dict"
+   ],
+   "label": "no row, local",
+   "local": "m.mkv",
+   "oshash_file": "h2",
+   "result": "CAP:{\"title\":\"T\"}",
+   "stored": null
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "stored",
+     "-1",
+     5
+    ],
+    [
+     "oshash_tg",
+     5
+    ],
+    [
+     "print",
+     "  Metadata fingerprint: OSHASH=h3"
+    ],
+    [
+     "save",
+     "h3",
+     "-1",
+     5
+    ],
+    [
+     "identify",
+     -1,
+     5,
+     "Clip.mp4",
+     "h3"
+    ],
+    [
+     "fields",
+     -1,
+     5
+    ],
+    [
+     "render",
+     1024
+    ]
+   ],
+   "identify": null,
+   "label": "read fails",
+   "oshash_tg": "h3",
+   "result": "CAP:{\"title\":\"T\"}",
+   "stored": "error:RuntimeError:locked"
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "stored",
+     "-1",
+     5
+    ],
+    [
+     "oshash_tg",
+     5
+    ],
+    [
+     "print",
+     "  OSHASH unavailable; provider filename parsing will be attempted: ConnectionError: reset"
+    ],
+    [
+     "identify",
+     -1,
+     5,
+     "Clip.mp4",
+     null
+    ],
+    [
+     "fields",
+     -1,
+     5
+    ],
+    [
+     "render",
+     1024
+    ]
+   ],
+   "identify": {
+    "best": {
+     "performers": [
+      "P"
+     ],
+     "title": "Better"
+    }
+   },
+   "label": "hash fails",
+   "oshash_tg": "error:ConnectionError:reset",
+   "result": "CAP:{\"performers\":[\"P\"],\"title\":\"Better\"}",
+   "stored": null
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "stored",
+     "-1",
+     5
+    ],
+    [
+     "oshash_tg",
+     5
+    ],
+    [
+     "print",
+     "  Metadata fingerprint: OSHASH=h4"
+    ],
+    [
+     "save",
+     "h4",
+     "-1",
+     5
+    ],
+    [
+     "print",
+     "  OSHASH unavailable; provider filename parsing will be attempted: RuntimeError: readonly"
+    ],
+    [
+     "identify",
+     -1,
+     5,
+     "Clip.mp4",
+     "h4"
+    ],
+    [
+     "fields",
+     -1,
+     5
+    ],
+    [
+     "render",
+     1024
+    ]
+   ],
+   "identify": {
+    "best": {
+     "performers": [
+      "P"
+     ],
+     "title": "Better"
+    }
+   },
+   "label": "save fails",
+   "oshash_tg": "h4",
+   "result": "CAP:{\"performers\":[\"P\"],\"title\":\"Better\"}",
+   "save": "error:RuntimeError:readonly",
+   "stored": {
+    "oshash": null
+   }
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "stored",
+     "-1",
+     5
+    ],
+    [
+     "identify",
+     -1,
+     5,
+     "Clip.mp4",
+     "abc"
+    ],
+    [
+     "print",
+     "  Metadata/API check unavailable; using current catalogue data: TimeoutError: slow"
+    ],
+    [
+     "fields",
+     -1,
+     5
+    ],
+    [
+     "render",
+     1024
+    ]
+   ],
+   "identify": "error:TimeoutError:slow",
+   "label": "identify fails",
+   "result": "CAP:{\"title\":\"T\"}",
+   "stored": {
+    "oshash": "abc"
+   }
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "stored",
+     "-1",
+     5
+    ],
+    [
+     "identify",
+     -1,
+     5,
+     "Clip.mp4",
+     "abc"
+    ],
+    [
+     "fields",
+     -1,
+     5
+    ],
+    [
+     "render",
+     1024
+    ]
+   ],
+   "fields": {
+    "mapping_locks": [
+     "title"
+    ],
+    "title": "T"
+   },
+   "identify": {
+    "best": {
+     "performers": [
+      "P"
+     ],
+     "title": "Better"
+    }
+   },
+   "label": "match locked",
+   "result": "CAP:{\"mapping_locks\":[\"title\"],\"performers\":[\"P\"],\"title\":\"T\"}",
+   "stored": {
+    "oshash": "abc"
+   }
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "stored",
+     "-1",
+     5
+    ],
+    [
+     "identify",
+     -1,
+     5,
+     "Clip.mp4",
+     "abc"
+    ],
+    [
+     "fields",
+     -1,
+     5
+    ],
+    [
+     "print",
+     "  Caption build unavailable; sending without caption: TypeError: 'int' object is not iterable"
+    ]
+   ],
+   "identify": {
+    "best": {
+     "performers": 5
+    }
+   },
+   "label": "match not usable",
+   "result": "",
+   "stored": {
+    "oshash": "abc"
+   }
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "stored",
+     "-1",
+     5
+    ],
+    [
+     "identify",
+     -1,
+     5,
+     "Clip.mp4",
+     "abc"
+    ],
+    [
+     "fields",
+     -1,
+     5
+    ],
+    [
+     "print",
+     "  Caption build unavailable; sending without caption: KeyError: 'x'"
+    ]
+   ],
+   "fields": "error:KeyError:x",
+   "identify": {
+    "best": {
+     "performers": [
+      "P"
+     ],
+     "title": "Better"
+    }
+   },
+   "label": "fields fail",
+   "result": "",
+   "stored": {
+    "oshash": "abc"
+   }
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "stored",
+     "-1",
+     5
+    ],
+    [
+     "identify",
+     -1,
+     5,
+     "Clip.mp4",
+     "abc"
+    ],
+    [
+     "fields",
+     -1,
+     5
+    ],
+    [
+     "render",
+     1024
+    ],
+    [
+     "print",
+     "  Caption build unavailable; sending without caption: ValueError: bad"
+    ]
+   ],
+   "identify": null,
+   "label": "render fails",
+   "render": "error:ValueError:bad",
+   "result": "",
+   "stored": {
+    "oshash": "abc"
+   }
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "stored",
+     "-1",
+     6
+    ],
+    [
+     "identify",
+     -1,
+     6,
+     "telegram_6.mp4",
+     "abc"
+    ],
+    [
+     "fields",
+     -1,
+     6
+    ],
+    [
+     "render",
+     1024
+    ]
+   ],
+   "identify": null,
+   "label": "nameless video",
+   "result": "CAP:{\"title\":\"T\"}",
+   "stored": {
+    "oshash": "abc"
+   },
+   "video": {
+    "file": null,
+    "id": 6
+   }
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ]
+   ],
+   "error": [
+    "ValueError",
+    "invalid literal for int() with base 10: 'x'"
+   ],
+   "label": "source not a number",
+   "peers": {
+    "-1": "x"
+   }
+  }
+ ],
+ "stills": [
+  {
+   "calls": [],
+   "db": false,
+   "dest": -9,
+   "label": "no database",
+   "result": false,
+   "sheet": "big",
+   "video_id": 50
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "peer",
+     -9
+    ],
+    [
+     "store",
+     "-9",
+     50,
+     51,
+     "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+     [
+      "image/jpeg",
+      0,
+      0,
+      "playback-snapshot",
+      false
+     ]
+    ],
+    [
+     "row",
+     "-1",
+     5
+    ],
+    [
+     "frames_source",
+     "-9",
+     50,
+     {
+      "source_channel": "-1",
+      "source_message_id": 5
+     }
+    ]
+   ],
+   "dest": -9,
+   "label": "beside the sheet",
+   "result": true,
+   "sheet": "big",
+   "source": -1,
+   "thumb_id": 51,
+   "video": {
+    "file": {
+     "name": "Clip.mp4"
+    },
+    "id": 5
+   },
+   "video_id": 50
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "still",
+     -1,
+     5
+    ],
+    [
+     "peer",
+     -9
+    ],
+    [
+     "store",
+     "-9",
+     50,
+     null,
+     "CCCCCCCCCCCCCCCCCCCC",
+     [
+      "image/jpeg",
+      0,
+      0,
+      "playback-snapshot",
+      false
+     ]
+    ],
+    [
+     "row",
+     "-1",
+     5
+    ],
+    [
+     "frames_source",
+     "-9",
+     50,
+     {
+      "source_channel": "-1",
+      "source_message_id": 5
+     }
+    ]
+   ],
+   "dest": -9,
+   "label": "beside, too small, then cached",
+   "result": true,
+   "sheet": "small",
+   "source": -1,
+   "still": "cached",
+   "video": {
+    "file": {
+     "name": "Clip.mp4"
+    },
+    "id": 5
+   },
+   "video_id": 50
+  },
+  {
+   "calls": [
+    [
+     "rep_path",
+     "m.mkv"
+    ],
+    [
+     "peer",
+     -9
+    ],
+    [
+     "store",
+     "-9",
+     50,
+     null,
+     "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+     [
+      "image/jpeg",
+      0,
+      0,
+      "playback-snapshot",
+      false
+     ]
+    ],
+    [
+     "frames_local",
+     "-9",
+     50,
+     "m.mkv"
+    ]
+   ],
+   "dest": -9,
+   "label": "no still beside, local",
+   "local": "m.mkv",
+   "rep_path": "local",
+   "result": true,
+   "sheet": "none",
+   "video_id": 50
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -9
+    ],
+    [
+     "store",
+     "-9",
+     50,
+     null,
+     "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+     [
+      "image/jpeg",
+      0,
+      0,
+      "playback-snapshot",
+      false
+     ]
+    ],
+    [
+     "frames_local",
+     "-9",
+     50,
+     "m.mkv"
+    ]
+   ],
+   "dest": -9,
+   "label": "beside the sheet, with a local file",
+   "local": "m.mkv",
+   "rep_path": "local",
+   "result": true,
+   "sheet": "big",
+   "video_id": 50
+  },
+  {
+   "calls": [
+    [
+     "rep_path",
+     "m.mkv"
+    ]
+   ],
+   "dest": -9,
+   "label": "local still too small",
+   "local": "m.mkv",
+   "rep_path": "small",
+   "result": false,
+   "video_id": 50
+  },
+  {
+   "calls": [
+    [
+     "rep_path",
+     "m.mkv"
+    ],
+    [
+     "peer",
+     -1
+    ],
+    [
+     "still",
+     -1,
+     5
+    ],
+    [
+     "peer",
+     -9
+    ],
+    [
+     "store",
+     "-9",
+     50,
+     null,
+     "CCCCCCCCCCCCCCCCCCCC",
+     [
+      "image/jpeg",
+      0,
+      0,
+      "playback-snapshot",
+      false
+     ]
+    ],
+    [
+     "frames_local",
+     "-9",
+     50,
+     "m.mkv"
+    ]
+   ],
+   "dest": -9,
+   "label": "local still path fails",
+   "local": "m.mkv",
+   "rep_path": "error:OSError:no",
+   "result": true,
+   "source": -1,
+   "still": "cached",
+   "video": {
+    "file": {
+     "name": "Clip.mp4"
+    },
+    "id": 5
+   },
+   "video_id": 50
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "still",
+     -1,
+     5
+    ],
+    [
+     "peer",
+     -9
+    ],
+    [
+     "store",
+     "-9",
+     50,
+     null,
+     "CCCCCCCCCCCCCCCCCCCC",
+     [
+      "image/jpeg",
+      0,
+      0,
+      "playback-snapshot",
+      false
+     ]
+    ],
+    [
+     "row",
+     "-1",
+     5
+    ],
+    [
+     "frames_source",
+     "-9",
+     50,
+     {
+      "source_channel": "-1",
+      "x": 1
+     }
+    ]
+   ],
+   "dest": -9,
+   "label": "cached",
+   "result": true,
+   "row": {
+    "source_channel": "-1",
+    "x": 1
+   },
+   "source": -1,
+   "still": "cached",
+   "video": {
+    "file": {
+     "name": "Clip.mp4"
+    },
+    "id": 5
+   },
+   "video_id": 50
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "still",
+     -1,
+     5
+    ]
+   ],
+   "dest": -9,
+   "label": "cached empty",
+   "result": false,
+   "source": -1,
+   "still": "empty",
+   "video": {
+    "file": {
+     "name": "Clip.mp4"
+    },
+    "id": 5
+   },
+   "video_id": 50
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "still",
+     -1,
+     5
+    ]
+   ],
+   "dest": -9,
+   "label": "cached none",
+   "result": false,
+   "source": -1,
+   "still": null,
+   "video": {
+    "file": {
+     "name": "Clip.mp4"
+    },
+    "id": 5
+   },
+   "video_id": 50
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "still",
+     -1,
+     5
+    ]
+   ],
+   "dest": -9,
+   "label": "cached fails",
+   "result": false,
+   "source": -1,
+   "still": "error:KeyError:x",
+   "video": {
+    "file": {
+     "name": "Clip.mp4"
+    },
+    "id": 5
+   },
+   "video_id": 50
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "still",
+     -1,
+     5
+    ],
+    [
+     "peer",
+     -9
+    ],
+    [
+     "store",
+     "-9",
+     50,
+     null,
+     "CCCCCCCCCCCCCCCCCCCC",
+     [
+      "image/jpeg",
+      0,
+      0,
+      "playback-snapshot",
+      false
+     ]
+    ],
+    [
+     "row",
+     "-1",
+     5
+    ],
+    [
+     "frames_source",
+     "-9",
+     50,
+     {
+      "source_channel": "-1",
+      "source_message_id": 5
+     }
+    ]
+   ],
+   "dest": -9,
+   "label": "source peer fails",
+   "peers": {
+    "-1": "error:ValueError:bad"
+   },
+   "result": true,
+   "source": -1,
+   "still": "cached",
+   "video": {
+    "file": {
+     "name": "Clip.mp4"
+    },
+    "id": 5
+   },
+   "video_id": 50
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     0
+    ],
+    [
+     "peer",
+     -9
+    ],
+    [
+     "store",
+     "-9",
+     50,
+     null,
+     "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+     [
+      "image/jpeg",
+      0,
+      0,
+      "playback-snapshot",
+      false
+     ]
+    ]
+   ],
+   "dest": -9,
+   "label": "source peer fails, id zero",
+   "peers": {
+    "0": "error:ValueError:bad"
+   },
+   "result": true,
+   "sheet": "big",
+   "source": 0,
+   "video": {
+    "file": {
+     "name": "Clip.mp4"
+    },
+    "id": 5
+   },
+   "video_id": 50
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ]
+   ],
+   "dest": -9,
+   "label": "source peer not a number",
+   "peers": {
+    "-1": "abc"
+   },
+   "result": false,
+   "source": -1,
+   "still": "cached",
+   "video": {
+    "file": {
+     "name": "Clip.mp4"
+    },
+    "id": 5
+   },
+   "video_id": 50
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "peer",
+     -9
+    ],
+    [
+     "store",
+     "-9",
+     50,
+     null,
+     "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+     [
+      "image/jpeg",
+      0,
+      0,
+      "playback-snapshot",
+      false
+     ]
+    ]
+   ],
+   "dest": -9,
+   "label": "no source video",
+   "result": true,
+   "sheet": "big",
+   "source": -1,
+   "video_id": 50
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "peer",
+     -9
+    ],
+    [
+     "store",
+     "-9",
+     50,
+     null,
+     "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+     [
+      "image/jpeg",
+      0,
+      0,
+      "playback-snapshot",
+      false
+     ]
+    ],
+    [
+     "row",
+     "-1",
+     5
+    ],
+    [
+     "frames_source",
+     "-9",
+     50,
+     {
+      "source_channel": "-1",
+      "source_message_id": 5
+     }
+    ]
+   ],
+   "dest": -9,
+   "label": "no row",
+   "result": true,
+   "row": null,
+   "sheet": "big",
+   "source": -1,
+   "video": {
+    "file": {
+     "name": "Clip.mp4"
+    },
+    "id": 5
+   },
+   "video_id": 50
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "peer",
+     -9
+    ],
+    [
+     "store",
+     "-9",
+     50,
+     null,
+     "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+     [
+      "image/jpeg",
+      0,
+      0,
+      "playback-snapshot",
+      false
+     ]
+    ],
+    [
+     "row",
+     "-1",
+     5
+    ],
+    [
+     "log",
+     "Destination timeline frame handoff deferred: RuntimeError: locked",
+     "WARN"
+    ]
+   ],
+   "dest": -9,
+   "label": "row fails",
+   "result": true,
+   "row": "error:RuntimeError:locked",
+   "sheet": "big",
+   "source": -1,
+   "video": {
+    "file": {
+     "name": "Clip.mp4"
+    },
+    "id": 5
+   },
+   "video_id": 50
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "peer",
+     -9
+    ],
+    [
+     "store",
+     "-9",
+     50,
+     null,
+     "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+     [
+      "image/jpeg",
+      0,
+      0,
+      "playback-snapshot",
+      false
+     ]
+    ],
+    [
+     "row",
+     "-1",
+     5
+    ],
+    [
+     "frames_source",
+     "-9",
+     50,
+     {
+      "source_channel": "-1",
+      "source_message_id": 5
+     }
+    ],
+    [
+     "log",
+     "Destination timeline frame handoff deferred: ValueError: nope",
+     "WARN"
+    ]
+   ],
+   "dest": -9,
+   "frames_source": "error:ValueError:nope",
+   "label": "source frames fail, log fails",
+   "log": "error:OSError:disk",
+   "result": true,
+   "row": null,
+   "sheet": "big",
+   "source": -1,
+   "video": {
+    "file": {
+     "name": "Clip.mp4"
+    },
+    "id": 5
+   },
+   "video_id": 50
+  },
+  {
+   "calls": [
+    [
+     "rep_path",
+     "m.mkv"
+    ],
+    [
+     "peer",
+     -1
+    ],
+    [
+     "peer",
+     -9
+    ],
+    [
+     "store",
+     "-9",
+     50,
+     null,
+     "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+     [
+      "image/jpeg",
+      0,
+      0,
+      "playback-snapshot",
+      false
+     ]
+    ],
+    [
+     "frames_local",
+     "-9",
+     50,
+     "m.mkv"
+    ]
+   ],
+   "dest": -9,
+   "label": "local frames",
+   "local": "m.mkv",
+   "rep_path": "local",
+   "result": true,
+   "source": -1,
+   "video": {
+    "file": {
+     "name": "Clip.mp4"
+    },
+    "id": 5
+   },
+   "video_id": 50
+  },
+  {
+   "calls": [
+    [
+     "rep_path",
+     "m.mkv"
+    ],
+    [
+     "peer",
+     -9
+    ],
+    [
+     "store",
+     "-9",
+     50,
+     null,
+     "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+     [
+      "image/jpeg",
+      0,
+      0,
+      "playback-snapshot",
+      false
+     ]
+    ],
+    [
+     "frames_local",
+     "-9",
+     50,
+     "m.mkv"
+    ],
+    [
+     "log",
+     "Destination timeline frame handoff deferred: RuntimeError: x",
+     "WARN"
+    ]
+   ],
+   "dest": -9,
+   "frames_local": "error:RuntimeError:x",
+   "label": "local frames fail",
+   "local": "m.mkv",
+   "rep_path": "local",
+   "result": true,
+   "video_id": 50
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -9
+    ]
+   ],
+   "dest": -9,
+   "error": [
+    "ValueError",
+    "no peer"
+   ],
+   "label": "destination peer fails",
+   "peers": {
+    "-9": "error:ValueError:no peer"
+   },
+   "sheet": "big",
+   "video_id": 50
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -9
+    ],
+    [
+     "store",
+     "-9",
+     50,
+     null,
+     "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+     [
+      "image/jpeg",
+      0,
+      0,
+      "playback-snapshot",
+      false
+     ]
+    ]
+   ],
+   "dest": -9,
+   "error": [
+    "RuntimeError",
+    "full"
+   ],
+   "label": "store fails",
+   "sheet": "big",
+   "store": "error:RuntimeError:full",
+   "video_id": 50
+  },
+  {
+   "calls": [],
+   "dest": -9,
+   "label": "nothing at all",
+   "result": false,
+   "video_id": 50
+  }
+ ],
+ "transfers": [
+  {
+   "calls": [],
+   "db": false,
+   "label": "no database",
+   "result": ""
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "fields",
+     -1,
+     5
+    ],
+    [
+     "render",
+     1024
+    ]
+   ],
+   "label": "caption",
+   "result": "CAP:{\"title\":\"T\"}"
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "fields",
+     -1,
+     5
+    ],
+    [
+     "print",
+     "  Persisted catalogue caption unavailable; sending without caption: KeyError: \"'media'\""
+    ]
+   ],
+   "fields": "error:KeyError:'media'",
+   "label": "fields fail",
+   "result": ""
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ],
+    [
+     "fields",
+     -1,
+     5
+    ],
+    [
+     "render",
+     1024
+    ],
+    [
+     "print",
+     "  Persisted catalogue caption unavailable; sending without caption: ValueError: bad template"
+    ]
+   ],
+   "label": "render fails",
+   "render": "error:ValueError:bad template",
+   "result": ""
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ]
+   ],
+   "error": [
+    "ValueError",
+    "invalid literal for int() with base 10: 'x'"
+   ],
+   "label": "source not a number",
+   "peers": {
+    "-1": "x"
+   }
+  },
+  {
+   "calls": [
+    [
+     "peer",
+     -1
+    ]
+   ],
+   "error": [
+    "TypeError",
+    "no"
+   ],
+   "label": "source peer fails",
+   "peers": {
+    "-1": "error:TypeError:no"
+   }
+  }
+ ]
+}
