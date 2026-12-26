@@ -22,6 +22,7 @@ fn attrs(v: &Value) -> Vec<RawAttr> {
                     h: x.get("h").cloned(),
                     rotation: x.get("rotation").cloned(),
                     supports_streaming: x.get("supports_streaming").cloned(),
+                    duration: x.get("duration").cloned(),
                 })
                 .collect()
         })

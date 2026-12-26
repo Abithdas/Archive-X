@@ -1,0 +1,2732 @@
+{
+ "copies": [
+  {
+   "download": [
+    "ok"
+   ],
+   "events": [
+    [
+     "print",
+     "  Downloading source thumbnail temporarily: msg=5"
+    ],
+    [
+     "download",
+     5,
+     "Pic.JPG",
+     true
+    ],
+    [
+     "print",
+     "\n  Uploading canonical thumbnail DOCUMENT: Pic.JPG"
+    ],
+    [
+     "send",
+     -9,
+     "Pic.JPG",
+     true,
+     true,
+     [
+      [
+       "filename",
+       "Pic.JPG"
+      ]
+     ],
+     true
+    ]
+   ],
+   "label": "its own name",
+   "left": [],
+   "ok": 100,
+   "send": [
+    100
+   ],
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": " Pic.JPG "
+    },
+    "id": 5
+   },
+   "video_name": "A.mp4"
+  },
+  {
+   "download": [
+    "ok"
+   ],
+   "events": [
+    [
+     "print",
+     "  Downloading source thumbnail temporarily: msg=5"
+    ],
+    [
+     "download",
+     5,
+     "My Clip.jpg",
+     true
+    ],
+    [
+     "print",
+     "\n  Uploading canonical thumbnail DOCUMENT: My Clip.jpg"
+    ],
+    [
+     "send",
+     -9,
+     "My Clip.jpg",
+     true,
+     true,
+     [
+      [
+       "filename",
+       "My Clip.jpg"
+      ]
+     ],
+     true
+    ]
+   ],
+   "label": "a photo",
+   "left": [],
+   "ok": 101,
+   "send": [
+    101
+   ],
+   "thumb": {
+    "file": {
+     "name": null
+    },
+    "id": 5,
+    "photo": true
+   },
+   "video_name": "dir/My Clip.mkv"
+  },
+  {
+   "download": [
+    "ok"
+   ],
+   "events": [
+    [
+     "print",
+     "  Downloading source thumbnail temporarily: msg=5"
+    ],
+    [
+     "download",
+     5,
+     "p.jpeg",
+     true
+    ],
+    [
+     "print",
+     "\n  Uploading canonical thumbnail DOCUMENT: p.jpeg"
+    ],
+    [
+     "send",
+     -9,
+     "p.jpeg",
+     true,
+     true,
+     [
+      [
+       "filename",
+       "p.jpeg"
+      ]
+     ],
+     true
+    ]
+   ],
+   "label": "a jpeg",
+   "left": [],
+   "ok": 106,
+   "send": [
+    106
+   ],
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "p.jpeg"
+    },
+    "id": 5
+   },
+   "video_name": "A.mp4"
+  },
+  {
+   "download": [
+    "ok"
+   ],
+   "events": [
+    [
+     "print",
+     "  Downloading source thumbnail temporarily: msg=5"
+    ],
+    [
+     "download",
+     5,
+     "A.jpg",
+     true
+    ],
+    [
+     "print",
+     "\n  Uploading canonical thumbnail DOCUMENT: A.jpg"
+    ],
+    [
+     "send",
+     -9,
+     "A.jpg",
+     true,
+     true,
+     [
+      [
+       "filename",
+       "A.jpg"
+      ]
+     ],
+     true
+    ]
+   ],
+   "label": "not an image name",
+   "left": [],
+   "ok": 102,
+   "send": [
+    102
+   ],
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "pic.gif"
+    },
+    "id": 5
+   },
+   "video_name": "A.mp4"
+  },
+  {
+   "download": [
+    "flood:3",
+    "ok"
+   ],
+   "events": [
+    [
+     "print",
+     "  Downloading source thumbnail temporarily: msg=5"
+    ],
+    [
+     "download",
+     5,
+     "p.png",
+     true
+    ],
+    [
+     "print",
+     "\nTelegram flood wait detected: 3s. Waiting 5s..."
+    ],
+    [
+     "sleep",
+     5
+    ],
+    [
+     "download",
+     5,
+     "p.png",
+     true
+    ],
+    [
+     "print",
+     "\n  Uploading canonical thumbnail DOCUMENT: p.png"
+    ],
+    [
+     "send",
+     -9,
+     "p.png",
+     true,
+     true,
+     [
+      [
+       "filename",
+       "p.png"
+      ]
+     ],
+     true
+    ],
+    [
+     "print",
+     "\nTelegram flood wait detected: 2s. Waiting 4s..."
+    ],
+    [
+     "sleep",
+     4
+    ],
+    [
+     "send",
+     -9,
+     "p.png",
+     true,
+     true,
+     [
+      [
+       "filename",
+       "p.png"
+      ]
+     ],
+     true
+    ],
+    [
+     "print",
+     "\nTelegram flood wait detected: 1s. Waiting 3s..."
+    ],
+    [
+     "sleep",
+     3
+    ],
+    [
+     "send",
+     -9,
+     "p.png",
+     true,
+     true,
+     [
+      [
+       "filename",
+       "p.png"
+      ]
+     ],
+     true
+    ]
+   ],
+   "label": "floods",
+   "left": [],
+   "ok": 103,
+   "send": [
+    "flood:2",
+    "flood:1",
+    103
+   ],
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "p.png"
+    },
+    "id": 5
+   },
+   "video_name": "A.mp4"
+  },
+  {
+   "download": [
+    "error:RPCError:FLOOD_WAIT_4",
+    "ok"
+   ],
+   "events": [
+    [
+     "print",
+     "  Downloading source thumbnail temporarily: msg=5"
+    ],
+    [
+     "download",
+     5,
+     "p.webp",
+     true
+    ],
+    [
+     "print",
+     "\nTelegram flood wait detected: 4s. Waiting 6s..."
+    ],
+    [
+     "sleep",
+     6
+    ],
+    [
+     "download",
+     5,
+     "p.webp",
+     true
+    ],
+    [
+     "print",
+     "\n  Uploading canonical thumbnail DOCUMENT: p.webp"
+    ],
+    [
+     "send",
+     -9,
+     "p.webp",
+     true,
+     true,
+     [
+      [
+       "filename",
+       "p.webp"
+      ]
+     ],
+     true
+    ]
+   ],
+   "label": "flood in the text",
+   "left": [],
+   "ok": 104,
+   "send": [
+    104
+   ],
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "p.webp"
+    },
+    "id": 5
+   },
+   "video_name": "A.mp4"
+  },
+  {
+   "download": [
+    "none"
+   ],
+   "error": [
+    "RuntimeError",
+    "could not download source thumbnail"
+   ],
+   "events": [
+    [
+     "print",
+     "  Downloading source thumbnail temporarily: msg=5"
+    ],
+    [
+     "download",
+     5,
+     "p.jpg",
+     true
+    ]
+   ],
+   "label": "nothing downloaded",
+   "left": null,
+   "send": [],
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "p.jpg"
+    },
+    "id": 5
+   },
+   "video_name": "A.mp4"
+  },
+  {
+   "download": [
+    "missing"
+   ],
+   "error": [
+    "RuntimeError",
+    "could not download source thumbnail"
+   ],
+   "events": [
+    [
+     "print",
+     "  Downloading source thumbnail temporarily: msg=5"
+    ],
+    [
+     "download",
+     5,
+     "p.jpg",
+     true
+    ]
+   ],
+   "label": "downloaded nowhere",
+   "left": null,
+   "send": [],
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "p.jpg"
+    },
+    "id": 5
+   },
+   "video_name": "A.mp4"
+  },
+  {
+   "download": [
+    "error:ConnectionError:reset"
+   ],
+   "error": [
+    "ConnectionError",
+    "reset"
+   ],
+   "events": [
+    [
+     "print",
+     "  Downloading source thumbnail temporarily: msg=5"
+    ],
+    [
+     "download",
+     5,
+     "p.jpg",
+     true
+    ]
+   ],
+   "label": "download fails",
+   "left": null,
+   "send": [],
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "p.jpg"
+    },
+    "id": 5
+   },
+   "video_name": "A.mp4"
+  },
+  {
+   "download": [
+    "ok"
+   ],
+   "error": [
+    "ValueError",
+    "bad"
+   ],
+   "events": [
+    [
+     "print",
+     "  Downloading source thumbnail temporarily: msg=5"
+    ],
+    [
+     "download",
+     5,
+     "p.jpg",
+     true
+    ],
+    [
+     "print",
+     "\n  Uploading canonical thumbnail DOCUMENT: p.jpg"
+    ],
+    [
+     "send",
+     -9,
+     "p.jpg",
+     true,
+     true,
+     [
+      [
+       "filename",
+       "p.jpg"
+      ]
+     ],
+     true
+    ]
+   ],
+   "label": "send fails",
+   "left": null,
+   "send": [
+    "error:ValueError:bad"
+   ],
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "p.jpg"
+    },
+    "id": 5
+   },
+   "video_name": "A.mp4"
+  },
+  {
+   "download": [
+    "ok"
+   ],
+   "events": [
+    [
+     "print",
+     "  Downloading source thumbnail temporarily: msg=5"
+    ],
+    [
+     "download",
+     5,
+     "thumbnail.jpg",
+     true
+    ],
+    [
+     "print",
+     "\n  Uploading canonical thumbnail DOCUMENT: thumbnail.jpg"
+    ],
+    [
+     "send",
+     -9,
+     "thumbnail.jpg",
+     true,
+     true,
+     [
+      [
+       "filename",
+       "thumbnail.jpg"
+      ]
+     ],
+     true
+    ]
+   ],
+   "label": "no file",
+   "left": [],
+   "ok": 105,
+   "send": [
+    105
+   ],
+   "thumb": {
+    "document": [],
+    "file": null,
+    "id": 5
+   },
+   "video_name": ""
+  }
+ ],
+ "deletes": [
+  {
+   "calls": [
+    [
+     "delete",
+     -7,
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     "get",
+     -7,
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   "error": null,
+   "ids": [
+    1,
+    2
+   ],
+   "label": "gone",
+   "left": [
+    null,
+    null
+   ]
+  },
+  {
+   "calls": [],
+   "error": null,
+   "ids": [
+    0
+   ],
+   "label": "nothing to delete",
+   "left": []
+  },
+  {
+   "calls": [
+    [
+     "delete",
+     -7,
+     [
+      3
+     ]
+    ],
+    [
+     "get",
+     -7,
+     [
+      3
+     ]
+    ]
+   ],
+   "error": null,
+   "ids": [
+    0,
+    3
+   ],
+   "label": "zero dropped",
+   "left": [
+    null
+   ]
+  },
+  {
+   "calls": [
+    [
+     "delete",
+     -7,
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     "get",
+     -7,
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   "error": [
+    "RuntimeError",
+    "source deletion could not be confirmed for message IDs: 1"
+   ],
+   "ids": [
+    1,
+    2
+   ],
+   "label": "still there",
+   "left": [
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 60.0,
+       "h": 1080,
+       "w": 1920
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "A.mp4"
+     },
+     "id": 1,
+     "video": true
+    },
+    null
+   ]
+  },
+  {
+   "calls": [
+    [
+     "delete",
+     -7,
+     [
+      1
+     ]
+    ],
+    [
+     "get",
+     -7,
+     [
+      1
+     ]
+    ]
+   ],
+   "error": null,
+   "ids": [
+    1
+   ],
+   "label": "an empty message",
+   "left": [
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 60.0,
+       "h": 1080,
+       "w": 1920
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "A.mp4"
+     },
+     "id": 0,
+     "video": true
+    }
+   ]
+  },
+  {
+   "calls": [
+    [
+     "delete",
+     -7,
+     [
+      1
+     ]
+    ]
+   ],
+   "delete": "error:ValueError:refused",
+   "error": [
+    "ValueError",
+    "refused"
+   ],
+   "ids": [
+    1
+   ],
+   "label": "the delete fails",
+   "left": []
+  },
+  {
+   "calls": [
+    [
+     "delete",
+     -7,
+     [
+      1
+     ]
+    ],
+    [
+     "get",
+     -7,
+     [
+      1
+     ]
+    ]
+   ],
+   "error": [
+    "RuntimeError",
+    "could not confirm source deletion: ConnectionError: reset"
+   ],
+   "ids": [
+    1
+   ],
+   "label": "the check fails",
+   "left": "error:ConnectionError:reset"
+  },
+  {
+   "calls": [
+    [
+     "delete",
+     -7,
+     [
+      1
+     ]
+    ],
+    [
+     "get",
+     -7,
+     [
+      1
+     ]
+    ]
+   ],
+   "error": [
+    "RuntimeError",
+    "busy"
+   ],
+   "ids": [
+    1
+   ],
+   "label": "the check fails as RuntimeError",
+   "left": "error:RuntimeError:busy"
+  },
+  {
+   "calls": [
+    [
+     "delete",
+     -7,
+     [
+      1
+     ]
+    ],
+    [
+     "get",
+     -7,
+     [
+      1
+     ]
+    ]
+   ],
+   "error": [
+    "RuntimeError",
+    "source deletion could not be confirmed for message IDs: 1"
+   ],
+   "ids": [
+    1
+   ],
+   "label": "a single answer",
+   "left": "single"
+  }
+ ],
+ "destinations": [
+  {
+   "answer": [
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 60.0,
+       "h": 1080,
+       "w": 1920
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "A.mp4"
+     },
+     "id": 10,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeFilename"
+      }
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "A.jpg"
+     },
+     "id": 11
+    }
+   ],
+   "calls": [
+    [
+     -5,
+     [
+      10,
+      11
+     ]
+    ]
+   ],
+   "ids": [
+    10,
+    11
+   ],
+   "label": "ok",
+   "ok": true,
+   "reason": "video + thumbnail pair verified"
+  },
+  {
+   "answer": [],
+   "calls": [],
+   "ids": [
+    10,
+    0
+   ],
+   "label": "missing ids",
+   "ok": false,
+   "reason": "missing destination message IDs"
+  },
+  {
+   "answer": [],
+   "calls": [],
+   "ids": [
+    null,
+    11
+   ],
+   "label": "missing video id",
+   "ok": false,
+   "reason": "missing destination message IDs"
+  },
+  {
+   "answer": [
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 60.0,
+       "h": 1080,
+       "w": 1920
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "A.mp4"
+     },
+     "id": 10,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeFilename"
+      }
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "A.jpg"
+     },
+     "id": 11
+    }
+   ],
+   "calls": [
+    [
+     -5,
+     [
+      10,
+      11
+     ]
+    ]
+   ],
+   "ids": [
+    "10",
+    "11"
+   ],
+   "label": "ids as text",
+   "ok": true,
+   "reason": "video + thumbnail pair verified"
+  },
+  {
+   "answer": [],
+   "calls": [],
+   "ids": [
+    "ten",
+    11
+   ],
+   "label": "id not a number",
+   "ok": false,
+   "reason": "destination fetch failed: ValueError: invalid literal for int() with base 10: 'ten'"
+  },
+  {
+   "answer": "error:ConnectionError:reset",
+   "calls": [
+    [
+     -5,
+     [
+      10,
+      11
+     ]
+    ]
+   ],
+   "ids": [
+    10,
+    11
+   ],
+   "label": "fetch fails",
+   "ok": false,
+   "reason": "destination fetch failed: ConnectionError: reset"
+  },
+  {
+   "answer": [
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 60.0,
+       "h": 1080,
+       "w": 1920
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "A.mp4"
+     },
+     "id": 10,
+     "video": true
+    }
+   ],
+   "calls": [
+    [
+     -5,
+     [
+      10,
+      11
+     ]
+    ]
+   ],
+   "ids": [
+    10,
+    11
+   ],
+   "label": "one answer",
+   "ok": false,
+   "reason": "destination thumbnail message not found"
+  },
+  {
+   "answer": "single",
+   "calls": [
+    [
+     -5,
+     [
+      10,
+      11
+     ]
+    ]
+   ],
+   "ids": [
+    10,
+    11
+   ],
+   "label": "a single message",
+   "ok": false,
+   "reason": "destination thumbnail message not found"
+  },
+  {
+   "answer": [
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 60.0,
+       "h": 1080,
+       "w": 1920
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "A.mp4"
+     },
+     "id": 10,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeFilename"
+      }
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "A.jpg"
+     },
+     "id": 12
+    }
+   ],
+   "calls": [
+    [
+     -5,
+     [
+      10,
+      12
+     ]
+    ]
+   ],
+   "ids": [
+    10,
+    12
+   ],
+   "label": "not adjacent",
+   "ok": false,
+   "reason": "thumbnail is not immediately after video (video=10, thumb=12)"
+  },
+  {
+   "answer": [
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 60.0,
+       "h": 1080,
+       "w": 1920
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "A.mp4"
+     },
+     "id": 10,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeFilename"
+      }
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "A.jpg"
+     },
+     "id": 12
+    }
+   ],
+   "calls": [
+    [
+     -5,
+     [
+      10,
+      12
+     ]
+    ]
+   ],
+   "ids": [
+    10,
+    12
+   ],
+   "label": "not adjacent, allowed",
+   "o": {
+    "require_adjacent": false
+   },
+   "ok": true,
+   "reason": "video + thumbnail pair verified"
+  }
+ ],
+ "pairs": [
+  {
+   "label": "ok",
+   "ok": true,
+   "reason": "video + thumbnail pair verified",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "no video",
+   "ok": false,
+   "reason": "destination video message not found",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": null
+  },
+  {
+   "label": "video id zero",
+   "ok": false,
+   "reason": "destination video message not found",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 0,
+    "video": true
+   }
+  },
+  {
+   "label": "no thumb",
+   "ok": false,
+   "reason": "destination thumbnail message not found",
+   "thumb": null,
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "thumb before",
+   "ok": false,
+   "reason": "thumbnail is not after video (video=10, thumb=10)",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 10
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "not adjacent, allowed",
+   "ok": true,
+   "reason": "video + thumbnail pair verified",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 13
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "not adjacent",
+   "o": {
+    "require_adjacent": true
+   },
+   "ok": false,
+   "reason": "thumbnail is not immediately after video (video=10, thumb=13)",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 13
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "mode video, a document",
+   "o": {
+    "destination_mode": "VIDEO"
+   },
+   "ok": false,
+   "reason": "destination is not a native Telegram VIDEO",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": false
+   }
+  },
+  {
+   "label": "mode video",
+   "o": {
+    "destination_mode": "VIDEO"
+   },
+   "ok": true,
+   "reason": "video + thumbnail pair verified",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "mode file, a video",
+   "o": {
+    "destination_mode": "FILE"
+   },
+   "ok": false,
+   "reason": "destination is not a Telegram FILE/DOCUMENT",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "mode file",
+   "o": {
+    "destination_mode": "FILE"
+   },
+   "ok": true,
+   "reason": "video + thumbnail pair verified",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": false
+   }
+  },
+  {
+   "label": "mode file, no document",
+   "o": {
+    "destination_mode": "FILE"
+   },
+   "ok": false,
+   "reason": "destination is not a Telegram FILE/DOCUMENT",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "file": {
+     "name": "A.mp4"
+    },
+    "id": 10
+   }
+  },
+  {
+   "label": "native wanted",
+   "ok": false,
+   "reason": "destination video is not a native Telegram video",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": false
+   }
+  },
+  {
+   "label": "fallback, a document",
+   "o": {
+    "require_native_video": false
+   },
+   "ok": true,
+   "reason": "video + thumbnail pair verified",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": false
+   }
+  },
+  {
+   "label": "fallback, no media",
+   "o": {
+    "require_native_video": false
+   },
+   "ok": false,
+   "reason": "destination fallback video/file message has no media",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "file": {
+     "name": "A.mp4"
+    },
+    "id": 10
+   }
+  },
+  {
+   "label": "fallback, native without a document",
+   "o": {
+    "require_native_video": false
+   },
+   "ok": true,
+   "reason": "video + thumbnail pair verified",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "file": {
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "source width unknown",
+   "o": {
+    "expected_source": {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 60.0,
+       "h": 1080,
+       "w": 0
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "A.mp4"
+     },
+     "id": 1,
+     "video": true
+    }
+   },
+   "ok": true,
+   "reason": "video + thumbnail pair verified",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "other mode",
+   "o": {
+    "destination_mode": "OTHER",
+    "require_native_video": false
+   },
+   "ok": true,
+   "reason": "video + thumbnail pair verified",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": false
+   }
+  },
+  {
+   "label": "name",
+   "o": {
+    "expected_video_name": "A.mp4"
+   },
+   "ok": true,
+   "reason": "video + thumbnail pair verified",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "a.MP4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "name differs",
+   "o": {
+    "expected_video_name": "A.mp4"
+   },
+   "ok": false,
+   "reason": "video filename mismatch: expected=A.mp4, actual=B.mp4",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "B.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "empty name given",
+   "o": {
+    "expected_video_name": ""
+   },
+   "ok": true,
+   "reason": "video + thumbnail pair verified",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "B.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "B.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "source matches",
+   "o": {
+    "expected_source": {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 61.5,
+       "h": 1080,
+       "w": 1920
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "A.mp4"
+     },
+     "id": 1,
+     "video": true
+    }
+   },
+   "ok": true,
+   "reason": "video + thumbnail pair verified",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "source width",
+   "o": {
+    "expected_source": {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 60.0,
+       "h": 1080,
+       "w": 1280
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "A.mp4"
+     },
+     "id": 1,
+     "video": true
+    }
+   },
+   "ok": false,
+   "reason": "video width mismatch: expected=1280, actual=1920",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "source height",
+   "o": {
+    "expected_source": {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 60.0,
+       "h": 720,
+       "w": 1920
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "A.mp4"
+     },
+     "id": 1,
+     "video": true
+    }
+   },
+   "ok": false,
+   "reason": "video height mismatch: expected=720, actual=1080",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "source length",
+   "o": {
+    "expected_source": {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 63.0,
+       "h": 1080,
+       "w": 1920
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "A.mp4"
+     },
+     "id": 1,
+     "video": true
+    }
+   },
+   "ok": false,
+   "reason": "video duration mismatch: expected=63.0s, actual=60.0s",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "source unknown sizes",
+   "o": {
+    "expected_source": {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 60.0,
+       "h": 5,
+       "w": 5
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "A.mp4"
+     },
+     "id": 1,
+     "video": true
+    }
+   },
+   "ok": true,
+   "reason": "video + thumbnail pair verified",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 0,
+      "h": 0,
+      "w": 0
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "meta matches",
+   "o": {
+    "expected_meta": {
+     "duration": "59",
+     "height": 1080.0,
+     "width": "1920"
+    }
+   },
+   "ok": true,
+   "reason": "video + thumbnail pair verified",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "meta width",
+   "o": {
+    "expected_meta": {
+     "width": 1280
+    }
+   },
+   "ok": false,
+   "reason": "converted width mismatch: expected=1280, actual=1920",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "meta height",
+   "o": {
+    "expected_meta": {
+     "height": 720
+    }
+   },
+   "ok": false,
+   "reason": "converted height mismatch: expected=720, actual=1080",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "meta length",
+   "o": {
+    "expected_meta": {
+     "duration": 10.25
+    }
+   },
+   "ok": false,
+   "reason": "converted duration mismatch: expected=10.2s, actual=60.0s",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "meta empty",
+   "o": {
+    "expected_meta": {
+     "duration": "",
+     "height": 0,
+     "width": null
+    }
+   },
+   "ok": true,
+   "reason": "video + thumbnail pair verified",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "error": [
+    "ValueError",
+    "invalid literal for int() with base 10: 'wide'"
+   ],
+   "label": "meta not a number",
+   "o": {
+    "expected_meta": {
+     "width": "wide"
+    }
+   },
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "error": [
+    "ValueError",
+    "could not convert string to float: 'long'"
+   ],
+   "label": "meta length not a number",
+   "o": {
+    "expected_meta": {
+     "duration": "long"
+    }
+   },
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "thumb a photo",
+   "ok": false,
+   "reason": "destination thumbnail is not an image DOCUMENT",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.jpg"
+    },
+    "id": 11,
+    "photo": true
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "thumb not a document",
+   "ok": false,
+   "reason": "destination thumbnail is not an image DOCUMENT",
+   "thumb": {
+    "id": 11,
+    "photo": true
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "thumb wrong name",
+   "ok": false,
+   "reason": "thumbnail filename mismatch: expected one of=['a.jpg', 'a.mp4.jpg', 'a_mp4.jpg'], actual=B.jpg",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "B.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "thumb no name",
+   "ok": false,
+   "reason": "thumbnail filename mismatch: expected one of=['a.jpg', 'a.mp4.jpg', 'a_mp4.jpg'], actual=[none]",
+   "thumb": {
+    "document": [],
+    "file": null,
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "thumb name by the expected",
+   "o": {
+    "expected_video_name": "Z.mp4"
+   },
+   "ok": false,
+   "reason": "thumbnail filename mismatch: expected one of=['z.jpg', 'z.mp4.jpg', 'z_mp4.jpg'], actual=A.mp4.jpg",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "A.mp4.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "Z.mp4"
+    },
+    "id": 10,
+    "video": true
+   }
+  },
+  {
+   "label": "thumb mismatch, expected names",
+   "ok": false,
+   "reason": "thumbnail filename mismatch: expected one of=['my clip.jpg', 'my clip.mkv.jpg', 'my clip_mkv.jpg'], actual=x.jpg",
+   "thumb": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "image/jpeg",
+     "name": "x.jpg"
+    },
+    "id": 11
+   },
+   "video": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "My Clip.mkv"
+    },
+    "id": 10,
+    "video": true
+   }
+  }
+ ],
+ "signatures": [
+  {
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1080,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 1,
+    "video": true
+   },
+   "signature": {
+    "duration": 60.0,
+    "height": 1080,
+    "width": 1920
+   }
+  },
+  {
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 0,
+      "w": 0
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.mp4"
+    },
+    "id": 2,
+    "video": true
+   },
+   "signature": {
+    "duration": 60.0,
+    "height": 0,
+    "width": 0
+   }
+  },
+  {
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 2,
+      "w": 1
+     }
+    ],
+    "file": {
+     "duration": 7.5,
+     "name": "x.mp4"
+    },
+    "id": 3
+   },
+   "signature": {
+    "duration": 7.5,
+    "height": 2,
+    "width": 1
+   }
+  },
+  {
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": "bad",
+      "h": 2,
+      "w": 1
+     }
+    ],
+    "file": {
+     "duration": "3",
+     "name": "x.mp4"
+    },
+    "id": 4
+   },
+   "signature": {
+    "duration": 3.0,
+    "height": 2,
+    "width": 1
+   }
+  },
+  {
+   "message": {
+    "document": [],
+    "file": {
+     "duration": null,
+     "height": 6,
+     "name": "x.mp4",
+     "width": 5
+    },
+    "id": 5
+   },
+   "signature": {
+    "duration": 0.0,
+    "height": 6,
+    "width": 5
+   }
+  },
+  {
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 0,
+      "h": 2,
+      "w": 1
+     }
+    ],
+    "file": {
+     "duration": true,
+     "name": "x.mp4"
+    },
+    "id": 6
+   },
+   "signature": {
+    "duration": 1.0,
+    "height": 2,
+    "width": 1
+   }
+  },
+  {
+   "message": {
+    "file": null,
+    "id": 7
+   },
+   "signature": {
+    "duration": 0.0,
+    "height": 0,
+    "width": 0
+   }
+  }
+ ]
+}

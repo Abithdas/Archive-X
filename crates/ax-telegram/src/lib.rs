@@ -36,6 +36,7 @@ pub mod photo_upload;
 pub mod range;
 pub mod range_bridge;
 pub mod range_cache;
+pub mod router_verify;
 pub mod safe_move;
 pub mod send_copy;
 pub mod send_retry;

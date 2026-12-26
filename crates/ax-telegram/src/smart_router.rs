@@ -37,6 +37,8 @@ pub struct RouterMsg {
     pub size: i64,
     /// `message.date.isoformat()`
     pub date: Option<String>,
+    /// `message.file.duration`
+    pub file_duration: Option<Value>,
 }
 
 /// `image_message(message)`: a photo, or a document that is an image by its type or the end of its name.

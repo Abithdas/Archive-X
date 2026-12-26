@@ -33,6 +33,8 @@ pub struct RawAttr {
     pub h: Option<Value>,
     pub rotation: Option<Value>,
     pub supports_streaming: Option<Value>,
+    /// The attribute's length (read by the smart router's media signature).
+    pub duration: Option<Value>,
 }
 
 /// What `get_video_dimensions` reads of a message.
@@ -67,7 +69,7 @@ fn py_int(v: &Value) -> Option<i64> {
 }
 
 /// `_video_attribute(message)`: the first attribute that is Telegram's video attribute, or any video attribute with a size.
-fn video_attribute(attrs: &[RawAttr]) -> Option<&RawAttr> {
+pub fn video_attribute(attrs: &[RawAttr]) -> Option<&RawAttr> {
     attrs.iter().find(|a| {
         let name = a.class.to_lowercase();
         name.contains("documentattributevideo") || (name.contains("video") && a.w.is_some() && a.h.is_some())

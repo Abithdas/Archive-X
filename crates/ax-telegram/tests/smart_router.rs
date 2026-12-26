@@ -25,6 +25,7 @@ fn attrs(v: &Value) -> Vec<RawAttr> {
                     h: x.get("h").cloned(),
                     rotation: x.get("rotation").cloned(),
                     supports_streaming: x.get("supports_streaming").cloned(),
+                    duration: x.get("duration").cloned(),
                 })
                 .collect()
         })
@@ -53,6 +54,7 @@ fn msg(v: &Value) -> Option<RouterMsg> {
         },
         size: file.and_then(|f| f["size"].as_i64()).unwrap_or(0),
         date: v["date"].as_str().map(str::to_string),
+        file_duration: file.and_then(|f| f.get("duration").cloned()),
     })
 }
 
