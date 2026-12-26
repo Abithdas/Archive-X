@@ -1639,3 +1639,263 @@ pub async fn prepare_local_upload_catalogue<H: CatalogueHost>(
     );
     Ok(())
 }
+
+/// `LOCAL_PREFETCH_PARALLEL`: the files read at once while their details are prefetched (a few KB of each: the disk is the limit).
+pub const LOCAL_PREFETCH_PARALLEL: usize = 6;
+/// `PREFETCH_SAVE_EVERY_SECONDS`: the manifest is saved at most this often while it is read.
+pub const PREFETCH_SAVE_EVERY_SECONDS: f64 = 3.0;
+
+/// What reading the files' details needs from the job: its reports and state, a monotonic clock, and the probes.
+pub trait PrefetchHost: Sync {
+    /// `ctx.report(completed=, total=, current_item=, operation=)`
+    fn report(&self, completed: i64, total: i64, current_item: &str, operation: &str);
+    /// `ctx.save_state(state)`
+    fn save_state(&self, state: &Value);
+    /// `time.monotonic()`
+    fn now(&self) -> f64;
+    /// `probe(ffprobe, path)`: the media's details.
+    fn probe(&self, ffprobe: Option<&str>, path: &Path) -> Result<Value, TransferError>;
+    /// `fingerprint.oshash_file(path)`
+    fn oshash_file(&self, path: &Path) -> Result<String, TransferError>;
+    /// `display_rotation(path)`
+    fn display_rotation(&self, path: &Path) -> Result<i64, TransferError>;
+}
+
+/// `media_utils.human_size`: 1024-based, one decimal (bytes too: `5.0 B`).
+pub fn media_human_size(size: i64) -> String {
+    let mut value = size as f64;
+    for unit in ["B", "KB", "MB", "GB"] {
+        if value.abs() < 1024.0 {
+            return format!("{value:.1} {unit}");
+        }
+        value /= 1024.0;
+    }
+    format!("{value:.1} TB")
+}
+
+/// `os.stat(...).st_mtime`: seconds as Python makes them (`sec + nsec * 1e-9`).
+fn st_mtime(meta: &fs::Metadata) -> f64 {
+    match meta.modified().map(|t| t.duration_since(std::time::UNIX_EPOCH)) {
+        Ok(Ok(d)) => d.as_secs() as f64 + f64::from(d.subsec_nanos()) * 1e-9,
+        Ok(Err(e)) => {
+            let d = e.duration();
+            let (secs, nanos) = if d.subsec_nanos() == 0 { (-(d.as_secs() as f64), 0.0) } else { (-(d.as_secs() as f64) - 1.0, f64::from(1_000_000_000 - d.subsec_nanos())) };
+            secs + nanos * 1e-9
+        }
+        Err(_) => 0.0,
+    }
+}
+
+/// `matches_resolution_filter(meta.get("width"), meta.get("height"), selection)`: `ANY` keeps all; a tier needs dimensions that read.
+fn meta_matches_resolution(meta: &Value, selection: &str) -> bool {
+    if selection == "ANY" {
+        return true;
+    }
+    let dim = |k: &str| int_or0(meta.get(k)).ok();
+    match (dim("width"), dim("height")) {
+        (Some(w), Some(h)) => ax_core::resolution_filter::resolution_tier_for_dimensions(w, h) == Some(selection),
+        _ => false,
+    }
+}
+
+/// What reading one file's details found, in the order Python's `try` sets it: the probe, the content hash (read, failed with its
+/// text, or skipped by the resolution filter), the rotation, and the error that stopped it (the steps before it are kept).
+#[derive(Default)]
+struct PrefetchRead {
+    meta: Option<Value>,
+    oshash: Option<Result<String, String>>,
+    rotation: Option<i64>,
+    error: Option<TransferError>,
+}
+
+/// One file's details, read beside the others: `Err` is the stat's error text.
+fn prefetch_read<H: PrefetchHost>(host: &H, video: &Path, ffprobe: Option<&str>, selection: &str, rotate: bool) -> Result<(fs::Metadata, PrefetchRead), String> {
+    let stat = fs::metadata(video).map_err(|e| os_error(&e, video, None))?;
+    let mut read = PrefetchRead::default();
+    let meta = match host.probe(ffprobe, video) {
+        Ok(Value::Object(m)) => Value::Object(m),
+        Ok(other) => {
+            read.error = Some(TransferError::new("AttributeError", format!("'{}' object has no attribute 'get'", py_type_name(&other))));
+            return Ok((stat, read));
+        }
+        Err(e) => {
+            read.error = Some(e);
+            return Ok((stat, read));
+        }
+    };
+    if meta_matches_resolution(&meta, selection) {
+        read.oshash = Some(host.oshash_file(video).map_err(|e| e.text));
+    }
+    read.meta = Some(meta);
+    if rotate {
+        match host.display_rotation(video) {
+            Ok(r) => read.rotation = Some(r),
+            Err(e) => read.error = Some(e),
+        }
+    }
+    Ok((stat, read))
+}
+
+/// The prefetch's arguments beside the job and its state.
+#[derive(Clone, Copy)]
+pub struct PrefetchOptions<'a> {
+    /// The ffprobe the probe runs, when found.
+    pub ffprobe: Option<&'a str>,
+    /// The count the reports are out of.
+    pub total: i64,
+    /// The job's resolution filter (`ANY` when none).
+    pub resolution_filter: Option<&'a str>,
+    /// The job's orientation (`BOTH` when none): any other reads each file's rotation.
+    pub orientation: Option<&'a str>,
+    /// The files read at once (`LOCAL_PREFETCH_PARALLEL`).
+    pub parallel: usize,
+}
+
+/// `_prefetch_local_upload_manifest(ctx, videos, ffprobe, state, total=, resolution_filter=, orientation=)`: every file's size, modified
+/// time, probe and content hash noted in the job's manifest before the first upload (the hash only for files the resolution filter
+/// keeps; the rotation too when an orientation is chosen). A file that cannot be read keeps its error and the others go on. Each file
+/// done is reported; the manifest saved at most every few seconds while it is read and when it is done, with a summary.
+pub fn prefetch_local_upload_manifest<H: PrefetchHost>(
+    host: &H,
+    videos: &[PathBuf],
+    state: &mut Map<String, Value>,
+    o: &PrefetchOptions,
+) -> Result<Map<String, Value>, TransferError> {
+    let PrefetchOptions { ffprobe, total, resolution_filter, orientation, parallel } = *o;
+    let selection = ax_core::resolution_filter::normalize_resolution_filter(resolution_filter).map_err(|e| TransferError::new("ValueError", e))?;
+    let rotate = orientation.filter(|o| !o.is_empty()).unwrap_or("BOTH").to_uppercase() != "BOTH";
+    let mut manifest = dict_or_empty(state.get("file_manifest"))?;
+    // Python points the state's manifest at this one once a file has been read; until then a save keeps the old one.
+    let mut linked = false;
+    let started = host.now();
+    let mut saved_at = started;
+    let mut done = 0i64;
+    // Python reads every file at once (`gather`): an entry that is not a dict fails its own file, the others still read, then it raises.
+    let mut failure: Option<TransferError> = None;
+    for chunk in videos.chunks(parallel.max(1)) {
+        // A file's earlier entry is read before the file itself (Python reads neither the probe nor the hash of one that is not a dict;
+        // a file that cannot be stat'ed never reaches it).
+        let entries: Vec<Option<Result<Map<String, Value>, TransferError>>> =
+            chunk.iter().map(|v| fs::metadata(v).ok().map(|_| dict_or_empty(manifest.get(&*v.to_string_lossy())))).collect();
+        let reads: Vec<_> = std::thread::scope(|s| {
+            let selection = selection.as_str();
+            let handles: Vec<_> = chunk
+                .iter()
+                .zip(&entries)
+                .map(|(v, entry)| {
+                    let skip = matches!(entry, Some(Err(_)));
+                    s.spawn(move || if skip { None } else { Some(prefetch_read(host, v, ffprobe, selection, rotate)) })
+                })
+                .collect();
+            handles.into_iter().map(|h| h.join().expect("a file's details")).collect()
+        });
+        for ((video, read), entry) in chunk.iter().zip(reads).zip(entries) {
+            let key = video.to_string_lossy().into_owned();
+            let Some(read) = read else {
+                if let Some(Err(e)) = entry {
+                    failure.get_or_insert(e);
+                }
+                continue;
+            };
+            match read {
+                Err(text) => {
+                    manifest.insert(key.clone(), json!({"path": key, "name": name_of(video), "size": 0, "error": format!("stat: {text}")}));
+                }
+                Ok((stat, read)) => {
+                    let mut entry = match entry {
+                        Some(Ok(e)) => e,
+                        // stat'ed now but not before: read its entry now, as Python would
+                        _ => match dict_or_empty(manifest.get(&key)) {
+                            Ok(e) => e,
+                            Err(e) => {
+                                failure.get_or_insert(e);
+                                continue;
+                            }
+                        },
+                    };
+                    let status = entry.get("metadata_status").cloned().unwrap_or(json!("PENDING"));
+                    let size = stat.len() as i64;
+                    for (k, v) in [
+                        ("path", json!(key)),
+                        ("name", json!(name_of(video))),
+                        ("size", json!(size)),
+                        ("size_human", json!(media_human_size(size))),
+                        ("mtime", json!(st_mtime(&stat))),
+                        ("metadata_status", status),
+                    ] {
+                        entry.insert(k.into(), v);
+                    }
+                    match &read.oshash {
+                        Some(Err(text)) => {
+                            entry.insert("oshash_error".into(), json!(text));
+                        }
+                        None if read.meta.is_some() => {
+                            entry.insert("oshash_skipped".into(), json!("source_resolution_filter"));
+                        }
+                        _ => {}
+                    }
+                    if let Some(meta) = &read.meta {
+                        let mut probe = Map::new();
+                        for k in ["width", "height", "duration", "codec", "video_codec", "audio_codec", "format_name", "bitrate"] {
+                            probe.insert(k.into(), meta.get(k).cloned().unwrap_or(Value::Null));
+                        }
+                        if let Some(r) = read.rotation {
+                            probe.insert("rotation".into(), json!(r));
+                        }
+                        entry.insert("probe".into(), Value::Object(probe));
+                    }
+                    match read.error {
+                        Some(e) => {
+                            entry.insert("metadata_status".into(), json!("PARTIAL"));
+                            entry.insert("metadata_error".into(), json!(e.named()));
+                        }
+                        None => {
+                            entry.insert(
+                                "oshash".into(),
+                                json!(match read.oshash {
+                                    Some(Ok(h)) => h,
+                                    _ => String::new(),
+                                }),
+                            );
+                            entry.insert("caption".into(), json!(""));
+                            entry.insert("metadata_status".into(), json!("READY"));
+                        }
+                    }
+                    manifest.insert(key, Value::Object(entry));
+                    linked = true;
+                }
+            }
+            done += 1;
+            host.report(done, total, &name_of(video), &format!("Reading file details {done}/{total}"));
+            let now = host.now();
+            if now - saved_at >= PREFETCH_SAVE_EVERY_SECONDS {
+                saved_at = now;
+                let mut snapshot = state.clone();
+                snapshot.insert("file_manifest".into(), Value::Object(manifest.clone()));
+                host.save_state(&Value::Object(snapshot));
+            }
+        }
+    }
+    if linked {
+        state.insert("file_manifest".into(), Value::Object(manifest.clone()));
+    }
+    if let Some(e) = failure {
+        return Err(e);
+    }
+    host.save_state(&Value::Object(state.clone()));
+    let elapsed = (host.now() - started).max(0.001);
+    state.insert("file_manifest".into(), Value::Object(manifest.clone()));
+    let entry = |v: &PathBuf| manifest.get(&*v.to_string_lossy()).cloned().unwrap_or(json!({}));
+    let mut bytes = 0i64;
+    for v in videos {
+        bytes += int_or0(entry(v).get("size")).map_err(conversion)?;
+    }
+    let prefetched = videos.iter().filter(|v| entry(v).get("metadata_status") == Some(&json!("READY"))).count();
+    let elapsed: f64 = format!("{elapsed:.3}").parse().expect("a number");
+    state.insert(
+        "manifest_summary".into(),
+        json!({"files": videos.len(), "total_bytes": bytes, "prefetched": prefetched, "elapsed_seconds": elapsed, "order": "size_ascending"}),
+    );
+    host.save_state(&Value::Object(state.clone()));
+    Ok(manifest)
+}
