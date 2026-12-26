@@ -38,6 +38,7 @@ pub mod split_send;
 pub mod transfer;
 pub mod transfer_manager;
 pub mod transport;
+pub mod uploader;
 
 use std::fmt;
 use std::future::Future;

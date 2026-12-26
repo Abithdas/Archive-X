@@ -110,6 +110,8 @@ Upload progress reaches the caller of each send in the delivery path: `progress`
 
 `ax_telegram::transfer_manager` is the transfer manager: which workflow a transfer job runs (`transfer_source`, `run`, over a `TransferJob` that runs the others), and `deliver_prepared_local_media`, which sends a prepared local video and its contact sheet with a checkpoint after each message, so a retry checks what Telegram already has and reuses it, then checks the pair and hands it to the ledger, playback assets, caption sync and document registry (a `TransferHost`). `gen_transfer_manager_vectors.py` records Python's as ordered events; `tests/transfer_manager.rs` replays them.
 
+`ax_telegram::uploader` holds the local uploader's file helpers: which files of a folder are new videos, when one is still being copied, the name Telegram receives, the probe and rotation read from `ffprobe`'s JSON, the orientation viewers see, FFmpeg's arguments for a re-encode, whether an MP4 already streams, the queue's order, the id the inventory gives a local video, and the removal of a source whose delivery is verified. `gen_uploader_vectors.py` records Python's answers; `tests/uploader.rs` replays them.
+
 ```bash
 python tools/parity/gen_fake_telegram_vectors.py     # record the Python fake's answers
 python tools/parity/gen_range_vectors.py             # record Python's range read on the fake

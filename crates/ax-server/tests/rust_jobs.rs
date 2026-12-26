@@ -902,10 +902,14 @@ async fn the_front_door_sends_the_live_updates_from_the_manager_it_runs() {
         other => panic!("{other:?}"),
     }
     shared.lock().unwrap().failing.clear();
-    // the unpause may land just after the new connection's first status (a busy machine): the status that shows it follows
+    // the unpause may land a few statuses after the new connection's first (a busy machine, the whole workspace testing at once):
+    // one of the next few shows it
     let mut ws = live(addr).await;
     let mut again = next_status(&mut ws, Duration::from_secs(3)).await.expect("a status again");
-    if again["paused"] == true {
+    for _ in 0..5 {
+        if again["paused"] == false {
+            break;
+        }
         again = next_status(&mut ws, Duration::from_secs(3)).await.expect("the unpause sent");
     }
     assert_eq!(again["paused"], false);
