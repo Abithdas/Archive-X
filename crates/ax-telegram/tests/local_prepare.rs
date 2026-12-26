@@ -138,6 +138,21 @@ impl PrepareHost for Host<'_> {
     }
 }
 
+impl SeedHost for Host<'_> {
+    fn thumbnail_dir(&self) -> PathBuf {
+        self.root.join("thumbs")
+    }
+
+    fn frames_meet_min_width(&self, frames: &Path, width: i64) -> bool {
+        self.events.lock().unwrap().push(json!(["wide", frames.to_string_lossy(), width]));
+        self.case.get("wide").and_then(Value::as_bool).unwrap_or(true)
+    }
+
+    fn record_snapshot(&self, video: &Path, fingerprint: &str, snapshot: &Path, metadata: &Value) {
+        self.events.lock().unwrap().push(json!(["record", video.to_string_lossy(), fingerprint, snapshot.to_string_lossy(), metadata]));
+    }
+}
+
 /// The JSON of `GOOD`, the probe a case answers when it names none: the first summary case's raw answer.
 fn good() -> Value {
     all()["pure"]["summaries"][0]["raw"].clone()
@@ -163,12 +178,28 @@ fn sql_of(v: &Value) -> ax_db::rusqlite::types::Value {
     }
 }
 
-fn local(v: &Value, folder: &str, outside: &str, base: &str) -> Value {
-    match v {
-        Value::String(s) => json!(s.replace(folder, "<folder>").replace(outside, "<outside>").replace(base, "<base>")),
-        Value::Array(items) => Value::Array(items.iter().map(|x| local(x, folder, outside, base)).collect()),
-        Value::Object(m) => Value::Object(m.iter().map(|(k, x)| (k.clone(), local(x, folder, outside, base))).collect()),
-        other => other.clone(),
+/// The case's folders by their placeholders; a local file's asset folder (named by a hash of its path) by the file's name.
+struct Places {
+    assets: Vec<(String, String)>,
+    folder: String,
+    outside: String,
+    base: String,
+}
+
+impl Places {
+    fn local(&self, v: &Value) -> Value {
+        match v {
+            Value::String(s) => {
+                let mut s = s.clone();
+                for (k, a) in &self.assets {
+                    s = s.replace(k, a);
+                }
+                json!(s.replace(&self.folder, "<folder>").replace(&self.outside, "<outside>").replace(&self.base, "<base>"))
+            }
+            Value::Array(items) => Value::Array(items.iter().map(|x| self.local(x)).collect()),
+            Value::Object(m) => Value::Object(m.iter().map(|(k, x)| (k.clone(), self.local(x))).collect()),
+            other => other.clone(),
+        }
     }
 }
 
@@ -185,20 +216,22 @@ fn timeouts_as_floats(calls: &Value) -> Value {
     Value::Array(calls.as_array().unwrap().iter().map(|c| json!([c[0], c[1].as_f64().unwrap()])).collect())
 }
 
-fn files_under(dir: &Path) -> Vec<String> {
-    fn walk(d: &Path, root: &Path, out: &mut Vec<String>) {
+/// Every file under `dir`, with its size, in path order.
+fn files_under(dir: &Path) -> Vec<(PathBuf, u64)> {
+    fn walk(d: &Path, out: &mut Vec<(PathBuf, u64)>) {
         let Ok(entries) = fs::read_dir(d) else { return };
         for e in entries {
             let p = e.unwrap().path();
             if p.is_dir() {
-                walk(&p, root, out);
+                walk(&p, out);
             } else {
-                out.push(p.strip_prefix(root).unwrap().to_string_lossy().into_owned());
+                let size = fs::metadata(&p).unwrap().len();
+                out.push((p, size));
             }
         }
     }
     let mut out = Vec::new();
-    walk(dir, dir, &mut out);
+    walk(dir, &mut out);
     out.sort();
     out
 }
@@ -218,11 +251,25 @@ fn folder_videos_are_prepared_as_python_prepares_them() {
             fs::write(folder.join(name), b"vvvvv").unwrap();
             fs::write(root.join("outside").join(name), b"vvvvv").unwrap();
         }
+        for name in case.get("empty").and_then(Value::as_array).cloned().unwrap_or_default() {
+            fs::write(folder.join(name.as_str().unwrap()), b"").unwrap();
+        }
         for name in case.get("remove").and_then(Value::as_array).cloned().unwrap_or_default() {
             fs::remove_file(folder.join(name.as_str().unwrap())).unwrap();
         }
-        let (folder_text, outside_text, base_text) =
-            (folder.to_string_lossy().into_owned(), root.join("outside").to_string_lossy().into_owned(), root.to_string_lossy().into_owned());
+        let (folder_text, outside_text) = (folder.to_string_lossy().into_owned(), root.join("outside").to_string_lossy().into_owned());
+        let places = Places {
+            assets: FILES
+                .iter()
+                .map(|name| {
+                    let frames = ax_db::upgrade::delivery::local_frames_path(&root.join("thumbs"), &folder.join(name));
+                    (frames.parent().unwrap().to_string_lossy().into_owned(), format!("<assets:{name}>"))
+                })
+                .collect(),
+            folder: folder_text.clone(),
+            outside: outside_text.clone(),
+            base: root.to_string_lossy().into_owned(),
+        };
         if case.get("stale").is_some() {
             // frames of an earlier file at the same place, big enough to pass for frames
             let stale = root.join("cache").join("preview_frames").join(channel).join("101_v7.frames");
@@ -230,6 +277,12 @@ fn folder_videos_are_prepared_as_python_prepares_them() {
             for i in 1..=36 {
                 fs::write(stale.join(format!("frame_{i:02}.jpg")), vec![b's'; 400]).unwrap();
             }
+        }
+        if case.get("old_assets").is_some() {
+            // what an earlier seed of the file left, and a frame it no longer has
+            let old = ax_db::upgrade::delivery::local_frames_path(&root.join("thumbs"), &folder.join("a.mp4"));
+            fs::create_dir_all(&old).unwrap();
+            fs::write(old.join("frame_37.jpg"), vec![b'o'; 50]).unwrap();
         }
         let conn = Connection::open_in_memory().unwrap();
         for sql in c["schema"].as_array().unwrap() {
@@ -255,10 +308,23 @@ fn folder_videos_are_prepared_as_python_prepares_them() {
             wall: c["wall"].as_f64().unwrap(),
         };
         let board = PrepareBoard::new();
-        let answer = match board.process(&conn, &host, channel) {
-            Ok(state) => json!({"ok": state}),
-            Err(e) => json!({"error": e.class, "text": e.text}),
-        };
+        let ops = case.get("ops").cloned().unwrap_or(json!([["process"]]));
+        let answers: Vec<Value> = ops
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|op| {
+                let answer = if op[0] == "process" {
+                    board.process(&conn, &host, channel).map(Value::Object)
+                } else {
+                    seed(&conn, &host, channel, op[1].as_i64().unwrap()).map(Value::String)
+                };
+                match answer {
+                    Ok(v) => json!({"ok": v}),
+                    Err(e) => json!({"error": e.class, "text": e.text}),
+                }
+            })
+            .collect();
         let mut tables = serde_json::Map::new();
         for (table, want) in case["tables"].as_object().unwrap() {
             let cols: Vec<&str> = want["columns"].as_array().unwrap().iter().map(|x| x.as_str().unwrap()).collect();
@@ -270,20 +336,19 @@ fn folder_videos_are_prepared_as_python_prepares_them() {
                 .collect();
             tables.insert(table.clone(), json!({"columns": cols, "rows": rows}));
         }
-        let got = local(
-            &json!({"answer": answer, "progress": board.progress(channel), "events": host.events.into_inner().unwrap(), "tables": tables,
-                    "frames": files_under(&root.join("cache"))}),
-            &folder_text,
-            &outside_text,
-            &base_text,
-        );
-        for key in ["answer", "progress", "events", "frames"] {
+        let files: Vec<Value> = ["cache", "thumbs"].iter().flat_map(|top| files_under(&root.join(top))).map(|(p, size)| json!([p.to_string_lossy(), size])).collect();
+        let mut files: Vec<Value> = places.local(&json!(files)).as_array().unwrap().clone();
+        // in the order of the names shown, which do not hang on the hash
+        files.sort_by(|a, b| (a[0].as_str(), a[1].as_u64()).cmp(&(b[0].as_str(), b[1].as_u64())));
+        let got = places.local(&json!({"answers": answers, "progress": board.progress(channel), "events": host.events.into_inner().unwrap(),
+                                       "tables": tables, "files": files}));
+        for key in ["answers", "progress", "events", "files"] {
             assert_eq!(got[key], case[key], "{label:?}: {key}");
         }
         for (table, want) in case["tables"].as_object().unwrap() {
             assert_eq!(got["tables"][table], *want, "{label:?}: {table}");
         }
-        let calls = local(&json!(host.calls.into_inner().unwrap()), &folder_text, &outside_text, &base_text);
+        let calls = places.local(&json!(host.calls.into_inner().unwrap()));
         assert_eq!(timeouts_as_floats(&calls), timeouts_as_floats(&case["calls"]), "{label:?}: calls");
     }
 }

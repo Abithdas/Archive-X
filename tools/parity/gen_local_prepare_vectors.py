@@ -35,6 +35,7 @@ OUT = ROOT / "crates" / "ax-telegram" / "tests" / "local_prepare_cases.json"
 from gen_send_caption_vectors import template  # noqa: E402
 
 from telegram_archive import config  # noqa: E402
+from telegram_archive.engines import local_upload_bridge as lub  # noqa: E402
 from telegram_archive.engines import local_videos as lv  # noqa: E402
 from telegram_archive.engines import preview_prefetch as pp  # noqa: E402
 from telegram_archive.engines import thumbnail_cache  # noqa: E402
@@ -46,7 +47,7 @@ LOCAL = "-9000000000001"
 TABLES = ["media", "local_video_files", "local_sources", "resource_state", "resource_events", "telegram_document_registry",
           "telegram_document_locations", "asset_registry", "thumbnail_cache", "timeline_preview_cache"]
 KEPT = {
-    "media": "id,source_channel,source_message_id,duration,width,height,fps,bitrate,codec,audio_codec,orientation,resolution_category,updated_at",
+    "media": "id,source_channel,source_message_id,oshash,duration,width,height,fps,bitrate,codec,audio_codec,orientation,resolution_category,updated_at",
     "local_video_files": "channel_id,message_id,path,probed,snapshots",
     "resource_state": "media_id,catalogue_state,snapshot_state,last_reason,updated_at",
     "resource_events": "media_id,event_type,reason,created_at",
@@ -89,6 +90,8 @@ def rows_sql(folder: str, case: dict) -> list[str]:
     for n, (name, mid) in enumerate(FILES[: case.get("videos", 1)]):
         out.append("INSERT INTO media(id,source_channel,source_message_id,filename,title,status,duration,updated_at) VALUES"
                    f"({n + 1},'{LOCAL}',{mid},'{name}','{name}','SCANNED',{case.get('duration', 'NULL')},'2020-01-01')")
+        if "width" in case:
+            out.append(f"UPDATE media SET width={case['width']} WHERE id={n + 1}")
         path = case.get("paths", {}).get(name, f"{folder}/{name}")
         probed, snaps = case.get("flags", {}).get(name, (0, 0))
         out.append(f"INSERT INTO local_video_files(channel_id,message_id,path,size,mtime,probed,snapshots) VALUES('{LOCAL}',{mid},'{path}',5,'',{probed},{snaps})")
@@ -135,6 +138,27 @@ CASES = [
     {"label": "stale frames made again", "stale": True},
     {"label": "stale frames, a frame that writes nothing", "stale": True, "ffmpeg": {"frame_03.jpg": ["nofile"] * 6}},
     {"label": "stale frames, probed and prepared before", "stale": True, "flags": {"a.mp4": (1, 0)}, "duration": 30},
+    # local_upload_bridge.seed, after the folder's own preparation or without it
+    {"label": "seeded from wide frames", "ops": [["process"], ["seed", 101]]},
+    {"label": "seeded twice", "ops": [["process"], ["seed", 101], ["seed", 101]]},
+    {"label": "frames too narrow, rebuilt", "ops": [["process"], ["seed", 101]], "wide": False},
+    {"label": "no frames yet, rebuilt", "ops": [["seed", 101]], "duration": 40, "width": 1920},
+    {"label": "no frames, no duration", "ops": [["seed", 101]]},
+    {"label": "no frames, the frames fail", "ops": [["seed", 101]], "duration": 40, "ffmpeg": {"frame_02.jpg": ["fail"] * 6}},
+    {"label": "seeded, a narrow video", "ops": [["seed", 101]], "duration": 40, "width": 500},
+    {"label": "seeded, a video of no width", "ops": [["seed", 101]], "duration": 40, "width": 0},
+    {"label": "seeded, a video of a fractional width", "ops": [["seed", 101]], "duration": 40, "width": 700.7},
+    {"label": "seeded, a duration as text", "ops": [["seed", 101]], "duration": "'25.5'"},
+    {"label": "seeded, a codec and rate", "ops": [["process"], ["seed", 101]],
+     "sql": ["UPDATE media SET codec='hevc',fps=29.97,height=1080 WHERE id=1"]},
+    {"label": "seed of a video not in the library", "ops": [["seed", 999]]},
+    {"label": "seed of a file gone", "ops": [["seed", 101]], "remove": ["a.mp4"], "duration": 40},
+    {"label": "seed of a video without its file row", "ops": [["seed", 101]], "duration": 40, "sql": ["DELETE FROM local_video_files"]},
+    {"label": "seed of an empty file", "ops": [["seed", 101]], "duration": 40, "empty": ["a.mp4"]},
+    {"label": "stale frames, seeded as they are", "ops": [["seed", 101]], "stale": True},
+    {"label": "stale frames, too narrow", "ops": [["seed", 101]], "stale": True, "wide": False, "duration": 40},
+    {"label": "seeded over older assets", "ops": [["process"], ["seed", 101]], "old_assets": True},
+    {"label": "three seeded", "videos": 3, "workers": "1", "ops": [["process"], ["seed", 103], ["seed", 101], ["seed", 102]]},
     {"label": "a short video", "probe": {"raw": {"format": {"duration": "0.4"}, "streams": [VIDEO]}}},
 ]
 
@@ -185,6 +209,8 @@ def run_case(base: Path, tpl: Path, n: int, case: dict) -> dict:
     for name, _mid in FILES:
         (folder / name).write_bytes(b"v" * 5)
         (root / "outside" / name).write_bytes(b"v" * 5)
+    for name in case.get("empty", []):
+        (folder / name).write_bytes(b"")
     for name in case.get("remove", []):
         (folder / name).unlink()
     if case.get("stale"):
@@ -193,6 +219,11 @@ def run_case(base: Path, tpl: Path, n: int, case: dict) -> dict:
         stale.mkdir(parents=True)
         for i in range(1, 37):
             (stale / f"frame_{i:02}.jpg").write_bytes(b"s" * 400)
+    if case.get("old_assets"):
+        # what an earlier seed of the file left, and a frame it no longer has
+        old = thumbnail_cache.local_playback_snapshot_frames_path(Path(real) / "a.mp4")
+        old.mkdir(parents=True)
+        (old / "frame_37.jpg").write_bytes(b"o" * 50)
     db_path = root / "case.db"
     shutil.copy(tpl, db_path)
     conn = sqlite3.connect(db_path)
@@ -209,9 +240,10 @@ def run_case(base: Path, tpl: Path, n: int, case: dict) -> dict:
                  for t in START_ORDER for cur in [d.conn.execute(f"SELECT * FROM {t} ORDER BY rowid")]]
     calls: list = []
     events: list = []
-    config.PLAYER_CACHE_DIR = root / "cache"
+    config.PLAYER_CACHE_DIR, config.THUMBNAIL_DIR = root / "cache", root / "thumbs"
     keep = (lv.subprocess, media_tools.find_ffmpeg, media_tools.find_ffprobe, media_tools.time, pp.ensure_local_preview_assets_sync,
-            thumbnail_cache._store_thumb_sync, lv.time, config.now_iso)
+            thumbnail_cache._store_thumb_sync, lv.time, config.now_iso, thumbnail_cache._snapshot_frames_meet_min_width,
+            thumbnail_cache.record_local_playback_snapshot_sync)
     lv.subprocess = SimpleNamespace(run=fake_tools(case, calls, folder), DEVNULL=subprocess.DEVNULL, SubprocessError=subprocess.SubprocessError)
     media_tools.find_ffmpeg = lambda: None if case.get("no_ffmpeg") else "ffmpeg-bin"
     media_tools.find_ffprobe = lambda: None if case.get("no_ffprobe") else "ffprobe-bin"
@@ -226,24 +258,49 @@ def run_case(base: Path, tpl: Path, n: int, case: dict) -> dict:
     def thumb(_db, cid, mid, _x, mime, w, h, data, source):
         events.append(["thumb", cid, mid, mime, w, h, len(data), source])
 
+    def wide(frames, width):
+        events.append(["wide", str(frames), width])
+        return case.get("wide", True)
+
+    def record(_db, video, fingerprint, snapshot, metadata):
+        events.append(["record", str(video), fingerprint, str(snapshot), metadata])
+
     pp.ensure_local_preview_assets_sync, thumbnail_cache._store_thumb_sync = assets, thumb
+    thumbnail_cache._snapshot_frames_meet_min_width, thumbnail_cache.record_local_playback_snapshot_sync = wide, record
     d.setting = lambda key, default=None: case.get("workers") if key == "local_prepare_workers" else default
+    answers = []
+    lv._state.clear()   # each case starts with no folder's progress, as a fresh board does
     try:
-        answer = {"ok": lv.process(d, LOCAL)}
-    except Exception as exc:  # noqa: BLE001 - every failure is recorded
-        answer = {"error": type(exc).__name__, "text": str(exc)}
+        for op in case.get("ops", [["process"]]):
+            try:
+                answers.append({"ok": lv.process(d, LOCAL) if op[0] == "process" else lub.seed(d, LOCAL, op[1])})
+            except Exception as exc:  # noqa: BLE001 - every failure is recorded
+                answers.append({"error": type(exc).__name__, "text": str(exc)})
     finally:
         (lv.subprocess, media_tools.find_ffmpeg, media_tools.find_ffprobe, media_tools.time, pp.ensure_local_preview_assets_sync,
-         thumbnail_cache._store_thumb_sync, lv.time, config.now_iso) = keep
+         thumbnail_cache._store_thumb_sync, lv.time, config.now_iso, thumbnail_cache._snapshot_frames_meet_min_width,
+         thumbnail_cache.record_local_playback_snapshot_sync) = keep
     progress = lv.progress(LOCAL)
     with d.lock:
         tables = dump(d.conn)
-    frames = sorted(str(p.relative_to(root / "cache")) for p in (root / "cache").rglob("*") if p.is_file()) if (root / "cache").exists() else []
+    # every file the runs left, with its size; a local file's asset folder (named by a hash of its path) by the file's name
+    assets = {str(thumbnail_cache._local_playback_asset_dir(Path(real) / name)): f"<assets:{name}>" for name, _mid in FILES}
+    files = []
+    for top in ("cache", "thumbs"):
+        for p in sorted((root / top).rglob("*")) if (root / top).exists() else []:
+            if p.is_file():
+                shown = str(p)
+                for k, v in assets.items():
+                    shown = shown.replace(k, v)
+                files.append([shown.replace(str(root), "<base>"), p.stat().st_size])
+    files.sort()   # in the order of the names shown, which do not hang on the hash
     d._close_read_connections()
     d.conn.close()
 
     def local(v):
         if isinstance(v, str):
+            for k, a in assets.items():
+                v = v.replace(k, a)
             return v.replace(real, "<folder>").replace(os.path.realpath(root / "outside"), "<outside>").replace(str(root), "<base>")
         if isinstance(v, list):
             return [local(x) for x in v]
@@ -251,8 +308,8 @@ def run_case(base: Path, tpl: Path, n: int, case: dict) -> dict:
             return {k: local(x) for k, x in v.items()}
         return v
 
-    return local({**case, "start": start, "answer": answer, "progress": progress, "calls": calls, "events": events, "tables": tables,
-                  "frames": frames})
+    return local({**case, "start": start, "answers": answers, "progress": progress, "calls": calls, "events": events, "tables": tables,
+                  "files": files})
 
 
 def pure() -> dict:

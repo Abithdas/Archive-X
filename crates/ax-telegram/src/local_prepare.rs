@@ -1,6 +1,6 @@
 //! The preparation of a local folder's videos (`engines/local_videos.py`: `file_of`, `probe`, `_frame`, `build_snapshots`, `workers_for`,
 //! `_prepare_one`, `process`, `running_work`, `progress`): each video probed once, and its 36 playback snapshots made, so the Library can
-//! show it.
+//! show it. [`seed`] (`engines/local_upload_bridge.py`) then puts a prepared video's frames where the upload job looks for them.
 //!
 //! The programs (FFprobe, FFmpeg) and the parts of Phase 5 this needs (the sprite and saved preview result, `ensure_local_preview_assets_sync`;
 //! the card picture, `_store_thumb_sync`) are the [`PrepareHost`]'s. FFprobe's answer is read as `media_tools.summarize_probe` reads it.
@@ -483,4 +483,116 @@ impl PrepareBoard {
             None => Map::new(),
         }
     }
+}
+
+/// What seeding a folder video for the upload job asks of the app beside [`PrepareHost`] (Phase 5's snapshot store).
+pub trait SeedHost: PrepareHost {
+    /// `config.THUMBNAIL_DIR`, under which a local file's reusable frames are kept.
+    fn thumbnail_dir(&self) -> PathBuf;
+    /// `thumbnail_cache._snapshot_frames_meet_min_width(frames, width)`: all 36 frames there and at least that wide.
+    fn frames_meet_min_width(&self, frames: &Path, width: i64) -> bool;
+    /// `thumbnail_cache.record_local_playback_snapshot_sync(db, video, fingerprint, snapshot, metadata)`
+    fn record_snapshot(&self, video: &Path, fingerprint: &str, snapshot: &Path, metadata: &Value);
+}
+
+/// `local_upload_bridge.required_width(video_width)`: the least width the upload pipeline accepts for reusable frames: 960, or the
+/// video's own width when it is narrower (640 when it is not known).
+pub fn required_width(video_width: i64) -> i64 {
+    if video_width > 0 {
+        video_width.clamp(1, FRAME_WIDTH)
+    } else {
+        640
+    }
+}
+
+/// `fingerprint.oshash_file(path)`: the OpenSubtitles hash of a file.
+pub fn oshash_file(path: &Path) -> Result<String, PrepareError> {
+    use std::io::{Read, Seek, SeekFrom};
+    let os = |e: std::io::Error| PrepareError::new(crate::photo_upload::os_error_kind(&e), e.to_string());
+    let size = fs::metadata(path).map_err(os)?.len() as i64;
+    let want = size.clamp(0, 64 * 1024) as u64;
+    let mut f = fs::File::open(path).map_err(os)?;
+    let mut head = Vec::new();
+    f.by_ref().take(want).read_to_end(&mut head).map_err(os)?;
+    f.seek(SeekFrom::Start((size as u64).saturating_sub(want))).map_err(os)?;
+    let mut tail = Vec::new();
+    f.take(want).read_to_end(&mut tail).map_err(os)?;
+    ax_core::scene_parser::oshash_from_parts(size, &head, &tail).map_err(|e| PrepareError::new("ValueError", e))
+}
+
+/// `int(value or 0)` and `float(value or 0)` of a database cell.
+fn cell_int(v: &Value) -> Result<i64, PrepareError> {
+    match v {
+        Value::Number(n) if n.as_i64().is_none() => Ok(n.as_f64().unwrap_or(0.0).trunc() as i64),
+        other => int_or0(Some(other)),
+    }
+}
+
+fn cell_float(v: &Value) -> Result<f64, PrepareError> {
+    if !py_truthy(v) {
+        return Ok(0.0);
+    }
+    py_float(v).ok_or_else(|| PrepareError::new("ValueError", format!("could not convert string to float: {}", ax_config::pyfmt::py_repr_str(&shown(v)))))
+}
+
+/// `local_upload_bridge.seed(db, channel, message_id)`: make one folder video ready for the upload job, its 36 frames recorded where the
+/// job looks for them (and made again first when they are missing or too narrow), so it finds them ready and builds nothing. Answers
+/// `"seeded"`, `"rebuilt"` or `"skipped: why"`.
+pub fn seed<H: SeedHost>(conn: &Connection, host: &H, channel: &str, message_id: i64) -> Result<String, PrepareError> {
+    let row: Option<[Value; 6]> = conn
+        .query_row(
+            "SELECT m.id,m.duration,m.width,m.height,m.codec,m.fps FROM media m JOIN local_video_files l ON l.channel_id=m.source_channel AND l.message_id=m.source_message_id \
+             WHERE m.source_channel=? AND m.source_message_id=?",
+            params![channel, message_id],
+            |r| {
+                let c = |i: usize| -> ax_db::rusqlite::Result<Value> {
+                    use ax_db::rusqlite::types::ValueRef;
+                    Ok(match r.get_ref(i)? {
+                        ValueRef::Null => Value::Null,
+                        ValueRef::Integer(n) => json!(n),
+                        ValueRef::Real(f) => json!(f),
+                        ValueRef::Text(t) => json!(String::from_utf8_lossy(t)),
+                        ValueRef::Blob(b) => json!(String::from_utf8_lossy(b)),
+                    })
+                };
+                Ok([c(0)?, c(1)?, c(2)?, c(3)?, c(4)?, c(5)?])
+            },
+        )
+        .optional()?;
+    let Some([id, duration, width, height, codec, fps]) = row else { return Ok("skipped: not in the library".into()) };
+    let Some(path) = file_of(conn, channel, message_id)? else { return Ok("skipped: the file is not in its folder any more".into()) };
+    let cid =
+        py_int(&json!(channel)).ok_or_else(|| PrepareError::new("ValueError", format!("invalid literal for int() with base 10: {}", ax_config::pyfmt::py_repr_str(channel))))?;
+    let cid_text = cid.to_string();
+    let source = ax_db::upgrade::preview_frames_path(&host.player_cache(), &cid_text, message_id).expect("a whole number");
+    let mut verdict = "seeded";
+    let need = required_width(cell_int(&width)?);
+    if !(source.is_dir() && host.frames_meet_min_width(&source, need)) {
+        let d = cell_float(&duration)?;
+        if d <= 0.0 || !build_snapshots(conn, host, channel, message_id, &path, d, true)? {
+            return Ok("skipped: snapshots could not be made".into());
+        }
+        verdict = "rebuilt";
+    }
+    let os = |e: std::io::Error| PrepareError::new(crate::photo_upload::os_error_kind(&e), e.to_string());
+    let thumbs = host.thumbnail_dir();
+    let frames = ax_db::upgrade::delivery::local_frames_path(&thumbs, &path);
+    let assets = frames.parent().expect("under the thumbnail folder").to_path_buf();
+    let _ = fs::remove_dir_all(&frames);
+    fs::create_dir_all(&frames).map_err(os)?;
+    for i in 1..=FRAME_COUNT {
+        let name = format!("frame_{i:02}.jpg");
+        fs::copy(source.join(&name), frames.join(&name)).map_err(os)?;
+    }
+    // the representative of a local file is its middle frame
+    let middle = fs::read(frames.join("frame_19.jpg")).map_err(os)?;
+    fs::write(assets.join("representative.jpg"), &middle).map_err(os)?;
+    let snapshot = assets.join("snapshot.jpg");
+    fs::write(&snapshot, &middle).map_err(os)?;
+    let fingerprint = oshash_file(&path)?;
+    conn.execute("UPDATE media SET oshash=? WHERE id=?", params![fingerprint, cell_int(&id)?])?;
+    let codec = if py_truthy(&codec) { codec } else { json!("") };
+    let metadata = json!({"duration": cell_float(&duration)?, "width": cell_int(&width)?, "height": cell_int(&height)?, "video_codec": codec, "fps": cell_float(&fps)?});
+    host.record_snapshot(&path, &fingerprint, &snapshot, &metadata);
+    Ok(verdict.into())
 }
