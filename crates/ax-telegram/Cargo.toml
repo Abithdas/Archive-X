@@ -22,6 +22,9 @@ image = { version = "0.25", default-features = false, features = ["jpeg", "png",
 web_atoms = "0.2"
 # the FloodWait and missing-part texts of an error (send_retry)
 regex = "1"
+# the parallel upload's workers, side by side in one task, and a small file's checksum (part_upload)
+futures-util = { version = "0.3", default-features = false, features = ["alloc"] }
+md5 = "0.7"
 # NFC and NFKC of a photo's file name (photo_upload)
 unicode-normalization = "0.1"
 # a photo's fingerprint (photo_upload)

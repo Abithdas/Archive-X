@@ -7,7 +7,9 @@
 //! - `get_file` takes precise ranges only ([`check_precise`]) and checks the access hash and the current file reference;
 //! - a file reference expires after `reference_lifetime` reads (0: never), or by a fault; reading the message again gives the new one;
 //! - history comes newest first, older than `offset_id`, at most 100 a page;
-//! - a fault is raised on the `call`-th call of its method, counting from 1 and counting failed calls too. It is never retried here.
+//! - a fault is raised on the `call`-th call of its method, counting from 1 and counting failed calls too, or with `part`, on the
+//!   `call`-th call for that part of an upload. It is never retried here;
+//! - an upload's parts are kept by file id ([`FakeTelegram::uploaded`]).
 
 use std::collections::{BTreeMap, HashMap};
 use std::sync::{Mutex, MutexGuard};
@@ -68,6 +70,15 @@ struct Fault {
     error: String,
     seconds: u32,
     document: i64,
+    part: Option<i64>,
+}
+
+/// A file being uploaded: whether it goes as a big file, the total its parts gave (big files only), and each part's bytes.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Uploaded {
+    pub big: bool,
+    pub total_parts: Option<i64>,
+    pub parts: BTreeMap<i64, Vec<u8>>,
 }
 
 #[derive(Debug)]
@@ -79,8 +90,10 @@ struct World {
     documents: HashMap<i64, StoredDocument>,
     next_document: i64,
     calls: BTreeMap<String, u64>,
+    part_calls: BTreeMap<(String, i64), u64>,
     log: Vec<(String, Option<i64>)>,
     reads: Vec<(i64, i64, i64)>,
+    uploads: BTreeMap<i64, Uploaded>,
 }
 
 /// The fake Telegram. Every call is counted ([`FakeTelegram::calls`]) and logged with its channel ([`FakeTelegram::log`]).
@@ -127,15 +140,30 @@ impl World {
     }
 
     fn enter(&mut self, method: &str, peer: Option<i64>) -> Result<()> {
+        self.enter_part(method, peer, None).map(|_| ())
+    }
+
+    /// [`World::enter`] for a call about one part of an upload: a fault with `part` counts that part's calls. `Ok(false)` when the
+    /// scripted answer is a refusal (`"refused"`).
+    fn enter_part(&mut self, method: &str, peer: Option<i64>, part: Option<i64>) -> Result<bool> {
         let n = {
             let count = self.calls.entry(method.to_string()).or_insert(0);
             *count += 1;
             *count
         };
+        let n_part = part.map(|p| {
+            let count = self.part_calls.entry((method.to_string(), p)).or_insert(0);
+            *count += 1;
+            *count
+        });
         self.log.push((method.to_string(), peer));
-        let Some(fault) = self.faults.iter().find(|f| f.method == method && f.call == n).cloned() else {
-            return Ok(());
+        let hit = |f: &&Fault| f.method == method && if f.part.is_some() { f.part == part && Some(f.call) == n_part } else { f.call == n };
+        let Some(fault) = self.faults.iter().find(hit).cloned() else {
+            return Ok(true);
         };
+        if fault.error == "refused" {
+            return Ok(false);
+        }
         Err(match fault.error.as_str() {
             "flood_wait" => TelegramError::FloodWait { seconds: fault.seconds },
             "file_reference_expired" => {
@@ -147,6 +175,7 @@ impl World {
             }
             "channel_private" => TelegramError::ChannelPrivate,
             "connection" => TelegramError::Connection("Connection to Telegram failed".into()),
+            "timeout" => TelegramError::Timeout,
             other => panic!("unknown fault {other:?}"),
         })
     }
@@ -245,6 +274,7 @@ impl FakeTelegram {
                 error: text(f, "error"),
                 seconds: int(f, "seconds").max(0) as u32,
                 document: int(f, "document"),
+                part: f["part"].as_i64(),
             })
             .collect();
         let top = documents.keys().max().copied().unwrap_or(FIRST_DOCUMENT_ID - 1);
@@ -256,8 +286,10 @@ impl FakeTelegram {
             documents,
             next_document: (top + 1).max(FIRST_DOCUMENT_ID),
             calls: BTreeMap::new(),
+            part_calls: BTreeMap::new(),
             log: Vec::new(),
             reads: Vec::new(),
+            uploads: BTreeMap::new(),
         };
         Self { world: Mutex::new(world) }
     }
@@ -286,6 +318,21 @@ impl FakeTelegram {
     pub fn held(&self, peer: i64) -> Vec<(i64, Option<i64>, Option<i64>)> {
         let w = self.world();
         w.channels.get(&peer).map(|ch| ch.messages.values().map(|m| (m.id, m.document, m.forwarded_from)).collect()).unwrap_or_default()
+    }
+
+    /// The parts uploaded under `file_id` so far.
+    pub fn uploaded(&self, file_id: i64) -> Option<Uploaded> {
+        self.world().uploads.get(&file_id).cloned()
+    }
+
+    /// How many times each part of an upload was sent, by method and part.
+    pub fn part_calls(&self) -> BTreeMap<(String, i64), u64> {
+        self.world().part_calls.clone()
+    }
+
+    /// The file ids of every upload, in order.
+    pub fn uploads(&self) -> Vec<i64> {
+        self.world().uploads.keys().copied().collect()
     }
 
     /// The file reference a document has now.
@@ -375,6 +422,28 @@ impl TelegramApi for FakeTelegram {
         let peer = w.channel("delete_messages", peer)?;
         let messages = &mut w.channels.get_mut(&peer).expect("looked up").messages;
         Ok(ids.iter().filter(|id| messages.remove(id).is_some()).count())
+    }
+
+    async fn save_file_part(&self, file_id: i64, part: i64, bytes: &[u8]) -> Result<bool> {
+        let mut w = self.world();
+        if !w.enter_part("save_file_part", None, Some(part))? {
+            return Ok(false);
+        }
+        let up = w.uploads.entry(file_id).or_default();
+        up.parts.insert(part, bytes.to_vec());
+        Ok(true)
+    }
+
+    async fn save_big_file_part(&self, file_id: i64, part: i64, total_parts: i64, bytes: &[u8]) -> Result<bool> {
+        let mut w = self.world();
+        if !w.enter_part("save_big_file_part", None, Some(part))? {
+            return Ok(false);
+        }
+        let up = w.uploads.entry(file_id).or_default();
+        up.big = true;
+        up.total_parts = Some(total_parts);
+        up.parts.insert(part, bytes.to_vec());
+        Ok(true)
     }
 
     async fn get_file(&self, location: &FileLocation, offset: i64, limit: i64) -> Result<Vec<u8>> {

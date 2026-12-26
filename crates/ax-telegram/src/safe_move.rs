@@ -67,6 +67,7 @@ pub fn telegram_class(e: &TelegramError) -> &'static str {
         TelegramError::AuthKeyUnregistered => "AuthKeyUnregisteredError",
         TelegramError::MediaEmpty => "MediaEmptyError",
         TelegramError::Connection(_) => "ConnectionError",
+        TelegramError::Timeout => "TimeoutError",
         TelegramError::NotFound(_) => "ValueError",
     }
 }

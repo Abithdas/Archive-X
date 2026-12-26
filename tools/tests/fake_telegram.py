@@ -26,8 +26,10 @@ What it models, as Telegram does:
   boundary (else `OFFSET_INVALID` / `LIMIT_INVALID`), the access hash and the current file reference checked;
 * a file reference expires after `reference_lifetime` reads, or by a fault; reading the message again gives the new one;
 * history newest first, `offset_id` exclusive, at most 100 a page;
-* a fault is raised on the `call`-th call of its method (counted from 1, failing calls included: a call to an unknown channel counts), and
-  never retried here: a FloodWait reaches the caller, who decides.
+* a fault is raised on the `call`-th call of its method (counted from 1, failing calls included: a call to an unknown channel counts), or
+  with `part`, on the `call`-th call for that part of an upload, and never retried here: a FloodWait reaches the caller, who decides;
+  `"refused"` makes the call answer False, `"timeout"` raises `TimeoutError`;
+* `upload.saveFilePart` and `upload.saveBigFilePart` keep an upload's parts by file id (`uploads`).
 """
 from __future__ import annotations
 
@@ -94,6 +96,8 @@ class FakeTelegram:
         top = max(self.documents, default=FIRST_DOCUMENT_ID - 1)
         self._document_ids = itertools.count(max(top + 1, FIRST_DOCUMENT_ID))
         self.calls: dict[str, int] = {}
+        self.part_calls: dict[tuple[str, int], int] = {}
+        self.uploads: dict[int, dict] = {}   # file id -> {"big", "total_parts", "parts": {part: bytes}}
         self.log: list[tuple] = []
         self.reads: list[tuple[int, int, int]] = []   # every upload.getFile as (document id, offset, limit), refused ones included
         self.connected = False
@@ -125,13 +129,26 @@ class FakeTelegram:
             raise errors.ChannelInvalidError(request=None)
         return ch
 
-    def _enter(self, method: str, peer: int | None = None) -> None:
-        """Count the call, log it, and raise the fault scripted for it."""
+    def _enter(self, method: str, peer: int | None = None, part: int | None = None) -> bool:
+        """Count the call, log it, and raise the fault scripted for it. A fault with `part` counts that part's calls. False when the
+        scripted answer is a refusal."""
         n = self.calls[method] = self.calls.get(method, 0) + 1
+        n_part = None
+        if part is not None:
+            n_part = self.part_calls[(method, part)] = self.part_calls.get((method, part), 0) + 1
         self.log.append((method, peer))
         for fault in self.faults:
-            if fault.get("method") == method and int(fault.get("call") or 0) == n:
+            if fault.get("method") != method:
+                continue
+            if fault.get("part") is not None:
+                hit = int(fault["part"]) == part and int(fault.get("call") or 0) == n_part
+            else:
+                hit = int(fault.get("call") or 0) == n
+            if hit:
+                if fault.get("error") == "refused":
+                    return False
                 raise self._error(fault)
+        return True
 
     def _error(self, fault: dict) -> Exception:
         kind = fault.get("error")
@@ -147,6 +164,8 @@ class FakeTelegram:
             return errors.ChannelPrivateError(request=None)
         if kind == "connection":
             return ConnectionError("Connection to Telegram failed")
+        if kind == "timeout":
+            return TimeoutError()
         raise ValueError(f"unknown fault {kind!r}")
 
     def reference(self, document_id: int) -> bytes:
@@ -291,7 +310,22 @@ class FakeTelegram:
     async def __call__(self, request, *_args, **_kwargs):
         if isinstance(request, functions.upload.GetFileRequest):
             return SimpleNamespace(bytes=self.get_file(request.location, int(request.offset), int(request.limit)))
+        if isinstance(request, functions.upload.SaveFilePartRequest):
+            return self.save_part(int(request.file_id), int(request.file_part), None, bytes(request.bytes))
+        if isinstance(request, functions.upload.SaveBigFilePartRequest):
+            return self.save_part(int(request.file_id), int(request.file_part), int(request.file_total_parts), bytes(request.bytes))
         raise NotImplementedError(f"the fake Telegram does not answer {type(request).__name__}")
+
+    def save_part(self, file_id: int, part: int, total_parts: int | None, data: bytes) -> bool:
+        """`upload.saveFilePart` (`total_parts` None) or `upload.saveBigFilePart`: keep the part under its file id."""
+        method = "save_file_part" if total_parts is None else "save_big_file_part"
+        if not self._enter(method, part=part):
+            return False
+        up = self.uploads.setdefault(file_id, {"big": False, "total_parts": None, "parts": {}})
+        if total_parts is not None:
+            up["big"], up["total_parts"] = True, total_parts
+        up["parts"][part] = data
+        return True
 
     def get_file(self, location, offset: int, limit: int) -> bytes:
         """`upload.getFile` with `precise=True` on a document's location."""

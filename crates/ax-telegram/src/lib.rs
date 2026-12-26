@@ -19,6 +19,7 @@ pub mod media_names;
 pub mod media_range;
 pub mod move_cleanup;
 pub mod optimize;
+pub mod part_upload;
 pub mod photo_upload;
 pub mod range;
 pub mod range_cache;
@@ -165,6 +166,8 @@ pub enum TelegramError {
     MediaEmpty,
     /// The connection failed; what failed is in the text.
     Connection(String),
+    /// No answer came in time (Python's `TimeoutError`).
+    Timeout,
     /// No such channel or user is known to this account.
     NotFound(String),
 }
@@ -184,6 +187,7 @@ impl TelegramError {
             Self::AuthKeyUnregistered => "auth_key_unregistered",
             Self::MediaEmpty => "media_empty",
             Self::Connection(_) => "connection",
+            Self::Timeout => "timeout",
             Self::NotFound(_) => "not_found",
         }
     }
@@ -195,6 +199,7 @@ impl fmt::Display for TelegramError {
             Self::FloodWait { seconds } => write!(f, "Telegram asked to wait {seconds} s (FLOOD_WAIT)"),
             Self::Connection(what) => write!(f, "Connection to Telegram failed: {what}"),
             Self::NotFound(what) => write!(f, "Not found on Telegram: {what}"),
+            Self::Timeout => write!(f, "Telegram did not answer in time"),
             other => write!(f, "Telegram refused the request ({})", other.kind().to_uppercase()),
         }
     }
@@ -235,6 +240,19 @@ pub trait TelegramApi: Send + Sync {
     /// A precise byte range of a document (`upload.getFile` with `precise=True`; see [`check_precise`]). Past the end of the file the
     /// answer is shorter, or empty.
     fn get_file(&self, location: &FileLocation, offset: i64, limit: i64) -> impl Future<Output = Result<Vec<u8>>> + Send;
+
+    /// One part of a file of up to 10 MiB being uploaded (`upload.saveFilePart`); `true` when Telegram took it. A client that does not
+    /// upload need not answer it.
+    fn save_file_part(&self, file_id: i64, part: i64, bytes: &[u8]) -> impl Future<Output = Result<bool>> + Send {
+        let _ = (file_id, part, bytes);
+        std::future::ready(Err(TelegramError::NotFound("upload.saveFilePart".into())))
+    }
+
+    /// One part of a larger file (`upload.saveBigFilePart`), which also says how many parts the file has.
+    fn save_big_file_part(&self, file_id: i64, part: i64, total_parts: i64, bytes: &[u8]) -> impl Future<Output = Result<bool>> + Send {
+        let _ = (file_id, part, total_parts, bytes);
+        std::future::ready(Err(TelegramError::NotFound("upload.saveBigFilePart".into())))
+    }
 }
 
 #[cfg(test)]

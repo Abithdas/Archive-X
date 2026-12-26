@@ -1,0 +1,1649 @@
+{
+ "cases": [
+  {
+   "faults": [],
+   "files": {
+    "a.mp4": 1048876
+   },
+   "label": "three small parts",
+   "uploads": [
+    {
+     "calls": {
+      "save_file_part": {
+       "0": 1,
+       "1": 1,
+       "2": 1
+      }
+     },
+     "file": "a.mp4",
+     "held": {
+      "big": false,
+      "parts": {
+       "0": "bc6f1e9c203238f1df2331b518da5d1dc3abed61bfe8f7a38946ca8c5d4d312c",
+       "1": "bc6f1e9c203238f1df2331b518da5d1dc3abed61bfe8f7a38946ca8c5d4d312c",
+       "2": "73196201cf633588eb272912ca5f2d764d0ee36c4cad8beea98cd77bd8222319"
+      },
+      "total_parts": null
+     },
+     "kept": 0,
+     "now": 10.0,
+     "progress": {
+      "last": [
+       1048876,
+       1048876
+      ],
+      "reports": 4,
+      "sequence": null
+     },
+     "result": {
+      "ok": {
+       "id": 11,
+       "md5": "e6b763c26d393972f1c29264e2afb132",
+       "name": "a.mp4",
+       "parts": 3
+      }
+     },
+     "sleeps": [],
+     "statuses": []
+    }
+   ]
+  },
+  {
+   "faults": [],
+   "files": {
+    "one.jpg": 524288
+   },
+   "label": "exactly one part",
+   "uploads": [
+    {
+     "calls": {
+      "save_file_part": {
+       "0": 1
+      }
+     },
+     "file": "one.jpg",
+     "held": {
+      "big": false,
+      "parts": {
+       "0": "b9c805ae96eb8a9059db65e929e78c2144d938309861bea296e1918fda1a12f2"
+      },
+      "total_parts": null
+     },
+     "kept": 0,
+     "name": "cover.jpg",
+     "now": 10.0,
+     "progress": {
+      "last": [
+       524288,
+       524288
+      ],
+      "reports": 2,
+      "sequence": [
+       [
+        524288,
+        524288
+       ],
+       [
+        524288,
+        524288
+       ]
+      ]
+     },
+     "result": {
+      "ok": {
+       "id": 11,
+       "md5": "7ccca3f185fed25064af1ac118e7c0c7",
+       "name": "cover.jpg",
+       "parts": 1
+      }
+     },
+     "sleeps": [],
+     "statuses": []
+    }
+   ]
+  },
+  {
+   "faults": [],
+   "files": {
+    "b.bin": 1
+   },
+   "label": "one byte",
+   "uploads": [
+    {
+     "calls": {
+      "save_file_part": {
+       "0": 1
+      }
+     },
+     "file": "b.bin",
+     "held": {
+      "big": false,
+      "parts": {
+       "0": "4fb733bedb74fec8d65bedf056b935189a289e928b3302bec38a281814de523a"
+      },
+      "total_parts": null
+     },
+     "kept": 0,
+     "now": 10.0,
+     "progress": {
+      "last": [
+       1,
+       1
+      ],
+      "reports": 2,
+      "sequence": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     },
+     "result": {
+      "ok": {
+       "id": 11,
+       "md5": "52b016db15c28529a2aa2f191c364dfa",
+       "name": "b.bin",
+       "parts": 1
+      }
+     },
+     "sleeps": [],
+     "statuses": []
+    }
+   ]
+  },
+  {
+   "faults": [],
+   "files": {
+    "s.mp4": 10485760
+   },
+   "label": "the largest small file",
+   "uploads": [
+    {
+     "calls": {
+      "save_file_part": {
+       "0": 1,
+       "1": 1,
+       "10": 1,
+       "11": 1,
+       "12": 1,
+       "13": 1,
+       "14": 1,
+       "15": 1,
+       "16": 1,
+       "17": 1,
+       "18": 1,
+       "19": 1,
+       "2": 1,
+       "3": 1,
+       "4": 1,
+       "5": 1,
+       "6": 1,
+       "7": 1,
+       "8": 1,
+       "9": 1
+      }
+     },
+     "file": "s.mp4",
+     "held": {
+      "big": false,
+      "parts": {
+       "0": "9787b74717ad4effaac9d9b378b348df989b12d46f8ff25d7082be4ab702f92f",
+       "1": "9787b74717ad4effaac9d9b378b348df989b12d46f8ff25d7082be4ab702f92f",
+       "10": "9787b74717ad4effaac9d9b378b348df989b12d46f8ff25d7082be4ab702f92f",
+       "11": "9787b74717ad4effaac9d9b378b348df989b12d46f8ff25d7082be4ab702f92f",
+       "12": "9787b74717ad4effaac9d9b378b348df989b12d46f8ff25d7082be4ab702f92f",
+       "13": "9787b74717ad4effaac9d9b378b348df989b12d46f8ff25d7082be4ab702f92f",
+       "14": "9787b74717ad4effaac9d9b378b348df989b12d46f8ff25d7082be4ab702f92f",
+       "15": "9787b74717ad4effaac9d9b378b348df989b12d46f8ff25d7082be4ab702f92f",
+       "16": "9787b74717ad4effaac9d9b378b348df989b12d46f8ff25d7082be4ab702f92f",
+       "17": "9787b74717ad4effaac9d9b378b348df989b12d46f8ff25d7082be4ab702f92f",
+       "18": "9787b74717ad4effaac9d9b378b348df989b12d46f8ff25d7082be4ab702f92f",
+       "19": "9787b74717ad4effaac9d9b378b348df989b12d46f8ff25d7082be4ab702f92f",
+       "2": "9787b74717ad4effaac9d9b378b348df989b12d46f8ff25d7082be4ab702f92f",
+       "3": "9787b74717ad4effaac9d9b378b348df989b12d46f8ff25d7082be4ab702f92f",
+       "4": "9787b74717ad4effaac9d9b378b348df989b12d46f8ff25d7082be4ab702f92f",
+       "5": "9787b74717ad4effaac9d9b378b348df989b12d46f8ff25d7082be4ab702f92f",
+       "6": "9787b74717ad4effaac9d9b378b348df989b12d46f8ff25d7082be4ab702f92f",
+       "7": "9787b74717ad4effaac9d9b378b348df989b12d46f8ff25d7082be4ab702f92f",
+       "8": "9787b74717ad4effaac9d9b378b348df989b12d46f8ff25d7082be4ab702f92f",
+       "9": "9787b74717ad4effaac9d9b378b348df989b12d46f8ff25d7082be4ab702f92f"
+      },
+      "total_parts": null
+     },
+     "kept": 0,
+     "now": 10.0,
+     "progress": {
+      "last": [
+       10485760,
+       10485760
+      ],
+      "reports": 21,
+      "sequence": null
+     },
+     "result": {
+      "ok": {
+       "id": 11,
+       "md5": "3826d08955b10fd8176b088f349e1a8d",
+       "name": "s.mp4",
+       "parts": 20
+      }
+     },
+     "sleeps": [],
+     "statuses": []
+    }
+   ]
+  },
+  {
+   "faults": [],
+   "files": {
+    "big.mkv": 10485761
+   },
+   "label": "a big file",
+   "uploads": [
+    {
+     "calls": {
+      "save_big_file_part": {
+       "0": 1,
+       "1": 1,
+       "10": 1,
+       "11": 1,
+       "12": 1,
+       "13": 1,
+       "14": 1,
+       "15": 1,
+       "16": 1,
+       "17": 1,
+       "18": 1,
+       "19": 1,
+       "2": 1,
+       "20": 1,
+       "3": 1,
+       "4": 1,
+       "5": 1,
+       "6": 1,
+       "7": 1,
+       "8": 1,
+       "9": 1
+      }
+     },
+     "file": "big.mkv",
+     "held": {
+      "big": true,
+      "parts": {
+       "0": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "1": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "10": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "11": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "12": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "13": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "14": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "15": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "16": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "17": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "18": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "19": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "2": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "20": "19753a9b7681b36104c1f79dfc8a6a1eccc088b8c7d2903a446d81694d2fb3a9",
+       "3": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "4": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "5": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "6": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "7": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "8": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "9": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9"
+      },
+      "total_parts": 21
+     },
+     "kept": 0,
+     "now": 10.0,
+     "progress": {
+      "last": [
+       10485761,
+       10485761
+      ],
+      "reports": 22,
+      "sequence": null
+     },
+     "result": {
+      "ok": {
+       "id": 11,
+       "md5": null,
+       "name": "big.mkv",
+       "parts": 21
+      }
+     },
+     "sleeps": [],
+     "statuses": []
+    }
+   ]
+  },
+  {
+   "faults": [
+    {
+     "call": 1,
+     "error": "flood_wait",
+     "method": "save_file_part",
+     "part": 1,
+     "seconds": 30
+    }
+   ],
+   "files": {
+    "a.mp4": 1572864
+   },
+   "label": "a FloodWait on one part",
+   "uploads": [
+    {
+     "calls": {
+      "save_file_part": {
+       "0": 1,
+       "1": 2,
+       "2": 1
+      }
+     },
+     "file": "a.mp4",
+     "held": {
+      "big": false,
+      "parts": {
+       "0": "bc6f1e9c203238f1df2331b518da5d1dc3abed61bfe8f7a38946ca8c5d4d312c",
+       "1": "bc6f1e9c203238f1df2331b518da5d1dc3abed61bfe8f7a38946ca8c5d4d312c",
+       "2": "bc6f1e9c203238f1df2331b518da5d1dc3abed61bfe8f7a38946ca8c5d4d312c"
+      },
+      "total_parts": null
+     },
+     "kept": 0,
+     "now": 10.0,
+     "progress": {
+      "last": [
+       1572864,
+       1572864
+      ],
+      "reports": 4,
+      "sequence": null
+     },
+     "result": {
+      "ok": {
+       "id": 11,
+       "md5": "5b47e70f77e764fc0c69ee26d1c8b33b",
+       "name": "a.mp4",
+       "parts": 3
+      }
+     },
+     "sleeps": [
+      30.0
+     ],
+     "statuses": [
+      [
+       "Telegram asked to slow down — resuming in 30s",
+       30
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "faults": [
+    {
+     "call": 1,
+     "error": "flood_wait",
+     "method": "save_big_file_part",
+     "part": 20,
+     "seconds": 4
+    },
+    {
+     "call": 2,
+     "error": "flood_wait",
+     "method": "save_big_file_part",
+     "part": 20,
+     "seconds": 4
+    }
+   ],
+   "files": {
+    "big.mkv": 10485765
+   },
+   "label": "a big file's FloodWait",
+   "uploads": [
+    {
+     "calls": {
+      "save_big_file_part": {
+       "0": 1,
+       "1": 1,
+       "10": 1,
+       "11": 1,
+       "12": 1,
+       "13": 1,
+       "14": 1,
+       "15": 1,
+       "16": 1,
+       "17": 1,
+       "18": 1,
+       "19": 1,
+       "2": 1,
+       "20": 3,
+       "3": 1,
+       "4": 1,
+       "5": 1,
+       "6": 1,
+       "7": 1,
+       "8": 1,
+       "9": 1
+      }
+     },
+     "file": "big.mkv",
+     "held": {
+      "big": true,
+      "parts": {
+       "0": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "1": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "10": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "11": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "12": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "13": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "14": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "15": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "16": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "17": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "18": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "19": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "2": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "20": "afdd828459adde84f87818d3d0ef164c5ec8d5e6d417447554bf4f8a5174907a",
+       "3": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "4": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "5": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "6": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "7": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "8": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9",
+       "9": "e8732542b7d2cf3da699f6b4129b17bf2eb42b3a08955085932c005447dd2bf9"
+      },
+      "total_parts": 21
+     },
+     "kept": 0,
+     "now": 10.0,
+     "progress": {
+      "last": [
+       10485765,
+       10485765
+      ],
+      "reports": 22,
+      "sequence": null
+     },
+     "result": {
+      "ok": {
+       "id": 11,
+       "md5": null,
+       "name": "big.mkv",
+       "parts": 21
+      }
+     },
+     "sleeps": [
+      4.0,
+      4.0
+     ],
+     "statuses": [
+      [
+       "Telegram asked to slow down — resuming in 4s",
+       4
+      ],
+      [
+       "Telegram asked to slow down — resuming in 4s",
+       4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "faults": [
+    {
+     "call": 1,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 0
+    },
+    {
+     "call": 2,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 0
+    },
+    {
+     "call": 3,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 0
+    },
+    {
+     "call": 4,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 0
+    },
+    {
+     "call": 5,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 0
+    },
+    {
+     "call": 6,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 0
+    },
+    {
+     "call": 7,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 0
+    }
+   ],
+   "files": {
+    "a.mp4": 1000
+   },
+   "label": "connection faults back off",
+   "uploads": [
+    {
+     "calls": {
+      "save_file_part": {
+       "0": 8
+      }
+     },
+     "file": "a.mp4",
+     "held": {
+      "big": false,
+      "parts": {
+       "0": "2a26c46c0e575f3dcc6cb241ef29b47cd47aa1f5b699711df0a5bc54896a9f2a"
+      },
+      "total_parts": null
+     },
+     "kept": 0,
+     "now": 10.0,
+     "progress": {
+      "last": [
+       1000,
+       1000
+      ],
+      "reports": 2,
+      "sequence": null
+     },
+     "result": {
+      "ok": {
+       "id": 11,
+       "md5": "d2ce042f7729adf557109b0e8adfcfeb",
+       "name": "a.mp4",
+       "parts": 1
+      }
+     },
+     "sleeps": [
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      8.0,
+      8.0
+     ],
+     "statuses": []
+    }
+   ]
+  },
+  {
+   "faults": [
+    {
+     "call": 1,
+     "error": "timeout",
+     "method": "save_file_part",
+     "part": 1
+    }
+   ],
+   "files": {
+    "a.mp4": 524289
+   },
+   "label": "a stalled part",
+   "uploads": [
+    {
+     "calls": {
+      "save_file_part": {
+       "0": 1,
+       "1": 2
+      }
+     },
+     "file": "a.mp4",
+     "held": {
+      "big": false,
+      "parts": {
+       "0": "bc6f1e9c203238f1df2331b518da5d1dc3abed61bfe8f7a38946ca8c5d4d312c",
+       "1": "c19a797fa1fd590cd2e5b42d1cf5f246e29b91684e2f87404b81dc345c7a56a0"
+      },
+      "total_parts": null
+     },
+     "kept": 0,
+     "now": 10.0,
+     "progress": {
+      "last": [
+       524289,
+       524289
+      ],
+      "reports": 3,
+      "sequence": null
+     },
+     "result": {
+      "ok": {
+       "id": 11,
+       "md5": "a49b904211412d58dd9dcba539666588",
+       "name": "a.mp4",
+       "parts": 2
+      }
+     },
+     "sleeps": [
+      0.5
+     ],
+     "statuses": [
+      [
+       "Upload stalled at part 2/2; retrying that part",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "faults": [
+    {
+     "call": 1,
+     "error": "refused",
+     "method": "save_file_part",
+     "part": 0
+    },
+    {
+     "call": 2,
+     "error": "refused",
+     "method": "save_file_part",
+     "part": 0
+    }
+   ],
+   "files": {
+    "a.mp4": 524289
+   },
+   "label": "a refused part",
+   "uploads": [
+    {
+     "calls": {
+      "save_file_part": {
+       "0": 3,
+       "1": 1
+      }
+     },
+     "file": "a.mp4",
+     "held": {
+      "big": false,
+      "parts": {
+       "0": "bc6f1e9c203238f1df2331b518da5d1dc3abed61bfe8f7a38946ca8c5d4d312c",
+       "1": "c19a797fa1fd590cd2e5b42d1cf5f246e29b91684e2f87404b81dc345c7a56a0"
+      },
+      "total_parts": null
+     },
+     "kept": 0,
+     "now": 10.0,
+     "progress": {
+      "last": [
+       524289,
+       524289
+      ],
+      "reports": 3,
+      "sequence": null
+     },
+     "result": {
+      "ok": {
+       "id": 11,
+       "md5": "a49b904211412d58dd9dcba539666588",
+       "name": "a.mp4",
+       "parts": 2
+      }
+     },
+     "sleeps": [
+      0.5,
+      1.0
+     ],
+     "statuses": []
+    }
+   ]
+  },
+  {
+   "faults": [
+    {
+     "call": 1,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 0
+    },
+    {
+     "call": 2,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 0
+    },
+    {
+     "call": 3,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 0
+    },
+    {
+     "call": 4,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 0
+    },
+    {
+     "call": 5,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 0
+    },
+    {
+     "call": 6,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 0
+    },
+    {
+     "call": 7,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 0
+    },
+    {
+     "call": 8,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 0
+    },
+    {
+     "call": 9,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 0
+    },
+    {
+     "call": 10,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 0
+    }
+   ],
+   "files": {
+    "a.mp4": 5000
+   },
+   "label": "ten failures end it, the retry keeps the file id",
+   "uploads": [
+    {
+     "calls": {
+      "save_file_part": {
+       "0": 10
+      }
+     },
+     "file": "a.mp4",
+     "held": {},
+     "kept": 1,
+     "now": 10.0,
+     "progress": {
+      "last": null,
+      "reports": 0,
+      "sequence": null
+     },
+     "result": {
+      "error": "RuntimeError",
+      "text": "Telegram upload failed for a.mp4, part 1/1: ConnectionError: Connection to Telegram failed"
+     },
+     "sleeps": [
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      8.0,
+      8.0,
+      8.0,
+      8.0
+     ],
+     "statuses": []
+    },
+    {
+     "calls": {
+      "save_file_part": {
+       "0": 1
+      }
+     },
+     "file": "a.mp4",
+     "held": {
+      "big": false,
+      "parts": {
+       "0": "b676230322d7cb322edba595b14c3987f5c99796a2a9d28d75a5b4190bc521bc"
+      },
+      "total_parts": null
+     },
+     "kept": 0,
+     "now": 20.0,
+     "progress": {
+      "last": [
+       5000,
+       5000
+      ],
+      "reports": 2,
+      "sequence": [
+       [
+        5000,
+        5000
+       ],
+       [
+        5000,
+        5000
+       ]
+      ]
+     },
+     "result": {
+      "ok": {
+       "id": 11,
+       "md5": "00f3ace1d336f27648de3793876667ba",
+       "name": "a.mp4",
+       "parts": 1
+      }
+     },
+     "sleeps": [],
+     "statuses": []
+    },
+    {
+     "calls": {
+      "save_file_part": {
+       "0": 1
+      }
+     },
+     "file": "a.mp4",
+     "held": {
+      "big": false,
+      "parts": {
+       "0": "b676230322d7cb322edba595b14c3987f5c99796a2a9d28d75a5b4190bc521bc"
+      },
+      "total_parts": null
+     },
+     "kept": 0,
+     "now": 30.0,
+     "progress": {
+      "last": [
+       5000,
+       5000
+      ],
+      "reports": 2,
+      "sequence": [
+       [
+        5000,
+        5000
+       ],
+       [
+        5000,
+        5000
+       ]
+      ]
+     },
+     "result": {
+      "ok": {
+       "id": 22,
+       "md5": "00f3ace1d336f27648de3793876667ba",
+       "name": "a.mp4",
+       "parts": 1
+      }
+     },
+     "sleeps": [],
+     "statuses": []
+    }
+   ]
+  },
+  {
+   "faults": [
+    {
+     "call": 1,
+     "error": "flood_wait",
+     "method": "save_file_part",
+     "part": 0,
+     "seconds": 2
+    },
+    {
+     "call": 2,
+     "error": "flood_wait",
+     "method": "save_file_part",
+     "part": 0,
+     "seconds": 2
+    },
+    {
+     "call": 3,
+     "error": "flood_wait",
+     "method": "save_file_part",
+     "part": 0,
+     "seconds": 2
+    },
+    {
+     "call": 4,
+     "error": "flood_wait",
+     "method": "save_file_part",
+     "part": 0,
+     "seconds": 2
+    },
+    {
+     "call": 5,
+     "error": "flood_wait",
+     "method": "save_file_part",
+     "part": 0,
+     "seconds": 2
+    },
+    {
+     "call": 6,
+     "error": "flood_wait",
+     "method": "save_file_part",
+     "part": 0,
+     "seconds": 2
+    },
+    {
+     "call": 7,
+     "error": "flood_wait",
+     "method": "save_file_part",
+     "part": 0,
+     "seconds": 2
+    },
+    {
+     "call": 8,
+     "error": "flood_wait",
+     "method": "save_file_part",
+     "part": 0,
+     "seconds": 2
+    },
+    {
+     "call": 9,
+     "error": "flood_wait",
+     "method": "save_file_part",
+     "part": 0,
+     "seconds": 2
+    },
+    {
+     "call": 10,
+     "error": "flood_wait",
+     "method": "save_file_part",
+     "part": 0,
+     "seconds": 2
+    }
+   ],
+   "files": {
+    "a.mp4": 5000
+   },
+   "label": "ten FloodWaits end it",
+   "uploads": [
+    {
+     "calls": {
+      "save_file_part": {
+       "0": 10
+      }
+     },
+     "file": "a.mp4",
+     "held": {},
+     "kept": 1,
+     "now": 10.0,
+     "progress": {
+      "last": null,
+      "reports": 0,
+      "sequence": null
+     },
+     "result": {
+      "error": "RuntimeError",
+      "text": "Telegram upload failed for a.mp4, part 1/1: FloodWaitError: A wait of 2 seconds is required (caused by NoneType)"
+     },
+     "sleeps": [
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0,
+      2.0
+     ],
+     "statuses": [
+      [
+       "Telegram asked to slow down — resuming in 2s",
+       2
+      ],
+      [
+       "Telegram asked to slow down — resuming in 2s",
+       2
+      ],
+      [
+       "Telegram asked to slow down — resuming in 2s",
+       2
+      ],
+      [
+       "Telegram asked to slow down — resuming in 2s",
+       2
+      ],
+      [
+       "Telegram asked to slow down — resuming in 2s",
+       2
+      ],
+      [
+       "Telegram asked to slow down — resuming in 2s",
+       2
+      ],
+      [
+       "Telegram asked to slow down — resuming in 2s",
+       2
+      ],
+      [
+       "Telegram asked to slow down — resuming in 2s",
+       2
+      ],
+      [
+       "Telegram asked to slow down — resuming in 2s",
+       2
+      ],
+      [
+       "Telegram asked to slow down — resuming in 2s",
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "faults": [
+    {
+     "call": 1,
+     "error": "timeout",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 2,
+     "error": "timeout",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 3,
+     "error": "timeout",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 4,
+     "error": "timeout",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 5,
+     "error": "timeout",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 6,
+     "error": "timeout",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 7,
+     "error": "timeout",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 8,
+     "error": "timeout",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 9,
+     "error": "timeout",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 10,
+     "error": "timeout",
+     "method": "save_file_part",
+     "part": 1
+    }
+   ],
+   "files": {
+    "r.mp4": 1048583
+   },
+   "label": "a failed upload resumes from its last good part",
+   "uploads": [
+    {
+     "calls": {
+      "save_file_part": {
+       "0": 1,
+       "1": 10,
+       "2": 1
+      }
+     },
+     "file": "r.mp4",
+     "held": {},
+     "kept": 1,
+     "now": 10.0,
+     "progress": {
+      "last": [
+       524295,
+       1048583
+      ],
+      "reports": 2,
+      "sequence": null
+     },
+     "result": {
+      "error": "RuntimeError",
+      "text": "Telegram upload failed for r.mp4, part 2/3: TimeoutError: "
+     },
+     "sleeps": [
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      8.0,
+      8.0,
+      8.0,
+      8.0
+     ],
+     "statuses": [
+      [
+       "Upload stalled at part 2/3; retrying that part",
+       0
+      ],
+      [
+       "Upload stalled at part 2/3; retrying that part",
+       0
+      ],
+      [
+       "Upload stalled at part 2/3; retrying that part",
+       0
+      ],
+      [
+       "Upload stalled at part 2/3; retrying that part",
+       0
+      ],
+      [
+       "Upload stalled at part 2/3; retrying that part",
+       0
+      ],
+      [
+       "Upload stalled at part 2/3; retrying that part",
+       0
+      ],
+      [
+       "Upload stalled at part 2/3; retrying that part",
+       0
+      ],
+      [
+       "Upload stalled at part 2/3; retrying that part",
+       0
+      ],
+      [
+       "Upload stalled at part 2/3; retrying that part",
+       0
+      ],
+      [
+       "Upload stalled at part 2/3; retrying that part",
+       0
+      ]
+     ]
+    },
+    {
+     "calls": {
+      "save_file_part": {
+       "1": 1
+      }
+     },
+     "file": "r.mp4",
+     "held": {
+      "big": false,
+      "parts": {
+       "0": "b9c805ae96eb8a9059db65e929e78c2144d938309861bea296e1918fda1a12f2",
+       "1": "b9c805ae96eb8a9059db65e929e78c2144d938309861bea296e1918fda1a12f2",
+       "2": "c7dd6fa8a5ef61b768dd7df51ac75702ac2dd25753fdd2f926da3c4a7da8837f"
+      },
+      "total_parts": null
+     },
+     "kept": 0,
+     "now": 20.0,
+     "progress": {
+      "last": [
+       1048583,
+       1048583
+      ],
+      "reports": 2,
+      "sequence": [
+       [
+        1048583,
+        1048583
+       ],
+       [
+        1048583,
+        1048583
+       ]
+      ]
+     },
+     "result": {
+      "ok": {
+       "id": 11,
+       "md5": "38e0bc909fcb3a8bd5b338fb64a9bbf1",
+       "name": "r.mp4",
+       "parts": 3
+      }
+     },
+     "sleeps": [],
+     "statuses": [
+      [
+       "Resuming upload from part 3/3",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "faults": [
+    {
+     "call": 1,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 2,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 3,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 4,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 5,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 6,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 7,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 8,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 9,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 10,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 1
+    }
+   ],
+   "files": {
+    "two.mp4": 524297
+   },
+   "label": "a resume after one good part",
+   "uploads": [
+    {
+     "calls": {
+      "save_file_part": {
+       "0": 1,
+       "1": 10
+      }
+     },
+     "file": "two.mp4",
+     "held": {},
+     "kept": 1,
+     "now": 10.0,
+     "progress": {
+      "last": [
+       524288,
+       524297
+      ],
+      "reports": 1,
+      "sequence": null
+     },
+     "result": {
+      "error": "RuntimeError",
+      "text": "Telegram upload failed for two.mp4, part 2/2: ConnectionError: Connection to Telegram failed"
+     },
+     "sleeps": [
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      8.0,
+      8.0,
+      8.0,
+      8.0
+     ],
+     "statuses": []
+    },
+    {
+     "calls": {
+      "save_file_part": {
+       "1": 1
+      }
+     },
+     "file": "two.mp4",
+     "held": {
+      "big": false,
+      "parts": {
+       "0": "48fa1d4d724bbf3d78390cfb76ac8564bfe69ae316733a8243dcb8a250db5343",
+       "1": "9d267a7ad648ef6992e6d65ae8e16d9625f06a0eddb07f1ab4b76ef141583d3b"
+      },
+      "total_parts": null
+     },
+     "kept": 0,
+     "now": 20.0,
+     "progress": {
+      "last": [
+       524297,
+       524297
+      ],
+      "reports": 2,
+      "sequence": [
+       [
+        524297,
+        524297
+       ],
+       [
+        524297,
+        524297
+       ]
+      ]
+     },
+     "result": {
+      "ok": {
+       "id": 11,
+       "md5": "9a9ea718088a81cde2f5c2b3eae825c7",
+       "name": "two.mp4",
+       "parts": 2
+      }
+     },
+     "sleeps": [],
+     "statuses": [
+      [
+       "Resuming upload from part 2/2",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "faults": [
+    {
+     "call": 1,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 2,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 3,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 4,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 5,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 6,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 7,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 8,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 9,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 1
+    },
+    {
+     "call": 10,
+     "error": "connection",
+     "method": "save_file_part",
+     "part": 1
+    }
+   ],
+   "files": {
+    "r.mp4": 1048583
+   },
+   "label": "the ledger forgets after 15 minutes",
+   "uploads": [
+    {
+     "calls": {
+      "save_file_part": {
+       "0": 1,
+       "1": 10,
+       "2": 1
+      }
+     },
+     "file": "r.mp4",
+     "held": {},
+     "kept": 1,
+     "now": 10.0,
+     "progress": {
+      "last": [
+       524295,
+       1048583
+      ],
+      "reports": 2,
+      "sequence": null
+     },
+     "result": {
+      "error": "RuntimeError",
+      "text": "Telegram upload failed for r.mp4, part 2/3: ConnectionError: Connection to Telegram failed"
+     },
+     "sleeps": [
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      8.0,
+      8.0,
+      8.0,
+      8.0
+     ],
+     "statuses": []
+    },
+    {
+     "calls": {
+      "save_file_part": {
+       "0": 1,
+       "1": 1,
+       "2": 1
+      }
+     },
+     "file": "r.mp4",
+     "held": {
+      "big": false,
+      "parts": {
+       "0": "b9c805ae96eb8a9059db65e929e78c2144d938309861bea296e1918fda1a12f2",
+       "1": "b9c805ae96eb8a9059db65e929e78c2144d938309861bea296e1918fda1a12f2",
+       "2": "c7dd6fa8a5ef61b768dd7df51ac75702ac2dd25753fdd2f926da3c4a7da8837f"
+      },
+      "total_parts": null
+     },
+     "kept": 0,
+     "now": 950.0,
+     "progress": {
+      "last": [
+       1048583,
+       1048583
+      ],
+      "reports": 4,
+      "sequence": null
+     },
+     "result": {
+      "ok": {
+       "id": 22,
+       "md5": "38e0bc909fcb3a8bd5b338fb64a9bbf1",
+       "name": "r.mp4",
+       "parts": 3
+      }
+     },
+     "sleeps": [],
+     "statuses": []
+    }
+   ]
+  },
+  {
+   "faults": [],
+   "files": {
+    "e.mp4": 0
+   },
+   "label": "an empty file",
+   "uploads": [
+    {
+     "calls": {},
+     "file": "e.mp4",
+     "held": {},
+     "kept": 0,
+     "now": 10.0,
+     "progress": {
+      "last": null,
+      "reports": 0,
+      "sequence": null
+     },
+     "result": {
+      "error": "RuntimeError",
+      "text": "Telegram upload source is empty: e.mp4"
+     },
+     "sleeps": [],
+     "statuses": []
+    }
+   ]
+  },
+  {
+   "faults": [],
+   "files": {},
+   "label": "a missing file",
+   "uploads": [
+    {
+     "calls": {},
+     "file": "gone.mp4",
+     "held": {},
+     "kept": 0,
+     "now": 10.0,
+     "progress": {
+      "last": null,
+      "reports": 0,
+      "sequence": null
+     },
+     "result": {
+      "error": "FileNotFoundError",
+      "text": "Telegram upload source file does not exist: <folder>/gone.mp4"
+     },
+     "sleeps": [],
+     "statuses": []
+    }
+   ]
+  },
+  {
+   "faults": [],
+   "files": {},
+   "label": "a folder",
+   "uploads": [
+    {
+     "calls": {},
+     "file": ".",
+     "held": {},
+     "kept": 0,
+     "now": 10.0,
+     "progress": {
+      "last": null,
+      "reports": 0,
+      "sequence": null
+     },
+     "result": {
+      "error": "FileNotFoundError",
+      "text": "Telegram upload source file does not exist: <folder>"
+     },
+     "sleeps": [],
+     "statuses": []
+    }
+   ]
+  }
+ ],
+ "random_bits": [
+  "11",
+  "22",
+  "9223372036854775813",
+  "44",
+  "55",
+  "66",
+  "77",
+  "88",
+  "99"
+ ]
+}

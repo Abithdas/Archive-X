@@ -90,6 +90,7 @@ Python's and `tests/transfer.rs` replays it.
 `ax_telegram::local_scan` scans a local folder: its photos (a moved photo keeps its row), its videos through `local_videos`, and the folder's status; `gen_local_scan_vectors.py` records Python's and `tests/local_scan.rs` replays it.
 `ax_telegram::photo_upload` is the local half of a photo upload: the photos of a folder in Python's order, what a folder holds, a photo's fingerprint and key, and how a name is compared with a document in the channel; `gen_photo_upload_vectors.py` records Python's and `tests/photo_upload.rs` replays it.
 `ax_telegram::send_retry` holds the sender's retries (a short fault tried again after a growing pause, a FloodWait of up to 90 s waited out), the status said while Telegram finishes an upload, the ledger that lets a failed upload continue from its last good part, and the check that Telegram dropped an upload's parts; `gen_send_retry_vectors.py` records Python's on a fake clock and `tests/send_retry.rs` replays it on Tokio's paused one.
+`ax_telegram::part_upload` sends a file in 512 KiB parts under one file id (`saveFilePart` up to 10 MiB, `saveBigFilePart` above), several parts at once within the governor's limit, each part tried again on its own, and continues a failed upload from its last good part through the ledger; `gen_part_upload_vectors.py` records Python's through the Python fake Telegram and `tests/part_upload.rs` replays it on the Rust one.
 
 ```bash
 python tools/parity/gen_fake_telegram_vectors.py     # record the Python fake's answers
