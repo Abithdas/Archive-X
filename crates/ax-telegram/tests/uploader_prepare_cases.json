@@ -1,0 +1,5028 @@
+{
+ "encoders": [
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "libx264",
+   "fps": 30.0,
+   "height": 1080,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "5250k",
+    "-bufsize",
+    "7000k"
+   ],
+   "encoder": "libx264",
+   "fps": 29.97,
+   "height": 720,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "50",
+    "-maxrate",
+    "3000k",
+    "-bufsize",
+    "4000k"
+   ],
+   "encoder": "libx264",
+   "fps": 25.0,
+   "height": 480,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "ultrafast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "120",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "libx264",
+   "fps": 60.0,
+   "height": 2160,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "20",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "libx264",
+   "fps": 10.25,
+   "height": 1440,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "libx264",
+   "fps": 0.0,
+   "height": 0,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "20",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "libx264",
+   "fps": 5.0,
+   "height": 1000,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "5250k",
+    "-bufsize",
+    "7000k"
+   ],
+   "encoder": "libx264",
+   "fps": 30.0,
+   "height": 700,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "3000k",
+    "-bufsize",
+    "4000k"
+   ],
+   "encoder": "libx264",
+   "fps": 30.0,
+   "height": 699,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "libx264",
+   "fps": 30.0,
+   "height": 1080,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "5250k",
+    "-bufsize",
+    "7000k"
+   ],
+   "encoder": "libx264",
+   "fps": 29.97,
+   "height": 720,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "50",
+    "-maxrate",
+    "3000k",
+    "-bufsize",
+    "4000k"
+   ],
+   "encoder": "libx264",
+   "fps": 25.0,
+   "height": 480,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "ultrafast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "120",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "libx264",
+   "fps": 60.0,
+   "height": 2160,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "20",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "libx264",
+   "fps": 10.25,
+   "height": 1440,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "libx264",
+   "fps": 0.0,
+   "height": 0,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "20",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "libx264",
+   "fps": 5.0,
+   "height": 1000,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "5250k",
+    "-bufsize",
+    "7000k"
+   ],
+   "encoder": "libx264",
+   "fps": 30.0,
+   "height": 700,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "3000k",
+    "-bufsize",
+    "4000k"
+   ],
+   "encoder": "libx264",
+   "fps": 30.0,
+   "height": 699,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "libx264",
+   "fps": 30.0,
+   "height": 1080,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "5250k",
+    "-bufsize",
+    "7000k"
+   ],
+   "encoder": "libx264",
+   "fps": 29.97,
+   "height": 720,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "50",
+    "-maxrate",
+    "3000k",
+    "-bufsize",
+    "4000k"
+   ],
+   "encoder": "libx264",
+   "fps": 25.0,
+   "height": 480,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "ultrafast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "120",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "libx264",
+   "fps": 60.0,
+   "height": 2160,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "20",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "libx264",
+   "fps": 10.25,
+   "height": 1440,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "libx264",
+   "fps": 0.0,
+   "height": 0,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "20",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "libx264",
+   "fps": 5.0,
+   "height": 1000,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "5250k",
+    "-bufsize",
+    "7000k"
+   ],
+   "encoder": "libx264",
+   "fps": 30.0,
+   "height": 700,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "3000k",
+    "-bufsize",
+    "4000k"
+   ],
+   "encoder": "libx264",
+   "fps": 30.0,
+   "height": 699,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-preset",
+    "fast",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-b:v",
+    "6000k",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 30.0,
+   "height": 1080,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-preset",
+    "fast",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-b:v",
+    "3500k",
+    "-maxrate",
+    "5250k",
+    "-bufsize",
+    "7000k"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 29.97,
+   "height": 720,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-preset",
+    "fast",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "50",
+    "-b:v",
+    "2000k",
+    "-maxrate",
+    "3000k",
+    "-bufsize",
+    "4000k"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 25.0,
+   "height": 480,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-preset",
+    "fast",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "120",
+    "-b:v",
+    "6000k",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 60.0,
+   "height": 2160,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-preset",
+    "fast",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "20",
+    "-b:v",
+    "6000k",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 10.25,
+   "height": 1440,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-preset",
+    "fast",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-b:v",
+    "6000k",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 0.0,
+   "height": 0,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-preset",
+    "fast",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "20",
+    "-b:v",
+    "6000k",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 5.0,
+   "height": 1000,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-preset",
+    "fast",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-b:v",
+    "3500k",
+    "-maxrate",
+    "5250k",
+    "-bufsize",
+    "7000k"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 30.0,
+   "height": 700,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-preset",
+    "fast",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-b:v",
+    "2000k",
+    "-maxrate",
+    "3000k",
+    "-bufsize",
+    "4000k"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 30.0,
+   "height": 699,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-pix_fmt",
+    "yuv420p",
+    "-b:v",
+    "6000k"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 30.0,
+   "height": 1080,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-pix_fmt",
+    "yuv420p",
+    "-b:v",
+    "3500k"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 29.97,
+   "height": 720,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-pix_fmt",
+    "yuv420p",
+    "-b:v",
+    "2000k"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 25.0,
+   "height": 480,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-pix_fmt",
+    "yuv420p",
+    "-b:v",
+    "6000k"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 60.0,
+   "height": 2160,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-pix_fmt",
+    "yuv420p",
+    "-b:v",
+    "6000k"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 10.25,
+   "height": 1440,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-pix_fmt",
+    "yuv420p",
+    "-b:v",
+    "6000k"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 0.0,
+   "height": 0,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-pix_fmt",
+    "yuv420p",
+    "-b:v",
+    "6000k"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 5.0,
+   "height": 1000,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-pix_fmt",
+    "yuv420p",
+    "-b:v",
+    "3500k"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 30.0,
+   "height": 700,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-pix_fmt",
+    "yuv420p",
+    "-b:v",
+    "2000k"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 30.0,
+   "height": 699,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-pix_fmt",
+    "yuv420p"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 30.0,
+   "height": 1080,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-pix_fmt",
+    "yuv420p"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 29.97,
+   "height": 720,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-pix_fmt",
+    "yuv420p"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 25.0,
+   "height": 480,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-pix_fmt",
+    "yuv420p"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 60.0,
+   "height": 2160,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-pix_fmt",
+    "yuv420p"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 10.25,
+   "height": 1440,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-pix_fmt",
+    "yuv420p"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 0.0,
+   "height": 0,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-pix_fmt",
+    "yuv420p"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 5.0,
+   "height": 1000,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-pix_fmt",
+    "yuv420p"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 30.0,
+   "height": 700,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_nvenc",
+    "-pix_fmt",
+    "yuv420p"
+   ],
+   "encoder": "h264_nvenc",
+   "fps": 30.0,
+   "height": 699,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-preset",
+    "faster",
+    "-pix_fmt",
+    "nv12",
+    "-g",
+    "60",
+    "-b:v",
+    "6000k",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 30.0,
+   "height": 1080,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-preset",
+    "faster",
+    "-pix_fmt",
+    "nv12",
+    "-g",
+    "60",
+    "-b:v",
+    "3500k",
+    "-maxrate",
+    "5250k",
+    "-bufsize",
+    "7000k"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 29.97,
+   "height": 720,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-preset",
+    "faster",
+    "-pix_fmt",
+    "nv12",
+    "-g",
+    "50",
+    "-b:v",
+    "2000k",
+    "-maxrate",
+    "3000k",
+    "-bufsize",
+    "4000k"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 25.0,
+   "height": 480,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-preset",
+    "faster",
+    "-pix_fmt",
+    "nv12",
+    "-g",
+    "120",
+    "-b:v",
+    "6000k",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 60.0,
+   "height": 2160,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-preset",
+    "faster",
+    "-pix_fmt",
+    "nv12",
+    "-g",
+    "20",
+    "-b:v",
+    "6000k",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 10.25,
+   "height": 1440,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-preset",
+    "faster",
+    "-pix_fmt",
+    "nv12",
+    "-g",
+    "60",
+    "-b:v",
+    "6000k",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 0.0,
+   "height": 0,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-preset",
+    "faster",
+    "-pix_fmt",
+    "nv12",
+    "-g",
+    "20",
+    "-b:v",
+    "6000k",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 5.0,
+   "height": 1000,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-preset",
+    "faster",
+    "-pix_fmt",
+    "nv12",
+    "-g",
+    "60",
+    "-b:v",
+    "3500k",
+    "-maxrate",
+    "5250k",
+    "-bufsize",
+    "7000k"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 30.0,
+   "height": 700,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-preset",
+    "faster",
+    "-pix_fmt",
+    "nv12",
+    "-g",
+    "60",
+    "-b:v",
+    "2000k",
+    "-maxrate",
+    "3000k",
+    "-bufsize",
+    "4000k"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 30.0,
+   "height": 699,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-pix_fmt",
+    "nv12",
+    "-b:v",
+    "6000k"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 30.0,
+   "height": 1080,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-pix_fmt",
+    "nv12",
+    "-b:v",
+    "3500k"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 29.97,
+   "height": 720,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-pix_fmt",
+    "nv12",
+    "-b:v",
+    "2000k"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 25.0,
+   "height": 480,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-pix_fmt",
+    "nv12",
+    "-b:v",
+    "6000k"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 60.0,
+   "height": 2160,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-pix_fmt",
+    "nv12",
+    "-b:v",
+    "6000k"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 10.25,
+   "height": 1440,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-pix_fmt",
+    "nv12",
+    "-b:v",
+    "6000k"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 0.0,
+   "height": 0,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-pix_fmt",
+    "nv12",
+    "-b:v",
+    "6000k"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 5.0,
+   "height": 1000,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-pix_fmt",
+    "nv12",
+    "-b:v",
+    "3500k"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 30.0,
+   "height": 700,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-pix_fmt",
+    "nv12",
+    "-b:v",
+    "2000k"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 30.0,
+   "height": 699,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-pix_fmt",
+    "nv12"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 30.0,
+   "height": 1080,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-pix_fmt",
+    "nv12"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 29.97,
+   "height": 720,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-pix_fmt",
+    "nv12"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 25.0,
+   "height": 480,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-pix_fmt",
+    "nv12"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 60.0,
+   "height": 2160,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-pix_fmt",
+    "nv12"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 10.25,
+   "height": 1440,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-pix_fmt",
+    "nv12"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 0.0,
+   "height": 0,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-pix_fmt",
+    "nv12"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 5.0,
+   "height": 1000,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-pix_fmt",
+    "nv12"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 30.0,
+   "height": 700,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_qsv",
+    "-pix_fmt",
+    "nv12"
+   ],
+   "encoder": "h264_qsv",
+   "fps": 30.0,
+   "height": 699,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-quality",
+    "speed",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-b:v",
+    "6000k",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_amf",
+   "fps": 30.0,
+   "height": 1080,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-quality",
+    "speed",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-b:v",
+    "3500k",
+    "-maxrate",
+    "5250k",
+    "-bufsize",
+    "7000k"
+   ],
+   "encoder": "h264_amf",
+   "fps": 29.97,
+   "height": 720,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-quality",
+    "speed",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "50",
+    "-b:v",
+    "2000k",
+    "-maxrate",
+    "3000k",
+    "-bufsize",
+    "4000k"
+   ],
+   "encoder": "h264_amf",
+   "fps": 25.0,
+   "height": 480,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-quality",
+    "speed",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "120",
+    "-b:v",
+    "6000k",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_amf",
+   "fps": 60.0,
+   "height": 2160,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-quality",
+    "speed",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "20",
+    "-b:v",
+    "6000k",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_amf",
+   "fps": 10.25,
+   "height": 1440,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-quality",
+    "speed",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-b:v",
+    "6000k",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_amf",
+   "fps": 0.0,
+   "height": 0,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-quality",
+    "speed",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "20",
+    "-b:v",
+    "6000k",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_amf",
+   "fps": 5.0,
+   "height": 1000,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-quality",
+    "speed",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-b:v",
+    "3500k",
+    "-maxrate",
+    "5250k",
+    "-bufsize",
+    "7000k"
+   ],
+   "encoder": "h264_amf",
+   "fps": 30.0,
+   "height": 700,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-quality",
+    "speed",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-b:v",
+    "2000k",
+    "-maxrate",
+    "3000k",
+    "-bufsize",
+    "4000k"
+   ],
+   "encoder": "h264_amf",
+   "fps": 30.0,
+   "height": 699,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-pix_fmt",
+    "yuv420p",
+    "-b:v",
+    "6000k"
+   ],
+   "encoder": "h264_amf",
+   "fps": 30.0,
+   "height": 1080,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-pix_fmt",
+    "yuv420p",
+    "-b:v",
+    "3500k"
+   ],
+   "encoder": "h264_amf",
+   "fps": 29.97,
+   "height": 720,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-pix_fmt",
+    "yuv420p",
+    "-b:v",
+    "2000k"
+   ],
+   "encoder": "h264_amf",
+   "fps": 25.0,
+   "height": 480,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-pix_fmt",
+    "yuv420p",
+    "-b:v",
+    "6000k"
+   ],
+   "encoder": "h264_amf",
+   "fps": 60.0,
+   "height": 2160,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-pix_fmt",
+    "yuv420p",
+    "-b:v",
+    "6000k"
+   ],
+   "encoder": "h264_amf",
+   "fps": 10.25,
+   "height": 1440,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-pix_fmt",
+    "yuv420p",
+    "-b:v",
+    "6000k"
+   ],
+   "encoder": "h264_amf",
+   "fps": 0.0,
+   "height": 0,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-pix_fmt",
+    "yuv420p",
+    "-b:v",
+    "6000k"
+   ],
+   "encoder": "h264_amf",
+   "fps": 5.0,
+   "height": 1000,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-pix_fmt",
+    "yuv420p",
+    "-b:v",
+    "3500k"
+   ],
+   "encoder": "h264_amf",
+   "fps": 30.0,
+   "height": 700,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-pix_fmt",
+    "yuv420p",
+    "-b:v",
+    "2000k"
+   ],
+   "encoder": "h264_amf",
+   "fps": 30.0,
+   "height": 699,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-pix_fmt",
+    "yuv420p"
+   ],
+   "encoder": "h264_amf",
+   "fps": 30.0,
+   "height": 1080,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-pix_fmt",
+    "yuv420p"
+   ],
+   "encoder": "h264_amf",
+   "fps": 29.97,
+   "height": 720,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-pix_fmt",
+    "yuv420p"
+   ],
+   "encoder": "h264_amf",
+   "fps": 25.0,
+   "height": 480,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-pix_fmt",
+    "yuv420p"
+   ],
+   "encoder": "h264_amf",
+   "fps": 60.0,
+   "height": 2160,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-pix_fmt",
+    "yuv420p"
+   ],
+   "encoder": "h264_amf",
+   "fps": 10.25,
+   "height": 1440,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-pix_fmt",
+    "yuv420p"
+   ],
+   "encoder": "h264_amf",
+   "fps": 0.0,
+   "height": 0,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-pix_fmt",
+    "yuv420p"
+   ],
+   "encoder": "h264_amf",
+   "fps": 5.0,
+   "height": 1000,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-pix_fmt",
+    "yuv420p"
+   ],
+   "encoder": "h264_amf",
+   "fps": 30.0,
+   "height": 700,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "h264_amf",
+    "-pix_fmt",
+    "yuv420p"
+   ],
+   "encoder": "h264_amf",
+   "fps": 30.0,
+   "height": 699,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 30.0,
+   "height": 1080,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "5250k",
+    "-bufsize",
+    "7000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 29.97,
+   "height": 720,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "50",
+    "-maxrate",
+    "3000k",
+    "-bufsize",
+    "4000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 25.0,
+   "height": 480,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "ultrafast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "120",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 60.0,
+   "height": 2160,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "20",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 10.25,
+   "height": 1440,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 0.0,
+   "height": 0,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "20",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 5.0,
+   "height": 1000,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "5250k",
+    "-bufsize",
+    "7000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 30.0,
+   "height": 700,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "3000k",
+    "-bufsize",
+    "4000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 30.0,
+   "height": 699,
+   "style": "full"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 30.0,
+   "height": 1080,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "5250k",
+    "-bufsize",
+    "7000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 29.97,
+   "height": 720,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "50",
+    "-maxrate",
+    "3000k",
+    "-bufsize",
+    "4000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 25.0,
+   "height": 480,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "ultrafast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "120",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 60.0,
+   "height": 2160,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "20",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 10.25,
+   "height": 1440,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 0.0,
+   "height": 0,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "20",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 5.0,
+   "height": 1000,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "5250k",
+    "-bufsize",
+    "7000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 30.0,
+   "height": 700,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "3000k",
+    "-bufsize",
+    "4000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 30.0,
+   "height": 699,
+   "style": "plain"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 30.0,
+   "height": 1080,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "5250k",
+    "-bufsize",
+    "7000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 29.97,
+   "height": 720,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "50",
+    "-maxrate",
+    "3000k",
+    "-bufsize",
+    "4000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 25.0,
+   "height": 480,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "ultrafast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "120",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 60.0,
+   "height": 2160,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "20",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 10.25,
+   "height": 1440,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 0.0,
+   "height": 0,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "superfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "20",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "12000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 5.0,
+   "height": 1000,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "5250k",
+    "-bufsize",
+    "7000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 30.0,
+   "height": 700,
+   "style": "bare"
+  },
+  {
+   "args": [
+    "-c:v",
+    "libx264",
+    "-preset",
+    "veryfast",
+    "-tune",
+    "zerolatency",
+    "-crf",
+    "22",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-maxrate",
+    "3000k",
+    "-bufsize",
+    "4000k"
+   ],
+   "encoder": "h264_videotoolbox",
+   "fps": 30.0,
+   "height": 699,
+   "style": "bare"
+  }
+ ],
+ "filters": [
+  {
+   "allowed": [
+    "<folder>/c.mp4"
+   ],
+   "blocked": [
+    "<folder>/a.mp4",
+    "<folder>/A.MP4",
+    "<folder>/sub/b.mkv"
+   ],
+   "owned": [
+    "{f}/a.mp4",
+    "{f}/SUB/b.mkv"
+   ],
+   "videos": [
+    "{f}/a.mp4",
+    "{f}/A.MP4",
+    "{f}/sub/b.mkv",
+    "{f}/c.mp4"
+   ]
+  },
+  {
+   "allowed": [
+    "<folder>/a.mp4"
+   ],
+   "blocked": [],
+   "owned": [],
+   "videos": [
+    "{f}/a.mp4"
+   ]
+  },
+  {
+   "allowed": [
+    "<folder>/a.mp4"
+   ],
+   "blocked": [],
+   "table": false,
+   "videos": [
+    "{f}/a.mp4"
+   ]
+  }
+ ],
+ "prepared": [
+  {
+   "calls": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "done": 1,
+   "items": [
+    {
+     "filename": "Shown.mp4",
+     "metadata": {
+      "title": "x"
+     },
+     "metadata_signature": {
+      "size": 5
+     },
+     "oshash": "0123456789abcdef",
+     "path": "{f}/Clip One.mp4"
+    }
+   ],
+   "label": "reused",
+   "ready": {
+    "<folder>/clip one.mp4": {
+     "channel_id": "local_upload",
+     "filename": "Shown.mp4",
+     "identity_preflight": null,
+     "media_id": 7,
+     "message_id": 1564084219865159730,
+     "metadata": {
+      "title": "x"
+     },
+     "oshash": "0123456789abcdef",
+     "path": "<folder>/Clip One.mp4"
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "done": 1,
+   "items": [
+    {
+     "metadata_signature": {
+      "size": "5"
+     },
+     "oshash": "0123456789abcdef",
+     "path": "{f}/./Clip One.mp4"
+    }
+   ],
+   "label": "named by the file",
+   "ready": {
+    "<folder>/clip one.mp4": {
+     "channel_id": "local_upload",
+     "filename": "Clip One.mp4",
+     "identity_preflight": null,
+     "media_id": 7,
+     "message_id": 1564084219865159730,
+     "metadata": {},
+     "oshash": "0123456789abcdef",
+     "path": "<folder>/Clip One.mp4"
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "ensure"
+    ]
+   ],
+   "done": 1,
+   "items": [
+    {
+     "metadata_signature": {
+      "size": 6
+     },
+     "oshash": "0123456789abcdef",
+     "path": "{f}/Clip One.mp4"
+    }
+   ],
+   "label": "the size changed",
+   "ready": {}
+  },
+  {
+   "calls": [
+    [
+     "ensure"
+    ]
+   ],
+   "done": 1,
+   "items": [
+    {
+     "oshash": "0123456789abcdef",
+     "path": "{f}/Clip One.mp4"
+    }
+   ],
+   "label": "no size known",
+   "ready": {}
+  },
+  {
+   "calls": [
+    [
+     "ensure"
+    ]
+   ],
+   "done": 1,
+   "items": [
+    {
+     "oshash": "0123456789abcdef",
+     "path": "{f}/Clip One.mp4"
+    }
+   ],
+   "label": "no size known, none staged",
+   "ready": {},
+   "size": null
+  },
+  {
+   "calls": [
+    [
+     "ensure"
+    ]
+   ],
+   "done": 1,
+   "items": [
+    {
+     "metadata_signature": {
+      "size": 0
+     },
+     "oshash": "0123456789abcdef",
+     "path": "{f}/Clip One.mp4"
+    }
+   ],
+   "label": "a size of 0 staged",
+   "ready": {},
+   "size": 0
+  },
+  {
+   "calls": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "done": 1,
+   "items": [
+    {
+     "metadata_signature": {
+      "size": 5
+     },
+     "oshash": "  0123456789abcdef ",
+     "path": "{f}/Clip One.mp4"
+    }
+   ],
+   "label": "a hash with spaces",
+   "ready": {
+    "<folder>/clip one.mp4": {
+     "channel_id": "local_upload",
+     "filename": "Clip One.mp4",
+     "identity_preflight": null,
+     "media_id": 7,
+     "message_id": 1564084219865159730,
+     "metadata": {},
+     "oshash": "0123456789abcdef",
+     "path": "<folder>/Clip One.mp4"
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "ensure"
+    ]
+   ],
+   "done": 1,
+   "items": [
+    {
+     "metadata_signature": {
+      "size": 5
+     },
+     "oshash": "  ",
+     "path": "{f}/Clip One.mp4"
+    }
+   ],
+   "label": "no hash",
+   "ready": {}
+  },
+  {
+   "calls": [
+    [
+     "ensure"
+    ]
+   ],
+   "done": 1,
+   "items": [
+    {
+     "metadata_signature": {
+      "size": 5
+     },
+     "oshash": "0123456789abcdef"
+    }
+   ],
+   "label": "no path",
+   "ready": {}
+  },
+  {
+   "calls": [
+    [
+     "ensure"
+    ]
+   ],
+   "done": 1,
+   "items": [
+    {
+     "metadata_signature": {
+      "size": 5
+     },
+     "oshash": "fedcba9876543210",
+     "path": "{f}/Clip One.mp4"
+    }
+   ],
+   "label": "another hash",
+   "ready": {}
+  },
+  {
+   "calls": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "done": 1,
+   "items": [
+    {
+     "metadata_signature": {
+      "size": 5
+     },
+     "oshash": "0123456789abcdef",
+     "path": "{f}/Clip One.mp4"
+    }
+   ],
+   "label": "not ready",
+   "quality": {
+    "ready": false
+   },
+   "ready": {}
+  },
+  {
+   "calls": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "done": 1,
+   "items": [
+    {
+     "metadata": "x",
+     "metadata_signature": {
+      "size": 5
+     },
+     "oshash": "0123456789abcdef",
+     "path": "{f}/Clip One.mp4"
+    }
+   ],
+   "label": "metadata of the wrong kind",
+   "ready": {}
+  },
+  {
+   "calls": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/sub/../frames/Clip One.mp4"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "done": 3,
+   "items": [
+    {
+     "filename": "First.mp4",
+     "metadata_signature": {
+      "size": 5
+     },
+     "oshash": "0123456789abcdef",
+     "path": "{f}/Clip One.mp4"
+    },
+    {
+     "filename": "Second.mp4",
+     "metadata_signature": {
+      "size": 5
+     },
+     "oshash": "0123456789abcdef",
+     "path": "{f}/sub/../Clip One.mp4"
+    },
+    "not an item"
+   ],
+   "label": "the same file twice",
+   "ready": {
+    "<folder>/clip one.mp4": {
+     "channel_id": "local_upload",
+     "filename": "Second.mp4",
+     "identity_preflight": null,
+     "media_id": 7,
+     "message_id": 1564084219865159730,
+     "metadata": {},
+     "oshash": "0123456789abcdef",
+     "path": "<folder>/sub/../Clip One.mp4"
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "ensure"
+    ]
+   ],
+   "done": 0,
+   "items": [],
+   "label": "none",
+   "ready": {}
+  }
+ ],
+ "prepares": [
+  {
+   "bytes": "first",
+   "calls": [],
+   "label": "ready to stream",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "name": "Clip.mp4",
+   "reports": [
+    [
+     0,
+     1,
+     "Clip.mp4",
+     "Already ready to stream — Clip.mp4",
+     0.0
+    ]
+   ],
+   "result": {
+    "ok": "<folder>/Clip.mp4"
+   }
+  },
+  {
+   "bytes": "later",
+   "calls": [
+    [
+     "ffmpeg",
+     "-hide_banner",
+     "-loglevel",
+     "error",
+     "-y",
+     "-i",
+     "<folder>/Clip.mp4",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-dn",
+     "-sn",
+     "-c",
+     "copy",
+     "-movflags",
+     "+faststart",
+     "<folder>/Clip_faststart.mp4"
+    ]
+   ],
+   "label": "its index moved to the front",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "name": "Clip.mp4",
+   "remux": {
+    "code": 0,
+    "out": 50
+   },
+   "reports": [
+    [
+     0,
+     1,
+     "Clip.mp4",
+     "Remuxed with +faststart (stream copy) — Clip.mp4",
+     0.0
+    ]
+   ],
+   "result": {
+    "ok": "<folder>/Clip_faststart.mp4"
+   }
+  },
+  {
+   "bytes": "later",
+   "calls": [
+    [
+     "ffmpeg",
+     "-hide_banner",
+     "-loglevel",
+     "error",
+     "-y",
+     "-i",
+     "<folder>/Clip.mov",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-dn",
+     "-sn",
+     "-c",
+     "copy",
+     "-movflags",
+     "+faststart",
+     "<folder>/.archivex_upload_work/Clip_faststart.mp4"
+    ]
+   ],
+   "label": "moved into the work folder",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "name": "Clip.mov",
+   "remux": {
+    "code": 0,
+    "out": 50
+   },
+   "reports": [
+    [
+     0,
+     1,
+     "Clip.mov",
+     "Remuxed with +faststart (stream copy) — Clip.mov",
+     0.0
+    ]
+   ],
+   "result": {
+    "ok": "<folder>/.archivex_upload_work/Clip_faststart.mp4"
+   },
+   "work": true
+  },
+  {
+   "bytes": "later",
+   "calls": [
+    [
+     "ffmpeg",
+     "-hide_banner",
+     "-loglevel",
+     "error",
+     "-y",
+     "-i",
+     "<folder>/Clip.mp4",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-dn",
+     "-sn",
+     "-c",
+     "copy",
+     "-movflags",
+     "+faststart",
+     "<folder>/Clip_faststart.mp4"
+    ]
+   ],
+   "label": "the copy failing",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "name": "Clip.mp4",
+   "remux": {
+    "code": 1,
+    "stderr": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtail"
+   },
+   "reports": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Could not faststart-remux Clip.mp4: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxtail"
+   }
+  },
+  {
+   "bytes": "later",
+   "calls": [
+    [
+     "ffmpeg",
+     "-hide_banner",
+     "-loglevel",
+     "error",
+     "-y",
+     "-i",
+     "<folder>/Clip.mp4",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-dn",
+     "-sn",
+     "-c",
+     "copy",
+     "-movflags",
+     "+faststart",
+     "<folder>/Clip_faststart.mp4"
+    ]
+   ],
+   "label": "the copy failing silently",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "name": "Clip.mp4",
+   "remux": {
+    "code": 1,
+    "stderr": ""
+   },
+   "reports": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Could not faststart-remux Clip.mp4: FFmpeg faststart remux failed"
+   }
+  },
+  {
+   "bytes": "later",
+   "calls": [
+    [
+     "ffmpeg",
+     "-hide_banner",
+     "-loglevel",
+     "error",
+     "-y",
+     "-i",
+     "<folder>/Clip.mp4",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-dn",
+     "-sn",
+     "-c",
+     "copy",
+     "-movflags",
+     "+faststart",
+     "<folder>/Clip_faststart.mp4"
+    ]
+   ],
+   "label": "the copy writing nothing",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "name": "Clip.mp4",
+   "remux": {
+    "code": 0
+   },
+   "reports": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Could not faststart-remux Clip.mp4: FFmpeg faststart remux produced no output"
+   }
+  },
+  {
+   "bytes": "later",
+   "calls": [
+    [
+     "ffmpeg",
+     "-hide_banner",
+     "-loglevel",
+     "error",
+     "-y",
+     "-i",
+     "<folder>/Clip.mp4",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-dn",
+     "-sn",
+     "-c",
+     "copy",
+     "-movflags",
+     "+faststart",
+     "<folder>/Clip_faststart.mp4"
+    ]
+   ],
+   "label": "the copy writing an empty file",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "name": "Clip.mp4",
+   "remux": {
+    "code": 0,
+    "out": 0
+   },
+   "reports": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Could not faststart-remux Clip.mp4: FFmpeg faststart remux produced no output"
+   }
+  },
+  {
+   "bytes": "later",
+   "calls": [
+    [
+     "ffmpeg",
+     "-hide_banner",
+     "-loglevel",
+     "error",
+     "-y",
+     "-i",
+     "<folder>/Clip.mp4",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-dn",
+     "-sn",
+     "-c",
+     "copy",
+     "-movflags",
+     "+faststart",
+     "<folder>/Clip_faststart.mp4"
+    ]
+   ],
+   "label": "the copy timing out",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "name": "Clip.mp4",
+   "remux": {
+    "timeout": true
+   },
+   "reports": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Could not faststart-remux Clip.mp4: FFmpeg faststart remux timed out"
+   }
+  },
+  {
+   "bytes": "later",
+   "calls": [
+    [
+     "ffmpeg",
+     "-hide_banner",
+     "-loglevel",
+     "error",
+     "-y",
+     "-i",
+     "<folder>/Clip.mp4",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-dn",
+     "-sn",
+     "-c",
+     "copy",
+     "-movflags",
+     "+faststart",
+     "<folder>/Clip_faststart.mp4"
+    ]
+   ],
+   "label": "the copy not starting",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "name": "Clip.mp4",
+   "remux": {
+    "missing": true
+   },
+   "reports": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Could not faststart-remux Clip.mp4: [Errno 2] No such file or directory: 'ffmpeg'"
+   }
+  },
+  {
+   "bytes": "later",
+   "calls": [
+    [
+     "ffmpeg",
+     "-hide_banner",
+     "-loglevel",
+     "error",
+     "-y",
+     "-i",
+     "<folder>/Clip.mp4",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-dn",
+     "-sn",
+     "-c",
+     "copy",
+     "-movflags",
+     "+faststart",
+     "<folder>/Clip_faststart.mp4"
+    ]
+   ],
+   "label": "a slow copy",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "name": "Clip.mp4",
+   "remux": {
+    "code": 0,
+    "out": 112,
+    "slow": true
+   },
+   "reports": [
+    [
+     0,
+     1,
+     "Clip.mp4",
+     "Preparing Clip.mp4 for Telegram (moving its index to the front) · 54%",
+     53.84615384615385
+    ],
+    [
+     0,
+     1,
+     "Clip.mp4",
+     "Remuxed with +faststart (stream copy) — Clip.mp4",
+     0.0
+    ]
+   ],
+   "result": {
+    "ok": "<folder>/Clip_faststart.mp4"
+   }
+  },
+  {
+   "bytes": "later",
+   "calls": [],
+   "ffmpeg": null,
+   "label": "no FFmpeg for a streamable file",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "name": "Clip.mp4",
+   "reports": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "FFmpeg is required to place the MP4 index at the start before uploading"
+   }
+  },
+  {
+   "bytes": "later",
+   "calls": [],
+   "ffmpeg": "",
+   "label": "no FFmpeg for an encode",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "matroska",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "name": "Clip.mkv",
+   "reports": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "FFmpeg is required only for sources that Telegram cannot stream directly"
+   }
+  },
+  {
+   "bytes": "later",
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "<folder>/Clip.mkv",
+     "-c:v",
+     "libx264",
+     "-preset",
+     "superfast",
+     "-tune",
+     "zerolatency",
+     "-crf",
+     "22",
+     "-pix_fmt",
+     "yuv420p",
+     "-g",
+     "60",
+     "-maxrate",
+     "9000k",
+     "-bufsize",
+     "12000k",
+     "-vf",
+     "scale=1920:1080",
+     "-c:a",
+     "aac",
+     "-b:a",
+     "128k",
+     "-movflags",
+     "+faststart",
+     "-progress",
+     "pipe:1",
+     "-nostats",
+     "<folder>/Clip_upload.mp4"
+    ]
+   ],
+   "encode": {
+    "code": 0,
+    "lines": [
+     "frame=1",
+     "out_time_ms=0",
+     "out_time_ms=6000000",
+     "out_time_ms=6100000",
+     "out_time_ms=N/A",
+     " out_time_ms=30000000 ",
+     "out_time_ms=-5",
+     "out_time_ms=90000000",
+     "progress=end"
+    ],
+    "out": true
+   },
+   "index": 1,
+   "label": "an encode",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "matroska",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "name": "Clip.mkv",
+   "reports": [
+    [
+     1,
+     4,
+     "Clip.mkv",
+     "Encoding Clip.mkv (0%)",
+     25.0
+    ],
+    [
+     1,
+     4,
+     "Clip.mkv",
+     "Encoding Clip.mkv (0%)",
+     25.0
+    ],
+    [
+     1,
+     4,
+     "Clip.mkv",
+     "Encoding Clip.mkv (10%)",
+     27.500000000000004
+    ],
+    [
+     1,
+     4,
+     "Clip.mkv",
+     "Encoding Clip.mkv (50%)",
+     37.5
+    ],
+    [
+     1,
+     4,
+     "Clip.mkv",
+     "Encoding Clip.mkv (0%)",
+     25.0
+    ],
+    [
+     1,
+     4,
+     "Clip.mkv",
+     "Encoding Clip.mkv (100%)",
+     50.0
+    ],
+    [
+     1,
+     4,
+     "Clip.mkv",
+     "Encoding complete",
+     50.0
+    ]
+   ],
+   "result": {
+    "ok": "<folder>/Clip_upload.mp4"
+   },
+   "total": 4
+  },
+  {
+   "bytes": "later",
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "<folder>/Clip.ts",
+     "-c:v",
+     "h264_nvenc",
+     "-pix_fmt",
+     "yuv420p",
+     "-b:v",
+     "2000k",
+     "-vf",
+     "scale=720:576",
+     "-c:a",
+     "aac",
+     "-b:a",
+     "128k",
+     "-movflags",
+     "+faststart",
+     "-progress",
+     "pipe:1",
+     "-nostats",
+     "<folder>/.archivex_upload_work/Clip_upload.mp4"
+    ]
+   ],
+   "encode": {
+    "code": 0,
+    "lines": [
+     "out_time_ms=5000000"
+    ],
+    "out": true
+   },
+   "encoder": [
+    "h264_nvenc",
+    "plain"
+   ],
+   "label": "an encode on the hardware encoder",
+   "meta": {
+    "codec": "mpeg2video",
+    "duration": 10,
+    "format_name": "mpegts",
+    "fps": "25",
+    "height": 576,
+    "width": 720
+   },
+   "name": "Clip.ts",
+   "reports": [
+    [
+     0,
+     1,
+     "Clip.ts",
+     "Encoding Clip.ts (0%)",
+     0.0
+    ],
+    [
+     0,
+     1,
+     "Clip.ts",
+     "Encoding Clip.ts (50%)",
+     50.0
+    ],
+    [
+     0,
+     1,
+     "Clip.ts",
+     "Encoding complete",
+     100.0
+    ]
+   ],
+   "result": {
+    "ok": "<folder>/.archivex_upload_work/Clip_upload.mp4"
+   },
+   "work": true
+  },
+  {
+   "bytes": "later",
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "<folder>/Clip.webm",
+     "-c:v",
+     "libx264",
+     "-preset",
+     "superfast",
+     "-tune",
+     "zerolatency",
+     "-crf",
+     "22",
+     "-pix_fmt",
+     "yuv420p",
+     "-g",
+     "60",
+     "-maxrate",
+     "9000k",
+     "-bufsize",
+     "12000k",
+     "-vf",
+     "scale=608:1080",
+     "-c:a",
+     "aac",
+     "-b:a",
+     "128k",
+     "-movflags",
+     "+faststart",
+     "-progress",
+     "pipe:1",
+     "-nostats",
+     "<folder>/Clip_upload.mp4"
+    ]
+   ],
+   "encode": {
+    "code": 0,
+    "lines": [
+     "out_time_ms=5000000"
+    ],
+    "out": true
+   },
+   "label": "an encode of a tall video",
+   "meta": {
+    "duration": 0,
+    "format_name": "webm",
+    "fps": 0,
+    "height": 3840,
+    "video_codec": "vp9",
+    "width": 2160
+   },
+   "name": "Clip.webm",
+   "reports": [
+    [
+     0,
+     1,
+     "Clip.webm",
+     "Encoding Clip.webm (0%)",
+     0.0
+    ],
+    [
+     0,
+     1,
+     "Clip.webm",
+     "Encoding Clip.webm (0%)",
+     0.0
+    ],
+    [
+     0,
+     1,
+     "Clip.webm",
+     "Encoding complete",
+     100.0
+    ]
+   ],
+   "result": {
+    "ok": "<folder>/Clip_upload.mp4"
+   }
+  },
+  {
+   "bytes": "later",
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "<folder>/Clip.avi",
+     "-c:v",
+     "libx264",
+     "-preset",
+     "veryfast",
+     "-tune",
+     "zerolatency",
+     "-crf",
+     "22",
+     "-pix_fmt",
+     "yuv420p",
+     "-g",
+     "60",
+     "-maxrate",
+     "3000k",
+     "-bufsize",
+     "4000k",
+     "-vf",
+     "scale=640:480",
+     "-c:a",
+     "aac",
+     "-b:a",
+     "128k",
+     "-movflags",
+     "+faststart",
+     "-progress",
+     "pipe:1",
+     "-nostats",
+     "<folder>/Clip_upload.mp4"
+    ]
+   ],
+   "encode": {
+    "code": 1,
+    "lines": [],
+    "stderr": "  Invalid data found  \n"
+   },
+   "label": "an encode failing",
+   "meta": {
+    "format_name": "avi",
+    "height": 480,
+    "width": 640
+   },
+   "name": "Clip.avi",
+   "reports": [
+    [
+     0,
+     1,
+     "Clip.avi",
+     "Encoding Clip.avi (0%)",
+     0.0
+    ]
+   ],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Invalid data found"
+   }
+  },
+  {
+   "bytes": "later",
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "<folder>/Clip.avi",
+     "-c:v",
+     "libx264",
+     "-preset",
+     "veryfast",
+     "-tune",
+     "zerolatency",
+     "-crf",
+     "22",
+     "-pix_fmt",
+     "yuv420p",
+     "-g",
+     "60",
+     "-maxrate",
+     "3000k",
+     "-bufsize",
+     "4000k",
+     "-vf",
+     "scale=640:480",
+     "-c:a",
+     "aac",
+     "-b:a",
+     "128k",
+     "-movflags",
+     "+faststart",
+     "-progress",
+     "pipe:1",
+     "-nostats",
+     "<folder>/Clip_upload.mp4"
+    ]
+   ],
+   "encode": {
+    "code": 2,
+    "lines": [],
+    "stderr": ""
+   },
+   "label": "an encode failing silently",
+   "meta": {
+    "format_name": "avi",
+    "height": 480,
+    "width": 640
+   },
+   "name": "Clip.avi",
+   "reports": [
+    [
+     0,
+     1,
+     "Clip.avi",
+     "Encoding Clip.avi (0%)",
+     0.0
+    ]
+   ],
+   "result": {
+    "error": "RuntimeError",
+    "text": "FFmpeg failed with exit code 2"
+   }
+  },
+  {
+   "bytes": "later",
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "<folder>/Clip.avi",
+     "-c:v",
+     "libx264",
+     "-preset",
+     "veryfast",
+     "-tune",
+     "zerolatency",
+     "-crf",
+     "22",
+     "-pix_fmt",
+     "yuv420p",
+     "-g",
+     "60",
+     "-maxrate",
+     "3000k",
+     "-bufsize",
+     "4000k",
+     "-vf",
+     "scale=640:480",
+     "-c:a",
+     "aac",
+     "-b:a",
+     "128k",
+     "-movflags",
+     "+faststart",
+     "-progress",
+     "pipe:1",
+     "-nostats",
+     "<folder>/Clip_upload.mp4"
+    ]
+   ],
+   "encode": {
+    "code": 0,
+    "lines": [],
+    "stderr": ""
+   },
+   "label": "an encode writing nothing",
+   "meta": {
+    "format_name": "avi",
+    "height": 480,
+    "width": 640
+   },
+   "name": "Clip.avi",
+   "reports": [
+    [
+     0,
+     1,
+     "Clip.avi",
+     "Encoding Clip.avi (0%)",
+     0.0
+    ]
+   ],
+   "result": {
+    "error": "RuntimeError",
+    "text": "FFmpeg failed with exit code 0"
+   }
+  },
+  {
+   "bytes": "later",
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "<folder>/Clip.avi",
+     "-c:v",
+     "libx264",
+     "-preset",
+     "veryfast",
+     "-tune",
+     "zerolatency",
+     "-crf",
+     "22",
+     "-pix_fmt",
+     "yuv420p",
+     "-g",
+     "60",
+     "-maxrate",
+     "3000k",
+     "-bufsize",
+     "4000k",
+     "-vf",
+     "scale=640:480",
+     "-c:a",
+     "aac",
+     "-b:a",
+     "128k",
+     "-movflags",
+     "+faststart",
+     "-progress",
+     "pipe:1",
+     "-nostats",
+     "<folder>/Clip_upload.mp4"
+    ]
+   ],
+   "encode": {
+    "missing": true
+   },
+   "label": "an encode not starting",
+   "meta": {
+    "format_name": "avi",
+    "height": 480,
+    "width": 640
+   },
+   "name": "Clip.avi",
+   "reports": [
+    [
+     0,
+     1,
+     "Clip.avi",
+     "Encoding Clip.avi (0%)",
+     0.0
+    ]
+   ],
+   "result": {
+    "error": "FileNotFoundError",
+    "text": "[Errno 2] No such file or directory: 'ffmpeg'"
+   }
+  },
+  {
+   "bytes": "later",
+   "calls": [],
+   "label": "no size to encode",
+   "meta": {
+    "format_name": "avi",
+    "height": 480,
+    "width": 0
+   },
+   "name": "Clip.avi",
+   "reports": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "video has no usable width/height; cannot encode it"
+   }
+  },
+  {
+   "bytes": "later",
+   "calls": [],
+   "label": "a size that does not read",
+   "meta": {
+    "format_name": "avi",
+    "height": 480,
+    "width": "wide"
+   },
+   "name": "Clip.avi",
+   "reports": [],
+   "result": {
+    "error": "ValueError",
+    "text": "invalid literal for int() with base 10: 'wide'"
+   }
+  },
+  {
+   "bytes": "later",
+   "calls": [],
+   "label": "a frame rate that does not read",
+   "meta": {
+    "format_name": "avi",
+    "fps": "fast",
+    "height": 480,
+    "width": 640
+   },
+   "name": "Clip.avi",
+   "reports": [],
+   "result": {
+    "error": "ValueError",
+    "text": "could not convert string to float: 'fast'"
+   }
+  },
+  {
+   "bytes": "later",
+   "calls": [],
+   "label": "a duration that does not read",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": "long",
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "name": "Clip.mp4",
+   "reports": [],
+   "result": {
+    "error": "ValueError",
+    "text": "could not convert string to float: 'long'"
+   }
+  },
+  {
+   "bytes": "later",
+   "calls": [],
+   "label": "a duration of the wrong kind",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": {
+     "a": 1
+    },
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "name": "Clip.mp4",
+   "reports": [],
+   "result": {
+    "error": "TypeError",
+    "text": "float() argument must be a string or a real number, not 'dict'"
+   }
+  },
+  {
+   "bytes": "later",
+   "calls": [],
+   "label": "the probe failing",
+   "meta": null,
+   "name": "Clip.mp4",
+   "reports": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Media preparation probe failed: Media probe failed for Clip.mp4: no streams"
+   }
+  },
+  {
+   "bytes": "later",
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "<folder>/Clip.avi",
+     "-c:v",
+     "libx264",
+     "-preset",
+     "veryfast",
+     "-tune",
+     "zerolatency",
+     "-crf",
+     "22",
+     "-pix_fmt",
+     "yuv420p",
+     "-g",
+     "60",
+     "-maxrate",
+     "3000k",
+     "-bufsize",
+     "4000k",
+     "-vf",
+     "scale=640:480",
+     "-c:a",
+     "aac",
+     "-b:a",
+     "128k",
+     "-movflags",
+     "+faststart",
+     "-progress",
+     "pipe:1",
+     "-nostats",
+     "<folder>/Clip_upload.mp4"
+    ]
+   ],
+   "encode": {
+    "code": 0,
+    "lines": [
+     "out_time_ms=2500000"
+    ],
+    "out": true
+   },
+   "index": 0,
+   "label": "an encode for a job of no items",
+   "meta": {
+    "duration": 10,
+    "format_name": "avi",
+    "height": 480,
+    "width": 640
+   },
+   "name": "Clip.avi",
+   "reports": [
+    [
+     0,
+     0,
+     "Clip.avi",
+     "Encoding Clip.avi (0%)",
+     0.0
+    ],
+    [
+     0,
+     0,
+     "Clip.avi",
+     "Encoding Clip.avi (25%)",
+     25.0
+    ],
+    [
+     0,
+     0,
+     "Clip.avi",
+     "Encoding complete",
+     100.0
+    ]
+   ],
+   "result": {
+    "ok": "<folder>/Clip_upload.mp4"
+   },
+   "total": 0
+  },
+  {
+   "bytes": "later",
+   "calls": [],
+   "label": "an encode with no height",
+   "meta": {
+    "format_name": "avi",
+    "height": null,
+    "width": 640
+   },
+   "name": "Clip.avi",
+   "reports": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "video has no usable width/height; cannot encode it"
+   }
+  }
+ ],
+ "ready": [
+  {
+   "calls": [
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "label": "ready",
+   "logs": [],
+   "result": {
+    "ok": {
+     "catalogue_state": "COMPLETE",
+     "filename": "Clip One.mp4",
+     "id": 7,
+     "representative_path": "<folder>/rep.jpg",
+     "snapshot_state": "READY",
+     "source_channel": "local_upload"
+    }
+   }
+  },
+  {
+   "calls": [],
+   "file": null,
+   "label": "no file",
+   "logs": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Local Upload source is missing or empty: Clip One.mp4"
+   }
+  },
+  {
+   "calls": [],
+   "file": 0,
+   "label": "an empty file",
+   "logs": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Local Upload source is missing or empty: Clip One.mp4"
+   }
+  },
+  {
+   "calls": [],
+   "label": "no row",
+   "logs": [],
+   "media_id": 99,
+   "result": {
+    "error": "RuntimeError",
+    "text": "Local Upload staging record 99 is missing; refusing to send."
+   }
+  },
+  {
+   "calls": [
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "label": "not a local upload",
+   "logs": [
+    [
+     "Local Upload preparation is incomplete for media_id=7: local upload source record",
+     "WARN"
+    ]
+   ],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Local Upload is waiting for local upload source record; scene identification may finish later."
+   },
+   "row": {
+    "source_channel": "-1001"
+   }
+  },
+  {
+   "calls": [
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "label": "no name",
+   "logs": [
+    [
+     "Local Upload preparation is incomplete for media_id=7: saved filename",
+     "WARN"
+    ]
+   ],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Local Upload is waiting for saved filename; scene identification may finish later."
+   },
+   "row": {
+    "filename": "  "
+   }
+  },
+  {
+   "calls": [
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "label": "no inventory",
+   "logs": [
+    [
+     "Local Upload preparation is incomplete for media_id=7: local inventory record",
+     "WARN"
+    ]
+   ],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Local Upload is waiting for local inventory record; scene identification may finish later."
+   },
+   "state": {
+    "catalogue_state": "PENDING"
+   }
+  },
+  {
+   "calls": [
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "label": "no state at all",
+   "logs": [
+    [
+     "Local Upload preparation is incomplete for media_id=7: local inventory record, 36-frame snapshots",
+     "WARN"
+    ]
+   ],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Local Upload is waiting for local inventory record, 36-frame snapshots; scene identification may finish later."
+   },
+   "state": null
+  },
+  {
+   "calls": [
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "label": "snapshots pending",
+   "logs": [
+    [
+     "Local Upload preparation is incomplete for media_id=7: 36-frame snapshots",
+     "WARN"
+    ]
+   ],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Local Upload is waiting for 36-frame snapshots; scene identification may finish later."
+   },
+   "state": {
+    "snapshot_state": "PENDING"
+   }
+  },
+  {
+   "asset": null,
+   "calls": [
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "label": "no representative",
+   "logs": [
+    [
+     "Local Upload preparation is incomplete for media_id=7: representative image",
+     "WARN"
+    ]
+   ],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Local Upload is waiting for representative image; scene identification may finish later."
+   }
+  },
+  {
+   "asset": {
+    "file": null
+   },
+   "calls": [
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "label": "the representative gone",
+   "logs": [
+    [
+     "Local Upload preparation is incomplete for media_id=7: representative image",
+     "WARN"
+    ]
+   ],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Local Upload is waiting for representative image; scene identification may finish later."
+   }
+  },
+  {
+   "asset": {
+    "file": 0
+   },
+   "calls": [
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "label": "the representative empty",
+   "logs": [
+    [
+     "Local Upload preparation is incomplete for media_id=7: representative image",
+     "WARN"
+    ]
+   ],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Local Upload is waiting for representative image; scene identification may finish later."
+   }
+  },
+  {
+   "asset": {
+    "state": "PENDING"
+   },
+   "calls": [
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "label": "the representative not ready",
+   "logs": [
+    [
+     "Local Upload preparation is incomplete for media_id=7: representative image",
+     "WARN"
+    ]
+   ],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Local Upload is waiting for representative image; scene identification may finish later."
+   }
+  },
+  {
+   "asset": {
+    "older": true
+   },
+   "calls": [
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "label": "the newer representative kept",
+   "logs": [],
+   "result": {
+    "ok": {
+     "catalogue_state": "COMPLETE",
+     "filename": "Clip One.mp4",
+     "id": 7,
+     "representative_path": "<folder>/rep.jpg",
+     "snapshot_state": "READY",
+     "source_channel": "local_upload"
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "label": "frames not ready",
+   "logs": [
+    [
+     "Local Upload preparation is incomplete for media_id=7: 36 validated snapshots",
+     "WARN"
+    ]
+   ],
+   "quality": {
+    "frame_count": "many",
+    "ready": false
+   },
+   "result": {
+    "error": "RuntimeError",
+    "text": "Local Upload is waiting for 36 validated snapshots; scene identification may finish later."
+   }
+  },
+  {
+   "calls": [
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "label": "frames too few",
+   "logs": [
+    [
+     "Local Upload preparation is incomplete for media_id=7: 36 validated snapshots",
+     "WARN"
+    ]
+   ],
+   "quality": {
+    "corrupt_frames": [],
+    "frame_count": 35,
+    "ready": true
+   },
+   "result": {
+    "error": "RuntimeError",
+    "text": "Local Upload is waiting for 36 validated snapshots; scene identification may finish later."
+   }
+  },
+  {
+   "calls": [
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "label": "frames counted as text",
+   "logs": [],
+   "quality": {
+    "corrupt_frames": [],
+    "frame_count": "36",
+    "ready": true
+   },
+   "result": {
+    "ok": {
+     "catalogue_state": "COMPLETE",
+     "filename": "Clip One.mp4",
+     "id": 7,
+     "representative_path": "<folder>/rep.jpg",
+     "snapshot_state": "READY",
+     "source_channel": "local_upload"
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "label": "a count that does not read",
+   "logs": [],
+   "quality": {
+    "corrupt_frames": [],
+    "frame_count": "many",
+    "ready": true
+   },
+   "result": {
+    "error": "ValueError",
+    "text": "invalid literal for int() with base 10: 'many'"
+   }
+  },
+  {
+   "calls": [
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "label": "corrupt frames",
+   "logs": [
+    [
+     "Local Upload preparation is incomplete for media_id=7: 36 validated snapshots",
+     "WARN"
+    ]
+   ],
+   "quality": {
+    "corrupt_frames": [
+     "frame_03.jpg"
+    ],
+    "frame_count": 36,
+    "ready": true
+   },
+   "result": {
+    "error": "RuntimeError",
+    "text": "Local Upload is waiting for 36 validated snapshots; scene identification may finish later."
+   }
+  },
+  {
+   "asset": null,
+   "calls": [
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "label": "everything missing",
+   "logs": [
+    [
+     "Local Upload preparation is incomplete for media_id=7: local upload source record, saved filename, local inventory record, 36-frame snapshots, representative image, 36 validated snapshots",
+     "WARN"
+    ]
+   ],
+   "quality": {},
+   "result": {
+    "error": "RuntimeError",
+    "text": "Local Upload is waiting for local upload source record, saved filename, local inventory record, 36-frame snapshots, representative image, 36 validated snapshots; scene identification may finish later."
+   },
+   "row": {
+    "filename": null,
+    "source_channel": null
+   },
+   "state": null
+  },
+  {
+   "calls": [
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "label": "everything missing, quietly",
+   "log": false,
+   "logs": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Local Upload is waiting for local upload source record; scene identification may finish later."
+   },
+   "row": {
+    "source_channel": null
+   }
+  },
+  {
+   "calls": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "ensure": true,
+   "label": "the tables made first",
+   "logs": [],
+   "result": {
+    "ok": {
+     "catalogue_state": "COMPLETE",
+     "filename": "Clip One.mp4",
+     "id": 7,
+     "representative_path": "<folder>/rep.jpg",
+     "snapshot_state": "READY",
+     "source_channel": "local_upload"
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "label": "the validation failing",
+   "logs": [],
+   "quality": "raise",
+   "result": {
+    "error": "OSError",
+    "text": "[Errno 5] Input/output error"
+   }
+  }
+ ],
+ "streamable": [
+  {
+   "filename": "a.mp4",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "streamable": true
+  },
+  {
+   "filename": null,
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "streamable": true
+  },
+  {
+   "filename": "a.mkv",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "matroska,webm",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "streamable": false
+  },
+  {
+   "filename": "a.MOV",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "matroska,webm",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "streamable": true
+  },
+  {
+   "filename": "a.m4v",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "streamable": true
+  },
+  {
+   "filename": "",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": null,
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "streamable": false
+  },
+  {
+   "filename": null,
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": " MP4 , x",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "streamable": true
+  },
+  {
+   "filename": "a.mp4",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "hevc",
+    "width": 1920
+   },
+   "streamable": true
+  },
+  {
+   "filename": "a.mp4",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "H265",
+    "width": 1920
+   },
+   "streamable": true
+  },
+  {
+   "filename": "a.mp4",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "avc1",
+    "width": 1920
+   },
+   "streamable": true
+  },
+  {
+   "filename": "a.mp4",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "vp9",
+    "width": 1920
+   },
+   "streamable": false
+  },
+  {
+   "filename": "a.mp4",
+   "meta": {
+    "audio_codec": "aac",
+    "codec": "h264",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "",
+    "width": 1920
+   },
+   "streamable": true
+  },
+  {
+   "filename": "a.mp4",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": null,
+    "width": 1920
+   },
+   "streamable": false
+  },
+  {
+   "filename": "a.mp4",
+   "meta": {
+    "audio_codec": "mp3",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "streamable": false
+  },
+  {
+   "filename": "a.mp4",
+   "meta": {
+    "audio_codec": "",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "streamable": true
+  },
+  {
+   "filename": "a.mp4",
+   "meta": {
+    "acodec": "opus",
+    "audio_codec": "",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "streamable": false
+  },
+  {
+   "filename": "a.mp4",
+   "meta": {
+    "audio_codec": "MP4A",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "streamable": true
+  },
+  {
+   "filename": "a.mp4",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 0
+   },
+   "streamable": false
+  },
+  {
+   "filename": "a.mp4",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": "1080",
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "streamable": true
+  },
+  {
+   "filename": "a.mp4",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": "tall",
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "streamable": false
+  },
+  {
+   "filename": "a.mp4",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "streamable": false
+  },
+  {
+   "filename": "a.mp4",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": "61.5",
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "streamable": true
+  },
+  {
+   "filename": "a.mp4",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": [
+     1
+    ],
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "streamable": false
+  },
+  {
+   "filename": "a.mp4",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": 5,
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "streamable": true
+  },
+  {
+   "filename": "a.mp4",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": 264,
+    "width": 1920
+   },
+   "streamable": false
+  },
+  {
+   "filename": "a.mp4",
+   "meta": {},
+   "streamable": false
+  },
+  {
+   "filename": "a.mp4",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": -1
+   },
+   "streamable": false
+  },
+  {
+   "filename": "dir/a.TS",
+   "meta": {
+    "audio_codec": "aac",
+    "duration": 60.0,
+    "format_name": "mp4",
+    "height": 1080,
+    "video_codec": "h264",
+    "width": 1920
+   },
+   "streamable": true
+  }
+ ]
+}

@@ -395,8 +395,7 @@ pub fn mp4_index_is_first(path: &Path) -> bool {
 
 /// `_norm_source_path(path)`: the resolved path with `/` and case folded, so a file is known whichever way it is written.
 pub fn norm_source_path(path: &Path) -> String {
-    let absolute = if path.is_absolute() { path.to_path_buf() } else { std::env::current_dir().map(|d| d.join(path)).unwrap_or_else(|_| path.to_path_buf()) };
-    let resolved = crate::local_videos::realpath(&absolute);
+    let resolved = crate::local_videos::realpath(&absolute(path));
     ax_core::text::casefold(&resolved.to_string_lossy().replace('\\', "/"))
 }
 
@@ -601,4 +600,439 @@ pub async fn delete_verified_source_file<P: Pause>(path: &Path, log: Option<&Log
 /// A probe failure as Python raises it.
 pub fn probe_error(path: &Path, detail: &str) -> TransferError {
     TransferError::new("RuntimeError", probe_failure(path, detail))
+}
+
+/// The class of Python's error for a conversion text `int_or0` or `float_or0` gives.
+fn conversion_class(text: &str) -> &'static str {
+    if text.starts_with("int() argument") || text.starts_with("float() argument") {
+        "TypeError"
+    } else {
+        "ValueError"
+    }
+}
+
+fn conversion(text: String) -> TransferError {
+    TransferError::new(conversion_class(&text), text)
+}
+
+/// `str(meta.get(a) or meta.get(b) or "")`
+fn first_text(meta: &Value, keys: &[&str]) -> String {
+    keys.iter().filter_map(|k| meta.get(*k)).find(|v| py_truthy(v)).map(py_str).unwrap_or_default()
+}
+
+/// `media_utils.is_telegram_direct_streamable_meta(meta, filename=)`: an MP4, M4V or MOV (by the probe's container names or the file's
+/// extension) of H.264 or HEVC video with AAC sound or none, with a width, height and duration; false wherever Python's check raises.
+pub fn is_telegram_direct_streamable_meta(meta: &Value, filename: Option<&str>) -> bool {
+    let check = || -> Option<bool> {
+        let format = first_text(meta, &["format_name"]);
+        let mut formats: HashSet<String> = format.split(',').map(|x| x.trim().to_lowercase()).filter(|x| !x.is_empty()).collect();
+        if let Some(name) = filename.filter(|n| !n.is_empty()) {
+            let ext = suffix(&name_of(Path::new(name))).to_lowercase();
+            if matches!(ext.as_str(), ".mp4" | ".m4v" | ".mov") {
+                formats.insert(ext[1..].to_string());
+            }
+        }
+        if !["mp4", "m4v", "mov"].iter().any(|f| formats.contains(*f)) {
+            return Some(false);
+        }
+        let video = first_text(meta, &["video_codec", "codec"]).to_lowercase();
+        let audio = first_text(meta, &["audio_codec", "acodec"]).to_lowercase();
+        if !matches!(video.as_str(), "h264" | "avc" | "avc1" | "hevc" | "h265") {
+            return Some(false);
+        }
+        if !audio.is_empty() && !matches!(audio.as_str(), "aac" | "mp4a") {
+            return Some(false);
+        }
+        Some(int_or0(meta.get("width")).ok()? > 0 && int_or0(meta.get("height")).ok()? > 0 && float_or0(meta.get("duration")).ok()? > 0.0)
+    };
+    check().unwrap_or(false)
+}
+
+/// `media_tools._encoder_args(encoder, height, fps)`: the H.264 encoder's arguments for a picture `height` lines tall (at most 1080)
+/// at `fps`. `style` is `hw_style(encoder)`: what a hardware encoder was found to accept (`full`, or `plain` and others for fewer options).
+pub fn encoder_args(encoder: &str, style: &str, height: i64, fps: f64) -> Vec<String> {
+    let src_height = if height == 0 { 1080 } else { height };
+    let h = src_height.min(1080);
+    let kbps: i64 = if h >= 1000 {
+        6000
+    } else if h >= 700 {
+        3500
+    } else {
+        2000
+    };
+    let fps = if fps == 0.0 || fps.is_nan() { 30.0 } else { fps };
+    let gop = ((fps.max(10.0)) * 2.0).round_ties_even().to_string();
+    let maxrate = format!("{}k", (kbps as f64 * 1.5) as i64);
+    let bufsize = format!("{}k", kbps * 2);
+    let s = |items: &[&str]| items.iter().map(|x| x.to_string()).collect::<Vec<_>>();
+    let bitrate = format!("{kbps}k");
+    let hardware = matches!(encoder, "h264_nvenc" | "h264_qsv" | "h264_amf");
+    if style != "full" && hardware {
+        let pix = if encoder == "h264_qsv" { "nv12" } else { "yuv420p" };
+        let mut args = s(&["-c:v", encoder, "-pix_fmt", pix]);
+        if style == "plain" {
+            args.extend(s(&["-b:v", &bitrate]));
+        }
+        return args;
+    }
+    let rate = s(&["-b:v", &bitrate, "-maxrate", &maxrate, "-bufsize", &bufsize]);
+    let with_rate = |mut head: Vec<String>| {
+        head.extend(rate.clone());
+        head
+    };
+    match encoder {
+        "h264_nvenc" => with_rate(s(&["-c:v", "h264_nvenc", "-preset", "fast", "-pix_fmt", "yuv420p", "-g", &gop])),
+        "h264_qsv" => with_rate(s(&["-c:v", "h264_qsv", "-preset", "faster", "-pix_fmt", "nv12", "-g", &gop])),
+        "h264_amf" => with_rate(s(&["-c:v", "h264_amf", "-quality", "speed", "-pix_fmt", "yuv420p", "-g", &gop])),
+        _ => {
+            let preset = if src_height > 1440 {
+                "ultrafast"
+            } else if src_height >= 1000 {
+                "superfast"
+            } else {
+                "veryfast"
+            };
+            s(&["-c:v", "libx264", "-preset", preset, "-tune", "zerolatency", "-crf", "22", "-pix_fmt", "yuv420p", "-g", &gop, "-maxrate", &maxrate, "-bufsize", &bufsize])
+        }
+    }
+}
+
+/// What `prepare_video_async` needs from the job and the machine.
+pub trait PrepareHost: Sync {
+    /// `probe(ffprobe, src)`, its failure as Python's error.
+    fn probe(&self, src: &Path) -> impl std::future::Future<Output = Result<Value, TransferError>> + Send;
+    /// `ctx.report(completed=, total=, current_item=, operation=, progress=, force=True)`
+    fn report(&self, completed: i64, total: i64, current_item: &str, operation: &str, progress: Option<f64>);
+    /// `media_tools.best_h264_encoder()`
+    fn encoder(&self) -> impl std::future::Future<Output = String> + Send;
+    /// `media_tools.hw_style(encoder)`
+    fn encoder_style(&self, encoder: &str) -> String;
+    /// FFmpeg's index-first copy (`subprocess.Popen(cmd).communicate(timeout=1800)`): its exit code and error output; `Err` when it
+    /// could not run or ran past its time (`FFmpeg faststart remux timed out`).
+    fn remux(&self, cmd: &[String]) -> impl std::future::Future<Output = Result<(i64, String), TransferError>> + Send;
+    /// FFmpeg's encode (`asyncio.create_subprocess_exec`), each line it writes to its output given to `line` as it comes; its exit code
+    /// and error output, or `Err` when it could not start.
+    fn encode(&self, cmd: &[String], line: &(dyn Fn(&str) + Sync)) -> impl std::future::Future<Output = Result<(i64, String), TransferError>> + Send;
+}
+
+/// `(100.0 * done / max(total, 1))`
+fn share(done: f64, total: i64) -> f64 {
+    100.0 * done / total.max(1) as f64
+}
+
+/// The last `n` characters of a text (`text[-n:]`).
+fn last_chars(text: &str, n: usize) -> String {
+    let count = text.chars().count();
+    text.chars().skip(count.saturating_sub(n)).collect()
+}
+
+/// `prepare_video_async(ctx, src, ffmpeg, ffprobe, item_index, total, work_dir)`: the file to send. A file Telegram streams as it is
+/// (`is_telegram_direct_streamable_meta`) is sent as it is when its index already comes first, else copied with its index moved to the
+/// front (`<stem>_faststart.mp4`, the size copied so far reported every 2 seconds); anything else is encoded to H.264 and AAC at most
+/// 1080 lines tall (`<stem>_upload.mp4`, the percentage reported as FFmpeg's progress reports it). Both go to `work_dir` when given
+/// (made if missing), else beside the source. `ffmpeg` is `None` when it is not installed.
+pub async fn prepare_video<H: PrepareHost>(host: &H, src: &Path, ffmpeg: Option<&str>, item_index: i64, total: i64, work_dir: Option<&Path>) -> Result<PathBuf, TransferError> {
+    let name = name_of(src);
+    let meta = host.probe(src).await.map_err(|e| TransferError::new("RuntimeError", format!("Media preparation probe failed: {}", e.text)))?;
+    let duration = float_or0(meta.get("duration")).map_err(conversion)?.max(0.0);
+    let ffmpeg = ffmpeg.filter(|f| !f.is_empty());
+    let target = |tail: &str| -> Result<PathBuf, TransferError> {
+        let file = format!("{}{tail}", stem(&name));
+        match work_dir {
+            Some(dir) => {
+                fs::create_dir_all(dir).map_err(|e| TransferError::new(os_class(&e), os_error(&e, dir, None)))?;
+                Ok(dir.join(file))
+            }
+            None => Ok(src.with_file_name(file)),
+        }
+    };
+    if is_telegram_direct_streamable_meta(&meta, Some(&name)) {
+        let Some(ffmpeg) = ffmpeg else {
+            return Err(TransferError::new("RuntimeError", "FFmpeg is required to place the MP4 index at the start before uploading"));
+        };
+        if mp4_index_is_first(src) {
+            host.report(item_index, total, &name, &format!("Already ready to stream — {name}"), Some(share(item_index as f64, total)));
+            return Ok(src.to_path_buf());
+        }
+        let out = target("_faststart.mp4")?;
+        let s = |x: &str| x.to_string();
+        let cmd = vec![
+            s(ffmpeg),
+            s("-hide_banner"),
+            s("-loglevel"),
+            s("error"),
+            s("-y"),
+            s("-i"),
+            src.to_string_lossy().into_owned(),
+            s("-map"),
+            s("0:v"),
+            s("-map"),
+            s("0:a?"),
+            s("-dn"),
+            s("-sn"),
+            s("-c"),
+            s("copy"),
+            s("-movflags"),
+            s("+faststart"),
+            out.to_string_lossy().into_owned(),
+        ];
+        let size = fs::metadata(src).map(|m| (m.len() as i64).max(1)).unwrap_or(1);
+        let remux = async {
+            let mut run = std::pin::pin!(host.remux(&cmd));
+            let (code, stderr) = loop {
+                match tokio::time::timeout(std::time::Duration::from_secs(2), &mut run).await {
+                    Ok(done) => break done?,
+                    Err(_) => {
+                        let written = if exists(&out) { fs::metadata(&out).map(|m| m.len() as f64).unwrap_or(0.0) } else { 0.0 };
+                        let pct = (100.0 * written / size as f64).min(99.0);
+                        host.report(item_index, total, &name, &format!("Preparing {name} for Telegram (moving its index to the front) · {pct:.0}%"), Some(pct));
+                    }
+                }
+            };
+            if code != 0 {
+                let text = if stderr.is_empty() { "FFmpeg faststart remux failed".to_string() } else { stderr };
+                return Err(TransferError::new("RuntimeError", last_chars(&text, 1200)));
+            }
+            if !out.is_file() || fs::metadata(&out).map(|m| m.len()).unwrap_or(0) == 0 {
+                return Err(TransferError::new("RuntimeError", "FFmpeg faststart remux produced no output"));
+            }
+            Ok(())
+        };
+        remux.await.map_err(|e| TransferError::new("RuntimeError", format!("Could not faststart-remux {name}: {}", e.text)))?;
+        host.report(item_index, total, &name, &format!("Remuxed with +faststart (stream copy) — {name}"), Some(share(item_index as f64, total)));
+        return Ok(out);
+    }
+    let Some(ffmpeg) = ffmpeg else {
+        return Err(TransferError::new("RuntimeError", "FFmpeg is required only for sources that Telegram cannot stream directly"));
+    };
+    let out = target("_upload.mp4")?;
+    let width = int_or0(meta.get("width")).map_err(conversion)?;
+    let height = int_or0(meta.get("height")).map_err(conversion)?;
+    let tall = match meta.get("height") {
+        Some(v) if py_truthy(v) => int_or0(Some(v)).map_err(conversion)?,
+        _ => 1080,
+    };
+    let (w, h) = scale_even(width, height, tall.min(1080)).map_err(|e| TransferError::new("RuntimeError", e))?;
+    let encoder = host.encoder().await;
+    let fps = match meta.get("fps") {
+        Some(v) if py_truthy(v) => float_or0(Some(v)).map_err(conversion)?,
+        _ => 30.0,
+    };
+    let s = |x: &str| x.to_string();
+    let mut cmd = vec![s(ffmpeg), s("-v"), s("error"), s("-y"), s("-i"), src.to_string_lossy().into_owned()];
+    cmd.extend(encoder_args(&encoder, &host.encoder_style(&encoder), h, fps));
+    for x in ["-vf", &format!("scale={w}:{h}"), "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-progress", "pipe:1", "-nostats"] {
+        cmd.push(s(x));
+    }
+    cmd.push(out.to_string_lossy().into_owned());
+    let stage = "Encoding";
+    host.report(item_index, total, &name, &format!("{stage} {name} (0%)"), Some(share(item_index as f64, total)));
+    let last = std::sync::Mutex::new(-1_i64);
+    let line = |raw: &str| {
+        if let Some((pct, overall)) = encode_progress(raw, duration, item_index, total) {
+            let mut last = last.lock().expect("the last percentage");
+            if pct != *last {
+                *last = pct;
+                host.report(item_index, total, &name, &format!("{stage} {name} ({pct}%)"), Some(overall));
+            }
+        }
+    };
+    let (code, stderr) = host.encode(&cmd, &line).await?;
+    let stderr = stderr.trim().to_string();
+    if code != 0 || !exists(&out) {
+        return Err(TransferError::new("RuntimeError", if stderr.is_empty() { format!("FFmpeg failed with exit code {code}") } else { stderr }));
+    }
+    host.report(item_index, total, &name, &format!("{stage} complete"), Some(share((item_index + 1) as f64, total)));
+    Ok(out)
+}
+
+/// One line of FFmpeg's `-progress` output: for `out_time_ms=` the whole percentage of `duration` encoded and the job's overall
+/// percentage; `None` for any other line or one Python cannot read.
+pub fn encode_progress(raw: &str, duration: f64, item_index: i64, total: i64) -> Option<(i64, f64)> {
+    let text = raw.trim();
+    let value = text.strip_prefix("out_time_ms=")?;
+    let micros = py_int(&json!(value))?;
+    let pct = if duration > 0.0 { micros as f64 / 1_000_000.0 / duration * 100.0 } else { 0.0 };
+    let pct = pct.clamp(0.0, 100.0);
+    Some((pct as i64, 100.0 * (item_index as f64 + pct / 100.0) / total.max(1) as f64))
+}
+
+/// What the readiness check needs beside the database.
+pub trait ReadyHost: Sync {
+    /// `thumbnail_cache.local_playback_snapshot_frames_path(video)`
+    fn frames_dir(&self, video: &Path) -> PathBuf;
+    /// `preview_prefetch.frame_quality_sync(frames)`
+    fn frame_quality(&self, frames: &Path) -> Result<Value, TransferError>;
+    /// `resource_registry.ensure_resource_tables(db)`
+    fn ensure_resource_tables(&self) -> Result<(), TransferError>;
+    /// `db.log(message, level)`
+    fn log(&self, message: &str, level: &str);
+}
+
+fn cell(v: ax_db::rusqlite::types::ValueRef<'_>) -> Value {
+    use ax_db::rusqlite::types::ValueRef;
+    match v {
+        ValueRef::Null => Value::Null,
+        ValueRef::Integer(i) => json!(i),
+        ValueRef::Real(f) => json!(f),
+        ValueRef::Text(t) => json!(String::from_utf8_lossy(t)),
+        ValueRef::Blob(b) => json!(String::from_utf8_lossy(b)),
+    }
+}
+
+fn db_error(e: ax_db::rusqlite::Error) -> TransferError {
+    TransferError::new("OperationalError", e.to_string())
+}
+
+/// `str(value or "")`
+fn text_of(v: Option<&Value>) -> String {
+    v.filter(|v| py_truthy(v)).map(py_str).unwrap_or_default()
+}
+
+fn nonempty_file(p: &Path) -> bool {
+    p.is_file() && fs::metadata(p).map(|m| m.len() > 0).unwrap_or(false)
+}
+
+/// `_require_local_upload_assets_ready(db, media_id, video_path, log=, ensure=)`: the staged row of a local video (`id`,
+/// `source_channel`, `filename`, `catalogue_state`, `snapshot_state`, `representative_path`), refused unless the file is there and
+/// not empty, the row is a `local_upload` one with a name, its inventory is `COMPLETE`, its snapshots `READY`, its representative
+/// still is a file, and its 36 frames are validated. What is missing is logged as a warning (with `log`) and named in the error.
+pub fn require_local_upload_assets_ready<H: ReadyHost>(
+    conn: &Connection,
+    host: &H,
+    media_id: i64,
+    video: &Path,
+    log: bool,
+    ensure: bool,
+) -> Result<Map<String, Value>, TransferError> {
+    if !nonempty_file(video) {
+        return Err(TransferError::new("RuntimeError", format!("Local Upload source is missing or empty: {}", name_of(video))));
+    }
+    if ensure {
+        host.ensure_resource_tables()?;
+    }
+    let sql = "SELECT m.id,m.source_channel,m.filename,rs.catalogue_state,rs.snapshot_state,\
+               (SELECT ar.path FROM asset_registry ar WHERE ar.media_id=m.id \
+               AND ar.asset_type='PLAYBACK_REPRESENTATIVE' AND ar.state='READY' \
+               ORDER BY ar.updated_at DESC LIMIT 1) representative_path \
+               FROM media m LEFT JOIN resource_state rs ON rs.media_id=m.id WHERE m.id=? LIMIT 1";
+    let keys = ["id", "source_channel", "filename", "catalogue_state", "snapshot_state", "representative_path"];
+    let row = conn
+        .query_row(sql, [media_id], |r| {
+            let mut m = Map::new();
+            for (i, k) in keys.iter().enumerate() {
+                m.insert(k.to_string(), cell(r.get_ref(i)?));
+            }
+            Ok(m)
+        })
+        .optional()
+        .map_err(db_error)?;
+    let Some(details) = row else {
+        return Err(TransferError::new("RuntimeError", format!("Local Upload staging record {media_id} is missing; refusing to send.")));
+    };
+    let mut missing: Vec<&str> = Vec::new();
+    if text_of(details.get("source_channel")) != "local_upload" {
+        missing.push("local upload source record");
+    }
+    if text_of(details.get("filename")).trim().is_empty() {
+        missing.push("saved filename");
+    }
+    if text_of(details.get("catalogue_state")) != "COMPLETE" {
+        missing.push("local inventory record");
+    }
+    if text_of(details.get("snapshot_state")) != "READY" {
+        missing.push("36-frame snapshots");
+    }
+    let representative = details.get("representative_path").filter(|v| py_truthy(v)).map(|v| PathBuf::from(py_str(v)));
+    if !representative.as_deref().is_some_and(nonempty_file) {
+        missing.push("representative image");
+    }
+    let quality = host.frame_quality(&host.frames_dir(video))?;
+    // Python's `or` reads the count only for a ready set, so only then can a count it cannot read fail the check
+    let incomplete = !quality.get("ready").is_some_and(py_truthy)
+        || int_or0(quality.get("frame_count")).map_err(conversion)? != crate::delivery_assets::FRAME_COUNT
+        || quality.get("corrupt_frames").is_some_and(py_truthy);
+    if incomplete {
+        missing.push("36 validated snapshots");
+    }
+    if !missing.is_empty() {
+        let reason = missing.join(", ");
+        if log {
+            host.log(&format!("Local Upload preparation is incomplete for media_id={media_id}: {reason}"), "WARN");
+        }
+        return Err(TransferError::new("RuntimeError", format!("Local Upload is waiting for {reason}; scene identification may finish later.")));
+    }
+    Ok(details)
+}
+
+/// `_already_prepared_local_media(db, media_items, counter)`: the videos an earlier run already staged and validated, by their resolved
+/// path case folded, each with the record the preparation job would give (`media_id`, `channel_id`, `message_id`, `filename`, `path`,
+/// `oshash`, `metadata`, `identity_preflight`). A video is reused only when its row (by the id from its content hash) still has the
+/// file's size and every readiness check passes; anything that fails or does not read is left to the preparation job. `done` counts
+/// the videos checked.
+pub fn already_prepared_local_media<H: ReadyHost>(conn: &Connection, host: &H, items: &[Value], done: &std::sync::atomic::AtomicI64) -> Result<Map<String, Value>, TransferError> {
+    host.ensure_resource_tables()?;
+    let check = |item: &Value| -> Option<(String, Value)> {
+        let oshash = text_of(item.get("oshash")).trim().to_string();
+        if oshash.is_empty() {
+            return None;
+        }
+        let path = PathBuf::from(crate::local_scan::pathlib_text(&py_str(item.get("path")?)));
+        let message_id = local_message_id(&oshash);
+        let row: Option<(i64, Value)> = conn
+            .query_row("SELECT id,size FROM media WHERE source_channel='local_upload' AND source_message_id=?", [message_id], |r| {
+                Ok((r.get(0)?, cell(r.get_ref(1)?)))
+            })
+            .optional()
+            .ok()?;
+        let (media_id, size) = row?;
+        let signature = item.get("metadata_signature").filter(|v| py_truthy(v)).cloned().unwrap_or(json!({}));
+        let wanted = match get_or(&signature, "size", Value::Null).ok()? {
+            v if py_truthy(&v) => int_or0(Some(&v)).ok()?,
+            _ => -1,
+        };
+        if int_or0(Some(&size)).ok()? != wanted {
+            return None;
+        }
+        require_local_upload_assets_ready(conn, host, media_id, &path, false, false).ok()?;
+        let metadata = match item.get("metadata") {
+            Some(v) if !py_truthy(v) => json!({}),
+            None => json!({}),
+            Some(v @ Value::Object(_)) => v.clone(),
+            Some(_) => return None,
+        };
+        let filename = match item.get("filename") {
+            Some(v) if py_truthy(v) => py_str(v),
+            _ => name_of(&path),
+        };
+        let key = ax_core::text::casefold(&crate::local_videos::realpath(&absolute(&path)).to_string_lossy());
+        Some((
+            key,
+            json!({"media_id": media_id, "channel_id": "local_upload", "message_id": message_id, "filename": filename, "path": path.to_string_lossy(),
+                   "oshash": oshash, "metadata": metadata, "identity_preflight": null}),
+        ))
+    };
+    let mut ready = Map::new();
+    for item in items {
+        let found = check(item);
+        done.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        if let Some((key, record)) = found {
+            ready.insert(key, record);
+        }
+    }
+    Ok(ready)
+}
+
+fn absolute(path: &Path) -> PathBuf {
+    if path.is_absolute() {
+        path.to_path_buf()
+    } else {
+        std::env::current_dir().map(|d| d.join(path)).unwrap_or_else(|_| path.to_path_buf())
+    }
+}
+
+/// `_filter_local_upload_candidates(db, videos)`: the videos Local Upload may send, and those Content Automation owns.
+pub fn filter_local_upload_candidates(conn: &Connection, videos: &[PathBuf]) -> (Vec<PathBuf>, Vec<PathBuf>) {
+    let owned = automation_owned_paths(conn);
+    videos.iter().cloned().partition(|v| !owned.contains(&norm_source_path(v)))
 }
