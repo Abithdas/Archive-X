@@ -37,6 +37,7 @@ pub mod send_copy;
 pub mod send_retry;
 pub mod send_settings;
 pub mod send_video;
+pub mod snapshot_frames;
 pub mod split;
 pub mod split_send;
 pub mod thumbnail_capture;
