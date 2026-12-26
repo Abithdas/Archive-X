@@ -49,6 +49,7 @@ pub mod transfer;
 pub mod transfer_manager;
 pub mod transport;
 pub mod uploader;
+pub mod vertical_archiver;
 
 use std::fmt;
 use std::future::Future;
