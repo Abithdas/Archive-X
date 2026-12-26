@@ -2530,8 +2530,14 @@ pub trait SendHost: PlanHost {
     fn verify_delivery(&self, video_id: i64, thumb_id: i64, expected_name: &str) -> impl std::future::Future<Output = Result<(bool, String), TransferError>> + Send;
     /// `verify_split_delivery(client, destination, split)`
     fn verify_split(&self, split: &Value) -> impl std::future::Future<Output = Result<(bool, String), TransferError>> + Send;
-    /// `client.get_messages(destination, ids=message_id) is not None`
-    fn message_exists(&self, message_id: i64) -> impl std::future::Future<Output = Result<bool, TransferError>> + Send;
+    /// `client.get_messages(destination, ids=message_id)`
+    fn get_message(&self, message_id: i64) -> impl std::future::Future<Output = Result<Option<crate::Message>, TransferError>> + Send;
+    /// `verify_destination_pair(client, destination, video_id, thumb_id, expected_video_name=, require_native_video=True)`
+    fn verify_pair(&self, video_id: i64, thumb_id: i64, expected_name: &str) -> impl std::future::Future<Output = Result<(bool, String), TransferError>> + Send;
+    /// `ensure_local_video_cover(client, destination, message_id, cover_bytes)`
+    fn ensure_cover(&self, message_id: i64, cover: &[u8]) -> impl std::future::Future<Output = Result<(), TransferError>> + Send;
+    /// `split_files.finalize_split_group(ctx.db, group_id, status=)` (its errors are ignored).
+    fn finalize_split_group(&self, group_id: &str, status: &str) -> Result<(), TransferError>;
     /// `_commit_verified_local_delivery(ctx, ...)` ([`commit_verified_local_delivery`]).
     fn commit(&self, commit: &LocalCommit<'_>) -> impl std::future::Future<Output = Result<Value, TransferError>> + Send;
     /// `_delete_verified_source_file(video, ctx.db.log)`
@@ -2737,11 +2743,24 @@ async fn send_one<T: TelegramApi, H: SendHost>(
         CatalogueHost::report(host, ii + 1, tt, &name, "Skipped oversized file", None, true);
         return Ok(Next::Done);
     }
-    let pending = plan.pending_delivery.get(&key).filter(|v| py_truthy(v)).cloned().unwrap_or(json!({}));
+    let pending = match plan.pending_delivery.get(&key).filter(|v| py_truthy(v)) {
+        None => Map::new(),
+        Some(Value::Object(m)) => m.clone(),
+        Some(other) => return Err(TransferError::new("AttributeError", no_get(other))),
+    };
     let entry = manifest_entry_of(&plan.state, video)?;
+    if pending.get("video_id").is_some_and(py_truthy) && pending.get("split_delivery").is_some_and(Value::is_object) {
+        recover_split_delivery(api, host, plan, video, pending.clone(), &entry).await?;
+        return Ok(Next::Done);
+    }
     if pending.get("video_id").is_some_and(py_truthy) {
-        // The recovery of a delivery a crash interrupted (lines 1637-1922 of `run`) is the next batch's.
-        return Err(TransferError::new("NotImplementedError", "the recovery of a saved Telegram delivery is not ported yet"));
+        if recover_pair_delivery(api, host, plan, i, video, pending.clone(), &entry).await? {
+            return Ok(Next::Done);
+        }
+        if pending.get("stage").filter(|v| py_truthy(v)).map(py_str).unwrap_or_default() != "send_started" {
+            plan.pending_delivery.shift_remove(&key);
+            save_progress(host, plan, &["pending_delivery"]);
+        }
     }
     let entry_text = |k: &str| entry.get(k).filter(|v| py_truthy(v)).map(py_str).unwrap_or_default();
     let mut source_oshash: Option<String> = Some(py_strip(&entry_text("oshash")).to_string()).filter(|s| !s.is_empty());
@@ -3023,7 +3042,7 @@ async fn deliver<T: TelegramApi, H: SendHost>(
     let (verified, why) = match &sent.split {
         Some(split) => {
             let (mut ok, mut why) = host.verify_split(split).await?;
-            if ok && !host.message_exists(thumb_id).await? {
+            if ok && host.get_message(thumb_id).await?.is_none() {
                 (ok, why) = (false, "The split upload contact sheet is missing".into());
             }
             (ok, why)
@@ -3168,5 +3187,325 @@ fn thousands_i(n: i64) -> String {
         format!("-{}", thousands(n.unsigned_abs() as usize))
     } else {
         thousands(n as usize)
+    }
+}
+
+/// `str(manifest_entry.get(k) or pending.get(k) or "")`
+fn entry_or_pending(entry: &Map<String, Value>, pending: &Map<String, Value>, k: &str) -> String {
+    entry.get(k).filter(|v| py_truthy(v)).or_else(|| pending.get(k).filter(|v| py_truthy(v))).map(py_str).unwrap_or_default()
+}
+
+/// `str(pending.get(k) or "")`
+fn pending_text(pending: &Map<String, Value>, k: &str) -> String {
+    pending.get(k).filter(|v| py_truthy(v)).map(py_str).unwrap_or_default()
+}
+
+/// A recovered delivery recorded as verified: the file, its content hash, its checkpoint cleared and its failure forgotten.
+fn record_recovered<H: SendHost>(host: &H, plan: &mut UploadPlan, key: &str, oshash: &str) {
+    plan.uploaded.insert(key.to_string());
+    if !oshash.is_empty() {
+        plan.uploaded_hashes.insert(oshash.to_string());
+    }
+    plan.pending_delivery.shift_remove(key);
+    plan.failed.shift_remove(key);
+    save_progress(host, plan, &["uploaded", "uploaded_hashes", "pending_delivery", "failed"]);
+}
+
+/// `"source deleted." / "source retained by setting." / "source could not be deleted."` and its level, after the source's removal.
+async fn removal_note<H: SendHost>(host: &H, plan: &UploadPlan, video: &Path) -> (&'static str, &'static str) {
+    let deleted = if plan.delete_local_after_delivery { host.delete_source(video).await } else { false };
+    if deleted {
+        ("source deleted.", "INFO")
+    } else if !plan.delete_local_after_delivery {
+        ("source retained by setting.", "INFO")
+    } else {
+        ("source could not be deleted.", "WARN")
+    }
+}
+
+/// The recovery of a split delivery a crash interrupted (`run`): its volumes are checked again, its primary volume and its contact
+/// sheet found (the sheet published again when missing; it must follow every volume), and the delivery recorded, without uploading
+/// a volume again. Anything that does not verify keeps the source and checkpoint and stops the job.
+async fn recover_split_delivery<T: TelegramApi, H: SendHost>(
+    api: &T,
+    host: &H,
+    plan: &mut UploadPlan,
+    video: &Path,
+    mut pending: Map<String, Value>,
+    entry: &Map<String, Value>,
+) -> Result<(), TransferError> {
+    let key = video.to_string_lossy().into_owned();
+    let name = name_of(video);
+    let split = pending.get("split_delivery").cloned().unwrap_or(json!({}));
+    let attempt: Result<(), TransferError> = async {
+        let (valid, reason) = host.verify_split(&split).await?;
+        if !valid {
+            if crate::delivery_pipeline::split_verification_is_definite_failure(&reason) {
+                let group = split.get("group_id").filter(|v| py_truthy(v)).map(py_str).unwrap_or_default();
+                let _ = host.finalize_split_group(&group, "INCOMPLETE");
+            }
+            return Err(runtime(format!("Saved split-volume sequence is not currently verifiable: {reason}")));
+        }
+        let primary_id = int_or0(pending.get("video_id")).map_err(conversion)?;
+        let Some(primary) = host.get_message(primary_id).await? else {
+            return Err(runtime("The primary split volume disappeared during recovery"));
+        };
+        let recover_hash = Some(py_strip(&pending_text(&pending, "oshash")).to_string()).filter(|h| !h.is_empty());
+        let recover_meta = Value::Object(dict_or_empty(entry.get("probe"))?);
+        let meta_arg = if py_truthy(&recover_meta) { recover_meta.clone() } else { Value::Null };
+        let (rep, sheet) = host.delivery_assets(video, recover_hash.as_deref(), &meta_arg, None).await?;
+        let mut thumb_id = int_or0(pending.get("thumb_id")).map_err(conversion)?;
+        let found = if thumb_id != 0 { host.get_message(thumb_id).await? } else { None };
+        if found.is_none() {
+            let stem = video.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
+            let peer = plan.destination.peer;
+            thumb_id = publish_checkpointed_contact_sheet(api, host, peer, &sheet, &format!("{stem}.jpg"), &key, &pending, &mut plan.pending_delivery, &mut plan.state).await?;
+        }
+        if thumb_id == 0 || host.get_message(thumb_id).await?.is_none() {
+            return Err(runtime("Telegram split-upload contact sheet could not be verified during recovery"));
+        }
+        let parts = split.get("parts").map(|p| py_iter(p).map_err(|e| TransferError::new("TypeError", e))).transpose()?.unwrap_or_default();
+        let mut last = None;
+        for part in &parts {
+            let id = int_or0(part.get("message_id")).map_err(conversion)?;
+            last = Some(last.map_or(id, |m: i64| m.max(id)));
+        }
+        let Some(last) = last else { return Err(TransferError::new("ValueError", "max() arg is an empty sequence")) };
+        if thumb_id <= last {
+            return Err(runtime("Recovered contact sheet must follow all split volumes"));
+        }
+        let caption = entry_or_pending(entry, &pending, "caption");
+        for (k, v) in [
+            ("stage", json!("pair_sent")),
+            ("video_id", json!(primary_id)),
+            ("thumb_id", json!(thumb_id)),
+            ("split_delivery", split.clone()),
+            ("filename", json!(name)),
+            ("caption", json!(caption)),
+        ] {
+            pending.insert(k.into(), v);
+        }
+        plan.pending_delivery.insert(key.clone(), Value::Object(pending.clone()));
+        save_progress(host, plan, &["pending_delivery"]);
+        let oshash = py_strip(&pending_text(&pending, "oshash")).to_lowercase();
+        let entry_value = Value::Object(entry.clone());
+        let commit = LocalCommit {
+            destination: &plan.destination,
+            destination_channel: &plan.dest_id,
+            source_path: video,
+            upload_path: None,
+            prepared_media_id: first_int(&[(entry, "media_id"), (&pending, "media_id")])?,
+            source_message_id: first_int(&[(entry, "media_message_id"), (&pending, "source_message_id")])?,
+            source_oshash: &oshash,
+            video_id: primary_id,
+            thumb_id,
+            video_meta: &recover_meta,
+            caption: &caption,
+            manifest_entry: Some(&entry_value),
+            representative_path: Some(&rep),
+            destination_message: Some(&primary),
+            split_delivery: Some(&split),
+        };
+        host.commit(&commit).await?;
+        record_recovered(host, plan, &key, &oshash);
+        let (note, level) = removal_note(host, plan, video).await;
+        CatalogueHost::log_event(host, &format!("Upload Local Files: recovered verified split upload for {name}; {note}"), level, "", Value::Null);
+        let _ = host.cleanup_delivery_artifacts(video);
+        Ok(())
+    }
+    .await;
+    if let Err(e) = attempt {
+        plan.failed.insert(key.clone(), json!(format!("Split upload recovery pending: {}", reason_full(&e))));
+        save_progress(host, plan, &["failed", "pending_delivery"]);
+        CatalogueHost::log_event(
+            host,
+            &format!("Upload Local Files: could not safely recover split delivery for {name}; retaining its local source and checkpoint: {}", reason_full(&e)),
+            "WARN",
+            "",
+            Value::Null,
+        );
+        return Err(runtime(format!(
+            "Split upload for {name} has a saved Telegram checkpoint but could not be verified. Its source and checkpoint were retained to avoid duplicate delivery. Check the destination channel and retry."
+        )));
+    }
+    Ok(())
+}
+
+/// The recovery of a delivery a crash interrupted after Telegram took its video (`run`'s two-phase recovery): a saved pair has its
+/// cover repaired and is verified; a video without its contact sheet has the sheet published and the pair verified; either is then
+/// recorded without sending the video again (`true`). A saved message that is not a video, or a recovery that fails before anything
+/// on Telegram is known, lets the file be sent again (`false`); one whose state on Telegram is uncertain, or that verified but could
+/// not be recorded, keeps the source and checkpoint and stops the job.
+async fn recover_pair_delivery<T: TelegramApi, H: SendHost>(
+    api: &T,
+    host: &H,
+    plan: &mut UploadPlan,
+    i: usize,
+    video: &Path,
+    pending: Map<String, Value>,
+    entry: &Map<String, Value>,
+) -> Result<bool, TransferError> {
+    let key = video.to_string_lossy().into_owned();
+    let name = name_of(video);
+    let total = plan.total;
+    let mut verified = false;
+    let mut uncertain = true;
+    let attempt: Result<bool, TransferError> = async {
+        let video_id = int_or0(pending.get("video_id")).map_err(conversion)?;
+        let thumb_id = int_or0(pending.get("thumb_id")).map_err(conversion)?;
+        let recover_hash = Some(py_strip(&pending_text(&pending, "oshash")).to_string()).filter(|h| !h.is_empty());
+        let recover_meta = Value::Object(dict_or_empty(entry.get("probe"))?);
+        let meta_arg = if py_truthy(&recover_meta) { recover_meta.clone() } else { Value::Null };
+        let caption = entry_or_pending(entry, &pending, "caption");
+        let oshash = py_strip(&pending_text(&pending, "oshash")).to_lowercase();
+        let entry_value = Value::Object(entry.clone());
+        if video_id != 0 && thumb_id != 0 {
+            let (_rep, sheet) = host.delivery_assets(video, recover_hash.as_deref(), &meta_arg, None).await?;
+            let cover = fs::read(&sheet).map_err(|e| missing_error(e, &sheet))?;
+            host.ensure_cover(video_id, &cover).await?;
+            let (ok, why) = host.verify_pair(video_id, thumb_id, &name).await?;
+            if !ok {
+                return Err(runtime(format!("Existing Telegram pair is not yet verifiable ({why}); keeping its recovery checkpoint to avoid a duplicate.")));
+            }
+            uncertain = false;
+            verified = true;
+            let commit = LocalCommit {
+                destination: &plan.destination,
+                destination_channel: &plan.dest_id,
+                source_path: video,
+                upload_path: None,
+                prepared_media_id: first_int(&[(entry, "media_id"), (&pending, "media_id")])?,
+                source_message_id: first_int(&[(entry, "media_message_id"), (&pending, "source_message_id")])?,
+                source_oshash: &oshash,
+                video_id,
+                thumb_id,
+                video_meta: &recover_meta,
+                caption: &caption,
+                manifest_entry: Some(&entry_value),
+                representative_path: None,
+                destination_message: None,
+                split_delivery: None,
+            };
+            host.commit(&commit).await?;
+            record_recovered(host, plan, &key, &oshash);
+            let (note, level) = removal_note(host, plan, video).await;
+            CatalogueHost::log_event(host, &format!("Upload Local Files: recovered verified upload for {name}; {note}"), level, "", Value::Null);
+            return Ok(true);
+        }
+        if video_id == 0 {
+            return Ok(false);
+        }
+        let remote = host.get_message(video_id).await?;
+        let Some(remote) = remote.filter(crate::cover::is_video_message) else {
+            uncertain = false;
+            CatalogueHost::log_event(host, &format!("Upload Local Files: pending video message {video_id} was not found as a video; it can be retried."), "WARN", "", Value::Null);
+            return Ok(false);
+        };
+        CatalogueHost::report(
+            host,
+            i as i64,
+            total as i64,
+            &name,
+            &format!("Preparing 36-frame Telegram contact sheet: {name}"),
+            Some(share(i as f64, total as i64)),
+            true,
+        );
+        let (rep, sheet) = host.delivery_assets(video, recover_hash.as_deref(), &meta_arg, None).await?;
+        if fs::metadata(&sheet).map(|m| m.len() == 0).unwrap_or(true) {
+            return Err(runtime("Could not prepare recovery contact sheet"));
+        }
+        let cover = fs::read(&sheet).map_err(|e| missing_error(e, &sheet))?;
+        host.ensure_cover(video_id, &cover).await?;
+        let stem = video.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
+        let peer = plan.destination.peer;
+        let thumb_id = publish_checkpointed_contact_sheet(api, host, peer, &sheet, &format!("{stem}.jpg"), &key, &pending, &mut plan.pending_delivery, &mut plan.state).await?;
+        if thumb_id == 0 {
+            return Err(runtime("Telegram did not return a thumbnail message ID during recovery"));
+        }
+        let thumbnail_source = Some(pending_text(&pending, "thumbnail_source")).filter(|s| !s.is_empty()).unwrap_or_else(|| "recovered".into());
+        let record = json!({
+            "video_id": video_id, "thumb_id": thumb_id, "oshash": pending_text(&pending, "oshash"), "thumbnail_source": thumbnail_source,
+            "media_id": first_int(&[(entry, "media_id"), (&pending, "media_id")])?,
+            "source_message_id": first_int(&[(entry, "media_message_id"), (&pending, "source_message_id")])?,
+            "filename": name, "caption": caption,
+        });
+        plan.pending_delivery.insert(key.clone(), record);
+        save_progress(host, plan, &["pending_delivery"]);
+        let (ok, why) = host.verify_pair(video_id, thumb_id, &name).await?;
+        if !ok {
+            return Err(runtime(format!("Recovered video exists but destination verification failed: {why}")));
+        }
+        uncertain = false;
+        verified = true;
+        let commit = LocalCommit {
+            destination: &plan.destination,
+            destination_channel: &plan.dest_id,
+            source_path: video,
+            upload_path: None,
+            prepared_media_id: first_int(&[(entry, "media_id"), (&pending, "media_id")])?,
+            source_message_id: first_int(&[(entry, "media_message_id"), (&pending, "source_message_id")])?,
+            source_oshash: &oshash,
+            video_id,
+            thumb_id,
+            video_meta: &recover_meta,
+            caption: &caption,
+            manifest_entry: Some(&entry_value),
+            representative_path: Some(&rep),
+            destination_message: Some(&remote),
+            split_delivery: None,
+        };
+        host.commit(&commit).await?;
+        record_recovered(host, plan, &key, &oshash);
+        let (note, level) = removal_note(host, plan, video).await;
+        CatalogueHost::log_event(host, &format!("Upload Local Files: recovered previously sent video {name}; {note}"), level, "", Value::Null);
+        Ok(true)
+    }
+    .await;
+    match attempt {
+        Ok(done) => Ok(done),
+        Err(e) if verified => {
+            plan.failed.insert(key.clone(), json!(format!("Verified Telegram delivery is awaiting Library registration: {}", reason_full(&e))));
+            save_progress(host, plan, &["failed", "pending_delivery"]);
+            CatalogueHost::log_event(
+                host,
+                &format!(
+                    "Upload Local Files: {name} exists and verifies on Telegram, but Library/ledger registration did not finish; keeping its pending checkpoint and local source for safe retry: {}",
+                    reason_full(&e)
+                ),
+                "ERROR",
+                "",
+                Value::Null,
+            );
+            Err(runtime(format!(
+                "{name} is already on Telegram and verified, but Archive X registration is pending. The local source and recovery checkpoint were kept; retry this job to finish registration."
+            )))
+        }
+        Err(e) if uncertain => {
+            plan.failed.insert(key.clone(), json!(format!("Telegram delivery status is uncertain: {}", reason_full(&e))));
+            save_progress(host, plan, &["failed", "pending_delivery"]);
+            CatalogueHost::log_event(
+                host,
+                &format!(
+                    "Upload Local Files: could not safely reconcile pending Telegram delivery for {name}; keeping the checkpoint and source rather than risking a duplicate: {}",
+                    reason_full(&e)
+                ),
+                "WARN",
+                "",
+                Value::Null,
+            );
+            Err(runtime(format!(
+                "Could not verify the existing Telegram post for {name}; the local source and recovery checkpoint were kept to avoid uploading a duplicate. Retry after the connection recovers."
+            )))
+        }
+        Err(e) => {
+            CatalogueHost::log_event(
+                host,
+                &format!("Upload Local Files: pending delivery recovery failed for {name}: {}; retrying upload.", reason_full(&e)),
+                "WARN",
+                "",
+                Value::Null,
+            );
+            Ok(false)
+        }
     }
 }

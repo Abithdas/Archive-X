@@ -298,7 +298,8 @@ class Db:
 
     @contextlib.contextmanager
     def reading_unfiltered(self):
-        yield self.conn
+        with self.lock:   # one connection read from the prepared check's worker threads: one at a time, as a real connection pool serves them
+            yield self.conn
 
     def log(self, message, level="INFO"):
         self.logs.append([message, level])

@@ -8,7 +8,7 @@ use std::sync::atomic::Ordering;
 use ax_telegram::fake::FakeTelegram;
 use ax_telegram::transfer_manager::TransferError;
 use ax_telegram::uploader::*;
-use ax_telegram::Message;
+use ax_telegram::{Document, Message};
 use serde_json::{json, Value};
 
 mod upload_world;
@@ -169,7 +169,11 @@ impl SendHost for Host<'_> {
         };
         let sheet = place.join(format!("{stem}-sheet.jpg"));
         fs::write(&rep, b"rep").unwrap();
-        if !(self.flag("no_sheet") && display_filename.is_some()) {
+        let recovering = display_filename.is_none() && self.state.get("pending_delivery").and_then(|p| p.get(&*video.to_string_lossy())).is_some();
+        let recover_sheet = self.case.get("recover_sheet").and_then(Value::as_str);
+        if recover_sheet == Some("empty") && recovering {
+            fs::write(&sheet, b"").unwrap();
+        } else if !((self.flag("no_sheet") && display_filename.is_some()) || (recover_sheet == Some("missing") && recovering)) {
             fs::write(&sheet, b"sheet").unwrap();
         }
         Ok((rep, sheet))
@@ -233,9 +237,45 @@ impl SendHost for Host<'_> {
         self.verified(split["logical_filename"].as_str().unwrap())
     }
 
-    async fn message_exists(&self, message_id: i64) -> Result<bool, TransferError> {
-        self.push(json!(["message_exists", message_id]));
-        Ok(!self.flag("thumb_missing"))
+    async fn get_message(&self, message_id: i64) -> Result<Option<Message>, TransferError> {
+        self.push(json!(["get_message", message_id]));
+        let fallback = if self.flag("thumb_missing") { "missing" } else { "other" };
+        let kind = self.case.get("messages").and_then(|m| m.get(message_id.to_string())).and_then(Value::as_str).unwrap_or(fallback);
+        let video = Document { id: 1, access_hash: 0, file_reference: vec![], name: String::new(), mime: "video/mp4".into(), size: 0, video: None, cover: None };
+        match kind {
+            "raise" => Err(TransferError::new("ConnectionError", "Telegram is unreachable")),
+            "missing" => Ok(None),
+            kind => Ok(Some(Message {
+                id: message_id,
+                peer: -1001000000010,
+                text: String::new(),
+                date: String::new(),
+                document: (kind == "video").then_some(video),
+                photo: None,
+                forwarded_from: None,
+            })),
+        }
+    }
+
+    async fn verify_pair(&self, video_id: i64, thumb_id: i64, expected_name: &str) -> Result<(bool, String), TransferError> {
+        self.push(json!(["verify_pair", [video_id, thumb_id, expected_name, true]]));
+        Ok(match self.case.get("pair").and_then(|p| p.get(expected_name)) {
+            Some(v) => (v[0].as_bool().unwrap(), v[1].as_str().unwrap().into()),
+            None => (true, "verified".into()),
+        })
+    }
+
+    async fn ensure_cover(&self, message_id: i64, cover: &[u8]) -> Result<(), TransferError> {
+        self.push(json!(["ensure_cover", [message_id, cover.len()]]));
+        if self.flag("cover_fail") {
+            return Err(TransferError::new("RuntimeError", "the cover could not be repaired"));
+        }
+        Ok(())
+    }
+
+    fn finalize_split_group(&self, group_id: &str, status: &str) -> Result<(), TransferError> {
+        self.push(json!(["finalize_split_group", [group_id, status]]));
+        Ok(())
     }
 
     async fn commit(&self, c: &LocalCommit<'_>) -> Result<Value, TransferError> {

@@ -36,7 +36,7 @@ from gen_uploader_plan_vectors import DST, HD, MTIME_NS, TWO, WALL, WORLD, Async
 from gen_uploader_prepare_vectors import norm  # noqa: E402
 
 from telegram_archive.core import resource_registry, size_optimizer, split_files, upload_limits, video_locks  # noqa: E402
-from telegram_archive.engines import delivery_pipeline, preview_prefetch, thumbnail_cache, transfer_progress  # noqa: E402
+from telegram_archive.engines import delivery_pipeline, preview_prefetch, telegram_sender, thumbnail_cache, transfer_progress  # noqa: E402
 from telegram_archive.engines import uploader as u  # noqa: E402
 from telegram_archive.engines.telegram_sender import LocalVideoCoverError  # noqa: E402
 from telegram_archive.jobs.context import JobCancelled, JobSkipped  # noqa: E402
@@ -108,6 +108,79 @@ CASES = [
     {"label": "a job cancelled within a send", "files": [TWO[1]], "cancel_at": 3},
     {"label": "a video losing readiness before sending", "lose": ["a.mp4"]},
     {"label": "a source gone before sending", "files": [TWO[1]], "vanish": ["b.mp4"]},
+    {"label": "a saved pair verified and recorded", "files": [TWO[1]],
+     "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5, "thumb_id": 6, "oshash": " B-Oshash ", "caption": "<i>b</i>", "media_id": 3}}}},
+    {"label": "a saved pair kept by the setting", "files": [TWO[1]], "cfg": {"delete_local_after_delivery": False},
+     "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5, "thumb_id": 6}}}},
+    {"label": "a saved pair whose source stays", "files": [TWO[1]], "delete_fails": ["b.mp4"],
+     "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5, "thumb_id": 6}}}},
+    {"label": "a saved pair that does not verify", "files": [TWO[1]], "pair": {"b.mp4": [False, "the cover is missing"]},
+     "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5, "thumb_id": 6}}}},
+    {"label": "a saved pair that cannot be recorded", "files": [TWO[1]], "commit_fail": True,
+     "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5, "thumb_id": 6}}}},
+    {"label": "a saved pair whose cover repair fails", "files": [TWO[1]], "cover_fail": True,
+     "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5, "thumb_id": 6}}}},
+    {"label": "a saved pair without its contact sheet on disk", "files": [TWO[1]], "recover_sheet": "missing",
+     "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5, "thumb_id": 6}}}},
+    {"label": "a saved video given its contact sheet", "files": [TWO[1]], "messages": {"5": "video"},
+     "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5, "oshash": "b-oshash", "thumbnail_source": "", "source_message_id": 9}}}},
+    {"label": "a saved video, its sheet's request kept", "files": [TWO[1]], "messages": {"5": "video"},
+     "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5, "thumbnail_random_id": 42, "thumbnail_baseline_message_id": 4, "thumbnail_source": "sheet"}}}},
+    {"label": "a saved video kept by the setting", "files": [TWO[1]], "messages": {"5": "video"}, "cfg": {"delete_local_after_delivery": False},
+     "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5}}}},
+    {"label": "a saved video whose source stays", "files": [TWO[1]], "messages": {"5": "video"}, "delete_fails": ["b.mp4"],
+     "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5}}}},
+    {"label": "a saved video gone from Telegram", "files": [TWO[1]], "messages": {"5": "missing"},
+     "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5, "stage": "video_sent", "message_random_id": 31}}}},
+    {"label": "a saved message that is not a video, its send kept", "files": [TWO[1]], "messages": {"5": "other"},
+     "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5, "stage": "send_started", "message_random_id": 31, "baseline_message_id": 2}}}},
+    {"label": "a saved video whose pair does not verify", "files": [TWO[1]], "messages": {"5": "video"}, "pair": {"b.mp4": [False, "no cover"]},
+     "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5}}}},
+    {"label": "a saved video whose pair cannot be recorded", "files": [TWO[1]], "messages": {"5": "video"}, "commit_fail": True,
+     "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5}}}},
+    {"label": "a saved video whose sheet gets no id", "files": [TWO[1]], "messages": {"5": "video"}, "publish": {"b.mp4": "zero"},
+     "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5}}}},
+    {"label": "a saved video with an empty sheet", "files": [TWO[1]], "messages": {"5": "video"}, "recover_sheet": "empty",
+     "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5}}}},
+    {"label": "a saved video Telegram cannot be asked about", "files": [TWO[1]], "messages": {"5": "raise"},
+     "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5}}}},
+    {"label": "a saved video id that does not read", "files": [TWO[1]], "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": "five"}}}},
+    {"label": "a saved video id of 0", "files": [TWO[1]], "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": "0"}}}},
+    {"label": "a saved delivery that is not a dict", "files": [TWO[1]], "state": {"pending_delivery": {"{folder}/b.mp4": [1]}}},
+    {"label": "a saved split delivery recovered", "files": [TWO[0]],
+     "state": {"pending_delivery": {"{folder}/a.mp4": {"video_id": 701, "thumb_id": 803, "split_delivery": SPLIT, "oshash": "a-oshash", "caption": ""}}}},
+    {"label": "a saved split delivery kept by the setting", "files": [TWO[0]], "cfg": {"delete_local_after_delivery": False},
+     "state": {"pending_delivery": {"{folder}/a.mp4": {"video_id": 701, "thumb_id": 803, "split_delivery": SPLIT}}}},
+    {"label": "a saved split delivery whose source stays", "files": [TWO[0]], "delete_fails": ["a.mp4"],
+     "state": {"pending_delivery": {"{folder}/a.mp4": {"video_id": 701, "thumb_id": 803, "split_delivery": SPLIT}}}},
+    {"label": "a saved split delivery given its contact sheet", "files": [TWO[0]], "messages": {"803": "missing"},
+     "state": {"pending_delivery": {"{folder}/a.mp4": {"video_id": 701, "thumb_id": 803, "split_delivery": SPLIT}}}},
+    {"label": "a saved split delivery whose sheet comes first", "files": [TWO[0]],
+     "state": {"pending_delivery": {"{folder}/a.mp4": {"video_id": 701, "thumb_id": 600, "split_delivery": SPLIT}}}},
+    {"label": "a saved split delivery whose sheet stays missing", "files": [TWO[0]], "messages": {"803": "missing", "801": "missing"},
+     "state": {"pending_delivery": {"{folder}/a.mp4": {"video_id": 701, "thumb_id": 803, "split_delivery": SPLIT}}}},
+    {"label": "a saved split delivery that is broken", "files": [TWO[0]], "verify": {"a.mp4": [False, "Part 2 has the wrong size"]},
+     "state": {"pending_delivery": {"{folder}/a.mp4": {"video_id": 701, "thumb_id": 803, "split_delivery": SPLIT}}}},
+    {"label": "a saved split delivery not checked yet", "files": [TWO[0]], "verify": {"a.mp4": [False, "Could not verify split volumes: timeout"]},
+     "state": {"pending_delivery": {"{folder}/a.mp4": {"video_id": 701, "thumb_id": 803, "split_delivery": SPLIT}}}},
+    {"label": "a saved split delivery whose first volume is gone", "files": [TWO[0]], "messages": {"701": "missing"},
+     "state": {"pending_delivery": {"{folder}/a.mp4": {"video_id": 701, "thumb_id": 803, "split_delivery": SPLIT}}}},
+    {"label": "a saved split delivery that cannot be recorded", "files": [TWO[0]], "commit_fail": True,
+     "state": {"pending_delivery": {"{folder}/a.mp4": {"video_id": 701, "thumb_id": 803, "split_delivery": SPLIT}}}},
+    {"label": "a saved split record that is not a dict", "files": [TWO[1]],
+     "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5, "thumb_id": 6, "split_delivery": "parts"}}}},
+    {"label": "a saved split delivery whose sheet ties its last volume", "files": [TWO[0]],
+     "state": {"pending_delivery": {"{folder}/a.mp4": {"video_id": 701, "thumb_id": 702, "split_delivery": SPLIT}}}},
+    {"label": "a saved split delivery with a padded hash", "files": [TWO[0]],
+     "state": {"pending_delivery": {"{folder}/a.mp4": {"video_id": 701, "thumb_id": 803, "split_delivery": SPLIT, "oshash": " A-Oshash "}}}},
+    {"label": "a saved pair whose sheet is message 1", "files": [TWO[1]],
+     "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5, "thumb_id": 1}}}},
+    {"label": "a saved video without its contact sheet on disk", "files": [TWO[1]], "messages": {"5": "video"}, "recover_sheet": "missing",
+     "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5}}}},
+    {"label": "a saved pair of a video without details", "files": [{**TWO[1], "probe": {}}],
+     "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5, "thumb_id": 6}}}},
+    {"label": "a saved pair's own caption", "files": [TWO[1]], "blank_caption": True,
+     "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5, "thumb_id": 6, "caption": "<i>b</i>"}}}},
     {"label": "six failures summed up", "files": [{"name": f"f{i}.mp4", "size": 10 + i, "row": 20 + i} for i in range(6)],
      "send": {f"f{i}.mp4": [{"then": "fail"}] for i in range(6)}},
 ]
@@ -154,8 +227,13 @@ async def run_case(case: dict) -> dict:
         async def get_messages(entity, limit=None, *, ids=None, offset_id=0):
             if ids is None:
                 return await real_messages(entity, limit, offset_id=offset_id)
-            events.append(["message_exists", ids])
-            return None if case.get("thumb_missing") else SimpleNamespace(id=ids)
+            events.append(["get_message", ids])
+            kind = case.get("messages", {}).get(str(ids), "missing" if case.get("thumb_missing") else "other")
+            if kind == "raise":
+                raise ConnectionError("Telegram is unreachable")
+            if kind == "missing":
+                return None
+            return SimpleNamespace(id=ids, video=True) if kind == "video" else SimpleNamespace(id=ids, document=None)
 
         fake.get_entity, fake.get_messages = get_entity, get_messages
 
@@ -262,7 +340,10 @@ async def run_case(case: dict) -> dict:
             rep = (where / f"{stem}-other.jpg" if case.get("other_snapshot") else snapshot_path(video)) if display_filename is None else where / f"{stem}-rep.jpg"
             sheet = where / f"{stem}-sheet.jpg"
             rep.write_bytes(b"rep")
-            if not (case.get("no_sheet") and display_filename is not None):
+            recovering = display_filename is None and str(video) in state.get("pending_delivery", {})
+            if case.get("recover_sheet") == "empty" and recovering:
+                sheet.write_bytes(b"")
+            elif not ((case.get("no_sheet") and display_filename is not None) or (case.get("recover_sheet") == "missing" and recovering)):
                 sheet.write_bytes(b"sheet")
             return rep, sheet
 
@@ -322,6 +403,18 @@ async def run_case(case: dict) -> dict:
             events.append(["verify_delivery", [video_id, thumb_id, expected_name]])
             return verified(expected_name)
 
+        async def verify_pair(client, destination, video_id, thumb_id, *, expected_video_name, require_native_video=False):
+            events.append(["verify_pair", [video_id, thumb_id, expected_video_name, require_native_video]])
+            return tuple(case.get("pair", {}).get(expected_video_name, [True, "verified"]))
+
+        async def ensure_cover(client, destination, message_id, cover_bytes):
+            events.append(["ensure_cover", [message_id, len(cover_bytes)]])
+            if case.get("cover_fail"):
+                raise RuntimeError("the cover could not be repaired")
+
+        def finalize(db_, group_id, *, status):
+            events.append(["finalize_split_group", [group_id, status]])
+
         async def verify_split(client, destination, split):
             events.append(["verify_split", split])
             return verified(split["logical_filename"])
@@ -330,10 +423,10 @@ async def run_case(case: dict) -> dict:
                          video_id, thumb_id, video_meta, caption, manifest_entry, representative_path=None, destination_message=None,
                          split_delivery=None):
             events.append(["commit", {"destination": destination.id, "destination_channel": destination_channel, "source_path": str(source_path),
-                                      "upload_path": str(upload_path), "prepared_media_id": prepared_media_id, "source_message_id": source_message_id,
+                                      "upload_path": str(upload_path) if upload_path is not None else None, "prepared_media_id": prepared_media_id, "source_message_id": source_message_id,
                                       "source_oshash": source_oshash, "video_id": video_id, "thumb_id": thumb_id, "video_meta": video_meta,
-                                      "caption": caption, "manifest_entry": manifest_entry, "representative_path": str(representative_path),
-                                      "destination_message": destination_message.id, "split_delivery": split_delivery}])
+                                      "caption": caption, "manifest_entry": manifest_entry, "representative_path": str(representative_path) if representative_path is not None else None,
+                                      "destination_message": destination_message.id if destination_message is not None else None, "split_delivery": split_delivery}])
             if case.get("commit_fail"):
                 raise KeyError("media_id")
             return {"delivery": {"id": 1}}
@@ -403,6 +496,8 @@ async def run_case(case: dict) -> dict:
                    (delivery_pipeline, "verify_split_delivery", verify_split), (u, "_commit_verified_local_delivery", commit),
                    (u, "_delete_verified_source_file", delete), (video_locks, "video_operation_lock", lock),
                    (size_optimizer, "optimize_for_limit", optimize),
+                   (u, "verify_destination_pair", verify_pair), (telegram_sender, "ensure_local_video_cover", ensure_cover),
+                   (split_files, "finalize_split_group", finalize),
                    (u, "secrets", SimpleNamespace(randbits=randbits)), (u, "uuid", SimpleNamespace(uuid4=uuid4))]
         ctx.save_state = save_state
         saved = [(m, n, getattr(m, n)) for m, n, _ in patches]
