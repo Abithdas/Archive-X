@@ -36,6 +36,7 @@ pub mod send_video;
 pub mod split;
 pub mod split_send;
 pub mod transfer;
+pub mod transfer_manager;
 pub mod transport;
 
 use std::fmt;

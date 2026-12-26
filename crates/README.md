@@ -108,6 +108,8 @@ Python's and `tests/transfer.rs` replays it.
 
 Upload progress reaches the caller of each send in the delivery path: `progress` on `LocalVideo`, `SplitUpload` and `LocalDelivery`, and as an argument of `send_local_thumbnail_document` and `publish_snapshot`; a split upload reports the whole video's bytes. Parts are acknowledged in the scheduler's order, so the recordings compare `fake::progress_shape` (the bytes each report adds, every total, the last report), which both fakes define.
 
+`ax_telegram::transfer_manager` is the transfer manager: which workflow a transfer job runs (`transfer_source`, `run`, over a `TransferJob` that runs the others), and `deliver_prepared_local_media`, which sends a prepared local video and its contact sheet with a checkpoint after each message, so a retry checks what Telegram already has and reuses it, then checks the pair and hands it to the ledger, playback assets, caption sync and document registry (a `TransferHost`). `gen_transfer_manager_vectors.py` records Python's as ordered events; `tests/transfer_manager.rs` replays them.
+
 ```bash
 python tools/parity/gen_fake_telegram_vectors.py     # record the Python fake's answers
 python tools/parity/gen_range_vectors.py             # record Python's range read on the fake
