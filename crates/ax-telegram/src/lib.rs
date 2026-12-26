@@ -30,6 +30,7 @@ pub mod move_cleanup;
 pub mod mp4_index;
 pub mod optimize;
 pub mod organizer;
+pub mod organizer_run;
 pub mod part_upload;
 pub mod photo_upload;
 pub mod range;
