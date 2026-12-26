@@ -1958,14 +1958,14 @@ fn text_set(v: Option<&Value>) -> HashSet<String> {
                 .iter()
                 .map(|x| match x {
                     Value::String(s) => s.clone(),
-                    other => format!("{NOT_A_PATH}{}", py_str(other)),
+                    other => format!("{NOT_A_PATH}{other}"),
                 })
                 .collect()
         })
         .unwrap_or_default()
 }
 
-/// What a saved item that is not a text is keyed by in [`text_set`]'s set: no path starts with a NUL.
+/// What a saved item that is not a text is keyed by in [`text_set`]'s set (a NUL, then its JSON): no path starts with a NUL.
 pub const NOT_A_PATH: char = '\0';
 
 /// The probe noted for a video in the manifest (`(manifest.get(path) or {}).get("probe") or {}`).
@@ -2388,4 +2388,785 @@ pub async fn plan_local_upload<T: TelegramApi, H: PlanHost>(api: &T, conn: &Conn
         work_root,
         total,
     })
+}
+
+/// `list(a_set)` written back to the state: the texts sorted (Python's order is the set's own), the items that were not texts as
+/// they were saved.
+fn set_values(set: &HashSet<String>) -> Value {
+    let mut items: Vec<&String> = set.iter().collect();
+    items.sort();
+    json!(items
+        .into_iter()
+        .map(|x| match x.strip_prefix(NOT_A_PATH) {
+            Some(saved) => serde_json::from_str(saved).unwrap_or_else(|_| json!(saved)),
+            None => json!(x),
+        })
+        .collect::<Vec<_>>())
+}
+
+/// `f"{type(e).__name__}: {e}" if str(e) else type(e).__name__`
+fn reason_of(e: &TransferError) -> String {
+    if e.text.is_empty() {
+        e.class.clone()
+    } else {
+        format!("{}: {}", e.class, e.text)
+    }
+}
+
+/// `dict((state.get("file_manifest") or {}).get(str(video)) or {})`
+fn manifest_entry_of(state: &Map<String, Value>, video: &Path) -> Result<Map<String, Value>, TransferError> {
+    match state.get("file_manifest").filter(|m| py_truthy(m)) {
+        None => Ok(Map::new()),
+        Some(Value::Object(m)) => dict_or_empty(m.get(&*video.to_string_lossy())),
+        Some(other) => Err(TransferError::new("AttributeError", no_get(other))),
+    }
+}
+
+/// `int(entry.get(a) or entry.get(b) or 0)` of the first truthy value.
+fn first_int(maps: &[(&Map<String, Value>, &str)]) -> Result<i64, TransferError> {
+    int_or0(maps.iter().filter_map(|(m, k)| m.get(*k)).find(|v| py_truthy(v))).map_err(conversion)
+}
+
+/// What `send_local_video` answered: the (first) video message, and a split delivery's record.
+#[derive(Clone, Debug)]
+pub struct SentVideo {
+    pub message: crate::Message,
+    /// `SplitDeliveryResult.to_dict()`, for a video sent in volumes.
+    pub split: Option<Value>,
+}
+
+/// Why `send_local_video` did not answer.
+#[derive(Clone, Debug)]
+pub enum SendFailure {
+    /// `LocalVideoCoverError`: the video message it made (0 when none), and the error.
+    Cover {
+        message_id: i64,
+        error: TransferError,
+    },
+    /// A flood wait of this many seconds (`flood_wait_seconds(e)`).
+    FloodWait(i64),
+    Other(TransferError),
+}
+
+/// What one send of a local video is given.
+#[derive(Clone, Debug)]
+pub struct VideoSend<'a> {
+    pub video: &'a Path,
+    pub contact_sheet: &'a Path,
+    pub caption: &'a str,
+    pub meta: &'a Value,
+    pub file_name: &'a str,
+    pub split_upload: bool,
+    pub message_random_id: i64,
+    pub baseline_message_id: i64,
+}
+
+/// What the sends of a local upload need from the job beyond its plan: its checkpoints and transfer telemetry, the video lock,
+/// the media steps (size optimization, the stream-ready copy, snapshots and contact sheets), Telegram's send, publish and checks, the
+/// delivery's record and the source's removal.
+pub trait SendHost: PlanHost {
+    /// `ctx.checkpoint()`: `Err` of class `JobSkipped` skips the file, any other stops it.
+    fn checkpoint(&self) -> impl std::future::Future<Output = Result<(), TransferError>> + Send;
+    /// `ctx.cancel_requested()`, `ctx.pause_requested()`, `ctx.skip_requested()`: `Cancel`, `Pause` or `Skip`, the first asked.
+    fn requested(&self) -> Option<&'static str>;
+    /// `ctx.report(..., progress=True, force=True)`
+    fn report_status(&self, completed: i64, total: i64, current_item: &str, operation: &str);
+    /// `ctx.activity(message, operation=, current_item=, level=, event=, details=)`
+    fn activity_at(&self, message: &str, operation: &str, current_item: &str, level: &str, event: &str, details: Value);
+    /// `ctx.db.set_job_transfer_telemetry(ctx.job_id, telemetry, min_interval=)` (its errors are the host's).
+    fn telemetry(&self, telemetry: Value, min_interval: f64);
+    /// `uuid.uuid4().hex[:12]`
+    fn unique_name(&self) -> String;
+    /// `secrets.randbits(63) or 1`
+    fn random_id(&self) -> i64;
+    /// `asyncio.sleep(seconds)` (stoppable).
+    fn sleep(&self, seconds: i64) -> impl std::future::Future<Output = Result<(), TransferError>> + Send;
+    /// `video_operation_lock(identity_key=, file_path=).__aenter__()`
+    fn lock_video(&self, identity: &str, video: &Path) -> impl std::future::Future<Output = Result<(), TransferError>> + Send;
+    /// Its `__aexit__` (its errors are the host's).
+    fn unlock_video(&self, video: &Path) -> impl std::future::Future<Output = ()> + Send;
+    /// `optimize_for_limit(ffmpeg, video, out_dir, limit, probe, ffprobe=, report=)`: the smaller copy and how it was made.
+    fn optimize(
+        &self,
+        ffmpeg: &str,
+        video: &Path,
+        out_dir: &Path,
+        limit: i64,
+        ffprobe: Option<&str>,
+        report: &(dyn Fn(&str) + Sync),
+    ) -> impl std::future::Future<Output = Result<(PathBuf, Value), TransferError>> + Send;
+    /// `prepare_video_async(ctx, src, ffmpeg, ffprobe, i, total, work_dir=)`: the file to send, `None` when none was made.
+    fn prepare_video(
+        &self,
+        src: &Path,
+        ffmpeg: Option<&str>,
+        ffprobe: Option<&str>,
+        index: i64,
+        total: i64,
+        work_dir: &Path,
+    ) -> impl std::future::Future<Output = Result<Option<PathBuf>, TransferError>> + Send;
+    /// `prepare_local_delivery_assets(ctx.db, video, source_oshash=, video_meta=, ctx=ctx, display_filename=)`: the representative
+    /// still and the contact sheet.
+    fn delivery_assets(
+        &self,
+        video: &Path,
+        source_oshash: Option<&str>,
+        meta: &Value,
+        display_filename: Option<&str>,
+    ) -> impl std::future::Future<Output = Result<(PathBuf, PathBuf), TransferError>> + Send;
+    /// `thumbnail_cache.local_playback_snapshot_path(video)`
+    fn playback_snapshot_path(&self, video: &Path) -> PathBuf;
+    /// `send_local_video(client, destination, ...)`, with its progress (bytes sent, size) and status (message, wait) callbacks.
+    fn send_video(
+        &self,
+        send: &VideoSend<'_>,
+        progress: &(dyn Fn(i64, i64) + Sync),
+        status: &(dyn Fn(&str, i64) + Sync),
+    ) -> impl std::future::Future<Output = Result<SentVideo, SendFailure>> + Send;
+    /// `publish_snapshot(client, destination, sheet, file_name=, message_random_id=, baseline_message_id=)`: the message's id (0 when
+    /// none came back).
+    fn publish_snapshot(&self, sheet: &Path, file_name: &str, random_id: i64, baseline: i64) -> impl std::future::Future<Output = Result<i64, TransferError>> + Send;
+    /// `verify_delivery(client, destination, video_id, thumb_id, expected_name=)`
+    fn verify_delivery(&self, video_id: i64, thumb_id: i64, expected_name: &str) -> impl std::future::Future<Output = Result<(bool, String), TransferError>> + Send;
+    /// `verify_split_delivery(client, destination, split)`
+    fn verify_split(&self, split: &Value) -> impl std::future::Future<Output = Result<(bool, String), TransferError>> + Send;
+    /// `client.get_messages(destination, ids=message_id) is not None`
+    fn message_exists(&self, message_id: i64) -> impl std::future::Future<Output = Result<bool, TransferError>> + Send;
+    /// `_commit_verified_local_delivery(ctx, ...)` ([`commit_verified_local_delivery`]).
+    fn commit(&self, commit: &LocalCommit<'_>) -> impl std::future::Future<Output = Result<Value, TransferError>> + Send;
+    /// `_delete_verified_source_file(video, ctx.db.log)`
+    fn delete_source(&self, video: &Path) -> impl std::future::Future<Output = bool> + Send;
+    /// `thumbnail_cache.cleanup_local_delivery_artifacts(video)`
+    fn cleanup_delivery_artifacts(&self, video: &Path) -> Result<(), TransferError>;
+    /// `thumbnail_cache.cleanup_local_generated_snapshot_set(ctx.db, upload_video)`
+    fn cleanup_generated_snapshots(&self, upload_video: &Path) -> Result<(), TransferError>;
+}
+
+/// `_publish_checkpointed_contact_sheet(ctx, client, destination, sheet, file_name=, video_key=, pending=, ...)`: the companion image's
+/// request identity (kept from an earlier try, else new) and the destination's last message id are saved before it is published.
+#[allow(clippy::too_many_arguments)]
+pub async fn publish_checkpointed_contact_sheet<T: TelegramApi, H: SendHost>(
+    api: &T,
+    host: &H,
+    peer: i64,
+    sheet: &Path,
+    file_name: &str,
+    video_key: &str,
+    pending: &Map<String, Value>,
+    pending_delivery: &mut Map<String, Value>,
+    state: &mut Map<String, Value>,
+) -> Result<i64, TransferError> {
+    let mut pending = pending.clone();
+    let mut request_id = int_or0(pending.get("thumbnail_random_id")).map_err(conversion)?;
+    if request_id == 0 {
+        request_id = host.random_id();
+    }
+    let baseline = match pending.get("thumbnail_baseline_message_id") {
+        None | Some(Value::Null) => latest_destination_message_id(api, peer).await?,
+        Some(v) => int_or0(Some(v)).map_err(conversion)?,
+    };
+    pending.insert("stage".into(), json!("thumbnail_send_started"));
+    pending.insert("thumbnail_random_id".into(), json!(request_id));
+    pending.insert("thumbnail_baseline_message_id".into(), json!(baseline));
+    pending_delivery.insert(video_key.into(), Value::Object(pending));
+    state.insert("pending_delivery".into(), Value::Object(pending_delivery.clone()));
+    PrefetchHost::save_state(host, &Value::Object(state.clone()));
+    match host.publish_snapshot(sheet, file_name, request_id, baseline).await {
+        Ok(id) => Ok(id),
+        Err(e) if e.class == "JobCancelled" || e.class == "JobSkipped" => Err(e),
+        Err(e) => Err(runtime(format!("Companion-image upload failed for {}: {}", name_of(Path::new(file_name)), reason_of(&e)))),
+    }
+}
+
+/// How one upload's progress is reported: when it was last shown, the bytes then, and what has been logged.
+struct UploadProgress {
+    last: f64,
+    last_sent: i64,
+    last_logged_percent: i64,
+    completion_logged: bool,
+    meter: crate::transfer::RollingTransferProgress,
+}
+
+/// What the loop does with a file after its gate: carry on with the next one.
+enum Next {
+    Done,
+}
+
+/// The sends of the uploader's `run(ctx)`, after [`plan_local_upload`]: each planned video in turn is skipped when its preparation
+/// was not verified or (policy Skip) it is over the account's safe limit, recognised when the same content was already delivered,
+/// else locked, optimized when oversized, made stream-ready, given its snapshots and contact sheet, sent (its checkpoint saved before
+/// and after, flood waits waited out), paired with its contact sheet, verified, recorded and removed (when the job says so). A file
+/// that fails is noted and the queue goes on; a job with failures ends in an error naming them.
+pub async fn send_planned_uploads<T: TelegramApi, H: SendHost>(api: &T, host: &H, plan: &mut UploadPlan) -> Result<(), TransferError> {
+    let total = plan.total;
+    let pending_videos = plan.pending.clone();
+    for (i, video) in pending_videos.iter().enumerate() {
+        let key = video.to_string_lossy().into_owned();
+        let name = name_of(video);
+        let entry = manifest_entry_of(&plan.state, video)?;
+        if !entry.get("upload_ready").is_some_and(py_truthy) {
+            let reason = match plan.failed.get(&key).filter(|v| py_truthy(v)) {
+                Some(v) => v.clone(),
+                None => json!(entry
+                    .get("preparation_error")
+                    .filter(|v| py_truthy(v))
+                    .map(py_str)
+                    .unwrap_or_else(|| "Required local upload preparation was not verified; source retained".into())),
+            };
+            plan.failed.insert(key.clone(), reason);
+            plan.state.insert("failed".into(), Value::Object(plan.failed.clone()));
+            PrefetchHost::save_state(host, &Value::Object(plan.state.clone()));
+            CatalogueHost::report(host, i as i64 + 1, total as i64, &name, &format!("Skipped {name} — local preparation is not ready; continuing"), None, true);
+            continue;
+        }
+        let mut item_work: Option<PathBuf> = None;
+        let mut optimizer_dir: Option<PathBuf> = None;
+        let mut locked = false;
+        let outcome = match send_one(api, host, plan, i, video, &mut item_work, &mut optimizer_dir, &mut locked).await {
+            Err(e) if e.class == "JobSkipped" => {
+                CatalogueHost::log_event(host, &format!("Upload Local Files: skipped current file {name}"), "INFO", "", Value::Null);
+                CatalogueHost::report(host, i as i64, total as i64, &name, &format!("Skipped {name} — continuing queue"), Some(share(i as f64, total as i64)), true);
+                Ok(())
+            }
+            other => other.map(|Next::Done| ()),
+        };
+        // `finally`: the lock released, this file's work folders removed, the work root too when it is empty.
+        if locked {
+            host.unlock_video(video).await;
+        }
+        for dir in [&item_work, &optimizer_dir].into_iter().flatten() {
+            let _ = fs::remove_dir_all(dir);
+        }
+        let _ = fs::remove_dir(&plan.work_root);
+        outcome?;
+    }
+    if !plan.failed.is_empty() {
+        let n = plan.failed.len();
+        let mut summary = plan.failed.iter().take(5).map(|(k, v)| format!("{}: {}", name_of(Path::new(k)), py_str(v))).collect::<Vec<_>>().join("; ");
+        if n > 5 {
+            summary += &format!("; +{} more", n - 5);
+        }
+        let done = total.saturating_sub(n);
+        CatalogueHost::report(
+            host,
+            done as i64,
+            total as i64,
+            "",
+            &format!("Upload incomplete — {n} file(s) failed verification/upload"),
+            Some(share(done as f64, total as i64)),
+            true,
+        );
+        return Err(runtime(format!("Upload Local Files incomplete: {n} file(s) were not verified in Telegram. {summary}")));
+    }
+    let skipped = plan.videos.iter().filter(|v| plan.skipped_limit.contains(&*v.to_string_lossy())).collect::<HashSet<_>>().len();
+    let final_op = if skipped > 0 { format!("Upload queue completed with {skipped} size-limited skip(s)") } else { "Upload queue completed".into() };
+    CatalogueHost::report(host, total as i64, total as i64, "", &final_op, Some(100.0), true);
+    Ok(())
+}
+
+/// `state[...] = ...; ctx.save_state(state)` of the sets and maps a delivery changes.
+fn save_progress<H: SendHost>(host: &H, plan: &mut UploadPlan, keys: &[&str]) {
+    for k in keys {
+        let v = match *k {
+            "uploaded" => set_values(&plan.uploaded),
+            "uploaded_hashes" => set_values(&plan.uploaded_hashes),
+            "skipped_upload_limit" => set_values(&plan.skipped_limit),
+            "failed" => Value::Object(plan.failed.clone()),
+            "pending_delivery" => Value::Object(plan.pending_delivery.clone()),
+            _ => unreachable!("only these are saved"),
+        };
+        plan.state.insert((*k).into(), v);
+    }
+    PrefetchHost::save_state(host, &Value::Object(plan.state.clone()));
+}
+
+/// The source's removal after a verified delivery, logged as Python logs it: `deleted`, `deleted_failed` or `kept` of `messages`.
+async fn remove_source<H: SendHost>(host: &H, plan: &UploadPlan, video: &Path, messages: [(&str, &str); 3]) {
+    let deleted = if plan.delete_local_after_delivery { host.delete_source(video).await } else { false };
+    let (message, level) = if deleted {
+        messages[0]
+    } else if plan.delete_local_after_delivery {
+        messages[1]
+    } else {
+        messages[2]
+    };
+    CatalogueHost::log_event(host, message, level, "", Value::Null);
+}
+
+/// One planned video's send, from its first checkpoint to its source's removal; the caller releases its lock and work folders.
+#[allow(clippy::too_many_arguments)]
+async fn send_one<T: TelegramApi, H: SendHost>(
+    api: &T,
+    host: &H,
+    plan: &mut UploadPlan,
+    i: usize,
+    video: &Path,
+    item_work: &mut Option<PathBuf>,
+    optimizer_dir: &mut Option<PathBuf>,
+    locked: &mut bool,
+) -> Result<Next, TransferError> {
+    let total = plan.total;
+    let (ii, tt) = (i as i64, total as i64);
+    let key = video.to_string_lossy().into_owned();
+    let name = name_of(video);
+    host.checkpoint().await?;
+    CatalogueHost::report(host, ii, tt, &name, &format!("Preparing {name}"), None, true);
+    let file_size = match fs::metadata(video) {
+        Ok(m) => m.len() as i64,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Err(runtime(format!("Upload source disappeared: {}", video.display()))),
+        Err(e) => return Err(TransferError::new("OSError", e.to_string())),
+    };
+    let safe_limit = plan.policy.safe_limit_bytes;
+    let oversized = file_size > safe_limit;
+    if oversized && plan.oversized_file_policy == "skip" {
+        plan.skipped_limit.insert(key.clone());
+        plan.failed.shift_remove(&key);
+        save_progress(host, plan, &["skipped_upload_limit", "failed"]);
+        let reason = format!(
+            "Skipped {name}: {} exceeds the {} safe Telegram upload limit; oversized-file policy is Skip. Source retained.",
+            media_human_size(file_size),
+            media_human_size(safe_limit)
+        );
+        CatalogueHost::log_event(
+            host,
+            &format!("Upload Local Files: {reason}"),
+            "WARN",
+            "telegram_upload.oversized_skipped",
+            json!({"filename": name, "size_bytes": file_size, "safe_limit_bytes": safe_limit}),
+        );
+        CatalogueHost::report(host, ii + 1, tt, &name, "Skipped oversized file", None, true);
+        return Ok(Next::Done);
+    }
+    let pending = plan.pending_delivery.get(&key).filter(|v| py_truthy(v)).cloned().unwrap_or(json!({}));
+    let entry = manifest_entry_of(&plan.state, video)?;
+    if pending.get("video_id").is_some_and(py_truthy) {
+        // The recovery of a delivery a crash interrupted (lines 1637-1922 of `run`) is the next batch's.
+        return Err(TransferError::new("NotImplementedError", "the recovery of a saved Telegram delivery is not ported yet"));
+    }
+    let entry_text = |k: &str| entry.get(k).filter(|v| py_truthy(v)).map(py_str).unwrap_or_default();
+    let mut source_oshash: Option<String> = Some(py_strip(&entry_text("oshash")).to_string()).filter(|s| !s.is_empty());
+    if source_oshash.is_none() {
+        match PrefetchHost::oshash_file(host, video) {
+            Ok(h) => source_oshash = Some(h).filter(|h| !h.is_empty()),
+            Err(e) => CatalogueHost::log_event(host, &format!("Upload Local Files: OSHASH unavailable for {name}: {}", e.text), "WARN", "", Value::Null),
+        }
+    }
+    if let Some(h) = &source_oshash {
+        if plan.uploaded_hashes.contains(&py_strip(h).to_lowercase()) {
+            plan.uploaded.insert(key.clone());
+            plan.failed.shift_remove(&key);
+            save_progress(host, plan, &["uploaded", "uploaded_hashes", "failed"]);
+            let done = format!("Upload Local Files: duplicate fingerprint already delivered for {name}; source deleted.");
+            let failed = format!("Upload Local Files: duplicate fingerprint already delivered for {name}; source retained because deletion failed.");
+            let kept = format!("Upload Local Files: duplicate fingerprint already delivered for {name}; source retained by setting.");
+            remove_source(host, plan, video, [(&done, "INFO"), (&failed, "WARN"), (&kept, "INFO")]).await;
+            return Ok(Next::Done);
+        }
+    }
+    host.lock_video(source_oshash.as_deref().unwrap_or(""), video).await?;
+    *locked = true;
+    let mut upload_source = video.to_path_buf();
+    if oversized && !plan.split_upload {
+        let Some(ffmpeg) = plan.ffmpeg.clone() else {
+            return Err(runtime(format!("{name} exceeds the {} safe limit and FFmpeg is unavailable for size optimization", media_human_size(safe_limit))));
+        };
+        let dir = py_join(&plan.work_root, &host.unique_name());
+        *optimizer_dir = Some(dir.clone());
+        let report = |message: &str| CatalogueHost::report(host, ii, tt, &name, message, Some(share(i as f64, total as i64)), true);
+        let optimized = match host.optimize(&ffmpeg, video, &dir, safe_limit, plan.ffprobe.as_deref(), &report).await {
+            Ok((path, how)) => match fs::metadata(&path) {
+                Ok(m) => Ok((path, how, m.len() as i64)),
+                Err(e) => Err(missing_error(e, &path)),
+            },
+            Err(e) => Err(e),
+        };
+        match optimized {
+            Ok((path, how, size)) => {
+                let field = |k: &str| how.get(k).map(py_str).unwrap_or_else(|| "None".into());
+                CatalogueHost::log_event(
+                    host,
+                    &format!(
+                        "Upload Local Files: optimized oversized {name} from {} to {} using {} in {} pass(es); source preserved.",
+                        media_human_size(file_size),
+                        media_human_size(size),
+                        field("encoder"),
+                        field("attempts")
+                    ),
+                    "INFO",
+                    "",
+                    Value::Null,
+                );
+                upload_source = path;
+            }
+            Err(e) if e.class == "JobSkipped" || e.class == "CancelledError" => return Err(e),
+            Err(e) => {
+                let reason = reason_of(&e);
+                plan.failed.insert(key.clone(), json!(reason));
+                save_progress(host, plan, &["failed"]);
+                CatalogueHost::log_event(
+                    host,
+                    &format!("Upload Local Files: compressing {name} failed: {}", reason.chars().take(600).collect::<String>()),
+                    "ERROR",
+                    "telegram_upload.optimize_failed",
+                    Value::Null,
+                );
+                CatalogueHost::report(host, ii + 1, tt, &name, &format!("FAILED — could not compress {name}"), None, true);
+                return Ok(Next::Done);
+            }
+        }
+    }
+    let delivered = deliver(api, host, plan, i, video, &upload_source, &entry, source_oshash.as_deref(), item_work).await;
+    match delivered {
+        Ok(()) => Ok(Next::Done),
+        Err(e) if e.class == "JobSkipped" => Err(e),
+        Err(e) if e.class == "UploadLimitExceeded" => {
+            plan.skipped_limit.insert(key.clone());
+            plan.failed.shift_remove(&key);
+            save_progress(host, plan, &["skipped_upload_limit", "failed"]);
+            CatalogueHost::log_event(host, &format!("Upload Local Files: {}", e.text), "WARN", "", Value::Null);
+            CatalogueHost::report(host, ii + 1, tt, &name, &e.text, Some(share(i as f64 + 1.0, total as i64)), true);
+            Ok(Next::Done)
+        }
+        Err(e) => {
+            let reason = reason_of(&e);
+            plan.failed.insert(key.clone(), json!(reason));
+            save_progress(host, plan, &["failed"]);
+            CatalogueHost::log_event(host, &format!("Upload failed for {name}: {reason}"), "ERROR", "", Value::Null);
+            CatalogueHost::report(host, ii, tt, &name, &format!("FAILED — {name}: {reason}"), Some(share(i as f64, total as i64)), true);
+            Ok(Next::Done)
+        }
+    }
+}
+
+/// Python's `FileNotFoundError` (or `OSError`) of a file that could not be read.
+fn missing_error(e: std::io::Error, path: &Path) -> TransferError {
+    if e.kind() == std::io::ErrorKind::NotFound {
+        TransferError::new("FileNotFoundError", format!("[Errno 2] No such file or directory: {}", py_repr_str(&path.to_string_lossy())))
+    } else {
+        TransferError::new("OSError", e.to_string())
+    }
+}
+
+/// The checkpoint of a send as `run` saves it, the stage and the delivery's identity.
+fn checkpoint_fields(stage: &str, oshash: Option<&str>, entry: &Map<String, Value>, name: &str, caption: &str) -> Result<Vec<(String, Value)>, TransferError> {
+    Ok(vec![
+        ("stage".into(), json!(stage)),
+        ("oshash".into(), json!(oshash.unwrap_or(""))),
+        ("thumbnail_source".into(), json!("playback-contact-sheet-36")),
+        ("media_id".into(), json!(first_int(&[(entry, "media_id")])?)),
+        ("source_message_id".into(), json!(first_int(&[(entry, "media_message_id")])?)),
+        ("filename".into(), json!(name)),
+        ("caption".into(), json!(caption)),
+    ])
+}
+
+/// A new delivery of one video, within `run`'s per-file `try`: made stream-ready, its snapshots and contact sheet made, sent, paired,
+/// verified, recorded, its delivery-only files cleaned up and its source removed.
+#[allow(clippy::too_many_arguments)]
+async fn deliver<T: TelegramApi, H: SendHost>(
+    api: &T,
+    host: &H,
+    plan: &mut UploadPlan,
+    i: usize,
+    video: &Path,
+    upload_source: &Path,
+    entry: &Map<String, Value>,
+    source_oshash: Option<&str>,
+    item_work: &mut Option<PathBuf>,
+) -> Result<(), TransferError> {
+    let total = plan.total;
+    let (ii, tt) = (i as i64, total as i64);
+    let key = video.to_string_lossy().into_owned();
+    let name = name_of(video);
+    let peer = plan.destination.peer;
+    host.checkpoint().await?;
+    CatalogueHost::report(host, ii, tt, &name, &format!("Checking Telegram stream compatibility: {name}"), None, false);
+    let work = py_join(&plan.work_root, &host.unique_name());
+    *item_work = Some(work.clone());
+    let Some(upload_video) = host.prepare_video(upload_source, plan.ffmpeg.as_deref(), plan.ffprobe.as_deref(), ii, tt, &work).await? else {
+        return Err(runtime(format!("Could not prepare {name}: no uploadable media was produced")));
+    };
+    host.checkpoint().await?;
+    let meta = PrefetchHost::probe(host, plan.ffprobe.as_deref(), &upload_video)?;
+    let prefetched_caption = py_strip(&entry.get("caption").filter(|v| py_truthy(v)).map(py_str).unwrap_or_default()).to_string();
+    let same_file = resolved(&upload_video) == resolved(video);
+    let mut source_meta = dict_or_empty(entry.get("probe"))?;
+    if source_meta.is_empty() && same_file {
+        source_meta = meta.as_object().cloned().unwrap_or_default();
+    }
+    let snapshot = host.playback_snapshot_path(video);
+    let before_snapshot = snapshot.is_file().then_some(snapshot);
+    let source_meta = if source_meta.is_empty() { meta.clone() } else { Value::Object(source_meta) };
+    let (source_thumb, _source_sheet) = host.delivery_assets(video, source_oshash, &source_meta, None).await?;
+    let operation = match &before_snapshot {
+        Some(before) if resolved(&source_thumb) == resolved(before) => format!("Reusing existing Archive X snapshots: {name}"),
+        _ => format!("Prepared Archive X snapshots: {name}"),
+    };
+    CatalogueHost::report(host, ii, tt, &name, &operation, Some(share(i as f64, total as i64)), true);
+    let file_name = delivered_filename(video);
+    let (delivery_rep, delivery_sheet) = host.delivery_assets(&upload_video, if same_file { source_oshash } else { None }, &meta, Some(&file_name)).await?;
+    host.checkpoint().await?;
+    let caption = if prefetched_caption.is_empty() {
+        let media_id = first_int(&[(entry, "media_id")])?;
+        CatalogueHost::build_caption(host, video, &meta, source_oshash.unwrap_or(""), media_id).await?
+    } else {
+        prefetched_caption
+    };
+    fs::read(&delivery_sheet).map_err(|e| missing_error(e, &delivery_sheet))?;
+    let size_of = |p: &Path| fs::metadata(p).map(|m| m.len() as i64).map_err(|e| missing_error(e, p));
+    let mut shown = Map::new();
+    for k in ["video_codec", "audio_codec", "codec", "width", "height", "fps", "duration", "bitrate"] {
+        if let Some(v) = meta.get(k) {
+            shown.insert(k.into(), v.clone());
+        }
+    }
+    let details = json!({
+        "source_path": key, "upload_path": upload_video.to_string_lossy(), "upload_bytes": size_of(&upload_video)?,
+        "representative_path": delivery_rep.to_string_lossy(), "contact_sheet_path": delivery_sheet.to_string_lossy(),
+        "contact_sheet_bytes": size_of(&delivery_sheet)?, "snapshot_frames": 36, "contact_sheet_rows": 6, "contact_sheet_columns": 6,
+        "metadata": shown, "caption": caption.chars().take(2000).collect::<String>(),
+    });
+    CatalogueHost::activity(
+        host,
+        &format!("Prepared local upload payload for {name}"),
+        "Local upload · video and contact sheet ready",
+        &name,
+        "local_upload.payload_ready",
+        details,
+    );
+    let mut checkpoint = dict_or_empty(plan.pending_delivery.get(&key))?;
+    let mut message_random_id = int_or0(checkpoint.get("message_random_id")).map_err(conversion)?;
+    if message_random_id == 0 {
+        message_random_id = host.random_id();
+    }
+    let baseline = match checkpoint.get("baseline_message_id") {
+        None | Some(Value::Null) => latest_destination_message_id(api, peer).await?,
+        Some(v) => int_or0(Some(v)).map_err(conversion)?,
+    };
+    checkpoint.insert("stage".into(), json!("send_started"));
+    checkpoint.insert("message_random_id".into(), json!(message_random_id));
+    checkpoint.insert("baseline_message_id".into(), json!(baseline));
+    for (k, v) in checkpoint_fields("send_started", source_oshash, entry, &name, &caption)? {
+        checkpoint.insert(k, v);
+    }
+    plan.pending_delivery.insert(key.clone(), Value::Object(checkpoint.clone()));
+    save_progress(host, plan, &["pending_delivery"]);
+
+    let progress = std::sync::Mutex::new(UploadProgress {
+        last: 0.0,
+        last_sent: 0,
+        last_logged_percent: -5,
+        completion_logged: false,
+        meter: {
+            let _started = PrefetchHost::now(host);
+            crate::transfer::RollingTransferProgress::new(10.0, 2.0, PrefetchHost::now(host))
+        },
+    });
+    let on_progress = |sent: i64, size: i64| upload_progress(host, &progress, &name, i, total, sent, size);
+    let on_status = |message: &str, wait: i64| upload_status(host, &progress, &name, upload_source, i, total, message, wait);
+    let send = VideoSend {
+        video: &upload_video,
+        contact_sheet: &delivery_sheet,
+        caption: &caption,
+        meta: &meta,
+        file_name: &file_name,
+        split_upload: plan.split_upload,
+        message_random_id,
+        baseline_message_id: baseline,
+    };
+    let sent = loop {
+        match host.send_video(&send, &on_progress, &on_status).await {
+            Ok(sent) => break sent,
+            Err(SendFailure::Cover { message_id, error }) => {
+                if message_id > 0 {
+                    checkpoint.insert("stage".into(), json!("cover_verification_pending"));
+                    checkpoint.insert("video_id".into(), json!(message_id));
+                    checkpoint.insert("thumb_id".into(), json!(0));
+                    plan.pending_delivery.insert(key.clone(), Value::Object(checkpoint.clone()));
+                    save_progress(host, plan, &["pending_delivery"]);
+                }
+                return Err(error);
+            }
+            Err(SendFailure::FloodWait(seconds)) => host.sleep(seconds + 2).await?,
+            Err(SendFailure::Other(e)) => return Err(e),
+        }
+    };
+    let video_id = sent.message.id;
+    if video_id == 0 {
+        return Err(runtime("Telegram accepted the video but did not return a video message ID; source file was kept."));
+    }
+    let staged = |checkpoint: &mut Map<String, Value>, stage: &str, thumb_id: i64| -> Result<(), TransferError> {
+        let fields = checkpoint_fields(stage, source_oshash, entry, &name, &caption)?;
+        checkpoint.insert("stage".into(), json!(stage));
+        checkpoint.insert("video_id".into(), json!(video_id));
+        checkpoint.insert("thumb_id".into(), json!(thumb_id));
+        for (k, v) in fields.into_iter().skip(1) {
+            checkpoint.insert(k, v);
+        }
+        if let Some(split) = &sent.split {
+            checkpoint.insert("split_delivery".into(), split.clone());
+        }
+        Ok(())
+    };
+    staged(&mut checkpoint, "video_sent", 0)?;
+    plan.pending_delivery.insert(key.clone(), Value::Object(checkpoint.clone()));
+    save_progress(host, plan, &["pending_delivery"]);
+    let stem = video.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
+    let thumb_id =
+        publish_checkpointed_contact_sheet(api, host, peer, &delivery_sheet, &format!("{stem}.jpg"), &key, &checkpoint, &mut plan.pending_delivery, &mut plan.state).await?;
+    if thumb_id == 0 {
+        return Err(runtime("Upload completed but Telegram did not return both video and thumbnail message IDs; source file was kept."));
+    }
+    staged(&mut checkpoint, "pair_sent", thumb_id)?;
+    plan.pending_delivery.insert(key.clone(), Value::Object(checkpoint.clone()));
+    save_progress(host, plan, &["pending_delivery"]);
+    let (verified, why) = match &sent.split {
+        Some(split) => {
+            let (mut ok, mut why) = host.verify_split(split).await?;
+            if ok && !host.message_exists(thumb_id).await? {
+                (ok, why) = (false, "The split upload contact sheet is missing".into());
+            }
+            (ok, why)
+        }
+        None => host.verify_delivery(video_id, thumb_id, &name).await?,
+    };
+    if !verified {
+        return Err(runtime(format!("Destination verification failed: {why}; source file was kept.")));
+    }
+    let entry_value = Value::Object(entry.clone());
+    let commit = LocalCommit {
+        destination: &plan.destination,
+        destination_channel: &plan.dest_id,
+        source_path: video,
+        upload_path: Some(&upload_video),
+        prepared_media_id: first_int(&[(entry, "media_id")])?,
+        source_message_id: first_int(&[(entry, "media_message_id")])?,
+        source_oshash: source_oshash.unwrap_or(""),
+        video_id,
+        thumb_id,
+        video_meta: &meta,
+        caption: &caption,
+        manifest_entry: Some(&entry_value),
+        representative_path: Some(&delivery_rep),
+        destination_message: Some(&sent.message),
+        split_delivery: sent.split.as_ref(),
+    };
+    host.commit(&commit)
+        .await
+        .map_err(|e| runtime(format!("Verified upload could not be recorded in delivery history and Library: {}", reason_of(&e))))?;
+    plan.uploaded.insert(key.clone());
+    if let Some(h) = source_oshash {
+        plan.uploaded_hashes.insert(py_strip(h).to_lowercase());
+    }
+    plan.pending_delivery.shift_remove(&key);
+    plan.failed.shift_remove(&key);
+    save_progress(host, plan, &["uploaded", "uploaded_hashes", "pending_delivery", "failed"]);
+    let cleaned =
+        host.cleanup_delivery_artifacts(video)
+            .and_then(|()| if resolved(&upload_video) != resolved(video) { host.cleanup_generated_snapshots(&upload_video) } else { Ok(()) });
+    if let Err(e) = cleaned {
+        CatalogueHost::log_event(
+            host,
+            &format!("Upload Local Files: verified delivery but auxiliary-file cleanup was incomplete for {name}: {}", reason_full(&e)),
+            "WARN",
+            "",
+            Value::Null,
+        );
+    }
+    let done = format!("Upload Local Files: verified destination for {name}; source deleted.");
+    let failed = format!("Upload Local Files: destination verified but source could not be deleted; source kept: {}", video.display());
+    let kept = format!("Upload Local Files: verified destination for {name}; source retained by setting.");
+    remove_source(host, plan, video, [(&done, "INFO"), (&failed, "WARN"), (&kept, "INFO")]).await;
+    Ok(())
+}
+
+/// `f"{type(e).__name__}: {e}"`
+fn reason_full(e: &TransferError) -> String {
+    format!("{}: {}", e.class, e.text)
+}
+
+/// `_upload_progress(sent, size)`: Telegram's progress of one upload, shown about 4 times a second (and at its last part), its
+/// telemetry noted, every 5% logged as activity and its completion logged once.
+fn upload_progress<H: SendHost>(host: &H, progress: &std::sync::Mutex<UploadProgress>, name: &str, i: usize, total: usize, sent: i64, size: i64) {
+    let mut p = progress.lock().unwrap_or_else(|e| e.into_inner());
+    let now = PrefetchHost::now(host);
+    let pct = if size != 0 { 100.0 * sent as f64 / size as f64 } else { 0.0 };
+    let is_final = size != 0 && sent >= size;
+    let sample = p.meter.update(sent, size, now);
+    let rate = sample.rate_mib_per_second().unwrap_or(0.0);
+    if !is_final && now - p.last < 0.25 {
+        return;
+    }
+    p.last = now;
+    p.last_sent = sent;
+    host.telemetry(
+        json!({"stage": "Uploading local file", "current_item": name, "file_name": name, "direction": "upload", "bytes_done": sent,
+               "bytes_total": size, "rate_bytes_per_second": sample.rate_bytes_per_second, "eta_seconds": sample.eta_seconds,
+               "transfer_state": if sample.rate_bytes_per_second.is_some() { "active" } else { "warming_up" }}),
+        if is_final { 0.25 } else { 1.0 },
+    );
+    let op = match host.requested() {
+        Some("Cancel") => format!("Cancel requested — stopping {name}"),
+        Some(asked) => format!("{asked} requested — finishing {name}"),
+        None => format!("Uploading {name} ({pct:.0}%) · {rate:.1} MB/s · ETA {}", sample.eta_label()),
+    };
+    let moved = if size != 0 { sent as f64 / size as f64 } else { 0.0 };
+    CatalogueHost::report(host, i as i64, total as i64, name, &op, Some(share(i as f64 + moved, total as i64)), false);
+    let percent = pct as i64;
+    if is_final || (size != 0 && percent >= p.last_logged_percent + 5) {
+        p.last_logged_percent = percent;
+        CatalogueHost::activity(
+            host,
+            &format!("Local upload {percent}% · {}/{} bytes · {name}", thousands_i(sent), thousands_i(size)),
+            &format!("Local Upload · {name} · {percent}%"),
+            &format!("{name} · {percent}%"),
+            "local_upload.video_upload_progress",
+            json!({"filename": name, "percent": percent, "bytes_sent": sent, "bytes_total": size, "bytes_remaining": (size - sent).max(0),
+                   "rate_mib_per_second": crate::transfer::py_round(rate, 2), "eta_seconds": sample.eta_seconds, "file_index": i, "file_count": total}),
+        );
+    }
+    if is_final && !p.completion_logged {
+        p.completion_logged = true;
+        let finished = p.meter.finish(Some(sent), Some(size), PrefetchHost::now(host));
+        let elapsed = finished.elapsed_seconds.max(0.001);
+        let average = finished.average_mib_per_second;
+        let message = format!("Local upload complete: {name} — {} in {elapsed:.0} s ({average:.1} MB/s)", crate::transfer::format_size(size as f64));
+        let details = json!({"filename": name, "bytes_total": size, "elapsed_seconds": crate::transfer::py_round(elapsed, 2),
+                             "average_rate_mib_per_second": crate::transfer::py_round(average, 2)});
+        CatalogueHost::log_event(host, &message, "SUCCESS", "local_upload.video_upload_complete", details.clone());
+        host.telemetry(
+            json!({"stage": "Upload complete", "current_item": name, "file_name": name, "direction": "upload",
+                   "bytes_done": if size != 0 { size } else { sent }, "bytes_total": size, "rate_bytes_per_second": null, "eta_seconds": null,
+                   "transfer_state": "complete"}),
+            0.25,
+        );
+        CatalogueHost::activity(host, &message, &format!("Local Upload · {name} · complete"), &format!("{name} · complete"), "local_upload.video_upload_complete", details);
+    }
+}
+
+/// `_upload_status(message, wait_seconds)`: a status of the send (a wait Telegram asked for is a warning).
+#[allow(clippy::too_many_arguments)]
+fn upload_status<H: SendHost>(host: &H, progress: &std::sync::Mutex<UploadProgress>, name: &str, upload_source: &Path, i: usize, total: usize, message: &str, wait: i64) {
+    let (event, level) = if wait > 0 { ("local_upload.upload_wait", "WARN") } else { ("local_upload.transfer_status", "INFO") };
+    let item = format!("{name} · {message}");
+    host.report_status(i as i64, total as i64, &item, message);
+    let last_sent = progress.lock().unwrap_or_else(|e| e.into_inner()).last_sent;
+    let size = || fs::metadata(upload_source).map(|m| m.len() as i64).unwrap_or(0);
+    host.telemetry(
+        json!({"stage": "Uploading local file", "current_item": name, "file_name": name, "direction": "upload", "bytes_done": last_sent,
+               "bytes_total": size(), "rate_bytes_per_second": null, "eta_seconds": null,
+               "transfer_state": if wait > 0 { "paused" } else { "active" }}),
+        0.25,
+    );
+    host.activity_at(message, message, &item, level, event, json!({"filename": name, "wait_seconds": wait, "bytes_sent": last_sent, "bytes_total": size()}));
+    CatalogueHost::log_event(host, message, level, event, Value::Null);
+}
+
+/// Python's `f"{n:,}"`
+fn thousands_i(n: i64) -> String {
+    if n < 0 {
+        format!("-{}", thousands(n.unsigned_abs() as usize))
+    } else {
+        thousands(n as usize)
+    }
 }
