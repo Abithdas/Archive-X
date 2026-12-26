@@ -1093,12 +1093,37 @@ pub struct LocalCommit<'a> {
 }
 
 /// `dict(value or {})` of a value that must be a dict when it is truthy.
+/// `dict(v or {})`: a dict as it is; a sequence of pairs (a list of two-item lists or two-letter texts, a text read letter by letter)
+/// made one; anything else Python's error.
 fn dict_or_empty(v: Option<&Value>) -> Result<Map<String, Value>, TransferError> {
-    match v {
-        Some(Value::Object(m)) => Ok(m.clone()),
-        Some(v) if py_truthy(v) => Err(TransferError::new("ValueError", format!("dictionary update sequence element #0 has length 1; 2 is required ({})", py_type_name(v)))),
-        _ => Ok(Map::new()),
+    let pairs: Vec<Value> = match v {
+        Some(Value::Object(m)) => return Ok(m.clone()),
+        Some(v) if !py_truthy(v) => return Ok(Map::new()),
+        None => return Ok(Map::new()),
+        Some(Value::String(s)) => s.chars().map(|c| json!(c.to_string())).collect(),
+        Some(Value::Array(items)) => items.clone(),
+        Some(other) => return Err(TransferError::new("TypeError", format!("'{}' object is not iterable", py_type_name(other)))),
+    };
+    let mut out = Map::new();
+    for (i, pair) in pairs.iter().enumerate() {
+        let (key, value) = match pair {
+            Value::Array(kv) if kv.len() == 2 => (kv[0].clone(), kv[1].clone()),
+            Value::String(t) if t.chars().count() == 2 => {
+                let mut c = t.chars();
+                (json!(c.next().unwrap().to_string()), json!(c.next().unwrap().to_string()))
+            }
+            Value::Array(kv) => return Err(TransferError::new("ValueError", format!("dictionary update sequence element #{i} has length {}; 2 is required", kv.len()))),
+            Value::String(t) => return Err(TransferError::new("ValueError", format!("dictionary update sequence element #{i} has length {}; 2 is required", t.chars().count()))),
+            _ => return Err(TransferError::new("TypeError", format!("cannot convert dictionary update sequence element #{i} to a sequence"))),
+        };
+        match key {
+            Value::String(k) => {
+                out.insert(k, value);
+            }
+            other => return Err(TransferError::new("TypeError", format!("a {} key cannot be kept (the manifest is JSON)", py_type_name(&other)))),
+        }
     }
+    Ok(out)
 }
 
 fn mtime_ns(meta: &fs::Metadata) -> i128 {
@@ -1347,4 +1372,270 @@ pub async fn commit_verified_local_delivery<T: TelegramApi, H: CommitHost>(api: 
         host.finalize_split_group(&text_of(split.get("group_id")), "VERIFIED")?;
     }
     Ok(json!({"delivery": record, "caption_sync": caption_sync}))
+}
+
+/// `LOCAL_PREFLIGHT_PARALLEL`: the videos the catalogue checks at once in Python (here one after another, in the same groups).
+pub const LOCAL_PREFLIGHT_PARALLEL: usize = 8;
+
+/// What the catalogue step needs beside the database and the readiness checks: the job, its state and reports, the preparation job
+/// it hands the videos to, and the caption.
+pub trait CatalogueHost: ReadyHost {
+    /// `ctx.job_id`
+    fn job_id(&self) -> String;
+    /// `ctx.job`
+    fn job(&self) -> Value;
+    /// `ctx.report(completed=, total=, current_item=, operation=, progress=, force=)`
+    fn report(&self, completed: i64, total: i64, current_item: &str, operation: &str, progress: Option<f64>, force: bool);
+    /// `ctx.activity(message, operation=, current_item=, event=, details=, progress=True, force=True)`
+    fn activity(&self, message: &str, operation: &str, current_item: &str, event: &str, details: Value);
+    /// `ctx.db.log(message, level, event=, job_id=ctx.job_id, details=)` from the job itself (an empty event and null details: none given)
+    fn log_event(&self, message: &str, level: &str, event: &str, details: Value);
+    /// `ctx.save_state(state)`
+    fn save_state(&self, state: &Value);
+    /// `fingerprint.oshash_file(path)`
+    fn oshash_file(&self, path: &Path) -> Result<String, TransferError>;
+    /// `ctx.db.get_job(job_id)`
+    fn get_job(&self, job_id: &str) -> Option<Value>;
+    /// `ctx.db.create_job(job_type, source, channel, False, detail=, priority=, max_retries=)`: the new job's id.
+    fn create_job(&self, job_type: &str, source: &str, channel: &str, detail: &str, priority: i64, max_retries: i64) -> Result<String, TransferError>;
+    /// `automation._wait_for_orchestrated_child(ctx, child_id, label="Inventory & snapshots", parent_label="Local Upload",
+    /// event_namespace="local_upload", parent_job_type="UPLOAD_LOCAL", allow_completed_with_errors=True)`: the finished child's row.
+    fn wait_for_child(&self, child_id: &str) -> impl std::future::Future<Output = Result<Value, TransferError>> + Send;
+    /// `build_local_upload_caption(ctx.db, video, meta, oshash_value=, media_id=)`
+    fn build_caption(&self, video: &Path, meta: &Value, oshash: &str, media_id: i64) -> impl std::future::Future<Output = Result<String, TransferError>> + Send;
+}
+
+/// `str(path.resolve(strict=False))`
+fn resolved(path: &Path) -> String {
+    crate::local_videos::realpath(&absolute(path)).to_string_lossy().into_owned()
+}
+
+/// `f"{n:,}"`
+fn thousands(n: usize) -> String {
+    let digits = n.to_string();
+    let mut out = String::new();
+    for (i, ch) in digits.chars().enumerate() {
+        if i > 0 && (digits.len() - i).is_multiple_of(3) {
+            out.push(',');
+        }
+        out.push(ch);
+    }
+    out
+}
+
+/// `{resolved path case folded: video}` of the prepared videos that are dicts with a path.
+fn prepared_by_path(videos: &[Value]) -> Vec<(String, Value)> {
+    let mut out: Vec<(String, Value)> = Vec::new();
+    for v in videos {
+        if let Some(path) = v.as_object().and_then(|m| m.get("path")).filter(|p| py_truthy(p)) {
+            let key = ax_core::text::casefold(&resolved(Path::new(&py_str(path))));
+            match out.iter_mut().find(|(k, _)| *k == key) {
+                Some(slot) => slot.1 = v.clone(),
+                None => out.push((key, v.clone())),
+            }
+        }
+    }
+    out
+}
+
+/// `_prepare_local_upload_catalogue(ctx, videos, manifest, state, failed)`: every video's inventory record and 36 validated snapshots
+/// in place before the upload starts. Each video's size, modified time and content hash are noted in its manifest entry (the hash
+/// read when the manifest has none); the videos an earlier run already prepared are reused, the others handed to one preparation job
+/// (`METADATA_CHANNEL_PIPELINE`, inventory and snapshots; the job of an earlier run with the same videos is resumed unless it failed),
+/// whose finish is awaited. Then each video is checked in groups of `parallel`: a ready one gets its staging id, message id and
+/// caption and is marked `upload_ready`; one that is not gets the reason, is noted in `failed` and logged, and the upload goes on
+/// without it. The state is saved with the manifest, the failures and the staging ids; the outcome is reported as an activity.
+pub async fn prepare_local_upload_catalogue<H: CatalogueHost>(
+    conn: &Connection,
+    host: &H,
+    videos: &[PathBuf],
+    manifest: &mut Map<String, Value>,
+    state: &mut Map<String, Value>,
+    failed: &mut Map<String, Value>,
+    parallel: usize,
+) -> Result<(), TransferError> {
+    if videos.is_empty() {
+        return Ok(());
+    }
+    let mut items: Vec<Value> = Vec::new();
+    let mut parts: Vec<Value> = Vec::new();
+    for video in videos {
+        let key = video.to_string_lossy().into_owned();
+        let mut entry = dict_or_empty(manifest.get(&key))?;
+        let stat = fs::metadata(video).map_err(|e| TransferError::new("RuntimeError", format!("Cannot prepare local upload source {key}: {}", os_error(&e, video, None))))?;
+        let signature = json!({"path": resolved(video), "size": stat.len(), "mtime_ns": mtime_ns(&stat) as i64});
+        let mut oshash = text_of(entry.get("oshash")).trim().to_string();
+        if oshash.is_empty() {
+            oshash = host.oshash_file(video)?;
+        }
+        entry.insert("oshash".into(), json!(oshash));
+        entry.insert("metadata_signature".into(), signature.clone());
+        let probe = dict_or_empty(entry.get("probe"))?;
+        manifest.insert(key.clone(), Value::Object(entry));
+        items.push(json!({"path": key, "filename": name_of(video), "oshash": oshash, "metadata": probe, "metadata_signature": signature}));
+        parts.push(json!([ax_core::text::casefold(&resolved(video)), ax_core::text::casefold(&oshash), signature["size"], signature["mtime_ns"]]));
+    }
+    let count = videos.len() as i64;
+    host.report(0, count, "", &format!("Checking which of {} video(s) are already prepared", thousands(videos.len())), None, true);
+    let done = std::sync::atomic::AtomicI64::new(0);
+    let stop = std::sync::atomic::AtomicBool::new(false);
+    // Python checks in worker threads and reports how far it is every 2 seconds (a silent 10 minutes made the watchdog stop the job);
+    // here the checks run on this thread and a reporter beside them does the same.
+    let reused = std::thread::scope(|s| {
+        s.spawn(|| {
+            let total = items.len().max(1) as i64;
+            let mut waited = 0;
+            while !stop.load(std::sync::atomic::Ordering::Relaxed) {
+                std::thread::sleep(std::time::Duration::from_millis(50));
+                waited += 50;
+                if waited >= 2000 && !stop.load(std::sync::atomic::Ordering::Relaxed) {
+                    waited = 0;
+                    let n = done.load(std::sync::atomic::Ordering::Relaxed);
+                    host.report(
+                        n,
+                        total,
+                        "",
+                        &format!("Checking saved snapshots · {}/{}", thousands(n as usize), thousands(total as usize)),
+                        Some(100.0 * n as f64 / total as f64),
+                        true,
+                    );
+                }
+            }
+        });
+        let found = already_prepared_local_media(conn, host, &items, &done);
+        stop.store(true, std::sync::atomic::Ordering::Relaxed);
+        found
+    })?;
+    let keep: Vec<usize> = (0..items.len())
+        .filter(|&i| !reused.contains_key(&ax_core::text::casefold(&resolved(Path::new(items[i]["path"].as_str().unwrap_or_default())))))
+        .collect();
+    let items: Vec<Value> = keep.iter().map(|&i| items[i].clone()).collect();
+    let parts: Vec<Value> = keep.iter().map(|&i| parts[i].clone()).collect();
+    if !reused.is_empty() {
+        host.log_event(
+            &format!(
+                "Upload Local Files: {} of {} video(s) already have their inventory and 36 snapshots; {} still need preparing.",
+                thousands(reused.len()),
+                thousands(videos.len()),
+                thousands(items.len())
+            ),
+            "INFO",
+            "",
+            Value::Null,
+        );
+    }
+    let signature = format!("{:x}", Sha256::digest(serde_json::to_string(&parts).expect("the signature's parts").as_bytes()));
+    let state_value = |s: &Map<String, Value>, k: &str| text_of(s.get(k));
+    let mut child_id = state_value(state, "metadata_assets_job_id").trim().to_string();
+    let child = if items.is_empty() || child_id.is_empty() || state_value(state, "metadata_assets_signature") != signature { None } else { host.get_job(&child_id) };
+    let child_status = child.as_ref().map(|c| text_of(c.get("status")).to_uppercase()).unwrap_or_default();
+    let child_gone = child.as_ref().is_none_or(|c| !py_truthy(c));
+    if !items.is_empty() && (child_gone || matches!(child_status.as_str(), "FAILED" | "CANCELLED" | "INTERRUPTED" | "COMPLETED_WITH_ERRORS")) {
+        let job = host.job();
+        let job_id = host.job_id();
+        let detail = json!({
+            "workflow": "local_media", "source_namespace": "local_upload", "parent_job_id": job_id, "parent_automation_item": format!("local-upload:{job_id}"),
+            "media_items": items, "force_metadata": false, "force_entity": false, "stages": ["inventory", "snapshots"],
+        });
+        let channel = ["destination_channel", "channel_id"].iter().filter_map(|k| job.get(*k)).find(|v| py_truthy(v)).map(py_str).unwrap_or_default();
+        child_id = host.create_job("METADATA_CHANNEL_PIPELINE", "local_upload", &channel, &serde_json::to_string(&detail).expect("the detail"), 35, 2)?;
+        state.insert("metadata_assets_job_id".into(), json!(child_id));
+        state.insert("metadata_assets_signature".into(), json!(signature));
+        host.save_state(&Value::Object(state.clone()));
+    }
+    let mut prepared: Vec<Value> = reused.values().cloned().collect();
+    if !items.is_empty() {
+        host.activity(
+            &format!("Local inventory and snapshots queued for {} upload(s)", items.len()),
+            "Local Upload · inventory and snapshots before transfer",
+            "",
+            "local_upload.metadata_assets_started",
+            json!({"child_job_id": child_id, "video_count": items.len(), "source_namespace": "local_upload"}),
+        );
+        let row = host.wait_for_child(&child_id).await?;
+        let detail: Value = match row.get("detail") {
+            Some(Value::String(s)) if !s.is_empty() => serde_json::from_str(s).unwrap_or(json!({})),
+            Some(v) if py_truthy(v) => json!({}),
+            _ => json!({}),
+        };
+        let queue = match get_or(&detail, "channel_queue", Value::Null).map_err(|e| TransferError::new("AttributeError", e))? {
+            Value::Array(q) => q,
+            _ => Vec::new(),
+        };
+        if let Some(Value::Object(first)) = queue.first() {
+            if let Some(Value::Array(found)) = first.get("videos") {
+                prepared.extend(found.iter().cloned());
+            }
+        }
+    }
+    let by_path = prepared_by_path(&prepared);
+    let total = videos.len();
+    for (start, chunk) in videos.chunks(parallel.max(1)).enumerate().map(|(i, c)| (i * parallel.max(1), c)) {
+        host.report(start as i64, count, &name_of(&chunk[0]), &format!("Local Upload · checking snapshots {}/{total}", start + 1), None, false);
+        for video in chunk {
+            let key = video.to_string_lossy().into_owned();
+            let mut entry = dict_or_empty(manifest.get(&key))?;
+            let wanted = ax_core::text::casefold(&resolved(video));
+            let found = by_path.iter().find(|(k, _)| *k == wanted).map(|(_, v)| v.clone());
+            let media_id = match found.as_ref().and_then(|p| p.get("media_id")).filter(|v| py_truthy(v)) {
+                Some(v) => int_or0(Some(v)).map_err(conversion)?,
+                None => int_or0(entry.get("media_id")).map_err(conversion)?,
+            };
+            let checked = async {
+                if media_id == 0 {
+                    return Err(TransferError::new("RuntimeError", "Local inventory did not create a staging record"));
+                }
+                require_local_upload_assets_ready(conn, host, media_id, video, true, true)?;
+                let probe = Value::Object(dict_or_empty(entry.get("probe"))?);
+                host.build_caption(video, &probe, &text_of(entry.get("oshash")), media_id).await
+            }
+            .await;
+            match checked {
+                Err(e) => {
+                    let reason = if e.text.is_empty() { format!("Local preflight failed: {}", e.class) } else { format!("Local preflight failed: {}", e.named()) };
+                    let cut = |n: usize| reason.chars().take(n).collect::<String>();
+                    entry.insert("media_id".into(), json!(media_id));
+                    entry.insert("media_channel".into(), json!("local_upload"));
+                    entry.insert("upload_ready".into(), json!(false));
+                    entry.insert("preparation_error".into(), json!(cut(1000)));
+                    manifest.insert(key.clone(), Value::Object(entry));
+                    failed.insert(key, json!(reason));
+                    host.log_event(
+                        &format!("Upload Local Files: {} was not sent because local preparation failed; keeping the source and continuing: {}", name_of(video), cut(600)),
+                        "WARN",
+                        "telegram_upload.preflight_skipped",
+                        json!({"filename": name_of(video), "media_id": media_id, "error": cut(1000)}),
+                    );
+                }
+                Ok(caption) => {
+                    let message_id = int_or0(found.as_ref().and_then(|p| p.get("message_id"))).map_err(conversion)?;
+                    entry.insert("media_id".into(), json!(media_id));
+                    entry.insert("media_channel".into(), json!("local_upload"));
+                    entry.insert("media_message_id".into(), json!(message_id));
+                    entry.insert("identification_status".into(), json!("PENDING"));
+                    entry.insert("caption".into(), json!(caption));
+                    entry.insert("upload_ready".into(), json!(true));
+                    manifest.insert(key, Value::Object(entry));
+                }
+            }
+        }
+    }
+    state.insert("file_manifest".into(), Value::Object(manifest.clone()));
+    state.insert("failed".into(), Value::Object(failed.clone()));
+    let mut ids = Map::new();
+    for (k, v) in &by_path {
+        ids.insert(k.clone(), json!(int_or0(v.get("media_id")).map_err(conversion)?));
+    }
+    state.insert("metadata_assets_media_ids".into(), Value::Object(ids));
+    host.save_state(&Value::Object(state.clone()));
+    let ready = videos.iter().filter(|v| manifest.get(&*v.to_string_lossy()).and_then(|e| e.get("upload_ready")).is_some_and(py_truthy)).count();
+    let failures = total - ready;
+    host.activity(
+        &format!("Local inventory and snapshots ready for {ready} of {total} upload(s)"),
+        if failures > 0 { "Local Upload · technical preparation completed with skipped files" } else { "Local Upload · technical preparation ready" },
+        "",
+        if failures > 0 { "local_upload.metadata_assets_completed_with_errors" } else { "local_upload.metadata_assets_completed" },
+        json!({"child_job_id": child_id, "video_count": total, "snapshots_ready": ready, "preparation_failures": failures, "scene_identification_deferred": true}),
+    );
+    Ok(())
 }
