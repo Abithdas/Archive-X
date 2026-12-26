@@ -30,6 +30,9 @@ unicode-normalization = "0.1"
 # a photo's fingerprint (photo_upload)
 sha2 = "0.10"
 
+# the range bridge's Date header (range_bridge)
+httpdate = "1"
+
 # the staging folder of a split upload (split_send)
 tempfile = "3"
 

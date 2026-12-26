@@ -30,6 +30,7 @@ pub mod optimize;
 pub mod part_upload;
 pub mod photo_upload;
 pub mod range;
+pub mod range_bridge;
 pub mod range_cache;
 pub mod safe_move;
 pub mod send_copy;
