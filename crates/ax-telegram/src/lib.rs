@@ -9,6 +9,7 @@
 //! place that decides how long to wait (lesson of `governed_client.py`).
 
 pub mod caption;
+pub mod channel_cleanup;
 pub mod channels;
 pub mod cover;
 pub mod delivery_assets;

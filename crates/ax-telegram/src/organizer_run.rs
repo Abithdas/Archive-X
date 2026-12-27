@@ -178,8 +178,13 @@ pub fn copy_and_repair_video<H: OrganizerHost>(host: &H, state: &mut Value, sour
 /// `organizer_copy_orphan_to_trash(client, source, trash, image, state_entry, tempdir)`, the record being
 /// `state["orphan_items"][str(image.id)]`.
 pub fn copy_orphan_to_trash<H: OrganizerHost>(host: &H, state: &mut Value, source: &Chan, trash: &Chan, image: &OrgMsg, tempdir: &Path) -> Result<(), PyError> {
+    copy_orphan_to_trash_at(host, state, &image.id.to_string(), source, trash, image, tempdir)
+}
+
+/// `organizer_copy_orphan_to_trash` with the record at `state["orphan_items"][key]` (the channel cleanup keys it by channel too).
+pub fn copy_orphan_to_trash_at<H: OrganizerHost>(host: &H, state: &mut Value, key: &str, source: &Chan, trash: &Chan, image: &OrgMsg, tempdir: &Path) -> Result<(), PyError> {
     let iid = image.id;
-    let key = iid.to_string();
+    let key = key.to_string();
     let name = image_filename(image);
     let kind = if image.photo { "PHOTO" } else { "IMAGE DOCUMENT" };
     host.print(&format!("\nORPHAN IMAGE | {kind} | msg={iid} | {}", if name.is_empty() { "[anonymous photo]" } else { &name }));
