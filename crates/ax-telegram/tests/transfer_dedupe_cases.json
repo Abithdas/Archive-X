@@ -1,0 +1,1102 @@
+{
+ "channel": "-1002",
+ "lookup_index": [
+  [
+   [
+    "oshash",
+    "0123456789abcdef"
+   ],
+   [
+    5,
+    "7",
+    5
+   ]
+  ],
+  [
+   [
+    "document_id",
+    "9"
+   ],
+   [
+    7,
+    8,
+    "x",
+    null
+   ]
+  ],
+  [
+   [
+    "signature",
+    [
+     "k",
+     1,
+     2,
+     3,
+     4.0
+    ]
+   ],
+   [
+    9,
+    5
+   ]
+  ]
+ ],
+ "lookups": [
+  {
+   "ids": [],
+   "keys": [
+    [
+     "signature",
+     "S"
+    ]
+   ]
+  },
+  {
+   "ids": [
+    7,
+    8
+   ],
+   "keys": [
+    [
+     "document_id",
+     "9"
+    ],
+    [
+     "signature",
+     "S"
+    ]
+   ]
+  },
+  {
+   "ids": [
+    5,
+    7,
+    8,
+    9
+   ],
+   "keys": [
+    [
+     "oshash",
+     "0123456789abcdef"
+    ],
+    [
+     "document_id",
+     "9"
+    ],
+    [
+     "signature",
+     [
+      "k",
+      1,
+      2,
+      3,
+      4.0
+     ]
+    ]
+   ]
+  },
+  {
+   "ids": [
+    5,
+    7,
+    9
+   ],
+   "keys": [
+    [
+     "oshash",
+     "0123456789abcdef"
+    ],
+    [
+     "signature",
+     [
+      "k",
+      1,
+      2,
+      3,
+      4.0
+     ]
+    ]
+   ]
+  },
+  {
+   "ids": [],
+   "keys": [
+    [
+     "document_id",
+     "1"
+    ],
+    [
+     "signature",
+     "S"
+    ]
+   ]
+  }
+ ],
+ "records": [
+  [
+   {},
+   {
+    "ok": [
+     [
+      "signature",
+      [
+       "",
+       0,
+       0,
+       0,
+       0.0
+      ]
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "registry_key": "doc:5"
+   },
+   {
+    "ok": [
+     [
+      "document_id",
+      "5"
+     ],
+     [
+      "signature",
+      [
+       "",
+       0,
+       0,
+       0,
+       0.0
+      ]
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "document_id": " ",
+    "registry_key": "doc:"
+   },
+   {
+    "ok": [
+     [
+      "signature",
+      [
+       "",
+       0,
+       0,
+       0,
+       0.0
+      ]
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "registry_key": "doc:0"
+   },
+   {
+    "ok": [
+     [
+      "signature",
+      [
+       "",
+       0,
+       0,
+       0,
+       0.0
+      ]
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "document_id": " 77 "
+   },
+   {
+    "ok": [
+     [
+      "document_id",
+      "77"
+     ],
+     [
+      "signature",
+      [
+       "",
+       0,
+       0,
+       0,
+       0.0
+      ]
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "document_id": "7",
+    "registry_key": "doc:9"
+   },
+   {
+    "ok": [
+     [
+      "document_id",
+      "7"
+     ],
+     [
+      "signature",
+      [
+       "",
+       0,
+       0,
+       0,
+       0.0
+      ]
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "document_id": 0
+   },
+   {
+    "ok": [
+     [
+      "signature",
+      [
+       "",
+       0,
+       0,
+       0,
+       0.0
+      ]
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "document_id": 12
+   },
+   {
+    "ok": [
+     [
+      "document_id",
+      "12"
+     ],
+     [
+      "signature",
+      [
+       "",
+       0,
+       0,
+       0,
+       0.0
+      ]
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "registry_key": 5
+   },
+   {
+    "ok": [
+     [
+      "signature",
+      [
+       "",
+       0,
+       0,
+       0,
+       0.0
+      ]
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "oshash": " 0123456789ABCDEF "
+   },
+   {
+    "ok": [
+     [
+      "oshash",
+      "0123456789abcdef"
+     ],
+     [
+      "signature",
+      [
+       "",
+       0,
+       0,
+       0,
+       0.0
+      ]
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "oshash": "abc"
+   },
+   {
+    "ok": [
+     [
+      "signature",
+      [
+       "",
+       0,
+       0,
+       0,
+       0.0
+      ]
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "duration": 1.005,
+    "filename": " A/B.Movie.mp4 ",
+    "height": 3,
+    "size_bytes": 10,
+    "width": 2
+   },
+   {
+    "ok": [
+     [
+      "signature",
+      [
+       "bmovie",
+       10,
+       2,
+       3,
+       1.0
+      ]
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "media_duration": "2.675",
+    "media_filename": "x.mkv",
+    "media_height": true,
+    "media_size": "12",
+    "media_width": 4.9
+   },
+   {
+    "ok": [
+     [
+      "signature",
+      [
+       "x",
+       12,
+       4,
+       1,
+       2.67
+      ]
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "filename": "",
+    "media_filename": "m.mp4",
+    "media_size": 5,
+    "size_bytes": 0
+   },
+   {
+    "ok": [
+     [
+      "signature",
+      [
+       "m",
+       5,
+       0,
+       0,
+       0.0
+      ]
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "size_bytes": "1.5"
+   },
+   {
+    "error": [
+     "ValueError",
+     "invalid literal for int() with base 10: '1.5'"
+    ]
+   }
+  ],
+  [
+   {
+    "duration": "x"
+   },
+   {
+    "error": [
+     "ValueError",
+     "could not convert string to float: 'x'"
+    ]
+   }
+  ],
+  [
+   {
+    "duration": [
+     1
+    ]
+   },
+   {
+    "error": [
+     "TypeError",
+     "float() argument must be a string or a real number, not 'list'"
+    ]
+   }
+  ],
+  [
+   {
+    "media_width": null,
+    "width": null
+   },
+   {
+    "ok": [
+     [
+      "signature",
+      [
+       "",
+       0,
+       0,
+       0,
+       0.0
+      ]
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "duration": 2.5
+   },
+   {
+    "ok": [
+     [
+      "signature",
+      [
+       "",
+       0,
+       0,
+       0,
+       2.5
+      ]
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "duration": 0.125
+   },
+   {
+    "ok": [
+     [
+      "signature",
+      [
+       "",
+       0,
+       0,
+       0,
+       0.12
+      ]
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "duration": -0.001
+   },
+   {
+    "ok": [
+     [
+      "signature",
+      [
+       "",
+       0,
+       0,
+       0,
+       -0.0
+      ]
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "filename": 5
+   },
+   {
+    "ok": [
+     [
+      "signature",
+      [
+       "5",
+       0,
+       0,
+       0,
+       0.0
+      ]
+     ]
+    ]
+   }
+  ],
+  [
+   {
+    "size_bytes": 1000000000000000.0
+   },
+   {
+    "ok": [
+     [
+      "signature",
+      [
+       "",
+       1000000000000000,
+       0,
+       0,
+       0.0
+      ]
+     ]
+    ]
+   }
+  ]
+ ],
+ "scenarios": [
+  {
+   "index": {
+    "count": 9,
+    "entries": [
+     [
+      [
+       "oshash",
+       "0123456789abcdef"
+      ],
+      [
+       10,
+       14
+      ]
+     ],
+     [
+      [
+       "document_id",
+       "111"
+      ],
+      [
+       10,
+       14
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "movieone",
+        5000,
+        1280,
+        720,
+        90.46
+       ]
+      ],
+      [
+       10,
+       14
+      ]
+     ],
+     [
+      [
+       "oshash",
+       "fedcba9876543210"
+      ],
+      [
+       11
+      ]
+     ],
+     [
+      [
+       "document_id",
+       "222"
+      ],
+      [
+       11
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "frommedia",
+        1000,
+        1920,
+        1080,
+        60.0
+       ]
+      ],
+      [
+       11
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "same",
+        700,
+        0,
+        0,
+        10.01
+       ]
+      ],
+      [
+       12
+      ]
+     ],
+     [
+      [
+       "oshash",
+       "00000000000000aa"
+      ],
+      [
+       20
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "lone",
+        1000,
+        1920,
+        1080,
+        60.0
+       ]
+      ],
+      [
+       20
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "",
+        0,
+        0,
+        0,
+        0.0
+       ]
+      ],
+      [
+       22
+      ]
+     ]
+    ]
+   },
+   "index_logs": [],
+   "label": "complete inventory",
+   "oshash_logs": [],
+   "oshashes": {
+    "10": "0123456789abcdef",
+    "11": "fedcba9876543210",
+    "14": "0123456789abcdef",
+    "20": "00000000000000aa"
+   },
+   "rows": [
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',10,'doc:111','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:111','111','0123456789abcdef','Movie.One.mkv',5000,90.456,1280,720,'T','T')",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',11,'doc:222','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:222',NULL,NULL,'',0,0,0,0,'T','T')",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',11,'From Media.mp4',1000,60.0,1920,1080,' FEDCBA9876543210 ',NULL,NULL)",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',12,'msg:12','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('msg:12','0','nothex','Same.mp4',700,10.005,0,0,'T','T')",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',13,'doc:333','DELETED','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:333','333','00000000000000aa',NULL,0,0,0,0,'T','T')",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',14,'doc:111','PRESENT','T')",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1009',15,'doc:444','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:444','444',NULL,NULL,0,0,0,0,'T','T')",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',20,'Lone.mp4',1000,60.0,1920,1080,NULL,'00000000000000aa',NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',21,'Gone.mp4',1000,60.0,1920,1080,NULL,NULL,'SOURCE_DELETED')",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',22,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1009',23,'clip.mp4',1000,60.0,1920,1080,NULL,NULL,NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',NULL,'clip.mp4',1000,60.0,1920,1080,NULL,NULL,NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002','abc','clip.mp4',1000,60.0,1920,1080,NULL,NULL,NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',-4,'clip.mp4',1000,60.0,1920,1080,NULL,NULL,NULL)",
+    "INSERT INTO telegram_channel_registry_state(channel_id,last_scan_status,updated_at) VALUES('-1002','complete','T')"
+   ]
+  },
+  {
+   "index": null,
+   "index_logs": [],
+   "label": "never scanned",
+   "oshash_logs": [],
+   "oshashes": {
+    "10": "0123456789abcdef",
+    "11": "fedcba9876543210",
+    "14": "0123456789abcdef",
+    "20": "00000000000000aa"
+   },
+   "rows": [
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',10,'doc:111','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:111','111','0123456789abcdef','Movie.One.mkv',5000,90.456,1280,720,'T','T')",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',11,'doc:222','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:222',NULL,NULL,'',0,0,0,0,'T','T')",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',11,'From Media.mp4',1000,60.0,1920,1080,' FEDCBA9876543210 ',NULL,NULL)",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',12,'msg:12','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('msg:12','0','nothex','Same.mp4',700,10.005,0,0,'T','T')",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',13,'doc:333','DELETED','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:333','333','00000000000000aa',NULL,0,0,0,0,'T','T')",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',14,'doc:111','PRESENT','T')",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1009',15,'doc:444','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:444','444',NULL,NULL,0,0,0,0,'T','T')",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',20,'Lone.mp4',1000,60.0,1920,1080,NULL,'00000000000000aa',NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',21,'Gone.mp4',1000,60.0,1920,1080,NULL,NULL,'SOURCE_DELETED')",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',22,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1009',23,'clip.mp4',1000,60.0,1920,1080,NULL,NULL,NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',NULL,'clip.mp4',1000,60.0,1920,1080,NULL,NULL,NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002','abc','clip.mp4',1000,60.0,1920,1080,NULL,NULL,NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',-4,'clip.mp4',1000,60.0,1920,1080,NULL,NULL,NULL)",
+    "INSERT INTO telegram_channel_registry_state(channel_id,last_scan_status,updated_at) VALUES('-1002','NEVER','T')"
+   ]
+  },
+  {
+   "index": null,
+   "index_logs": [],
+   "label": "no state",
+   "oshash_logs": [],
+   "oshashes": {
+    "10": "0123456789abcdef",
+    "11": "fedcba9876543210",
+    "14": "0123456789abcdef",
+    "20": "00000000000000aa"
+   },
+   "rows": [
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',10,'doc:111','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:111','111','0123456789abcdef','Movie.One.mkv',5000,90.456,1280,720,'T','T')",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',11,'doc:222','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:222',NULL,NULL,'',0,0,0,0,'T','T')",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',11,'From Media.mp4',1000,60.0,1920,1080,' FEDCBA9876543210 ',NULL,NULL)",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',12,'msg:12','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('msg:12','0','nothex','Same.mp4',700,10.005,0,0,'T','T')",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',13,'doc:333','DELETED','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:333','333','00000000000000aa',NULL,0,0,0,0,'T','T')",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',14,'doc:111','PRESENT','T')",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1009',15,'doc:444','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:444','444',NULL,NULL,0,0,0,0,'T','T')",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',20,'Lone.mp4',1000,60.0,1920,1080,NULL,'00000000000000aa',NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',21,'Gone.mp4',1000,60.0,1920,1080,NULL,NULL,'SOURCE_DELETED')",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',22,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1009',23,'clip.mp4',1000,60.0,1920,1080,NULL,NULL,NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',NULL,'clip.mp4',1000,60.0,1920,1080,NULL,NULL,NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002','abc','clip.mp4',1000,60.0,1920,1080,NULL,NULL,NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',-4,'clip.mp4',1000,60.0,1920,1080,NULL,NULL,NULL)"
+   ]
+  },
+  {
+   "index": null,
+   "index_logs": [],
+   "label": "empty status",
+   "oshash_logs": [],
+   "oshashes": {
+    "10": "0123456789abcdef",
+    "11": "fedcba9876543210",
+    "14": "0123456789abcdef",
+    "20": "00000000000000aa"
+   },
+   "rows": [
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',10,'doc:111','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:111','111','0123456789abcdef','Movie.One.mkv',5000,90.456,1280,720,'T','T')",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',11,'doc:222','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:222',NULL,NULL,'',0,0,0,0,'T','T')",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',11,'From Media.mp4',1000,60.0,1920,1080,' FEDCBA9876543210 ',NULL,NULL)",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',12,'msg:12','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('msg:12','0','nothex','Same.mp4',700,10.005,0,0,'T','T')",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',13,'doc:333','DELETED','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:333','333','00000000000000aa',NULL,0,0,0,0,'T','T')",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',14,'doc:111','PRESENT','T')",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1009',15,'doc:444','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:444','444',NULL,NULL,0,0,0,0,'T','T')",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',20,'Lone.mp4',1000,60.0,1920,1080,NULL,'00000000000000aa',NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',21,'Gone.mp4',1000,60.0,1920,1080,NULL,NULL,'SOURCE_DELETED')",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',22,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1009',23,'clip.mp4',1000,60.0,1920,1080,NULL,NULL,NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',NULL,'clip.mp4',1000,60.0,1920,1080,NULL,NULL,NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002','abc','clip.mp4',1000,60.0,1920,1080,NULL,NULL,NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',-4,'clip.mp4',1000,60.0,1920,1080,NULL,NULL,NULL)",
+    "INSERT INTO telegram_channel_registry_state(channel_id,last_scan_status,updated_at) VALUES('-1002','','T')"
+   ]
+  },
+  {
+   "index": {
+    "count": 0,
+    "entries": []
+   },
+   "index_logs": [],
+   "label": "empty complete",
+   "oshash_logs": [],
+   "oshashes": {},
+   "rows": [
+    "INSERT INTO telegram_channel_registry_state(channel_id,last_scan_status,updated_at) VALUES('-1002','COMPLETE','T')"
+   ]
+  },
+  {
+   "index": null,
+   "index_logs": [
+    [
+     "Transfer destination registry index failed for channel -1002: ValueError: invalid literal for int() with base 10: 'wide'",
+     "WARN"
+    ]
+   ],
+   "label": "width not a number",
+   "oshash_logs": [],
+   "oshashes": {},
+   "rows": [
+    "INSERT INTO telegram_channel_registry_state(channel_id,last_scan_status,updated_at) VALUES('-1002','COMPLETE','T')",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',30,'doc:9','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:9',NULL,NULL,NULL,0,0,0,0,'T','T')",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',30,'clip.mp4',1000,60.0,'wide',1080,NULL,NULL,NULL)"
+   ]
+  },
+  {
+   "index": null,
+   "index_logs": [
+    [
+     "Transfer destination registry index failed for channel -1002: ValueError: could not convert string to float: 'long'",
+     "WARN"
+    ]
+   ],
+   "label": "duration not a number",
+   "oshash_logs": [],
+   "oshashes": {},
+   "rows": [
+    "INSERT INTO telegram_channel_registry_state(channel_id,last_scan_status,updated_at) VALUES('-1002','COMPLETE','T')",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',31,'clip.mp4',1000,'long',1920,1080,NULL,NULL,NULL)"
+   ]
+  },
+  {
+   "index": {
+    "count": 2,
+    "entries": [
+     [
+      [
+       "signature",
+       [
+        "clip",
+        77,
+        1920,
+        1080,
+        60.0
+       ]
+      ],
+      [
+       32
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "clip",
+        7,
+        1920,
+        1080,
+        60.0
+       ]
+      ],
+      [
+       33
+      ]
+     ]
+    ]
+   },
+   "index_logs": [],
+   "label": "size as text",
+   "oshash_logs": [],
+   "oshashes": {},
+   "rows": [
+    "INSERT INTO telegram_channel_registry_state(channel_id,last_scan_status,updated_at) VALUES('-1002','COMPLETE','T')",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',32,'clip.mp4','77',60.0,1920,1080,NULL,NULL,NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',33,'clip.mp4','7.5',60.0,1920,1080,NULL,NULL,NULL)"
+   ]
+  },
+  {
+   "index": null,
+   "index_logs": [
+    [
+     "Transfer destination registry index failed for channel -1002: ValueError: invalid literal for int() with base 10: 'x'",
+     "WARN"
+    ]
+   ],
+   "label": "location id not a number",
+   "oshash_logs": [
+    [
+     "Transfer duplicate OSHASH lookup failed for channel -1002: ValueError: invalid literal for int() with base 10: 'x'",
+     "WARN"
+    ]
+   ],
+   "oshashes": {
+    "41": "fedcba9876543210"
+   },
+   "rows": [
+    "INSERT INTO telegram_channel_registry_state(channel_id,last_scan_status,updated_at) VALUES('-1002','COMPLETE','T')",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',40,'clip.mp4',1000,60.0,1920,1080,'0123456789abcdef',NULL,NULL)",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002','x','doc:9','PRESENT','T')",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',41,'doc:10','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:10',NULL,'fedcba9876543210',NULL,0,0,0,0,'T','T')"
+   ]
+  },
+  {
+   "index": null,
+   "index_logs": [],
+   "label": "hash only in media",
+   "oshash_logs": [],
+   "oshashes": {
+    "50": "fedcba9876543210"
+   },
+   "rows": [
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',50,'doc:5','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:5',NULL,NULL,NULL,0,0,0,0,'T','T')",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',50,'clip.mp4',1000,60.0,1920,1080,'0123456789abcdef','fedcba9876543210',NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',51,'clip.mp4',1000,60.0,1920,1080,'short',NULL,NULL)"
+   ]
+  },
+  {
+   "index": {
+    "count": 2,
+    "entries": [
+     [
+      [
+       "oshash",
+       "0123456789abcdef"
+      ],
+      [
+       60
+      ]
+     ],
+     [
+      [
+       "document_id",
+       "60"
+      ],
+      [
+       60
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "clip",
+        1000,
+        1920,
+        1080,
+        60.0
+       ]
+      ],
+      [
+       60,
+       61
+      ]
+     ],
+     [
+      [
+       "oshash",
+       "00000000000000aa"
+      ],
+      [
+       61
+      ]
+     ]
+    ]
+   },
+   "index_logs": [],
+   "label": "registry hash before media's",
+   "oshash_logs": [],
+   "oshashes": {
+    "60": "0123456789abcdef",
+    "61": "00000000000000aa"
+   },
+   "rows": [
+    "INSERT INTO telegram_channel_registry_state(channel_id,last_scan_status,updated_at) VALUES('-1002','COMPLETE','T')",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',60,'doc:60','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:60',NULL,'0123456789abcdef',NULL,0,0,0,0,'T','T')",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',60,'clip.mp4',1000,60.0,1920,1080,'fedcba9876543210',NULL,NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',61,'clip.mp4',1000,60.0,1920,1080,'00000000000000aa',NULL,NULL)"
+   ]
+  },
+  {
+   "index": null,
+   "index_logs": [
+    [
+     "Transfer destination registry index failed for channel -1002: OperationalError: no such table: telegram_channel_registry_state",
+     "WARN"
+    ]
+   ],
+   "label": "no tables",
+   "oshash_logs": [
+    [
+     "Transfer duplicate OSHASH lookup failed for channel -1002: OperationalError: no such table: media",
+     "WARN"
+    ]
+   ],
+   "oshashes": {},
+   "rows": null
+  },
+  {
+   "index": null,
+   "index_logs": [],
+   "label": "no database",
+   "oshash_logs": [],
+   "oshashes": {},
+   "rows": "none"
+  }
+ ],
+ "schema": [
+  "CREATE TABLE media (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                source_channel TEXT,\n                source_message_id INTEGER,\n                filename TEXT,\n                title TEXT,\n                size INTEGER,\n                duration REAL,\n                width INTEGER,\n                height INTEGER,\n                fps REAL,\n                bitrate INTEGER,\n                codec TEXT,\n                audio_codec TEXT,\n                orientation TEXT,\n                resolution_category TEXT,\n                streamable INTEGER,\n                thumbnail_message_id INTEGER,\n                thumbnail_status TEXT,\n                caption TEXT,\n                identity_key TEXT,\n                oshash TEXT,\n                upload_date TEXT,\n                release_date TEXT,\n                favorite INTEGER DEFAULT 0,\n                status TEXT,\n                created_at TEXT,\n                updated_at TEXT, metadata_source TEXT, provider_scene_id TEXT, provider_updated_at TEXT, metadata_synced_at TEXT, scene_type TEXT, site_name TEXT, site_url TEXT, provider_url TEXT, provider_payload TEXT, identification_state TEXT, video_phash TEXT, uploaded_oshash TEXT, uploaded_probe_json TEXT,\n                UNIQUE(source_channel, source_message_id)\n            )",
+  "CREATE TABLE telegram_channel_registry_state (\n            channel_id TEXT PRIMARY KEY,\n            high_water_mark INTEGER NOT NULL DEFAULT 0,\n            last_scan_at TEXT,\n            last_scan_status TEXT NOT NULL DEFAULT 'NEVER',\n            last_scan_detail TEXT NOT NULL DEFAULT '{}',\n            updated_at TEXT NOT NULL\n        )",
+  "CREATE TABLE telegram_document_locations (\n            channel_id TEXT NOT NULL,\n            message_id INTEGER NOT NULL,\n            registry_key TEXT NOT NULL,\n            access_hash TEXT,\n            file_reference_b64 TEXT,\n            thumbnail_message_id INTEGER,\n            message_date TEXT,\n            caption TEXT,\n            location_state TEXT NOT NULL DEFAULT 'PRESENT',\n            last_seen_at TEXT NOT NULL,\n            PRIMARY KEY(channel_id,message_id)\n        )",
+  "CREATE TABLE telegram_document_registry (\n            registry_key TEXT PRIMARY KEY,\n            document_id TEXT,\n            identity_kind TEXT NOT NULL DEFAULT 'LEGACY_MESSAGE',\n            access_hash TEXT,\n            filename TEXT,\n            size_bytes INTEGER NOT NULL DEFAULT 0,\n            duration REAL NOT NULL DEFAULT 0,\n            width INTEGER NOT NULL DEFAULT 0,\n            height INTEGER NOT NULL DEFAULT 0,\n            mime_type TEXT,\n            caption TEXT,\n            message_date TEXT,\n            grouped_id TEXT,\n            companion_message_ids_json TEXT NOT NULL DEFAULT '[]',\n            known_state TEXT NOT NULL DEFAULT 'KNOWN',\n            prepared_state TEXT NOT NULL DEFAULT 'PENDING',\n            prepared_at TEXT,\n            prepared_json TEXT NOT NULL DEFAULT '{}',\n            oshash TEXT,\n            phash TEXT,\n            media_id INTEGER,\n            created_at TEXT NOT NULL,\n            updated_at TEXT NOT NULL\n        )",
+  "CREATE INDEX idx_media_channel_msg ON media(source_channel, source_message_id)",
+  "CREATE INDEX idx_media_duration_id ON media(duration DESC, id DESC)",
+  "CREATE INDEX idx_media_effective_date_id ON media(COALESCE(NULLIF(upload_date,''),created_at) DESC, id DESC)",
+  "CREATE INDEX idx_media_favorite_upload_date_id ON media(favorite, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_filename_nocase ON media(filename COLLATE NOCASE, id)",
+  "CREATE INDEX idx_media_height_upload_date_id ON media(height, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_identification_state ON media(identification_state)",
+  "CREATE INDEX idx_media_identity ON media(identity_key)",
+  "CREATE INDEX idx_media_metadata_source ON media(metadata_source)",
+  "CREATE INDEX idx_media_resolution ON media(resolution_category)",
+  "CREATE INDEX idx_media_resolution_upload_date_id ON media(resolution_category, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_size_id ON media(size DESC, id DESC)",
+  "CREATE INDEX idx_media_source_channel_date ON media(source_channel, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_source_effective_date_id ON media(source_channel, COALESCE(NULLIF(upload_date,''),created_at) DESC, id DESC)",
+  "CREATE INDEX idx_media_thumbnail_status_id ON media(thumbnail_status, id)",
+  "CREATE INDEX idx_media_thumbnail_updated ON media(thumbnail_status, updated_at)",
+  "CREATE INDEX idx_media_upload ON media(upload_date)",
+  "CREATE INDEX idx_media_upload_date_id ON media(upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_video_phash ON media(video_phash)",
+  "CREATE INDEX idx_telegram_locations_channel ON telegram_document_locations(channel_id,location_state,message_id)",
+  "CREATE INDEX idx_telegram_locations_registry ON telegram_document_locations(registry_key,location_state)",
+  "CREATE UNIQUE INDEX idx_telegram_registry_document_id\n            ON telegram_document_registry(document_id) WHERE document_id IS NOT NULL AND document_id<>''",
+  "CREATE INDEX idx_telegram_registry_oshash ON telegram_document_registry(oshash) WHERE oshash IS NOT NULL AND oshash<>''",
+  "CREATE INDEX idx_telegram_registry_prepared ON telegram_document_registry(prepared_state,updated_at)"
+ ]
+}
