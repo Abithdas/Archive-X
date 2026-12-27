@@ -109,9 +109,10 @@ fn back(v: &Value, folder: &Path) -> Value {
             let escaped = serde_json::to_string(f.as_ref()).unwrap();
             json!(s.replace("<folder>", &escaped[1..escaped.len() - 1]))
         }
-        Value::String(s) => json!(s.replace("<folder>", f.as_ref())),
+        // a path under it as Python's `str(path)` writes it on this system
+        Value::String(s) => json!(native(s, "<folder>", f.as_ref())),
         Value::Array(items) => Value::Array(items.iter().map(|x| back(x, folder)).collect()),
-        Value::Object(m) => Value::Object(m.iter().map(|(k, x)| (k.replace("<folder>", f.as_ref()), back(x, folder))).collect()),
+        Value::Object(m) => Value::Object(m.iter().map(|(k, x)| (native(k, "<folder>", f.as_ref()), back(x, folder))).collect()),
         other => other.clone(),
     }
 }

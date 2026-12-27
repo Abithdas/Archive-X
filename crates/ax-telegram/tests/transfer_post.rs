@@ -125,8 +125,9 @@ impl PostPairHost for Host {
     }
     fn cleanup_workdir(&self, path: &str) {
         self.call(json!(["cleanup_workdir", path]));
-        let prefix = format!("{path}/");
-        self.files.borrow_mut().retain(|k, _| !k.starts_with(&prefix));
+        // a file under it is joined with the system's separator (`\` on Windows)
+        let (prefix, native) = (format!("{path}/"), format!("{path}{}", std::path::MAIN_SEPARATOR));
+        self.files.borrow_mut().retain(|k, _| !k.starts_with(&prefix) && !k.starts_with(&native));
     }
     fn download_source(&self, message: &RouterMsg, path: &str, with_progress: bool) -> Result<String, PyFault> {
         self.call(json!(["download_source", message.msg.id, path, with_progress]));
