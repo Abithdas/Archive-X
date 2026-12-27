@@ -260,7 +260,7 @@ fn post_pair_matches_python() {
             assert_eq!(&posix_value(g, &[]), e, "{label}: call {i}");
         }
         assert_eq!(calls.len(), expected.len(), "{label}: number of calls");
-        assert_eq!(got, case["result"], "{label}");
+        assert_eq!(posix_value(&got, &[]), case["result"], "{label}");
         assert_eq!(state, case["final"], "{label}: final state");
         let left: Vec<String> = host.files.borrow().keys().map(|k| k.trim_start_matches("TMP/").to_string()).collect();
         assert_eq!(json!(left), case["files_left"], "{label}: files left");

@@ -153,7 +153,16 @@ fn state_files_match_python() {
             outcome(save_json(&host, &path, &data, config).map(|_| Value::Null), &host)
         };
         assert_eq!(result, case["result"], "{label}");
-        compare_calls(label, &host, &case["calls"]);
+        let mut calls = case["calls"].clone();
+        if cfg!(windows) && case["files"][case["path"].as_str().unwrap_or("")]["dir"] == true {
+            // replacing a folder is a PermissionError on Windows (an IsADirectoryError on POSIX), which Python waits out 0.25 s a try
+            for c in calls.as_array_mut().unwrap() {
+                if c[0] == "sleep" {
+                    c[1] = json!(0.25 * (c[1].as_f64().unwrap() / 0.15).round());
+                }
+            }
+        }
+        compare_calls(label, &host, &calls);
         assert_eq!(Value::Object(snapshot(&root)), case["after"], "{label}: files");
         std::fs::remove_dir_all(&root).unwrap();
     }

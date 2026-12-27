@@ -154,7 +154,9 @@ fn videos_are_cut_with_the_same_commands_parts_and_errors() {
         let name = c["name"].as_str().unwrap();
         assert_eq!(answer, c["answer"], "{name}");
         assert_eq!(json!(*script.log.borrow()), c["commands"], "{name}");
-        assert_eq!(json!(left_behind(root)), c["left"], "{name}");
+        let mut left: Vec<String> = left_behind(root).iter().map(|l| slashes(l)).collect();
+        left.sort();
+        assert_eq!(json!(left), c["left"], "{name}");
     }
 }
 

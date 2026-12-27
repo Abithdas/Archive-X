@@ -82,6 +82,21 @@ fn waits_in(v: &Value) -> Value {
     }
 }
 
+/// The case as NTFS records its times: to the 100 ns, so the recorded modification time comes back truncated there.
+fn ntfs(v: &Value, mtime_ns: u64) -> Value {
+    if !cfg!(windows) {
+        return v.clone();
+    }
+    let (from, to) = (mtime_ns.to_string(), (mtime_ns / 100 * 100).to_string());
+    match v {
+        Value::Number(n) if n.as_u64() == Some(mtime_ns) => json!(mtime_ns / 100 * 100),
+        Value::String(s) => json!(s.replace(&from, &to)),
+        Value::Array(items) => Value::Array(items.iter().map(|x| ntfs(x, mtime_ns)).collect()),
+        Value::Object(m) => Value::Object(m.iter().map(|(k, x)| (k.replace(&from, &to), ntfs(x, mtime_ns))).collect()),
+        other => other.clone(),
+    }
+}
+
 fn norm(v: &Value, folder: &Path) -> Value {
     posix_value(v, &[(&folder.to_string_lossy(), "<folder>")])
 }
@@ -327,6 +342,7 @@ async fn photo_uploads_run_as_python_runs_them() {
     for case in cases {
         let label = case["label"].as_str().unwrap();
         let got = replay(case, &all).await;
+        let case = &ntfs(case, all["mtime_ns"].as_u64().unwrap());
         for key in ["result", "held", "left", "library"] {
             assert_eq!(canon(&waits_in(&got[key])), canon(&waits_in(&case[key])), "{label:?}: {key}");
         }

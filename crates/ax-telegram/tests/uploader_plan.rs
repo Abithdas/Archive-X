@@ -67,6 +67,16 @@ async fn a_local_upload_planned_as_python_plans_it() {
         assert_eq!(sorted(&checks), sorted(case["checks"].as_array().unwrap()), "{label}: checks");
         let plan = norm(&plan, folder);
         for (k, w) in case["plan"].as_object().unwrap() {
+            if cfg!(windows) && w.is_array() {
+                // a set saved sorted: Windows' paths start with the drive letter, so they sort after digits there
+                let order = |v: &Value| {
+                    let mut items: Vec<String> = v.as_array().unwrap().iter().map(|x| x.to_string()).collect();
+                    items.sort();
+                    items
+                };
+                assert_eq!(order(&plan[k]), order(w), "{label}: plan {k}");
+                continue;
+            }
             assert_eq!(&plan[k], w, "{label}: plan {k}");
         }
         assert_eq!(plan.as_object().map_or(0, |m| m.len()), case["plan"].as_object().unwrap().len(), "{label}: plan");
