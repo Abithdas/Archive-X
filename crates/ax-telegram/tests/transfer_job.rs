@@ -1,5 +1,5 @@
 //! Replays `transfer_job_cases.json` (recorded from Python by `tools/parity/gen_transfer_job_vectors.py`): one transfer item moved on
-//! its own, under its video's lock, with the identity the record book gives it.
+//! its own (or only posted), under its video's lock, with the identity the record book gives it.
 
 use std::cell::RefCell;
 
@@ -7,7 +7,7 @@ use ax_db::rusqlite::{params_from_iter, Connection};
 use ax_telegram::mover_scan::PyFault;
 use ax_telegram::organizer::{OrgFile, OrgMsg};
 use ax_telegram::smart_router::RouterMsg;
-use ax_telegram::transfer_job::{media_process_one, ProcessOneHost};
+use ax_telegram::transfer_job::{media_post_one, media_process_one, ProcessOneHost};
 use ax_telegram::transfer_setup::TransferChannel;
 use ax_telegram::vertical_archiver::{DimsInput, RawAttr};
 use serde_json::{json, Value};
@@ -122,10 +122,12 @@ fn process_one_matches_python() {
         .unwrap();
         let host = Host { case: case.clone(), calls: RefCell::new(vec![]) };
         let mut state = json!({"items": {}});
-        let got = match media_process_one(&host, db, &source, &message, &mut state) {
-            Ok(ok) => json!({"ok": ok}),
-            Err(e) => json!({"error": [e.class, e.text]}),
+        let got = if case["op"] == "post" {
+            media_post_one(&host, db, &source, &message, &mut state).map(|p| json!({"ok": p}))
+        } else {
+            media_process_one(&host, db, &source, &message, &mut state).map(|ok| json!({"ok": ok}))
         };
+        let got = got.unwrap_or_else(|e| json!({"error": [e.class, e.text]}));
         // The stand-in lock records its release only after the work went through, as Python's context manager does.
         let mut calls = host.calls.borrow().clone();
         if got.get("ok").is_some() {

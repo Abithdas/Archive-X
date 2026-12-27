@@ -1,5 +1,5 @@
-//! A transfer job put together (`media_manager/mm_vertical_mover.py`: `telegram_transfer_job_main`; `media_process_one` and
-//! `_media_process_one_unlocked`).
+//! A transfer job put together (`media_manager/mm_vertical_mover.py`: `telegram_transfer_job_main`; `media_process_one`,
+//! `_media_process_one_unlocked` and `media_post_one`).
 //!
 //! The job is set up (`transfer_setup`), prepared (`transfer_preparation`) and run over its source channels (`transfer_run`). One item
 //! moved on its own is posted and then finished as a group of one, under the lock that keeps any other work on the same video out:
@@ -75,6 +75,14 @@ pub fn media_process_one<H: ProcessOneHost>(host: &H, db: Option<&Connection>, s
             None => Ok(true),
         }
     })
+}
+
+/// `media_post_one(...)`: the first half of moving one item, under its video's lock; gives back the posted video, and the lock with
+/// it (the finish takes the lock again, video by video).
+pub fn media_post_one<H: ProcessOneHost>(host: &H, db: Option<&Connection>, source: &TransferChannel, message: &RouterMsg, state: &mut Value) -> Result<H::Pending, PyFault> {
+    let id = message.msg.id;
+    let identity = saved_identity(db, &source.marked, id);
+    host.with_video_lock(&identity, &source.marked, id, &message.msg.safe_video_name(), || host.post_pair(message, state))
 }
 
 /// `telegram_transfer_job_main(...)`: the job set up, prepared and run. A job the setup ends (prerequisites missing, nothing chosen,

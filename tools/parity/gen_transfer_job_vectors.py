@@ -1,4 +1,4 @@
-"""Record one transfer item moved on its own (`media_manager/telegram_media_manager.py`: `media_process_one`;
+"""Record one transfer item moved on its own, or only posted (`media_manager/telegram_media_manager.py`: `media_process_one`, `media_post_one`;
 `mm_vertical_mover.py`: `_media_process_one_unlocked`) for `ax_telegram::transfer_job`.
 
 The record book is a real SQLite database holding the case's rows. The lock, the posting and the finish are stand-ins that record what
@@ -69,7 +69,8 @@ def run(case):
     source = setup.entity(case.get("source", 5001))
     message = cand.message(case.get("message", cand.vid(7)))
     try:
-        ok = asyncio.run(t.media_process_one(None, source, setup.entity(6001), message, {"items": {}}, "VIDEO", "VIDEO", db=db))
+        one = t.media_post_one if case.get("op") == "post" else t.media_process_one
+        ok = asyncio.run(one(None, source, setup.entity(6001), message, {"items": {}}, "VIDEO", "VIDEO", db=db))
         result = {"ok": ok}
     except Exception as exc:  # noqa: BLE001 - every failure is recorded
         result = {"error": [type(exc).__name__, str(exc)]}
@@ -98,6 +99,10 @@ CASES = [
     {"label": "the video is not finished", "results": [["ConnectionError", "verify failed"]]},
     {"label": "no result", "results": []},
     {"label": "two results", "results": [None, None]},
+    {"label": "post only: known by its oshash", "op": "post", "rows": ROWS},
+    {"label": "post only: known by its identity key", "op": "post", "rows": ROWS, "message": cand.vid(8)},
+    {"label": "post only: no database", "op": "post", "db": False, "message": cand.vid(9)},
+    {"label": "post only: posting fails", "op": "post", "post_error": ["OSError", "upload"]},
 ]
 
 

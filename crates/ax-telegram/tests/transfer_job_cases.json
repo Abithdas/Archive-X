@@ -846,6 +846,213 @@
     null,
     null
    ]
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "abcdef0123456789",
+     "-1005001",
+     7,
+     "v7.mp4"
+    ],
+    [
+     "post_pair",
+     7
+    ],
+    [
+     "unlock"
+    ]
+   ],
+   "label": "post only: known by its oshash",
+   "op": "post",
+   "result": {
+    "ok": "P"
+   },
+   "rows": [
+    [
+     "-1005001",
+     7,
+     "IDK",
+     "abcdef0123456789"
+    ],
+    [
+     "-1005001",
+     8,
+     "only-identity",
+     null
+    ],
+    [
+     "-1005001",
+     9,
+     null,
+     ""
+    ],
+    [
+     "-1005001",
+     10,
+     42,
+     0
+    ],
+    [
+     "-1005001",
+     13,
+     "id13",
+     ""
+    ],
+    [
+     "-1005002",
+     7,
+     "other channel",
+     "ffff"
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "only-identity",
+     "-1005001",
+     8,
+     "v8.mp4"
+    ],
+    [
+     "post_pair",
+     8
+    ],
+    [
+     "unlock"
+    ]
+   ],
+   "label": "post only: known by its identity key",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "v8.mp4",
+     "size": 1000
+    },
+    "id": 8,
+    "video": true
+   },
+   "op": "post",
+   "result": {
+    "ok": "P"
+   },
+   "rows": [
+    [
+     "-1005001",
+     7,
+     "IDK",
+     "abcdef0123456789"
+    ],
+    [
+     "-1005001",
+     8,
+     "only-identity",
+     null
+    ],
+    [
+     "-1005001",
+     9,
+     null,
+     ""
+    ],
+    [
+     "-1005001",
+     10,
+     42,
+     0
+    ],
+    [
+     "-1005001",
+     13,
+     "id13",
+     ""
+    ],
+    [
+     "-1005002",
+     7,
+     "other channel",
+     "ffff"
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "",
+     "-1005001",
+     9,
+     "v9.mp4"
+    ],
+    [
+     "post_pair",
+     9
+    ],
+    [
+     "unlock"
+    ]
+   ],
+   "db": false,
+   "label": "post only: no database",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "v9.mp4",
+     "size": 1000
+    },
+    "id": 9,
+    "video": true
+   },
+   "op": "post",
+   "result": {
+    "ok": "P"
+   }
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "",
+     "-1005001",
+     7,
+     "v7.mp4"
+    ],
+    [
+     "post_pair",
+     7
+    ]
+   ],
+   "label": "post only: posting fails",
+   "op": "post",
+   "post_error": [
+    "OSError",
+    "upload"
+   ],
+   "result": {
+    "error": [
+     "OSError",
+     "upload"
+    ]
+   }
   }
  ],
  "entities": {
