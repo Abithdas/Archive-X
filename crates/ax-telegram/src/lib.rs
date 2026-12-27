@@ -58,6 +58,7 @@ pub mod thumbnail_capture;
 pub mod thumbnail_entry;
 pub mod transfer;
 pub mod transfer_dedupe;
+pub mod transfer_destination;
 pub mod transfer_manager;
 pub mod transfer_prefetch;
 pub mod transfer_rules;
