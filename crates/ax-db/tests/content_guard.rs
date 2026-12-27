@@ -28,6 +28,7 @@ fn every_recorded_address_names_the_item_python_names() {
                 Item::Channel(c) => ("channels".to_string(), vec![c]),
                 Item::Performer(id) => ("performers".to_string(), vec![id.to_string()]),
                 Item::Studio(id) => ("studios".to_string(), vec![id.to_string()]),
+                Item::Media(_) => panic!("{path:?}: no address names a video by its catalogue id"),
             }),
         };
         assert_eq!(got, expected, "{path:?}");

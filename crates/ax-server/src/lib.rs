@@ -34,6 +34,7 @@ mod native_settings;
 mod native_similar;
 mod native_stream;
 mod native_suggested;
+mod native_telegram_ops;
 pub mod optimize;
 pub mod proxy;
 pub mod server;

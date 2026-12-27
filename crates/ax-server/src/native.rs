@@ -89,6 +89,8 @@ pub const ROUTES: &[&str] = &[
     "channel_marks",
     "channel_edit",
     "local_folder_settings",
+    "operations_workflows",
+    "caption_sync_state",
     "snapshot_suggestions",
     "screen_of_media",
     "screen_calendar",
@@ -439,6 +441,8 @@ impl Native {
             "/api/metadata/scene-match-review" => ("scene_match_review", None),
             "/api/telegram/channel-marks" => ("channel_marks", None),
             "/api/local-folders/settings" => ("local_folder_settings", None),
+            "/api/operations/workflows" => ("operations_workflows", None),
+            "/api/media/caption-sync" => ("caption_sync_state", None),
             "/api/media/snapshot-suggestions" => ("snapshot_suggestions", None),
             "/api/screen/of-media" => ("screen_of_media", None),
             "/api/screen/calendar.ics" => ("screen_calendar", None),
@@ -656,6 +660,16 @@ impl Native {
             }
             "channel_edit" => {
                 let resp = self.channel_edit(m.id?, headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "operations_workflows" => {
+                let resp = self.operations_workflows(headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "caption_sync_state" => {
+                let resp = self.caption_sync_state(query, headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }

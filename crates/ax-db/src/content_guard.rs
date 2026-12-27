@@ -31,6 +31,8 @@ pub enum Item {
     Channel(String),
     Performer(i64),
     Studio(i64),
+    /// A video by its catalogue id (a route that names it in its query; no address pattern gives it).
+    Media(i64),
 }
 
 /// `-?\d+` at the start of `s`: (the digits as written, the rest).
@@ -116,8 +118,14 @@ fn exists(c: &Connection, item: &Item, shown: bool) -> rusqlite::Result<bool> {
         Item::Channel(ch) => c.query_row(&format!("SELECT 1 FROM {schema}channels WHERE telegram_id=?1 LIMIT 1"), [ch], |_| Ok(())),
         Item::Performer(id) => c.query_row(&format!("SELECT 1 FROM {schema}performers WHERE id=?1 LIMIT 1"), [id], |_| Ok(())),
         Item::Studio(id) => c.query_row(&format!("SELECT 1 FROM {schema}studios WHERE id=?1 LIMIT 1"), [id], |_| Ok(())),
+        Item::Media(id) => c.query_row(&format!("SELECT 1 FROM {schema}media WHERE id=?1 LIMIT 1"), [id], |_| Ok(())),
     };
     Ok(found.optional()?.is_some())
+}
+
+/// `content_guard.media_hidden` and the like: does the item exist, but not in the current mode? Needs a connection with the visibility views.
+pub fn item_hidden(c: &Connection, item: &Item) -> rusqlite::Result<bool> {
+    Ok(exists(c, item, false)? && !exists(c, item, true)?)
 }
 
 /// `content_guard.hidden`: does the path name an item that exists but is not shown in the current mode? `None` when only Python can

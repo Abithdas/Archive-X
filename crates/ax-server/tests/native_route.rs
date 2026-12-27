@@ -1953,3 +1953,45 @@ async fn performer_and_studio_pictures_are_pythons() {
     assert_eq!(get(door.addr, "/api/performers/1/image", "").await.status, 401);
     assert_eq!(get(door.addr, "/api/studios/1/image", "").await.status, 401);
 }
+
+#[tokio::test]
+async fn the_workflow_registry_and_caption_sync_state_are_pythons() {
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    let (door, _) = start_door_over(&["operations_workflows", "caption_sync_state"], false, Duration::from_secs(300), |c| {
+        for t in ["settings", "media"] {
+            create_table(c, &snapshot, t);
+        }
+        c.execute_batch("CREATE VIEW archive_x_library_media AS SELECT * FROM media;").unwrap();
+        c.execute_batch(include_str!("telegram_ops.sql")).unwrap();
+    })
+    .await;
+    let c = Connection::open(&door.db).unwrap();
+    // Python's own routes behind its own content filter (tools/tests/test_rust_telegram_ops.py keeps the file Python's)
+    let expected: serde_json::Value = serde_json::from_str(include_str!("telegram_ops_expected.json")).unwrap();
+    for mode in ["sfw", "nsfw"] {
+        c.execute("UPDATE settings SET value=?1 WHERE key='content_mode'", [format!("\"{mode}\"")]).unwrap();
+        for (path, answer) in expected[mode].as_object().unwrap() {
+            let r = get(door.addr, path, AUTH).await;
+            assert_eq!((r.status, r.headers["x-served-by"].as_str()), (answer[0].as_u64().unwrap() as u16, "rust"), "{mode} {path}");
+            assert_eq!(String::from_utf8(r.body).unwrap(), answer[1].as_str().unwrap(), "{mode} {path}");
+        }
+    }
+    c.execute("UPDATE settings SET value='\"sfw\"' WHERE key='content_mode'", []).unwrap();
+    let addr = door.addr;
+    let python = |path: &'static str, why: &'static str| async move {
+        assert_eq!(get(addr, path, AUTH).await.headers["x-served-by"], "python", "{why}");
+    };
+    python("/api/media/caption-sync?media_id=abc", "an id int() refuses, which Python reads as 0").await;
+    python("/api/media/caption-sync?media_id=%2B1", "a sign int() reads").await;
+    python("/api/media/caption-sync?media_id=%201", "spaces int() strips").await;
+    python("/api/media/caption-sync?media_id=1&media_id=2", "a repeated parameter").await;
+    c.execute("UPDATE telegram_caption_sync SET attempts=1e-7 WHERE media_id=1", []).unwrap();
+    python("/api/media/caption-sync?media_id=1", "a float Python prints with an exponent").await;
+    c.execute("UPDATE telegram_caption_sync SET attempts=x'00' WHERE media_id=1", []).unwrap();
+    python("/api/media/caption-sync?media_id=1", "bytes").await;
+    c.execute_batch("DROP TABLE telegram_caption_sync").unwrap();
+    python("/api/media/caption-sync?media_id=1", "no table yet, which Python makes on its first read").await;
+    for path in ["/api/operations/workflows", "/api/media/caption-sync?media_id=1"] {
+        assert_eq!(get(door.addr, path, "").await.status, 401, "{path}");
+    }
+}

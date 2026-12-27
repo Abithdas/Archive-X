@@ -1,0 +1,110 @@
+{
+ "sfw": {
+  "/api/operations/workflows": [
+   200,
+   "{\"ok\":true,\"workflows\":{\"telegram_transfer\":{\"label\":\"Telegram Transfer\",\"stages\":[\"inventory\",\"duplicate_check\",\"cleanup_check\",\"metadata\",\"entities\",\"snapshots\",\"classify\",\"deliver\",\"verify\",\"record_state\"],\"operator_module\":\"Telegram Transfer Manager\",\"notes\":\"\"},\"local_upload\":{\"label\":\"Local Upload\",\"stages\":[\"validate\",\"inventory\",\"metadata\",\"entities\",\"snapshots\",\"classify\",\"deliver\",\"verify\",\"record_state\",\"cleanup\"],\"operator_module\":\"Telegram Transfer Manager\",\"notes\":\"Compatibility workflow; UI is unified under Telegram Transfer.\"},\"telegram_migration\":{\"label\":\"Telegram Migration\",\"stages\":[\"inventory\",\"duplicate_check\",\"cleanup_check\",\"metadata\",\"entities\",\"snapshots\",\"classify\",\"deliver\",\"verify\",\"record_state\"],\"operator_module\":\"Telegram Transfer Manager\",\"notes\":\"\"},\"content_automation\":{\"label\":\"Content Automation\",\"stages\":[\"discover\",\"torrent_verify\",\"inventory\",\"metadata_match\",\"performer_data\",\"channel_data\",\"snapshots\",\"db_commit\",\"content_plan\",\"telegram_transfer\",\"verify\",\"torrent_remove\",\"source_delete\"],\"operator_module\":\"Content Automation\",\"notes\":\"Torrent acquisition is preparation-first; Metadata & Assets commits reusable state before Telegram Transfer Manager delivery.\"},\"metadata_assets\":{\"label\":\"Metadata & Assets\",\"stages\":[\"inventory\",\"metadata\",\"performers\",\"channel_data\",\"snapshots\"],\"operator_module\":\"Metadata & Assets Manager\",\"notes\":\"\"},\"backup_restore\":{\"label\":\"Backup & Restore\",\"stages\":[\"snapshot\",\"backup\",\"verify\",\"cleanup\"],\"operator_module\":\"Backup & Restore\",\"notes\":\"\"}}}"
+  ],
+  "/api/media/caption-sync?media_id=1": [
+   200,
+   "{\"state\":{\"media_id\":1,\"source_channel\":\"-801\",\"source_message_id\":11,\"status\":\"SYNCED\",\"caption_text\":\"Émile ☕ \\\"quoted\\\"\\\\nsecond line\",\"last_error\":null,\"attempts\":1,\"last_attempt_at\":\"2026-01-01T00:00:00+00:00\",\"synced_at\":\"2026-01-01T00:00:05+00:00\"}}"
+  ],
+  "/api/media/caption-sync?media_id=2": [
+   404,
+   "{\"detail\":\"Not found\"}"
+  ],
+  "/api/media/caption-sync?media_id=3": [
+   200,
+   "{\"state\":null}"
+  ],
+  "/api/media/caption-sync?media_id=4": [
+   200,
+   "{\"state\":{\"media_id\":4,\"source_channel\":\"-801\",\"source_message_id\":14,\"status\":\"PENDING\",\"caption_text\":\"\",\"last_error\":\"\",\"attempts\":0,\"last_attempt_at\":\"t\",\"synced_at\":null}}"
+  ],
+  "/api/media/caption-sync?media_id=5": [
+   404,
+   "{\"detail\":\"Not found\"}"
+  ],
+  "/api/media/caption-sync?media_id=99": [
+   200,
+   "{\"state\":{\"media_id\":99,\"source_channel\":\"-801\",\"source_message_id\":99,\"status\":\"SYNCED\",\"caption_text\":\"a video no longer in the catalogue\",\"last_error\":null,\"attempts\":2,\"last_attempt_at\":\"t\",\"synced_at\":\"t\"}}"
+  ],
+  "/api/media/caption-sync?media_id=-3": [
+   200,
+   "{\"state\":null}"
+  ],
+  "/api/media/caption-sync?media_id=0": [
+   400,
+   "{\"detail\":\"media_id is required\"}"
+  ],
+  "/api/media/caption-sync?media_id=-0": [
+   400,
+   "{\"detail\":\"media_id is required\"}"
+  ],
+  "/api/media/caption-sync?media_id=": [
+   400,
+   "{\"detail\":\"media_id is required\"}"
+  ],
+  "/api/media/caption-sync": [
+   400,
+   "{\"detail\":\"media_id is required\"}"
+  ],
+  "/api/media/caption-sync?other=1": [
+   400,
+   "{\"detail\":\"media_id is required\"}"
+  ]
+ },
+ "nsfw": {
+  "/api/operations/workflows": [
+   200,
+   "{\"ok\":true,\"workflows\":{\"telegram_transfer\":{\"label\":\"Telegram Transfer\",\"stages\":[\"inventory\",\"duplicate_check\",\"cleanup_check\",\"metadata\",\"entities\",\"snapshots\",\"classify\",\"deliver\",\"verify\",\"record_state\"],\"operator_module\":\"Telegram Transfer Manager\",\"notes\":\"\"},\"local_upload\":{\"label\":\"Local Upload\",\"stages\":[\"validate\",\"inventory\",\"metadata\",\"entities\",\"snapshots\",\"classify\",\"deliver\",\"verify\",\"record_state\",\"cleanup\"],\"operator_module\":\"Telegram Transfer Manager\",\"notes\":\"Compatibility workflow; UI is unified under Telegram Transfer.\"},\"telegram_migration\":{\"label\":\"Telegram Migration\",\"stages\":[\"inventory\",\"duplicate_check\",\"cleanup_check\",\"metadata\",\"entities\",\"snapshots\",\"classify\",\"deliver\",\"verify\",\"record_state\"],\"operator_module\":\"Telegram Transfer Manager\",\"notes\":\"\"},\"content_automation\":{\"label\":\"Content Automation\",\"stages\":[\"discover\",\"torrent_verify\",\"inventory\",\"metadata_match\",\"performer_data\",\"channel_data\",\"snapshots\",\"db_commit\",\"content_plan\",\"telegram_transfer\",\"verify\",\"torrent_remove\",\"source_delete\"],\"operator_module\":\"Content Automation\",\"notes\":\"Torrent acquisition is preparation-first; Metadata & Assets commits reusable state before Telegram Transfer Manager delivery.\"},\"metadata_assets\":{\"label\":\"Metadata & Assets\",\"stages\":[\"inventory\",\"metadata\",\"performers\",\"channel_data\",\"snapshots\"],\"operator_module\":\"Metadata & Assets Manager\",\"notes\":\"\"},\"backup_restore\":{\"label\":\"Backup & Restore\",\"stages\":[\"snapshot\",\"backup\",\"verify\",\"cleanup\"],\"operator_module\":\"Backup & Restore\",\"notes\":\"\"}}}"
+  ],
+  "/api/media/caption-sync?media_id=1": [
+   404,
+   "{\"detail\":\"Not found\"}"
+  ],
+  "/api/media/caption-sync?media_id=2": [
+   200,
+   "{\"state\":{\"media_id\":2,\"source_channel\":\"-802\",\"source_message_id\":12,\"status\":\"FAILED\",\"caption_text\":\"adult caption\",\"last_error\":\"MESSAGE_NOT_MODIFIED\",\"attempts\":3,\"last_attempt_at\":\"2026-01-02T00:00:00+00:00\",\"synced_at\":null}}"
+  ],
+  "/api/media/caption-sync?media_id=3": [
+   404,
+   "{\"detail\":\"Not found\"}"
+  ],
+  "/api/media/caption-sync?media_id=4": [
+   404,
+   "{\"detail\":\"Not found\"}"
+  ],
+  "/api/media/caption-sync?media_id=5": [
+   200,
+   "{\"state\":null}"
+  ],
+  "/api/media/caption-sync?media_id=99": [
+   200,
+   "{\"state\":{\"media_id\":99,\"source_channel\":\"-801\",\"source_message_id\":99,\"status\":\"SYNCED\",\"caption_text\":\"a video no longer in the catalogue\",\"last_error\":null,\"attempts\":2,\"last_attempt_at\":\"t\",\"synced_at\":\"t\"}}"
+  ],
+  "/api/media/caption-sync?media_id=-3": [
+   200,
+   "{\"state\":null}"
+  ],
+  "/api/media/caption-sync?media_id=0": [
+   400,
+   "{\"detail\":\"media_id is required\"}"
+  ],
+  "/api/media/caption-sync?media_id=-0": [
+   400,
+   "{\"detail\":\"media_id is required\"}"
+  ],
+  "/api/media/caption-sync?media_id=": [
+   400,
+   "{\"detail\":\"media_id is required\"}"
+  ],
+  "/api/media/caption-sync": [
+   400,
+   "{\"detail\":\"media_id is required\"}"
+  ],
+  "/api/media/caption-sync?other=1": [
+   400,
+   "{\"detail\":\"media_id is required\"}"
+  ]
+ }
+}
