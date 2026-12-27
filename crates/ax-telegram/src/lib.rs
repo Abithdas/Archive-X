@@ -57,6 +57,7 @@ pub mod thumbnail_capture;
 pub mod thumbnail_entry;
 pub mod transfer;
 pub mod transfer_manager;
+pub mod transfer_rules;
 pub mod transport;
 pub mod uploader;
 pub mod vertical_archiver;

@@ -1,0 +1,4163 @@
+{
+ "batch_sizes": [
+  [
+   null,
+   20
+  ],
+  [
+   {},
+   20
+  ],
+  [
+   [],
+   20
+  ],
+  [
+   "x",
+   20
+  ],
+  [
+   {
+    "delivery_batch_size": null
+   },
+   20
+  ],
+  [
+   {
+    "delivery_batch_size": 1
+   },
+   1
+  ],
+  [
+   {
+    "delivery_batch_size": 0
+   },
+   1
+  ],
+  [
+   {
+    "delivery_batch_size": -4
+   },
+   1
+  ],
+  [
+   {
+    "delivery_batch_size": 41
+   },
+   40
+  ],
+  [
+   {
+    "delivery_batch_size": 40
+   },
+   40
+  ],
+  [
+   {
+    "delivery_batch_size": " 7 "
+   },
+   7
+  ],
+  [
+   {
+    "delivery_batch_size": "7.5"
+   },
+   20
+  ],
+  [
+   {
+    "delivery_batch_size": 7.9
+   },
+   7
+  ],
+  [
+   {
+    "delivery_batch_size": true
+   },
+   1
+  ],
+  [
+   {
+    "delivery_batch_size": [
+     3
+    ]
+   },
+   20
+  ],
+  [
+   {
+    "delivery_batch_size": "1_0"
+   },
+   10
+  ],
+  [
+   {
+    "delivery_batch_size": "x"
+   },
+   20
+  ],
+  [
+   {
+    "delivery_batch_size": "99999999999999999999"
+   },
+   40
+  ],
+  [
+   {
+    "delivery_batch_size": "-99999999999999999999"
+   },
+   1
+  ],
+  [
+   {
+    "delivery_batch_size": false
+   },
+   1
+  ]
+ ],
+ "confirm": [
+  [
+   false,
+   false,
+   false,
+   true
+  ],
+  [
+   false,
+   false,
+   true,
+   true
+  ],
+  [
+   false,
+   true,
+   false,
+   false
+  ],
+  [
+   false,
+   true,
+   true,
+   false
+  ],
+  [
+   true,
+   false,
+   false,
+   true
+  ],
+  [
+   true,
+   false,
+   true,
+   false
+  ],
+  [
+   true,
+   true,
+   false,
+   false
+  ],
+  [
+   true,
+   true,
+   true,
+   false
+  ]
+ ],
+ "document_ids": [
+  [
+   null,
+   null,
+   ""
+  ],
+  [
+   {
+    "id": 5
+   },
+   null,
+   "5"
+  ],
+  [
+   {
+    "id": 0
+   },
+   null,
+   ""
+  ],
+  [
+   {
+    "id": "0"
+   },
+   null,
+   ""
+  ],
+  [
+   {
+    "id": ""
+   },
+   null,
+   ""
+  ],
+  [
+   {
+    "id": null
+   },
+   null,
+   ""
+  ],
+  [
+   {
+    "id": false
+   },
+   null,
+   ""
+  ],
+  [
+   {
+    "id": true
+   },
+   null,
+   "True"
+  ],
+  [
+   {
+    "id": 0.0
+   },
+   null,
+   ""
+  ],
+  [
+   {
+    "id": 1.5
+   },
+   null,
+   "1.5"
+  ],
+  [
+   {
+    "id": "abc"
+   },
+   null,
+   "abc"
+  ],
+  [
+   null,
+   {
+    "id": 9
+   },
+   "9"
+  ],
+  [
+   {
+    "id": 0
+   },
+   {
+    "id": 9
+   },
+   ""
+  ],
+  [
+   {},
+   {
+    "id": 9
+   },
+   ""
+  ],
+  [
+   null,
+   {},
+   ""
+  ],
+  [
+   {
+    "id": -3
+   },
+   null,
+   "-3"
+  ]
+ ],
+ "duplicate_keys": [
+  [
+   "",
+   "",
+   [
+    [
+     "signature",
+     "SIG"
+    ]
+   ]
+  ],
+  [
+   "77",
+   "",
+   [
+    [
+     "document_id",
+     "77"
+    ],
+    [
+     "signature",
+     "SIG"
+    ]
+   ]
+  ],
+  [
+   "",
+   "0123456789abcdef",
+   [
+    [
+     "oshash",
+     "0123456789abcdef"
+    ],
+    [
+     "signature",
+     "SIG"
+    ]
+   ]
+  ],
+  [
+   "77",
+   " 0123456789ABCDEF ",
+   [
+    [
+     "oshash",
+     "0123456789abcdef"
+    ],
+    [
+     "document_id",
+     "77"
+    ],
+    [
+     "signature",
+     "SIG"
+    ]
+   ]
+  ],
+  [
+   "77",
+   "0123456789abcde",
+   [
+    [
+     "document_id",
+     "77"
+    ],
+    [
+     "signature",
+     "SIG"
+    ]
+   ]
+  ],
+  [
+   "",
+   "0123456789abcdeg",
+   [
+    [
+     "signature",
+     "SIG"
+    ]
+   ]
+  ],
+  [
+   "",
+   null,
+   [
+    [
+     "signature",
+     "SIG"
+    ]
+   ]
+  ],
+  [
+   "",
+   12345678901234567,
+   [
+    [
+     "signature",
+     "SIG"
+    ]
+   ]
+  ],
+  [
+   "",
+   "İ123456789abcde",
+   [
+    [
+     "signature",
+     "SIG"
+    ]
+   ]
+  ],
+  [
+   "1",
+   "0000000000000000",
+   [
+    [
+     "oshash",
+     "0000000000000000"
+    ],
+    [
+     "document_id",
+     "1"
+    ],
+    [
+     "signature",
+     "SIG"
+    ]
+   ]
+  ]
+ ],
+ "groups": [
+  [
+   [],
+   5,
+   true,
+   0.0,
+   false
+  ],
+  [
+   [
+    1.0
+   ],
+   1,
+   false,
+   1.0,
+   true
+  ],
+  [
+   [
+    1.0
+   ],
+   2,
+   false,
+   1.0,
+   false
+  ],
+  [
+   [
+    1.0
+   ],
+   2,
+   true,
+   1.0,
+   true
+  ],
+  [
+   [
+    1.0,
+    2.0
+   ],
+   2,
+   false,
+   1.0,
+   true
+  ],
+  [
+   [
+    1.0
+   ],
+   0,
+   false,
+   1.0,
+   true
+  ],
+  [
+   [
+    1.0
+   ],
+   -5,
+   false,
+   1.0,
+   true
+  ],
+  [
+   [
+    1.0
+   ],
+   3,
+   false,
+   61.0,
+   false
+  ],
+  [
+   [
+    1.0
+   ],
+   3,
+   false,
+   61.5,
+   true
+  ],
+  [
+   [
+    10.0,
+    0.0
+   ],
+   3,
+   false,
+   70.5,
+   true
+  ]
+ ],
+ "keeps_source": [
+  [
+   null,
+   false
+  ],
+  [
+   {},
+   false
+  ],
+  [
+   [],
+   false
+  ],
+  [
+   "x",
+   false
+  ],
+  [
+   {
+    "config": null
+   },
+   false
+  ],
+  [
+   {
+    "config": {}
+   },
+   false
+  ],
+  [
+   {
+    "config": {
+     "delete_source": false
+    }
+   },
+   true
+  ],
+  [
+   {
+    "config": {
+     "delete_source": 0
+    }
+   },
+   false
+  ],
+  [
+   {
+    "config": {
+     "delete_source": null
+    }
+   },
+   false
+  ],
+  [
+   {
+    "config": {
+     "delete_source": true
+    }
+   },
+   false
+  ],
+  [
+   {
+    "config": [
+     false
+    ]
+   },
+   false
+  ]
+ ],
+ "mode_keys": [
+  [
+   5,
+   {
+    "ok": "-1001:-1002:5:FILE:VIDEO"
+   }
+  ],
+  [
+   "7",
+   {
+    "ok": "-1001:-1002:7:FILE:VIDEO"
+   }
+  ],
+  [
+   " 8 ",
+   {
+    "ok": "-1001:-1002:8:FILE:VIDEO"
+   }
+  ],
+  [
+   9.9,
+   {
+    "ok": "-1001:-1002:9:FILE:VIDEO"
+   }
+  ],
+  [
+   true,
+   {
+    "ok": "-1001:-1002:1:FILE:VIDEO"
+   }
+  ],
+  [
+   "x",
+   {
+    "error": [
+     "ValueError",
+     "invalid literal for int() with base 10: 'x'"
+    ]
+   }
+  ],
+  [
+   null,
+   {
+    "error": [
+     "TypeError",
+     "int() argument must be a string, a bytes-like object or a real number, not 'NoneType'"
+    ]
+   }
+  ],
+  [
+   [
+    1
+   ],
+   {
+    "error": [
+     "TypeError",
+     "int() argument must be a string, a bytes-like object or a real number, not 'list'"
+    ]
+   }
+  ]
+ ],
+ "preparation": [
+  [
+   null,
+   {
+    "ok": false
+   },
+   "0 video(s) not fully prepared"
+  ],
+  [
+   {},
+   {
+    "ok": false
+   },
+   "0 video(s) not fully prepared"
+  ],
+  [
+   [],
+   {
+    "ok": false
+   },
+   "0 video(s) not fully prepared"
+  ],
+  [
+   "text",
+   {
+    "ok": false
+   },
+   "some videos not fully prepared"
+  ],
+  [
+   {
+    "detail": null
+   },
+   {
+    "ok": false
+   },
+   "0 video(s) not fully prepared"
+  ],
+  [
+   {
+    "detail": ""
+   },
+   {
+    "ok": false
+   },
+   "0 video(s) not fully prepared"
+  ],
+  [
+   {
+    "detail": "not json"
+   },
+   {
+    "ok": false
+   },
+   "some videos not fully prepared"
+  ],
+  [
+   {
+    "detail": "[1]"
+   },
+   {
+    "error": [
+     "AttributeError",
+     "'list' object has no attribute 'get'"
+    ]
+   },
+   "some videos not fully prepared"
+  ],
+  [
+   {
+    "detail": "5"
+   },
+   {
+    "error": [
+     "AttributeError",
+     "'int' object has no attribute 'get'"
+    ]
+   },
+   "some videos not fully prepared"
+  ],
+  [
+   {
+    "detail": {
+     "channel_queue": []
+    }
+   },
+   {
+    "ok": false
+   },
+   "some videos not fully prepared"
+  ],
+  [
+   {
+    "detail": "{}"
+   },
+   {
+    "ok": false
+   },
+   "0 video(s) not fully prepared"
+  ],
+  [
+   {
+    "detail": "{\"channel_queue\": [], \"overall_not_in_library\": 3}"
+   },
+   {
+    "ok": false
+   },
+   "3 video(s) not fully prepared"
+  ],
+  [
+   {
+    "detail": "{\"channel_queue\": [{\"state\": \"COMPLETED\"}], \"overall_not_in_library\": 3}"
+   },
+   {
+    "ok": true
+   },
+   "3 video(s) not fully prepared"
+  ],
+  [
+   {
+    "detail": "{\"channel_queue\": [{\"state\": \"incomplete\", \"phases\": {}}], \"overall_not_in_library\": 3}"
+   },
+   {
+    "ok": true
+   },
+   "3 video(s) not fully prepared"
+  ],
+  [
+   {
+    "detail": "{\"channel_queue\": [{\"state\": \"COMPLETED\"}, {\"state\": \"RUNNING\"}], \"overall_not_in_library\": 3}"
+   },
+   {
+    "ok": false
+   },
+   "3 video(s) not fully prepared"
+  ],
+  [
+   {
+    "detail": "{\"channel_queue\": [\"x\"], \"overall_not_in_library\": 3}"
+   },
+   {
+    "ok": false
+   },
+   "3 video(s) not fully prepared"
+  ],
+  [
+   {
+    "detail": "{\"channel_queue\": [{\"state\": \"COMPLETED\", \"phases\": {\"a\": \"failed\"}}], \"overall_not_in_library\": 3}"
+   },
+   {
+    "ok": false
+   },
+   "3 video(s) not fully prepared"
+  ],
+  [
+   {
+    "detail": "{\"channel_queue\": [{\"state\": \"COMPLETED\", \"phases\": {\"a\": \"DONE\", \"b\": null}}], \"overall_not_in_library\": 3}"
+   },
+   {
+    "ok": true
+   },
+   "3 video(s) not fully prepared"
+  ],
+  [
+   {
+    "detail": "{\"channel_queue\": [{\"state\": null}], \"overall_not_in_library\": 3}"
+   },
+   {
+    "ok": false
+   },
+   "3 video(s) not fully prepared"
+  ],
+  [
+   {
+    "detail": "{\"channel_queue\": [{\"state\": 5}], \"overall_not_in_library\": 3}"
+   },
+   {
+    "ok": false
+   },
+   "3 video(s) not fully prepared"
+  ],
+  [
+   {
+    "detail": "{\"channel_queue\": [{\"state\": \"COMPLETED\", \"phases\": [\"FAILED\"]}], \"overall_not_in_library\": 3}"
+   },
+   {
+    "ok": true
+   },
+   "3 video(s) not fully prepared"
+  ],
+  [
+   {
+    "detail": "{\"channel_queue\": \"x\"}"
+   },
+   {
+    "ok": false
+   },
+   "0 video(s) not fully prepared"
+  ],
+  [
+   {
+    "detail": "{\"overall_not_in_library\": \"7\"}"
+   },
+   {
+    "ok": false
+   },
+   "7 video(s) not fully prepared"
+  ],
+  [
+   {
+    "detail": "{\"overall_not_in_library\": \"x\"}"
+   },
+   {
+    "ok": false
+   },
+   "some videos not fully prepared"
+  ],
+  [
+   {
+    "detail": "{\"overall_not_in_library\": 2.9}"
+   },
+   {
+    "ok": false
+   },
+   "2 video(s) not fully prepared"
+  ],
+  [
+   {
+    "detail": "{\"overall_not_in_library\": null}"
+   },
+   {
+    "ok": false
+   },
+   "0 video(s) not fully prepared"
+  ],
+  [
+   {
+    "detail": "{\"channel_queue\": [{\"state\": \"COMPLETED\", \"phases\": {\"a\": 0}}]}"
+   },
+   {
+    "ok": true
+   },
+   "0 video(s) not fully prepared"
+  ],
+  [
+   [
+    1
+   ],
+   {
+    "ok": false
+   },
+   "some videos not fully prepared"
+  ]
+ ],
+ "states": [
+  {
+   "cleanup": {
+    "ok": {
+     "items": {},
+     "source_channel_id": null,
+     "source_title": "",
+     "version": 1
+    }
+   },
+   "saved": "<missing>",
+   "transfer": [
+    [
+     null,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     null,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ]
+   ],
+   "vertical": {
+    "ok": {
+     "destination_channel_id": null,
+     "destination_title": "",
+     "items": {},
+     "source_channel_id": null,
+     "source_title": "",
+     "version": 3
+    }
+   }
+  },
+  {
+   "cleanup": {
+    "ok": {
+     "items": {},
+     "source_channel_id": null,
+     "source_title": "",
+     "version": 1
+    }
+   },
+   "saved": {},
+   "transfer": [
+    [
+     null,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     null,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ]
+   ],
+   "vertical": {
+    "ok": {
+     "destination_channel_id": null,
+     "destination_title": "",
+     "items": {},
+     "source_channel_id": null,
+     "source_title": "",
+     "version": 3
+    }
+   }
+  },
+  {
+   "cleanup": {
+    "ok": {
+     "items": {
+      "1": {}
+     },
+     "source_channel_id": null,
+     "source_title": "S",
+     "version": 9
+    }
+   },
+   "saved": {
+    "items": {
+     "1": {}
+    },
+    "source_title": "S",
+    "version": 9
+   },
+   "transfer": [
+    [
+     null,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {
+        "1": {}
+       },
+       "source_title": "S",
+       "version": 9
+      }
+     }
+    ],
+    [
+     null,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {
+        "1": {}
+       },
+       "source_title": "S",
+       "version": 9
+      }
+     }
+    ],
+    [
+     "",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {
+        "1": {}
+       },
+       "source_title": "S",
+       "version": 9
+      }
+     }
+    ],
+    [
+     "",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {
+        "1": {}
+       },
+       "source_title": "S",
+       "version": 9
+      }
+     }
+    ],
+    [
+     "a",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {
+        "1": {}
+       },
+       "source_title": "S",
+       "version": 9
+      }
+     }
+    ],
+    [
+     "a",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {
+        "1": {}
+       },
+       "source_title": "S",
+       "version": 9
+      }
+     }
+    ],
+    [
+     "b",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {
+        "1": {}
+       },
+       "source_title": "S",
+       "version": 9
+      }
+     }
+    ],
+    [
+     "b",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {
+        "1": {}
+       },
+       "source_title": "S",
+       "version": 9
+      }
+     }
+    ],
+    [
+     5,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {
+        "1": {}
+       },
+       "source_title": "S",
+       "version": 9
+      }
+     }
+    ],
+    [
+     5,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {
+        "1": {}
+       },
+       "source_title": "S",
+       "version": 9
+      }
+     }
+    ],
+    [
+     "5",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {
+        "1": {}
+       },
+       "source_title": "S",
+       "version": 9
+      }
+     }
+    ],
+    [
+     "5",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {
+        "1": {}
+       },
+       "source_title": "S",
+       "version": 9
+      }
+     }
+    ],
+    [
+     5.0,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {
+        "1": {}
+       },
+       "source_title": "S",
+       "version": 9
+      }
+     }
+    ],
+    [
+     5.0,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {
+        "1": {}
+       },
+       "source_title": "S",
+       "version": 9
+      }
+     }
+    ],
+    [
+     0,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {
+        "1": {}
+       },
+       "source_title": "S",
+       "version": 9
+      }
+     }
+    ],
+    [
+     0,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {
+        "1": {}
+       },
+       "source_title": "S",
+       "version": 9
+      }
+     }
+    ]
+   ],
+   "vertical": {
+    "ok": {
+     "destination_channel_id": null,
+     "destination_title": "",
+     "items": {
+      "1": {}
+     },
+     "source_channel_id": null,
+     "source_title": "S",
+     "version": 9
+    }
+   }
+  },
+  {
+   "cleanup": {
+    "ok": {
+     "items": {},
+     "source_channel_id": null,
+     "source_title": "",
+     "version": 1
+    }
+   },
+   "saved": [],
+   "transfer": [
+    [
+     null,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     null,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ]
+   ],
+   "vertical": {
+    "error": [
+     "AttributeError",
+     "'list' object has no attribute 'setdefault'"
+    ]
+   }
+  },
+  {
+   "cleanup": {
+    "ok": {
+     "items": {},
+     "source_channel_id": null,
+     "source_title": "",
+     "version": 1
+    }
+   },
+   "saved": [
+    1
+   ],
+   "transfer": [
+    [
+     null,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     null,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ]
+   ],
+   "vertical": {
+    "error": [
+     "AttributeError",
+     "'list' object has no attribute 'setdefault'"
+    ]
+   }
+  },
+  {
+   "cleanup": {
+    "ok": {
+     "items": {},
+     "source_channel_id": null,
+     "source_title": "",
+     "version": 1
+    }
+   },
+   "saved": "text",
+   "transfer": [
+    [
+     null,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     null,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ]
+   ],
+   "vertical": {
+    "error": [
+     "AttributeError",
+     "'str' object has no attribute 'setdefault'"
+    ]
+   }
+  },
+  {
+   "cleanup": {
+    "ok": {
+     "items": {},
+     "source_channel_id": null,
+     "source_title": "",
+     "version": 1
+    }
+   },
+   "saved": 5,
+   "transfer": [
+    [
+     null,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     null,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ]
+   ],
+   "vertical": {
+    "error": [
+     "AttributeError",
+     "'int' object has no attribute 'setdefault'"
+    ]
+   }
+  },
+  {
+   "cleanup": {
+    "ok": {
+     "items": {},
+     "source_channel_id": null,
+     "source_title": "",
+     "version": 1
+    }
+   },
+   "saved": null,
+   "transfer": [
+    [
+     null,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     null,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 1
+      }
+     }
+    ]
+   ],
+   "vertical": {
+    "error": [
+     "AttributeError",
+     "'NoneType' object has no attribute 'setdefault'"
+    ]
+   }
+  },
+  {
+   "cleanup": {
+    "ok": {
+     "config": {
+      "job_id": "a"
+     },
+     "items": {},
+     "source_channel_id": null,
+     "source_title": "",
+     "version": 1
+    }
+   },
+   "saved": {
+    "config": {
+     "job_id": "a"
+    }
+   },
+   "transfer": [
+    [
+     null,
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": "a"
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     null,
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": "a"
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": "a"
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": "a"
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": "a"
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": "a"
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 2
+      }
+     }
+    ],
+    [
+     "b",
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": "a"
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 2
+      }
+     }
+    ],
+    [
+     5,
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": "a"
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 2
+      }
+     }
+    ],
+    [
+     "5",
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": "a"
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 2
+      }
+     }
+    ],
+    [
+     5.0,
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": "a"
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": "a"
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": "a"
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ]
+   ],
+   "vertical": {
+    "ok": {
+     "config": {
+      "job_id": "a"
+     },
+     "destination_channel_id": null,
+     "destination_title": "",
+     "items": {},
+     "source_channel_id": null,
+     "source_title": "",
+     "version": 3
+    }
+   }
+  },
+  {
+   "cleanup": {
+    "ok": {
+     "config": {
+      "job_id": 5
+     },
+     "items": {},
+     "source_channel_id": null,
+     "source_title": "",
+     "version": 1
+    }
+   },
+   "saved": {
+    "config": {
+     "job_id": 5
+    }
+   },
+   "transfer": [
+    [
+     null,
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     null,
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 2
+      }
+     }
+    ],
+    [
+     "a",
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 2
+      }
+     }
+    ],
+    [
+     "b",
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 2
+      }
+     }
+    ],
+    [
+     5.0,
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ]
+   ],
+   "vertical": {
+    "ok": {
+     "config": {
+      "job_id": 5
+     },
+     "destination_channel_id": null,
+     "destination_title": "",
+     "items": {},
+     "source_channel_id": null,
+     "source_title": "",
+     "version": 3
+    }
+   }
+  },
+  {
+   "cleanup": {
+    "ok": {
+     "config": {
+      "job_id": 5.0
+     },
+     "items": {},
+     "source_channel_id": null,
+     "source_title": "",
+     "version": 1
+    }
+   },
+   "saved": {
+    "config": {
+     "job_id": 5.0
+    }
+   },
+   "transfer": [
+    [
+     null,
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5.0
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     null,
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5.0
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5.0
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5.0
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 2
+      }
+     }
+    ],
+    [
+     "a",
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5.0
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 2
+      }
+     }
+    ],
+    [
+     "b",
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5.0
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 2
+      }
+     }
+    ],
+    [
+     5,
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5.0
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "version": 2
+      }
+     }
+    ],
+    [
+     "5",
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5.0
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5.0
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5.0
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5.0
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": 5.0
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ]
+   ],
+   "vertical": {
+    "ok": {
+     "config": {
+      "job_id": 5.0
+     },
+     "destination_channel_id": null,
+     "destination_title": "",
+     "items": {},
+     "source_channel_id": null,
+     "source_title": "",
+     "version": 3
+    }
+   }
+  },
+  {
+   "cleanup": {
+    "ok": {
+     "config": "x",
+     "items": {},
+     "source_channel_id": null,
+     "source_title": "",
+     "version": 1
+    }
+   },
+   "saved": {
+    "config": "x"
+   },
+   "transfer": [
+    [
+     null,
+     false,
+     {
+      "ok": {
+       "config": "x",
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     null,
+     true,
+     {
+      "ok": {
+       "config": "x",
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     false,
+     {
+      "ok": {
+       "config": "x",
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     true,
+     {
+      "ok": {
+       "config": "x",
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     false,
+     {
+      "ok": {
+       "config": "x",
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     true,
+     {
+      "ok": {
+       "config": "x",
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     false,
+     {
+      "ok": {
+       "config": "x",
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     true,
+     {
+      "ok": {
+       "config": "x",
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     false,
+     {
+      "ok": {
+       "config": "x",
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     true,
+     {
+      "ok": {
+       "config": "x",
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     false,
+     {
+      "ok": {
+       "config": "x",
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     true,
+     {
+      "ok": {
+       "config": "x",
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     false,
+     {
+      "ok": {
+       "config": "x",
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     true,
+     {
+      "ok": {
+       "config": "x",
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     false,
+     {
+      "ok": {
+       "config": "x",
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     true,
+     {
+      "ok": {
+       "config": "x",
+       "items": {},
+       "version": 1
+      }
+     }
+    ]
+   ],
+   "vertical": {
+    "ok": {
+     "config": "x",
+     "destination_channel_id": null,
+     "destination_title": "",
+     "items": {},
+     "source_channel_id": null,
+     "source_title": "",
+     "version": 3
+    }
+   }
+  },
+  {
+   "cleanup": {
+    "ok": {
+     "config": {
+      "job_id": ""
+     },
+     "items": {},
+     "source_channel_id": null,
+     "source_title": "",
+     "version": 1
+    }
+   },
+   "saved": {
+    "config": {
+     "job_id": ""
+    }
+   },
+   "transfer": [
+    [
+     null,
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": ""
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     null,
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": ""
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": ""
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": ""
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": ""
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": ""
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": ""
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": ""
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": ""
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": ""
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": ""
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": ""
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": ""
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": ""
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": ""
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": ""
+       },
+       "items": {},
+       "version": 1
+      }
+     }
+    ]
+   ],
+   "vertical": {
+    "ok": {
+     "config": {
+      "job_id": ""
+     },
+     "destination_channel_id": null,
+     "destination_title": "",
+     "items": {},
+     "source_channel_id": null,
+     "source_title": "",
+     "version": 3
+    }
+   }
+  },
+  {
+   "cleanup": {
+    "ok": {
+     "config": {
+      "job_id": null
+     },
+     "items": {
+      "2": {}
+     },
+     "source_channel_id": null,
+     "source_title": "",
+     "version": 1
+    }
+   },
+   "saved": {
+    "config": {
+     "job_id": null
+    },
+    "items": {
+     "2": {}
+    }
+   },
+   "transfer": [
+    [
+     null,
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": null
+       },
+       "items": {
+        "2": {}
+       },
+       "version": 1
+      }
+     }
+    ],
+    [
+     null,
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": null
+       },
+       "items": {
+        "2": {}
+       },
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": null
+       },
+       "items": {
+        "2": {}
+       },
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": null
+       },
+       "items": {
+        "2": {}
+       },
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": null
+       },
+       "items": {
+        "2": {}
+       },
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": null
+       },
+       "items": {
+        "2": {}
+       },
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": null
+       },
+       "items": {
+        "2": {}
+       },
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": null
+       },
+       "items": {
+        "2": {}
+       },
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": null
+       },
+       "items": {
+        "2": {}
+       },
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": null
+       },
+       "items": {
+        "2": {}
+       },
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": null
+       },
+       "items": {
+        "2": {}
+       },
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": null
+       },
+       "items": {
+        "2": {}
+       },
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": null
+       },
+       "items": {
+        "2": {}
+       },
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": null
+       },
+       "items": {
+        "2": {}
+       },
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     false,
+     {
+      "ok": {
+       "config": {
+        "job_id": null
+       },
+       "items": {
+        "2": {}
+       },
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     true,
+     {
+      "ok": {
+       "config": {
+        "job_id": null
+       },
+       "items": {
+        "2": {}
+       },
+       "version": 1
+      }
+     }
+    ]
+   ],
+   "vertical": {
+    "ok": {
+     "config": {
+      "job_id": null
+     },
+     "destination_channel_id": null,
+     "destination_title": "",
+     "items": {
+      "2": {}
+     },
+     "source_channel_id": null,
+     "source_title": "",
+     "version": 3
+    }
+   }
+  },
+  {
+   "cleanup": {
+    "ok": {
+     "items": {},
+     "source_channel_id": -100,
+     "source_title": "",
+     "version": 1
+    }
+   },
+   "saved": {
+    "source_channel_id": -100
+   },
+   "transfer": [
+    [
+     null,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "source_channel_id": -100,
+       "version": 1
+      }
+     }
+    ],
+    [
+     null,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "source_channel_id": -100,
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "source_channel_id": -100,
+       "version": 1
+      }
+     }
+    ],
+    [
+     "",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "source_channel_id": -100,
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "source_channel_id": -100,
+       "version": 1
+      }
+     }
+    ],
+    [
+     "a",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "source_channel_id": -100,
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "source_channel_id": -100,
+       "version": 1
+      }
+     }
+    ],
+    [
+     "b",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "source_channel_id": -100,
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "source_channel_id": -100,
+       "version": 1
+      }
+     }
+    ],
+    [
+     5,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "source_channel_id": -100,
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "source_channel_id": -100,
+       "version": 1
+      }
+     }
+    ],
+    [
+     "5",
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "source_channel_id": -100,
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "source_channel_id": -100,
+       "version": 1
+      }
+     }
+    ],
+    [
+     5.0,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "source_channel_id": -100,
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     false,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "source_channel_id": -100,
+       "version": 1
+      }
+     }
+    ],
+    [
+     0,
+     true,
+     {
+      "ok": {
+       "config": {},
+       "items": {},
+       "source_channel_id": -100,
+       "version": 1
+      }
+     }
+    ]
+   ],
+   "vertical": {
+    "ok": {
+     "destination_channel_id": null,
+     "destination_title": "",
+     "items": {},
+     "source_channel_id": -100,
+     "source_title": "",
+     "version": 3
+    }
+   }
+  }
+ ]
+}
