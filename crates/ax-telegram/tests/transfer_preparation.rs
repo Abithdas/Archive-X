@@ -4,6 +4,7 @@
 use std::cell::RefCell;
 
 use ax_telegram::mover_scan::PyFault;
+use ax_telegram::transfer_dedupe::DupIndex;
 use ax_telegram::transfer_preparation::{prepare_transfer, PreparationHost};
 use ax_telegram::transfer_setup::{TransferChannel, TransferSetup};
 use serde_json::{json, Value};
@@ -66,11 +67,12 @@ impl PreparationHost for Host {
             None => Ok(got),
         }
     }
-    fn destination_duplicate_index(&self) -> Result<Value, PyFault> {
+    fn destination_duplicate_index(&self) -> Result<DupIndex, PyFault> {
         self.call(json!(["destination_duplicate_index"]));
         match self.case.get("index_error") {
             Some(e) => Err(fault(e)),
-            None => Ok(json!({"doc:1": [5]})),
+            // The stand-in Python index is keyed by plain text.
+            None => Ok(DupIndex::from_entries([(json!("doc:1"), json!([5]))])),
         }
     }
     fn log(&self, text: &str, level: &str, event: &str) {
@@ -109,7 +111,7 @@ fn preparation_matches_python() {
         };
         let mut state: Value = serde_json::from_str(s["state_text"].as_str().unwrap()).unwrap();
         let got = match prepare_transfer(&host, &setup, &mut state) {
-            Ok(index) => json!({"ok": index}),
+            Ok(index) => json!({"ok": index.entries().into_iter().map(|(k, v)| (k.as_str().unwrap().to_string(), v)).collect::<serde_json::Map<_, _>>()}),
             Err(e) => json!({"error": [e.class, e.text]}),
         };
         assert_eq!(Value::Array(host.calls.borrow().clone()), case["calls"], "{label}: calls");

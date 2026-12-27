@@ -11,6 +11,7 @@ use serde_json::{json, Value};
 
 use crate::mover_scan::{thousands, PyFault};
 use crate::router_delivery::py_str;
+use crate::transfer_dedupe::DupIndex;
 use crate::transfer_setup::{TransferChannel, TransferSetup};
 
 /// What the preparation asks of the app.
@@ -28,7 +29,7 @@ pub trait PreparationHost {
     /// `duplicate_scan(client, source)`: the audit (`stats`, `actions`).
     fn duplicate_scan(&self, source: &TransferChannel) -> Result<Value, PyFault>;
     /// `build_transfer_destination_duplicate_index(client, destination)`
-    fn destination_duplicate_index(&self) -> Result<Value, PyFault>;
+    fn destination_duplicate_index(&self) -> Result<DupIndex, PyFault>;
     /// `MEDIA_MANAGER_DB.log(text, level, event=event, job_id=job_id)`
     fn log(&self, text: &str, level: &str, event: &str);
 }
@@ -54,8 +55,8 @@ fn table<'s>(state: &'s mut Value, key: &str) -> Result<&'s mut serde_json::Map<
     }
 }
 
-/// The job's preparation; returns the destination's duplicate index (`{}` when that check is off).
-pub fn prepare_transfer<H: PreparationHost>(host: &H, setup: &TransferSetup, state: &mut Value) -> Result<Value, PyFault> {
+/// The job's preparation; returns the destination's duplicate index (empty when that check is off).
+pub fn prepare_transfer<H: PreparationHost>(host: &H, setup: &TransferSetup, state: &mut Value) -> Result<DupIndex, PyFault> {
     let preparation: Vec<String> = setup.sources.iter().map(|s| s.marked.clone()).collect();
     let inventory: Vec<String> = setup.identity.iter().map(|s| s.marked.clone()).collect();
     let existing = table(state, "preparation_jobs")?.get("inventory").cloned().unwrap_or(Value::Null);
@@ -113,7 +114,7 @@ pub fn prepare_transfer<H: PreparationHost>(host: &H, setup: &TransferSetup, sta
         }
         host.state_save(state)?;
     }
-    let index = if duplicate_check.get("destination").is_none_or(py_truthy) { host.destination_duplicate_index()? } else { json!({}) };
+    let index = if duplicate_check.get("destination").is_none_or(py_truthy) { host.destination_duplicate_index()? } else { DupIndex::default() };
 
     let prepare = match state.get("config").filter(|c| py_truthy(c)) {
         None => false,
