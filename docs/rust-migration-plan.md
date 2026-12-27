@@ -360,7 +360,8 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
    - Batch 78 done (see the log): the channel cleanup job (`ax_telegram::channel_cleanup`).
    - Batch 79 done (see the log): the vertical mobile mover's entry (`ax_telegram::vertical_mover`; its scan was already `mover_scan`).
    - Batch 80 done (see the log): Smart Auto and the workflow dispatch (`ax_telegram::smart_auto`).
-   - Batch 81 done (see the log): the media manager's progress reporters (`ax_telegram::manager_progress`). The local ffmpeg conversion and probe (`convert_to_streamable_mp4`, `_run_ffmpeg_with_progress_sync`, `_ffprobe_local_sync`) are next.
+   - Batch 81 done (see the log): the media manager's progress reporters (`ax_telegram::manager_progress`).
+   - Batch 82 done (see the log): the local conversion to a streamable MP4 and the ffprobe fallback (`ax_telegram::local_convert`). The last pieces of `telegram_media_manager` (the session probe and paths, the channel list, the menu, `is_photo_message`, `source_thumbnail_name`) are next.
    - Batch 4 done (see the log): one long-lived Rust process (`ax-server tool serve`) takes Python's hand-overs, so a write costs a line on a pipe, not a process start.
 2. ~~**Migrations:** the 42 `_migrate_*` / `ensure_*` steps, one test per step:~~ Done (see the log, two batches):
    - run each old database through Python and through Rust, then compare the schema and every row;

@@ -19,6 +19,7 @@ pub mod duplicate_scan;
 pub mod fake;
 pub mod html;
 pub mod limits;
+pub mod local_convert;
 pub mod local_prepare;
 pub mod local_scan;
 pub mod local_send;
