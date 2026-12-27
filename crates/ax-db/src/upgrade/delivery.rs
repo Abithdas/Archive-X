@@ -81,7 +81,19 @@ fn expanduser(p: &str) -> R<PathBuf> {
 /// `Path(p).expanduser().resolve(strict=False)`, used only to tell folders apart.
 fn resolved(p: &str) -> R<PathBuf> {
     let path = expanduser(p)?;
-    Ok(std::fs::canonicalize(&path).unwrap_or_else(|_| std::path::absolute(&path).unwrap_or(path)))
+    Ok(std::fs::canonicalize(&path).map(unverbatim).unwrap_or_else(|_| std::path::absolute(&path).unwrap_or(path)))
+}
+
+/// A canonical path as Python's `resolve()` writes it: on Windows without the `\\?\` (or `\\?\UNC\`) prefix `canonicalize` adds.
+fn unverbatim(path: PathBuf) -> PathBuf {
+    let text = path.to_string_lossy();
+    if let Some(rest) = text.strip_prefix(r"\\?\UNC\") {
+        return PathBuf::from(format!(r"\\{rest}"));
+    }
+    match text.strip_prefix(r"\\?\") {
+        Some(rest) => PathBuf::from(rest),
+        None => path,
+    }
 }
 
 /// `thumbnail_cache._asset_suffix(mime)`.
