@@ -34,7 +34,8 @@ fn written_tables(text: &str) -> BTreeSet<String> {
             "insert" if at(1) == "into" => found.insert(at(2).to_string()),
             "insert" if at(1) == "or" && at(3) == "into" => found.insert(at(4).to_string()),
             "replace" if at(1) == "into" && (i == 0 || words[i - 1] != "or") => found.insert(at(2).to_string()),
-            "delete" if at(1) == "from" => found.insert(at(2).to_string()),
+            // "delete from the source" is English: no table is named after an article.
+            "delete" if at(1) == "from" && !["the", "a", "an", "this", "that"].contains(&at(2)) => found.insert(at(2).to_string()),
             "update" if at(2) == "set" && at(1) != "do" => found.insert(at(1).to_string()),
             _ => false,
         };
@@ -102,7 +103,7 @@ fn the_scanner_sees_the_statement_shapes_the_code_uses() {
         let d = r#"DELETE FROM four WHERE id=?"#;
         // DELETE FROM not_a_table: comments are not code
         let e = '"'; let f = "REPLACE INTO five(x) VALUES(1)";
-        let g = "the values the UPDATE would write";
+        let g = "the values the UPDATE would write"; let h = "verify, record, delete from the source";
         #[cfg(test)]
         mod tests { const T: &str = "INSERT INTO fixture VALUES(1)"; }
     "##;

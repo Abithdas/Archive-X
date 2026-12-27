@@ -51,6 +51,11 @@ impl DupIndex {
         self.0.is_empty()
     }
 
+    /// The index `entries` gives back (`[kind, value]` keys and their ids, kept as they are), in order.
+    pub fn from_entries(entries: impl IntoIterator<Item = (Value, Value)>) -> Self {
+        Self(entries.into_iter().map(|(k, v)| (k.to_string(), v)).collect())
+    }
+
     /// The keys (as `[kind, value]`) and their ids, in order.
     pub fn entries(&self) -> Vec<(Value, Value)> {
         self.0.iter().map(|(k, v)| (serde_json::from_str(k).unwrap_or(Value::Null), v.clone())).collect()
