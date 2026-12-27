@@ -194,6 +194,10 @@ CASES = [
      "faults": [{"method": "send_media", "call": 1, "error": "uncovered"}]},
     {"label": "scenario: an upload whose cover stays lost, its source kept", "real": True, "files": [TWO[1]],
      "faults": [{"method": "send_media", "call": 1, "error": "uncovered"}, {"method": "edit_media", "call": 1, "error": "unpersisted"}]},
+    {"label": "scenario: a flood wait in the middle of a batch", "real": True,
+     "faults": [{"method": "send_media", "call": 3, "error": "flood_wait", "seconds": 5}]},
+    {"label": "scenario: a send whose answer is lost, found again", "real": True, "files": [TWO[1]],
+     "faults": [{"method": "send_media", "call": 1, "error": "lost"}]},
     {"label": "six failures summed up", "files": [{"name": f"f{i}.mp4", "size": 10 + i, "row": 20 + i} for i in range(6)],
      "send": {f"f{i}.mp4": [{"then": "fail"}] for i in range(6)}},
 ]
@@ -330,10 +334,14 @@ async def run_case(case: dict) -> dict:
             return phase["policy"]   # the real send reads the plan's policy, as the Rust test seeds it
 
         bits = itertools.count(1001)
+        sender_sleeps, sender_floods = [], []
+
+        async def sender_sleep(seconds, *args, **kwargs):
+            sender_sleeps.append(float(seconds))   # the sender's own waits (the job's go through `u.asyncio`, an event each)
 
         class Timer:
             def flood(self, seconds):
-                events.append(["flood", int(seconds)])
+                sender_floods.append(int(seconds))
 
             def reuse(self, ok):
                 pass
@@ -534,7 +542,7 @@ async def run_case(case: dict) -> dict:
             patches = [x for x in patches if (x[0], x[1]) not in kept] + [
                 (delivery_pipeline, "get_upload_policy", planned_policy),
                 (upload_limits, "get_upload_policy", planned_policy), (telegram_sender.secrets, "randbits", lambda n: next(bits)),
-                (transfer_timing, "TIMER", Timer()), (time, "monotonic", lambda: 100.0), (mimetypes, "guess_type", mimetypes.MimeTypes().guess_type)]
+                (transfer_timing, "TIMER", Timer()), (time, "monotonic", lambda: 100.0), (asyncio, "sleep", sender_sleep), (mimetypes, "guess_type", mimetypes.MimeTypes().guess_type)]
             telegram_sender._UPLOAD_LEDGER.clear()
             telegram_sender.CoverReuse.reset()
         saved = [(m, n, getattr(m, n)) for m, n, _ in patches]
@@ -552,6 +560,8 @@ async def run_case(case: dict) -> dict:
         if case.get("real"):
             out["left"] = [[k, v.get("document"), v.get("cover"), v.get("text", "")] for k, v in sorted(fake.channels[DST]["messages"].items())]
             out["files_left"] = sorted(name for name in by_name if (folder / name).exists())
+            out["sender_sleeps"] = sender_sleeps
+            out["sender_floods"] = [len(sender_floods), float(sum(sender_floods))]   # the transfer timer's count and seconds
         out.pop("state", None)
         return signed(norm(out, folder))
 

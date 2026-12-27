@@ -55519,7 +55519,12 @@
    "real": true,
    "result": {
     "ok": true
-   }
+   },
+   "sender_floods": [
+    0,
+    0.0
+   ],
+   "sender_sleeps": []
   },
   {
    "calls": {
@@ -57667,7 +57672,12 @@
    "real": true,
    "result": {
     "ok": true
-   }
+   },
+   "sender_floods": [
+    0,
+    0.0
+   ],
+   "sender_sleeps": []
   },
   {
    "calls": {
@@ -58718,7 +58728,12 @@
    "real": true,
    "result": {
     "ok": true
-   }
+   },
+   "sender_floods": [
+    0,
+    0.0
+   ],
+   "sender_sleeps": []
   },
   {
    "calls": {
@@ -59602,7 +59617,3280 @@
    "result": {
     "error": "RuntimeError",
     "text": "Upload Local Files incomplete: 1 file(s) were not verified in Telegram. b.mp4: LocalVideoCoverError: Cover verification failed for Telegram video 1: RuntimeError: Telegram did not persist the repaired custom cover"
-   }
+   },
+   "sender_floods": [
+    0,
+    0.0
+   ],
+   "sender_sleeps": []
+  },
+  {
+   "calls": {
+    "get_entity": 5,
+    "get_history": 4,
+    "get_me": 1,
+    "get_messages": 10,
+    "save_file_part": 4,
+    "send_media": 5,
+    "upload_file": 2,
+    "upload_media": 2
+   },
+   "events": [
+    [
+     "checkpoint",
+     1
+    ],
+    [
+     "report",
+     {
+      "completed": 0,
+      "current_item": "b.mp4",
+      "force": true,
+      "operation": "Preparing b.mp4",
+      "progress": null,
+      "total": 2
+     }
+    ],
+    [
+     "lock",
+     [
+      "b-oshash",
+      "<folder>/b.mp4"
+     ]
+    ],
+    [
+     "checkpoint",
+     2
+    ],
+    [
+     "report",
+     {
+      "completed": 0,
+      "current_item": "b.mp4",
+      "force": false,
+      "operation": "Checking Telegram stream compatibility: b.mp4",
+      "progress": null,
+      "total": 2
+     }
+    ],
+    [
+     "prepare_video",
+     [
+      "<folder>/b.mp4",
+      "/usr/bin/ffmpeg",
+      "/usr/bin/ffprobe",
+      0,
+      2,
+      "<folder>/.archivex_upload_work/000000000001"
+     ]
+    ],
+    [
+     "checkpoint",
+     3
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/b.mp4"
+     ]
+    ],
+    [
+     "assets",
+     [
+      "<folder>/b.mp4",
+      "b-oshash",
+      {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": null,
+       "duration": 90.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": "h264",
+       "width": 640
+      },
+      null
+     ]
+    ],
+    [
+     "report",
+     {
+      "completed": 0,
+      "current_item": "b.mp4",
+      "force": true,
+      "operation": "Prepared Archive X snapshots: b.mp4",
+      "progress": 0.0,
+      "total": 2
+     }
+    ],
+    [
+     "assets",
+     [
+      "<folder>/b.mp4",
+      "b-oshash",
+      {
+       "duration": 90.0,
+       "height": 480,
+       "video_codec": "h264",
+       "width": 640
+      },
+      "b.mp4"
+     ]
+    ],
+    [
+     "checkpoint",
+     4
+    ],
+    [
+     "activity",
+     {
+      "current_item": "b.mp4",
+      "details": {
+       "caption": "<b>b</b>",
+       "contact_sheet_bytes": 5,
+       "contact_sheet_columns": 6,
+       "contact_sheet_path": "<folder>/delivery/b-sheet.jpg",
+       "contact_sheet_rows": 6,
+       "metadata": {
+        "duration": 90.0,
+        "height": 480,
+        "video_codec": "h264",
+        "width": 640
+       },
+       "representative_path": "<folder>/delivery/b-rep.jpg",
+       "snapshot_frames": 36,
+       "source_path": "<folder>/b.mp4",
+       "upload_bytes": 20,
+       "upload_path": "<folder>/b.mp4"
+      },
+      "event": "local_upload.payload_ready",
+      "message": "Prepared local upload payload for b.mp4",
+      "operation": "Local upload · video and contact sheet ready"
+     }
+    ],
+    [
+     "save_state",
+     {
+      "failed": {},
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "<b>a</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 11,
+        "media_message_id": 3073714491751934511,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/a.mp4",
+         "size": 50
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 600.0,
+         "format_name": null,
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 50,
+        "size_human": "50.0 B",
+        "upload_ready": true
+       },
+       "<folder>/b.mp4": {
+        "caption": "<b>b</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 12,
+        "media_message_id": 659986116309257910,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/b.mp4",
+         "size": 20
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 90.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": "h264",
+         "width": 640
+        },
+        "size": 20,
+        "size_human": "20.0 B",
+        "upload_ready": true
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 3.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 70
+      },
+      "metadata_assets_media_ids": {
+       "<folder>/a.mp4": 11,
+       "<folder>/b.mp4": 12
+      },
+      "pending_delivery": {
+       "<folder>/b.mp4": {
+        "baseline_message_id": 0,
+        "caption": "<b>b</b>",
+        "filename": "b.mp4",
+        "media_id": 12,
+        "message_random_id": 5001,
+        "oshash": "b-oshash",
+        "source_message_id": 659986116309257910,
+        "stage": "send_started",
+        "thumbnail_source": "playback-contact-sheet-36"
+       }
+      },
+      "skipped_upload_limit": [],
+      "uploaded": [],
+      "uploaded_hashes": []
+     }
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 20,
+       "bytes_total": 20,
+       "current_item": "b.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "b.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Uploading local file",
+       "transfer_state": "warming_up"
+      },
+      0.25
+     ]
+    ],
+    [
+     "report",
+     {
+      "completed": 0,
+      "current_item": "b.mp4",
+      "force": false,
+      "operation": "Uploading b.mp4 (100%) · 0.0 MB/s · ETA --:--",
+      "progress": 50.0,
+      "total": 2
+     }
+    ],
+    [
+     "activity",
+     {
+      "current_item": "b.mp4 · 100%",
+      "details": {
+       "bytes_remaining": 0,
+       "bytes_sent": 20,
+       "bytes_total": 20,
+       "eta_seconds": null,
+       "file_count": 2,
+       "file_index": 0,
+       "filename": "b.mp4",
+       "percent": 100,
+       "rate_mib_per_second": 0.0
+      },
+      "event": "local_upload.video_upload_progress",
+      "message": "Local upload 100% · 20/20 bytes · b.mp4",
+      "operation": "Local Upload · b.mp4 · 100%"
+     }
+    ],
+    [
+     "log",
+     [
+      "Local upload complete: b.mp4 — 20 bytes in 2 s (0.0 MB/s)",
+      "SUCCESS",
+      "local_upload.video_upload_complete",
+      {
+       "average_rate_mib_per_second": 0.0,
+       "bytes_total": 20,
+       "elapsed_seconds": 2.0,
+       "filename": "b.mp4"
+      }
+     ]
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 20,
+       "bytes_total": 20,
+       "current_item": "b.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "b.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Upload complete",
+       "transfer_state": "complete"
+      },
+      0.25
+     ]
+    ],
+    [
+     "activity",
+     {
+      "current_item": "b.mp4 · complete",
+      "details": {
+       "average_rate_mib_per_second": 0.0,
+       "bytes_total": 20,
+       "elapsed_seconds": 2.0,
+       "filename": "b.mp4"
+      },
+      "event": "local_upload.video_upload_complete",
+      "message": "Local upload complete: b.mp4 — 20 bytes in 2 s (0.0 MB/s)",
+      "operation": "Local Upload · b.mp4 · complete"
+     }
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 20,
+       "bytes_total": 20,
+       "current_item": "b.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "b.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Uploading local file",
+       "transfer_state": "warming_up"
+      },
+      0.25
+     ]
+    ],
+    [
+     "report",
+     {
+      "completed": 0,
+      "current_item": "b.mp4",
+      "force": false,
+      "operation": "Uploading b.mp4 (100%) · 0.0 MB/s · ETA --:--",
+      "progress": 50.0,
+      "total": 2
+     }
+    ],
+    [
+     "activity",
+     {
+      "current_item": "b.mp4 · 100%",
+      "details": {
+       "bytes_remaining": 0,
+       "bytes_sent": 20,
+       "bytes_total": 20,
+       "eta_seconds": null,
+       "file_count": 2,
+       "file_index": 0,
+       "filename": "b.mp4",
+       "percent": 100,
+       "rate_mib_per_second": 0.0
+      },
+      "event": "local_upload.video_upload_progress",
+      "message": "Local upload 100% · 20/20 bytes · b.mp4",
+      "operation": "Local Upload · b.mp4 · 100%"
+     }
+    ],
+    [
+     "report",
+     {
+      "completed": 0,
+      "current_item": "b.mp4 · Uploading Telegram video cover",
+      "force": true,
+      "operation": "Uploading Telegram video cover",
+      "progress": true,
+      "total": 2
+     }
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 20,
+       "bytes_total": 20,
+       "current_item": "b.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "b.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Uploading local file",
+       "transfer_state": "active"
+      },
+      0.25
+     ]
+    ],
+    [
+     "activity",
+     {
+      "current_item": "b.mp4 · Uploading Telegram video cover",
+      "details": {
+       "bytes_sent": 20,
+       "bytes_total": 20,
+       "filename": "b.mp4",
+       "wait_seconds": 0
+      },
+      "event": "local_upload.transfer_status",
+      "level": "INFO",
+      "message": "Uploading Telegram video cover",
+      "operation": "Uploading Telegram video cover"
+     }
+    ],
+    [
+     "log",
+     [
+      "Uploading Telegram video cover",
+      "INFO",
+      "local_upload.transfer_status",
+      null
+     ]
+    ],
+    [
+     "report",
+     {
+      "completed": 0,
+      "current_item": "b.mp4 · Registering Telegram video cover",
+      "force": true,
+      "operation": "Registering Telegram video cover",
+      "progress": true,
+      "total": 2
+     }
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 20,
+       "bytes_total": 20,
+       "current_item": "b.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "b.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Uploading local file",
+       "transfer_state": "active"
+      },
+      0.25
+     ]
+    ],
+    [
+     "activity",
+     {
+      "current_item": "b.mp4 · Registering Telegram video cover",
+      "details": {
+       "bytes_sent": 20,
+       "bytes_total": 20,
+       "filename": "b.mp4",
+       "wait_seconds": 0
+      },
+      "event": "local_upload.transfer_status",
+      "level": "INFO",
+      "message": "Registering Telegram video cover",
+      "operation": "Registering Telegram video cover"
+     }
+    ],
+    [
+     "log",
+     [
+      "Registering Telegram video cover",
+      "INFO",
+      "local_upload.transfer_status",
+      null
+     ]
+    ],
+    [
+     "report",
+     {
+      "completed": 0,
+      "current_item": "b.mp4 · Waiting for Telegram to create the video message",
+      "force": true,
+      "operation": "Waiting for Telegram to create the video message",
+      "progress": true,
+      "total": 2
+     }
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 20,
+       "bytes_total": 20,
+       "current_item": "b.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "b.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Uploading local file",
+       "transfer_state": "active"
+      },
+      0.25
+     ]
+    ],
+    [
+     "activity",
+     {
+      "current_item": "b.mp4 · Waiting for Telegram to create the video message",
+      "details": {
+       "bytes_sent": 20,
+       "bytes_total": 20,
+       "filename": "b.mp4",
+       "wait_seconds": 0
+      },
+      "event": "local_upload.transfer_status",
+      "level": "INFO",
+      "message": "Waiting for Telegram to create the video message",
+      "operation": "Waiting for Telegram to create the video message"
+     }
+    ],
+    [
+     "log",
+     [
+      "Waiting for Telegram to create the video message",
+      "INFO",
+      "local_upload.transfer_status",
+      null
+     ]
+    ],
+    [
+     "report",
+     {
+      "completed": 0,
+      "current_item": "b.mp4 · Verifying the Telegram video and its cover",
+      "force": true,
+      "operation": "Verifying the Telegram video and its cover",
+      "progress": true,
+      "total": 2
+     }
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 20,
+       "bytes_total": 20,
+       "current_item": "b.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "b.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Uploading local file",
+       "transfer_state": "active"
+      },
+      0.25
+     ]
+    ],
+    [
+     "activity",
+     {
+      "current_item": "b.mp4 · Verifying the Telegram video and its cover",
+      "details": {
+       "bytes_sent": 20,
+       "bytes_total": 20,
+       "filename": "b.mp4",
+       "wait_seconds": 0
+      },
+      "event": "local_upload.transfer_status",
+      "level": "INFO",
+      "message": "Verifying the Telegram video and its cover",
+      "operation": "Verifying the Telegram video and its cover"
+     }
+    ],
+    [
+     "log",
+     [
+      "Verifying the Telegram video and its cover",
+      "INFO",
+      "local_upload.transfer_status",
+      null
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "failed": {},
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "<b>a</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 11,
+        "media_message_id": 3073714491751934511,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/a.mp4",
+         "size": 50
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 600.0,
+         "format_name": null,
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 50,
+        "size_human": "50.0 B",
+        "upload_ready": true
+       },
+       "<folder>/b.mp4": {
+        "caption": "<b>b</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 12,
+        "media_message_id": 659986116309257910,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/b.mp4",
+         "size": 20
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 90.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": "h264",
+         "width": 640
+        },
+        "size": 20,
+        "size_human": "20.0 B",
+        "upload_ready": true
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 3.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 70
+      },
+      "metadata_assets_media_ids": {
+       "<folder>/a.mp4": 11,
+       "<folder>/b.mp4": 12
+      },
+      "pending_delivery": {
+       "<folder>/b.mp4": {
+        "baseline_message_id": 0,
+        "caption": "<b>b</b>",
+        "filename": "b.mp4",
+        "media_id": 12,
+        "message_random_id": 5001,
+        "oshash": "b-oshash",
+        "source_message_id": 659986116309257910,
+        "stage": "video_sent",
+        "thumb_id": 0,
+        "thumbnail_source": "playback-contact-sheet-36",
+        "video_id": 1
+       }
+      },
+      "skipped_upload_limit": [],
+      "uploaded": [],
+      "uploaded_hashes": []
+     }
+    ],
+    [
+     "save_state",
+     {
+      "failed": {},
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "<b>a</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 11,
+        "media_message_id": 3073714491751934511,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/a.mp4",
+         "size": 50
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 600.0,
+         "format_name": null,
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 50,
+        "size_human": "50.0 B",
+        "upload_ready": true
+       },
+       "<folder>/b.mp4": {
+        "caption": "<b>b</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 12,
+        "media_message_id": 659986116309257910,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/b.mp4",
+         "size": 20
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 90.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": "h264",
+         "width": 640
+        },
+        "size": 20,
+        "size_human": "20.0 B",
+        "upload_ready": true
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 3.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 70
+      },
+      "metadata_assets_media_ids": {
+       "<folder>/a.mp4": 11,
+       "<folder>/b.mp4": 12
+      },
+      "pending_delivery": {
+       "<folder>/b.mp4": {
+        "baseline_message_id": 0,
+        "caption": "<b>b</b>",
+        "filename": "b.mp4",
+        "media_id": 12,
+        "message_random_id": 5001,
+        "oshash": "b-oshash",
+        "source_message_id": 659986116309257910,
+        "stage": "thumbnail_send_started",
+        "thumb_id": 0,
+        "thumbnail_baseline_message_id": 1,
+        "thumbnail_random_id": 5002,
+        "thumbnail_source": "playback-contact-sheet-36",
+        "video_id": 1
+       }
+      },
+      "skipped_upload_limit": [],
+      "uploaded": [],
+      "uploaded_hashes": []
+     }
+    ],
+    [
+     "save_state",
+     {
+      "failed": {},
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "<b>a</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 11,
+        "media_message_id": 3073714491751934511,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/a.mp4",
+         "size": 50
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 600.0,
+         "format_name": null,
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 50,
+        "size_human": "50.0 B",
+        "upload_ready": true
+       },
+       "<folder>/b.mp4": {
+        "caption": "<b>b</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 12,
+        "media_message_id": 659986116309257910,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/b.mp4",
+         "size": 20
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 90.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": "h264",
+         "width": 640
+        },
+        "size": 20,
+        "size_human": "20.0 B",
+        "upload_ready": true
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 3.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 70
+      },
+      "metadata_assets_media_ids": {
+       "<folder>/a.mp4": 11,
+       "<folder>/b.mp4": 12
+      },
+      "pending_delivery": {
+       "<folder>/b.mp4": {
+        "baseline_message_id": 0,
+        "caption": "<b>b</b>",
+        "filename": "b.mp4",
+        "media_id": 12,
+        "message_random_id": 5001,
+        "oshash": "b-oshash",
+        "source_message_id": 659986116309257910,
+        "stage": "pair_sent",
+        "thumb_id": 2,
+        "thumbnail_source": "playback-contact-sheet-36",
+        "video_id": 1
+       }
+      },
+      "skipped_upload_limit": [],
+      "uploaded": [],
+      "uploaded_hashes": []
+     }
+    ],
+    [
+     "commit",
+     {
+      "caption": "<b>b</b>",
+      "destination": 1000000010,
+      "destination_channel": "-1001000000010",
+      "destination_message": 1,
+      "manifest_entry": {
+       "caption": "<b>b</b>",
+       "identification_status": "PENDING",
+       "media_channel": "local_upload",
+       "media_id": 12,
+       "media_message_id": 659986116309257910,
+       "metadata_signature": {
+        "mtime_ns": 1700000000000000000,
+        "path": "<folder>/b.mp4",
+        "size": 20
+       },
+       "metadata_status": "READY",
+       "mtime": 1700000000.0,
+       "name": "b.mp4",
+       "oshash": "b-oshash",
+       "path": "<folder>/b.mp4",
+       "probe": {
+        "audio_codec": null,
+        "bitrate": null,
+        "codec": null,
+        "duration": 90.0,
+        "format_name": null,
+        "height": 480,
+        "video_codec": "h264",
+        "width": 640
+       },
+       "size": 20,
+       "size_human": "20.0 B",
+       "upload_ready": true
+      },
+      "prepared_media_id": 12,
+      "representative_path": "<folder>/delivery/b-rep.jpg",
+      "source_message_id": 659986116309257910,
+      "source_oshash": "b-oshash",
+      "source_path": "<folder>/b.mp4",
+      "split_delivery": null,
+      "thumb_id": 2,
+      "upload_path": "<folder>/b.mp4",
+      "video_id": 1,
+      "video_meta": {
+       "duration": 90.0,
+       "height": 480,
+       "video_codec": "h264",
+       "width": 640
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "failed": {},
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "<b>a</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 11,
+        "media_message_id": 3073714491751934511,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/a.mp4",
+         "size": 50
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 600.0,
+         "format_name": null,
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 50,
+        "size_human": "50.0 B",
+        "upload_ready": true
+       },
+       "<folder>/b.mp4": {
+        "caption": "<b>b</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 12,
+        "media_message_id": 659986116309257910,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/b.mp4",
+         "size": 20
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 90.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": "h264",
+         "width": 640
+        },
+        "size": 20,
+        "size_human": "20.0 B",
+        "upload_ready": true
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 3.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 70
+      },
+      "metadata_assets_media_ids": {
+       "<folder>/a.mp4": 11,
+       "<folder>/b.mp4": 12
+      },
+      "pending_delivery": {},
+      "skipped_upload_limit": [],
+      "uploaded": [
+       "<folder>/b.mp4"
+      ],
+      "uploaded_hashes": [
+       "b-oshash"
+      ]
+     }
+    ],
+    [
+     "cleanup_artifacts",
+     "<folder>/b.mp4"
+    ],
+    [
+     "log",
+     [
+      "Upload Local Files: verified destination for b.mp4; source deleted.",
+      "INFO",
+      "",
+      null
+     ]
+    ],
+    [
+     "unlock",
+     "<folder>/b.mp4"
+    ],
+    [
+     "checkpoint",
+     5
+    ],
+    [
+     "report",
+     {
+      "completed": 1,
+      "current_item": "a.mp4",
+      "force": true,
+      "operation": "Preparing a.mp4",
+      "progress": null,
+      "total": 2
+     }
+    ],
+    [
+     "lock",
+     [
+      "a-oshash",
+      "<folder>/a.mp4"
+     ]
+    ],
+    [
+     "checkpoint",
+     6
+    ],
+    [
+     "report",
+     {
+      "completed": 1,
+      "current_item": "a.mp4",
+      "force": false,
+      "operation": "Checking Telegram stream compatibility: a.mp4",
+      "progress": null,
+      "total": 2
+     }
+    ],
+    [
+     "prepare_video",
+     [
+      "<folder>/a.mp4",
+      "/usr/bin/ffmpeg",
+      "/usr/bin/ffprobe",
+      1,
+      2,
+      "<folder>/.archivex_upload_work/000000000003"
+     ]
+    ],
+    [
+     "checkpoint",
+     7
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/a.mp4"
+     ]
+    ],
+    [
+     "assets",
+     [
+      "<folder>/a.mp4",
+      "a-oshash",
+      {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": null,
+       "duration": 600.0,
+       "format_name": null,
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      null
+     ]
+    ],
+    [
+     "report",
+     {
+      "completed": 1,
+      "current_item": "a.mp4",
+      "force": true,
+      "operation": "Prepared Archive X snapshots: a.mp4",
+      "progress": 50.0,
+      "total": 2
+     }
+    ],
+    [
+     "assets",
+     [
+      "<folder>/a.mp4",
+      "a-oshash",
+      {
+       "duration": 600.0,
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "a.mp4"
+     ]
+    ],
+    [
+     "checkpoint",
+     8
+    ],
+    [
+     "activity",
+     {
+      "current_item": "a.mp4",
+      "details": {
+       "caption": "<b>a</b>",
+       "contact_sheet_bytes": 5,
+       "contact_sheet_columns": 6,
+       "contact_sheet_path": "<folder>/delivery/a-sheet.jpg",
+       "contact_sheet_rows": 6,
+       "metadata": {
+        "duration": 600.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "width": 1920
+       },
+       "representative_path": "<folder>/delivery/a-rep.jpg",
+       "snapshot_frames": 36,
+       "source_path": "<folder>/a.mp4",
+       "upload_bytes": 50,
+       "upload_path": "<folder>/a.mp4"
+      },
+      "event": "local_upload.payload_ready",
+      "message": "Prepared local upload payload for a.mp4",
+      "operation": "Local upload · video and contact sheet ready"
+     }
+    ],
+    [
+     "save_state",
+     {
+      "failed": {},
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "<b>a</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 11,
+        "media_message_id": 3073714491751934511,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/a.mp4",
+         "size": 50
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 600.0,
+         "format_name": null,
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 50,
+        "size_human": "50.0 B",
+        "upload_ready": true
+       },
+       "<folder>/b.mp4": {
+        "caption": "<b>b</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 12,
+        "media_message_id": 659986116309257910,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/b.mp4",
+         "size": 20
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 90.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": "h264",
+         "width": 640
+        },
+        "size": 20,
+        "size_human": "20.0 B",
+        "upload_ready": true
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 3.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 70
+      },
+      "metadata_assets_media_ids": {
+       "<folder>/a.mp4": 11,
+       "<folder>/b.mp4": 12
+      },
+      "pending_delivery": {
+       "<folder>/a.mp4": {
+        "baseline_message_id": 2,
+        "caption": "<b>a</b>",
+        "filename": "a.mp4",
+        "media_id": 11,
+        "message_random_id": 5003,
+        "oshash": "a-oshash",
+        "source_message_id": 3073714491751934511,
+        "stage": "send_started",
+        "thumbnail_source": "playback-contact-sheet-36"
+       }
+      },
+      "skipped_upload_limit": [],
+      "uploaded": [
+       "<folder>/b.mp4"
+      ],
+      "uploaded_hashes": [
+       "b-oshash"
+      ]
+     }
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 50,
+       "bytes_total": 50,
+       "current_item": "a.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "a.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Uploading local file",
+       "transfer_state": "warming_up"
+      },
+      0.25
+     ]
+    ],
+    [
+     "report",
+     {
+      "completed": 1,
+      "current_item": "a.mp4",
+      "force": false,
+      "operation": "Uploading a.mp4 (100%) · 0.0 MB/s · ETA --:--",
+      "progress": 100.0,
+      "total": 2
+     }
+    ],
+    [
+     "activity",
+     {
+      "current_item": "a.mp4 · 100%",
+      "details": {
+       "bytes_remaining": 0,
+       "bytes_sent": 50,
+       "bytes_total": 50,
+       "eta_seconds": null,
+       "file_count": 2,
+       "file_index": 1,
+       "filename": "a.mp4",
+       "percent": 100,
+       "rate_mib_per_second": 0.0
+      },
+      "event": "local_upload.video_upload_progress",
+      "message": "Local upload 100% · 50/50 bytes · a.mp4",
+      "operation": "Local Upload · a.mp4 · 100%"
+     }
+    ],
+    [
+     "log",
+     [
+      "Local upload complete: a.mp4 — 50 bytes in 2 s (0.0 MB/s)",
+      "SUCCESS",
+      "local_upload.video_upload_complete",
+      {
+       "average_rate_mib_per_second": 0.0,
+       "bytes_total": 50,
+       "elapsed_seconds": 2.0,
+       "filename": "a.mp4"
+      }
+     ]
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 50,
+       "bytes_total": 50,
+       "current_item": "a.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "a.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Upload complete",
+       "transfer_state": "complete"
+      },
+      0.25
+     ]
+    ],
+    [
+     "activity",
+     {
+      "current_item": "a.mp4 · complete",
+      "details": {
+       "average_rate_mib_per_second": 0.0,
+       "bytes_total": 50,
+       "elapsed_seconds": 2.0,
+       "filename": "a.mp4"
+      },
+      "event": "local_upload.video_upload_complete",
+      "message": "Local upload complete: a.mp4 — 50 bytes in 2 s (0.0 MB/s)",
+      "operation": "Local Upload · a.mp4 · complete"
+     }
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 50,
+       "bytes_total": 50,
+       "current_item": "a.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "a.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Uploading local file",
+       "transfer_state": "warming_up"
+      },
+      0.25
+     ]
+    ],
+    [
+     "report",
+     {
+      "completed": 1,
+      "current_item": "a.mp4",
+      "force": false,
+      "operation": "Uploading a.mp4 (100%) · 0.0 MB/s · ETA --:--",
+      "progress": 100.0,
+      "total": 2
+     }
+    ],
+    [
+     "activity",
+     {
+      "current_item": "a.mp4 · 100%",
+      "details": {
+       "bytes_remaining": 0,
+       "bytes_sent": 50,
+       "bytes_total": 50,
+       "eta_seconds": null,
+       "file_count": 2,
+       "file_index": 1,
+       "filename": "a.mp4",
+       "percent": 100,
+       "rate_mib_per_second": 0.0
+      },
+      "event": "local_upload.video_upload_progress",
+      "message": "Local upload 100% · 50/50 bytes · a.mp4",
+      "operation": "Local Upload · a.mp4 · 100%"
+     }
+    ],
+    [
+     "report",
+     {
+      "completed": 1,
+      "current_item": "a.mp4 · Uploading Telegram video cover",
+      "force": true,
+      "operation": "Uploading Telegram video cover",
+      "progress": true,
+      "total": 2
+     }
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 50,
+       "bytes_total": 50,
+       "current_item": "a.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "a.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Uploading local file",
+       "transfer_state": "active"
+      },
+      0.25
+     ]
+    ],
+    [
+     "activity",
+     {
+      "current_item": "a.mp4 · Uploading Telegram video cover",
+      "details": {
+       "bytes_sent": 50,
+       "bytes_total": 50,
+       "filename": "a.mp4",
+       "wait_seconds": 0
+      },
+      "event": "local_upload.transfer_status",
+      "level": "INFO",
+      "message": "Uploading Telegram video cover",
+      "operation": "Uploading Telegram video cover"
+     }
+    ],
+    [
+     "log",
+     [
+      "Uploading Telegram video cover",
+      "INFO",
+      "local_upload.transfer_status",
+      null
+     ]
+    ],
+    [
+     "report",
+     {
+      "completed": 1,
+      "current_item": "a.mp4 · Registering Telegram video cover",
+      "force": true,
+      "operation": "Registering Telegram video cover",
+      "progress": true,
+      "total": 2
+     }
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 50,
+       "bytes_total": 50,
+       "current_item": "a.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "a.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Uploading local file",
+       "transfer_state": "active"
+      },
+      0.25
+     ]
+    ],
+    [
+     "activity",
+     {
+      "current_item": "a.mp4 · Registering Telegram video cover",
+      "details": {
+       "bytes_sent": 50,
+       "bytes_total": 50,
+       "filename": "a.mp4",
+       "wait_seconds": 0
+      },
+      "event": "local_upload.transfer_status",
+      "level": "INFO",
+      "message": "Registering Telegram video cover",
+      "operation": "Registering Telegram video cover"
+     }
+    ],
+    [
+     "log",
+     [
+      "Registering Telegram video cover",
+      "INFO",
+      "local_upload.transfer_status",
+      null
+     ]
+    ],
+    [
+     "report",
+     {
+      "completed": 1,
+      "current_item": "a.mp4 · Waiting for Telegram to create the video message",
+      "force": true,
+      "operation": "Waiting for Telegram to create the video message",
+      "progress": true,
+      "total": 2
+     }
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 50,
+       "bytes_total": 50,
+       "current_item": "a.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "a.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Uploading local file",
+       "transfer_state": "active"
+      },
+      0.25
+     ]
+    ],
+    [
+     "activity",
+     {
+      "current_item": "a.mp4 · Waiting for Telegram to create the video message",
+      "details": {
+       "bytes_sent": 50,
+       "bytes_total": 50,
+       "filename": "a.mp4",
+       "wait_seconds": 0
+      },
+      "event": "local_upload.transfer_status",
+      "level": "INFO",
+      "message": "Waiting for Telegram to create the video message",
+      "operation": "Waiting for Telegram to create the video message"
+     }
+    ],
+    [
+     "log",
+     [
+      "Waiting for Telegram to create the video message",
+      "INFO",
+      "local_upload.transfer_status",
+      null
+     ]
+    ],
+    [
+     "report",
+     {
+      "completed": 1,
+      "current_item": "a.mp4 · Waiting for Telegram to create the video message",
+      "force": true,
+      "operation": "Waiting for Telegram to create the video message",
+      "progress": true,
+      "total": 2
+     }
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 50,
+       "bytes_total": 50,
+       "current_item": "a.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "a.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Uploading local file",
+       "transfer_state": "active"
+      },
+      0.25
+     ]
+    ],
+    [
+     "activity",
+     {
+      "current_item": "a.mp4 · Waiting for Telegram to create the video message",
+      "details": {
+       "bytes_sent": 50,
+       "bytes_total": 50,
+       "filename": "a.mp4",
+       "wait_seconds": 0
+      },
+      "event": "local_upload.transfer_status",
+      "level": "INFO",
+      "message": "Waiting for Telegram to create the video message",
+      "operation": "Waiting for Telegram to create the video message"
+     }
+    ],
+    [
+     "log",
+     [
+      "Waiting for Telegram to create the video message",
+      "INFO",
+      "local_upload.transfer_status",
+      null
+     ]
+    ],
+    [
+     "report",
+     {
+      "completed": 1,
+      "current_item": "a.mp4 · Verifying the Telegram video and its cover",
+      "force": true,
+      "operation": "Verifying the Telegram video and its cover",
+      "progress": true,
+      "total": 2
+     }
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 50,
+       "bytes_total": 50,
+       "current_item": "a.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "a.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Uploading local file",
+       "transfer_state": "active"
+      },
+      0.25
+     ]
+    ],
+    [
+     "activity",
+     {
+      "current_item": "a.mp4 · Verifying the Telegram video and its cover",
+      "details": {
+       "bytes_sent": 50,
+       "bytes_total": 50,
+       "filename": "a.mp4",
+       "wait_seconds": 0
+      },
+      "event": "local_upload.transfer_status",
+      "level": "INFO",
+      "message": "Verifying the Telegram video and its cover",
+      "operation": "Verifying the Telegram video and its cover"
+     }
+    ],
+    [
+     "log",
+     [
+      "Verifying the Telegram video and its cover",
+      "INFO",
+      "local_upload.transfer_status",
+      null
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "failed": {},
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "<b>a</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 11,
+        "media_message_id": 3073714491751934511,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/a.mp4",
+         "size": 50
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 600.0,
+         "format_name": null,
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 50,
+        "size_human": "50.0 B",
+        "upload_ready": true
+       },
+       "<folder>/b.mp4": {
+        "caption": "<b>b</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 12,
+        "media_message_id": 659986116309257910,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/b.mp4",
+         "size": 20
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 90.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": "h264",
+         "width": 640
+        },
+        "size": 20,
+        "size_human": "20.0 B",
+        "upload_ready": true
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 3.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 70
+      },
+      "metadata_assets_media_ids": {
+       "<folder>/a.mp4": 11,
+       "<folder>/b.mp4": 12
+      },
+      "pending_delivery": {
+       "<folder>/a.mp4": {
+        "baseline_message_id": 2,
+        "caption": "<b>a</b>",
+        "filename": "a.mp4",
+        "media_id": 11,
+        "message_random_id": 5003,
+        "oshash": "a-oshash",
+        "source_message_id": 3073714491751934511,
+        "stage": "video_sent",
+        "thumb_id": 0,
+        "thumbnail_source": "playback-contact-sheet-36",
+        "video_id": 3
+       }
+      },
+      "skipped_upload_limit": [],
+      "uploaded": [
+       "<folder>/b.mp4"
+      ],
+      "uploaded_hashes": [
+       "b-oshash"
+      ]
+     }
+    ],
+    [
+     "save_state",
+     {
+      "failed": {},
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "<b>a</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 11,
+        "media_message_id": 3073714491751934511,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/a.mp4",
+         "size": 50
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 600.0,
+         "format_name": null,
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 50,
+        "size_human": "50.0 B",
+        "upload_ready": true
+       },
+       "<folder>/b.mp4": {
+        "caption": "<b>b</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 12,
+        "media_message_id": 659986116309257910,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/b.mp4",
+         "size": 20
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 90.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": "h264",
+         "width": 640
+        },
+        "size": 20,
+        "size_human": "20.0 B",
+        "upload_ready": true
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 3.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 70
+      },
+      "metadata_assets_media_ids": {
+       "<folder>/a.mp4": 11,
+       "<folder>/b.mp4": 12
+      },
+      "pending_delivery": {
+       "<folder>/a.mp4": {
+        "baseline_message_id": 2,
+        "caption": "<b>a</b>",
+        "filename": "a.mp4",
+        "media_id": 11,
+        "message_random_id": 5003,
+        "oshash": "a-oshash",
+        "source_message_id": 3073714491751934511,
+        "stage": "thumbnail_send_started",
+        "thumb_id": 0,
+        "thumbnail_baseline_message_id": 3,
+        "thumbnail_random_id": 5004,
+        "thumbnail_source": "playback-contact-sheet-36",
+        "video_id": 3
+       }
+      },
+      "skipped_upload_limit": [],
+      "uploaded": [
+       "<folder>/b.mp4"
+      ],
+      "uploaded_hashes": [
+       "b-oshash"
+      ]
+     }
+    ],
+    [
+     "save_state",
+     {
+      "failed": {},
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "<b>a</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 11,
+        "media_message_id": 3073714491751934511,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/a.mp4",
+         "size": 50
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 600.0,
+         "format_name": null,
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 50,
+        "size_human": "50.0 B",
+        "upload_ready": true
+       },
+       "<folder>/b.mp4": {
+        "caption": "<b>b</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 12,
+        "media_message_id": 659986116309257910,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/b.mp4",
+         "size": 20
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 90.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": "h264",
+         "width": 640
+        },
+        "size": 20,
+        "size_human": "20.0 B",
+        "upload_ready": true
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 3.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 70
+      },
+      "metadata_assets_media_ids": {
+       "<folder>/a.mp4": 11,
+       "<folder>/b.mp4": 12
+      },
+      "pending_delivery": {
+       "<folder>/a.mp4": {
+        "baseline_message_id": 2,
+        "caption": "<b>a</b>",
+        "filename": "a.mp4",
+        "media_id": 11,
+        "message_random_id": 5003,
+        "oshash": "a-oshash",
+        "source_message_id": 3073714491751934511,
+        "stage": "pair_sent",
+        "thumb_id": 4,
+        "thumbnail_source": "playback-contact-sheet-36",
+        "video_id": 3
+       }
+      },
+      "skipped_upload_limit": [],
+      "uploaded": [
+       "<folder>/b.mp4"
+      ],
+      "uploaded_hashes": [
+       "b-oshash"
+      ]
+     }
+    ],
+    [
+     "commit",
+     {
+      "caption": "<b>a</b>",
+      "destination": 1000000010,
+      "destination_channel": "-1001000000010",
+      "destination_message": 3,
+      "manifest_entry": {
+       "caption": "<b>a</b>",
+       "identification_status": "PENDING",
+       "media_channel": "local_upload",
+       "media_id": 11,
+       "media_message_id": 3073714491751934511,
+       "metadata_signature": {
+        "mtime_ns": 1700000000000000000,
+        "path": "<folder>/a.mp4",
+        "size": 50
+       },
+       "metadata_status": "READY",
+       "mtime": 1700000000.0,
+       "name": "a.mp4",
+       "oshash": "a-oshash",
+       "path": "<folder>/a.mp4",
+       "probe": {
+        "audio_codec": null,
+        "bitrate": null,
+        "codec": null,
+        "duration": 600.0,
+        "format_name": null,
+        "height": 1080,
+        "video_codec": "h264",
+        "width": 1920
+       },
+       "size": 50,
+       "size_human": "50.0 B",
+       "upload_ready": true
+      },
+      "prepared_media_id": 11,
+      "representative_path": "<folder>/delivery/a-rep.jpg",
+      "source_message_id": 3073714491751934511,
+      "source_oshash": "a-oshash",
+      "source_path": "<folder>/a.mp4",
+      "split_delivery": null,
+      "thumb_id": 4,
+      "upload_path": "<folder>/a.mp4",
+      "video_id": 3,
+      "video_meta": {
+       "duration": 600.0,
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "failed": {},
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "<b>a</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 11,
+        "media_message_id": 3073714491751934511,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/a.mp4",
+         "size": 50
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 600.0,
+         "format_name": null,
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 50,
+        "size_human": "50.0 B",
+        "upload_ready": true
+       },
+       "<folder>/b.mp4": {
+        "caption": "<b>b</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 12,
+        "media_message_id": 659986116309257910,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/b.mp4",
+         "size": 20
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 90.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": "h264",
+         "width": 640
+        },
+        "size": 20,
+        "size_human": "20.0 B",
+        "upload_ready": true
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 3.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 70
+      },
+      "metadata_assets_media_ids": {
+       "<folder>/a.mp4": 11,
+       "<folder>/b.mp4": 12
+      },
+      "pending_delivery": {},
+      "skipped_upload_limit": [],
+      "uploaded": [
+       "<folder>/a.mp4",
+       "<folder>/b.mp4"
+      ],
+      "uploaded_hashes": [
+       "a-oshash",
+       "b-oshash"
+      ]
+     }
+    ],
+    [
+     "cleanup_artifacts",
+     "<folder>/a.mp4"
+    ],
+    [
+     "log",
+     [
+      "Upload Local Files: verified destination for a.mp4; source deleted.",
+      "INFO",
+      "",
+      null
+     ]
+    ],
+    [
+     "unlock",
+     "<folder>/a.mp4"
+    ],
+    [
+     "report",
+     {
+      "completed": 2,
+      "current_item": "",
+      "force": true,
+      "operation": "Upload queue completed",
+      "progress": 100.0,
+      "total": 2
+     }
+    ]
+   ],
+   "faults": [
+    {
+     "call": 3,
+     "error": "flood_wait",
+     "method": "send_media",
+     "seconds": 5
+    }
+   ],
+   "files_left": [],
+   "given_state": {},
+   "label": "scenario: a flood wait in the middle of a batch",
+   "left": [
+    [
+     1,
+     90000,
+     800000,
+     "b"
+    ],
+    [
+     2,
+     90001,
+     null,
+     ""
+    ],
+    [
+     3,
+     90002,
+     800001,
+     "a"
+    ],
+    [
+     4,
+     90003,
+     null,
+     ""
+    ]
+   ],
+   "real": true,
+   "result": {
+    "ok": true
+   },
+   "sender_floods": [
+    1,
+    5.0
+   ],
+   "sender_sleeps": [
+    6.0
+   ]
+  },
+  {
+   "calls": {
+    "get_entity": 3,
+    "get_history": 3,
+    "get_me": 1,
+    "get_messages": 4,
+    "save_file_part": 2,
+    "send_media": 4,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "events": [
+    [
+     "checkpoint",
+     1
+    ],
+    [
+     "report",
+     {
+      "completed": 0,
+      "current_item": "b.mp4",
+      "force": true,
+      "operation": "Preparing b.mp4",
+      "progress": null,
+      "total": 1
+     }
+    ],
+    [
+     "lock",
+     [
+      "b-oshash",
+      "<folder>/b.mp4"
+     ]
+    ],
+    [
+     "checkpoint",
+     2
+    ],
+    [
+     "report",
+     {
+      "completed": 0,
+      "current_item": "b.mp4",
+      "force": false,
+      "operation": "Checking Telegram stream compatibility: b.mp4",
+      "progress": null,
+      "total": 1
+     }
+    ],
+    [
+     "prepare_video",
+     [
+      "<folder>/b.mp4",
+      "/usr/bin/ffmpeg",
+      "/usr/bin/ffprobe",
+      0,
+      1,
+      "<folder>/.archivex_upload_work/000000000001"
+     ]
+    ],
+    [
+     "checkpoint",
+     3
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/b.mp4"
+     ]
+    ],
+    [
+     "assets",
+     [
+      "<folder>/b.mp4",
+      "b-oshash",
+      {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": null,
+       "duration": 90.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": "h264",
+       "width": 640
+      },
+      null
+     ]
+    ],
+    [
+     "report",
+     {
+      "completed": 0,
+      "current_item": "b.mp4",
+      "force": true,
+      "operation": "Prepared Archive X snapshots: b.mp4",
+      "progress": 0.0,
+      "total": 1
+     }
+    ],
+    [
+     "assets",
+     [
+      "<folder>/b.mp4",
+      "b-oshash",
+      {
+       "duration": 90.0,
+       "height": 480,
+       "video_codec": "h264",
+       "width": 640
+      },
+      "b.mp4"
+     ]
+    ],
+    [
+     "checkpoint",
+     4
+    ],
+    [
+     "activity",
+     {
+      "current_item": "b.mp4",
+      "details": {
+       "caption": "<b>b</b>",
+       "contact_sheet_bytes": 5,
+       "contact_sheet_columns": 6,
+       "contact_sheet_path": "<folder>/delivery/b-sheet.jpg",
+       "contact_sheet_rows": 6,
+       "metadata": {
+        "duration": 90.0,
+        "height": 480,
+        "video_codec": "h264",
+        "width": 640
+       },
+       "representative_path": "<folder>/delivery/b-rep.jpg",
+       "snapshot_frames": 36,
+       "source_path": "<folder>/b.mp4",
+       "upload_bytes": 20,
+       "upload_path": "<folder>/b.mp4"
+      },
+      "event": "local_upload.payload_ready",
+      "message": "Prepared local upload payload for b.mp4",
+      "operation": "Local upload · video and contact sheet ready"
+     }
+    ],
+    [
+     "save_state",
+     {
+      "failed": {},
+      "file_manifest": {
+       "<folder>/b.mp4": {
+        "caption": "<b>b</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 12,
+        "media_message_id": 659986116309257910,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/b.mp4",
+         "size": 20
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 90.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": "h264",
+         "width": 640
+        },
+        "size": 20,
+        "size_human": "20.0 B",
+        "upload_ready": true
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 2.0,
+       "files": 1,
+       "order": "size_ascending",
+       "prefetched": 1,
+       "total_bytes": 20
+      },
+      "metadata_assets_media_ids": {
+       "<folder>/b.mp4": 12
+      },
+      "pending_delivery": {
+       "<folder>/b.mp4": {
+        "baseline_message_id": 0,
+        "caption": "<b>b</b>",
+        "filename": "b.mp4",
+        "media_id": 12,
+        "message_random_id": 5001,
+        "oshash": "b-oshash",
+        "source_message_id": 659986116309257910,
+        "stage": "send_started",
+        "thumbnail_source": "playback-contact-sheet-36"
+       }
+      },
+      "skipped_upload_limit": [],
+      "uploaded": [],
+      "uploaded_hashes": []
+     }
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 20,
+       "bytes_total": 20,
+       "current_item": "b.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "b.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Uploading local file",
+       "transfer_state": "warming_up"
+      },
+      0.25
+     ]
+    ],
+    [
+     "report",
+     {
+      "completed": 0,
+      "current_item": "b.mp4",
+      "force": false,
+      "operation": "Uploading b.mp4 (100%) · 0.0 MB/s · ETA --:--",
+      "progress": 100.0,
+      "total": 1
+     }
+    ],
+    [
+     "activity",
+     {
+      "current_item": "b.mp4 · 100%",
+      "details": {
+       "bytes_remaining": 0,
+       "bytes_sent": 20,
+       "bytes_total": 20,
+       "eta_seconds": null,
+       "file_count": 1,
+       "file_index": 0,
+       "filename": "b.mp4",
+       "percent": 100,
+       "rate_mib_per_second": 0.0
+      },
+      "event": "local_upload.video_upload_progress",
+      "message": "Local upload 100% · 20/20 bytes · b.mp4",
+      "operation": "Local Upload · b.mp4 · 100%"
+     }
+    ],
+    [
+     "log",
+     [
+      "Local upload complete: b.mp4 — 20 bytes in 2 s (0.0 MB/s)",
+      "SUCCESS",
+      "local_upload.video_upload_complete",
+      {
+       "average_rate_mib_per_second": 0.0,
+       "bytes_total": 20,
+       "elapsed_seconds": 2.0,
+       "filename": "b.mp4"
+      }
+     ]
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 20,
+       "bytes_total": 20,
+       "current_item": "b.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "b.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Upload complete",
+       "transfer_state": "complete"
+      },
+      0.25
+     ]
+    ],
+    [
+     "activity",
+     {
+      "current_item": "b.mp4 · complete",
+      "details": {
+       "average_rate_mib_per_second": 0.0,
+       "bytes_total": 20,
+       "elapsed_seconds": 2.0,
+       "filename": "b.mp4"
+      },
+      "event": "local_upload.video_upload_complete",
+      "message": "Local upload complete: b.mp4 — 20 bytes in 2 s (0.0 MB/s)",
+      "operation": "Local Upload · b.mp4 · complete"
+     }
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 20,
+       "bytes_total": 20,
+       "current_item": "b.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "b.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Uploading local file",
+       "transfer_state": "warming_up"
+      },
+      0.25
+     ]
+    ],
+    [
+     "report",
+     {
+      "completed": 0,
+      "current_item": "b.mp4",
+      "force": false,
+      "operation": "Uploading b.mp4 (100%) · 0.0 MB/s · ETA --:--",
+      "progress": 100.0,
+      "total": 1
+     }
+    ],
+    [
+     "activity",
+     {
+      "current_item": "b.mp4 · 100%",
+      "details": {
+       "bytes_remaining": 0,
+       "bytes_sent": 20,
+       "bytes_total": 20,
+       "eta_seconds": null,
+       "file_count": 1,
+       "file_index": 0,
+       "filename": "b.mp4",
+       "percent": 100,
+       "rate_mib_per_second": 0.0
+      },
+      "event": "local_upload.video_upload_progress",
+      "message": "Local upload 100% · 20/20 bytes · b.mp4",
+      "operation": "Local Upload · b.mp4 · 100%"
+     }
+    ],
+    [
+     "report",
+     {
+      "completed": 0,
+      "current_item": "b.mp4 · Uploading Telegram video cover",
+      "force": true,
+      "operation": "Uploading Telegram video cover",
+      "progress": true,
+      "total": 1
+     }
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 20,
+       "bytes_total": 20,
+       "current_item": "b.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "b.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Uploading local file",
+       "transfer_state": "active"
+      },
+      0.25
+     ]
+    ],
+    [
+     "activity",
+     {
+      "current_item": "b.mp4 · Uploading Telegram video cover",
+      "details": {
+       "bytes_sent": 20,
+       "bytes_total": 20,
+       "filename": "b.mp4",
+       "wait_seconds": 0
+      },
+      "event": "local_upload.transfer_status",
+      "level": "INFO",
+      "message": "Uploading Telegram video cover",
+      "operation": "Uploading Telegram video cover"
+     }
+    ],
+    [
+     "log",
+     [
+      "Uploading Telegram video cover",
+      "INFO",
+      "local_upload.transfer_status",
+      null
+     ]
+    ],
+    [
+     "report",
+     {
+      "completed": 0,
+      "current_item": "b.mp4 · Registering Telegram video cover",
+      "force": true,
+      "operation": "Registering Telegram video cover",
+      "progress": true,
+      "total": 1
+     }
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 20,
+       "bytes_total": 20,
+       "current_item": "b.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "b.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Uploading local file",
+       "transfer_state": "active"
+      },
+      0.25
+     ]
+    ],
+    [
+     "activity",
+     {
+      "current_item": "b.mp4 · Registering Telegram video cover",
+      "details": {
+       "bytes_sent": 20,
+       "bytes_total": 20,
+       "filename": "b.mp4",
+       "wait_seconds": 0
+      },
+      "event": "local_upload.transfer_status",
+      "level": "INFO",
+      "message": "Registering Telegram video cover",
+      "operation": "Registering Telegram video cover"
+     }
+    ],
+    [
+     "log",
+     [
+      "Registering Telegram video cover",
+      "INFO",
+      "local_upload.transfer_status",
+      null
+     ]
+    ],
+    [
+     "report",
+     {
+      "completed": 0,
+      "current_item": "b.mp4 · Waiting for Telegram to create the video message",
+      "force": true,
+      "operation": "Waiting for Telegram to create the video message",
+      "progress": true,
+      "total": 1
+     }
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 20,
+       "bytes_total": 20,
+       "current_item": "b.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "b.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Uploading local file",
+       "transfer_state": "active"
+      },
+      0.25
+     ]
+    ],
+    [
+     "activity",
+     {
+      "current_item": "b.mp4 · Waiting for Telegram to create the video message",
+      "details": {
+       "bytes_sent": 20,
+       "bytes_total": 20,
+       "filename": "b.mp4",
+       "wait_seconds": 0
+      },
+      "event": "local_upload.transfer_status",
+      "level": "INFO",
+      "message": "Waiting for Telegram to create the video message",
+      "operation": "Waiting for Telegram to create the video message"
+     }
+    ],
+    [
+     "log",
+     [
+      "Waiting for Telegram to create the video message",
+      "INFO",
+      "local_upload.transfer_status",
+      null
+     ]
+    ],
+    [
+     "report",
+     {
+      "completed": 0,
+      "current_item": "b.mp4 · Waiting for Telegram to create the video message",
+      "force": true,
+      "operation": "Waiting for Telegram to create the video message",
+      "progress": true,
+      "total": 1
+     }
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 20,
+       "bytes_total": 20,
+       "current_item": "b.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "b.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Uploading local file",
+       "transfer_state": "active"
+      },
+      0.25
+     ]
+    ],
+    [
+     "activity",
+     {
+      "current_item": "b.mp4 · Waiting for Telegram to create the video message",
+      "details": {
+       "bytes_sent": 20,
+       "bytes_total": 20,
+       "filename": "b.mp4",
+       "wait_seconds": 0
+      },
+      "event": "local_upload.transfer_status",
+      "level": "INFO",
+      "message": "Waiting for Telegram to create the video message",
+      "operation": "Waiting for Telegram to create the video message"
+     }
+    ],
+    [
+     "log",
+     [
+      "Waiting for Telegram to create the video message",
+      "INFO",
+      "local_upload.transfer_status",
+      null
+     ]
+    ],
+    [
+     "report",
+     {
+      "completed": 0,
+      "current_item": "b.mp4 · Waiting for Telegram to create the video message",
+      "force": true,
+      "operation": "Waiting for Telegram to create the video message",
+      "progress": true,
+      "total": 1
+     }
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 20,
+       "bytes_total": 20,
+       "current_item": "b.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "b.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Uploading local file",
+       "transfer_state": "active"
+      },
+      0.25
+     ]
+    ],
+    [
+     "activity",
+     {
+      "current_item": "b.mp4 · Waiting for Telegram to create the video message",
+      "details": {
+       "bytes_sent": 20,
+       "bytes_total": 20,
+       "filename": "b.mp4",
+       "wait_seconds": 0
+      },
+      "event": "local_upload.transfer_status",
+      "level": "INFO",
+      "message": "Waiting for Telegram to create the video message",
+      "operation": "Waiting for Telegram to create the video message"
+     }
+    ],
+    [
+     "log",
+     [
+      "Waiting for Telegram to create the video message",
+      "INFO",
+      "local_upload.transfer_status",
+      null
+     ]
+    ],
+    [
+     "report",
+     {
+      "completed": 0,
+      "current_item": "b.mp4 · Verifying the Telegram video and its cover",
+      "force": true,
+      "operation": "Verifying the Telegram video and its cover",
+      "progress": true,
+      "total": 1
+     }
+    ],
+    [
+     "telemetry",
+     [
+      {
+       "bytes_done": 20,
+       "bytes_total": 20,
+       "current_item": "b.mp4",
+       "direction": "upload",
+       "eta_seconds": null,
+       "file_name": "b.mp4",
+       "rate_bytes_per_second": null,
+       "stage": "Uploading local file",
+       "transfer_state": "active"
+      },
+      0.25
+     ]
+    ],
+    [
+     "activity",
+     {
+      "current_item": "b.mp4 · Verifying the Telegram video and its cover",
+      "details": {
+       "bytes_sent": 20,
+       "bytes_total": 20,
+       "filename": "b.mp4",
+       "wait_seconds": 0
+      },
+      "event": "local_upload.transfer_status",
+      "level": "INFO",
+      "message": "Verifying the Telegram video and its cover",
+      "operation": "Verifying the Telegram video and its cover"
+     }
+    ],
+    [
+     "log",
+     [
+      "Verifying the Telegram video and its cover",
+      "INFO",
+      "local_upload.transfer_status",
+      null
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "failed": {},
+      "file_manifest": {
+       "<folder>/b.mp4": {
+        "caption": "<b>b</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 12,
+        "media_message_id": 659986116309257910,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/b.mp4",
+         "size": 20
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 90.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": "h264",
+         "width": 640
+        },
+        "size": 20,
+        "size_human": "20.0 B",
+        "upload_ready": true
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 2.0,
+       "files": 1,
+       "order": "size_ascending",
+       "prefetched": 1,
+       "total_bytes": 20
+      },
+      "metadata_assets_media_ids": {
+       "<folder>/b.mp4": 12
+      },
+      "pending_delivery": {
+       "<folder>/b.mp4": {
+        "baseline_message_id": 0,
+        "caption": "<b>b</b>",
+        "filename": "b.mp4",
+        "media_id": 12,
+        "message_random_id": 5001,
+        "oshash": "b-oshash",
+        "source_message_id": 659986116309257910,
+        "stage": "video_sent",
+        "thumb_id": 0,
+        "thumbnail_source": "playback-contact-sheet-36",
+        "video_id": 1
+       }
+      },
+      "skipped_upload_limit": [],
+      "uploaded": [],
+      "uploaded_hashes": []
+     }
+    ],
+    [
+     "save_state",
+     {
+      "failed": {},
+      "file_manifest": {
+       "<folder>/b.mp4": {
+        "caption": "<b>b</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 12,
+        "media_message_id": 659986116309257910,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/b.mp4",
+         "size": 20
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 90.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": "h264",
+         "width": 640
+        },
+        "size": 20,
+        "size_human": "20.0 B",
+        "upload_ready": true
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 2.0,
+       "files": 1,
+       "order": "size_ascending",
+       "prefetched": 1,
+       "total_bytes": 20
+      },
+      "metadata_assets_media_ids": {
+       "<folder>/b.mp4": 12
+      },
+      "pending_delivery": {
+       "<folder>/b.mp4": {
+        "baseline_message_id": 0,
+        "caption": "<b>b</b>",
+        "filename": "b.mp4",
+        "media_id": 12,
+        "message_random_id": 5001,
+        "oshash": "b-oshash",
+        "source_message_id": 659986116309257910,
+        "stage": "thumbnail_send_started",
+        "thumb_id": 0,
+        "thumbnail_baseline_message_id": 1,
+        "thumbnail_random_id": 5002,
+        "thumbnail_source": "playback-contact-sheet-36",
+        "video_id": 1
+       }
+      },
+      "skipped_upload_limit": [],
+      "uploaded": [],
+      "uploaded_hashes": []
+     }
+    ],
+    [
+     "save_state",
+     {
+      "failed": {},
+      "file_manifest": {
+       "<folder>/b.mp4": {
+        "caption": "<b>b</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 12,
+        "media_message_id": 659986116309257910,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/b.mp4",
+         "size": 20
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 90.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": "h264",
+         "width": 640
+        },
+        "size": 20,
+        "size_human": "20.0 B",
+        "upload_ready": true
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 2.0,
+       "files": 1,
+       "order": "size_ascending",
+       "prefetched": 1,
+       "total_bytes": 20
+      },
+      "metadata_assets_media_ids": {
+       "<folder>/b.mp4": 12
+      },
+      "pending_delivery": {
+       "<folder>/b.mp4": {
+        "baseline_message_id": 0,
+        "caption": "<b>b</b>",
+        "filename": "b.mp4",
+        "media_id": 12,
+        "message_random_id": 5001,
+        "oshash": "b-oshash",
+        "source_message_id": 659986116309257910,
+        "stage": "pair_sent",
+        "thumb_id": 2,
+        "thumbnail_source": "playback-contact-sheet-36",
+        "video_id": 1
+       }
+      },
+      "skipped_upload_limit": [],
+      "uploaded": [],
+      "uploaded_hashes": []
+     }
+    ],
+    [
+     "commit",
+     {
+      "caption": "<b>b</b>",
+      "destination": 1000000010,
+      "destination_channel": "-1001000000010",
+      "destination_message": 1,
+      "manifest_entry": {
+       "caption": "<b>b</b>",
+       "identification_status": "PENDING",
+       "media_channel": "local_upload",
+       "media_id": 12,
+       "media_message_id": 659986116309257910,
+       "metadata_signature": {
+        "mtime_ns": 1700000000000000000,
+        "path": "<folder>/b.mp4",
+        "size": 20
+       },
+       "metadata_status": "READY",
+       "mtime": 1700000000.0,
+       "name": "b.mp4",
+       "oshash": "b-oshash",
+       "path": "<folder>/b.mp4",
+       "probe": {
+        "audio_codec": null,
+        "bitrate": null,
+        "codec": null,
+        "duration": 90.0,
+        "format_name": null,
+        "height": 480,
+        "video_codec": "h264",
+        "width": 640
+       },
+       "size": 20,
+       "size_human": "20.0 B",
+       "upload_ready": true
+      },
+      "prepared_media_id": 12,
+      "representative_path": "<folder>/delivery/b-rep.jpg",
+      "source_message_id": 659986116309257910,
+      "source_oshash": "b-oshash",
+      "source_path": "<folder>/b.mp4",
+      "split_delivery": null,
+      "thumb_id": 2,
+      "upload_path": "<folder>/b.mp4",
+      "video_id": 1,
+      "video_meta": {
+       "duration": 90.0,
+       "height": 480,
+       "video_codec": "h264",
+       "width": 640
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "failed": {},
+      "file_manifest": {
+       "<folder>/b.mp4": {
+        "caption": "<b>b</b>",
+        "identification_status": "PENDING",
+        "media_channel": "local_upload",
+        "media_id": 12,
+        "media_message_id": 659986116309257910,
+        "metadata_signature": {
+         "mtime_ns": 1700000000000000000,
+         "path": "<folder>/b.mp4",
+         "size": 20
+        },
+        "metadata_status": "READY",
+        "mtime": 1700000000.0,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": 90.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": "h264",
+         "width": 640
+        },
+        "size": 20,
+        "size_human": "20.0 B",
+        "upload_ready": true
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 2.0,
+       "files": 1,
+       "order": "size_ascending",
+       "prefetched": 1,
+       "total_bytes": 20
+      },
+      "metadata_assets_media_ids": {
+       "<folder>/b.mp4": 12
+      },
+      "pending_delivery": {},
+      "skipped_upload_limit": [],
+      "uploaded": [
+       "<folder>/b.mp4"
+      ],
+      "uploaded_hashes": [
+       "b-oshash"
+      ]
+     }
+    ],
+    [
+     "cleanup_artifacts",
+     "<folder>/b.mp4"
+    ],
+    [
+     "log",
+     [
+      "Upload Local Files: verified destination for b.mp4; source deleted.",
+      "INFO",
+      "",
+      null
+     ]
+    ],
+    [
+     "unlock",
+     "<folder>/b.mp4"
+    ],
+    [
+     "report",
+     {
+      "completed": 1,
+      "current_item": "",
+      "force": true,
+      "operation": "Upload queue completed",
+      "progress": 100.0,
+      "total": 1
+     }
+    ]
+   ],
+   "faults": [
+    {
+     "call": 1,
+     "error": "lost",
+     "method": "send_media"
+    }
+   ],
+   "files": [
+    {
+     "name": "b.mp4",
+     "probe": {
+      "duration": 90.0,
+      "height": 480,
+      "video_codec": "h264",
+      "width": 640
+     },
+     "row": 12,
+     "size": 20
+    }
+   ],
+   "files_left": [],
+   "given_state": {},
+   "label": "scenario: a send whose answer is lost, found again",
+   "left": [
+    [
+     1,
+     90000,
+     800000,
+     "b"
+    ],
+    [
+     2,
+     90001,
+     null,
+     ""
+    ]
+   ],
+   "real": true,
+   "result": {
+    "ok": true
+   },
+   "sender_floods": [
+    0,
+    0.0
+   ],
+   "sender_sleeps": [
+    1.0,
+    2.0
+   ]
   },
   {
    "calls": {

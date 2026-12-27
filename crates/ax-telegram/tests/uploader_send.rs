@@ -489,6 +489,9 @@ async fn planned_videos_sent_as_python_sends_them() {
             let mut on_disk: Vec<String> = case_files(case, &c).into_iter().filter(|n| folder.join(n).exists()).collect();
             on_disk.sort();
             assert_eq!(json!(on_disk), case["files_left"], "{label}: the folder");
+            assert_eq!(json!(*host.real.pauses.0.lock().unwrap()), case["sender_sleeps"], "{label}: the sender's waits");
+            let timer = host.real.timer.lock().unwrap().summary();
+            assert_eq!(json!([timer.flood_waits, timer.flood_wait_seconds]), case["sender_floods"], "{label}: the flood waits");
         }
     }
 }

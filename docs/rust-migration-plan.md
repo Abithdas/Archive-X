@@ -371,7 +371,8 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
    - Batch 89 done (see the log): step 6 starts with `GET /api/operations/workflows` and `GET /api/media/caption-sync` in the front door (`native_telegram_ops`), and Python's caption sync read no longer shows another mode's video.
    - Batch 90 done (see the log): `GET /api/operations/automation/config` is answered by the front door, from the stored setting and the sealed secrets file, and handed to Python wherever Python's read would write or fail.
    - Batch 91 done (see the log): `GET /api/media/suggestions` is answered by the front door, through the mode views, with Python's conflict check and display fields. Python answers a studio or title it would write with `str()` and a payload it fails on. The same commit fixes two CI checks: the html vectors are now Python 3.12's (the version the app ships), and the Rust html parser unescapes link values as 3.12 does.
-   - Batch 92 done (see the log): step 7's first scenario, an upload that deletes its verified source. The local uploader's run goes through Archive X's own send, contact-sheet publish, delivery check and source removal on the fake Telegram, in Python and in Rust, and both end with the same messages in the channel and the same files in the folder: sources deleted once checked, kept by the setting, a cover Telegram drops repaired, and a cover that stays lost keeping its source. The routes left in step 6 read the live Telegram client or Python's memory and wait for step 1; the transfer with the orientation prefilter (step 7's second scenario) is next.
+   - Batch 92 done (see the log): step 7's first scenario, an upload that deletes its verified source. The local uploader's run goes through Archive X's own send, contact-sheet publish, delivery check and source removal on the fake Telegram, in Python and in Rust, and both end with the same messages in the channel and the same files in the folder: sources deleted once checked, kept by the setting, a cover Telegram drops repaired, and a cover that stays lost keeping its source.
+   - Batch 93 done (see the log): step 7's FloodWait scenario. A FloodWait on the second video's send, in the middle of a two-video upload, is waited out by the sender and the batch finishes. A send whose answer is lost is found again without a second message. Both run Archive X's own code on the fake Telegram in Python and Rust, and the sender's waits and the transfer timer's flood count are compared too. The routes left in step 6 read the live Telegram client or Python's memory and wait for step 1; the transfer with the orientation prefilter (step 7's second scenario) is next, and needs the fakes to read a channel oldest first.
    - Batch 4 done (see the log): one long-lived Rust process (`ax-server tool serve`) takes Python's hand-overs, so a write costs a line on a pipe, not a process start.
 2. ~~**Migrations:** the 42 `_migrate_*` / `ensure_*` steps, one test per step:~~ Done (see the log, two batches):
    - run each old database through Python and through Rust, then compare the schema and every row;
@@ -457,7 +458,7 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
 7. **Recorded scenarios through the fake Telegram:**
    - ~~upload with deletion of the verified source;~~ done (batch 92: the `real` cases of `gen_uploader_send_vectors.py`);
    - transfer with the orientation prefilter;
-   - FloodWait in the middle of a batch;
+   - ~~FloodWait in the middle of a batch;~~ done (batch 93, with a send whose answer is lost);
    - a cancel in the middle of a remux;
    - restart with jobs INTERRUPTED and then resumed;
    - a 2 GB+ file split.
