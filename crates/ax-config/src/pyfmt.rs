@@ -271,6 +271,78 @@ pub fn json_string_ascii(s: &str) -> String {
     out
 }
 
+/// `json.dumps(value)` with Python's defaults: `", "` and `": "` separators, non-ASCII escaped.
+pub fn py_json_dumps(v: &Value) -> String {
+    py_json_dumps_as(v, ", ", ": ", false)
+}
+
+/// `json.dumps(value, sort_keys=True, separators=(",", ":"))`, non-ASCII escaped.
+pub fn py_json_dumps_sorted_compact(v: &Value) -> String {
+    py_json_dumps_as(v, ",", ":", true)
+}
+
+fn py_json_dumps_as(v: &Value, item_sep: &str, key_sep: &str, sort: bool) -> String {
+    fn string(s: &str, out: &mut String) {
+        out.push('"');
+        for ch in s.chars() {
+            match ch {
+                '"' => out.push_str("\\\""),
+                '\\' => out.push_str("\\\\"),
+                '\n' => out.push_str("\\n"),
+                '\r' => out.push_str("\\r"),
+                '\t' => out.push_str("\\t"),
+                '\u{8}' => out.push_str("\\b"),
+                '\u{c}' => out.push_str("\\f"),
+                c if (c as u32) < 0x20 || (c as u32) > 0x7e => {
+                    let mut buf = [0u16; 2];
+                    for unit in c.encode_utf16(&mut buf) {
+                        out.push_str(&format!("\\u{unit:04x}"));
+                    }
+                }
+                c => out.push(c),
+            }
+        }
+        out.push('"');
+    }
+    fn go(v: &Value, out: &mut String, item_sep: &str, key_sep: &str, sort: bool) {
+        match v {
+            Value::Null => out.push_str("null"),
+            Value::Bool(b) => out.push_str(if *b { "true" } else { "false" }),
+            Value::Number(n) => out.push_str(&n.to_string()),
+            Value::String(s) => string(s, out),
+            Value::Array(a) => {
+                out.push('[');
+                for (i, x) in a.iter().enumerate() {
+                    if i > 0 {
+                        out.push_str(item_sep);
+                    }
+                    go(x, out, item_sep, key_sep, sort);
+                }
+                out.push(']');
+            }
+            Value::Object(o) => {
+                out.push('{');
+                let mut entries: Vec<(&String, &Value)> = o.iter().collect();
+                if sort {
+                    entries.sort_by(|a, b| a.0.cmp(b.0)); // UTF-8 byte order is code point order, as Python sorts
+                }
+                for (i, (k, x)) in entries.into_iter().enumerate() {
+                    if i > 0 {
+                        out.push_str(item_sep);
+                    }
+                    string(k, out);
+                    out.push_str(key_sep);
+                    go(x, out, item_sep, key_sep, sort);
+                }
+                out.push('}');
+            }
+        }
+    }
+    let mut out = String::new();
+    go(v, &mut out, item_sep, key_sep, sort);
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

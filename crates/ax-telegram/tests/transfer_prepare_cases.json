@@ -1,0 +1,1872 @@
+{
+ "cases": [
+  {
+   "calls": [],
+   "channels": [],
+   "label": "nothing to prepare",
+   "result": {
+    "ok": null
+   }
+  },
+  {
+   "calls": [
+    [
+     "create_job",
+     "METADATA_CHANNEL_PIPELINE",
+     "-1002,-1003",
+     "",
+     false,
+     "{\"channel_ids\": [\"-1002\", \"-1003\"], \"stages\": [\"inventory\"], \"limit\": 0, \"unbounded\": true, \"parent_transfer_job_id\": \"P1\", \"transfer_preparation\": true, \"preparation_label\": \"Inventory\"}"
+    ],
+    [
+     "get_job",
+     "P1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "detail": "{\"preparation_jobs\": {\"inventory\": \"C1\"}}"
+     }
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparing · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory child Metadata & Assets job C1 queued for parent P1",
+     "INFO",
+     "telegram_transfer.preparation_queued",
+     "P1"
+    ],
+    [
+     "submit",
+     "C1"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparation complete · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory Metadata & Assets child job C1 completed",
+     "SUCCESS",
+     "telegram_transfer.preparation_completed",
+     "P1"
+    ]
+   ],
+   "label": "new inventory, done at once",
+   "polls": {
+    "C1": [
+     {
+      "status": "COMPLETED"
+     }
+    ]
+   },
+   "result": {
+    "ok": "C1"
+   }
+  },
+  {
+   "calls": [
+    [
+     "create_job",
+     "METADATA_CHANNEL_PIPELINE",
+     "-1002,-1003",
+     "",
+     false,
+     "{\"channel_ids\": [\"-1002\", \"-1003\"], \"stages\": [\"metadata\", \"assets\"], \"limit\": 0, \"unbounded\": true, \"parent_transfer_job_id\": \"P1\", \"transfer_preparation\": true, \"preparation_label\": \"Metadata & assets\"}"
+    ],
+    [
+     "get_job",
+     "P1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "detail": "{\"preparation_jobs\": {\"metadata_assets\": \"C1\"}}"
+     }
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparing · Metadata & assets"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Metadata & assets child Metadata & Assets job C1 queued for parent P1",
+     "INFO",
+     "telegram_transfer.preparation_queued",
+     "P1"
+    ],
+    [
+     "submit",
+     "C1"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C1"
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C1"
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C1"
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparation complete · Metadata & assets"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Metadata & assets Metadata & Assets child job C1 completed",
+     "SUCCESS",
+     "telegram_transfer.preparation_completed",
+     "P1"
+    ]
+   ],
+   "label": "new metadata, done after waiting",
+   "polls": {
+    "C1": [
+     {
+      "status": "QUEUED"
+     },
+     {
+      "status": "RUNNING"
+     },
+     {},
+     {
+      "status": "COMPLETED"
+     }
+    ]
+   },
+   "prep_label": "Metadata & assets",
+   "result": {
+    "ok": "C1"
+   },
+   "stages": [
+    "metadata",
+    "assets"
+   ]
+  },
+  {
+   "calls": [
+    [
+     "create_job",
+     "METADATA_CHANNEL_PIPELINE",
+     "-1002,-1003",
+     "",
+     false,
+     "{\"channel_ids\": [\"-1002\", \"-1003\"], \"stages\": [\"inventory\"], \"limit\": 0, \"unbounded\": true, \"parent_transfer_job_id\": \"P1\", \"transfer_preparation\": true, \"preparation_label\": \"Inventory\"}"
+    ],
+    [
+     "get_job",
+     "P1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "detail": "{\"preparation_jobs\": {\"inventory\": \"C1\"}}"
+     }
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparing · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory child Metadata & Assets job C1 queued for parent P1",
+     "INFO",
+     "telegram_transfer.preparation_queued",
+     "P1"
+    ],
+    [
+     "submit",
+     "C1"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C1"
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory child job C1 finished with 0 video(s) not fully prepared; continuing the transfer",
+     "WARN",
+     "telegram_transfer.preparation_incomplete",
+     "P1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparation complete · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory Metadata & Assets child job C1 completed",
+     "SUCCESS",
+     "telegram_transfer.preparation_completed",
+     "P1"
+    ]
+   ],
+   "label": "new, only some videos not ready",
+   "polls": {
+    "C1": [
+     {
+      "detail": "{\"channel_queue\": [{\"state\": \"INCOMPLETE\", \"phases\": {\"a\": \"DONE\"}}], \"incomplete_videos\": 3}",
+      "status": "COMPLETED_WITH_ERRORS"
+     }
+    ]
+   },
+   "result": {
+    "ok": "C1"
+   }
+  },
+  {
+   "calls": [
+    [
+     "create_job",
+     "METADATA_CHANNEL_PIPELINE",
+     "-1002,-1003",
+     "",
+     false,
+     "{\"channel_ids\": [\"-1002\", \"-1003\"], \"stages\": [\"inventory\"], \"limit\": 0, \"unbounded\": true, \"parent_transfer_job_id\": \"P1\", \"transfer_preparation\": true, \"preparation_label\": \"Inventory\"}"
+    ],
+    [
+     "get_job",
+     "P1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "detail": "{\"preparation_jobs\": {\"inventory\": \"C1\"}}"
+     }
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparing · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory child Metadata & Assets job C1 queued for parent P1",
+     "INFO",
+     "telegram_transfer.preparation_queued",
+     "P1"
+    ],
+    [
+     "submit",
+     "C1"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C1"
+    ]
+   ],
+   "label": "new, a failed phase",
+   "polls": {
+    "C1": [
+     {
+      "detail": "{\"channel_queue\": [{\"state\": \"COMPLETED\", \"phases\": {\"a\": \"FAILED\"}}]}",
+      "status": "COMPLETED_WITH_ERRORS"
+     }
+    ]
+   },
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Metadata & Assets preparation child job C1 ended COMPLETED_WITH_ERRORS. Open that child job in Operations for the detailed error."
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "create_job",
+     "METADATA_CHANNEL_PIPELINE",
+     "-1002,-1003",
+     "",
+     false,
+     "{\"channel_ids\": [\"-1002\", \"-1003\"], \"stages\": [\"inventory\"], \"limit\": 0, \"unbounded\": true, \"parent_transfer_job_id\": \"P1\", \"transfer_preparation\": true, \"preparation_label\": \"Inventory\"}"
+    ],
+    [
+     "get_job",
+     "P1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "detail": "{\"preparation_jobs\": {\"inventory\": \"C1\"}}"
+     }
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparing · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory child Metadata & Assets job C1 queued for parent P1",
+     "INFO",
+     "telegram_transfer.preparation_queued",
+     "P1"
+    ],
+    [
+     "submit",
+     "C1"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C1"
+    ]
+   ],
+   "label": "new, failed",
+   "polls": {
+    "C1": [
+     {
+      "status": "FAILED"
+     }
+    ]
+   },
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Metadata & Assets preparation child job C1 ended FAILED. Open that child job in Operations for the detailed error."
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "create_job",
+     "METADATA_CHANNEL_PIPELINE",
+     "-1002,-1003",
+     "",
+     false,
+     "{\"channel_ids\": [\"-1002\", \"-1003\"], \"stages\": [\"inventory\"], \"limit\": 0, \"unbounded\": true, \"parent_transfer_job_id\": \"P1\", \"transfer_preparation\": true, \"preparation_label\": \"Inventory\"}"
+    ],
+    [
+     "get_job",
+     "P1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "detail": "{\"preparation_jobs\": {\"inventory\": \"C1\"}}"
+     }
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparing · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory child Metadata & Assets job C1 queued for parent P1",
+     "INFO",
+     "telegram_transfer.preparation_queued",
+     "P1"
+    ],
+    [
+     "submit",
+     "C1"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C1"
+    ]
+   ],
+   "label": "new, cancelled",
+   "polls": {
+    "C1": [
+     {
+      "status": "CANCELLED"
+     }
+    ]
+   },
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Metadata & Assets preparation child job C1 ended CANCELLED. Open that child job in Operations for the detailed error."
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "create_job",
+     "METADATA_CHANNEL_PIPELINE",
+     "-1002,-1003",
+     "",
+     false,
+     "{\"channel_ids\": [\"-1002\", \"-1003\"], \"stages\": [\"inventory\"], \"limit\": 0, \"unbounded\": true, \"parent_transfer_job_id\": \"P1\", \"transfer_preparation\": true, \"preparation_label\": \"Inventory\"}"
+    ],
+    [
+     "get_job",
+     "P1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "detail": "{\"preparation_jobs\": {\"inventory\": \"C1\"}}"
+     }
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparing · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory child Metadata & Assets job C1 queued for parent P1",
+     "INFO",
+     "telegram_transfer.preparation_queued",
+     "P1"
+    ],
+    [
+     "submit",
+     "C1"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C1"
+    ]
+   ],
+   "label": "new, detail not an object",
+   "polls": {
+    "C1": [
+     {
+      "detail": "[1]",
+      "status": "COMPLETED_WITH_ERRORS"
+     }
+    ]
+   },
+   "result": {
+    "error": [
+     "AttributeError",
+     "'list' object has no attribute 'get'"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "create_job",
+     "METADATA_CHANNEL_PIPELINE",
+     "-1002,-1003",
+     "",
+     false,
+     "{\"channel_ids\": [\"-1002\", \"-1003\"], \"stages\": [\"inventory\"], \"limit\": 0, \"unbounded\": true, \"parent_transfer_job_id\": \"P1\", \"transfer_preparation\": true, \"preparation_label\": \"Inventory\"}"
+    ],
+    [
+     "get_job",
+     "P1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "detail": "{\"preparation_jobs\": {\"inventory\": \"C1\"}}"
+     }
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparing · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory child Metadata & Assets job C1 queued for parent P1",
+     "INFO",
+     "telegram_transfer.preparation_queued",
+     "P1"
+    ],
+    [
+     "submit",
+     "C1"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C1"
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparation complete · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory Metadata & Assets child job C1 completed",
+     "SUCCESS",
+     "telegram_transfer.preparation_completed",
+     "P1"
+    ]
+   ],
+   "label": "new, child gone",
+   "polls": {
+    "C1": [
+     null,
+     {
+      "status": "COMPLETED"
+     }
+    ]
+   },
+   "result": {
+    "ok": "C1"
+   }
+  },
+  {
+   "calls": [
+    [
+     "create_job",
+     "METADATA_CHANNEL_PIPELINE",
+     "-1002,-1003",
+     "",
+     false,
+     "{\"channel_ids\": [\"-1002\", \"-1003\"], \"stages\": [\"inventory\"], \"limit\": 0, \"unbounded\": true, \"parent_transfer_job_id\": \"P1\", \"transfer_preparation\": true, \"preparation_label\": \"Inventory\"}"
+    ],
+    [
+     "get_job",
+     "P1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "detail": "{\"preparation_jobs\": {\"inventory\": \"C1\"}}"
+     }
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparing · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory child Metadata & Assets job C1 queued for parent P1",
+     "INFO",
+     "telegram_transfer.preparation_queued",
+     "P1"
+    ],
+    [
+     "submit",
+     "C1"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C1"
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "checkpoint"
+    ]
+   ],
+   "label": "stopped while waiting",
+   "polls": {
+    "C1": [
+     {
+      "status": "RUNNING"
+     },
+     {
+      "status": "RUNNING"
+     }
+    ]
+   },
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Telegram Transfer stopped by the operator"
+    ]
+   },
+   "stop_at": 2
+  },
+  {
+   "calls": [
+    [
+     "create_job",
+     "METADATA_CHANNEL_PIPELINE",
+     "-1002,-1003",
+     "",
+     false,
+     "{\"channel_ids\": [\"-1002\", \"-1003\"], \"stages\": [\"inventory\"], \"limit\": 0, \"unbounded\": true, \"parent_transfer_job_id\": \"P1\", \"transfer_preparation\": true, \"preparation_label\": \"Inventory\"}"
+    ],
+    [
+     "get_job",
+     "P1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "detail": "{\"preparation_jobs\": {\"inventory\": \"C1\"}}"
+     }
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparing · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory child Metadata & Assets job C1 queued for parent P1",
+     "INFO",
+     "telegram_transfer.preparation_queued",
+     "P1"
+    ]
+   ],
+   "label": "no manager",
+   "no_manager": true,
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Telegram Transfer Manager cannot schedule Metadata & Assets preparation"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "create_job",
+     "METADATA_CHANNEL_PIPELINE",
+     "-1002,-1003",
+     "",
+     false,
+     "{\"channel_ids\": [\"-1002\", \"-1003\"], \"stages\": [\"inventory\"], \"limit\": 0, \"unbounded\": true, \"parent_transfer_job_id\": \"P1\", \"transfer_preparation\": true, \"preparation_label\": \"Inventory\"}"
+    ],
+    [
+     "get_job",
+     "P1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "detail": "{\"preparation_jobs\": {\"inventory\": \"C1\"}}"
+     }
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparing · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory child Metadata & Assets job C1 queued for parent P1",
+     "INFO",
+     "telegram_transfer.preparation_queued",
+     "P1"
+    ]
+   ],
+   "label": "no manager loop",
+   "no_loop": true,
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Telegram Transfer Manager cannot schedule Metadata & Assets preparation"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "get_job",
+     "C9"
+    ]
+   ],
+   "existing": "C9",
+   "jobs": {
+    "C9": {
+     "status": "COMPLETED"
+    },
+    "P1": {}
+   },
+   "label": "existing done",
+   "result": {
+    "ok": "C9"
+   }
+  },
+  {
+   "calls": [
+    [
+     "get_job",
+     "C9"
+    ]
+   ],
+   "existing": "C9",
+   "jobs": {
+    "C9": {
+     "detail": "{\"channel_queue\": [{\"state\": \"INCOMPLETE\", \"phases\": {\"a\": \"DONE\"}}], \"incomplete_videos\": 3}",
+     "status": "COMPLETED_WITH_ERRORS"
+    },
+    "P1": {}
+   },
+   "label": "existing incomplete",
+   "result": {
+    "ok": "C9"
+   }
+  },
+  {
+   "calls": [
+    [
+     "get_job",
+     "C9"
+    ]
+   ],
+   "existing": "C9",
+   "jobs": {
+    "C9": {
+     "detail": "{\"channel_queue\": [{\"state\": \"COMPLETED\", \"phases\": {\"a\": \"FAILED\"}}]}",
+     "status": "COMPLETED_WITH_ERRORS"
+    },
+    "P1": {}
+   },
+   "label": "existing failed phase",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Metadata & Assets preparation child job C9 ended COMPLETED_WITH_ERRORS. Open that child job in Operations for the detailed error."
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "get_job",
+     "C9"
+    ]
+   ],
+   "existing": "C9",
+   "jobs": {
+    "C9": {
+     "status": "CANCELLED"
+    },
+    "P1": {}
+   },
+   "label": "existing cancelled",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Metadata & Assets preparation child job C9 ended CANCELLED. Open that child job in Operations for the detailed error."
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "get_job",
+     "C9"
+    ]
+   ],
+   "existing": "C9",
+   "jobs": {
+    "C9": {
+     "status": "FAILED"
+    },
+    "P1": {}
+   },
+   "label": "existing failed",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Metadata & Assets preparation child job C9 ended FAILED. Open that child job in Operations for the detailed error."
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "get_job",
+     "C9"
+    ],
+    [
+     "submit",
+     "C9"
+    ],
+    [
+     "get_job",
+     "P1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "detail": "{\"x\": 1, \"preparation_jobs\": {\"inventory\": \"C9\"}}"
+     }
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparing · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory child Metadata & Assets job C9 queued for parent P1",
+     "INFO",
+     "telegram_transfer.preparation_queued",
+     "P1"
+    ],
+    [
+     "submit",
+     "C9"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C9"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparation complete · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory Metadata & Assets child job C9 completed",
+     "SUCCESS",
+     "telegram_transfer.preparation_completed",
+     "P1"
+    ]
+   ],
+   "existing": "C9",
+   "jobs": {
+    "C9": {
+     "status": "RUNNING"
+    },
+    "P1": {
+     "detail": "{\"x\": 1, \"preparation_jobs\": {\"inventory\": \"old\"}}"
+    }
+   },
+   "label": "existing running, resumed",
+   "polls": {
+    "C9": [
+     {
+      "status": "RUNNING"
+     },
+     {
+      "status": "COMPLETED"
+     }
+    ]
+   },
+   "result": {
+    "ok": "C9"
+   }
+  },
+  {
+   "calls": [
+    [
+     "get_job",
+     "9"
+    ],
+    [
+     "submit",
+     "9"
+    ],
+    [
+     "get_job",
+     "P1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "detail": "{\"preparation_jobs\": {\"inventory\": \"9\"}}"
+     }
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparing · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory child Metadata & Assets job 9 queued for parent P1",
+     "INFO",
+     "telegram_transfer.preparation_queued",
+     "P1"
+    ],
+    [
+     "submit",
+     "9"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "9"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparation complete · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory Metadata & Assets child job 9 completed",
+     "SUCCESS",
+     "telegram_transfer.preparation_completed",
+     "P1"
+    ]
+   ],
+   "existing": 9,
+   "jobs": {
+    "P1": {}
+   },
+   "label": "existing gone, resumed",
+   "polls": {
+    "9": [
+     null,
+     {
+      "status": "COMPLETED"
+     }
+    ]
+   },
+   "result": {
+    "ok": "9"
+   }
+  },
+  {
+   "calls": [
+    [
+     "get_job",
+     "C9"
+    ]
+   ],
+   "existing": "C9",
+   "jobs": {
+    "C9": {
+     "status": "PAUSED"
+    }
+   },
+   "label": "existing, no manager",
+   "no_manager": true,
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Telegram Transfer Manager cannot resume Metadata & Assets preparation"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "create_job",
+     "METADATA_CHANNEL_PIPELINE",
+     "-1002,-1003",
+     "",
+     false,
+     "{\"channel_ids\": [\"-1002\", \"-1003\"], \"stages\": [\"inventory\"], \"limit\": 0, \"unbounded\": true, \"parent_transfer_job_id\": \"P1\", \"transfer_preparation\": true, \"preparation_label\": \"Inventory\"}"
+    ],
+    [
+     "get_job",
+     "P1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "detail": "{\"preparation_jobs\": {\"inventory\": \"C1\"}}"
+     }
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparing · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory child Metadata & Assets job C1 queued for parent P1",
+     "INFO",
+     "telegram_transfer.preparation_queued",
+     "P1"
+    ],
+    [
+     "submit",
+     "C1"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparation complete · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory Metadata & Assets child job C1 completed",
+     "SUCCESS",
+     "telegram_transfer.preparation_completed",
+     "P1"
+    ]
+   ],
+   "existing": "",
+   "label": "existing empty id makes a new one",
+   "polls": {
+    "C1": [
+     {
+      "status": "COMPLETED"
+     }
+    ]
+   },
+   "result": {
+    "ok": "C1"
+   }
+  },
+  {
+   "calls": [
+    [
+     "create_job",
+     "METADATA_CHANNEL_PIPELINE",
+     "-1002,-1003",
+     "",
+     false,
+     "{\"channel_ids\": [\"-1002\", \"-1003\"], \"stages\": [\"inventory\"], \"limit\": 0, \"unbounded\": true, \"parent_transfer_job_id\": \"P1\", \"transfer_preparation\": true, \"preparation_label\": \"Inventory\"}"
+    ],
+    [
+     "get_job",
+     "P1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "detail": "{\"preparation_jobs\": {\"inventory\": \"C1\"}}"
+     }
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparing · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory child Metadata & Assets job C1 queued for parent P1",
+     "INFO",
+     "telegram_transfer.preparation_queued",
+     "P1"
+    ],
+    [
+     "submit",
+     "C1"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparation complete · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory Metadata & Assets child job C1 completed",
+     "SUCCESS",
+     "telegram_transfer.preparation_completed",
+     "P1"
+    ]
+   ],
+   "jobs": {},
+   "label": "parent missing",
+   "polls": {
+    "C1": [
+     {
+      "status": "COMPLETED"
+     }
+    ]
+   },
+   "result": {
+    "ok": "C1"
+   }
+  },
+  {
+   "calls": [
+    [
+     "create_job",
+     "METADATA_CHANNEL_PIPELINE",
+     "-1002,-1003",
+     "",
+     false,
+     "{\"channel_ids\": [\"-1002\", \"-1003\"], \"stages\": [\"inventory\"], \"limit\": 0, \"unbounded\": true, \"parent_transfer_job_id\": \"P1\", \"transfer_preparation\": true, \"preparation_label\": \"Inventory\"}"
+    ],
+    [
+     "get_job",
+     "P1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparing · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory child Metadata & Assets job C1 queued for parent P1",
+     "INFO",
+     "telegram_transfer.preparation_queued",
+     "P1"
+    ],
+    [
+     "submit",
+     "C1"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparation complete · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory Metadata & Assets child job C1 completed",
+     "SUCCESS",
+     "telegram_transfer.preparation_completed",
+     "P1"
+    ]
+   ],
+   "jobs": {
+    "P1": {
+     "detail": "{bad"
+    }
+   },
+   "label": "parent detail broken",
+   "polls": {
+    "C1": [
+     {
+      "status": "COMPLETED"
+     }
+    ]
+   },
+   "result": {
+    "ok": "C1"
+   }
+  },
+  {
+   "calls": [
+    [
+     "create_job",
+     "METADATA_CHANNEL_PIPELINE",
+     "-1002,-1003",
+     "",
+     false,
+     "{\"channel_ids\": [\"-1002\", \"-1003\"], \"stages\": [\"inventory\"], \"limit\": 0, \"unbounded\": true, \"parent_transfer_job_id\": \"P1\", \"transfer_preparation\": true, \"preparation_label\": \"Inventory\"}"
+    ],
+    [
+     "get_job",
+     "P1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparing · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory child Metadata & Assets job C1 queued for parent P1",
+     "INFO",
+     "telegram_transfer.preparation_queued",
+     "P1"
+    ],
+    [
+     "submit",
+     "C1"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparation complete · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory Metadata & Assets child job C1 completed",
+     "SUCCESS",
+     "telegram_transfer.preparation_completed",
+     "P1"
+    ]
+   ],
+   "jobs": {
+    "P1": {
+     "detail": "[]"
+    }
+   },
+   "label": "parent detail a list",
+   "polls": {
+    "C1": [
+     {
+      "status": "COMPLETED"
+     }
+    ]
+   },
+   "result": {
+    "ok": "C1"
+   }
+  },
+  {
+   "calls": [
+    [
+     "create_job",
+     "METADATA_CHANNEL_PIPELINE",
+     "-1002,-1003",
+     "",
+     false,
+     "{\"channel_ids\": [\"-1002\", \"-1003\"], \"stages\": [\"inventory\"], \"limit\": 0, \"unbounded\": true, \"parent_transfer_job_id\": \"P1\", \"transfer_preparation\": true, \"preparation_label\": \"Inventory\"}"
+    ],
+    [
+     "get_job",
+     "P1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparing · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory child Metadata & Assets job C1 queued for parent P1",
+     "INFO",
+     "telegram_transfer.preparation_queued",
+     "P1"
+    ],
+    [
+     "submit",
+     "C1"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparation complete · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory Metadata & Assets child job C1 completed",
+     "SUCCESS",
+     "telegram_transfer.preparation_completed",
+     "P1"
+    ]
+   ],
+   "jobs": {
+    "P1": {
+     "detail": "{\"preparation_jobs\": [1]}"
+    }
+   },
+   "label": "parent preparation_jobs not an object",
+   "polls": {
+    "C1": [
+     {
+      "status": "COMPLETED"
+     }
+    ]
+   },
+   "result": {
+    "ok": "C1"
+   }
+  },
+  {
+   "calls": [
+    [
+     "create_job",
+     "METADATA_CHANNEL_PIPELINE",
+     "-1002,-1003",
+     "",
+     false,
+     "{\"channel_ids\": [\"-1002\", \"-1003\"], \"stages\": [\"inventory\"], \"limit\": 0, \"unbounded\": true, \"parent_transfer_job_id\": \"P1\", \"transfer_preparation\": true, \"preparation_label\": \"Inventory\"}"
+    ],
+    [
+     "get_job",
+     "P1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparing · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory child Metadata & Assets job C1 queued for parent P1",
+     "INFO",
+     "telegram_transfer.preparation_queued",
+     "P1"
+    ],
+    [
+     "submit",
+     "C1"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparation complete · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory Metadata & Assets child job C1 completed",
+     "SUCCESS",
+     "telegram_transfer.preparation_completed",
+     "P1"
+    ]
+   ],
+   "fail": {
+    "get_job:P1": {
+     "class": "OSError",
+     "text": "locked"
+    }
+   },
+   "label": "parent read fails",
+   "polls": {
+    "C1": [
+     {
+      "status": "COMPLETED"
+     }
+    ]
+   },
+   "result": {
+    "ok": "C1"
+   }
+  },
+  {
+   "calls": [
+    [
+     "create_job",
+     "METADATA_CHANNEL_PIPELINE",
+     "-1002,-1003",
+     "",
+     false,
+     "{\"channel_ids\": [\"-1002\", \"-1003\"], \"stages\": [\"inventory\"], \"limit\": 0, \"unbounded\": true, \"parent_transfer_job_id\": \"P1\", \"transfer_preparation\": true, \"preparation_label\": \"Inventory\"}"
+    ],
+    [
+     "get_job",
+     "P1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "detail": "{\"preparation_jobs\": {\"inventory\": \"C1\"}}"
+     }
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparing · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory child Metadata & Assets job C1 queued for parent P1",
+     "INFO",
+     "telegram_transfer.preparation_queued",
+     "P1"
+    ],
+    [
+     "submit",
+     "C1"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparation complete · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory Metadata & Assets child job C1 completed",
+     "SUCCESS",
+     "telegram_transfer.preparation_completed",
+     "P1"
+    ]
+   ],
+   "fail": {
+    "update_job:detail": {
+     "class": "OSError",
+     "text": "locked"
+    }
+   },
+   "label": "parent detail write fails",
+   "polls": {
+    "C1": [
+     {
+      "status": "COMPLETED"
+     }
+    ]
+   },
+   "result": {
+    "ok": "C1"
+   }
+  },
+  {
+   "calls": [
+    [
+     "create_job",
+     "METADATA_CHANNEL_PIPELINE",
+     "-1002,-1003",
+     "",
+     false,
+     "{\"channel_ids\": [\"-1002\", \"-1003\"], \"stages\": [\"inventory\"], \"limit\": 0, \"unbounded\": true, \"parent_transfer_job_id\": \"P1\", \"transfer_preparation\": true, \"preparation_label\": \"Inventory\"}"
+    ],
+    [
+     "get_job",
+     "P1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "detail": "{\"preparation_jobs\": {\"inventory\": \"C1\"}}"
+     }
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparing · Inventory"
+     }
+    ]
+   ],
+   "fail": {
+    "update_job:current_operation": {
+     "class": "OSError",
+     "text": "locked"
+    }
+   },
+   "label": "operation write fails",
+   "result": {
+    "error": [
+     "OSError",
+     "locked"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "create_job",
+     "METADATA_CHANNEL_PIPELINE",
+     "-1002,-1003",
+     "",
+     false,
+     "{\"channel_ids\": [\"-1002\", \"-1003\"], \"stages\": [\"inventory\"], \"limit\": 0, \"unbounded\": true, \"parent_transfer_job_id\": \"P1\", \"transfer_preparation\": true, \"preparation_label\": \"Inventory\"}"
+    ]
+   ],
+   "fail": {
+    "create_job": {
+     "class": "OSError",
+     "text": "full"
+    }
+   },
+   "label": "create fails",
+   "result": {
+    "error": [
+     "OSError",
+     "full"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "create_job",
+     "METADATA_CHANNEL_PIPELINE",
+     "-1002,-1003",
+     "",
+     false,
+     "{\"channel_ids\": [\"-1002\", \"-1003\"], \"stages\": [\"inventory\"], \"limit\": 0, \"unbounded\": true, \"parent_transfer_job_id\": \"\", \"transfer_preparation\": true, \"preparation_label\": \"Inventory\"}"
+    ],
+    [
+     "get_job",
+     "None"
+    ],
+    [
+     "update_job",
+     "None",
+     {
+      "detail": "{\"preparation_jobs\": {\"inventory\": \"C1\"}}"
+     }
+    ],
+    [
+     "update_job",
+     "None",
+     {
+      "current_operation": "Preparing · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory child Metadata & Assets job C1 queued for parent None",
+     "INFO",
+     "telegram_transfer.preparation_queued",
+     null
+    ],
+    [
+     "submit",
+     "C1"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C1"
+    ],
+    [
+     "update_job",
+     "None",
+     {
+      "current_operation": "Preparation complete · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory Metadata & Assets child job C1 completed",
+     "SUCCESS",
+     "telegram_transfer.preparation_completed",
+     null
+    ]
+   ],
+   "jobs": {},
+   "label": "no parent id",
+   "parent": null,
+   "polls": {
+    "C1": [
+     {
+      "status": "COMPLETED"
+     }
+    ]
+   },
+   "result": {
+    "ok": "C1"
+   }
+  },
+  {
+   "calls": [
+    [
+     "create_job",
+     "METADATA_CHANNEL_PIPELINE",
+     "1,x é",
+     "",
+     false,
+     "{\"channel_ids\": [\"1\", \"x \\u00e9\"], \"stages\": [\"inventory\"], \"limit\": 0, \"unbounded\": true, \"parent_transfer_job_id\": \"77\", \"transfer_preparation\": true, \"preparation_label\": \"Inventory\"}"
+    ],
+    [
+     "get_job",
+     "77"
+    ],
+    [
+     "update_job",
+     "77",
+     {
+      "detail": "{\"\\u00fc\": 1.5, \"preparation_jobs\": {\"inventory\": \"C1\"}}"
+     }
+    ],
+    [
+     "update_job",
+     "77",
+     {
+      "current_operation": "Preparing · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory child Metadata & Assets job C1 queued for parent 77",
+     "INFO",
+     "telegram_transfer.preparation_queued",
+     77
+    ],
+    [
+     "submit",
+     "C1"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C1"
+    ],
+    [
+     "update_job",
+     "77",
+     {
+      "current_operation": "Preparation complete · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory Metadata & Assets child job C1 completed",
+     "SUCCESS",
+     "telegram_transfer.preparation_completed",
+     77
+    ]
+   ],
+   "channels": [
+    1,
+    "x é"
+   ],
+   "jobs": {
+    "77": {
+     "detail": "{\"\\u00fc\": 1.5}"
+    }
+   },
+   "label": "numeric parent and odd channels",
+   "parent": 77,
+   "polls": {
+    "C1": [
+     {
+      "status": "COMPLETED"
+     }
+    ]
+   },
+   "result": {
+    "ok": "C1"
+   }
+  },
+  {
+   "calls": [
+    [
+     "create_job",
+     "METADATA_CHANNEL_PIPELINE",
+     "-1002,-1003",
+     "",
+     false,
+     "{\"channel_ids\": [\"-1002\", \"-1003\"], \"stages\": [\"inventory\"], \"limit\": 0, \"unbounded\": true, \"parent_transfer_job_id\": \"P1\", \"transfer_preparation\": true, \"preparation_label\": \"Inventory\"}"
+    ],
+    [
+     "get_job",
+     "P1"
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "detail": "{\"preparation_jobs\": {\"inventory\": \"C1\"}}"
+     }
+    ],
+    [
+     "update_job",
+     "P1",
+     {
+      "current_operation": "Preparing · Inventory"
+     }
+    ],
+    [
+     "log",
+     "Telegram Transfer Manager: Inventory child Metadata & Assets job C1 queued for parent P1",
+     "INFO",
+     "telegram_transfer.preparation_queued",
+     "P1"
+    ],
+    [
+     "submit",
+     "C1"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "get_job",
+     "C1"
+    ]
+   ],
+   "fail": {
+    "get_job:C1": {
+     "class": "OSError",
+     "text": "gone"
+    }
+   },
+   "label": "child poll fails",
+   "result": {
+    "error": [
+     "OSError",
+     "gone"
+    ]
+   }
+  }
+ ]
+}
