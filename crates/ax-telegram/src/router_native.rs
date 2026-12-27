@@ -93,23 +93,25 @@ fn int_list(ids: &[i64]) -> String {
 
 /// The locked part: the video copied when it is not there yet, a thumbnail from before the contact-sheet policy removed, and the
 /// sheet posted after the video. Gives the destination's video and thumbnail ids and whether the video was copied now.
+///
+/// `copy_line` is printed before the video is sent by `send`, which gives the new message's id.
 #[allow(clippy::too_many_arguments)]
-fn deliver<H: NativeHost>(
+pub fn deliver<H: NativeHost + ?Sized>(
     host: &H,
     destination: &Chan,
-    video: &RouterMsg,
-    msg_id: i64,
     sheet: &Sheet,
     caption: &str,
     video_name: &str,
     entry: &mut Map<String, Value>,
+    copy_line: &str,
+    send: &mut dyn FnMut() -> Result<i64, PyError>,
 ) -> Result<(Value, Value, bool), PyError> {
     let mut dest_video = entry.get("destination_video_id").cloned().unwrap_or(Value::Null);
     let mut dest_thumb = entry.get("destination_thumbnail_id").cloned().unwrap_or(Value::Null);
     let mut created = false;
     if !py_truthy(&dest_video) {
-        host.print(&format!("  Copying source VIDEO msg {msg_id} -> {} with custom cover...", channel_display_name(destination)));
-        let id = host.send_video_with_cover(destination, video, &sheet.data, caption)?;
+        host.print(copy_line);
+        let id = send()?;
         dest_video = json!(id);
         created = true;
         entry.insert("destination_video_id".into(), json!(id));
@@ -166,7 +168,9 @@ pub fn process_native_pair<H: NativeHost>(host: &H, source: &Chan, destination: 
     }
     host.print(&format!("  Using thumbnail: {}", sheet.kind));
     host.lock_destination(destination);
-    let delivered = deliver(host, destination, &video, msg_id, &sheet, &caption, &video_name, entry);
+    let copy_line = format!("  Copying source VIDEO msg {msg_id} -> {} with custom cover...", channel_display_name(destination));
+    let mut send = || host.send_video_with_cover(destination, &video, &sheet.data, &caption);
+    let delivered = deliver(host, destination, &sheet, &caption, &video_name, entry, &copy_line, &mut send);
     host.unlock_destination(destination);
     let (dest_video, dest_thumb, created) = delivered?;
     let (ok, reason) = host.verify_pair(destination, &dest_video, &dest_thumb, &video_name, &video, created)?;
