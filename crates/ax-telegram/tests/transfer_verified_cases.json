@@ -1,0 +1,2568 @@
+{
+ "records": [
+  {
+   "calls": [],
+   "db": false,
+   "label": "no database",
+   "message": {
+    "file": {
+     "duration": 33.3,
+     "name": "Clip.mp4",
+     "size": 4096
+    },
+    "id": 7,
+    "text": "Held caption",
+    "video": {
+     "h": 1280,
+     "w": 720
+    }
+   },
+   "result": {
+    "ok": null
+   },
+   "safe_name": "Clip.mp4"
+  },
+  {
+   "calls": [
+    [
+     "record_verified_delivery",
+     {
+      "action": "TRANSFER",
+      "audio_codec": "",
+      "bitrate": 0,
+      "caption": "Held caption",
+      "codec": "",
+      "destination_channel": "-1003",
+      "destination_thumbnail_message_id": 51,
+      "destination_video_message_id": 50,
+      "duration": 33.3,
+      "file_path": null,
+      "file_size": 4096,
+      "filename": "Clip.mp4",
+      "fps": 0.0,
+      "height": 1280,
+      "identity_key": "osh:abc",
+      "source_channel": "-1002",
+      "source_media_id": 1,
+      "source_message_id": 7,
+      "width": 720
+     }
+    ],
+    [
+     "register_playback_assets",
+     {
+      "destination_channel": "-1003",
+      "destination_message": null,
+      "destination_video_id": 50,
+      "file_path": null,
+      "original_oshash": "osh:abc",
+      "source_channel": "-1002",
+      "source_message_id": 7,
+      "video_meta": {
+       "codec": "",
+       "duration": 33.3,
+       "height": 1280,
+       "width": 720
+      }
+     }
+    ]
+   ],
+   "label": "plain record",
+   "message": {
+    "file": {
+     "duration": 33.3,
+     "name": "Clip.mp4",
+     "size": 4096
+    },
+    "id": 7,
+    "text": "Held caption",
+    "video": {
+     "h": 1280,
+     "w": 720
+    }
+   },
+   "result": {
+    "ok": null
+   },
+   "rows": [
+    "INSERT INTO media(id,source_channel,source_message_id,filename,identity_key,oshash,video_phash) VALUES(1,'-1002',7,'f1.mp4','osh:abc',NULL,NULL)"
+   ],
+   "safe_name": "Clip.mp4"
+  },
+  {
+   "calls": [
+    [
+     "record_verified_delivery",
+     {
+      "action": "TRANSFER",
+      "audio_codec": "",
+      "bitrate": 0,
+      "caption": "Held caption",
+      "codec": "",
+      "destination_channel": "-1003",
+      "destination_thumbnail_message_id": 51,
+      "destination_video_message_id": 50,
+      "duration": 33.3,
+      "file_path": null,
+      "file_size": 4096,
+      "filename": "Clip.mp4",
+      "fps": 0.0,
+      "height": 1280,
+      "identity_key": "",
+      "source_channel": "-1002",
+      "source_media_id": null,
+      "source_message_id": 7,
+      "width": 720
+     }
+    ],
+    [
+     "register_playback_assets",
+     {
+      "destination_channel": "-1003",
+      "destination_message": null,
+      "destination_video_id": 50,
+      "file_path": null,
+      "original_oshash": "",
+      "source_channel": "-1002",
+      "source_message_id": 7,
+      "video_meta": {
+       "codec": "",
+       "duration": 33.3,
+       "height": 1280,
+       "width": 720
+      }
+     }
+    ]
+   ],
+   "label": "no catalogue row",
+   "message": {
+    "file": {
+     "duration": 33.3,
+     "name": "Clip.mp4",
+     "size": 4096
+    },
+    "id": 7,
+    "text": "Held caption",
+    "video": {
+     "h": 1280,
+     "w": 720
+    }
+   },
+   "result": {
+    "ok": null
+   },
+   "safe_name": "Clip.mp4"
+  },
+  {
+   "calls": [
+    [
+     "record_verified_delivery",
+     {
+      "action": "TRANSFER",
+      "audio_codec": "",
+      "bitrate": 0,
+      "caption": "Held caption",
+      "codec": "",
+      "destination_channel": "-1003",
+      "destination_thumbnail_message_id": 51,
+      "destination_video_message_id": 50,
+      "duration": 33.3,
+      "file_path": null,
+      "file_size": 4096,
+      "filename": "Clip.mp4",
+      "fps": 0.0,
+      "height": 1280,
+      "identity_key": "",
+      "source_channel": "-1002",
+      "source_media_id": null,
+      "source_message_id": 7,
+      "width": 720
+     }
+    ],
+    [
+     "register_playback_assets",
+     {
+      "destination_channel": "-1009",
+      "destination_message": null,
+      "destination_video_id": 50,
+      "file_path": null,
+      "original_oshash": "",
+      "source_channel": "-1002",
+      "source_message_id": 7,
+      "video_meta": {
+       "codec": "",
+       "duration": 33.3,
+       "height": 1280,
+       "width": 720
+      }
+     }
+    ],
+    [
+     "sync_caption",
+     12
+    ]
+   ],
+   "label": "library id syncs the caption",
+   "ledger": {
+    "destination_channel": "-1009",
+    "library_media_id": "12"
+   },
+   "message": {
+    "file": {
+     "duration": 33.3,
+     "name": "Clip.mp4",
+     "size": 4096
+    },
+    "id": 7,
+    "text": "Held caption",
+    "video": {
+     "h": 1280,
+     "w": 720
+    }
+   },
+   "result": {
+    "ok": null
+   },
+   "safe_name": "Clip.mp4"
+  },
+  {
+   "calls": [
+    [
+     "record_verified_delivery",
+     {
+      "action": "TRANSFER",
+      "audio_codec": "",
+      "bitrate": 0,
+      "caption": "Held caption",
+      "codec": "",
+      "destination_channel": "-1003",
+      "destination_thumbnail_message_id": 51,
+      "destination_video_message_id": 50,
+      "duration": 33.3,
+      "file_path": null,
+      "file_size": 4096,
+      "filename": "Clip.mp4",
+      "fps": 0.0,
+      "height": 1280,
+      "identity_key": "",
+      "source_channel": "-1002",
+      "source_media_id": null,
+      "source_message_id": 7,
+      "width": 720
+     }
+    ],
+    [
+     "register_playback_assets",
+     {
+      "destination_channel": "-1003",
+      "destination_message": null,
+      "destination_video_id": 50,
+      "file_path": null,
+      "original_oshash": "",
+      "source_channel": "-1002",
+      "source_message_id": 7,
+      "video_meta": {
+       "codec": "",
+       "duration": 33.3,
+       "height": 1280,
+       "width": 720
+      }
+     }
+    ]
+   ],
+   "client": false,
+   "label": "no client, no caption sync",
+   "ledger": {
+    "library_media_id": 12
+   },
+   "message": {
+    "file": {
+     "duration": 33.3,
+     "name": "Clip.mp4",
+     "size": 4096
+    },
+    "id": 7,
+    "text": "Held caption",
+    "video": {
+     "h": 1280,
+     "w": 720
+    }
+   },
+   "result": {
+    "ok": null
+   },
+   "safe_name": "Clip.mp4"
+  },
+  {
+   "calls": [
+    [
+     "record_verified_delivery",
+     {
+      "action": "TRANSFER",
+      "audio_codec": "aac",
+      "bitrate": 5000,
+      "caption": "Held caption",
+      "codec": "h264",
+      "destination_channel": "-1003",
+      "destination_thumbnail_message_id": 51,
+      "destination_video_message_id": 50,
+      "duration": 4.5,
+      "file_path": null,
+      "file_size": 4096,
+      "filename": "Clip.mp4",
+      "fps": 29.97,
+      "height": 1280,
+      "identity_key": "",
+      "source_channel": "-1002",
+      "source_media_id": null,
+      "source_message_id": 7,
+      "width": 0
+     }
+    ],
+    [
+     "register_playback_assets",
+     {
+      "destination_channel": "-1003",
+      "destination_message": null,
+      "destination_video_id": 50,
+      "file_path": null,
+      "original_oshash": "",
+      "source_channel": "-1002",
+      "source_message_id": 7,
+      "video_meta": {
+       "audio_codec": "aac",
+       "bitrate": 5000,
+       "codec": "x",
+       "duration": "4.5",
+       "fps": "29.97",
+       "height": 1280,
+       "video_codec": "h264",
+       "width": 0
+      }
+     }
+    ]
+   ],
+   "label": "meta given",
+   "message": {
+    "file": {
+     "duration": 33.3,
+     "name": "Clip.mp4",
+     "size": 4096
+    },
+    "id": 7,
+    "text": "Held caption",
+    "video": {
+     "h": 1280,
+     "w": 720
+    }
+   },
+   "result": {
+    "ok": null
+   },
+   "safe_name": "Clip.mp4",
+   "video_meta": {
+    "audio_codec": "aac",
+    "bitrate": 5000,
+    "codec": "x",
+    "duration": "4.5",
+    "fps": "29.97",
+    "video_codec": "h264",
+    "width": 0
+   }
+  },
+  {
+   "calls": [
+    [
+     "record_verified_delivery",
+     {
+      "action": "TRANSFER",
+      "audio_codec": "",
+      "bitrate": 0,
+      "caption": "Held caption",
+      "codec": "hevc",
+      "destination_channel": "-1003",
+      "destination_thumbnail_message_id": 51,
+      "destination_video_message_id": 50,
+      "duration": 33.3,
+      "file_path": null,
+      "file_size": 4096,
+      "filename": "Clip.mp4",
+      "fps": 0.0,
+      "height": 0,
+      "identity_key": "",
+      "source_channel": "-1002",
+      "source_media_id": null,
+      "source_message_id": 7,
+      "width": 720
+     }
+    ],
+    [
+     "register_playback_assets",
+     {
+      "destination_channel": "-1003",
+      "destination_message": null,
+      "destination_video_id": 50,
+      "file_path": null,
+      "original_oshash": "",
+      "source_channel": "-1002",
+      "source_message_id": 7,
+      "video_meta": {
+       "codec": "hevc",
+       "duration": 33.3,
+       "height": null,
+       "width": 720
+      }
+     }
+    ]
+   ],
+   "label": "meta with codec only",
+   "message": {
+    "file": {
+     "duration": 33.3,
+     "name": "Clip.mp4",
+     "size": 4096
+    },
+    "id": 7,
+    "text": "Held caption",
+    "video": {
+     "h": 1280,
+     "w": 720
+    }
+   },
+   "result": {
+    "ok": null
+   },
+   "safe_name": "Clip.mp4",
+   "video_meta": {
+    "codec": "hevc",
+    "height": null
+   }
+  },
+  {
+   "calls": [
+    [
+     "record_verified_delivery",
+     {
+      "action": "TRANSFER",
+      "audio_codec": "",
+      "bitrate": 0,
+      "caption": "Held caption",
+      "codec": "",
+      "destination_channel": "-1003",
+      "destination_thumbnail_message_id": 51,
+      "destination_video_message_id": 50,
+      "duration": 33.3,
+      "file_path": null,
+      "file_size": 4096,
+      "filename": "Clip.mp4",
+      "fps": 0.0,
+      "height": 1280,
+      "identity_key": "",
+      "source_channel": "-1002",
+      "source_media_id": null,
+      "source_message_id": 7,
+      "width": 720
+     }
+    ],
+    [
+     "register_playback_assets",
+     {
+      "destination_channel": "-1003",
+      "destination_message": null,
+      "destination_video_id": 50,
+      "file_path": null,
+      "original_oshash": "",
+      "source_channel": "-1002",
+      "source_message_id": 7,
+      "video_meta": {
+       "codec": "",
+       "duration": 33.3,
+       "height": 1280,
+       "width": 720
+      }
+     }
+    ]
+   ],
+   "label": "meta empty",
+   "message": {
+    "file": {
+     "duration": 33.3,
+     "name": "Clip.mp4",
+     "size": 4096
+    },
+    "id": 7,
+    "text": "Held caption",
+    "video": {
+     "h": 1280,
+     "w": 720
+    }
+   },
+   "result": {
+    "ok": null
+   },
+   "safe_name": "Clip.mp4",
+   "video_meta": {}
+  },
+  {
+   "calls": [
+    [
+     "record_verified_delivery",
+     {
+      "action": "TRANSFER",
+      "audio_codec": "",
+      "bitrate": 0,
+      "caption": "",
+      "codec": "",
+      "destination_channel": "-1003",
+      "destination_thumbnail_message_id": 51,
+      "destination_video_message_id": 50,
+      "duration": 0.0,
+      "file_path": null,
+      "file_size": 0,
+      "filename": "telegram_8.mp4",
+      "fps": 0.0,
+      "height": 360,
+      "identity_key": "",
+      "source_channel": "-1002",
+      "source_media_id": null,
+      "source_message_id": 8,
+      "width": 640
+     }
+    ],
+    [
+     "register_playback_assets",
+     {
+      "destination_channel": "-1003",
+      "destination_message": null,
+      "destination_video_id": 50,
+      "file_path": null,
+      "original_oshash": "",
+      "source_channel": "-1002",
+      "source_message_id": 8,
+      "video_meta": {
+       "codec": "",
+       "duration": 0,
+       "height": 360,
+       "width": 640
+      }
+     }
+    ]
+   ],
+   "label": "video width names",
+   "message": {
+    "file": {
+     "size": null
+    },
+    "id": 8,
+    "video": {
+     "height": 360,
+     "width": 640
+    }
+   },
+   "result": {
+    "ok": null
+   },
+   "safe_name": "telegram_8.mp4"
+  },
+  {
+   "calls": [
+    [
+     "record_verified_delivery",
+     {
+      "action": "TRANSFER",
+      "audio_codec": "",
+      "bitrate": 0,
+      "caption": "",
+      "codec": "",
+      "destination_channel": "-1003",
+      "destination_thumbnail_message_id": 51,
+      "destination_video_message_id": 50,
+      "duration": 0.0,
+      "file_path": null,
+      "file_size": 0,
+      "filename": "telegram_0.mp4",
+      "fps": 0.0,
+      "height": 0,
+      "identity_key": "",
+      "source_channel": "-1002",
+      "source_media_id": null,
+      "source_message_id": 0,
+      "width": 0
+     }
+    ],
+    [
+     "register_playback_assets",
+     {
+      "destination_channel": "-1003",
+      "destination_message": null,
+      "destination_video_id": 50,
+      "file_path": null,
+      "original_oshash": "",
+      "source_channel": "-1002",
+      "source_message_id": 0,
+      "video_meta": {
+       "codec": "",
+       "duration": 0,
+       "height": 0,
+       "width": 0
+      }
+     }
+    ]
+   ],
+   "label": "no file, no video",
+   "message": {
+    "id": 0
+   },
+   "result": {
+    "ok": null
+   },
+   "safe_name": "telegram_0.mp4"
+  },
+  {
+   "calls": [
+    [
+     "record_verified_delivery",
+     {
+      "action": "TRANSFER",
+      "audio_codec": "",
+      "bitrate": 0,
+      "caption": "",
+      "codec": "",
+      "destination_channel": "-1003",
+      "destination_thumbnail_message_id": 51,
+      "destination_video_message_id": 50,
+      "duration": 0.0,
+      "file_path": null,
+      "file_size": 0,
+      "filename": "telegram_9.mp4",
+      "fps": 0.0,
+      "height": 0,
+      "identity_key": "",
+      "source_channel": "-1002",
+      "source_media_id": null,
+      "source_message_id": 9,
+      "width": 0
+     }
+    ],
+    [
+     "register_playback_assets",
+     {
+      "destination_channel": "-1003",
+      "destination_message": null,
+      "destination_video_id": 50,
+      "file_path": null,
+      "original_oshash": "",
+      "source_channel": "-1002",
+      "source_message_id": 9,
+      "video_meta": {
+       "codec": "",
+       "duration": 0,
+       "height": 0,
+       "width": 0
+      }
+     }
+    ]
+   ],
+   "label": "id as text",
+   "message": {
+    "id": "9",
+    "text": ""
+   },
+   "result": {
+    "ok": null
+   },
+   "safe_name": "telegram_9.mp4"
+  },
+  {
+   "action": "MOVE",
+   "calls": [
+    [
+     "record_verified_delivery",
+     {
+      "action": "MOVE",
+      "audio_codec": "",
+      "bitrate": 0,
+      "caption": "",
+      "codec": "",
+      "destination_channel": "-1003",
+      "destination_thumbnail_message_id": 51,
+      "destination_video_message_id": 50,
+      "duration": 33.3,
+      "file_path": "/x/y.mkv",
+      "file_size": 4096,
+      "filename": "Given.mkv",
+      "fps": 0.0,
+      "height": 1280,
+      "identity_key": "",
+      "source_channel": "-1002",
+      "source_media_id": null,
+      "source_message_id": 7,
+      "width": 720
+     }
+    ],
+    [
+     "register_playback_assets",
+     {
+      "destination_channel": "-1003",
+      "destination_message": null,
+      "destination_video_id": 50,
+      "file_path": "/x/y.mkv",
+      "original_oshash": "",
+      "source_channel": "-1002",
+      "source_message_id": 7,
+      "video_meta": {
+       "codec": "",
+       "duration": 33.3,
+       "height": 1280,
+       "width": 720
+      }
+     }
+    ]
+   ],
+   "caption": "",
+   "file_path": "/x/y.mkv",
+   "filename": "Given.mkv",
+   "label": "caption and names given",
+   "message": {
+    "file": {
+     "duration": 33.3,
+     "name": "Clip.mp4",
+     "size": 4096
+    },
+    "id": 7,
+    "text": "Held caption",
+    "video": {
+     "h": 1280,
+     "w": 720
+    }
+   },
+   "result": {
+    "ok": null
+   },
+   "safe_name": "Clip.mp4"
+  },
+  {
+   "action": "",
+   "calls": [
+    [
+     "record_verified_delivery",
+     {
+      "action": "TRANSFER",
+      "audio_codec": "",
+      "bitrate": 0,
+      "caption": "Held caption",
+      "codec": "",
+      "destination_channel": "-1003",
+      "destination_thumbnail_message_id": 51,
+      "destination_video_message_id": 50,
+      "duration": 33.3,
+      "file_path": null,
+      "file_size": 4096,
+      "filename": "Clip.mp4",
+      "fps": 0.0,
+      "height": 1280,
+      "identity_key": "",
+      "source_channel": "-1002",
+      "source_media_id": null,
+      "source_message_id": 7,
+      "width": 720
+     }
+    ],
+    [
+     "register_playback_assets",
+     {
+      "destination_channel": "-1003",
+      "destination_message": null,
+      "destination_video_id": 50,
+      "file_path": null,
+      "original_oshash": "",
+      "source_channel": "-1002",
+      "source_message_id": 7,
+      "video_meta": {
+       "codec": "",
+       "duration": 33.3,
+       "height": 1280,
+       "width": 720
+      }
+     }
+    ]
+   ],
+   "filename": "",
+   "label": "empty action and name",
+   "message": {
+    "file": {
+     "duration": 33.3,
+     "name": "Clip.mp4",
+     "size": 4096
+    },
+    "id": 7,
+    "text": "Held caption",
+    "video": {
+     "h": 1280,
+     "w": 720
+    }
+   },
+   "result": {
+    "ok": null
+   },
+   "safe_name": "Clip.mp4"
+  },
+  {
+   "calls": [
+    [
+     "record_verified_delivery",
+     {
+      "action": "TRANSFER",
+      "audio_codec": "",
+      "bitrate": 0,
+      "caption": "5",
+      "codec": "",
+      "destination_channel": "-1003",
+      "destination_thumbnail_message_id": 51,
+      "destination_video_message_id": 50,
+      "duration": 33.3,
+      "file_path": null,
+      "file_size": 4096,
+      "filename": "Clip.mp4",
+      "fps": 0.0,
+      "height": 1280,
+      "identity_key": "",
+      "source_channel": "-1002",
+      "source_media_id": null,
+      "source_message_id": 7,
+      "width": 720
+     }
+    ],
+    [
+     "register_playback_assets",
+     {
+      "destination_channel": "-1003",
+      "destination_message": null,
+      "destination_video_id": 50,
+      "file_path": null,
+      "original_oshash": "",
+      "source_channel": "-1002",
+      "source_message_id": 7,
+      "video_meta": {
+       "codec": "",
+       "duration": 33.3,
+       "height": 1280,
+       "width": 720
+      }
+     }
+    ]
+   ],
+   "caption": 5,
+   "label": "caption not text",
+   "message": {
+    "file": {
+     "duration": 33.3,
+     "name": "Clip.mp4",
+     "size": 4096
+    },
+    "id": 7,
+    "text": "Held caption",
+    "video": {
+     "h": 1280,
+     "w": 720
+    }
+   },
+   "result": {
+    "ok": null
+   },
+   "safe_name": "Clip.mp4"
+  },
+  {
+   "calls": [
+    [
+     "record_verified_delivery",
+     {
+      "action": "TRANSFER",
+      "audio_codec": "",
+      "bitrate": 0,
+      "caption": "0",
+      "codec": "",
+      "destination_channel": "-1003",
+      "destination_thumbnail_message_id": 51,
+      "destination_video_message_id": 50,
+      "duration": 33.3,
+      "file_path": null,
+      "file_size": 4096,
+      "filename": "Clip.mp4",
+      "fps": 0.0,
+      "height": 1280,
+      "identity_key": "",
+      "source_channel": "-1002",
+      "source_media_id": null,
+      "source_message_id": 7,
+      "width": 720
+     }
+    ],
+    [
+     "register_playback_assets",
+     {
+      "destination_channel": "-1003",
+      "destination_message": null,
+      "destination_video_id": 50,
+      "file_path": null,
+      "original_oshash": "",
+      "source_channel": "-1002",
+      "source_message_id": 7,
+      "video_meta": {
+       "codec": "",
+       "duration": 33.3,
+       "height": 1280,
+       "width": 720
+      }
+     }
+    ]
+   ],
+   "caption": 0,
+   "label": "caption zero",
+   "message": {
+    "file": {
+     "duration": 33.3,
+     "name": "Clip.mp4",
+     "size": 4096
+    },
+    "id": 7,
+    "text": "Held caption",
+    "video": {
+     "h": 1280,
+     "w": 720
+    }
+   },
+   "result": {
+    "ok": null
+   },
+   "safe_name": "Clip.mp4"
+  },
+  {
+   "calls": [
+    [
+     "db_log",
+     "Telegram Transfer Manager: destination delivery ledger/Library update failed: ValueError: invalid literal for int() with base 10: 'zz'",
+     "ERROR"
+    ]
+   ],
+   "label": "thumbnail not a number",
+   "message": {
+    "file": {
+     "duration": 33.3,
+     "name": "Clip.mp4",
+     "size": 4096
+    },
+    "id": 7,
+    "text": "Held caption",
+    "video": {
+     "h": 1280,
+     "w": 720
+    }
+   },
+   "result": {
+    "error": [
+     "ValueError",
+     "invalid literal for int() with base 10: 'zz'"
+    ]
+   },
+   "safe_name": "Clip.mp4",
+   "thumb_id": "zz"
+  },
+  {
+   "calls": [
+    [
+     "record_verified_delivery",
+     {
+      "action": "TRANSFER",
+      "audio_codec": "",
+      "bitrate": 0,
+      "caption": "Held caption",
+      "codec": "",
+      "destination_channel": "-1003",
+      "destination_thumbnail_message_id": 0,
+      "destination_video_message_id": 50,
+      "duration": 33.3,
+      "file_path": null,
+      "file_size": 4096,
+      "filename": "Clip.mp4",
+      "fps": 0.0,
+      "height": 1280,
+      "identity_key": "",
+      "source_channel": "-1002",
+      "source_media_id": null,
+      "source_message_id": 7,
+      "width": 720
+     }
+    ],
+    [
+     "register_playback_assets",
+     {
+      "destination_channel": "-1003",
+      "destination_message": null,
+      "destination_video_id": 50,
+      "file_path": null,
+      "original_oshash": "",
+      "source_channel": "-1002",
+      "source_message_id": 7,
+      "video_meta": {
+       "codec": "",
+       "duration": 33.3,
+       "height": 1280,
+       "width": 720
+      }
+     }
+    ]
+   ],
+   "label": "thumbnail missing",
+   "message": {
+    "file": {
+     "duration": 33.3,
+     "name": "Clip.mp4",
+     "size": 4096
+    },
+    "id": 7,
+    "text": "Held caption",
+    "video": {
+     "h": 1280,
+     "w": 720
+    }
+   },
+   "result": {
+    "ok": null
+   },
+   "safe_name": "Clip.mp4",
+   "thumb_id": null
+  },
+  {
+   "calls": [
+    [
+     "record_verified_delivery",
+     {
+      "action": "TRANSFER",
+      "audio_codec": "",
+      "bitrate": 0,
+      "caption": "Held caption",
+      "codec": "",
+      "destination_channel": "-1003",
+      "destination_thumbnail_message_id": 52,
+      "destination_video_message_id": 53,
+      "duration": 33.3,
+      "file_path": null,
+      "file_size": 4096,
+      "filename": "Clip.mp4",
+      "fps": 0.0,
+      "height": 1280,
+      "identity_key": "",
+      "source_channel": "-1002",
+      "source_media_id": null,
+      "source_message_id": 7,
+      "width": 720
+     }
+    ],
+    [
+     "register_playback_assets",
+     {
+      "destination_channel": "-1003",
+      "destination_message": null,
+      "destination_video_id": 53,
+      "file_path": null,
+      "original_oshash": "",
+      "source_channel": "-1002",
+      "source_message_id": 7,
+      "video_meta": {
+       "codec": "",
+       "duration": 33.3,
+       "height": 1280,
+       "width": 720
+      }
+     }
+    ]
+   ],
+   "label": "thumbnail as text",
+   "message": {
+    "file": {
+     "duration": 33.3,
+     "name": "Clip.mp4",
+     "size": 4096
+    },
+    "id": 7,
+    "text": "Held caption",
+    "video": {
+     "h": 1280,
+     "w": 720
+    }
+   },
+   "result": {
+    "ok": null
+   },
+   "safe_name": "Clip.mp4",
+   "thumb_id": "52",
+   "video_id": "53"
+  },
+  {
+   "calls": [
+    [
+     "db_log",
+     "Telegram Transfer Manager: destination delivery ledger/Library update failed: TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'",
+     "ERROR"
+    ]
+   ],
+   "label": "video id missing",
+   "message": {
+    "file": {
+     "duration": 33.3,
+     "name": "Clip.mp4",
+     "size": 4096
+    },
+    "id": 7,
+    "text": "Held caption",
+    "video": {
+     "h": 1280,
+     "w": 720
+    }
+   },
+   "result": {
+    "error": [
+     "TypeError",
+     "int() argument must be a string, a bytes-like object or a real number, not 'NoneType'"
+    ]
+   },
+   "safe_name": "Clip.mp4",
+   "video_id": null
+  },
+  {
+   "calls": [
+    [
+     "db_log",
+     "Telegram Transfer Manager: destination delivery ledger/Library update failed: ValueError: invalid literal for int() with base 10: 'abc'",
+     "ERROR"
+    ]
+   ],
+   "label": "video id not a number",
+   "message": {
+    "file": {
+     "duration": 33.3,
+     "name": "Clip.mp4",
+     "size": 4096
+    },
+    "id": 7,
+    "text": "Held caption",
+    "video": {
+     "h": 1280,
+     "w": 720
+    }
+   },
+   "result": {
+    "error": [
+     "ValueError",
+     "invalid literal for int() with base 10: 'abc'"
+    ]
+   },
+   "safe_name": "Clip.mp4",
+   "video_id": "abc"
+  },
+  {
+   "calls": [
+    [
+     "db_log",
+     "Telegram Transfer Manager: destination delivery ledger/Library update failed: ValueError: could not convert string to float: 'long'",
+     "ERROR"
+    ]
+   ],
+   "label": "duration not a number",
+   "message": {
+    "file": {
+     "duration": 33.3,
+     "name": "Clip.mp4",
+     "size": 4096
+    },
+    "id": 7,
+    "text": "Held caption",
+    "video": {
+     "h": 1280,
+     "w": 720
+    }
+   },
+   "result": {
+    "error": [
+     "ValueError",
+     "could not convert string to float: 'long'"
+    ]
+   },
+   "safe_name": "Clip.mp4",
+   "video_meta": {
+    "duration": "long"
+   }
+  },
+  {
+   "calls": [
+    [
+     "record_verified_delivery",
+     {
+      "action": "TRANSFER",
+      "audio_codec": "",
+      "bitrate": 0,
+      "caption": "Held caption",
+      "codec": "",
+      "destination_channel": "-1003",
+      "destination_thumbnail_message_id": 51,
+      "destination_video_message_id": 50,
+      "duration": 33.3,
+      "file_path": null,
+      "file_size": 4096,
+      "filename": "Clip.mp4",
+      "fps": 0.0,
+      "height": 1280,
+      "identity_key": "",
+      "source_channel": "-1002",
+      "source_media_id": null,
+      "source_message_id": 7,
+      "width": 720
+     }
+    ],
+    [
+     "db_log",
+     "Telegram Transfer Manager: destination delivery ledger/Library update failed: RuntimeError: ledger locked",
+     "ERROR"
+    ]
+   ],
+   "label": "ledger fails",
+   "ledger": {
+    "error": {
+     "class": "RuntimeError",
+     "text": "ledger locked"
+    }
+   },
+   "message": {
+    "file": {
+     "duration": 33.3,
+     "name": "Clip.mp4",
+     "size": 4096
+    },
+    "id": 7,
+    "text": "Held caption",
+    "video": {
+     "h": 1280,
+     "w": 720
+    }
+   },
+   "result": {
+    "error": [
+     "RuntimeError",
+     "ledger locked"
+    ]
+   },
+   "safe_name": "Clip.mp4"
+  },
+  {
+   "assets": {
+    "error": {
+     "class": "OSError",
+     "text": "no cache"
+    }
+   },
+   "calls": [
+    [
+     "record_verified_delivery",
+     {
+      "action": "TRANSFER",
+      "audio_codec": "",
+      "bitrate": 0,
+      "caption": "Held caption",
+      "codec": "",
+      "destination_channel": "-1003",
+      "destination_thumbnail_message_id": 51,
+      "destination_video_message_id": 50,
+      "duration": 33.3,
+      "file_path": null,
+      "file_size": 4096,
+      "filename": "Clip.mp4",
+      "fps": 0.0,
+      "height": 1280,
+      "identity_key": "",
+      "source_channel": "-1002",
+      "source_media_id": null,
+      "source_message_id": 7,
+      "width": 720
+     }
+    ],
+    [
+     "register_playback_assets",
+     {
+      "destination_channel": "-1003",
+      "destination_message": null,
+      "destination_video_id": 50,
+      "file_path": null,
+      "original_oshash": "",
+      "source_channel": "-1002",
+      "source_message_id": 7,
+      "video_meta": {
+       "codec": "",
+       "duration": 33.3,
+       "height": 1280,
+       "width": 720
+      }
+     }
+    ],
+    [
+     "db_log",
+     "Verified Telegram transfer playback-cache registration incomplete: OSError: no cache",
+     "WARN"
+    ],
+    [
+     "sync_caption",
+     3
+    ]
+   ],
+   "label": "assets fail, logged",
+   "ledger": {
+    "library_media_id": 3
+   },
+   "message": {
+    "file": {
+     "duration": 33.3,
+     "name": "Clip.mp4",
+     "size": 4096
+    },
+    "id": 7,
+    "text": "Held caption",
+    "video": {
+     "h": 1280,
+     "w": 720
+    }
+   },
+   "result": {
+    "ok": null
+   },
+   "safe_name": "Clip.mp4"
+  },
+  {
+   "calls": [
+    [
+     "record_verified_delivery",
+     {
+      "action": "TRANSFER",
+      "audio_codec": "",
+      "bitrate": 0,
+      "caption": "Held caption",
+      "codec": "",
+      "destination_channel": "-1003",
+      "destination_thumbnail_message_id": 51,
+      "destination_video_message_id": 50,
+      "duration": 33.3,
+      "file_path": null,
+      "file_size": 4096,
+      "filename": "Clip.mp4",
+      "fps": 0.0,
+      "height": 1280,
+      "identity_key": "",
+      "source_channel": "-1002",
+      "source_media_id": null,
+      "source_message_id": 7,
+      "width": 720
+     }
+    ],
+    [
+     "register_playback_assets",
+     {
+      "destination_channel": "-1003",
+      "destination_message": null,
+      "destination_video_id": 50,
+      "file_path": null,
+      "original_oshash": "",
+      "source_channel": "-1002",
+      "source_message_id": 7,
+      "video_meta": {
+       "codec": "",
+       "duration": 33.3,
+       "height": 1280,
+       "width": 720
+      }
+     }
+    ],
+    [
+     "sync_caption",
+     3
+    ],
+    [
+     "db_log",
+     "Telegram Transfer Manager: destination delivery ledger/Library update failed: ValueError: bad caption",
+     "ERROR"
+    ]
+   ],
+   "label": "caption sync fails",
+   "ledger": {
+    "library_media_id": 3
+   },
+   "message": {
+    "file": {
+     "duration": 33.3,
+     "name": "Clip.mp4",
+     "size": 4096
+    },
+    "id": 7,
+    "text": "Held caption",
+    "video": {
+     "h": 1280,
+     "w": 720
+    }
+   },
+   "result": {
+    "error": [
+     "ValueError",
+     "bad caption"
+    ]
+   },
+   "safe_name": "Clip.mp4",
+   "sync": {
+    "error": {
+     "class": "ValueError",
+     "text": "bad caption"
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "db_log",
+     "Telegram Transfer Manager: destination delivery ledger/Library update failed: OperationalError: no such table: media",
+     "ERROR"
+    ]
+   ],
+   "label": "no tables",
+   "message": {
+    "file": {
+     "duration": 33.3,
+     "name": "Clip.mp4",
+     "size": 4096
+    },
+    "id": 7,
+    "text": "Held caption",
+    "video": {
+     "h": 1280,
+     "w": 720
+    }
+   },
+   "result": {
+    "error": [
+     "OperationalError",
+     "no such table: media"
+    ]
+   },
+   "safe_name": "Clip.mp4",
+   "tables": false
+  },
+  {
+   "calls": [
+    [
+     "record_verified_delivery",
+     {
+      "action": "TRANSFER",
+      "audio_codec": "",
+      "bitrate": 0,
+      "caption": "Held caption",
+      "codec": "",
+      "destination_channel": "-1003",
+      "destination_thumbnail_message_id": 51,
+      "destination_video_message_id": 50,
+      "duration": 33.3,
+      "file_path": null,
+      "file_size": 4096,
+      "filename": "Clip.mp4",
+      "fps": 0.0,
+      "height": 1280,
+      "identity_key": "",
+      "source_channel": "-1002",
+      "source_media_id": null,
+      "source_message_id": 7,
+      "width": 720
+     }
+    ],
+    [
+     "register_playback_assets",
+     {
+      "destination_channel": "-1003",
+      "destination_message": 50,
+      "destination_video_id": 50,
+      "file_path": null,
+      "original_oshash": "",
+      "source_channel": "-1002",
+      "source_message_id": 7,
+      "video_meta": {
+       "codec": "",
+       "duration": 33.3,
+       "height": 1280,
+       "width": 720
+      }
+     }
+    ]
+   ],
+   "destination_message": 50,
+   "label": "destination message given",
+   "message": {
+    "file": {
+     "duration": 33.3,
+     "name": "Clip.mp4",
+     "size": 4096
+    },
+    "id": 7,
+    "text": "Held caption",
+    "video": {
+     "h": 1280,
+     "w": 720
+    }
+   },
+   "result": {
+    "ok": null
+   },
+   "safe_name": "Clip.mp4"
+  }
+ ],
+ "schema": [
+  "CREATE TABLE media (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                source_channel TEXT,\n                source_message_id INTEGER,\n                filename TEXT,\n                title TEXT,\n                size INTEGER,\n                duration REAL,\n                width INTEGER,\n                height INTEGER,\n                fps REAL,\n                bitrate INTEGER,\n                codec TEXT,\n                audio_codec TEXT,\n                orientation TEXT,\n                resolution_category TEXT,\n                streamable INTEGER,\n                thumbnail_message_id INTEGER,\n                thumbnail_status TEXT,\n                caption TEXT,\n                identity_key TEXT,\n                oshash TEXT,\n                upload_date TEXT,\n                release_date TEXT,\n                favorite INTEGER DEFAULT 0,\n                status TEXT,\n                created_at TEXT,\n                updated_at TEXT, metadata_source TEXT, provider_scene_id TEXT, provider_updated_at TEXT, metadata_synced_at TEXT, scene_type TEXT, site_name TEXT, site_url TEXT, provider_url TEXT, provider_payload TEXT, identification_state TEXT, video_phash TEXT, uploaded_oshash TEXT, uploaded_probe_json TEXT,\n                UNIQUE(source_channel, source_message_id)\n            )",
+  "CREATE TABLE settings (\n                key TEXT PRIMARY KEY,\n                value TEXT NOT NULL\n            )",
+  "CREATE TABLE telegram_channel_registry_state (\n            channel_id TEXT PRIMARY KEY,\n            high_water_mark INTEGER NOT NULL DEFAULT 0,\n            last_scan_at TEXT,\n            last_scan_status TEXT NOT NULL DEFAULT 'NEVER',\n            last_scan_detail TEXT NOT NULL DEFAULT '{}',\n            updated_at TEXT NOT NULL\n        )",
+  "CREATE TABLE telegram_document_locations (\n            channel_id TEXT NOT NULL,\n            message_id INTEGER NOT NULL,\n            registry_key TEXT NOT NULL,\n            access_hash TEXT,\n            file_reference_b64 TEXT,\n            thumbnail_message_id INTEGER,\n            message_date TEXT,\n            caption TEXT,\n            location_state TEXT NOT NULL DEFAULT 'PRESENT',\n            last_seen_at TEXT NOT NULL,\n            PRIMARY KEY(channel_id,message_id)\n        )",
+  "CREATE TABLE telegram_document_registry (\n            registry_key TEXT PRIMARY KEY,\n            document_id TEXT,\n            identity_kind TEXT NOT NULL DEFAULT 'LEGACY_MESSAGE',\n            access_hash TEXT,\n            filename TEXT,\n            size_bytes INTEGER NOT NULL DEFAULT 0,\n            duration REAL NOT NULL DEFAULT 0,\n            width INTEGER NOT NULL DEFAULT 0,\n            height INTEGER NOT NULL DEFAULT 0,\n            mime_type TEXT,\n            caption TEXT,\n            message_date TEXT,\n            grouped_id TEXT,\n            companion_message_ids_json TEXT NOT NULL DEFAULT '[]',\n            known_state TEXT NOT NULL DEFAULT 'KNOWN',\n            prepared_state TEXT NOT NULL DEFAULT 'PENDING',\n            prepared_at TEXT,\n            prepared_json TEXT NOT NULL DEFAULT '{}',\n            oshash TEXT,\n            phash TEXT,\n            media_id INTEGER,\n            created_at TEXT NOT NULL,\n            updated_at TEXT NOT NULL\n        )",
+  "CREATE TABLE telegram_move_cleanup (\n            source_channel TEXT NOT NULL,\n            source_message_id INTEGER NOT NULL,\n            destination_channel TEXT NOT NULL,\n            destination_message_id INTEGER NOT NULL,\n            document_id TEXT,\n            retry_count INTEGER NOT NULL DEFAULT 0,\n            last_error TEXT,\n            next_attempt_at TEXT,\n            status TEXT NOT NULL DEFAULT 'PENDING',\n            created_at TEXT NOT NULL,\n            updated_at TEXT NOT NULL,\n            PRIMARY KEY(source_channel,source_message_id)\n        )",
+  "CREATE TABLE thumbnail_cache (\n                source_channel TEXT NOT NULL,\n                video_message_id INTEGER NOT NULL,\n                thumbnail_message_id INTEGER,\n                mime TEXT NOT NULL,\n                width INTEGER DEFAULT 0,\n                height INTEGER DEFAULT 0,\n                data BLOB NOT NULL,\n                source TEXT DEFAULT 'telegram',\n                updated_at TEXT NOT NULL, visual_hash TEXT,\n                PRIMARY KEY (source_channel, video_message_id)\n            )",
+  "CREATE INDEX idx_media_channel_msg ON media(source_channel, source_message_id)",
+  "CREATE INDEX idx_media_duration_id ON media(duration DESC, id DESC)",
+  "CREATE INDEX idx_media_effective_date_id ON media(COALESCE(NULLIF(upload_date,''),created_at) DESC, id DESC)",
+  "CREATE INDEX idx_media_favorite_upload_date_id ON media(favorite, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_filename_nocase ON media(filename COLLATE NOCASE, id)",
+  "CREATE INDEX idx_media_height_upload_date_id ON media(height, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_identification_state ON media(identification_state)",
+  "CREATE INDEX idx_media_identity ON media(identity_key)",
+  "CREATE INDEX idx_media_metadata_source ON media(metadata_source)",
+  "CREATE INDEX idx_media_resolution ON media(resolution_category)",
+  "CREATE INDEX idx_media_resolution_upload_date_id ON media(resolution_category, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_size_id ON media(size DESC, id DESC)",
+  "CREATE INDEX idx_media_source_channel_date ON media(source_channel, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_source_effective_date_id ON media(source_channel, COALESCE(NULLIF(upload_date,''),created_at) DESC, id DESC)",
+  "CREATE INDEX idx_media_thumbnail_status_id ON media(thumbnail_status, id)",
+  "CREATE INDEX idx_media_thumbnail_updated ON media(thumbnail_status, updated_at)",
+  "CREATE INDEX idx_media_upload ON media(upload_date)",
+  "CREATE INDEX idx_media_upload_date_id ON media(upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_video_phash ON media(video_phash)",
+  "CREATE INDEX idx_telegram_locations_channel ON telegram_document_locations(channel_id,location_state,message_id)",
+  "CREATE INDEX idx_telegram_locations_registry ON telegram_document_locations(registry_key,location_state)",
+  "CREATE INDEX idx_telegram_move_cleanup_due ON telegram_move_cleanup(status,next_attempt_at)",
+  "CREATE UNIQUE INDEX idx_telegram_registry_document_id\n            ON telegram_document_registry(document_id) WHERE document_id IS NOT NULL AND document_id<>''",
+  "CREATE INDEX idx_telegram_registry_oshash ON telegram_document_registry(oshash) WHERE oshash IS NOT NULL AND oshash<>''",
+  "CREATE INDEX idx_telegram_registry_prepared ON telegram_document_registry(prepared_state,updated_at)",
+  "CREATE INDEX idx_thumbnail_cache_updated ON thumbnail_cache(updated_at)",
+  "CREATE TABLE archive_x_published_media(id INTEGER PRIMARY KEY)"
+ ],
+ "syncs": [
+  {
+   "after": null,
+   "calls": [],
+   "db": false,
+   "label": "no database",
+   "now": "2026-12-27T09:00:00+00:00",
+   "result": {
+    "prepared": false,
+    "registered": false
+   }
+  },
+  {
+   "after": {
+    "telegram_document_locations": [
+     {
+      "access_hash": "77",
+      "caption": "cap",
+      "channel_id": "-1003",
+      "file_reference_b64": "QUJD",
+      "last_seen_at": "2026-12-27T09:00:00+00:00",
+      "location_state": "PRESENT",
+      "message_date": "2026-01-01T00:00:00+00:00",
+      "message_id": 60,
+      "registry_key": "doc:4242",
+      "thumbnail_message_id": 61
+     }
+    ],
+    "telegram_document_registry": [
+     {
+      "access_hash": "77",
+      "caption": "cap",
+      "companion_message_ids_json": "[61]",
+      "created_at": "2026-12-27T09:00:00+00:00",
+      "document_id": "4242",
+      "duration": 12.5,
+      "filename": "Dest.mp4",
+      "grouped_id": "",
+      "height": 1920,
+      "identity_kind": "TELEGRAM_DOCUMENT",
+      "known_state": "KNOWN",
+      "media_id": null,
+      "message_date": "2026-01-01T00:00:00+00:00",
+      "mime_type": "video/mp4",
+      "oshash": "",
+      "phash": "",
+      "prepared_at": null,
+      "prepared_json": "{}",
+      "prepared_state": "PENDING",
+      "registry_key": "doc:4242",
+      "size_bytes": 900,
+      "updated_at": "2026-12-27T09:00:00+00:00",
+      "width": 1080
+     }
+    ]
+   },
+   "calls": [],
+   "given": {
+    "id": 60,
+    "record": {
+     "access_hash": "77",
+     "caption": "cap",
+     "date": "2026-01-01T00:00:00+00:00",
+     "document_id": 4242,
+     "duration": 12.5,
+     "file_reference_b64": "QUJD",
+     "grouped_id": "",
+     "height": 1920,
+     "id": 60,
+     "mime": "video/mp4",
+     "name": "Dest.mp4",
+     "size": 900,
+     "width": 1080
+    }
+   },
+   "label": "given message registered",
+   "now": "2026-12-27T09:00:00+00:00",
+   "result": {
+    "prepared": false,
+    "registered": true
+   }
+  },
+  {
+   "after": {
+    "telegram_document_locations": [
+     {
+      "access_hash": "77",
+      "caption": "cap",
+      "channel_id": "-1003",
+      "file_reference_b64": "QUJD",
+      "last_seen_at": "2026-12-27T09:00:00+00:00",
+      "location_state": "PRESENT",
+      "message_date": "2026-01-01T00:00:00+00:00",
+      "message_id": 60,
+      "registry_key": "doc:4242",
+      "thumbnail_message_id": 61
+     }
+    ],
+    "telegram_document_registry": [
+     {
+      "access_hash": "77",
+      "caption": "cap",
+      "companion_message_ids_json": "[61]",
+      "created_at": "2026-12-27T09:00:00+00:00",
+      "document_id": "4242",
+      "duration": 12.5,
+      "filename": "Dest.mp4",
+      "grouped_id": "",
+      "height": 1920,
+      "identity_kind": "TELEGRAM_DOCUMENT",
+      "known_state": "KNOWN",
+      "media_id": null,
+      "message_date": "2026-01-01T00:00:00+00:00",
+      "mime_type": "video/mp4",
+      "oshash": "",
+      "phash": "",
+      "prepared_at": null,
+      "prepared_json": "{}",
+      "prepared_state": "PENDING",
+      "registry_key": "doc:4242",
+      "size_bytes": 900,
+      "updated_at": "2026-12-27T09:00:00+00:00",
+      "width": 1080
+     }
+    ]
+   },
+   "calls": [
+    [
+     "get_message",
+     60
+    ]
+   ],
+   "fetched": {
+    "id": 60,
+    "record": {
+     "access_hash": "77",
+     "caption": "cap",
+     "date": "2026-01-01T00:00:00+00:00",
+     "document_id": 4242,
+     "duration": 12.5,
+     "file_reference_b64": "QUJD",
+     "grouped_id": "",
+     "height": 1920,
+     "id": 60,
+     "mime": "video/mp4",
+     "name": "Dest.mp4",
+     "size": 900,
+     "width": 1080
+    }
+   },
+   "given": {
+    "id": 59,
+    "record": {
+     "access_hash": "77",
+     "caption": "cap",
+     "date": "2026-01-01T00:00:00+00:00",
+     "document_id": 4242,
+     "duration": 12.5,
+     "file_reference_b64": "QUJD",
+     "grouped_id": "",
+     "height": 1920,
+     "id": 60,
+     "mime": "video/mp4",
+     "name": "Dest.mp4",
+     "size": 900,
+     "width": 1080
+    }
+   },
+   "label": "given message of another id is fetched",
+   "now": "2026-12-27T09:00:00+00:00",
+   "result": {
+    "prepared": false,
+    "registered": true
+   }
+  },
+  {
+   "after": {
+    "telegram_document_locations": [
+     {
+      "access_hash": "77",
+      "caption": "cap",
+      "channel_id": "-1003",
+      "file_reference_b64": "QUJD",
+      "last_seen_at": "2026-12-27T09:00:00+00:00",
+      "location_state": "PRESENT",
+      "message_date": "2026-01-01T00:00:00+00:00",
+      "message_id": 60,
+      "registry_key": "doc:4242",
+      "thumbnail_message_id": 61
+     }
+    ],
+    "telegram_document_registry": [
+     {
+      "access_hash": "77",
+      "caption": "cap",
+      "companion_message_ids_json": "[61]",
+      "created_at": "2026-12-27T09:00:00+00:00",
+      "document_id": "4242",
+      "duration": 12.5,
+      "filename": "Dest.mp4",
+      "grouped_id": "",
+      "height": 1920,
+      "identity_kind": "TELEGRAM_DOCUMENT",
+      "known_state": "KNOWN",
+      "media_id": null,
+      "message_date": "2026-01-01T00:00:00+00:00",
+      "mime_type": "video/mp4",
+      "oshash": "",
+      "phash": "",
+      "prepared_at": null,
+      "prepared_json": "{}",
+      "prepared_state": "PENDING",
+      "registry_key": "doc:4242",
+      "size_bytes": 900,
+      "updated_at": "2026-12-27T09:00:00+00:00",
+      "width": 1080
+     }
+    ]
+   },
+   "calls": [
+    [
+     "get_message",
+     60
+    ]
+   ],
+   "fetched": [
+    null,
+    {
+     "id": 60,
+     "record": {
+      "access_hash": "77",
+      "caption": "cap",
+      "date": "2026-01-01T00:00:00+00:00",
+      "document_id": 4242,
+      "duration": 12.5,
+      "file_reference_b64": "QUJD",
+      "grouped_id": "",
+      "height": 1920,
+      "id": 60,
+      "mime": "video/mp4",
+      "name": "Dest.mp4",
+      "size": 900,
+      "width": 1080
+     }
+    }
+   ],
+   "label": "fetched list",
+   "now": "2026-12-27T09:00:00+00:00",
+   "result": {
+    "prepared": false,
+    "registered": true
+   }
+  },
+  {
+   "after": {
+    "telegram_document_locations": [],
+    "telegram_document_registry": []
+   },
+   "calls": [
+    [
+     "get_message",
+     60
+    ]
+   ],
+   "fetched": null,
+   "label": "fetched nothing",
+   "now": "2026-12-27T09:00:00+00:00",
+   "result": {
+    "prepared": false,
+    "registered": false
+   }
+  },
+  {
+   "after": {
+    "telegram_document_locations": [],
+    "telegram_document_registry": []
+   },
+   "calls": [
+    [
+     "get_message",
+     60
+    ]
+   ],
+   "fetched": [],
+   "label": "fetched empty list",
+   "now": "2026-12-27T09:00:00+00:00",
+   "result": {
+    "prepared": false,
+    "registered": false
+   }
+  },
+  {
+   "after": {
+    "telegram_document_locations": [],
+    "telegram_document_registry": []
+   },
+   "calls": [],
+   "client": false,
+   "label": "no client",
+   "now": "2026-12-27T09:00:00+00:00",
+   "result": {
+    "prepared": false,
+    "registered": false
+   }
+  },
+  {
+   "after": {
+    "telegram_document_locations": [],
+    "telegram_document_registry": []
+   },
+   "calls": [
+    [
+     "get_message",
+     60
+    ],
+    [
+     "db_log",
+     "Verified transfer destination registry sync deferred for 60: ConnectionError: down",
+     "WARN"
+    ]
+   ],
+   "fetched": {
+    "error": {
+     "class": "ConnectionError",
+     "text": "down"
+    }
+   },
+   "label": "fetch fails",
+   "now": "2026-12-27T09:00:00+00:00",
+   "result": {
+    "error": "ConnectionError: down",
+    "prepared": false,
+    "registered": false
+   }
+  },
+  {
+   "after": {
+    "telegram_document_locations": [
+     {
+      "access_hash": "",
+      "caption": "",
+      "channel_id": "-1003",
+      "file_reference_b64": "",
+      "last_seen_at": "2026-12-27T09:00:00+00:00",
+      "location_state": "PRESENT",
+      "message_date": "",
+      "message_id": 60,
+      "registry_key": "legacy:-1003:60",
+      "thumbnail_message_id": 61
+     }
+    ],
+    "telegram_document_registry": [
+     {
+      "access_hash": "",
+      "caption": "",
+      "companion_message_ids_json": "[61]",
+      "created_at": "2026-12-27T09:00:00+00:00",
+      "document_id": null,
+      "duration": 0.0,
+      "filename": "Fallback.mp4",
+      "grouped_id": "",
+      "height": 0,
+      "identity_kind": "LEGACY_MESSAGE",
+      "known_state": "KNOWN",
+      "media_id": null,
+      "message_date": "",
+      "mime_type": "",
+      "oshash": "",
+      "phash": "",
+      "prepared_at": null,
+      "prepared_json": "{}",
+      "prepared_state": "PENDING",
+      "registry_key": "legacy:-1003:60",
+      "size_bytes": 321,
+      "updated_at": "2026-12-27T09:00:00+00:00",
+      "width": 0
+     }
+    ]
+   },
+   "calls": [],
+   "given": {
+    "id": 60,
+    "name": "Fallback.mp4",
+    "record": null,
+    "size": "321"
+   },
+   "label": "no record falls back",
+   "now": "2026-12-27T09:00:00+00:00",
+   "result": {
+    "prepared": false,
+    "registered": true
+   }
+  },
+  {
+   "after": {
+    "telegram_document_locations": [
+     {
+      "access_hash": "",
+      "caption": "",
+      "channel_id": "-1003",
+      "file_reference_b64": "",
+      "last_seen_at": "2026-12-27T09:00:00+00:00",
+      "location_state": "PRESENT",
+      "message_date": "",
+      "message_id": 60,
+      "registry_key": "legacy:-1003:60",
+      "thumbnail_message_id": 61
+     }
+    ],
+    "telegram_document_registry": [
+     {
+      "access_hash": "",
+      "caption": "",
+      "companion_message_ids_json": "[61]",
+      "created_at": "2026-12-27T09:00:00+00:00",
+      "document_id": null,
+      "duration": 0.0,
+      "filename": "",
+      "grouped_id": "",
+      "height": 0,
+      "identity_kind": "LEGACY_MESSAGE",
+      "known_state": "KNOWN",
+      "media_id": null,
+      "message_date": "",
+      "mime_type": "",
+      "oshash": "",
+      "phash": "",
+      "prepared_at": null,
+      "prepared_json": "{}",
+      "prepared_state": "PENDING",
+      "registry_key": "legacy:-1003:60",
+      "size_bytes": 0,
+      "updated_at": "2026-12-27T09:00:00+00:00",
+      "width": 0
+     }
+    ]
+   },
+   "calls": [],
+   "given": {
+    "id": 60,
+    "name": null,
+    "record": {},
+    "size": null
+   },
+   "label": "empty record falls back",
+   "now": "2026-12-27T09:00:00+00:00",
+   "result": {
+    "prepared": false,
+    "registered": true
+   }
+  },
+  {
+   "after": {
+    "telegram_document_locations": [
+     {
+      "access_hash": "",
+      "caption": "",
+      "channel_id": "-1003",
+      "file_reference_b64": "",
+      "last_seen_at": "2026-12-27T09:00:00+00:00",
+      "location_state": "PRESENT",
+      "message_date": "",
+      "message_id": 60,
+      "registry_key": "legacy:-1003:60",
+      "thumbnail_message_id": 61
+     }
+    ],
+    "telegram_document_registry": [
+     {
+      "access_hash": "",
+      "caption": "",
+      "companion_message_ids_json": "[61]",
+      "created_at": "2026-12-27T09:00:00+00:00",
+      "document_id": null,
+      "duration": 0.0,
+      "filename": "Named.mp4",
+      "grouped_id": "",
+      "height": 0,
+      "identity_kind": "LEGACY_MESSAGE",
+      "known_state": "KNOWN",
+      "media_id": null,
+      "message_date": "",
+      "mime_type": "",
+      "oshash": "",
+      "phash": "",
+      "prepared_at": null,
+      "prepared_json": "{}",
+      "prepared_state": "PENDING",
+      "registry_key": "legacy:-1003:60",
+      "size_bytes": 12,
+      "updated_at": "2026-12-27T09:00:00+00:00",
+      "width": 0
+     }
+    ]
+   },
+   "calls": [],
+   "given": {
+    "id": 60,
+    "name": "Named.mp4",
+    "record": {},
+    "size": 12
+   },
+   "label": "empty record falls back to the file",
+   "now": "2026-12-27T09:00:00+00:00",
+   "result": {
+    "prepared": false,
+    "registered": true
+   }
+  },
+  {
+   "after": {
+    "telegram_document_locations": [
+     {
+      "access_hash": "77",
+      "caption": "cap",
+      "channel_id": "-1003",
+      "file_reference_b64": "QUJD",
+      "last_seen_at": "2026-12-27T09:00:00+00:00",
+      "location_state": "PRESENT",
+      "message_date": "2026-01-01T00:00:00+00:00",
+      "message_id": 60,
+      "registry_key": "doc:4242",
+      "thumbnail_message_id": 61
+     }
+    ],
+    "telegram_document_registry": [
+     {
+      "access_hash": "77",
+      "caption": "cap",
+      "companion_message_ids_json": "[61]",
+      "created_at": "2026-12-27T09:00:00+00:00",
+      "document_id": "4242",
+      "duration": 12.5,
+      "filename": "Dest.mp4",
+      "grouped_id": "",
+      "height": 1920,
+      "identity_kind": "TELEGRAM_DOCUMENT",
+      "known_state": "KNOWN",
+      "media_id": 5,
+      "message_date": "2026-01-01T00:00:00+00:00",
+      "mime_type": "video/mp4",
+      "oshash": "",
+      "phash": "",
+      "prepared_at": null,
+      "prepared_json": "{}",
+      "prepared_state": "PENDING",
+      "registry_key": "doc:4242",
+      "size_bytes": 900,
+      "updated_at": "2026-12-27T09:00:00+00:00",
+      "width": 1080
+     }
+    ]
+   },
+   "calls": [],
+   "given": {
+    "id": 60,
+    "record": {
+     "access_hash": "77",
+     "caption": "cap",
+     "date": "2026-01-01T00:00:00+00:00",
+     "document_id": 4242,
+     "duration": 12.5,
+     "file_reference_b64": "QUJD",
+     "grouped_id": "",
+     "height": 1920,
+     "id": 60,
+     "mime": "video/mp4",
+     "name": "Dest.mp4",
+     "size": 900,
+     "width": 1080
+    }
+   },
+   "label": "catalogue row, not published",
+   "now": "2026-12-27T09:00:00+00:00",
+   "result": {
+    "prepared": false,
+    "registered": true
+   },
+   "rows": [
+    "INSERT INTO media(id,source_channel,source_message_id,filename,identity_key,oshash,video_phash) VALUES(5,'-1003',60,'f5.mp4',NULL,'aaaa',NULL)"
+   ]
+  },
+  {
+   "after": {
+    "telegram_document_locations": [
+     {
+      "access_hash": "77",
+      "caption": "cap",
+      "channel_id": "-1003",
+      "file_reference_b64": "QUJD",
+      "last_seen_at": "2026-12-27T09:00:00+00:00",
+      "location_state": "PRESENT",
+      "message_date": "2026-01-01T00:00:00+00:00",
+      "message_id": 60,
+      "registry_key": "doc:4242",
+      "thumbnail_message_id": 61
+     }
+    ],
+    "telegram_document_registry": [
+     {
+      "access_hash": "77",
+      "caption": "cap",
+      "companion_message_ids_json": "[61]",
+      "created_at": "2026-12-27T09:00:00+00:00",
+      "document_id": "4242",
+      "duration": 12.5,
+      "filename": "Dest.mp4",
+      "grouped_id": "",
+      "height": 1920,
+      "identity_kind": "TELEGRAM_DOCUMENT",
+      "known_state": "KNOWN",
+      "media_id": 5,
+      "message_date": "2026-01-01T00:00:00+00:00",
+      "mime_type": "video/mp4",
+      "oshash": "0123456789abcdef",
+      "phash": "p1",
+      "prepared_at": "2026-12-27T09:00:00+00:00",
+      "prepared_json": "{\"source\":\"verified_transfer_reused_assets\",\"media_id\":5}",
+      "prepared_state": "PREPARED",
+      "registry_key": "doc:4242",
+      "size_bytes": 900,
+      "updated_at": "2026-12-27T09:00:00+00:00",
+      "width": 1080
+     }
+    ]
+   },
+   "calls": [],
+   "given": {
+    "id": 60,
+    "record": {
+     "access_hash": "77",
+     "caption": "cap",
+     "date": "2026-01-01T00:00:00+00:00",
+     "document_id": 4242,
+     "duration": 12.5,
+     "file_reference_b64": "QUJD",
+     "grouped_id": "",
+     "height": 1920,
+     "id": 60,
+     "mime": "video/mp4",
+     "name": "Dest.mp4",
+     "size": 900,
+     "width": 1080
+    }
+   },
+   "label": "published, prepared",
+   "now": "2026-12-27T09:00:00+00:00",
+   "result": {
+    "prepared": true,
+    "registered": true
+   },
+   "rows": [
+    "INSERT INTO media(id,source_channel,source_message_id,filename,identity_key,oshash,video_phash) VALUES(5,'-1003',60,'f5.mp4',NULL,'0123456789abcdef','p1')",
+    "INSERT INTO archive_x_published_media(id) VALUES(5)"
+   ]
+  },
+  {
+   "after": {
+    "telegram_document_locations": [
+     {
+      "access_hash": "77",
+      "caption": "cap",
+      "channel_id": "-1003",
+      "file_reference_b64": "QUJD",
+      "last_seen_at": "2026-12-27T09:00:00+00:00",
+      "location_state": "PRESENT",
+      "message_date": "2026-01-01T00:00:00+00:00",
+      "message_id": 60,
+      "registry_key": "doc:4242",
+      "thumbnail_message_id": 61
+     }
+    ],
+    "telegram_document_registry": [
+     {
+      "access_hash": "77",
+      "caption": "cap",
+      "companion_message_ids_json": "[61]",
+      "created_at": "2026-12-27T09:00:00+00:00",
+      "document_id": "4242",
+      "duration": 12.5,
+      "filename": "Dest.mp4",
+      "grouped_id": "",
+      "height": 1920,
+      "identity_kind": "TELEGRAM_DOCUMENT",
+      "known_state": "KNOWN",
+      "media_id": 6,
+      "message_date": "2026-01-01T00:00:00+00:00",
+      "mime_type": "video/mp4",
+      "oshash": "",
+      "phash": "",
+      "prepared_at": "2026-12-27T09:00:00+00:00",
+      "prepared_json": "{\"source\":\"verified_transfer_reused_assets\",\"media_id\":6}",
+      "prepared_state": "PREPARED",
+      "registry_key": "doc:4242",
+      "size_bytes": 900,
+      "updated_at": "2026-12-27T09:00:00+00:00",
+      "width": 1080
+     }
+    ]
+   },
+   "calls": [],
+   "given": {
+    "id": 60,
+    "record": {
+     "access_hash": "77",
+     "caption": "cap",
+     "date": "2026-01-01T00:00:00+00:00",
+     "document_id": 4242,
+     "duration": 12.5,
+     "file_reference_b64": "QUJD",
+     "grouped_id": "",
+     "height": 1920,
+     "id": 60,
+     "mime": "video/mp4",
+     "name": "Dest.mp4",
+     "size": 900,
+     "width": 1080
+    }
+   },
+   "label": "published without hashes",
+   "now": "2026-12-27T09:00:00+00:00",
+   "result": {
+    "prepared": true,
+    "registered": true
+   },
+   "rows": [
+    "INSERT INTO media(id,source_channel,source_message_id,filename,identity_key,oshash,video_phash) VALUES(6,'-1003',60,'f6.mp4',NULL,NULL,NULL)",
+    "INSERT INTO archive_x_published_media(id) VALUES(6)"
+   ]
+  },
+  {
+   "after": {
+    "telegram_document_locations": [
+     {
+      "access_hash": "77",
+      "caption": "cap",
+      "channel_id": "-1003",
+      "file_reference_b64": "QUJD",
+      "last_seen_at": "2026-12-27T09:00:00+00:00",
+      "location_state": "PRESENT",
+      "message_date": "2026-01-01T00:00:00+00:00",
+      "message_id": 60,
+      "registry_key": "doc:4242",
+      "thumbnail_message_id": null
+     }
+    ],
+    "telegram_document_registry": [
+     {
+      "access_hash": "77",
+      "caption": "cap",
+      "companion_message_ids_json": "[]",
+      "created_at": "2026-12-27T09:00:00+00:00",
+      "document_id": "4242",
+      "duration": 12.5,
+      "filename": "Dest.mp4",
+      "grouped_id": "",
+      "height": 1920,
+      "identity_kind": "TELEGRAM_DOCUMENT",
+      "known_state": "KNOWN",
+      "media_id": null,
+      "message_date": "2026-01-01T00:00:00+00:00",
+      "mime_type": "video/mp4",
+      "oshash": "",
+      "phash": "",
+      "prepared_at": null,
+      "prepared_json": "{}",
+      "prepared_state": "PENDING",
+      "registry_key": "doc:4242",
+      "size_bytes": 900,
+      "updated_at": "2026-12-27T09:00:00+00:00",
+      "width": 1080
+     }
+    ]
+   },
+   "calls": [],
+   "given": {
+    "id": 60,
+    "record": {
+     "access_hash": "77",
+     "caption": "cap",
+     "date": "2026-01-01T00:00:00+00:00",
+     "document_id": 4242,
+     "duration": 12.5,
+     "file_reference_b64": "QUJD",
+     "grouped_id": "",
+     "height": 1920,
+     "id": 60,
+     "mime": "video/mp4",
+     "name": "Dest.mp4",
+     "size": 900,
+     "width": 1080
+    }
+   },
+   "label": "thumbnail zero",
+   "now": "2026-12-27T09:00:00+00:00",
+   "result": {
+    "prepared": false,
+    "registered": true
+   },
+   "thumb_id": 0
+  },
+  {
+   "after": {
+    "telegram_document_locations": [
+     {
+      "access_hash": "77",
+      "caption": "cap",
+      "channel_id": "-1003",
+      "file_reference_b64": "QUJD",
+      "last_seen_at": "2026-12-27T09:00:00+00:00",
+      "location_state": "PRESENT",
+      "message_date": "2026-01-01T00:00:00+00:00",
+      "message_id": 60,
+      "registry_key": "doc:4242",
+      "thumbnail_message_id": 61
+     }
+    ],
+    "telegram_document_registry": [
+     {
+      "access_hash": "77",
+      "caption": "cap",
+      "companion_message_ids_json": "[61]",
+      "created_at": "2026-12-27T09:00:00+00:00",
+      "document_id": "4242",
+      "duration": 12.5,
+      "filename": "Dest.mp4",
+      "grouped_id": "",
+      "height": 1920,
+      "identity_kind": "TELEGRAM_DOCUMENT",
+      "known_state": "KNOWN",
+      "media_id": null,
+      "message_date": "2026-01-01T00:00:00+00:00",
+      "mime_type": "video/mp4",
+      "oshash": "",
+      "phash": "",
+      "prepared_at": null,
+      "prepared_json": "{}",
+      "prepared_state": "PENDING",
+      "registry_key": "doc:4242",
+      "size_bytes": 900,
+      "updated_at": "2026-12-27T09:00:00+00:00",
+      "width": 1080
+     }
+    ]
+   },
+   "calls": [],
+   "given": {
+    "id": "60",
+    "record": {
+     "access_hash": "77",
+     "caption": "cap",
+     "date": "2026-01-01T00:00:00+00:00",
+     "document_id": 4242,
+     "duration": 12.5,
+     "file_reference_b64": "QUJD",
+     "grouped_id": "",
+     "height": 1920,
+     "id": 60,
+     "mime": "video/mp4",
+     "name": "Dest.mp4",
+     "size": 900,
+     "width": 1080
+    }
+   },
+   "label": "ids as text",
+   "now": "2026-12-27T09:00:00+00:00",
+   "result": {
+    "prepared": false,
+    "registered": true
+   },
+   "thumb_id": "61",
+   "video_id": "60"
+  },
+  {
+   "after": {
+    "telegram_document_locations": [],
+    "telegram_document_registry": []
+   },
+   "calls": [],
+   "label": "video id zero",
+   "now": "2026-12-27T09:00:00+00:00",
+   "result": {
+    "prepared": false,
+    "registered": false
+   },
+   "video_id": 0
+  },
+  {
+   "after": {
+    "telegram_document_locations": [],
+    "telegram_document_registry": []
+   },
+   "calls": [],
+   "given": {
+    "id": -4,
+    "record": {
+     "access_hash": "77",
+     "caption": "cap",
+     "date": "2026-01-01T00:00:00+00:00",
+     "document_id": 4242,
+     "duration": 12.5,
+     "file_reference_b64": "QUJD",
+     "grouped_id": "",
+     "height": 1920,
+     "id": 60,
+     "mime": "video/mp4",
+     "name": "Dest.mp4",
+     "size": 900,
+     "width": 1080
+    }
+   },
+   "label": "video id negative",
+   "now": "2026-12-27T09:00:00+00:00",
+   "result": {
+    "prepared": false,
+    "registered": false
+   },
+   "video_id": -4
+  },
+  {
+   "after": {
+    "telegram_document_locations": [],
+    "telegram_document_registry": []
+   },
+   "calls": [
+    [
+     "db_log",
+     "Verified transfer destination registry sync deferred for x: ValueError: invalid literal for int() with base 10: 'x'",
+     "WARN"
+    ]
+   ],
+   "label": "video id not a number",
+   "now": "2026-12-27T09:00:00+00:00",
+   "result": {
+    "error": "ValueError: invalid literal for int() with base 10: 'x'",
+    "prepared": false,
+    "registered": false
+   },
+   "video_id": "x"
+  },
+  {
+   "after": {
+    "telegram_document_locations": null,
+    "telegram_document_registry": null
+   },
+   "calls": [
+    [
+     "db_log",
+     "Verified transfer destination registry sync deferred for 60: OperationalError: no such table: media",
+     "WARN"
+    ]
+   ],
+   "given": {
+    "id": 60,
+    "record": {
+     "access_hash": "77",
+     "caption": "cap",
+     "date": "2026-01-01T00:00:00+00:00",
+     "document_id": 4242,
+     "duration": 12.5,
+     "file_reference_b64": "QUJD",
+     "grouped_id": "",
+     "height": 1920,
+     "id": 60,
+     "mime": "video/mp4",
+     "name": "Dest.mp4",
+     "size": 900,
+     "width": 1080
+    }
+   },
+   "label": "no tables",
+   "now": "2026-12-27T09:00:00+00:00",
+   "result": {
+    "error": "OperationalError: no such table: media",
+    "prepared": false,
+    "registered": false
+   },
+   "tables": false
+  },
+  {
+   "after": {
+    "telegram_document_locations": [],
+    "telegram_document_registry": []
+   },
+   "calls": [],
+   "client": false,
+   "given": {
+    "record": {
+     "access_hash": "77",
+     "caption": "cap",
+     "date": "2026-01-01T00:00:00+00:00",
+     "document_id": 4242,
+     "duration": 12.5,
+     "file_reference_b64": "QUJD",
+     "grouped_id": "",
+     "height": 1920,
+     "id": 60,
+     "mime": "video/mp4",
+     "name": "Dest.mp4",
+     "size": 900,
+     "width": 1080
+    }
+   },
+   "label": "given message id missing",
+   "now": "2026-12-27T09:00:00+00:00",
+   "result": {
+    "prepared": false,
+    "registered": false
+   }
+  }
+ ]
+}

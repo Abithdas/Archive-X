@@ -64,6 +64,7 @@ pub mod transfer_manager;
 pub mod transfer_prefetch;
 pub mod transfer_rules;
 pub mod transfer_scan;
+pub mod transfer_verified;
 pub mod transport;
 pub mod uploader;
 pub mod vertical_archiver;

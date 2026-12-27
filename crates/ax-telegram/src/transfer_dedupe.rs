@@ -177,7 +177,8 @@ pub fn saved_oshashes(conn: Option<&Connection>, channel_id: &str) -> (BTreeMap<
 }
 
 /// `float(value)`, failing as Python's does.
-fn float_value(v: &Value) -> Result<f64, PyError> {
+/// `float(value)`, failing as Python does.
+pub fn float_value(v: &Value) -> Result<f64, PyError> {
     match v {
         Value::Number(n) => Ok(n.as_f64().unwrap_or(0.0)),
         Value::Bool(b) => Ok(f64::from(u8::from(*b))),
