@@ -1,0 +1,3230 @@
+{
+ "cases": [
+  {
+   "calls": [
+    [
+     "runner",
+     "Converting to MP4 · 0% · ETA --:-- · film.mkv",
+     "Converting to MP4 · 0% · ETA --:-- · film.mkv"
+    ],
+    [
+     "telemetry",
+     "job1",
+     {
+      "bytes_done": 0,
+      "bytes_total": 100,
+      "current_item": "film.mkv",
+      "direction": "convert",
+      "eta_seconds": null,
+      "file_name": "film.mkv",
+      "stage": "Converting to MP4",
+      "transfer_state": "active"
+     },
+     1.0
+    ],
+    [
+     "print",
+     "Converting to MP4 · 0% · ETA --:-- · film.mkv",
+     "\n"
+    ],
+    [
+     "log",
+     "Converting to MP4 · 0% · ETA --:-- · film.mkv",
+     "INFO",
+     "telegram_transfer.conversion_progress",
+     "job1",
+     "Converting to MP4",
+     {
+      "filename": "film.mkv",
+      "percent": 0
+     }
+    ],
+    [
+     "runner",
+     "Converting to MP4 · 3% · ETA 0:48 · film.mkv",
+     "Converting to MP4 · 3% · ETA 0:48 · film.mkv"
+    ],
+    [
+     "telemetry",
+     "job1",
+     {
+      "bytes_done": 3,
+      "bytes_total": 100,
+      "current_item": "film.mkv",
+      "direction": "convert",
+      "eta_seconds": 48.50000000000001,
+      "file_name": "film.mkv",
+      "stage": "Converting to MP4",
+      "transfer_state": "active"
+     },
+     1.0
+    ],
+    [
+     "runner",
+     "Converting to MP4 · 10% · ETA 0:30 · film.mkv",
+     "Converting to MP4 · 10% · ETA 0:30 · film.mkv"
+    ],
+    [
+     "telemetry",
+     "job1",
+     {
+      "bytes_done": 10,
+      "bytes_total": 100,
+      "current_item": "film.mkv",
+      "direction": "convert",
+      "eta_seconds": 30.599999999999795,
+      "file_name": "film.mkv",
+      "stage": "Converting to MP4",
+      "transfer_state": "active"
+     },
+     1.0
+    ],
+    [
+     "print",
+     "Converting to MP4 · 10% · ETA 0:30 · film.mkv",
+     "\n"
+    ],
+    [
+     "log",
+     "Converting to MP4 · 10% · ETA 0:30 · film.mkv",
+     "INFO",
+     "telegram_transfer.conversion_progress",
+     "job1",
+     "Converting to MP4",
+     {
+      "filename": "film.mkv",
+      "percent": 10
+     }
+    ],
+    [
+     "runner",
+     "Converting to MP4 · 12% · ETA 0:33 · film.mkv",
+     "Converting to MP4 · 12% · ETA 0:33 · film.mkv"
+    ],
+    [
+     "telemetry",
+     "job1",
+     {
+      "bytes_done": 12,
+      "bytes_total": 100,
+      "current_item": "film.mkv",
+      "direction": "convert",
+      "eta_seconds": 33.0,
+      "file_name": "film.mkv",
+      "stage": "Converting to MP4",
+      "transfer_state": "active"
+     },
+     1.0
+    ],
+    [
+     "runner",
+     "Converting to MP4 · 50% · ETA 0:10 · film.mkv",
+     "Converting to MP4 · 50% · ETA 0:10 · film.mkv"
+    ],
+    [
+     "telemetry",
+     "job1",
+     {
+      "bytes_done": 50,
+      "bytes_total": 100,
+      "current_item": "film.mkv",
+      "direction": "convert",
+      "eta_seconds": 10.0,
+      "file_name": "film.mkv",
+      "stage": "Converting to MP4",
+      "transfer_state": "active"
+     },
+     1.0
+    ],
+    [
+     "print",
+     "Converting to MP4 · 50% · ETA 0:10 · film.mkv",
+     "\n"
+    ],
+    [
+     "log",
+     "Converting to MP4 · 50% · ETA 0:10 · film.mkv",
+     "INFO",
+     "telegram_transfer.conversion_progress",
+     "job1",
+     "Converting to MP4",
+     {
+      "filename": "film.mkv",
+      "percent": 50
+     }
+    ],
+    [
+     "runner",
+     "Converting to MP4 · 100% · ETA 0:00 · film.mkv",
+     "Converting to MP4 · 100% · ETA 0:00 · film.mkv"
+    ],
+    [
+     "telemetry",
+     "job1",
+     {
+      "bytes_done": 100,
+      "bytes_total": 100,
+      "current_item": "film.mkv",
+      "direction": "convert",
+      "eta_seconds": 0.0,
+      "file_name": "film.mkv",
+      "stage": "Converting to MP4",
+      "transfer_state": "complete"
+     },
+     1.0
+    ],
+    [
+     "print",
+     "Converting to MP4 · 100% · ETA 0:00 · film.mkv",
+     "\n"
+    ],
+    [
+     "log",
+     "Converting to MP4 · 100% · ETA 0:00 · film.mkv",
+     "INFO",
+     "telegram_transfer.conversion_progress",
+     "job1",
+     "Converting to MP4",
+     {
+      "filename": "film.mkv",
+      "percent": 100
+     }
+    ],
+    [
+     "runner",
+     "Converting to MP4 · 100% · ETA -1:58 · film.mkv",
+     "Converting to MP4 · 100% · ETA -1:58 · film.mkv"
+    ],
+    [
+     "telemetry",
+     "job1",
+     {
+      "bytes_done": 100,
+      "bytes_total": 100,
+      "current_item": "film.mkv",
+      "direction": "convert",
+      "eta_seconds": -1.9333333333333367,
+      "file_name": "film.mkv",
+      "stage": "Converting to MP4",
+      "transfer_state": "complete"
+     },
+     1.0
+    ],
+    [
+     "print",
+     "Converting to MP4 · 100% · ETA -1:58 · film.mkv",
+     "\n"
+    ],
+    [
+     "log",
+     "Converting to MP4 · 100% · ETA -1:58 · film.mkv",
+     "INFO",
+     "telegram_transfer.conversion_progress",
+     "job1",
+     "Converting to MP4",
+     {
+      "filename": "film.mkv",
+      "percent": 100
+     }
+    ]
+   ],
+   "job": " job1 ",
+   "kind": "convert",
+   "label": "a conversion",
+   "name": "film.mkv",
+   "steps": [
+    [
+     "p",
+     0.0,
+     1000.5
+    ],
+    [
+     "p",
+     0.01,
+     1001.0
+    ],
+    [
+     "p",
+     0.03,
+     1001.5
+    ],
+    [
+     "p",
+     0.06,
+     1002.2
+    ],
+    [
+     "p",
+     0.1,
+     1003.4
+    ],
+    [
+     "p",
+     0.12,
+     1004.5
+    ],
+    [
+     "p",
+     0.5,
+     1010.0
+    ],
+    [
+     "p",
+     0.999,
+     1010.3
+    ],
+    [
+     "p",
+     1.0,
+     1010.4
+    ],
+    [
+     "p",
+     1.2,
+     1011.6
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "runner",
+     "Converting to MP4 · 0% · ETA --:-- · video",
+     "Converting to MP4 · 0% · ETA --:-- · video"
+    ],
+    [
+     "print",
+     "Converting to MP4 · 0% · ETA --:-- · video",
+     "\n"
+    ],
+    [
+     "log",
+     "Converting to MP4 · 0% · ETA --:-- · video",
+     "INFO",
+     "telegram_transfer.conversion_progress",
+     null,
+     "Converting to MP4",
+     {
+      "filename": "video",
+      "percent": 0
+     }
+    ],
+    [
+     "runner",
+     "Converting to MP4 · 3% · ETA 0:48 · video",
+     "Converting to MP4 · 3% · ETA 0:48 · video"
+    ],
+    [
+     "runner",
+     "Converting to MP4 · 10% · ETA 0:30 · video",
+     "Converting to MP4 · 10% · ETA 0:30 · video"
+    ],
+    [
+     "print",
+     "Converting to MP4 · 10% · ETA 0:30 · video",
+     "\n"
+    ],
+    [
+     "log",
+     "Converting to MP4 · 10% · ETA 0:30 · video",
+     "INFO",
+     "telegram_transfer.conversion_progress",
+     null,
+     "Converting to MP4",
+     {
+      "filename": "video",
+      "percent": 10
+     }
+    ],
+    [
+     "runner",
+     "Converting to MP4 · 12% · ETA 0:33 · video",
+     "Converting to MP4 · 12% · ETA 0:33 · video"
+    ]
+   ],
+   "kind": "convert",
+   "label": "a conversion without a name or a job",
+   "steps": [
+    [
+     "p",
+     0.0,
+     1000.5
+    ],
+    [
+     "p",
+     0.01,
+     1001.0
+    ],
+    [
+     "p",
+     0.03,
+     1001.5
+    ],
+    [
+     "p",
+     0.06,
+     1002.2
+    ],
+    [
+     "p",
+     0.1,
+     1003.4
+    ],
+    [
+     "p",
+     0.12,
+     1004.5
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "runner",
+     "Converting to MP4 · 6% · ETA 0:34 · a.avi",
+     "Converting to MP4 · 6% · ETA 0:34 · a.avi"
+    ],
+    [
+     "telemetry",
+     "J9",
+     {
+      "bytes_done": 6,
+      "bytes_total": 100,
+      "current_item": "a.avi",
+      "direction": "convert",
+      "eta_seconds": 34.46666666666738,
+      "file_name": "a.avi",
+      "stage": "Converting to MP4",
+      "transfer_state": "active"
+     },
+     1.0
+    ],
+    [
+     "print",
+     "Converting to MP4 · 6% · ETA 0:34 · a.avi",
+     "\n"
+    ],
+    [
+     "log",
+     "Converting to MP4 · 6% · ETA 0:34 · a.avi",
+     "INFO",
+     "telegram_transfer.conversion_progress",
+     "J9",
+     "Converting to MP4",
+     {
+      "filename": "a.avi",
+      "percent": 6
+     }
+    ],
+    [
+     "runner",
+     "Converting to MP4 · 10% · ETA 0:30 · a.avi",
+     "Converting to MP4 · 10% · ETA 0:30 · a.avi"
+    ],
+    [
+     "telemetry",
+     "J9",
+     {
+      "bytes_done": 10,
+      "bytes_total": 100,
+      "current_item": "a.avi",
+      "direction": "convert",
+      "eta_seconds": 30.599999999999795,
+      "file_name": "a.avi",
+      "stage": "Converting to MP4",
+      "transfer_state": "active"
+     },
+     1.0
+    ],
+    [
+     "runner",
+     "Converting to MP4 · 12% · ETA 0:33 · a.avi",
+     "Converting to MP4 · 12% · ETA 0:33 · a.avi"
+    ],
+    [
+     "telemetry",
+     "J9",
+     {
+      "bytes_done": 12,
+      "bytes_total": 100,
+      "current_item": "a.avi",
+      "direction": "convert",
+      "eta_seconds": 33.0,
+      "file_name": "a.avi",
+      "stage": "Converting to MP4",
+      "transfer_state": "active"
+     },
+     1.0
+    ],
+    [
+     "print",
+     "Converting to MP4 · 12% · ETA 0:33 · a.avi",
+     "\n"
+    ],
+    [
+     "log",
+     "Converting to MP4 · 12% · ETA 0:33 · a.avi",
+     "INFO",
+     "telegram_transfer.conversion_progress",
+     "J9",
+     "Converting to MP4",
+     {
+      "filename": "a.avi",
+      "percent": 12
+     }
+    ],
+    [
+     "runner",
+     "Converting to MP4 · 50% · ETA 0:10 · a.avi",
+     "Converting to MP4 · 50% · ETA 0:10 · a.avi"
+    ],
+    [
+     "telemetry",
+     "J9",
+     {
+      "bytes_done": 50,
+      "bytes_total": 100,
+      "current_item": "a.avi",
+      "direction": "convert",
+      "eta_seconds": 10.0,
+      "file_name": "a.avi",
+      "stage": "Converting to MP4",
+      "transfer_state": "active"
+     },
+     1.0
+    ],
+    [
+     "print",
+     "Converting to MP4 · 50% · ETA 0:10 · a.avi",
+     "\n"
+    ],
+    [
+     "log",
+     "Converting to MP4 · 50% · ETA 0:10 · a.avi",
+     "INFO",
+     "telegram_transfer.conversion_progress",
+     "J9",
+     "Converting to MP4",
+     {
+      "filename": "a.avi",
+      "percent": 50
+     }
+    ],
+    [
+     "runner",
+     "Converting to MP4 · 100% · ETA 0:00 · a.avi",
+     "Converting to MP4 · 100% · ETA 0:00 · a.avi"
+    ],
+    [
+     "telemetry",
+     "J9",
+     {
+      "bytes_done": 100,
+      "bytes_total": 100,
+      "current_item": "a.avi",
+      "direction": "convert",
+      "eta_seconds": 0.0,
+      "file_name": "a.avi",
+      "stage": "Converting to MP4",
+      "transfer_state": "complete"
+     },
+     1.0
+    ],
+    [
+     "print",
+     "Converting to MP4 · 100% · ETA 0:00 · a.avi",
+     "\n"
+    ],
+    [
+     "log",
+     "Converting to MP4 · 100% · ETA 0:00 · a.avi",
+     "INFO",
+     "telegram_transfer.conversion_progress",
+     "J9",
+     "Converting to MP4",
+     {
+      "filename": "a.avi",
+      "percent": 100
+     }
+    ]
+   ],
+   "global_job": "J9",
+   "kind": "convert",
+   "label": "a conversion with the job from the module",
+   "name": "a.avi",
+   "steps": [
+    [
+     "p",
+     0.06,
+     1002.2
+    ],
+    [
+     "p",
+     0.1,
+     1003.4
+    ],
+    [
+     "p",
+     0.12,
+     1004.5
+    ],
+    [
+     "p",
+     0.5,
+     1010.0
+    ],
+    [
+     "p",
+     0.999,
+     1010.3
+    ],
+    [
+     "p",
+     1.0,
+     1010.4
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "Converting to MP4 · 0% · ETA --:-- · a.avi",
+     "\n"
+    ],
+    [
+     "print",
+     "Converting to MP4 · 10% · ETA 0:30 · a.avi",
+     "\n"
+    ],
+    [
+     "print",
+     "Converting to MP4 · 50% · ETA 0:10 · a.avi",
+     "\n"
+    ],
+    [
+     "print",
+     "Converting to MP4 · 100% · ETA 0:00 · a.avi",
+     "\n"
+    ],
+    [
+     "print",
+     "Converting to MP4 · 100% · ETA -1:58 · a.avi",
+     "\n"
+    ]
+   ],
+   "db": false,
+   "job": "J",
+   "kind": "convert",
+   "label": "a conversion without a database or runner",
+   "name": "a.avi",
+   "runner": false,
+   "steps": [
+    [
+     "p",
+     0.0,
+     1000.5
+    ],
+    [
+     "p",
+     0.01,
+     1001.0
+    ],
+    [
+     "p",
+     0.03,
+     1001.5
+    ],
+    [
+     "p",
+     0.06,
+     1002.2
+    ],
+    [
+     "p",
+     0.1,
+     1003.4
+    ],
+    [
+     "p",
+     0.12,
+     1004.5
+    ],
+    [
+     "p",
+     0.5,
+     1010.0
+    ],
+    [
+     "p",
+     0.999,
+     1010.3
+    ],
+    [
+     "p",
+     1.0,
+     1010.4
+    ],
+    [
+     "p",
+     1.2,
+     1011.6
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "runner",
+     "Converting to MP4 · 10% · ETA 0:30 · a.avi",
+     "Converting to MP4 · 10% · ETA 0:30 · a.avi"
+    ],
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 10,
+      "bytes_total": 100,
+      "current_item": "a.avi",
+      "direction": "convert",
+      "eta_seconds": 30.599999999999795,
+      "file_name": "a.avi",
+      "stage": "Converting to MP4",
+      "transfer_state": "active"
+     },
+     1.0
+    ],
+    [
+     "print",
+     "Converting to MP4 · 10% · ETA 0:30 · a.avi",
+     "\n"
+    ],
+    [
+     "log",
+     "Converting to MP4 · 10% · ETA 0:30 · a.avi",
+     "INFO",
+     "telegram_transfer.conversion_progress",
+     "J",
+     "Converting to MP4",
+     {
+      "filename": "a.avi",
+      "percent": 10
+     }
+    ],
+    [
+     "runner",
+     "Converting to MP4 · 12% · ETA 0:33 · a.avi",
+     "Converting to MP4 · 12% · ETA 0:33 · a.avi"
+    ],
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 12,
+      "bytes_total": 100,
+      "current_item": "a.avi",
+      "direction": "convert",
+      "eta_seconds": 33.0,
+      "file_name": "a.avi",
+      "stage": "Converting to MP4",
+      "transfer_state": "active"
+     },
+     1.0
+    ],
+    [
+     "runner",
+     "Converting to MP4 · 50% · ETA 0:10 · a.avi",
+     "Converting to MP4 · 50% · ETA 0:10 · a.avi"
+    ],
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 50,
+      "bytes_total": 100,
+      "current_item": "a.avi",
+      "direction": "convert",
+      "eta_seconds": 10.0,
+      "file_name": "a.avi",
+      "stage": "Converting to MP4",
+      "transfer_state": "active"
+     },
+     1.0
+    ],
+    [
+     "print",
+     "Converting to MP4 · 50% · ETA 0:10 · a.avi",
+     "\n"
+    ],
+    [
+     "log",
+     "Converting to MP4 · 50% · ETA 0:10 · a.avi",
+     "INFO",
+     "telegram_transfer.conversion_progress",
+     "J",
+     "Converting to MP4",
+     {
+      "filename": "a.avi",
+      "percent": 50
+     }
+    ],
+    [
+     "runner",
+     "Converting to MP4 · 100% · ETA 0:00 · a.avi",
+     "Converting to MP4 · 100% · ETA 0:00 · a.avi"
+    ],
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 100,
+      "bytes_total": 100,
+      "current_item": "a.avi",
+      "direction": "convert",
+      "eta_seconds": 0.0,
+      "file_name": "a.avi",
+      "stage": "Converting to MP4",
+      "transfer_state": "complete"
+     },
+     1.0
+    ],
+    [
+     "print",
+     "Converting to MP4 · 100% · ETA 0:00 · a.avi",
+     "\n"
+    ],
+    [
+     "log",
+     "Converting to MP4 · 100% · ETA 0:00 · a.avi",
+     "INFO",
+     "telegram_transfer.conversion_progress",
+     "J",
+     "Converting to MP4",
+     {
+      "filename": "a.avi",
+      "percent": 100
+     }
+    ],
+    [
+     "runner",
+     "Converting to MP4 · 100% · ETA -1:58 · a.avi",
+     "Converting to MP4 · 100% · ETA -1:58 · a.avi"
+    ],
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 100,
+      "bytes_total": 100,
+      "current_item": "a.avi",
+      "direction": "convert",
+      "eta_seconds": -1.9333333333333367,
+      "file_name": "a.avi",
+      "stage": "Converting to MP4",
+      "transfer_state": "complete"
+     },
+     1.0
+    ],
+    [
+     "print",
+     "Converting to MP4 · 100% · ETA -1:58 · a.avi",
+     "\n"
+    ],
+    [
+     "log",
+     "Converting to MP4 · 100% · ETA -1:58 · a.avi",
+     "INFO",
+     "telegram_transfer.conversion_progress",
+     "J",
+     "Converting to MP4",
+     {
+      "filename": "a.avi",
+      "percent": 100
+     }
+    ]
+   ],
+   "db_fails": true,
+   "job": "J",
+   "kind": "convert",
+   "label": "a conversion whose runner and database fail",
+   "name": "a.avi",
+   "runner_fails": true,
+   "steps": [
+    [
+     "p",
+     0.1,
+     1003.4
+    ],
+    [
+     "p",
+     0.12,
+     1004.5
+    ],
+    [
+     "p",
+     0.5,
+     1010.0
+    ],
+    [
+     "p",
+     0.999,
+     1010.3
+    ],
+    [
+     "p",
+     1.0,
+     1010.4
+    ],
+    [
+     "p",
+     1.2,
+     1011.6
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "runner",
+     "Converting to MP4 · 3% · ETA 53:53 · long.mp4",
+     "Converting to MP4 · 3% · ETA 53:53 · long.mp4"
+    ],
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 3,
+      "bytes_total": 100,
+      "current_item": "long.mp4",
+      "direction": "convert",
+      "eta_seconds": 3233.3333333333335,
+      "file_name": "long.mp4",
+      "stage": "Converting to MP4",
+      "transfer_state": "active"
+     },
+     1.0
+    ],
+    [
+     "print",
+     "Converting to MP4 · 3% · ETA 53:53 · long.mp4",
+     "\n"
+    ],
+    [
+     "log",
+     "Converting to MP4 · 3% · ETA 53:53 · long.mp4",
+     "INFO",
+     "telegram_transfer.conversion_progress",
+     "J",
+     "Converting to MP4",
+     {
+      "filename": "long.mp4",
+      "percent": 3
+     }
+    ],
+    [
+     "runner",
+     "Converting to MP4 · 5% · ETA 950:00 · long.mp4",
+     "Converting to MP4 · 5% · ETA 950:00 · long.mp4"
+    ],
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 5,
+      "bytes_total": 100,
+      "current_item": "long.mp4",
+      "direction": "convert",
+      "eta_seconds": 57000.0,
+      "file_name": "long.mp4",
+      "stage": "Converting to MP4",
+      "transfer_state": "active"
+     },
+     1.0
+    ],
+    [
+     "runner",
+     "Converting to MP4 · 100% · ETA 0:00 · long.mp4",
+     "Converting to MP4 · 100% · ETA 0:00 · long.mp4"
+    ],
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 100,
+      "bytes_total": 100,
+      "current_item": "long.mp4",
+      "direction": "convert",
+      "eta_seconds": 0.0,
+      "file_name": "long.mp4",
+      "stage": "Converting to MP4",
+      "transfer_state": "complete"
+     },
+     1.0
+    ],
+    [
+     "print",
+     "Converting to MP4 · 100% · ETA 0:00 · long.mp4",
+     "\n"
+    ],
+    [
+     "log",
+     "Converting to MP4 · 100% · ETA 0:00 · long.mp4",
+     "INFO",
+     "telegram_transfer.conversion_progress",
+     "J",
+     "Converting to MP4",
+     {
+      "filename": "long.mp4",
+      "percent": 100
+     }
+    ]
+   ],
+   "job": "J",
+   "kind": "convert",
+   "label": "a long conversion",
+   "name": "long.mp4",
+   "steps": [
+    [
+     "p",
+     0.03,
+     1100.0
+    ],
+    [
+     "p",
+     0.05,
+     4000.0
+    ],
+    [
+     "p",
+     1.0,
+     9000.0
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "telemetry",
+     "J2",
+     {
+      "bytes_done": 0,
+      "bytes_total": 10000000,
+      "current_item": "clip.mp4",
+      "direction": "download",
+      "eta_seconds": null,
+      "file_name": "clip.mp4",
+      "rate_bytes_per_second": null,
+      "stage": "Telegram download",
+      "transfer_state": "warming_up"
+     },
+     1.0
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 0% · 0.0 MB/s · ETA --:-- · clip.mp4",
+     "Telegram transfer · video download 0% · 0.0 MB/s · ETA --:-- · clip.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 0% · 0.0 MB/s · ETA --:-- · clip.mp4",
+     "\r"
+    ],
+    [
+     "log",
+     "Telegram video download 0% · 0/10,000,000 bytes · 0.0 MB/s · ETA --:-- · clip.mp4",
+     "INFO",
+     "telegram_transfer.video_download_progress",
+     "J2",
+     "Telegram video download",
+     {
+      "bytes_received": 0,
+      "bytes_remaining": 10000000,
+      "bytes_total": 10000000,
+      "eta_seconds": null,
+      "filename": "clip.mp4",
+      "percent": 0,
+      "rate_mib_per_second": 0.0
+     }
+    ],
+    [
+     "telemetry",
+     "J2",
+     {
+      "bytes_done": 1000000,
+      "bytes_total": 10000000,
+      "current_item": "clip.mp4",
+      "direction": "download",
+      "eta_seconds": null,
+      "file_name": "clip.mp4",
+      "rate_bytes_per_second": null,
+      "stage": "Telegram download",
+      "transfer_state": "warming_up"
+     },
+     1.0
+    ],
+    [
+     "log",
+     "Telegram video download 10% · 1,000,000/10,000,000 bytes · 0.0 MB/s · ETA --:-- · clip.mp4",
+     "INFO",
+     "telegram_transfer.video_download_progress",
+     "J2",
+     "Telegram video download",
+     {
+      "bytes_received": 1000000,
+      "bytes_remaining": 9000000,
+      "bytes_total": 10000000,
+      "eta_seconds": null,
+      "filename": "clip.mp4",
+      "percent": 10,
+      "rate_mib_per_second": 0.0
+     }
+    ],
+    [
+     "telemetry",
+     "J2",
+     {
+      "bytes_done": 2000000,
+      "bytes_total": 10000000,
+      "current_item": "clip.mp4",
+      "direction": "download",
+      "eta_seconds": null,
+      "file_name": "clip.mp4",
+      "rate_bytes_per_second": null,
+      "stage": "Telegram download",
+      "transfer_state": "warming_up"
+     },
+     1.0
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 20% · 0.0 MB/s · ETA --:-- · clip.mp4",
+     "Telegram transfer · video download 20% · 0.0 MB/s · ETA --:-- · clip.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 20% · 0.0 MB/s · ETA --:-- · clip.mp4",
+     "\r"
+    ],
+    [
+     "log",
+     "Telegram video download 20% · 2,000,000/10,000,000 bytes · 0.0 MB/s · ETA --:-- · clip.mp4",
+     "INFO",
+     "telegram_transfer.video_download_progress",
+     "J2",
+     "Telegram video download",
+     {
+      "bytes_received": 2000000,
+      "bytes_remaining": 8000000,
+      "bytes_total": 10000000,
+      "eta_seconds": null,
+      "filename": "clip.mp4",
+      "percent": 20,
+      "rate_mib_per_second": 0.0
+     }
+    ],
+    [
+     "runner",
+     "Telegram asked to wait 5 s · clip.mp4",
+     "Telegram asked to wait 5 s · clip.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram asked to wait 5 s · clip.mp4",
+     "\r"
+    ],
+    [
+     "telemetry",
+     "J2",
+     {
+      "bytes_done": 2000000,
+      "bytes_total": 10000000,
+      "current_item": "clip.mp4",
+      "direction": "download",
+      "eta_seconds": null,
+      "file_name": "clip.mp4",
+      "rate_bytes_per_second": null,
+      "stage": "Telegram download",
+      "transfer_state": "paused"
+     },
+     0.25
+    ],
+    [
+     "log",
+     "Telegram asked to wait 5 s",
+     "WARN",
+     "telegram_transfer.download_wait",
+     "J2",
+     "Telegram video download",
+     {
+      "bytes_received": 2000000,
+      "bytes_total": 10000000,
+      "filename": "clip.mp4",
+      "wait_seconds": 5
+     }
+    ],
+    [
+     "telemetry",
+     "J2",
+     {
+      "bytes_done": 4500000,
+      "bytes_total": 10000000,
+      "current_item": "clip.mp4",
+      "direction": "download",
+      "eta_seconds": 4,
+      "file_name": "clip.mp4",
+      "rate_bytes_per_second": 1323529.4117647146,
+      "stage": "Telegram download",
+      "transfer_state": "active"
+     },
+     1.0
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 45% · 1.3 MB/s · ETA 00:04 · clip.mp4",
+     "Telegram transfer · video download 45% · 1.3 MB/s · ETA 00:04 · clip.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 45% · 1.3 MB/s · ETA 00:04 · clip.mp4",
+     "\r"
+    ],
+    [
+     "log",
+     "Telegram video download 45% · 4,500,000/10,000,000 bytes · 1.3 MB/s · ETA 00:04 · clip.mp4",
+     "INFO",
+     "telegram_transfer.video_download_progress",
+     "J2",
+     "Telegram video download",
+     {
+      "bytes_received": 4500000,
+      "bytes_remaining": 5500000,
+      "bytes_total": 10000000,
+      "eta_seconds": 4,
+      "filename": "clip.mp4",
+      "percent": 45,
+      "rate_mib_per_second": 1.26
+     }
+    ],
+    [
+     "runner",
+     "Telegram asked to slow down · clip.mp4",
+     "Telegram asked to slow down · clip.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram asked to slow down · clip.mp4",
+     "\r"
+    ],
+    [
+     "telemetry",
+     "J2",
+     {
+      "bytes_done": 4500000,
+      "bytes_total": 10000000,
+      "current_item": "clip.mp4",
+      "direction": "download",
+      "eta_seconds": null,
+      "file_name": "clip.mp4",
+      "rate_bytes_per_second": null,
+      "stage": "Telegram download",
+      "transfer_state": "paused"
+     },
+     0.25
+    ],
+    [
+     "telemetry",
+     "J2",
+     {
+      "bytes_done": 7000000,
+      "bytes_total": 10000000,
+      "current_item": "clip.mp4",
+      "direction": "download",
+      "eta_seconds": 2,
+      "file_name": "clip.mp4",
+      "rate_bytes_per_second": 1428571.4285714352,
+      "stage": "Telegram download",
+      "transfer_state": "active"
+     },
+     1.0
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 70% · 1.4 MB/s · ETA 00:02 · clip.mp4",
+     "Telegram transfer · video download 70% · 1.4 MB/s · ETA 00:02 · clip.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 70% · 1.4 MB/s · ETA 00:02 · clip.mp4",
+     "\r"
+    ],
+    [
+     "log",
+     "Telegram video download 70% · 7,000,000/10,000,000 bytes · 1.4 MB/s · ETA 00:02 · clip.mp4",
+     "INFO",
+     "telegram_transfer.video_download_progress",
+     "J2",
+     "Telegram video download",
+     {
+      "bytes_received": 7000000,
+      "bytes_remaining": 3000000,
+      "bytes_total": 10000000,
+      "eta_seconds": 2,
+      "filename": "clip.mp4",
+      "percent": 70,
+      "rate_mib_per_second": 1.36
+     }
+    ],
+    [
+     "telemetry",
+     "J2",
+     {
+      "bytes_done": 7100000,
+      "bytes_total": 10000000,
+      "current_item": "clip.mp4",
+      "direction": "download",
+      "eta_seconds": 2,
+      "file_name": "clip.mp4",
+      "rate_bytes_per_second": 1420000.0,
+      "stage": "Telegram download",
+      "transfer_state": "active"
+     },
+     1.0
+    ],
+    [
+     "telemetry",
+     "J2",
+     {
+      "bytes_done": 10000000,
+      "bytes_total": 10000000,
+      "current_item": "clip.mp4",
+      "direction": "download",
+      "eta_seconds": 0,
+      "file_name": "clip.mp4",
+      "rate_bytes_per_second": 1449275.3623188455,
+      "stage": "Telegram download",
+      "transfer_state": "complete"
+     },
+     0.25
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 100% · 1.4 MB/s · ETA 00:00 · clip.mp4",
+     "Telegram transfer · video download 100% · 1.4 MB/s · ETA 00:00 · clip.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 100% · 1.4 MB/s · ETA 00:00 · clip.mp4",
+     "\n"
+    ],
+    [
+     "log",
+     "Telegram video download 100% · 10,000,000/10,000,000 bytes · 1.4 MB/s · ETA 00:00 · clip.mp4",
+     "SUCCESS",
+     "telegram_transfer.video_download_progress",
+     "J2",
+     "Telegram video download",
+     {
+      "bytes_received": 10000000,
+      "bytes_remaining": 0,
+      "bytes_total": 10000000,
+      "eta_seconds": 0,
+      "filename": "clip.mp4",
+      "percent": 100,
+      "rate_mib_per_second": 1.38
+     }
+    ],
+    [
+     "telemetry",
+     "J2",
+     {
+      "bytes_done": 10000000,
+      "bytes_total": 10000000,
+      "current_item": "clip.mp4",
+      "direction": "download",
+      "eta_seconds": 0,
+      "file_name": "clip.mp4",
+      "rate_bytes_per_second": 1408450.7042253476,
+      "stage": "Telegram download",
+      "transfer_state": "complete"
+     },
+     0.25
+    ],
+    [
+     "runner",
+     "Telegram download complete: clip.mp4 — 9.5 MB in 7 s (1.3 MB/s)",
+     "Telegram download complete: clip.mp4 — 9.5 MB in 7 s (1.3 MB/s)"
+    ],
+    [
+     "print",
+     "Telegram download complete: clip.mp4 — 9.5 MB in 7 s (1.3 MB/s)",
+     "\n"
+    ],
+    [
+     "log",
+     "Telegram download complete: clip.mp4 — 9.5 MB in 7 s (1.3 MB/s)",
+     "SUCCESS",
+     "telegram_transfer.video_download_complete",
+     "J2",
+     "Telegram video download",
+     {
+      "average_rate_mib_per_second": 1.32,
+      "bytes_total": 10000000,
+      "elapsed_seconds": 7.2,
+      "filename": "clip.mp4"
+     }
+    ]
+   ],
+   "job": "J2",
+   "kind": "download",
+   "label": "a download",
+   "name": "clip.mp4",
+   "steps": [
+    [
+     "d",
+     0,
+     10000000,
+     1000.1
+    ],
+    [
+     "d",
+     1000000,
+     10000000,
+     1000.2
+    ],
+    [
+     "d",
+     2000000,
+     10000000,
+     1001.0
+    ],
+    [
+     "s",
+     "Telegram asked to wait 5 s",
+     5,
+     1001.5
+    ],
+    [
+     "d",
+     4500000,
+     10000000,
+     1003.5
+    ],
+    [
+     "s",
+     "",
+     0,
+     1004.0
+    ],
+    [
+     "d",
+     7000000,
+     10000000,
+     1005.0
+    ],
+    [
+     "d",
+     7100000,
+     10000000,
+     1005.1
+    ],
+    [
+     "d",
+     10000000,
+     10000000,
+     1007.0
+    ],
+    [
+     "c",
+     null,
+     1007.2
+    ],
+    [
+     "c",
+     5,
+     1008.0
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "telemetry",
+     "J2",
+     {
+      "bytes_done": 0,
+      "bytes_total": 10000000,
+      "current_item": "Telegram video",
+      "direction": "download",
+      "eta_seconds": null,
+      "file_name": "Telegram video",
+      "rate_bytes_per_second": null,
+      "stage": "Telegram download",
+      "transfer_state": "warming_up"
+     },
+     1.0
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 0% · 0.0 MB/s · ETA --:-- · Telegram video",
+     "Telegram transfer · video download 0% · 0.0 MB/s · ETA --:-- · Telegram video"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 0% · 0.0 MB/s · ETA --:-- · Telegram video",
+     "\r"
+    ],
+    [
+     "log",
+     "Telegram video download 0% · 0/10,000,000 bytes · 0.0 MB/s · ETA --:-- · Telegram video",
+     "INFO",
+     "telegram_transfer.video_download_progress",
+     "J2",
+     "Telegram video download",
+     {
+      "bytes_received": 0,
+      "bytes_remaining": 10000000,
+      "bytes_total": 10000000,
+      "eta_seconds": null,
+      "filename": "Telegram video",
+      "percent": 0,
+      "rate_mib_per_second": 0.0
+     }
+    ],
+    [
+     "telemetry",
+     "J2",
+     {
+      "bytes_done": 1000000,
+      "bytes_total": 10000000,
+      "current_item": "Telegram video",
+      "direction": "download",
+      "eta_seconds": null,
+      "file_name": "Telegram video",
+      "rate_bytes_per_second": null,
+      "stage": "Telegram download",
+      "transfer_state": "warming_up"
+     },
+     1.0
+    ],
+    [
+     "log",
+     "Telegram video download 10% · 1,000,000/10,000,000 bytes · 0.0 MB/s · ETA --:-- · Telegram video",
+     "INFO",
+     "telegram_transfer.video_download_progress",
+     "J2",
+     "Telegram video download",
+     {
+      "bytes_received": 1000000,
+      "bytes_remaining": 9000000,
+      "bytes_total": 10000000,
+      "eta_seconds": null,
+      "filename": "Telegram video",
+      "percent": 10,
+      "rate_mib_per_second": 0.0
+     }
+    ],
+    [
+     "telemetry",
+     "J2",
+     {
+      "bytes_done": 2000000,
+      "bytes_total": 10000000,
+      "current_item": "Telegram video",
+      "direction": "download",
+      "eta_seconds": null,
+      "file_name": "Telegram video",
+      "rate_bytes_per_second": null,
+      "stage": "Telegram download",
+      "transfer_state": "warming_up"
+     },
+     1.0
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 20% · 0.0 MB/s · ETA --:-- · Telegram video",
+     "Telegram transfer · video download 20% · 0.0 MB/s · ETA --:-- · Telegram video"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 20% · 0.0 MB/s · ETA --:-- · Telegram video",
+     "\r"
+    ],
+    [
+     "log",
+     "Telegram video download 20% · 2,000,000/10,000,000 bytes · 0.0 MB/s · ETA --:-- · Telegram video",
+     "INFO",
+     "telegram_transfer.video_download_progress",
+     "J2",
+     "Telegram video download",
+     {
+      "bytes_received": 2000000,
+      "bytes_remaining": 8000000,
+      "bytes_total": 10000000,
+      "eta_seconds": null,
+      "filename": "Telegram video",
+      "percent": 20,
+      "rate_mib_per_second": 0.0
+     }
+    ],
+    [
+     "runner",
+     "Telegram asked to wait 5 s · Telegram video",
+     "Telegram asked to wait 5 s · Telegram video"
+    ],
+    [
+     "print",
+     "\rTelegram asked to wait 5 s · Telegram video",
+     "\r"
+    ],
+    [
+     "telemetry",
+     "J2",
+     {
+      "bytes_done": 2000000,
+      "bytes_total": 10000000,
+      "current_item": "Telegram video",
+      "direction": "download",
+      "eta_seconds": null,
+      "file_name": "Telegram video",
+      "rate_bytes_per_second": null,
+      "stage": "Telegram download",
+      "transfer_state": "paused"
+     },
+     0.25
+    ],
+    [
+     "log",
+     "Telegram asked to wait 5 s",
+     "WARN",
+     "telegram_transfer.download_wait",
+     "J2",
+     "Telegram video download",
+     {
+      "bytes_received": 2000000,
+      "bytes_total": 10000000,
+      "filename": "Telegram video",
+      "wait_seconds": 5
+     }
+    ]
+   ],
+   "job": "J2",
+   "kind": "download",
+   "label": "a download without a name",
+   "steps": [
+    [
+     "d",
+     0,
+     10000000,
+     1000.1
+    ],
+    [
+     "d",
+     1000000,
+     10000000,
+     1000.2
+    ],
+    [
+     "d",
+     2000000,
+     10000000,
+     1001.0
+    ],
+    [
+     "s",
+     "Telegram asked to wait 5 s",
+     5,
+     1001.5
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "runner",
+     "Telegram transfer · video download 0% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "Telegram transfer · video download 0% · 0.0 MB/s · ETA --:-- · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 0% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "\r"
+    ],
+    [
+     "log",
+     "Telegram video download 0% · 0/10,000,000 bytes · 0.0 MB/s · ETA --:-- · x.mp4",
+     "INFO",
+     "telegram_transfer.video_download_progress",
+     null,
+     "Telegram video download",
+     {
+      "bytes_received": 0,
+      "bytes_remaining": 10000000,
+      "bytes_total": 10000000,
+      "eta_seconds": null,
+      "filename": "x.mp4",
+      "percent": 0,
+      "rate_mib_per_second": 0.0
+     }
+    ],
+    [
+     "log",
+     "Telegram video download 10% · 1,000,000/10,000,000 bytes · 0.0 MB/s · ETA --:-- · x.mp4",
+     "INFO",
+     "telegram_transfer.video_download_progress",
+     null,
+     "Telegram video download",
+     {
+      "bytes_received": 1000000,
+      "bytes_remaining": 9000000,
+      "bytes_total": 10000000,
+      "eta_seconds": null,
+      "filename": "x.mp4",
+      "percent": 10,
+      "rate_mib_per_second": 0.0
+     }
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 20% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "Telegram transfer · video download 20% · 0.0 MB/s · ETA --:-- · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 20% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "\r"
+    ],
+    [
+     "log",
+     "Telegram video download 20% · 2,000,000/10,000,000 bytes · 0.0 MB/s · ETA --:-- · x.mp4",
+     "INFO",
+     "telegram_transfer.video_download_progress",
+     null,
+     "Telegram video download",
+     {
+      "bytes_received": 2000000,
+      "bytes_remaining": 8000000,
+      "bytes_total": 10000000,
+      "eta_seconds": null,
+      "filename": "x.mp4",
+      "percent": 20,
+      "rate_mib_per_second": 0.0
+     }
+    ],
+    [
+     "runner",
+     "Telegram asked to wait 5 s · x.mp4",
+     "Telegram asked to wait 5 s · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram asked to wait 5 s · x.mp4",
+     "\r"
+    ],
+    [
+     "log",
+     "Telegram asked to wait 5 s",
+     "WARN",
+     "telegram_transfer.download_wait",
+     null,
+     "Telegram video download",
+     {
+      "bytes_received": 2000000,
+      "bytes_total": 10000000,
+      "filename": "x.mp4",
+      "wait_seconds": 5
+     }
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 45% · 1.3 MB/s · ETA 00:04 · x.mp4",
+     "Telegram transfer · video download 45% · 1.3 MB/s · ETA 00:04 · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 45% · 1.3 MB/s · ETA 00:04 · x.mp4",
+     "\r"
+    ],
+    [
+     "log",
+     "Telegram video download 45% · 4,500,000/10,000,000 bytes · 1.3 MB/s · ETA 00:04 · x.mp4",
+     "INFO",
+     "telegram_transfer.video_download_progress",
+     null,
+     "Telegram video download",
+     {
+      "bytes_received": 4500000,
+      "bytes_remaining": 5500000,
+      "bytes_total": 10000000,
+      "eta_seconds": 4,
+      "filename": "x.mp4",
+      "percent": 45,
+      "rate_mib_per_second": 1.26
+     }
+    ],
+    [
+     "runner",
+     "Telegram asked to slow down · x.mp4",
+     "Telegram asked to slow down · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram asked to slow down · x.mp4",
+     "\r"
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 70% · 1.4 MB/s · ETA 00:02 · x.mp4",
+     "Telegram transfer · video download 70% · 1.4 MB/s · ETA 00:02 · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 70% · 1.4 MB/s · ETA 00:02 · x.mp4",
+     "\r"
+    ],
+    [
+     "log",
+     "Telegram video download 70% · 7,000,000/10,000,000 bytes · 1.4 MB/s · ETA 00:02 · x.mp4",
+     "INFO",
+     "telegram_transfer.video_download_progress",
+     null,
+     "Telegram video download",
+     {
+      "bytes_received": 7000000,
+      "bytes_remaining": 3000000,
+      "bytes_total": 10000000,
+      "eta_seconds": 2,
+      "filename": "x.mp4",
+      "percent": 70,
+      "rate_mib_per_second": 1.36
+     }
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 100% · 1.4 MB/s · ETA 00:00 · x.mp4",
+     "Telegram transfer · video download 100% · 1.4 MB/s · ETA 00:00 · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 100% · 1.4 MB/s · ETA 00:00 · x.mp4",
+     "\n"
+    ],
+    [
+     "log",
+     "Telegram video download 100% · 10,000,000/10,000,000 bytes · 1.4 MB/s · ETA 00:00 · x.mp4",
+     "SUCCESS",
+     "telegram_transfer.video_download_progress",
+     null,
+     "Telegram video download",
+     {
+      "bytes_received": 10000000,
+      "bytes_remaining": 0,
+      "bytes_total": 10000000,
+      "eta_seconds": 0,
+      "filename": "x.mp4",
+      "percent": 100,
+      "rate_mib_per_second": 1.38
+     }
+    ],
+    [
+     "runner",
+     "Telegram download complete: x.mp4 — 9.5 MB in 7 s (1.3 MB/s)",
+     "Telegram download complete: x.mp4 — 9.5 MB in 7 s (1.3 MB/s)"
+    ],
+    [
+     "print",
+     "Telegram download complete: x.mp4 — 9.5 MB in 7 s (1.3 MB/s)",
+     "\n"
+    ],
+    [
+     "log",
+     "Telegram download complete: x.mp4 — 9.5 MB in 7 s (1.3 MB/s)",
+     "SUCCESS",
+     "telegram_transfer.video_download_complete",
+     null,
+     "Telegram video download",
+     {
+      "average_rate_mib_per_second": 1.32,
+      "bytes_total": 10000000,
+      "elapsed_seconds": 7.2,
+      "filename": "x.mp4"
+     }
+    ]
+   ],
+   "kind": "download",
+   "label": "a download without a job",
+   "name": "x.mp4",
+   "steps": [
+    [
+     "d",
+     0,
+     10000000,
+     1000.1
+    ],
+    [
+     "d",
+     1000000,
+     10000000,
+     1000.2
+    ],
+    [
+     "d",
+     2000000,
+     10000000,
+     1001.0
+    ],
+    [
+     "s",
+     "Telegram asked to wait 5 s",
+     5,
+     1001.5
+    ],
+    [
+     "d",
+     4500000,
+     10000000,
+     1003.5
+    ],
+    [
+     "s",
+     "",
+     0,
+     1004.0
+    ],
+    [
+     "d",
+     7000000,
+     10000000,
+     1005.0
+    ],
+    [
+     "d",
+     7100000,
+     10000000,
+     1005.1
+    ],
+    [
+     "d",
+     10000000,
+     10000000,
+     1007.0
+    ],
+    [
+     "c",
+     null,
+     1007.2
+    ],
+    [
+     "c",
+     5,
+     1008.0
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "runner",
+     "Telegram transfer · video download 0% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "Telegram transfer · video download 0% · 0.0 MB/s · ETA --:-- · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 0% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "\r"
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 20% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "Telegram transfer · video download 20% · 0.0 MB/s · ETA --:-- · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 20% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "\r"
+    ],
+    [
+     "runner",
+     "Telegram asked to wait 5 s · x.mp4",
+     "Telegram asked to wait 5 s · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram asked to wait 5 s · x.mp4",
+     "\r"
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 45% · 1.3 MB/s · ETA 00:04 · x.mp4",
+     "Telegram transfer · video download 45% · 1.3 MB/s · ETA 00:04 · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 45% · 1.3 MB/s · ETA 00:04 · x.mp4",
+     "\r"
+    ],
+    [
+     "runner",
+     "Telegram asked to slow down · x.mp4",
+     "Telegram asked to slow down · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram asked to slow down · x.mp4",
+     "\r"
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 70% · 1.4 MB/s · ETA 00:02 · x.mp4",
+     "Telegram transfer · video download 70% · 1.4 MB/s · ETA 00:02 · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 70% · 1.4 MB/s · ETA 00:02 · x.mp4",
+     "\r"
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 100% · 1.4 MB/s · ETA 00:00 · x.mp4",
+     "Telegram transfer · video download 100% · 1.4 MB/s · ETA 00:00 · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 100% · 1.4 MB/s · ETA 00:00 · x.mp4",
+     "\n"
+    ],
+    [
+     "runner",
+     "Telegram download complete: x.mp4 — 9.5 MB in 7 s (1.3 MB/s)",
+     "Telegram download complete: x.mp4 — 9.5 MB in 7 s (1.3 MB/s)"
+    ],
+    [
+     "print",
+     "Telegram download complete: x.mp4 — 9.5 MB in 7 s (1.3 MB/s)",
+     "\n"
+    ]
+   ],
+   "db": false,
+   "job": "J",
+   "kind": "download",
+   "label": "a download without a database",
+   "name": "x.mp4",
+   "steps": [
+    [
+     "d",
+     0,
+     10000000,
+     1000.1
+    ],
+    [
+     "d",
+     1000000,
+     10000000,
+     1000.2
+    ],
+    [
+     "d",
+     2000000,
+     10000000,
+     1001.0
+    ],
+    [
+     "s",
+     "Telegram asked to wait 5 s",
+     5,
+     1001.5
+    ],
+    [
+     "d",
+     4500000,
+     10000000,
+     1003.5
+    ],
+    [
+     "s",
+     "",
+     0,
+     1004.0
+    ],
+    [
+     "d",
+     7000000,
+     10000000,
+     1005.0
+    ],
+    [
+     "d",
+     7100000,
+     10000000,
+     1005.1
+    ],
+    [
+     "d",
+     10000000,
+     10000000,
+     1007.0
+    ],
+    [
+     "c",
+     null,
+     1007.2
+    ],
+    [
+     "c",
+     5,
+     1008.0
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 0,
+      "bytes_total": 0,
+      "current_item": "x.mp4",
+      "direction": "download",
+      "eta_seconds": null,
+      "file_name": "x.mp4",
+      "rate_bytes_per_second": null,
+      "stage": "Telegram download",
+      "transfer_state": "warming_up"
+     },
+     1.0
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 0% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "Telegram transfer · video download 0% · 0.0 MB/s · ETA --:-- · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 0% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "\r"
+    ],
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 500,
+      "bytes_total": 0,
+      "current_item": "x.mp4",
+      "direction": "download",
+      "eta_seconds": null,
+      "file_name": "x.mp4",
+      "rate_bytes_per_second": null,
+      "stage": "Telegram download",
+      "transfer_state": "warming_up"
+     },
+     1.0
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 0% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "Telegram transfer · video download 0% · 0.0 MB/s · ETA --:-- · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 0% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "\r"
+    ],
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 900,
+      "bytes_total": 0,
+      "current_item": "x.mp4",
+      "direction": "download",
+      "eta_seconds": 0,
+      "file_name": "x.mp4",
+      "rate_bytes_per_second": 310.3448275862093,
+      "stage": "Telegram download",
+      "transfer_state": "active"
+     },
+     1.0
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 0% · 0.0 MB/s · ETA 00:00 · x.mp4",
+     "Telegram transfer · video download 0% · 0.0 MB/s · ETA 00:00 · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 0% · 0.0 MB/s · ETA 00:00 · x.mp4",
+     "\r"
+    ],
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 900,
+      "bytes_total": 900,
+      "current_item": "x.mp4",
+      "direction": "download",
+      "eta_seconds": 0,
+      "file_name": "x.mp4",
+      "rate_bytes_per_second": 230.7692307692321,
+      "stage": "Telegram download",
+      "transfer_state": "complete"
+     },
+     0.25
+    ],
+    [
+     "runner",
+     "Telegram download complete: x.mp4 — 900.0 B in 4 s (0.0 MB/s)",
+     "Telegram download complete: x.mp4 — 900.0 B in 4 s (0.0 MB/s)"
+    ],
+    [
+     "print",
+     "Telegram download complete: x.mp4 — 900.0 B in 4 s (0.0 MB/s)",
+     "\n"
+    ],
+    [
+     "log",
+     "Telegram download complete: x.mp4 — 900.0 B in 4 s (0.0 MB/s)",
+     "SUCCESS",
+     "telegram_transfer.video_download_complete",
+     "J",
+     "Telegram video download",
+     {
+      "average_rate_mib_per_second": 0.0,
+      "bytes_total": 900,
+      "elapsed_seconds": 4.0,
+      "filename": "x.mp4"
+     }
+    ]
+   ],
+   "job": "J",
+   "kind": "download",
+   "label": "a download of unknown size",
+   "name": "x.mp4",
+   "steps": [
+    [
+     "d",
+     0,
+     0,
+     1000.1
+    ],
+    [
+     "d",
+     500,
+     0,
+     1000.5
+    ],
+    [
+     "d",
+     900,
+     0,
+     1003.0
+    ],
+    [
+     "c",
+     null,
+     1004.0
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 100,
+      "bytes_total": 3000,
+      "current_item": "x.mp4",
+      "direction": "download",
+      "eta_seconds": null,
+      "file_name": "x.mp4",
+      "rate_bytes_per_second": null,
+      "stage": "Telegram download",
+      "transfer_state": "warming_up"
+     },
+     1.0
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 3% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "Telegram transfer · video download 3% · 0.0 MB/s · ETA --:-- · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 3% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "\r"
+    ],
+    [
+     "log",
+     "Telegram video download 3% · 100/3,000 bytes · 0.0 MB/s · ETA --:-- · x.mp4",
+     "INFO",
+     "telegram_transfer.video_download_progress",
+     "J",
+     "Telegram video download",
+     {
+      "bytes_received": 100,
+      "bytes_remaining": 2900,
+      "bytes_total": 3000,
+      "eta_seconds": null,
+      "filename": "x.mp4",
+      "percent": 3,
+      "rate_mib_per_second": 0.0
+     }
+    ],
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 2048,
+      "bytes_total": 2048,
+      "current_item": "x.mp4",
+      "direction": "download",
+      "eta_seconds": null,
+      "file_name": "x.mp4",
+      "rate_bytes_per_second": null,
+      "stage": "Telegram download",
+      "transfer_state": "complete"
+     },
+     0.25
+    ],
+    [
+     "runner",
+     "Telegram download complete: x.mp4 — 2.0 KB in 2 s (0.0 MB/s)",
+     "Telegram download complete: x.mp4 — 2.0 KB in 2 s (0.0 MB/s)"
+    ],
+    [
+     "print",
+     "Telegram download complete: x.mp4 — 2.0 KB in 2 s (0.0 MB/s)",
+     "\n"
+    ],
+    [
+     "log",
+     "Telegram download complete: x.mp4 — 2.0 KB in 2 s (0.0 MB/s)",
+     "SUCCESS",
+     "telegram_transfer.video_download_complete",
+     "J",
+     "Telegram video download",
+     {
+      "average_rate_mib_per_second": 0.0,
+      "bytes_total": 2048,
+      "elapsed_seconds": 2.0,
+      "filename": "x.mp4"
+     }
+    ]
+   ],
+   "job": "J",
+   "kind": "download",
+   "label": "a download completed with its size",
+   "name": "x.mp4",
+   "steps": [
+    [
+     "d",
+     100,
+     3000,
+     1000.1
+    ],
+    [
+     "c",
+     2048,
+     1002.0
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 0,
+      "bytes_total": 0,
+      "current_item": "x.mp4",
+      "direction": "download",
+      "eta_seconds": null,
+      "file_name": "x.mp4",
+      "rate_bytes_per_second": null,
+      "stage": "Telegram download",
+      "transfer_state": "complete"
+     },
+     0.25
+    ],
+    [
+     "runner",
+     "Telegram download complete: x.mp4 — 0 bytes in 0 s (0.0 MB/s)",
+     "Telegram download complete: x.mp4 — 0 bytes in 0 s (0.0 MB/s)"
+    ],
+    [
+     "print",
+     "Telegram download complete: x.mp4 — 0 bytes in 0 s (0.0 MB/s)",
+     "\n"
+    ],
+    [
+     "log",
+     "Telegram download complete: x.mp4 — 0 bytes in 0 s (0.0 MB/s)",
+     "SUCCESS",
+     "telegram_transfer.video_download_complete",
+     "J",
+     "Telegram video download",
+     {
+      "average_rate_mib_per_second": 0.0,
+      "bytes_total": 0,
+      "elapsed_seconds": 0.0,
+      "filename": "x.mp4"
+     }
+    ]
+   ],
+   "job": "J",
+   "kind": "download",
+   "label": "a download completed with nothing",
+   "name": "x.mp4",
+   "steps": [
+    [
+     "c",
+     null,
+     1000.0
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 3000,
+      "bytes_total": 3000,
+      "current_item": "x.mp4",
+      "direction": "download",
+      "eta_seconds": null,
+      "file_name": "x.mp4",
+      "rate_bytes_per_second": null,
+      "stage": "Telegram download",
+      "transfer_state": "complete"
+     },
+     0.25
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 100% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "Telegram transfer · video download 100% · 0.0 MB/s · ETA --:-- · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 100% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "\n"
+    ],
+    [
+     "log",
+     "Telegram video download 100% · 3,000/3,000 bytes · 0.0 MB/s · ETA --:-- · x.mp4",
+     "SUCCESS",
+     "telegram_transfer.video_download_progress",
+     "J",
+     "Telegram video download",
+     {
+      "bytes_received": 3000,
+      "bytes_remaining": 0,
+      "bytes_total": 3000,
+      "eta_seconds": null,
+      "filename": "x.mp4",
+      "percent": 100,
+      "rate_mib_per_second": 0.0
+     }
+    ],
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 3000,
+      "bytes_total": 3000,
+      "current_item": "x.mp4",
+      "direction": "download",
+      "eta_seconds": null,
+      "file_name": "x.mp4",
+      "rate_bytes_per_second": null,
+      "stage": "Telegram download",
+      "transfer_state": "complete"
+     },
+     0.25
+    ],
+    [
+     "runner",
+     "Telegram download complete: x.mp4 — 2.9 KB in 0 s (2.9 MB/s)",
+     "Telegram download complete: x.mp4 — 2.9 KB in 0 s (2.9 MB/s)"
+    ],
+    [
+     "print",
+     "Telegram download complete: x.mp4 — 2.9 KB in 0 s (2.9 MB/s)",
+     "\n"
+    ],
+    [
+     "log",
+     "Telegram download complete: x.mp4 — 2.9 KB in 0 s (2.9 MB/s)",
+     "SUCCESS",
+     "telegram_transfer.video_download_complete",
+     "J",
+     "Telegram video download",
+     {
+      "average_rate_mib_per_second": 2.86,
+      "bytes_total": 3000,
+      "elapsed_seconds": 0.0,
+      "filename": "x.mp4"
+     }
+    ]
+   ],
+   "job": "J",
+   "kind": "download",
+   "label": "a download completed at once",
+   "name": "x.mp4",
+   "start": 1000.0,
+   "steps": [
+    [
+     "d",
+     3000,
+     3000,
+     1000.0
+    ],
+    [
+     "c",
+     null,
+     1000.0
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 5000000,
+      "bytes_total": 9000000,
+      "current_item": "x.mp4",
+      "direction": "download",
+      "eta_seconds": null,
+      "file_name": "x.mp4",
+      "rate_bytes_per_second": null,
+      "stage": "Telegram download",
+      "transfer_state": "warming_up"
+     },
+     1.0
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 55% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "Telegram transfer · video download 55% · 0.0 MB/s · ETA --:-- · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 55% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "\r"
+    ],
+    [
+     "log",
+     "Telegram video download 55% · 5,000,000/9,000,000 bytes · 0.0 MB/s · ETA --:-- · x.mp4",
+     "INFO",
+     "telegram_transfer.video_download_progress",
+     "J",
+     "Telegram video download",
+     {
+      "bytes_received": 5000000,
+      "bytes_remaining": 4000000,
+      "bytes_total": 9000000,
+      "eta_seconds": null,
+      "filename": "x.mp4",
+      "percent": 55,
+      "rate_mib_per_second": 0.0
+     }
+    ],
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 1000000,
+      "bytes_total": 9000000,
+      "current_item": "x.mp4",
+      "direction": "download",
+      "eta_seconds": null,
+      "file_name": "x.mp4",
+      "rate_bytes_per_second": null,
+      "stage": "Telegram download",
+      "transfer_state": "warming_up"
+     },
+     1.0
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 11% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "Telegram transfer · video download 11% · 0.0 MB/s · ETA --:-- · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 11% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "\r"
+    ],
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 9000000,
+      "bytes_total": 9000000,
+      "current_item": "x.mp4",
+      "direction": "download",
+      "eta_seconds": 0,
+      "file_name": "x.mp4",
+      "rate_bytes_per_second": 1600000.0,
+      "stage": "Telegram download",
+      "transfer_state": "complete"
+     },
+     0.25
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 100% · 1.5 MB/s · ETA 00:00 · x.mp4",
+     "Telegram transfer · video download 100% · 1.5 MB/s · ETA 00:00 · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 100% · 1.5 MB/s · ETA 00:00 · x.mp4",
+     "\n"
+    ],
+    [
+     "log",
+     "Telegram video download 100% · 9,000,000/9,000,000 bytes · 1.5 MB/s · ETA 00:00 · x.mp4",
+     "SUCCESS",
+     "telegram_transfer.video_download_progress",
+     "J",
+     "Telegram video download",
+     {
+      "bytes_received": 9000000,
+      "bytes_remaining": 0,
+      "bytes_total": 9000000,
+      "eta_seconds": 0,
+      "filename": "x.mp4",
+      "percent": 100,
+      "rate_mib_per_second": 1.53
+     }
+    ]
+   ],
+   "job": "J",
+   "kind": "download",
+   "label": "a download that goes backwards",
+   "name": "x.mp4",
+   "steps": [
+    [
+     "d",
+     5000000,
+     9000000,
+     1003.0
+    ],
+    [
+     "d",
+     1000000,
+     9000000,
+     1004.0
+    ],
+    [
+     "d",
+     9000000,
+     9000000,
+     1009.0
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "\rUpload:  50.00% | 500.0 B/1000.0 B",
+     ""
+    ],
+    [
+     "print",
+     "\rUpload: 100.00% | 1000.0 B/1000.0 B",
+     ""
+    ],
+    [
+     "print",
+     "\rUpload:   0.00% | 5.0 B/0.0 B",
+     ""
+    ]
+   ],
+   "kind": "printer",
+   "label": "Upload",
+   "label_": "Upload",
+   "steps": [
+    [
+     "d",
+     0,
+     1000,
+     1000.1
+    ],
+    [
+     "d",
+     10,
+     1000,
+     1000.2
+    ],
+    [
+     "d",
+     500,
+     1000,
+     1000.5
+    ],
+    [
+     "d",
+     1000,
+     1000,
+     1000.6
+    ],
+    [
+     "d",
+     5,
+     0,
+     1001.0
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "\rUpload rate:  20.00% | 9.5 MB/47.7 MB | 4.8 MB/s | ETA 00:08",
+     ""
+    ],
+    [
+     "print",
+     "\rUpload rate: 100.00% | 47.7 MB/47.7 MB | 15.9 MB/s | ETA 00:00",
+     ""
+    ],
+    [
+     "print",
+     "\rUpload rate:   0.05% | 1.9 GB/3.6 TB | 476.8 MB/s | ETA 2:13:16",
+     ""
+    ],
+    [
+     "print",
+     "\rUpload rate:   0.00% | 1.0 B/838.2 GB | 0.0 MB/s | ETA 249999999:59:59",
+     ""
+    ],
+    [
+     "print",
+     "\rUpload rate:   0.00% | 0.0 B/0.0 B | 0.0 MB/s | ETA 00:00",
+     ""
+    ]
+   ],
+   "kind": "printer",
+   "label": "Upload rate",
+   "steps": [
+    [
+     "d",
+     0,
+     50000000,
+     1000.1
+    ],
+    [
+     "d",
+     10000000,
+     50000000,
+     1002.0
+    ],
+    [
+     "d",
+     49999000,
+     50000000,
+     1003.0
+    ],
+    [
+     "d",
+     2000000000,
+     4000000000000,
+     1004.0
+    ],
+    [
+     "d",
+     1,
+     900000000000,
+     1005.0
+    ],
+    [
+     "d",
+     0,
+     0,
+     1006.0
+    ]
+   ],
+   "with_rate": true
+  },
+  {
+   "calls": [
+    [
+     "runner",
+     "Converting to MP4 · 0% · ETA --:-- · nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+     "Converting to MP4 · 0% · ETA --:-- · nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+    ],
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 0,
+      "bytes_total": 100,
+      "current_item": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.mkv",
+      "direction": "convert",
+      "eta_seconds": null,
+      "file_name": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.mkv",
+      "stage": "Converting to MP4",
+      "transfer_state": "active"
+     },
+     1.0
+    ],
+    [
+     "print",
+     "Converting to MP4 · 0% · ETA --:-- · nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.mkv",
+     "\n"
+    ],
+    [
+     "log",
+     "Converting to MP4 · 0% · ETA --:-- · nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.mkv",
+     "INFO",
+     "telegram_transfer.conversion_progress",
+     "J",
+     "Converting to MP4",
+     {
+      "filename": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.mkv",
+      "percent": 0
+     }
+    ],
+    [
+     "runner",
+     "Converting to MP4 · 3% · ETA 0:48 · nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+     "Converting to MP4 · 3% · ETA 0:48 · nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+    ],
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 3,
+      "bytes_total": 100,
+      "current_item": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.mkv",
+      "direction": "convert",
+      "eta_seconds": 48.50000000000001,
+      "file_name": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.mkv",
+      "stage": "Converting to MP4",
+      "transfer_state": "active"
+     },
+     1.0
+    ]
+   ],
+   "job": "J",
+   "kind": "convert",
+   "label": "a conversion with a long name",
+   "name": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn.mkv",
+   "steps": [
+    [
+     "p",
+     0.0,
+     1000.5
+    ],
+    [
+     "p",
+     0.01,
+     1001.0
+    ],
+    [
+     "p",
+     0.03,
+     1001.5
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "runner",
+     "Converting to MP4 · 1% · ETA --:-- · a.avi",
+     "Converting to MP4 · 1% · ETA --:-- · a.avi"
+    ],
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 1,
+      "bytes_total": 100,
+      "current_item": "a.avi",
+      "direction": "convert",
+      "eta_seconds": null,
+      "file_name": "a.avi",
+      "stage": "Converting to MP4",
+      "transfer_state": "active"
+     },
+     1.0
+    ],
+    [
+     "print",
+     "Converting to MP4 · 1% · ETA --:-- · a.avi",
+     "\n"
+    ],
+    [
+     "log",
+     "Converting to MP4 · 1% · ETA --:-- · a.avi",
+     "INFO",
+     "telegram_transfer.conversion_progress",
+     "J",
+     "Converting to MP4",
+     {
+      "filename": "a.avi",
+      "percent": 1
+     }
+    ],
+    [
+     "runner",
+     "Converting to MP4 · 2% · ETA 1:56 · a.avi",
+     "Converting to MP4 · 2% · ETA 1:56 · a.avi"
+    ],
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 2,
+      "bytes_total": 100,
+      "current_item": "a.avi",
+      "direction": "convert",
+      "eta_seconds": 116.54761904761904,
+      "file_name": "a.avi",
+      "stage": "Converting to MP4",
+      "transfer_state": "active"
+     },
+     1.0
+    ]
+   ],
+   "job": "J",
+   "kind": "convert",
+   "label": "a conversion's first percent",
+   "name": "a.avi",
+   "steps": [
+    [
+     "p",
+     0.01,
+     1001.0
+    ],
+    [
+     "p",
+     0.021,
+     1002.5
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 0,
+      "bytes_total": 100,
+      "current_item": "x.mp4",
+      "direction": "download",
+      "eta_seconds": null,
+      "file_name": "x.mp4",
+      "rate_bytes_per_second": null,
+      "stage": "Telegram download",
+      "transfer_state": "warming_up"
+     },
+     1.0
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 0% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "Telegram transfer · video download 0% · 0.0 MB/s · ETA --:-- · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 0% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "\r"
+    ],
+    [
+     "log",
+     "Telegram video download 0% · 0/100 bytes · 0.0 MB/s · ETA --:-- · x.mp4",
+     "INFO",
+     "telegram_transfer.video_download_progress",
+     "J",
+     "Telegram video download",
+     {
+      "bytes_received": 0,
+      "bytes_remaining": 100,
+      "bytes_total": 100,
+      "eta_seconds": null,
+      "filename": "x.mp4",
+      "percent": 0,
+      "rate_mib_per_second": 0.0
+     }
+    ],
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 100,
+      "bytes_total": 100,
+      "current_item": "x.mp4",
+      "direction": "download",
+      "eta_seconds": null,
+      "file_name": "x.mp4",
+      "rate_bytes_per_second": null,
+      "stage": "Telegram download",
+      "transfer_state": "complete"
+     },
+     0.25
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 100% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "Telegram transfer · video download 100% · 0.0 MB/s · ETA --:-- · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 100% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "\n"
+    ],
+    [
+     "log",
+     "Telegram video download 100% · 100/100 bytes · 0.0 MB/s · ETA --:-- · x.mp4",
+     "SUCCESS",
+     "telegram_transfer.video_download_progress",
+     "J",
+     "Telegram video download",
+     {
+      "bytes_received": 100,
+      "bytes_remaining": 0,
+      "bytes_total": 100,
+      "eta_seconds": null,
+      "filename": "x.mp4",
+      "percent": 100,
+      "rate_mib_per_second": 0.0
+     }
+    ]
+   ],
+   "job": "J",
+   "kind": "download",
+   "label": "a download that ends at once",
+   "name": "x.mp4",
+   "steps": [
+    [
+     "d",
+     0,
+     100,
+     1000.1
+    ],
+    [
+     "d",
+     100,
+     100,
+     1000.2
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 100,
+      "bytes_total": 3000,
+      "current_item": "x.mp4",
+      "direction": "download",
+      "eta_seconds": null,
+      "file_name": "x.mp4",
+      "rate_bytes_per_second": null,
+      "stage": "Telegram download",
+      "transfer_state": "warming_up"
+     },
+     1.0
+    ],
+    [
+     "runner",
+     "Telegram transfer · video download 3% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "Telegram transfer · video download 3% · 0.0 MB/s · ETA --:-- · x.mp4"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 3% · 0.0 MB/s · ETA --:-- · x.mp4",
+     "\r"
+    ],
+    [
+     "log",
+     "Telegram video download 3% · 100/3,000 bytes · 0.0 MB/s · ETA --:-- · x.mp4",
+     "INFO",
+     "telegram_transfer.video_download_progress",
+     "J",
+     "Telegram video download",
+     {
+      "bytes_received": 100,
+      "bytes_remaining": 2900,
+      "bytes_total": 3000,
+      "eta_seconds": null,
+      "filename": "x.mp4",
+      "percent": 3,
+      "rate_mib_per_second": 0.0
+     }
+    ],
+    [
+     "telemetry",
+     "J",
+     {
+      "bytes_done": 0,
+      "bytes_total": 3000,
+      "current_item": "x.mp4",
+      "direction": "download",
+      "eta_seconds": null,
+      "file_name": "x.mp4",
+      "rate_bytes_per_second": null,
+      "stage": "Telegram download",
+      "transfer_state": "complete"
+     },
+     0.25
+    ],
+    [
+     "runner",
+     "Telegram download complete: x.mp4 — 0 bytes in 2 s (0.0 MB/s)",
+     "Telegram download complete: x.mp4 — 0 bytes in 2 s (0.0 MB/s)"
+    ],
+    [
+     "print",
+     "Telegram download complete: x.mp4 — 0 bytes in 2 s (0.0 MB/s)",
+     "\n"
+    ],
+    [
+     "log",
+     "Telegram download complete: x.mp4 — 0 bytes in 2 s (0.0 MB/s)",
+     "SUCCESS",
+     "telegram_transfer.video_download_complete",
+     "J",
+     "Telegram video download",
+     {
+      "average_rate_mib_per_second": 0.0,
+      "bytes_total": 0,
+      "elapsed_seconds": 2.0,
+      "filename": "x.mp4"
+     }
+    ]
+   ],
+   "job": "J",
+   "kind": "download",
+   "label": "a download completed with no bytes",
+   "name": "x.mp4",
+   "steps": [
+    [
+     "d",
+     100,
+     3000,
+     1000.1
+    ],
+    [
+     "c",
+     0,
+     1002.0
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "\rEdges: 100.00% | 10.0 B/10.0 B | 0.0 MB/s | ETA 00:00",
+     ""
+    ],
+    [
+     "print",
+     "\rEdges:   0.03% | 1000.0 B/3.4 MB | 0.0 MB/s | ETA 1:00:00",
+     ""
+    ],
+    [
+     "print",
+     "\rEdges:   0.00% | -5000.0 B/0.0 B | 0.0 MB/s | ETA 00:00",
+     ""
+    ]
+   ],
+   "kind": "printer",
+   "label": "Edges",
+   "start": 1000.0,
+   "steps": [
+    [
+     "d",
+     10,
+     10,
+     1000.0
+    ],
+    [
+     "d",
+     1000,
+     3601000,
+     1001.0
+    ],
+    [
+     "d",
+     -5000,
+     0,
+     1002.0
+    ]
+   ],
+   "with_rate": true
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "\nStatus: FloodWait 5 s",
+     "\n"
+    ],
+    [
+     "print",
+     "\nStatus: ",
+     "\n"
+    ]
+   ],
+   "kind": "status",
+   "label": "Status",
+   "steps": [
+    [
+     "s",
+     "FloodWait 5 s",
+     5,
+     1000.0
+    ],
+    [
+     "s",
+     "",
+     0,
+     1001.0
+    ]
+   ]
+  },
+  {
+   "answers": [
+    "",
+    "   ",
+    "\t x \n"
+   ],
+   "calls": [
+    [
+     "input",
+     "Name: "
+    ],
+    [
+     "input",
+     "Name: "
+    ],
+    [
+     "input",
+     "Name: "
+    ],
+    [
+     "result",
+     "x"
+    ]
+   ],
+   "kind": "ask",
+   "label": "ask until answered",
+   "prompt": "Name: "
+  }
+ ]
+}
