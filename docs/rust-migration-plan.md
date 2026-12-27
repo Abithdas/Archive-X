@@ -348,7 +348,8 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
    - Batch 66 done (see the log): the transfer job's candidate scan (`ax_telegram::transfer_scan`), through a completed Archive X inventory or window by window through the channel.
    - Batch 67 done (see the log): the transfer job's destination duplicate check through Telegram (`ax_telegram::transfer_destination`).
    - Batch 68 done (see the log): the transfer job's copy of one message to its destination (`ax_telegram::transfer_copy`).
-   - Batch 69 done (see the log): what the transfer job saves once a copy checked out (`ax_telegram::transfer_verified`): the delivery ledger's record of the pair, the playback assets, the caption sync and the destination's document registry. The transfer's per-item processing (`_media_post_pair`) is next.
+   - Batch 69 done (see the log): what the transfer job saves once a copy checked out (`ax_telegram::transfer_verified`): the delivery ledger's record of the pair, the playback assets, the caption sync and the destination's document registry.
+   - Batch 70 done (see the log): the first half of moving one item in a transfer (`ax_telegram::transfer_post`), from the source refresh to the copied video and its contact sheet. The second half (verifying, recording and removing the source: `_bookkeep_verified_move`, `_media_finish_moves`) is next.
    - Batch 4 done (see the log): one long-lived Rust process (`ax-server tool serve`) takes Python's hand-overs, so a write costs a line on a pipe, not a process start.
 2. ~~**Migrations:** the 42 `_migrate_*` / `ensure_*` steps, one test per step:~~ Done (see the log, two batches):
    - run each old database through Python and through Rust, then compare the schema and every row;
