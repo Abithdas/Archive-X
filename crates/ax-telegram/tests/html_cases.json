@@ -667,7 +667,7 @@
     "class": "MessageEntityTextUrl",
     "length": 1,
     "offset": 0,
-    "url": "?a=1&copy=2"
+    "url": "?a=1©=2"
    }
   ],
   "html": "<a href=\"?a=1&copy=2\">c</a>",
@@ -679,7 +679,7 @@
     "class": "MessageEntityTextUrl",
     "length": 1,
     "offset": 0,
-    "url": "?a&b©c&copyd&eɯ&zz;"
+    "url": "?a&b©c©d&eɯ&zz;"
    }
   ],
   "html": "<a href=\"?a&amp;b&copy;c&copyd&#38;e&#x26f&zz;\">d</a>",

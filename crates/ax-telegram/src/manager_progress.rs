@@ -64,7 +64,7 @@ impl ConversionProgress {
         }
         self.last = now;
         let elapsed = now - self.started;
-        let eta = (fraction > 0.02).then(|| elapsed * (1.0 - fraction) / fraction);
+        let eta = (fraction > 0.02).then_some(elapsed * (1.0 - fraction) / fraction);
         let eta_text = match eta {
             Some(e) => format!("{}:{:02}", (e / 60.0).floor() as i64, e.rem_euclid(60.0) as i64),
             None => "--:--".into(),

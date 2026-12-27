@@ -247,7 +247,7 @@ fn add_ids(target: &mut Ids, source: &str, raw_ids: Option<&Value>) -> Option<()
 /// `mapped_video_entity_context`, as far as the conflict check uses it: the canonical keys of the names (empty keys left out, as its
 /// `unique` does) and the provider ids, of performers and of studios.
 #[derive(Default)]
-struct Context {
+pub(crate) struct Context {
     performer_keys: HashSet<String>,
     performer_ids: Ids,
     studio_keys: HashSet<String>,
@@ -306,7 +306,7 @@ fn collect_ids(v: ValueRef<'_>, target: &mut Ids) -> Option<()> {
     Some(())
 }
 
-fn context(c: &Connection, video: i64) -> ax_db::rusqlite::Result<Option<Context>> {
+pub(crate) fn context(c: &Connection, video: i64) -> ax_db::rusqlite::Result<Option<Context>> {
     let mut ctx = Context::default();
     let mut names = Vec::new();
     let mut stmt = c.prepare_cached(
@@ -381,7 +381,7 @@ fn add_name(names: &mut HashSet<String>, v: Option<&Value>, also_empty: bool) ->
 }
 
 /// `candidate_mapping_conflicts(...)` is not empty; `None` hands off.
-fn conflicts(ctx: &Context, candidate: &Map<String, Value>) -> Option<bool> {
+pub(crate) fn conflicts(ctx: &Context, candidate: &Map<String, Value>) -> Option<bool> {
     let provider = text_or_empty(first(candidate, &["source", "provider"]))?;
     let provider = py_strip(&provider).to_string();
     if !ctx.performer_keys.is_empty() {

@@ -127,7 +127,7 @@ impl<H: TransferHost> Run<'_, H> {
         if self.pending.is_empty() {
             return Ok(());
         }
-        let group: Vec<_> = self.pending.drain(..).collect();
+        let group: Vec<_> = std::mem::take(&mut self.pending);
         self.host.timer_batch(group.len());
         self.host.print(&format!("\n  FINISHING {} posted video(s) together: verify, record, delete from the source", group.len()));
         let mut names = vec![];

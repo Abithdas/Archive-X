@@ -307,7 +307,9 @@ impl Parser {
                     text = text[1..text.len() - 1].to_string();
                 }
                 if !text.is_empty() {
-                    text = unescape_attr(&text.chars().collect::<Vec<char>>());
+                    // Python 3.12 (the version the app ships) runs `html.unescape` over the whole value; 3.13 reads names more strictly
+                    // there (`&copy=2` stays as written), so the vectors are recorded with 3.12, as CI checks them
+                    text = crate::caption::unescape(&text);
                 }
                 value = Some(text);
                 k = v;
@@ -365,58 +367,6 @@ fn find(raw: &[char], from: usize, what: &[char]) -> Option<usize> {
 fn py_int(v: &str) -> Option<i64> {
     let t = v.trim_matches(is_py_space).replace('_', "");
     t.parse().ok()
-}
-
-/// `_unescape_attrvalue`: in an attribute, a number reference is read, and a name only when it is exactly one of HTML5's and no `=`
-/// follows it (`&copy=2` in a link stays as written).
-fn unescape_attr(raw: &[char]) -> String {
-    let n = raw.len();
-    let mut out = String::with_capacity(n);
-    let mut i = 0;
-    while i < n {
-        if raw[i] != '&' {
-            out.push(raw[i]);
-            i += 1;
-            continue;
-        }
-        let mut k = i + 1;
-        let numeric = raw.get(k) == Some(&'#');
-        if numeric {
-            k += 1;
-            let hex = matches!(raw.get(k), Some('x') | Some('X'));
-            if hex {
-                k += 1;
-            }
-            let start = k;
-            while k < n && (if hex { raw[k].is_ascii_hexdigit() } else { raw[k].is_ascii_digit() }) {
-                k += 1;
-            }
-            if k == start {
-                out.push('&');
-                i += 1;
-                continue;
-            }
-        } else if raw.get(k).is_some_and(|c| c.is_ascii_alphabetic()) {
-            while k < n && raw[k].is_ascii_alphanumeric() {
-                k += 1;
-            }
-        } else {
-            out.push('&');
-            i += 1;
-            continue;
-        }
-        if k < n && (raw[k] == ';' || raw[k] == '=') {
-            k += 1;
-        }
-        let reference: String = raw[i..k].iter().collect();
-        if numeric || (!reference.ends_with('=') && crate::caption::is_html5_entity(&reference[1..])) {
-            out.push_str(&crate::caption::unescape(&reference));
-        } else {
-            out.push_str(&reference);
-        }
-        i = k;
-    }
-    out
 }
 
 /// `html.unescape` ([`crate::caption::unescape`]).

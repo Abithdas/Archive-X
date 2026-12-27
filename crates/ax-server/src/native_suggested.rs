@@ -88,7 +88,8 @@ pub(crate) fn column_text(v: ValueRef<'_>) -> Option<String> {
 fn json_column(v: ValueRef<'_>) -> Option<Value> {
     match v {
         ValueRef::Null | ValueRef::Text([]) | ValueRef::Integer(0) => Some(Value::Object(Map::new())),
-        ValueRef::Text(t) => serde_json::from_str(std::str::from_utf8(t).ok()?).ok(),
+        // text Python's json refuses as well is caught by candidate_display_fields: {}
+        ValueRef::Text(t) => crate::native_scene_review::loads(std::str::from_utf8(t).ok()?)?.or_else(|| Some(Value::Object(Map::new()))),
         _ => None, // json.loads reads bytes, and refuses a number with an error the caller catches
     }
 }
@@ -104,7 +105,7 @@ pub(crate) fn norm(s: &str) -> Option<String> {
 }
 
 /// `candidate_display_fields(suggestion)`.
-fn display_fields(row: &Row<'_>) -> ax_db::rusqlite::Result<Option<Map<String, Value>>> {
+pub(crate) fn display_fields(row: &Row<'_>) -> ax_db::rusqlite::Result<Option<Map<String, Value>>> {
     let Some(payload) = json_column(row.get_ref("payload")?) else { return Ok(None) };
     let payload = match payload {
         Value::Object(o) => o,

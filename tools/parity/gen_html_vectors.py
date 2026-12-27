@@ -76,6 +76,11 @@ def record() -> list[dict]:
 
 
 def main() -> int:
+    # html.parser reads links' entity names differently from 3.13 on (`&copy=2` is kept as written there); the app ships 3.12 and CI
+    # checks with it, so the answers are Python 3.12's
+    if sys.version_info[:2] != (3, 12):
+        print(f"run this with Python 3.12 (the version the app ships), not {sys.version.split()[0]}")
+        return 1
     text = json.dumps(record(), sort_keys=True, indent=1, ensure_ascii=False) + "\n"
     if "--check" in sys.argv:
         if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:

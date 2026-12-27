@@ -66,3 +66,6 @@ INSERT INTO metadata_suggestions(id,video_id,provider,provider_record_id,confide
   (24,2,'tpdb','r24','LOW',0.3,NULL,'{"studio": "!!!"}','PENDING','2025-01-01','2025-01-01'),
   (25,11,'tpdb','r25','LOW',0.3,NULL,'{"source": "stashdb", "studio": "Different", "studio_id": "t-9", "field_provenance": {"studio_id": "tpdb"}}','PENDING','2025-01-01','2025-01-01'),
   (26,13,'tpdb','r26','LOW',-0.3,NULL,'{}','PENDING','2025-01-01','2025-01-01');
+-- the performer a suggestion names, and a payload with both an image and a thumbnail (read by /api/media/suggestions too)
+UPDATE metadata_suggestions SET suggested_performer_id=21, suggested_performer_name='Ava Stone', payload=json_set(payload,'$.thumbnail','https://t/1')
+ WHERE id=1;

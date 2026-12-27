@@ -92,6 +92,7 @@ pub const ROUTES: &[&str] = &[
     "operations_workflows",
     "caption_sync_state",
     "automation_config",
+    "media_suggestions",
     "snapshot_suggestions",
     "screen_of_media",
     "screen_calendar",
@@ -448,6 +449,7 @@ impl Native {
             "/api/operations/workflows" => ("operations_workflows", None),
             "/api/media/caption-sync" => ("caption_sync_state", None),
             "/api/operations/automation/config" => ("automation_config", None),
+            "/api/media/suggestions" => ("media_suggestions", None),
             "/api/media/snapshot-suggestions" => ("snapshot_suggestions", None),
             "/api/screen/of-media" => ("screen_of_media", None),
             "/api/screen/calendar.ics" => ("screen_calendar", None),
@@ -670,6 +672,11 @@ impl Native {
             }
             "operations_workflows" => {
                 let resp = self.operations_workflows(headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "media_suggestions" => {
+                let resp = self.media_suggestions(query, headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }

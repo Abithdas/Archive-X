@@ -1995,3 +1995,76 @@ async fn the_workflow_registry_and_caption_sync_state_are_pythons() {
         assert_eq!(get(door.addr, path, "").await.status, 401, "{path}");
     }
 }
+
+#[tokio::test]
+async fn the_media_suggestions_are_pythons_and_keep_to_this_mode() {
+    let snapshot: serde_json::Value = serde_json::from_str(include_str!("../../ax-db/schema/schema.json")).unwrap();
+    let (door, _) = start_door_over(&["media_suggestions"], false, Duration::from_secs(300), |c| {
+        for t in ["settings", "media", "performers", "studios", "video_performers", "local_video_performers", "video_studios", "metadata_suggestions"] {
+            create_table(c, &snapshot, t);
+        }
+        c.execute_batch("CREATE VIEW archive_x_library_media AS SELECT * FROM media;").unwrap();
+        c.execute_batch(include_str!("scene_review.sql")).unwrap();
+    })
+    .await;
+    let c = Connection::open(&door.db).unwrap();
+    // Python's own route behind its own content filter (tools/tests/test_rust_media_suggestions.py keeps the file Python's)
+    let expected: serde_json::Value = serde_json::from_str(include_str!("media_suggestions_expected.json")).unwrap();
+    let mut rust = 0;
+    for mode in ["sfw", "nsfw"] {
+        c.execute("UPDATE settings SET value=?1 WHERE key='content_mode'", [format!("\"{mode}\"")]).unwrap();
+        for (path, answer) in expected[mode].as_object().unwrap() {
+            let r = get(door.addr, path, AUTH).await;
+            // 500: a payload that is not an object, which Python fails on. Video 102 in SFW: a studio that is a list or an object, which
+            // Python writes with str() (the suggested-videos route leaves the same to Python).
+            if answer[0] == 500 || (mode == "sfw" && path.ends_with("message_id=102")) {
+                assert_eq!(r.headers["x-served-by"], "python", "{mode} {path}");
+                continue;
+            }
+            assert_eq!((r.status, r.headers["x-served-by"].as_str()), (answer[0].as_u64().unwrap() as u16, "rust"), "{mode} {path}");
+            assert_eq!(String::from_utf8(r.body).unwrap(), answer[1].as_str().unwrap(), "{mode} {path}");
+            rust += 1;
+        }
+    }
+    assert!(rust >= 50);
+    c.execute("UPDATE settings SET value='\"sfw\"' WHERE key='content_mode'", []).unwrap();
+    let addr = door.addr;
+    let python = |path: &'static str, why: &'static str| async move {
+        assert_eq!(get(addr, path, AUTH).await.headers["x-served-by"], "python", "{why}");
+    };
+    const ONE: &str = "/api/media/suggestions?channel_id=-501&message_id=101";
+    python("/api/media/suggestions?channel_id=-501&message_id=%2B101", "a sign int() reads").await;
+    python("/api/media/suggestions?channel_id=-501&message_id=%20101", "spaces int() strips").await;
+    python("/api/media/suggestions?channel_id=-501&message_id=101&message_id=102", "a repeated parameter").await;
+    // what Python reads or writes its own way; each is put back before the next
+    for (set, undo, why) in [
+        (
+            "payload='{\"title\": NaN}' WHERE id=1",
+            "payload=(SELECT payload FROM metadata_suggestions WHERE id=1) WHERE id=1",
+            "NaN, which Python's json reads",
+        ),
+        ("payload='{\"title\": 1e20}' WHERE id=2", "payload='{}' WHERE id=2", "a float Python writes with an exponent"),
+        ("payload='{\"thumbnail\": 1e-7}' WHERE id=2", "payload='{}' WHERE id=2", "a small float in the image"),
+        ("payload='{\"site\": -0.0}' WHERE id=2", "payload='{}' WHERE id=2", "minus zero as the studio"),
+        ("payload=x'7b7d' WHERE id=2", "payload='{}' WHERE id=2", "bytes"),
+        ("payload=5 WHERE id=2", "payload='{}' WHERE id=2", "a number, which json.loads refuses"),
+        ("score=1e-7 WHERE id=2", "score=0.5 WHERE id=2", "a score Python writes with an exponent"),
+    ] {
+        let before: String = c.query_row("SELECT COALESCE(CAST(payload AS TEXT),'') FROM metadata_suggestions WHERE id=1", [], |r| r.get(0)).unwrap();
+        c.execute_batch(&format!("UPDATE metadata_suggestions SET {set};")).unwrap();
+        python(ONE, why).await;
+        if undo.starts_with("payload=(") {
+            c.execute("UPDATE metadata_suggestions SET payload=?1 WHERE id=1", [before]).unwrap();
+        } else {
+            c.execute_batch(&format!("UPDATE metadata_suggestions SET {undo};")).unwrap();
+        }
+    }
+    // a video numbered 0 has no suggestions for Python (`if not media_id: return []`), even with one stored under 0
+    c.execute_batch("UPDATE media SET id=0 WHERE id=1; UPDATE metadata_suggestions SET video_id=0 WHERE video_id=1;").unwrap();
+    let r = get(door.addr, ONE, AUTH).await;
+    assert_eq!((r.headers["x-served-by"].as_str(), String::from_utf8(r.body).unwrap().as_str()), ("rust", "[]"));
+    c.execute_batch("UPDATE media SET id=1 WHERE id=0; UPDATE metadata_suggestions SET video_id=1 WHERE video_id=0;").unwrap();
+    c.execute_batch("UPDATE media SET id=CAST(id AS TEXT)||'x' WHERE id=1;").unwrap();
+    python(ONE, "an id that is not a number").await;
+    assert_eq!(get(door.addr, ONE, "").await.status, 401);
+}
