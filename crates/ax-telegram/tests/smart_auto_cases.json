@@ -1,0 +1,2409 @@
+{
+ "auto": [
+  {
+   "calls": [
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM TRANSFER MANAGER — SMART AUTO"
+    ],
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     "One guided workflow: smart routing + vertical/mobile handling +"
+    ],
+    [
+     "print",
+     "missing-thumbnail/orphan repair + duplicate cleanup."
+    ],
+    [
+     "print",
+     "Safety: every destructive action remains COPY -> VERIFY -> DELETE."
+    ],
+    [
+     "login"
+    ],
+    [
+     "get_me"
+    ],
+    [
+     "print",
+     "\nLogged in as: Ann"
+    ],
+    [
+     "load_catalog"
+    ],
+    [
+     "print",
+     "\nChannel list loaded ONCE. Channel numbers remain fixed for this run."
+    ],
+    [
+     "choose",
+     "SOURCE",
+     [],
+     null,
+     true
+    ],
+    [
+     "print",
+     "\nSMART ROUTING DESTINATIONS"
+    ],
+    [
+     "print",
+     "  MAIN       = normal streamable videos"
+    ],
+    [
+     "print",
+     "  MISSING    = streamable videos without thumbnails"
+    ],
+    [
+     "print",
+     "  VERTICAL   = portrait / mobile videos"
+    ],
+    [
+     "print",
+     "  FILE       = conversion-failed / non-streamable fallback"
+    ],
+    [
+     "choose",
+     "DESTINATION — MAIN STREAMABLE",
+     [
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — MISSING THUMBNAIL",
+     [
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — VERTICAL",
+     [
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — NON-STREAMABLE FILE",
+     [
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "REPAIR DESTINATION",
+     [
+      -204,
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "TRASH DESTINATION",
+     [
+      -205,
+      -204,
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "print",
+     "\n===================================================================================================="
+    ],
+    [
+     "print",
+     " SMART AUTO CONFIGURATION"
+    ],
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     "Source                 : Source"
+    ],
+    [
+     "print",
+     "Main destination      : Main"
+    ],
+    [
+     "print",
+     "Missing-thumbnail     : missing_u"
+    ],
+    [
+     "print",
+     "Vertical/mobile       : Vertical"
+    ],
+    [
+     "print",
+     "Non-streamable FILE   : -204"
+    ],
+    [
+     "print",
+     "Repair destination    : Repair"
+    ],
+    [
+     "print",
+     "Trash destination     : Trash"
+    ],
+    [
+     "print",
+     "\nThe single approval below enables all phases. Failed items stay in source."
+    ],
+    [
+     "ask_yes_no",
+     "Start Smart Auto? This may delete source messages after verification.",
+     false
+    ],
+    [
+     "print",
+     "\n####################################################################################################"
+    ],
+    [
+     "print",
+     " PHASE 1/3 — SMART ROUTING / CONTENT MOVES"
+    ],
+    [
+     "print",
+     "####################################################################################################"
+    ],
+    [
+     "smart_router",
+     {
+      "destinations_override": {
+       "MAIN_STREAMABLE": -201,
+       "MISSING_THUMBNAIL": -202,
+       "NON_STREAMABLE_FILE": -204,
+       "VERTICAL": -203
+      },
+      "source": -100
+     }
+    ],
+    [
+     "print",
+     "\n####################################################################################################"
+    ],
+    [
+     "print",
+     " PHASE 2/3 — THUMBNAIL / ORPHAN ORGANIZER"
+    ],
+    [
+     "print",
+     "####################################################################################################"
+    ],
+    [
+     "organizer",
+     {
+      "repair_override": -205,
+      "source": -100,
+      "trash_override": -300
+     }
+    ],
+    [
+     "print",
+     "\n####################################################################################################"
+    ],
+    [
+     "print",
+     " PHASE 3/3 — DUPLICATE CLEANUP"
+    ],
+    [
+     "print",
+     "####################################################################################################"
+    ],
+    [
+     "duplicate_finder",
+     {
+      "source": -100,
+      "trash_override": -300
+     }
+    ],
+    [
+     "print",
+     "\n===================================================================================================="
+    ],
+    [
+     "print",
+     " SMART AUTO COMPLETE"
+    ],
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     "All Telegram transfer workflows were processed through one shared session."
+    ],
+    [
+     "print",
+     "Verified failures remain in the source for a later retry."
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "label": "all three phases",
+   "result": {
+    "ok": true
+   }
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM TRANSFER MANAGER — SMART AUTO"
+    ],
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     "One guided workflow: smart routing + vertical/mobile handling +"
+    ],
+    [
+     "print",
+     "missing-thumbnail/orphan repair + duplicate cleanup."
+    ],
+    [
+     "print",
+     "Safety: every destructive action remains COPY -> VERIFY -> DELETE."
+    ],
+    [
+     "login"
+    ],
+    [
+     "get_me"
+    ],
+    [
+     "print",
+     "\nLogged in as: ann"
+    ],
+    [
+     "load_catalog"
+    ],
+    [
+     "print",
+     "\nChannel list loaded ONCE. Channel numbers remain fixed for this run."
+    ],
+    [
+     "choose",
+     "SOURCE",
+     [],
+     null,
+     true
+    ],
+    [
+     "print",
+     "\nSMART ROUTING DESTINATIONS"
+    ],
+    [
+     "print",
+     "  MAIN       = normal streamable videos"
+    ],
+    [
+     "print",
+     "  MISSING    = streamable videos without thumbnails"
+    ],
+    [
+     "print",
+     "  VERTICAL   = portrait / mobile videos"
+    ],
+    [
+     "print",
+     "  FILE       = conversion-failed / non-streamable fallback"
+    ],
+    [
+     "choose",
+     "DESTINATION — MAIN STREAMABLE",
+     [
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — MISSING THUMBNAIL",
+     [
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — VERTICAL",
+     [
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — NON-STREAMABLE FILE",
+     [
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "REPAIR DESTINATION",
+     [
+      -204,
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "TRASH DESTINATION",
+     [
+      -205,
+      -204,
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "print",
+     "\n===================================================================================================="
+    ],
+    [
+     "print",
+     " SMART AUTO CONFIGURATION"
+    ],
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     "Source                 : Source"
+    ],
+    [
+     "print",
+     "Main destination      : Main"
+    ],
+    [
+     "print",
+     "Missing-thumbnail     : missing_u"
+    ],
+    [
+     "print",
+     "Vertical/mobile       : Vertical"
+    ],
+    [
+     "print",
+     "Non-streamable FILE   : -204"
+    ],
+    [
+     "print",
+     "Repair destination    : Repair"
+    ],
+    [
+     "print",
+     "Trash destination     : Trash"
+    ],
+    [
+     "print",
+     "\nThe single approval below enables all phases. Failed items stay in source."
+    ],
+    [
+     "ask_yes_no",
+     "Start Smart Auto? This may delete source messages after verification.",
+     false
+    ],
+    [
+     "print",
+     "\n####################################################################################################"
+    ],
+    [
+     "print",
+     " PHASE 1/3 — SMART ROUTING / CONTENT MOVES"
+    ],
+    [
+     "print",
+     "####################################################################################################"
+    ],
+    [
+     "smart_router",
+     {
+      "destinations_override": {
+       "MAIN_STREAMABLE": -201,
+       "MISSING_THUMBNAIL": -202,
+       "NON_STREAMABLE_FILE": -204,
+       "VERTICAL": -203
+      },
+      "source": -100
+     }
+    ],
+    [
+     "print",
+     "\n####################################################################################################"
+    ],
+    [
+     "print",
+     " PHASE 2/3 — THUMBNAIL / ORPHAN ORGANIZER"
+    ],
+    [
+     "print",
+     "####################################################################################################"
+    ],
+    [
+     "organizer",
+     {
+      "repair_override": -205,
+      "source": -100,
+      "trash_override": -300
+     }
+    ],
+    [
+     "print",
+     "\n####################################################################################################"
+    ],
+    [
+     "print",
+     " PHASE 3/3 — DUPLICATE CLEANUP"
+    ],
+    [
+     "print",
+     "####################################################################################################"
+    ],
+    [
+     "duplicate_finder",
+     {
+      "source": -100,
+      "trash_override": -300
+     }
+    ],
+    [
+     "print",
+     "\n===================================================================================================="
+    ],
+    [
+     "print",
+     " SMART AUTO COMPLETE"
+    ],
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     "All Telegram transfer workflows were processed through one shared session."
+    ],
+    [
+     "print",
+     "Verified failures remain in the source for a later retry."
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "label": "an account with only a username",
+   "me": {
+    "first_name": null,
+    "username": "ann"
+   },
+   "result": {
+    "ok": true
+   }
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM TRANSFER MANAGER — SMART AUTO"
+    ],
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     "One guided workflow: smart routing + vertical/mobile handling +"
+    ],
+    [
+     "print",
+     "missing-thumbnail/orphan repair + duplicate cleanup."
+    ],
+    [
+     "print",
+     "Safety: every destructive action remains COPY -> VERIFY -> DELETE."
+    ],
+    [
+     "login"
+    ],
+    [
+     "get_me"
+    ],
+    [
+     "print",
+     "\nLogged in as: account"
+    ],
+    [
+     "load_catalog"
+    ],
+    [
+     "print",
+     "\nChannel list loaded ONCE. Channel numbers remain fixed for this run."
+    ],
+    [
+     "choose",
+     "SOURCE",
+     [],
+     null,
+     true
+    ],
+    [
+     "print",
+     "\nSMART ROUTING DESTINATIONS"
+    ],
+    [
+     "print",
+     "  MAIN       = normal streamable videos"
+    ],
+    [
+     "print",
+     "  MISSING    = streamable videos without thumbnails"
+    ],
+    [
+     "print",
+     "  VERTICAL   = portrait / mobile videos"
+    ],
+    [
+     "print",
+     "  FILE       = conversion-failed / non-streamable fallback"
+    ],
+    [
+     "choose",
+     "DESTINATION — MAIN STREAMABLE",
+     [
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — MISSING THUMBNAIL",
+     [
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — VERTICAL",
+     [
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — NON-STREAMABLE FILE",
+     [
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "REPAIR DESTINATION",
+     [
+      -204,
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "TRASH DESTINATION",
+     [
+      -205,
+      -204,
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "print",
+     "\n===================================================================================================="
+    ],
+    [
+     "print",
+     " SMART AUTO CONFIGURATION"
+    ],
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     "Source                 : Source"
+    ],
+    [
+     "print",
+     "Main destination      : Main"
+    ],
+    [
+     "print",
+     "Missing-thumbnail     : missing_u"
+    ],
+    [
+     "print",
+     "Vertical/mobile       : Vertical"
+    ],
+    [
+     "print",
+     "Non-streamable FILE   : -204"
+    ],
+    [
+     "print",
+     "Repair destination    : Repair"
+    ],
+    [
+     "print",
+     "Trash destination     : Trash"
+    ],
+    [
+     "print",
+     "\nThe single approval below enables all phases. Failed items stay in source."
+    ],
+    [
+     "ask_yes_no",
+     "Start Smart Auto? This may delete source messages after verification.",
+     false
+    ],
+    [
+     "print",
+     "\n####################################################################################################"
+    ],
+    [
+     "print",
+     " PHASE 1/3 — SMART ROUTING / CONTENT MOVES"
+    ],
+    [
+     "print",
+     "####################################################################################################"
+    ],
+    [
+     "smart_router",
+     {
+      "destinations_override": {
+       "MAIN_STREAMABLE": -201,
+       "MISSING_THUMBNAIL": -202,
+       "NON_STREAMABLE_FILE": -204,
+       "VERTICAL": -203
+      },
+      "source": -100
+     }
+    ],
+    [
+     "print",
+     "\n####################################################################################################"
+    ],
+    [
+     "print",
+     " PHASE 2/3 — THUMBNAIL / ORPHAN ORGANIZER"
+    ],
+    [
+     "print",
+     "####################################################################################################"
+    ],
+    [
+     "organizer",
+     {
+      "repair_override": -205,
+      "source": -100,
+      "trash_override": -300
+     }
+    ],
+    [
+     "print",
+     "\n####################################################################################################"
+    ],
+    [
+     "print",
+     " PHASE 3/3 — DUPLICATE CLEANUP"
+    ],
+    [
+     "print",
+     "####################################################################################################"
+    ],
+    [
+     "duplicate_finder",
+     {
+      "source": -100,
+      "trash_override": -300
+     }
+    ],
+    [
+     "print",
+     "\n===================================================================================================="
+    ],
+    [
+     "print",
+     " SMART AUTO COMPLETE"
+    ],
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     "All Telegram transfer workflows were processed through one shared session."
+    ],
+    [
+     "print",
+     "Verified failures remain in the source for a later retry."
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "label": "an account with no names",
+   "me": {
+    "first_name": "",
+    "username": ""
+   },
+   "result": {
+    "ok": true
+   }
+  },
+  {
+   "answers": [
+    false
+   ],
+   "calls": [
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM TRANSFER MANAGER — SMART AUTO"
+    ],
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     "One guided workflow: smart routing + vertical/mobile handling +"
+    ],
+    [
+     "print",
+     "missing-thumbnail/orphan repair + duplicate cleanup."
+    ],
+    [
+     "print",
+     "Safety: every destructive action remains COPY -> VERIFY -> DELETE."
+    ],
+    [
+     "login"
+    ],
+    [
+     "get_me"
+    ],
+    [
+     "print",
+     "\nLogged in as: Ann"
+    ],
+    [
+     "load_catalog"
+    ],
+    [
+     "print",
+     "\nChannel list loaded ONCE. Channel numbers remain fixed for this run."
+    ],
+    [
+     "choose",
+     "SOURCE",
+     [],
+     null,
+     true
+    ],
+    [
+     "print",
+     "\nSMART ROUTING DESTINATIONS"
+    ],
+    [
+     "print",
+     "  MAIN       = normal streamable videos"
+    ],
+    [
+     "print",
+     "  MISSING    = streamable videos without thumbnails"
+    ],
+    [
+     "print",
+     "  VERTICAL   = portrait / mobile videos"
+    ],
+    [
+     "print",
+     "  FILE       = conversion-failed / non-streamable fallback"
+    ],
+    [
+     "choose",
+     "DESTINATION — MAIN STREAMABLE",
+     [
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — MISSING THUMBNAIL",
+     [
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — VERTICAL",
+     [
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — NON-STREAMABLE FILE",
+     [
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "REPAIR DESTINATION",
+     [
+      -204,
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "TRASH DESTINATION",
+     [
+      -205,
+      -204,
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "print",
+     "\n===================================================================================================="
+    ],
+    [
+     "print",
+     " SMART AUTO CONFIGURATION"
+    ],
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     "Source                 : Source"
+    ],
+    [
+     "print",
+     "Main destination      : Main"
+    ],
+    [
+     "print",
+     "Missing-thumbnail     : missing_u"
+    ],
+    [
+     "print",
+     "Vertical/mobile       : Vertical"
+    ],
+    [
+     "print",
+     "Non-streamable FILE   : -204"
+    ],
+    [
+     "print",
+     "Repair destination    : Repair"
+    ],
+    [
+     "print",
+     "Trash destination     : Trash"
+    ],
+    [
+     "print",
+     "\nThe single approval below enables all phases. Failed items stay in source."
+    ],
+    [
+     "ask_yes_no",
+     "Start Smart Auto? This may delete source messages after verification.",
+     false
+    ],
+    [
+     "print",
+     "Cancelled. No Telegram messages were changed."
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "label": "not confirmed",
+   "result": {
+    "ok": true
+   }
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM TRANSFER MANAGER — SMART AUTO"
+    ],
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     "One guided workflow: smart routing + vertical/mobile handling +"
+    ],
+    [
+     "print",
+     "missing-thumbnail/orphan repair + duplicate cleanup."
+    ],
+    [
+     "print",
+     "Safety: every destructive action remains COPY -> VERIFY -> DELETE."
+    ],
+    [
+     "login"
+    ]
+   ],
+   "faults": {
+    "login": {
+     "class": "ConnectionError",
+     "text": "no network"
+    }
+   },
+   "label": "login fails",
+   "result": {
+    "error": [
+     "ConnectionError",
+     "no network"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM TRANSFER MANAGER — SMART AUTO"
+    ],
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     "One guided workflow: smart routing + vertical/mobile handling +"
+    ],
+    [
+     "print",
+     "missing-thumbnail/orphan repair + duplicate cleanup."
+    ],
+    [
+     "print",
+     "Safety: every destructive action remains COPY -> VERIFY -> DELETE."
+    ],
+    [
+     "login"
+    ],
+    [
+     "get_me"
+    ],
+    [
+     "print",
+     "\nLogged in as: Ann"
+    ],
+    [
+     "load_catalog"
+    ],
+    [
+     "print",
+     "\nChannel list loaded ONCE. Channel numbers remain fixed for this run."
+    ],
+    [
+     "choose",
+     "SOURCE",
+     [],
+     null,
+     true
+    ],
+    [
+     "print",
+     "\nSMART ROUTING DESTINATIONS"
+    ],
+    [
+     "print",
+     "  MAIN       = normal streamable videos"
+    ],
+    [
+     "print",
+     "  MISSING    = streamable videos without thumbnails"
+    ],
+    [
+     "print",
+     "  VERTICAL   = portrait / mobile videos"
+    ],
+    [
+     "print",
+     "  FILE       = conversion-failed / non-streamable fallback"
+    ],
+    [
+     "choose",
+     "DESTINATION — MAIN STREAMABLE",
+     [
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — MISSING THUMBNAIL",
+     [
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — VERTICAL",
+     [
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "faults": {
+    "choose:DESTINATION — VERTICAL": {
+     "class": "RuntimeError",
+     "text": "no channel"
+    }
+   },
+   "label": "a destination cannot be chosen",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "no channel"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM TRANSFER MANAGER — SMART AUTO"
+    ],
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     "One guided workflow: smart routing + vertical/mobile handling +"
+    ],
+    [
+     "print",
+     "missing-thumbnail/orphan repair + duplicate cleanup."
+    ],
+    [
+     "print",
+     "Safety: every destructive action remains COPY -> VERIFY -> DELETE."
+    ],
+    [
+     "login"
+    ],
+    [
+     "get_me"
+    ],
+    [
+     "print",
+     "\nLogged in as: Ann"
+    ],
+    [
+     "load_catalog"
+    ],
+    [
+     "print",
+     "\nChannel list loaded ONCE. Channel numbers remain fixed for this run."
+    ],
+    [
+     "choose",
+     "SOURCE",
+     [],
+     null,
+     true
+    ],
+    [
+     "print",
+     "\nSMART ROUTING DESTINATIONS"
+    ],
+    [
+     "print",
+     "  MAIN       = normal streamable videos"
+    ],
+    [
+     "print",
+     "  MISSING    = streamable videos without thumbnails"
+    ],
+    [
+     "print",
+     "  VERTICAL   = portrait / mobile videos"
+    ],
+    [
+     "print",
+     "  FILE       = conversion-failed / non-streamable fallback"
+    ],
+    [
+     "choose",
+     "DESTINATION — MAIN STREAMABLE",
+     [
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — MISSING THUMBNAIL",
+     [
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — VERTICAL",
+     [
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — NON-STREAMABLE FILE",
+     [
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "REPAIR DESTINATION",
+     [
+      -204,
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "TRASH DESTINATION",
+     [
+      -205,
+      -204,
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "print",
+     "\n===================================================================================================="
+    ],
+    [
+     "print",
+     " SMART AUTO CONFIGURATION"
+    ],
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     "Source                 : Source"
+    ],
+    [
+     "print",
+     "Main destination      : Main"
+    ],
+    [
+     "print",
+     "Missing-thumbnail     : missing_u"
+    ],
+    [
+     "print",
+     "Vertical/mobile       : Vertical"
+    ],
+    [
+     "print",
+     "Non-streamable FILE   : -204"
+    ],
+    [
+     "print",
+     "Repair destination    : Repair"
+    ],
+    [
+     "print",
+     "Trash destination     : Trash"
+    ],
+    [
+     "print",
+     "\nThe single approval below enables all phases. Failed items stay in source."
+    ],
+    [
+     "ask_yes_no",
+     "Start Smart Auto? This may delete source messages after verification.",
+     false
+    ],
+    [
+     "print",
+     "\n####################################################################################################"
+    ],
+    [
+     "print",
+     " PHASE 1/3 — SMART ROUTING / CONTENT MOVES"
+    ],
+    [
+     "print",
+     "####################################################################################################"
+    ],
+    [
+     "smart_router",
+     {
+      "destinations_override": {
+       "MAIN_STREAMABLE": -201,
+       "MISSING_THUMBNAIL": -202,
+       "NON_STREAMABLE_FILE": -204,
+       "VERTICAL": -203
+      },
+      "source": -100
+     }
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "faults": {
+    "smart_router": {
+     "class": "RuntimeError",
+     "text": "router broke"
+    }
+   },
+   "label": "the router fails",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "router broke"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM TRANSFER MANAGER — SMART AUTO"
+    ],
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     "One guided workflow: smart routing + vertical/mobile handling +"
+    ],
+    [
+     "print",
+     "missing-thumbnail/orphan repair + duplicate cleanup."
+    ],
+    [
+     "print",
+     "Safety: every destructive action remains COPY -> VERIFY -> DELETE."
+    ],
+    [
+     "login"
+    ],
+    [
+     "get_me"
+    ],
+    [
+     "print",
+     "\nLogged in as: Ann"
+    ],
+    [
+     "load_catalog"
+    ],
+    [
+     "print",
+     "\nChannel list loaded ONCE. Channel numbers remain fixed for this run."
+    ],
+    [
+     "choose",
+     "SOURCE",
+     [],
+     null,
+     true
+    ],
+    [
+     "print",
+     "\nSMART ROUTING DESTINATIONS"
+    ],
+    [
+     "print",
+     "  MAIN       = normal streamable videos"
+    ],
+    [
+     "print",
+     "  MISSING    = streamable videos without thumbnails"
+    ],
+    [
+     "print",
+     "  VERTICAL   = portrait / mobile videos"
+    ],
+    [
+     "print",
+     "  FILE       = conversion-failed / non-streamable fallback"
+    ],
+    [
+     "choose",
+     "DESTINATION — MAIN STREAMABLE",
+     [
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — MISSING THUMBNAIL",
+     [
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — VERTICAL",
+     [
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — NON-STREAMABLE FILE",
+     [
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "REPAIR DESTINATION",
+     [
+      -204,
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "TRASH DESTINATION",
+     [
+      -205,
+      -204,
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "print",
+     "\n===================================================================================================="
+    ],
+    [
+     "print",
+     " SMART AUTO CONFIGURATION"
+    ],
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     "Source                 : Source"
+    ],
+    [
+     "print",
+     "Main destination      : Main"
+    ],
+    [
+     "print",
+     "Missing-thumbnail     : missing_u"
+    ],
+    [
+     "print",
+     "Vertical/mobile       : Vertical"
+    ],
+    [
+     "print",
+     "Non-streamable FILE   : -204"
+    ],
+    [
+     "print",
+     "Repair destination    : Repair"
+    ],
+    [
+     "print",
+     "Trash destination     : Trash"
+    ],
+    [
+     "print",
+     "\nThe single approval below enables all phases. Failed items stay in source."
+    ],
+    [
+     "ask_yes_no",
+     "Start Smart Auto? This may delete source messages after verification.",
+     false
+    ],
+    [
+     "print",
+     "\n####################################################################################################"
+    ],
+    [
+     "print",
+     " PHASE 1/3 — SMART ROUTING / CONTENT MOVES"
+    ],
+    [
+     "print",
+     "####################################################################################################"
+    ],
+    [
+     "smart_router",
+     {
+      "destinations_override": {
+       "MAIN_STREAMABLE": -201,
+       "MISSING_THUMBNAIL": -202,
+       "NON_STREAMABLE_FILE": -204,
+       "VERTICAL": -203
+      },
+      "source": -100
+     }
+    ],
+    [
+     "print",
+     "\n####################################################################################################"
+    ],
+    [
+     "print",
+     " PHASE 2/3 — THUMBNAIL / ORPHAN ORGANIZER"
+    ],
+    [
+     "print",
+     "####################################################################################################"
+    ],
+    [
+     "organizer",
+     {
+      "repair_override": -205,
+      "source": -100,
+      "trash_override": -300
+     }
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "faults": {
+    "organizer": {
+     "class": "ValueError",
+     "text": "bad state"
+    }
+   },
+   "label": "the organizer fails",
+   "result": {
+    "error": [
+     "ValueError",
+     "bad state"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM TRANSFER MANAGER — SMART AUTO"
+    ],
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     "One guided workflow: smart routing + vertical/mobile handling +"
+    ],
+    [
+     "print",
+     "missing-thumbnail/orphan repair + duplicate cleanup."
+    ],
+    [
+     "print",
+     "Safety: every destructive action remains COPY -> VERIFY -> DELETE."
+    ],
+    [
+     "login"
+    ],
+    [
+     "get_me"
+    ],
+    [
+     "print",
+     "\nLogged in as: Ann"
+    ],
+    [
+     "load_catalog"
+    ],
+    [
+     "print",
+     "\nChannel list loaded ONCE. Channel numbers remain fixed for this run."
+    ],
+    [
+     "choose",
+     "SOURCE",
+     [],
+     null,
+     true
+    ],
+    [
+     "print",
+     "\nSMART ROUTING DESTINATIONS"
+    ],
+    [
+     "print",
+     "  MAIN       = normal streamable videos"
+    ],
+    [
+     "print",
+     "  MISSING    = streamable videos without thumbnails"
+    ],
+    [
+     "print",
+     "  VERTICAL   = portrait / mobile videos"
+    ],
+    [
+     "print",
+     "  FILE       = conversion-failed / non-streamable fallback"
+    ],
+    [
+     "choose",
+     "DESTINATION — MAIN STREAMABLE",
+     [
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — MISSING THUMBNAIL",
+     [
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — VERTICAL",
+     [
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — NON-STREAMABLE FILE",
+     [
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "REPAIR DESTINATION",
+     [
+      -204,
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "TRASH DESTINATION",
+     [
+      -205,
+      -204,
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "print",
+     "\n===================================================================================================="
+    ],
+    [
+     "print",
+     " SMART AUTO CONFIGURATION"
+    ],
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     "Source                 : Source"
+    ],
+    [
+     "print",
+     "Main destination      : Main"
+    ],
+    [
+     "print",
+     "Missing-thumbnail     : missing_u"
+    ],
+    [
+     "print",
+     "Vertical/mobile       : Vertical"
+    ],
+    [
+     "print",
+     "Non-streamable FILE   : -204"
+    ],
+    [
+     "print",
+     "Repair destination    : Repair"
+    ],
+    [
+     "print",
+     "Trash destination     : Trash"
+    ],
+    [
+     "print",
+     "\nThe single approval below enables all phases. Failed items stay in source."
+    ],
+    [
+     "ask_yes_no",
+     "Start Smart Auto? This may delete source messages after verification.",
+     false
+    ],
+    [
+     "print",
+     "\n####################################################################################################"
+    ],
+    [
+     "print",
+     " PHASE 1/3 — SMART ROUTING / CONTENT MOVES"
+    ],
+    [
+     "print",
+     "####################################################################################################"
+    ],
+    [
+     "smart_router",
+     {
+      "destinations_override": {
+       "MAIN_STREAMABLE": -201,
+       "MISSING_THUMBNAIL": -202,
+       "NON_STREAMABLE_FILE": -204,
+       "VERTICAL": -203
+      },
+      "source": -100
+     }
+    ],
+    [
+     "print",
+     "\n####################################################################################################"
+    ],
+    [
+     "print",
+     " PHASE 2/3 — THUMBNAIL / ORPHAN ORGANIZER"
+    ],
+    [
+     "print",
+     "####################################################################################################"
+    ],
+    [
+     "organizer",
+     {
+      "repair_override": -205,
+      "source": -100,
+      "trash_override": -300
+     }
+    ],
+    [
+     "print",
+     "\n####################################################################################################"
+    ],
+    [
+     "print",
+     " PHASE 3/3 — DUPLICATE CLEANUP"
+    ],
+    [
+     "print",
+     "####################################################################################################"
+    ],
+    [
+     "duplicate_finder",
+     {
+      "source": -100,
+      "trash_override": -300
+     }
+    ],
+    [
+     "print",
+     "\nStopped by user. Verified completed items remain resumable."
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "faults": {
+    "duplicate_finder": {
+     "class": "KeyboardInterrupt",
+     "text": ""
+    }
+   },
+   "label": "stopped by the user in the duplicate finder",
+   "result": {
+    "error": [
+     "KeyboardInterrupt",
+     ""
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM TRANSFER MANAGER — SMART AUTO"
+    ],
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     "One guided workflow: smart routing + vertical/mobile handling +"
+    ],
+    [
+     "print",
+     "missing-thumbnail/orphan repair + duplicate cleanup."
+    ],
+    [
+     "print",
+     "Safety: every destructive action remains COPY -> VERIFY -> DELETE."
+    ],
+    [
+     "login"
+    ],
+    [
+     "get_me"
+    ],
+    [
+     "print",
+     "\nLogged in as: Ann"
+    ],
+    [
+     "load_catalog"
+    ],
+    [
+     "print",
+     "\nChannel list loaded ONCE. Channel numbers remain fixed for this run."
+    ],
+    [
+     "choose",
+     "SOURCE",
+     [],
+     null,
+     true
+    ],
+    [
+     "print",
+     "\nSMART ROUTING DESTINATIONS"
+    ],
+    [
+     "print",
+     "  MAIN       = normal streamable videos"
+    ],
+    [
+     "print",
+     "  MISSING    = streamable videos without thumbnails"
+    ],
+    [
+     "print",
+     "  VERTICAL   = portrait / mobile videos"
+    ],
+    [
+     "print",
+     "  FILE       = conversion-failed / non-streamable fallback"
+    ],
+    [
+     "choose",
+     "DESTINATION — MAIN STREAMABLE",
+     [
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — MISSING THUMBNAIL",
+     [
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — VERTICAL",
+     [
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "DESTINATION — NON-STREAMABLE FILE",
+     [
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "REPAIR DESTINATION",
+     [
+      -204,
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "choose",
+     "TRASH DESTINATION",
+     [
+      -205,
+      -204,
+      -203,
+      -202,
+      -201,
+      -100
+     ],
+     -100,
+     false
+    ],
+    [
+     "print",
+     "\n===================================================================================================="
+    ],
+    [
+     "print",
+     " SMART AUTO CONFIGURATION"
+    ],
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     "Source                 : Source"
+    ],
+    [
+     "print",
+     "Main destination      : Main"
+    ],
+    [
+     "print",
+     "Missing-thumbnail     : missing_u"
+    ],
+    [
+     "print",
+     "Vertical/mobile       : Vertical"
+    ],
+    [
+     "print",
+     "Non-streamable FILE   : -204"
+    ],
+    [
+     "print",
+     "Repair destination    : Repair"
+    ],
+    [
+     "print",
+     "Trash destination     : Trash"
+    ],
+    [
+     "print",
+     "\nThe single approval below enables all phases. Failed items stay in source."
+    ],
+    [
+     "ask_yes_no",
+     "Start Smart Auto? This may delete source messages after verification.",
+     false
+    ],
+    [
+     "print",
+     "\n####################################################################################################"
+    ],
+    [
+     "print",
+     " PHASE 1/3 — SMART ROUTING / CONTENT MOVES"
+    ],
+    [
+     "print",
+     "####################################################################################################"
+    ],
+    [
+     "smart_router",
+     {
+      "destinations_override": {
+       "MAIN_STREAMABLE": -201,
+       "MISSING_THUMBNAIL": -202,
+       "NON_STREAMABLE_FILE": -204,
+       "VERTICAL": -203
+      },
+      "source": -100
+     }
+    ],
+    [
+     "print",
+     "\n####################################################################################################"
+    ],
+    [
+     "print",
+     " PHASE 2/3 — THUMBNAIL / ORPHAN ORGANIZER"
+    ],
+    [
+     "print",
+     "####################################################################################################"
+    ],
+    [
+     "organizer",
+     {
+      "repair_override": -205,
+      "source": -100,
+      "trash_override": -300
+     }
+    ],
+    [
+     "print",
+     "\n####################################################################################################"
+    ],
+    [
+     "print",
+     " PHASE 3/3 — DUPLICATE CLEANUP"
+    ],
+    [
+     "print",
+     "####################################################################################################"
+    ],
+    [
+     "duplicate_finder",
+     {
+      "source": -100,
+      "trash_override": -300
+     }
+    ],
+    [
+     "print",
+     "\n===================================================================================================="
+    ],
+    [
+     "print",
+     " SMART AUTO COMPLETE"
+    ],
+    [
+     "print",
+     "===================================================================================================="
+    ],
+    [
+     "print",
+     "All Telegram transfer workflows were processed through one shared session."
+    ],
+    [
+     "print",
+     "Verified failures remain in the source for a later retry."
+    ],
+    [
+     "disconnect"
+    ]
+   ],
+   "faults": {
+    "disconnect": {
+     "class": "ConnectionError",
+     "text": "gone"
+    }
+   },
+   "label": "disconnect fails",
+   "result": {
+    "ok": true
+   }
+  }
+ ],
+ "chans": {
+  "-100": [
+   "Source",
+   null
+  ],
+  "-201": [
+   "Main",
+   null
+  ],
+  "-202": [
+   "",
+   "missing_u"
+  ],
+  "-203": [
+   "Vertical",
+   null
+  ],
+  "-204": [
+   null,
+   null
+  ],
+  "-205": [
+   "Repair",
+   null
+  ],
+  "-300": [
+   "Trash",
+   null
+  ]
+ },
+ "choices": [
+  -100,
+  -201,
+  -202,
+  -203,
+  -204,
+  -205,
+  -300
+ ],
+ "modes": [
+  {
+   "mode": "TRANSFER",
+   "ran": 1,
+   "result": {
+    "any_orientation": false,
+    "ok": "TransferJob",
+    "printed": null
+   }
+  },
+  {
+   "mode": "DUPLICATE",
+   "ran": 1,
+   "result": {
+    "any_orientation": false,
+    "ok": "DuplicateFinder",
+    "printed": null
+   }
+  },
+  {
+   "mode": "CLEANUP",
+   "ran": 1,
+   "result": {
+    "any_orientation": false,
+    "ok": "ChannelCleanup",
+    "printed": null
+   }
+  },
+  {
+   "mode": "AUTO",
+   "ran": 1,
+   "result": {
+    "any_orientation": false,
+    "ok": "SmartAuto",
+    "printed": null
+   }
+  },
+  {
+   "mode": "1",
+   "ran": 1,
+   "result": {
+    "any_orientation": true,
+    "ok": "VerticalMover",
+    "printed": "Content mover: VIDEO/FILE mover for videos of ANY orientation."
+   }
+  },
+  {
+   "mode": "2",
+   "ran": 1,
+   "result": {
+    "any_orientation": false,
+    "ok": "VerticalMover",
+    "printed": null
+   }
+  },
+  {
+   "mode": "3",
+   "ran": 1,
+   "result": {
+    "any_orientation": false,
+    "ok": "ChannelOrganizer",
+    "printed": null
+   }
+  },
+  {
+   "mode": "4",
+   "ran": 1,
+   "result": {
+    "any_orientation": false,
+    "ok": "DuplicateFinder",
+    "printed": null
+   }
+  },
+  {
+   "mode": "5",
+   "ran": 1,
+   "result": {
+    "any_orientation": false,
+    "ok": "SmartRouter",
+    "printed": null
+   }
+  },
+  {
+   "mode": "6",
+   "ran": 0,
+   "result": {
+    "error": [
+     "ValueError",
+     "Unknown workflow 6"
+    ]
+   }
+  },
+  {
+   "mode": "",
+   "ran": 0,
+   "result": {
+    "error": [
+     "ValueError",
+     "Unknown workflow "
+    ]
+   }
+  },
+  {
+   "mode": "auto",
+   "ran": 0,
+   "result": {
+    "error": [
+     "ValueError",
+     "Unknown workflow auto"
+    ]
+   }
+  }
+ ]
+}

@@ -49,6 +49,7 @@ pub mod send_copy;
 pub mod send_retry;
 pub mod send_settings;
 pub mod send_video;
+pub mod smart_auto;
 pub mod smart_router;
 pub mod smart_thumbnail;
 pub mod snapshot_frames;
