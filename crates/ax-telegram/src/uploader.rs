@@ -470,7 +470,8 @@ fn os_error(e: &std::io::Error, path: &Path, dst: Option<&Path>) -> String {
         None => quoted(path),
     };
     match e.raw_os_error() {
-        Some(code) if cfg!(windows) => format!("[WinError {code}] {reason}: {target}"),
+        // CPython trims the trailing dots of the system's message (`FormatMessageW`'s "… specified.")
+        Some(code) if cfg!(windows) => format!("[WinError {code}] {}: {target}", reason.trim_end_matches('.')),
         Some(code) => format!("[Errno {code}] {reason}: {target}"),
         None => text,
     }

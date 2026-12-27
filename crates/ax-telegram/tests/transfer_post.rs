@@ -2,8 +2,10 @@
 //! one item in a transfer, from the source refresh and the FILE -> VIDEO preparation to the copied video and its contact sheet, with
 //! the job state saved along the way.
 
+mod winpath;
 use std::cell::{Cell, RefCell};
 use std::collections::BTreeMap;
+use winpath::*;
 
 use ax_telegram::mover_scan::PyFault;
 use ax_telegram::organizer::{OrgFile, OrgMsg};
@@ -255,7 +257,7 @@ fn post_pair_matches_python() {
         let calls = host.calls.borrow();
         let expected = case["calls"].as_array().unwrap();
         for (i, (g, e)) in calls.iter().zip(expected).enumerate() {
-            assert_eq!(g, e, "{label}: call {i}");
+            assert_eq!(&posix_value(g, &[]), e, "{label}: call {i}");
         }
         assert_eq!(calls.len(), expected.len(), "{label}: number of calls");
         assert_eq!(got, case["result"], "{label}");

@@ -1,10 +1,12 @@
 //! Replays `local_prepare_cases.json`, recorded from Python's `engines/local_videos.py` (`process` and what it calls) by
 //! `tools/parity/gen_local_prepare_vectors.py`.
 
+mod winpath;
 use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
+use winpath::*;
 
 use ax_db::rusqlite::{types::ValueRef, Connection};
 use ax_telegram::local_prepare::*;
@@ -45,7 +47,7 @@ fn frame_times_workers_and_relative_paths_are_pythons() {
     }
     for r in c["pure"]["relpaths"].as_array().unwrap() {
         let got = relpath(Path::new(r["path"].as_str().unwrap()), Path::new(r["start"].as_str().unwrap()));
-        assert_eq!(got.to_string_lossy(), r["rel"].as_str().unwrap(), "{r}");
+        assert_eq!(slashes(&got.to_string_lossy()), r["rel"].as_str().unwrap(), "{r}");
     }
 }
 
@@ -194,7 +196,7 @@ impl Places {
                 for (k, a) in &self.assets {
                     s = s.replace(k, a);
                 }
-                json!(s.replace(&self.folder, "<folder>").replace(&self.outside, "<outside>").replace(&self.base, "<base>"))
+                json!(posix(&s, &[(&self.folder, "<folder>"), (&self.outside, "<outside>"), (&self.base, "<base>")]))
             }
             Value::Array(items) => Value::Array(items.iter().map(|x| self.local(x)).collect()),
             Value::Object(m) => Value::Object(m.iter().map(|(k, x)| (k.clone(), self.local(x))).collect()),

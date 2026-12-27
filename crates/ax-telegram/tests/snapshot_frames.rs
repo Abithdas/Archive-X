@@ -1,9 +1,11 @@
 //! The snapshot run replays what Python's did (`tools/parity/gen_snapshot_frames_vectors.py`).
 
+mod winpath;
 use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
+use winpath::*;
 
 use ax_telegram::snapshot_frames::*;
 use ax_telegram::thumbnail_capture::{timeout_text, PyError, Run};
@@ -38,7 +40,7 @@ struct Host {
 
 impl Host {
     fn norm(&self, text: &str) -> String {
-        text.replace(&self.base, "<tmp>")
+        posix(text, &[(&self.base, "<tmp>")])
     }
     fn event(&self, e: Value) {
         self.state.lock().unwrap().events.push(e);
@@ -206,7 +208,7 @@ fn files(base: &Path, root: &str) -> Vec<Value> {
         .iter()
         .map(|p| {
             let b = fs::read(p).unwrap();
-            (p.to_string_lossy().replace(root, "<tmp>"), b[..b.len().min(6)].iter().map(|x| format!("{x:02x}")).collect())
+            (posix(&p.to_string_lossy(), &[(root, "<tmp>")]), b[..b.len().min(6)].iter().map(|x| format!("{x:02x}")).collect())
         })
         .collect();
     rows.sort();
@@ -254,8 +256,8 @@ fn run_case(case: &Value, url: &str, workers: Option<Value>) -> (Value, Value, V
         frame_quality: Some(&quality),
     };
     let result = match snapshot_frames(&host, &opts, metadata.as_mut()) {
-        Ok(p) => json!({"ok": p.to_string_lossy().replace(&root, "<tmp>")}),
-        Err((class, text)) => json!({"error": class, "text": text.replace(&root, "<tmp>")}),
+        Ok(p) => json!({"ok": posix(&p.to_string_lossy(), &[(&root, "<tmp>")])}),
+        Err((class, text)) => json!({"error": class, "text": posix(&text, &[(&root, "<tmp>")])}),
     };
     let st = host.state.into_inner().unwrap();
     (result, Value::Array(st.runs), Value::Array(st.events), Value::Array(files(&base, &root)), metadata.map(Value::Object))

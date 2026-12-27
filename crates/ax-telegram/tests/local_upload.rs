@@ -2,10 +2,12 @@
 //! every case of `local_upload_cases.json`, recorded by `tools/parity/gen_local_upload_vectors.py`. Each case builds Python's whole
 //! schema (its triggers too), writes the rows as Python's opening left them, runs the steps and compares each answer and the rows after it.
 
+mod winpath;
 use ax_db::resource_state::{self, States};
 use ax_db::rusqlite::{params_from_iter, types::Value as Sql, types::ValueRef, Connection};
 use ax_telegram::local_upload;
 use serde_json::{json, Value};
+use winpath::*;
 
 fn cases() -> Value {
     serde_json::from_str(include_str!("local_upload_cases.json")).unwrap()
@@ -20,7 +22,7 @@ fn sql_value(v: &Value, folder: &str) -> Sql {
         Value::Null => Sql::Null,
         Value::Bool(b) => Sql::Integer(i64::from(*b)),
         Value::Number(n) => n.as_i64().map_or_else(|| Sql::Real(n.as_f64().unwrap()), Sql::Integer),
-        Value::String(t) => Sql::Text(t.replace("<folder>", folder)),
+        Value::String(t) => Sql::Text(native(t, "<folder>", folder)),
         other => panic!("not a cell: {other}"),
     }
 }
@@ -30,7 +32,7 @@ fn cell(v: ValueRef, folder: &str) -> Value {
         ValueRef::Null => Value::Null,
         ValueRef::Integer(i) => json!(i),
         ValueRef::Real(f) => json!(f),
-        ValueRef::Text(t) => json!(String::from_utf8_lossy(t).replace(folder, "<folder>")),
+        ValueRef::Text(t) => json!(posix(&String::from_utf8_lossy(t), &[(folder, "<folder>")])),
         ValueRef::Blob(_) => json!("<blob>"),
     }
 }
@@ -86,7 +88,7 @@ fn identities_and_readiness_states_are_pythons() {
                     Value::Null
                 }
                 "carry" => {
-                    let path = s(&step["path"]).replace("<folder>", &real);
+                    let path = native(s(&step["path"]), "<folder>", &real);
                     json!(local_upload::carry_identity(&conn, now, std::path::Path::new(&path), step["dest"].as_i64().unwrap()).unwrap())
                 }
                 "sync" => {

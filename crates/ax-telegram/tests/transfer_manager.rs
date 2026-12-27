@@ -2,8 +2,10 @@
 //! `tools/parity/gen_transfer_manager_vectors.py`: `transfer_source`, `run`'s routing, and `deliver_prepared_local_media` on the
 //! Rust fake with the same stand-ins for the asset preparation, the video's send and the stores, compared event by event.
 
+mod winpath;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
+use winpath::*;
 
 use ax_telegram::delivery_pipeline::{upload_thumbnail_document, Delivered};
 use ax_telegram::fake::FakeTelegram;
@@ -355,8 +357,8 @@ impl TransferHost for Host<'_> {
 fn norm(v: &Value, folder: &str) -> Value {
     match v {
         Value::String(s) => {
-            let escaped = folder.replace('\\', "\\\\");
-            let s = s.replace(&escaped, "<folder>").replace(folder, "<folder>").replace('\\', "/");
+            // the folder as written, in Python's repr and with `/` (the events' paths are written with `/` already)
+            let s = posix(s, &[(folder, "<folder>")]).replace('\\', "/");
             json!(s.replace("Connection to Telegram failed: Connection to Telegram failed", "Connection to Telegram failed"))
         }
         Value::Array(a) => Value::Array(a.iter().map(|x| norm(x, folder)).collect()),

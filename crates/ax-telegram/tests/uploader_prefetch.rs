@@ -1,10 +1,12 @@
 //! The local uploader's prefetch of file details against what Python's `_prefetch_local_upload_manifest` did
 //! (`tools/parity/gen_uploader_prefetch_vectors.py`).
 
+mod winpath;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::time::{Duration, UNIX_EPOCH};
+use winpath::*;
 
 use ax_telegram::transfer_manager::TransferError;
 use ax_telegram::uploader::*;
@@ -14,11 +16,9 @@ const CASES: &str = include_str!("uploader_prefetch_cases.json");
 
 fn norm_text(s: &str, folder: &Path) -> String {
     let real = ax_telegram::local_videos::realpath(folder).to_string_lossy().into_owned();
-    let mut out = s.to_string();
-    for f in [ax_core::text::casefold(&real), real, folder.to_string_lossy().into_owned()] {
-        out = out.replace(&f, "<folder>");
-    }
-    out.replace('\\', "/")
+    let bases = [ax_core::text::casefold(&real), real, folder.to_string_lossy().into_owned()];
+    // each spelling as written, in Python's repr and with `/` (`posix`), then `/` between parts
+    posix(s, &bases.iter().map(|b| (b.as_str(), "<folder>")).collect::<Vec<_>>()).replace('\\', "/")
 }
 
 fn norm(v: &Value, folder: &Path) -> Value {

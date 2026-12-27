@@ -2,9 +2,11 @@
 //! every case of `limits_cases.json`, recorded by `tools/parity/gen_upload_limits_vectors.py`, the account lookups on the fake
 //! Telegram with the same clock readings.
 
+mod winpath;
 use ax_telegram::fake::FakeTelegram;
 use ax_telegram::limits::{human_size, normalize_oversized_file_policy, AccountProfile, UploadPolicy, UploadPolicyCache, UploadRefused};
 use serde_json::{json, Value};
+use winpath::*;
 
 fn cases() -> Value {
     serde_json::from_str(include_str!("limits_cases.json")).unwrap()
@@ -74,7 +76,7 @@ async fn a_file_is_refused_above_the_safe_limit_and_when_missing() {
                 let text = UploadRefused::TooLarge { name, size_bytes, policy }.to_string();
                 json!({"refused": text, "size": size_bytes})
             }
-            Err(e) => json!({"missing": e.to_string().replace(&dir.path().display().to_string(), "<dir>")}),
+            Err(e) => json!({"missing": posix(&e.to_string(), &[(&dir.path().display().to_string(), "<dir>")])}),
         };
         got["premium"] = json!(premium);
         got["size"] = f["size"].clone();

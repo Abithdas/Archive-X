@@ -2,8 +2,10 @@
 //! of one message to its destination, as a document, as the same video with its cover, or as a native video uploaded from a prepared or
 //! downloaded file, with FloodWaits waited out.
 
+mod winpath;
 use std::cell::RefCell;
 use std::collections::BTreeMap;
+use winpath::*;
 
 use ax_telegram::mover_scan::PyFault;
 use ax_telegram::organizer::{OrgFile, OrgMsg};
@@ -169,7 +171,7 @@ fn copy_matches_python() {
             Err(e) => json!({"error": [e.class, e.text]}),
         };
         assert_eq!(got, case["result"], "{label}");
-        assert_eq!(json!(*host.calls.borrow()), case["calls"], "{label}: calls");
+        assert_eq!(posix_value(&json!(*host.calls.borrow()), &[]), case["calls"], "{label}: calls");
         let left: Vec<String> = host.files.borrow().keys().map(|k| k.trim_start_matches("TMP/").to_string()).collect();
         assert_eq!(json!(left), case["files_left"], "{label}: files left");
     }

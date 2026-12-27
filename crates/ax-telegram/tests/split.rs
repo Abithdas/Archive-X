@@ -3,8 +3,10 @@
 //! (FFprobe's answers, and the parts each FFmpeg run leaves as files of chosen sizes), and give the same commands, parts or error,
 //! and files left behind. A last test cuts a real video with the real FFmpeg.
 
+mod winpath;
 use std::cell::{Cell, RefCell};
 use std::path::{Path, PathBuf};
+use winpath::*;
 
 use ax_telegram::media_names::split_part_expected_name;
 use ax_telegram::split::{
@@ -70,7 +72,7 @@ impl Script {
     }
 
     fn shown(&self, a: &str) -> String {
-        a.replace(&self.root.display().to_string(), "<root>")
+        posix(a, &[(&self.root.display().to_string(), "<root>")])
     }
 }
 

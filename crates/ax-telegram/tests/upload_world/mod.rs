@@ -3,11 +3,14 @@
 
 #![allow(dead_code)]
 
+#[path = "../winpath/mod.rs"]
+mod winpath;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Mutex;
 use std::time::{Duration, UNIX_EPOCH};
+use winpath::*;
 
 use ax_db::rusqlite::{params, Connection};
 use ax_telegram::cover::CoverReuse;
@@ -21,11 +24,9 @@ use serde_json::{json, Value};
 
 pub fn norm_text(s: &str, folder: &Path) -> String {
     let real = ax_telegram::local_videos::realpath(folder).to_string_lossy().into_owned();
-    let mut out = s.to_string();
-    for f in [ax_core::text::casefold(&real), real, folder.to_string_lossy().into_owned()] {
-        out = out.replace(&f, "<folder>");
-    }
-    out.replace('\\', "/")
+    let bases = [ax_core::text::casefold(&real), real, folder.to_string_lossy().into_owned()];
+    // each spelling as written, in Python's repr and with `/` (`posix`), then `/` between parts
+    posix(s, &bases.iter().map(|b| (b.as_str(), "<folder>")).collect::<Vec<_>>()).replace('\\', "/")
 }
 
 /// The folder written as `<folder>`, and the preparation signature (a digest of this folder's paths, which
@@ -315,9 +316,15 @@ impl PlanHost for Host<'_> {
 }
 
 /// A case's `{folder}` (the generator's placeholder) as this folder.
+/// A path under it is written as this system writes it (`\` between the parts on Windows), as Python's `str(path)` saved it.
 pub fn norm_text_back(v: &Value, folder: &Path) -> Value {
-    let text = v.to_string().replace("{folder}", &folder.to_string_lossy().replace('\\', "\\\\"));
-    serde_json::from_str(&text).unwrap()
+    let base = folder.to_string_lossy();
+    match v {
+        Value::String(s) => json!(native(s, "{folder}", &base)),
+        Value::Array(items) => json!(items.iter().map(|x| norm_text_back(x, folder)).collect::<Vec<_>>()),
+        Value::Object(m) => Value::Object(m.iter().map(|(k, x)| (native(k, "{folder}", &base), norm_text_back(x, folder))).collect()),
+        other => other.clone(),
+    }
 }
 
 pub fn world(folder: &Path, case: &Value, files: &[Value], mtime_ns: u64, wall: f64) -> Connection {

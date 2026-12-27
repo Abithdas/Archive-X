@@ -1,11 +1,13 @@
 //! Replays `manager_console_cases.json` (recorded from Python by `tools/parity/gen_manager_console_vectors.py`): the state files read
 //! and written in a temporary folder, the questions, the channel list and choice, the menu, and the small helpers.
 
+mod winpath;
 use std::cell::RefCell;
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, UNIX_EPOCH};
+use winpath::*;
 
 use ax_telegram::manager_console::{
     ask_yes_no, candidate_session_paths, choose_channel, choose_channel_from_catalog, is_photo_message, load_channel_catalog, load_json, main_menu, print_channel_catalog,
@@ -22,7 +24,7 @@ fn temp_root() -> PathBuf {
     let dir = std::env::temp_dir().join(format!("ax-console-{}-{}", std::process::id(), DIRS.fetch_add(1, Ordering::SeqCst)));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
-    dir.canonicalize().unwrap()
+    unverbatim(dir.canonicalize().unwrap())
 }
 
 struct Host {
@@ -41,7 +43,7 @@ impl Host {
         if self.root.is_empty() {
             text.to_string()
         } else {
-            text.replace(&self.root, "<root>")
+            posix(text, &[(&self.root, "<root>")])
         }
     }
     fn call(&self, v: Value) {
@@ -256,7 +258,7 @@ fn helpers_match_python() {
     let r = root.to_string_lossy().to_string();
     let got: Vec<Vec<String>> = [("s", "legacy"), ("s", "s"), ("S", "s"), ("x/../s", "s")]
         .iter()
-        .map(|(a, b)| candidate_session_paths(&[root.join(a), root.join(b)]).iter().map(|p| p.to_string_lossy().replace(&r, "<root>")).collect())
+        .map(|(a, b)| candidate_session_paths(&[root.join(a), root.join(b)]).iter().map(|p| posix(&p.to_string_lossy(), &[(&r, "<root>")])).collect())
         .collect();
     assert_eq!(json!(got), misc["sessions"]);
     std::fs::remove_dir_all(&root).unwrap();

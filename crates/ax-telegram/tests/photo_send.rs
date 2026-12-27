@@ -2,11 +2,13 @@
 //! the photo upload job on the fake Telegram, its logs, reports, saved states and result in order, the Photos library's rows, the
 //! destination's messages and the files left.
 
+mod winpath;
 use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::time::{Duration, UNIX_EPOCH};
+use winpath::*;
 
 use ax_db::rusqlite::{types::ValueRef, Connection};
 use ax_telegram::fake::{document_bytes, FakeTelegram};
@@ -81,18 +83,17 @@ fn waits_in(v: &Value) -> Value {
 }
 
 fn norm(v: &Value, folder: &Path) -> Value {
-    let f = folder.to_string_lossy();
-    match v {
-        Value::String(s) => json!(s.replace(f.as_ref(), "<folder>")),
-        Value::Array(items) => Value::Array(items.iter().map(|x| norm(x, folder)).collect()),
-        Value::Object(m) => Value::Object(m.iter().map(|(k, x)| (k.replace(f.as_ref(), "<folder>"), norm(x, folder))).collect()),
-        other => other.clone(),
-    }
+    posix_value(v, &[(&folder.to_string_lossy(), "<folder>")])
 }
 
 fn back(v: &Value, folder: &Path) -> Value {
     let f = folder.to_string_lossy();
     match v {
+        // inside JSON text (the job's detail) the folder is written as JSON writes it: on Windows each backslash escaped
+        Value::String(s) if s.trim_start().starts_with('{') => {
+            let escaped = serde_json::to_string(f.as_ref()).unwrap();
+            json!(s.replace("<folder>", &escaped[1..escaped.len() - 1]))
+        }
         Value::String(s) => json!(s.replace("<folder>", f.as_ref())),
         Value::Array(items) => Value::Array(items.iter().map(|x| back(x, folder)).collect()),
         Value::Object(m) => Value::Object(m.iter().map(|(k, x)| (k.replace("<folder>", f.as_ref()), back(x, folder))).collect()),

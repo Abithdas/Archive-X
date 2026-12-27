@@ -1,8 +1,10 @@
 //! Replays `photo_upload_cases.json`, recorded from Python's `engines/photo_uploader.py` by `tools/parity/gen_photo_upload_vectors.py`.
 
+mod winpath;
 use std::fs;
 use std::path::Path;
 use std::time::{Duration, UNIX_EPOCH};
+use winpath::*;
 
 use ax_telegram::local_videos::realpath;
 use ax_telegram::photo_upload::*;
@@ -33,7 +35,7 @@ const TREE: [&str; 18] = [
 
 /// A path as the recording writes it: the test folder as `<folder>`, `/` between the parts.
 fn rel(text: &str, folder: &str) -> String {
-    text.replacen(folder, "<folder>", 1).replace('\\', "/")
+    posix(&text.replacen(folder, "<folder>", 1), &[(folder, "<folder>")]).replace('\\', "/")
 }
 
 fn sorted(v: &Value) -> Value {
@@ -87,9 +89,8 @@ fn photo_folders_are_read_as_python_reads_them() {
                 let kind = |t: &str| t.split(':').next().unwrap().to_string();
                 assert_eq!(kind(&text), kind(want["scan_error"].as_str().unwrap()), "{label}");
                 want["scan_error"] = json!(text);
-            } else {
-                scan["scan_error"] = json!(text);
             }
+            scan["scan_error"] = json!(text);
         }
         assert_eq!(scan, want, "{label}: what the folder holds");
     }

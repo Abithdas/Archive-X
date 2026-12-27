@@ -1,9 +1,11 @@
 //! Replays `smart_thumbnail_cases.json` (recorded from Python by `tools/parity/gen_smart_thumbnail_vectors.py`): the direct MP4
 //! snapshot run, its cached index, its in-memory decode and its GOP retry, over the same video, stand-ins and folders.
 
+mod winpath;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
+use winpath::*;
 
 use ax_telegram::mp4_index::{parse_visual_config, Index, RangeError, RangeSource};
 use ax_telegram::smart_thumbnail::{smart_thumbnail, smart_thumbnail_once, Finished, SmartHost, SmartOptions};
@@ -36,7 +38,7 @@ struct Host {
 
 impl Host {
     fn norm(&self, text: &str) -> String {
-        text.replace(&self.base, "<tmp>")
+        posix(text, &[(&self.base, "<tmp>")])
     }
     fn event(&self, v: Value) {
         self.log.lock().unwrap().1.push(v);

@@ -2,9 +2,11 @@
 //! `tools/parity/gen_source_download_vectors.py`) on the Rust fake over the same world: the result, the files left, every `getFile`
 //! read, the count of each call, and what was reported.
 
+mod winpath;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
+use winpath::*;
 
 use ax_telegram::fake::FakeTelegram;
 use ax_telegram::manager_progress::{DownloadProgress, ProgressSink};
@@ -96,7 +98,7 @@ fn plain(e: DownloadError, root: &str) -> Value {
         }
         DownloadError::Range(RangeError::Telegram(TelegramError::FloodWait { seconds })) => json!({"error": "flood_wait", "seconds": seconds}),
         DownloadError::Range(RangeError::Telegram(other)) => json!({"error": other.kind()}),
-        DownloadError::Io((class, text)) => json!({"error": [class, text.replace(root, "<root>")]}),
+        DownloadError::Io((class, text)) => json!({"error": [class, posix(&text, &[(root, "<root>")])]}),
     }
 }
 
@@ -129,7 +131,7 @@ async fn every_download_matches_python() {
         let root = std::env::temp_dir().join(format!("ax-download-{}-{}", std::process::id(), DIRS.fetch_add(1, Ordering::SeqCst)));
         let _ = std::fs::remove_dir_all(&root);
         std::fs::create_dir_all(&root).unwrap();
-        let root = root.canonicalize().unwrap();
+        let root = unverbatim(root.canonicalize().unwrap());
         let r = root.to_string_lossy().to_string();
         let target = root.join(case["target"].as_str().unwrap());
         if let Some(text) = case["existing"].as_str() {
@@ -179,10 +181,10 @@ async fn every_download_matches_python() {
         };
         let result = match got {
             Ok(path) if source => match check_downloaded(path.as_deref(), &target, Some(10)) {
-                Ok(p) => json!({"ok": p.to_string_lossy().replace(&r, "<root>")}),
+                Ok(p) => json!({"ok": posix(&p.to_string_lossy(), &[(&r, "<root>")])}),
                 Err((class, text)) => json!({"error": [class, text]}),
             },
-            Ok(path) => json!({"ok": path.map(|p| p.to_string_lossy().replace(&r, "<root>"))}),
+            Ok(path) => json!({"ok": path.map(|p| posix(&p.to_string_lossy(), &[(&r, "<root>")]))}),
             Err(e) => plain(e, &r),
         };
         assert_eq!(result, case["result"], "{name}");

@@ -4,9 +4,11 @@
 //! A decoder's own failure text (Pillow's "Truncated File Read", say) is not reproduced: the error's class is compared for those,
 //! and the full text for every message Python itself writes.
 
+mod winpath;
 use std::cell::Cell;
 use std::fs;
 use std::path::Path;
+use winpath::*;
 
 use ax_telegram::snapshot_tools::{count_distinct_jpegs, run_snapshot_ffmpeg, snapshot_frame_diversity, validate_snapshot_jpeg};
 use serde_json::{json, Value};
@@ -32,7 +34,7 @@ fn validate_matches_python() {
             Err((class, text)) => {
                 assert_eq!(Some(class.as_str()), case["error"].as_str(), "{name}: {text}");
                 if matches!(class.as_str(), "RuntimeError" | "UnidentifiedImageError") {
-                    assert_eq!(text.replace(&path.display().to_string(), "<path>"), case["text"].as_str().unwrap(), "{name}");
+                    assert_eq!(posix(&text, &[(&path.display().to_string(), "<path>")]), case["text"].as_str().unwrap(), "{name}");
                 }
             }
         }
@@ -80,7 +82,12 @@ fn runner_matches_python() {
         match run_snapshot_ffmpeg(&cmd, case["timeout"].as_u64().unwrap(), cancelled) {
             Ok((code, stdout, stderr)) => {
                 let head = |b: &[u8]| b.iter().take(64).map(|&c| c as char).collect::<String>();
-                assert_eq!(json!(code), case["code"], "{label}");
+                if cfg!(windows) && case["code"].as_i64().is_some_and(|c| c < 0) {
+                    // a POSIX signal (Python's negative return code): Windows has none, and `sh` there exits non-zero instead
+                    assert_ne!(code, 0, "{label}");
+                } else {
+                    assert_eq!(json!(code), case["code"], "{label}");
+                }
                 assert_eq!(
                     json!([stdout.len(), head(&stdout), stderr.len(), head(&stderr)]),
                     json!([case["stdout_len"], case["stdout"], case["stderr_len"], case["stderr"]]),

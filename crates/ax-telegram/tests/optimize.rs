@@ -3,8 +3,10 @@
 //! FFmpeg is answered from the same script, so the reports, commands, answers and files left behind are compared. A last test
 //! compresses a real video with the real FFmpeg.
 
+mod winpath;
 use std::cell::RefCell;
 use std::path::{Path, PathBuf};
+use winpath::*;
 
 use ax_telegram::optimize::{optimize_for_limit, EncodeOutcome, Encoder, FfmpegEncoder, ProgressMeter, SourceFacts};
 use serde_json::{json, Value};
@@ -31,7 +33,7 @@ struct Script {
 
 impl Script {
     fn shown(&self, a: &str) -> String {
-        a.replace(&self.root.display().to_string(), "<root>")
+        posix(a, &[(&self.root.display().to_string(), "<root>")])
     }
 }
 

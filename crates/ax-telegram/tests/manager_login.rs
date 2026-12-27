@@ -2,11 +2,13 @@
 //! `tools/parity/gen_manager_login_vectors.py`): the result and every step in order (the clients made, each client call, what was
 //! printed, each sleep and each question).
 
+mod winpath;
 use std::cell::RefCell;
 use std::collections::VecDeque;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::sync::atomic::{AtomicUsize, Ordering};
+use winpath::*;
 
 use ax_telegram::manager_login::{connect_with_retry, login_and_get_client, probe_session, resolve_saved_entity, DialogEntity, LoginClient, LoginHost, PeerKind};
 use ax_telegram::mover_scan::PyFault;
@@ -35,7 +37,7 @@ impl World {
         self.events.borrow_mut().push(v);
     }
     fn rel(&self, s: &str) -> String {
-        s.replace(&self.root, "<root>")
+        posix(s, &[(&self.root, "<root>")])
     }
 }
 
@@ -150,7 +152,7 @@ fn every_login_case_matches_python() {
         let dir = std::env::temp_dir().join(format!("ax-login-{}-{}", std::process::id(), DIRS.fetch_add(1, Ordering::SeqCst)));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
-        let dir = dir.canonicalize().unwrap();
+        let dir = unverbatim(dir.canonicalize().unwrap());
         for f in case["files"].as_array().into_iter().flatten() {
             std::fs::write(dir.join(f.as_str().unwrap()), "").unwrap();
         }

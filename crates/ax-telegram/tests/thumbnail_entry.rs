@@ -1,9 +1,11 @@
 //! Replays `thumbnail_entry_cases.json` (recorded from Python by `tools/parity/gen_thumbnail_entry_vectors.py`): the thumbnail's
 //! file name, the single still over its stand-in programs, and the per-message entry point's choice of path.
 
+mod winpath;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
+use winpath::*;
 
 use ax_telegram::media_manager::safe_video_name;
 use ax_telegram::thumbnail_capture::{timeout_text, PyError};
@@ -13,7 +15,7 @@ use serde_json::{json, Value};
 const CASES: &str = include_str!("thumbnail_entry_cases.json");
 
 fn norm(base: &Path, text: &str) -> String {
-    text.replace(&base.display().to_string(), "<tmp>")
+    posix(text, &[(&base.display().to_string(), "<tmp>")])
 }
 
 fn spec_error(spec: &str) -> PyError {

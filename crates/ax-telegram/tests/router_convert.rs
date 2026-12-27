@@ -1,9 +1,11 @@
 //! Replays `router_convert_cases.json` (recorded from Python by `tools/parity/gen_router_convert_vectors.py`): the caption's name swap,
 //! and the move of a video that needs converting, step by step, with the state entry at each save.
 
+mod winpath;
 use std::cell::{Cell, RefCell};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
+use winpath::*;
 
 use ax_config::pyfmt::py_repr_str;
 use ax_telegram::duplicate_finder::Chan;
@@ -213,11 +215,12 @@ fn converted_moves_match_python() {
         let record = case.get("record").cloned().unwrap_or_else(|| json!({"message_id": 5}));
         let mut entry = case.get("entry").and_then(Value::as_object).cloned().unwrap_or_default();
         let got = process_converted_or_fallback(&host, &source, &dests, record.as_object().unwrap(), &mut entry);
-        let mut text = serde_json::to_string(&json!({"error": got.err().map(|(c, t)| json!([c, t])), "calls": *host.calls.borrow(), "final": entry})).unwrap();
-        if let Some(td) = host.td.borrow().as_ref() {
-            text = text.replace(&td.to_string_lossy().into_owned(), "<td>");
-        }
-        let got: Value = serde_json::from_str(&text).unwrap();
+        let got = json!({"error": got.err().map(|(c, t)| json!([c, t])), "calls": *host.calls.borrow(), "final": entry});
+        let td = host.td.borrow().as_ref().map(|td| td.to_string_lossy().into_owned());
+        let got = match td {
+            Some(td) => posix_value(&got, &[(&td, "<td>")]),
+            None => posix_value(&got, &[]),
+        };
         assert_eq!(got["error"], case["error"], "{label}");
         assert_eq!(got["calls"], case["calls"], "{label}: calls");
         assert_eq!(got["final"], case["final"], "{label}: final entry");
