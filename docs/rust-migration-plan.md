@@ -363,7 +363,8 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
    - Batch 81 done (see the log): the media manager's progress reporters (`ax_telegram::manager_progress`).
    - Batch 82 done (see the log): the local conversion to a streamable MP4 and the ffprobe fallback (`ax_telegram::local_convert`).
    - Batch 83 done (see the log): the media manager's console and state files (`ax_telegram::manager_console`).
-   - Batch 84 done (see the log): the source download (`ax_telegram::source_download`). The connection and login (`connect_with_retry`, `login_and_get_client`, `probe_session`) and `resolve_saved_entity` are next.
+   - Batch 84 done (see the log): the source download (`ax_telegram::source_download`).
+   - Batch 85 done (see the log): the media manager's connection and login (`ax_telegram::manager_login`). `media_post_one` and `configure` are next.
    - Batch 4 done (see the log): one long-lived Rust process (`ax-server tool serve`) takes Python's hand-overs, so a write costs a line on a pipe, not a process start.
 2. ~~**Migrations:** the 42 `_migrate_*` / `ensure_*` steps, one test per step:~~ Done (see the log, two batches):
    - run each old database through Python and through Rust, then compare the schema and every row;

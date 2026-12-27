@@ -163,6 +163,7 @@ jobs:
       - run: python tools/parity/gen_local_convert_vectors.py --check
       - run: python tools/parity/gen_manager_console_vectors.py --check
       - run: python tools/parity/gen_source_download_vectors.py --check
+      - run: python tools/parity/gen_manager_login_vectors.py --check
       # ax-config (data folder, start-up, queued moves and restores) replays what Python's config.py and main.py did in temporary folders
       - run: python tools/parity/gen_config_constants.py --check
       - run: python tools/parity/gen_layout_vectors.py --check

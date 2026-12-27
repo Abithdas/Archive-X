@@ -1,0 +1,2705 @@
+{
+ "cases": [
+  {
+   "attempts": 8,
+   "clients": [
+    {
+     "is_connected": [
+      true
+     ]
+    }
+   ],
+   "events": [
+    [
+     0,
+     "is_connected"
+    ]
+   ],
+   "label": "Telegram connection",
+   "name": "already connected",
+   "op": "connect",
+   "require": true,
+   "result": {
+    "ok": true
+   }
+  },
+  {
+   "attempts": 8,
+   "clients": [
+    {}
+   ],
+   "events": [
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] Telegram connection: connecting (attempt 1/8)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     0,
+     "is_user_authorized"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection restored."
+    ]
+   ],
+   "label": "Telegram connection",
+   "name": "connects and is logged in",
+   "op": "connect",
+   "require": true,
+   "result": {
+    "ok": true
+   }
+  },
+  {
+   "attempts": 8,
+   "clients": [
+    {
+     "is_user_authorized": [
+      false
+     ]
+    }
+   ],
+   "events": [
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] initial Telegram connection: connecting (attempt 1/8)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection established."
+    ]
+   ],
+   "label": "initial Telegram connection",
+   "name": "connects without needing a login",
+   "op": "connect",
+   "require": false,
+   "result": {
+    "ok": true
+   }
+  },
+  {
+   "attempts": 8,
+   "clients": [
+    {
+     "is_connected": [
+      {
+       "raise": [
+        "OSError",
+        "bad fd"
+       ]
+      }
+     ]
+    }
+   ],
+   "events": [
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] Telegram connection: connecting (attempt 1/8)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     0,
+     "is_user_authorized"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection restored."
+    ]
+   ],
+   "label": "Telegram connection",
+   "name": "is_connected fails, then connects",
+   "op": "connect",
+   "require": true,
+   "result": {
+    "ok": true
+   }
+  },
+  {
+   "attempts": 8,
+   "clients": [
+    {
+     "connect": [
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      },
+      {
+       "raise": [
+        "TimeoutError",
+        ""
+       ]
+      }
+     ]
+    }
+   ],
+   "events": [
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] Telegram connection: connecting (attempt 1/8)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 1/8 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 3s before retry..."
+    ],
+    [
+     "sleep",
+     3
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] Telegram connection: connecting (attempt 2/8)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 2/8 failed: TimeoutError: "
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 6s before retry..."
+    ],
+    [
+     "sleep",
+     6
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] Telegram connection: connecting (attempt 3/8)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     0,
+     "is_user_authorized"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection restored."
+    ]
+   ],
+   "label": "Telegram connection",
+   "name": "fails twice, then connects",
+   "op": "connect",
+   "require": true,
+   "result": {
+    "ok": true
+   }
+  },
+  {
+   "attempts": 3,
+   "clients": [
+    {
+     "is_user_authorized": [
+      false,
+      false,
+      false
+     ]
+    }
+   ],
+   "events": [
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] Telegram connection: connecting (attempt 1/3)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     0,
+     "is_user_authorized"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 1/3 failed: RuntimeError: Telegram session is no longer authorized"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 3s before retry..."
+    ],
+    [
+     "sleep",
+     3
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] Telegram connection: connecting (attempt 2/3)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     0,
+     "is_user_authorized"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 2/3 failed: RuntimeError: Telegram session is no longer authorized"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 6s before retry..."
+    ],
+    [
+     "sleep",
+     6
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] Telegram connection: connecting (attempt 3/3)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     0,
+     "is_user_authorized"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 3/3 failed: RuntimeError: Telegram session is no longer authorized"
+    ],
+    [
+     0,
+     "disconnect"
+    ]
+   ],
+   "label": "Telegram connection",
+   "name": "not logged in every time",
+   "op": "connect",
+   "require": true,
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Could not restore Telegram connection after 3 attempts: Telegram session is no longer authorized"
+    ]
+   }
+  },
+  {
+   "attempts": 2,
+   "clients": [
+    {
+     "connect": [
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      },
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      }
+     ],
+     "disconnect": [
+      {
+       "raise": [
+        "OSError",
+        "x"
+       ]
+      }
+     ]
+    }
+   ],
+   "events": [
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] Telegram connection: connecting (attempt 1/2)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 1/2 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 3s before retry..."
+    ],
+    [
+     "sleep",
+     3
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] Telegram connection: connecting (attempt 2/2)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 2/2 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ]
+   ],
+   "label": "Telegram connection",
+   "name": "disconnect fails too",
+   "op": "connect",
+   "require": true,
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Could not restore Telegram connection after 2 attempts: Connection to Telegram failed"
+    ]
+   }
+  },
+  {
+   "attempts": 12,
+   "clients": [
+    {
+     "connect": [
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      },
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      },
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      },
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      },
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      },
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      },
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      },
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      },
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      },
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      },
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      },
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      }
+     ]
+    }
+   ],
+   "events": [
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] Telegram connection: connecting (attempt 1/12)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 1/12 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 3s before retry..."
+    ],
+    [
+     "sleep",
+     3
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] Telegram connection: connecting (attempt 2/12)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 2/12 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 6s before retry..."
+    ],
+    [
+     "sleep",
+     6
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] Telegram connection: connecting (attempt 3/12)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 3/12 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 9s before retry..."
+    ],
+    [
+     "sleep",
+     9
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] Telegram connection: connecting (attempt 4/12)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 4/12 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 12s before retry..."
+    ],
+    [
+     "sleep",
+     12
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] Telegram connection: connecting (attempt 5/12)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 5/12 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 15s before retry..."
+    ],
+    [
+     "sleep",
+     15
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] Telegram connection: connecting (attempt 6/12)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 6/12 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 18s before retry..."
+    ],
+    [
+     "sleep",
+     18
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] Telegram connection: connecting (attempt 7/12)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 7/12 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 21s before retry..."
+    ],
+    [
+     "sleep",
+     21
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] Telegram connection: connecting (attempt 8/12)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 8/12 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 24s before retry..."
+    ],
+    [
+     "sleep",
+     24
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] Telegram connection: connecting (attempt 9/12)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 9/12 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 27s before retry..."
+    ],
+    [
+     "sleep",
+     27
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] Telegram connection: connecting (attempt 10/12)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 10/12 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 30s before retry..."
+    ],
+    [
+     "sleep",
+     30
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] Telegram connection: connecting (attempt 11/12)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 11/12 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 30s before retry..."
+    ],
+    [
+     "sleep",
+     30
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] Telegram connection: connecting (attempt 12/12)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 12/12 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ]
+   ],
+   "label": "Telegram connection",
+   "name": "twelve tries cap the wait",
+   "op": "connect",
+   "require": true,
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Could not restore Telegram connection after 12 attempts: Connection to Telegram failed"
+    ]
+   }
+  },
+  {
+   "attempts": 0,
+   "clients": [
+    {}
+   ],
+   "events": [],
+   "label": "Telegram connection",
+   "name": "no tries",
+   "op": "connect",
+   "require": true,
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Could not restore Telegram connection after 0 attempts: None"
+    ]
+   }
+  },
+  {
+   "attempts": 8,
+   "clients": [
+    {
+     "connect": [
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      }
+     ],
+     "is_connected": [
+      false,
+      true
+     ]
+    }
+   ],
+   "events": [
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] Telegram connection: connecting (attempt 1/8)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 1/8 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 3s before retry..."
+    ],
+    [
+     "sleep",
+     3
+    ],
+    [
+     0,
+     "is_connected"
+    ]
+   ],
+   "label": "Telegram connection",
+   "name": "connected after a failure",
+   "op": "connect",
+   "require": true,
+   "result": {
+    "ok": true
+   }
+  },
+  {
+   "api_id": 12345,
+   "clients": [],
+   "events": [
+    [
+     "make",
+     "<root>/tg_session",
+     12345,
+     "abc",
+     false
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     0,
+     "is_user_authorized"
+    ],
+    [
+     0,
+     "disconnect"
+    ]
+   ],
+   "makes": [],
+   "name": "probe: logged in",
+   "op": "probe",
+   "result": {
+    "ok": true
+   }
+  },
+  {
+   "api_id": "12345",
+   "clients": [
+    {
+     "is_user_authorized": [
+      false
+     ]
+    }
+   ],
+   "events": [
+    [
+     "make",
+     "<root>/tg_session",
+     12345,
+     "abc",
+     false
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     0,
+     "is_user_authorized"
+    ],
+    [
+     0,
+     "disconnect"
+    ]
+   ],
+   "makes": [],
+   "name": "probe: not logged in",
+   "op": "probe",
+   "result": {
+    "ok": false
+   }
+  },
+  {
+   "api_id": 12345,
+   "clients": [
+    {
+     "connect": [
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      }
+     ]
+    }
+   ],
+   "events": [
+    [
+     "make",
+     "<root>/tg_session",
+     12345,
+     "abc",
+     false
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     0,
+     "disconnect"
+    ]
+   ],
+   "makes": [],
+   "name": "probe: connect fails",
+   "op": "probe",
+   "result": {
+    "ok": false
+   }
+  },
+  {
+   "api_id": 12345,
+   "clients": [
+    {
+     "disconnect": [
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      },
+      null
+     ]
+    }
+   ],
+   "events": [
+    [
+     "make",
+     "<root>/tg_session",
+     12345,
+     "abc",
+     false
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     0,
+     "is_user_authorized"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     0,
+     "disconnect"
+    ]
+   ],
+   "makes": [],
+   "name": "probe: disconnect fails",
+   "op": "probe",
+   "result": {
+    "ok": false
+   }
+  },
+  {
+   "api_id": 12345,
+   "clients": [],
+   "events": [
+    [
+     "make",
+     "<root>/tg_session",
+     12345,
+     "abc",
+     false
+    ]
+   ],
+   "makes": [
+    [
+     "ValueError",
+     "bad session"
+    ]
+   ],
+   "name": "probe: the client cannot be made",
+   "op": "probe",
+   "result": {
+    "ok": false
+   }
+  },
+  {
+   "api_id": "abc",
+   "clients": [],
+   "events": [],
+   "makes": [],
+   "name": "probe: a bad API id",
+   "op": "probe",
+   "result": {
+    "ok": false
+   }
+  },
+  {
+   "api_id": 12.9,
+   "clients": [],
+   "events": [
+    [
+     "make",
+     "<root>/tg_session",
+     12,
+     "abc",
+     false
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     0,
+     "is_user_authorized"
+    ],
+    [
+     0,
+     "disconnect"
+    ]
+   ],
+   "makes": [],
+   "name": "probe: an API id of a float",
+   "op": "probe",
+   "result": {
+    "ok": true
+   }
+  },
+  {
+   "api_id": false,
+   "clients": [],
+   "events": [
+    [
+     "make",
+     "<root>/tg_session",
+     0,
+     "abc",
+     false
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     0,
+     "is_user_authorized"
+    ],
+    [
+     0,
+     "disconnect"
+    ]
+   ],
+   "makes": [],
+   "name": "probe: an API id of false",
+   "op": "probe",
+   "result": {
+    "ok": true
+   }
+  },
+  {
+   "answers": [],
+   "clients": [],
+   "config": {
+    "api_hash": "abc",
+    "api_id": 12345
+   },
+   "events": [
+    [
+     "provider"
+    ]
+   ],
+   "files": [],
+   "makes": [],
+   "name": "the app's login",
+   "op": "login",
+   "provider": true,
+   "result": {
+    "ok": "provided"
+   }
+  },
+  {
+   "answers": [],
+   "clients": [],
+   "config": {
+    "api_hash": "abc"
+   },
+   "events": [],
+   "files": [],
+   "makes": [],
+   "name": "no API id",
+   "op": "login",
+   "provider": false,
+   "result": {
+    "error": [
+     "AttributeError",
+     "'dict' object has no attribute 'MEDIA_MANAGER_CONFIG_PATH'"
+    ]
+   }
+  },
+  {
+   "answers": [],
+   "clients": [],
+   "config": {
+    "api_hash": "",
+    "api_id": 1
+   },
+   "events": [],
+   "files": [],
+   "makes": [],
+   "name": "no API hash",
+   "op": "login",
+   "provider": false,
+   "result": {
+    "error": [
+     "AttributeError",
+     "'dict' object has no attribute 'MEDIA_MANAGER_CONFIG_PATH'"
+    ]
+   }
+  },
+  {
+   "answers": [
+    "",
+    " +4412 ",
+    "1234"
+   ],
+   "clients": [
+    {
+     "is_user_authorized": [
+      false
+     ]
+    }
+   ],
+   "config": {
+    "api_hash": "abc",
+    "api_id": 12345
+   },
+   "events": [
+    [
+     "print",
+     "\nChecking existing Telegram sessions..."
+    ],
+    [
+     "make",
+     "<root>/tg_session",
+     12345,
+     "abc",
+     true
+    ],
+    [
+     "configure",
+     0
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] initial Telegram connection: connecting (attempt 1/8)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection established."
+    ],
+    [
+     0,
+     "is_user_authorized"
+    ],
+    [
+     "input",
+     "Telegram phone number (international format): "
+    ],
+    [
+     "input",
+     "Telegram phone number (international format): "
+    ],
+    [
+     0,
+     "send_code_request",
+     "+4412"
+    ],
+    [
+     "input",
+     "Telegram login code: "
+    ],
+    [
+     0,
+     "sign_in",
+     "+4412",
+     "1234"
+    ]
+   ],
+   "files": [],
+   "makes": [],
+   "name": "no session file: a new login",
+   "op": "login",
+   "provider": false,
+   "result": {
+    "ok": 0
+   }
+  },
+  {
+   "answers": [],
+   "clients": [
+    {},
+    {}
+   ],
+   "config": {
+    "api_hash": "abc",
+    "api_id": 12345
+   },
+   "events": [
+    [
+     "print",
+     "\nChecking existing Telegram sessions..."
+    ],
+    [
+     "make",
+     "<root>/tg_session",
+     12345,
+     "abc",
+     false
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     0,
+     "is_user_authorized"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "Using authorized session: <root>/tg_session"
+    ],
+    [
+     "make",
+     "<root>/tg_session",
+     12345,
+     "abc",
+     true
+    ],
+    [
+     "configure",
+     1
+    ],
+    [
+     1,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] initial Telegram connection: connecting (attempt 1/8)..."
+    ],
+    [
+     1,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection established."
+    ],
+    [
+     1,
+     "is_user_authorized"
+    ]
+   ],
+   "files": [
+    "tg_session.session"
+   ],
+   "makes": [],
+   "name": "the main session is logged in",
+   "op": "login",
+   "provider": false,
+   "result": {
+    "ok": 1
+   }
+  },
+  {
+   "answers": [],
+   "clients": [
+    {},
+    {}
+   ],
+   "config": {
+    "api_hash": "abc",
+    "api_id": 12345
+   },
+   "events": [
+    [
+     "print",
+     "\nChecking existing Telegram sessions..."
+    ],
+    [
+     "make",
+     "<root>/tg_session",
+     12345,
+     "abc",
+     false
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     0,
+     "is_user_authorized"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "Using authorized session: <root>/tg_session"
+    ],
+    [
+     "make",
+     "<root>/tg_session",
+     12345,
+     "abc",
+     true
+    ],
+    [
+     "configure",
+     1
+    ],
+    [
+     1,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] initial Telegram connection: connecting (attempt 1/8)..."
+    ],
+    [
+     1,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection established."
+    ],
+    [
+     1,
+     "is_user_authorized"
+    ]
+   ],
+   "files": [
+    "tg_session",
+    "telegram_uploader"
+   ],
+   "makes": [],
+   "name": "both sessions are logged in",
+   "op": "login",
+   "provider": false,
+   "result": {
+    "ok": 1
+   }
+  },
+  {
+   "answers": [],
+   "clients": [
+    {
+     "is_user_authorized": [
+      false
+     ]
+    },
+    {},
+    {}
+   ],
+   "config": {
+    "api_hash": "abc",
+    "api_id": 12345
+   },
+   "events": [
+    [
+     "print",
+     "\nChecking existing Telegram sessions..."
+    ],
+    [
+     "make",
+     "<root>/tg_session",
+     12345,
+     "abc",
+     false
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     0,
+     "is_user_authorized"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "make",
+     "<root>/telegram_uploader",
+     12345,
+     "abc",
+     false
+    ],
+    [
+     1,
+     "connect"
+    ],
+    [
+     1,
+     "is_user_authorized"
+    ],
+    [
+     1,
+     "disconnect"
+    ],
+    [
+     "print",
+     "Using authorized session: <root>/telegram_uploader"
+    ],
+    [
+     "make",
+     "<root>/telegram_uploader",
+     12345,
+     "abc",
+     true
+    ],
+    [
+     "configure",
+     2
+    ],
+    [
+     2,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] initial Telegram connection: connecting (attempt 1/8)..."
+    ],
+    [
+     2,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection established."
+    ],
+    [
+     2,
+     "is_user_authorized"
+    ]
+   ],
+   "files": [
+    "tg_session",
+    "telegram_uploader.session"
+   ],
+   "makes": [],
+   "name": "the main session is not, the old one is",
+   "op": "login",
+   "provider": false,
+   "result": {
+    "ok": 2
+   }
+  },
+  {
+   "answers": [
+    "+1",
+    "99"
+   ],
+   "clients": [
+    {
+     "is_user_authorized": [
+      false
+     ]
+    },
+    {
+     "connect": [
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      }
+     ]
+    },
+    {
+     "is_user_authorized": [
+      true,
+      false
+     ]
+    }
+   ],
+   "config": {
+    "api_hash": "abc",
+    "api_id": 12345
+   },
+   "events": [
+    [
+     "print",
+     "\nChecking existing Telegram sessions..."
+    ],
+    [
+     "make",
+     "<root>/tg_session",
+     12345,
+     "abc",
+     false
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     0,
+     "is_user_authorized"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "make",
+     "<root>/telegram_uploader",
+     12345,
+     "abc",
+     false
+    ],
+    [
+     1,
+     "connect"
+    ],
+    [
+     1,
+     "disconnect"
+    ],
+    [
+     "make",
+     "<root>/tg_session",
+     12345,
+     "abc",
+     true
+    ],
+    [
+     "configure",
+     2
+    ],
+    [
+     2,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] initial Telegram connection: connecting (attempt 1/8)..."
+    ],
+    [
+     2,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection established."
+    ],
+    [
+     2,
+     "is_user_authorized"
+    ]
+   ],
+   "files": [
+    "tg_session.session",
+    "telegram_uploader"
+   ],
+   "makes": [],
+   "name": "neither session is logged in",
+   "op": "login",
+   "provider": false,
+   "result": {
+    "ok": 2
+   }
+  },
+  {
+   "answers": [
+    "+1",
+    "99",
+    "  ",
+    "secret"
+   ],
+   "clients": [
+    {
+     "is_user_authorized": [
+      false
+     ],
+     "sign_in": [
+      {
+       "raise": [
+        "SessionPasswordNeededError",
+        ""
+       ]
+      }
+     ]
+    }
+   ],
+   "config": {
+    "api_hash": "abc",
+    "api_id": 12345
+   },
+   "events": [
+    [
+     "print",
+     "\nChecking existing Telegram sessions..."
+    ],
+    [
+     "make",
+     "<root>/tg_session",
+     12345,
+     "abc",
+     true
+    ],
+    [
+     "configure",
+     0
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] initial Telegram connection: connecting (attempt 1/8)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection established."
+    ],
+    [
+     0,
+     "is_user_authorized"
+    ],
+    [
+     "input",
+     "Telegram phone number (international format): "
+    ],
+    [
+     0,
+     "send_code_request",
+     "+1"
+    ],
+    [
+     "input",
+     "Telegram login code: "
+    ],
+    [
+     0,
+     "sign_in",
+     "+1",
+     "99"
+    ],
+    [
+     "input",
+     "Telegram 2-step verification password: "
+    ],
+    [
+     "input",
+     "Telegram 2-step verification password: "
+    ],
+    [
+     0,
+     "sign_in",
+     "secret"
+    ]
+   ],
+   "files": [],
+   "makes": [],
+   "name": "a 2-step password",
+   "op": "login",
+   "provider": false,
+   "result": {
+    "ok": 0
+   }
+  },
+  {
+   "answers": [
+    "+1",
+    "99"
+   ],
+   "clients": [
+    {
+     "is_user_authorized": [
+      false
+     ],
+     "sign_in": [
+      {
+       "raise": [
+        "ValueError",
+        "The code is invalid"
+       ]
+      }
+     ]
+    }
+   ],
+   "config": {
+    "api_hash": "abc",
+    "api_id": 12345
+   },
+   "events": [
+    [
+     "print",
+     "\nChecking existing Telegram sessions..."
+    ],
+    [
+     "make",
+     "<root>/tg_session",
+     12345,
+     "abc",
+     true
+    ],
+    [
+     "configure",
+     0
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] initial Telegram connection: connecting (attempt 1/8)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection established."
+    ],
+    [
+     0,
+     "is_user_authorized"
+    ],
+    [
+     "input",
+     "Telegram phone number (international format): "
+    ],
+    [
+     0,
+     "send_code_request",
+     "+1"
+    ],
+    [
+     "input",
+     "Telegram login code: "
+    ],
+    [
+     0,
+     "sign_in",
+     "+1",
+     "99"
+    ]
+   ],
+   "files": [],
+   "makes": [],
+   "name": "a wrong code",
+   "op": "login",
+   "provider": false,
+   "result": {
+    "error": [
+     "ValueError",
+     "The code is invalid"
+    ]
+   }
+  },
+  {
+   "answers": [],
+   "clients": [
+    {
+     "is_user_authorized": [
+      false
+     ]
+    }
+   ],
+   "config": {
+    "api_hash": "abc",
+    "api_id": 12345
+   },
+   "events": [
+    [
+     "print",
+     "\nChecking existing Telegram sessions..."
+    ],
+    [
+     "make",
+     "<root>/tg_session",
+     12345,
+     "abc",
+     true
+    ],
+    [
+     "configure",
+     0
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] initial Telegram connection: connecting (attempt 1/8)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection established."
+    ],
+    [
+     0,
+     "is_user_authorized"
+    ],
+    [
+     "input",
+     "Telegram phone number (international format): "
+    ]
+   ],
+   "files": [],
+   "makes": [],
+   "name": "no answer to the phone question",
+   "op": "login",
+   "provider": false,
+   "result": {
+    "error": [
+     "EOFError",
+     "EOF when reading a line"
+    ]
+   }
+  },
+  {
+   "answers": [],
+   "clients": [],
+   "config": {
+    "api_hash": "abc",
+    "api_id": 12345
+   },
+   "events": [
+    [
+     "print",
+     "\nChecking existing Telegram sessions..."
+    ],
+    [
+     "make",
+     "<root>/tg_session",
+     12345,
+     "abc",
+     true
+    ]
+   ],
+   "files": [],
+   "makes": [
+    [
+     "OSError",
+     "database is locked"
+    ]
+   ],
+   "name": "the login client cannot be made",
+   "op": "login",
+   "provider": false,
+   "result": {
+    "error": [
+     "OSError",
+     "database is locked"
+    ]
+   }
+  },
+  {
+   "answers": [],
+   "clients": [],
+   "config": {
+    "api_hash": "abc",
+    "api_id": "x1"
+   },
+   "events": [
+    [
+     "print",
+     "\nChecking existing Telegram sessions..."
+    ]
+   ],
+   "files": [],
+   "makes": [],
+   "name": "a bad API id at the login",
+   "op": "login",
+   "provider": false,
+   "result": {
+    "error": [
+     "ValueError",
+     "invalid literal for int() with base 10: 'x1'"
+    ]
+   }
+  },
+  {
+   "answers": [],
+   "clients": [
+    {
+     "is_user_authorized": [
+      false
+     ]
+    },
+    {}
+   ],
+   "config": {
+    "api_hash": "abc",
+    "api_id": " 777 "
+   },
+   "events": [
+    [
+     "print",
+     "\nChecking existing Telegram sessions..."
+    ],
+    [
+     "make",
+     "<root>/telegram_uploader",
+     777,
+     "abc",
+     false
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     0,
+     "is_user_authorized"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "make",
+     "<root>/tg_session",
+     777,
+     "abc",
+     true
+    ],
+    [
+     "configure",
+     1
+    ],
+    [
+     1,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] initial Telegram connection: connecting (attempt 1/8)..."
+    ],
+    [
+     1,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection established."
+    ],
+    [
+     1,
+     "is_user_authorized"
+    ]
+   ],
+   "files": [
+    "telegram_uploader"
+   ],
+   "makes": [],
+   "name": "an API id of a string",
+   "op": "login",
+   "provider": false,
+   "result": {
+    "ok": 1
+   }
+  },
+  {
+   "answers": [],
+   "clients": [
+    {
+     "connect": [
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      },
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      },
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      },
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      },
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      },
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      },
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      },
+      {
+       "raise": [
+        "ConnectionError",
+        "Connection to Telegram failed"
+       ]
+      }
+     ]
+    }
+   ],
+   "config": {
+    "api_hash": "abc",
+    "api_id": 12345
+   },
+   "events": [
+    [
+     "print",
+     "\nChecking existing Telegram sessions..."
+    ],
+    [
+     "make",
+     "<root>/tg_session",
+     12345,
+     "abc",
+     true
+    ],
+    [
+     "configure",
+     0
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] initial Telegram connection: connecting (attempt 1/8)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 1/8 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 3s before retry..."
+    ],
+    [
+     "sleep",
+     3
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] initial Telegram connection: connecting (attempt 2/8)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 2/8 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 6s before retry..."
+    ],
+    [
+     "sleep",
+     6
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] initial Telegram connection: connecting (attempt 3/8)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 3/8 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 9s before retry..."
+    ],
+    [
+     "sleep",
+     9
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] initial Telegram connection: connecting (attempt 4/8)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 4/8 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 12s before retry..."
+    ],
+    [
+     "sleep",
+     12
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] initial Telegram connection: connecting (attempt 5/8)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 5/8 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 15s before retry..."
+    ],
+    [
+     "sleep",
+     15
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] initial Telegram connection: connecting (attempt 6/8)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 6/8 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 18s before retry..."
+    ],
+    [
+     "sleep",
+     18
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] initial Telegram connection: connecting (attempt 7/8)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 7/8 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Waiting 21s before retry..."
+    ],
+    [
+     "sleep",
+     21
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] initial Telegram connection: connecting (attempt 8/8)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection attempt 8/8 failed: ConnectionError: Connection to Telegram failed"
+    ],
+    [
+     0,
+     "disconnect"
+    ]
+   ],
+   "files": [],
+   "makes": [],
+   "name": "the first connection fails every time",
+   "op": "login",
+   "provider": false,
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Could not restore Telegram connection after 8 attempts: Connection to Telegram failed"
+    ]
+   }
+  },
+  {
+   "answers": [
+    "+1"
+   ],
+   "clients": [
+    {
+     "is_user_authorized": [
+      false
+     ],
+     "send_code_request": [
+      {
+       "raise": [
+        "RuntimeError",
+        "phone banned"
+       ]
+      }
+     ]
+    }
+   ],
+   "config": {
+    "api_hash": "abc",
+    "api_id": 12345
+   },
+   "events": [
+    [
+     "print",
+     "\nChecking existing Telegram sessions..."
+    ],
+    [
+     "make",
+     "<root>/tg_session",
+     12345,
+     "abc",
+     true
+    ],
+    [
+     "configure",
+     0
+    ],
+    [
+     0,
+     "is_connected"
+    ],
+    [
+     "print",
+     "\n[TELEGRAM] initial Telegram connection: connecting (attempt 1/8)..."
+    ],
+    [
+     0,
+     "connect"
+    ],
+    [
+     "print",
+     "[TELEGRAM] Connection established."
+    ],
+    [
+     0,
+     "is_user_authorized"
+    ],
+    [
+     "input",
+     "Telegram phone number (international format): "
+    ],
+    [
+     0,
+     "send_code_request",
+     "+1"
+    ]
+   ],
+   "files": [],
+   "makes": [],
+   "name": "the code request fails",
+   "op": "login",
+   "provider": false,
+   "result": {
+    "error": [
+     "RuntimeError",
+     "phone banned"
+    ]
+   }
+  }
+ ],
+ "resolve": [
+  {
+   "calls": [
+    [
+     "get_entity",
+     55
+    ]
+   ],
+   "dialogs": null,
+   "direct": [
+    "channel",
+    55
+   ],
+   "id": 55,
+   "name": "found directly",
+   "result": {
+    "ok": [
+     "channel",
+     55
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "get_entity",
+     55
+    ],
+    [
+     "get_dialogs"
+    ]
+   ],
+   "dialogs": [
+    [
+     "user",
+     7
+    ],
+    null,
+    [
+     "channel",
+     55
+    ]
+   ],
+   "direct": null,
+   "id": 55,
+   "name": "found among the dialogs by the bare id",
+   "result": {
+    "ok": [
+     "channel",
+     55
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "get_entity",
+     -1000000000055
+    ],
+    [
+     "get_dialogs"
+    ]
+   ],
+   "dialogs": [
+    [
+     "channel",
+     55
+    ]
+   ],
+   "direct": null,
+   "id": -1000000000055,
+   "name": "found by the marked id",
+   "result": {
+    "ok": [
+     "channel",
+     55
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "get_entity",
+     -66
+    ],
+    [
+     "get_dialogs"
+    ]
+   ],
+   "dialogs": [
+    [
+     "user",
+     66
+    ],
+    [
+     "chat",
+     66
+    ]
+   ],
+   "direct": null,
+   "id": -66,
+   "name": "a group by its marked id",
+   "result": {
+    "ok": [
+     "chat",
+     66
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "get_entity",
+     66
+    ],
+    [
+     "get_dialogs"
+    ]
+   ],
+   "dialogs": [
+    [
+     "chat",
+     66
+    ],
+    [
+     "user",
+     66
+    ]
+   ],
+   "direct": null,
+   "id": 66,
+   "name": "a user by the bare id first",
+   "result": {
+    "ok": [
+     "chat",
+     66
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "get_entity",
+     99
+    ],
+    [
+     "get_dialogs"
+    ]
+   ],
+   "dialogs": [
+    [
+     "channel",
+     55
+    ],
+    null
+   ],
+   "direct": null,
+   "id": 99,
+   "name": "not found",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Saved Telegram entity 99 is not available in the current account dialogs; reselect the source/destination channel instead of retrying the stale entity ID."
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "get_entity",
+     99
+    ],
+    [
+     "get_dialogs"
+    ]
+   ],
+   "dialogs": "raise",
+   "direct": null,
+   "id": 99,
+   "name": "the dialogs fail",
+   "result": {
+    "error": [
+     "ConnectionError",
+     "Connection to Telegram failed"
+    ]
+   }
+  }
+ ]
+}
