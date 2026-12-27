@@ -353,7 +353,8 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
    - Batch 71 done (see the log): the second half of moving posted items in a transfer (`ax_telegram::transfer_finish`): one read verifies every pair, each verified copy gets its records under its own lock, and the sources are deleted together (one at a time when that fails).
    - Batch 72 done (see the log): a transfer's preparation child job (`ax_telegram::transfer_prepare`). Python's `json.dumps` formatting moved from `ax-jobs` to `ax_config::pyfmt`, so both crates share it.
    - Batch 73 done (see the log): a transfer job's setup (`ax_telegram::transfer_setup`), up to its first preparation child.
-   - Batch 74 done (see the log): a transfer job's preparation (`ax_telegram::transfer_preparation`). Each source channel's candidates (the scan or the restored manifest, the filters, the record-book check and the prefetch) are next.
+   - Batch 74 done (see the log): a transfer job's preparation (`ax_telegram::transfer_preparation`).
+   - Batch 75 done (see the log): one source channel's candidates in a transfer job (`ax_telegram::transfer_candidates`). The item loop (duplicates, posting and the grouped finish, the counts and the job's summary) is next.
    - Batch 4 done (see the log): one long-lived Rust process (`ax-server tool serve`) takes Python's hand-overs, so a write costs a line on a pipe, not a process start.
 2. ~~**Migrations:** the 42 `_migrate_*` / `ensure_*` steps, one test per step:~~ Done (see the log, two batches):
    - run each old database through Python and through Rust, then compare the schema and every row;
