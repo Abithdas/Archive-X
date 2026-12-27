@@ -429,7 +429,8 @@ async fn what_an_engine_raised_fails_the_job_or_retries_it() {
     w.until("failed", |w| w.status(&bad).0 == "FAILED").await;
     let error: String = w.db().query_row("SELECT error FROM jobs WHERE id=?", [&bad], |r| r.get(0)).unwrap();
     assert_eq!(error, "Select at least one source channel");
-    assert!(w.logs.events().contains(&"job.failed".to_string()));
+    // the status is saved before the event is logged: wait for the log rather than read it the moment the row says FAILED
+    w.until("job.failed logged", |w| w.logs.events().contains(&"job.failed".to_string())).await;
 
     let flaky = w.job("{\"channels\": [3]}");
     w.host.plan(&flaky, Plan::Raises { type_name: "RuntimeError", message: "network is unreachable", input: false });
