@@ -1,0 +1,8186 @@
+{
+ "registry": {
+  "a job's clocks through every state": [
+   {
+    "step": [
+     "register_job",
+     "d",
+     "",
+     false,
+     100.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 100.0,
+      "last_progress": 100.0,
+      "last_activity": 100.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "d",
+     null,
+     false,
+     110.0
+    ],
+    "answer": {
+     "name": "d",
+     "kind": "job",
+     "state": "UNKNOWN",
+     "reason": "startup_grace",
+     "heartbeat_age": 10.0,
+     "progress_age": 10.0,
+     "activity_age": 10.0,
+     "heartbeat_count": 0,
+     "progress_count": 0,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "DEFAULT"
+     }
+    },
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 100.0,
+      "last_progress": 100.0,
+      "last_activity": 100.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "startup_grace",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "d",
+     null,
+     false,
+     114.995
+    ],
+    "answer": {
+     "name": "d",
+     "kind": "job",
+     "state": "UNKNOWN",
+     "reason": "startup_grace",
+     "heartbeat_age": 15.0,
+     "progress_age": 15.0,
+     "activity_age": 15.0,
+     "heartbeat_count": 0,
+     "progress_count": 0,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "DEFAULT"
+     }
+    },
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 100.0,
+      "last_progress": 100.0,
+      "last_activity": 100.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "startup_grace",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "d",
+     null,
+     false,
+     115.0
+    ],
+    "answer": {
+     "name": "d",
+     "kind": "job",
+     "state": "DEGRADED",
+     "reason": "heartbeat_lag",
+     "heartbeat_age": 15.0,
+     "progress_age": 15.0,
+     "activity_age": 15.0,
+     "heartbeat_count": 0,
+     "progress_count": 0,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "DEFAULT"
+     }
+    },
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 100.0,
+      "last_progress": 100.0,
+      "last_activity": 100.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "DEGRADED",
+      "last_reason": "heartbeat_lag",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "d",
+     false,
+     false,
+     "tick",
+     null,
+     116.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 116.0,
+      "last_progress": 100.0,
+      "last_activity": 100.0,
+      "heartbeat_count": 1,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "tick",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "d",
+     null,
+     false,
+     120.125
+    ],
+    "answer": {
+     "name": "d",
+     "kind": "job",
+     "state": "HEALTHY",
+     "reason": "ok",
+     "heartbeat_age": 4.12,
+     "progress_age": 20.12,
+     "activity_age": 20.12,
+     "heartbeat_count": 1,
+     "progress_count": 0,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "DEFAULT"
+     }
+    },
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 116.0,
+      "last_progress": 100.0,
+      "last_activity": 100.0,
+      "heartbeat_count": 1,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "ok",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "d",
+     false,
+     false,
+     "tick",
+     null,
+     130.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 130.0,
+      "last_progress": 100.0,
+      "last_activity": 100.0,
+      "heartbeat_count": 2,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "tick",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "d",
+     false,
+     false,
+     "tick",
+     null,
+     145.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 145.0,
+      "last_progress": 100.0,
+      "last_activity": 100.0,
+      "heartbeat_count": 3,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "tick",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "d",
+     false,
+     false,
+     "tick",
+     null,
+     160.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 160.0,
+      "last_progress": 100.0,
+      "last_activity": 100.0,
+      "heartbeat_count": 4,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "tick",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "d",
+     false,
+     false,
+     "tick",
+     null,
+     175.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 175.0,
+      "last_progress": 100.0,
+      "last_activity": 100.0,
+      "heartbeat_count": 5,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "tick",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "d",
+     false,
+     false,
+     "tick",
+     null,
+     190.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 190.0,
+      "last_progress": 100.0,
+      "last_activity": 100.0,
+      "heartbeat_count": 6,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "tick",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "d",
+     null,
+     false,
+     195.0
+    ],
+    "answer": {
+     "name": "d",
+     "kind": "job",
+     "state": "DEGRADED",
+     "reason": "activity_lag",
+     "heartbeat_age": 5.0,
+     "progress_age": 95.0,
+     "activity_age": 95.0,
+     "heartbeat_count": 6,
+     "progress_count": 0,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "DEFAULT"
+     }
+    },
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 190.0,
+      "last_progress": 100.0,
+      "last_activity": 100.0,
+      "heartbeat_count": 6,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "DEGRADED",
+      "last_reason": "activity_lag",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "d",
+     false,
+     true,
+     "did something",
+     null,
+     196.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 196.0,
+      "last_progress": 100.0,
+      "last_activity": 196.0,
+      "heartbeat_count": 7,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "did something",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "d",
+     null,
+     false,
+     197.0
+    ],
+    "answer": {
+     "name": "d",
+     "kind": "job",
+     "state": "HEALTHY",
+     "reason": "ok",
+     "heartbeat_age": 1.0,
+     "progress_age": 97.0,
+     "activity_age": 1.0,
+     "heartbeat_count": 7,
+     "progress_count": 0,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "DEFAULT"
+     }
+    },
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 196.0,
+      "last_progress": 100.0,
+      "last_activity": 196.0,
+      "heartbeat_count": 7,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "ok",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "progress",
+     "d",
+     "moved",
+     {
+      "step": 1
+     },
+     200.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 200.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 8,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "moved",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "d",
+     false,
+     false,
+     "tick",
+     null,
+     215.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 215.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 9,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "tick",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "d",
+     false,
+     false,
+     "tick",
+     null,
+     230.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 230.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 10,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "tick",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "d",
+     false,
+     false,
+     "tick",
+     null,
+     245.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 245.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 11,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "tick",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "d",
+     false,
+     false,
+     "tick",
+     null,
+     260.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 260.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 12,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "tick",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "d",
+     false,
+     false,
+     "tick",
+     null,
+     275.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 275.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 13,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "tick",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "d",
+     false,
+     false,
+     "tick",
+     null,
+     290.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 290.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 14,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "tick",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "d",
+     false,
+     false,
+     "tick",
+     null,
+     305.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 305.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 15,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "tick",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "d",
+     false,
+     false,
+     "tick",
+     null,
+     320.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 320.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 16,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "tick",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "d",
+     null,
+     false,
+     325.0
+    ],
+    "answer": {
+     "name": "d",
+     "kind": "job",
+     "state": "SUSPECTED",
+     "reason": "no_activity",
+     "heartbeat_age": 5.0,
+     "progress_age": 125.0,
+     "activity_age": 125.0,
+     "heartbeat_count": 16,
+     "progress_count": 1,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "DEFAULT",
+      "step": 1
+     }
+    },
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 320.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 16,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "SUSPECTED",
+      "last_reason": "no_activity",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "d",
+     false,
+     false,
+     "tick",
+     null,
+     330.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 330.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 17,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "SUSPECTED",
+      "last_reason": "tick",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "d",
+     null,
+     false,
+     331.0
+    ],
+    "answer": {
+     "name": "d",
+     "kind": "job",
+     "state": "SUSPECTED",
+     "reason": "no_activity",
+     "heartbeat_age": 1.0,
+     "progress_age": 131.0,
+     "activity_age": 131.0,
+     "heartbeat_count": 17,
+     "progress_count": 1,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "DEFAULT",
+      "step": 1
+     }
+    },
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 330.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 17,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "SUSPECTED",
+      "last_reason": "no_activity",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "d",
+     false,
+     false,
+     "tick",
+     null,
+     345.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 345.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 18,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "SUSPECTED",
+      "last_reason": "tick",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "d",
+     false,
+     false,
+     "tick",
+     null,
+     360.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 360.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 19,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "SUSPECTED",
+      "last_reason": "tick",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "d",
+     false,
+     false,
+     "tick",
+     null,
+     375.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 375.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 20,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "SUSPECTED",
+      "last_reason": "tick",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "d",
+     null,
+     false,
+     381.0
+    ],
+    "answer": {
+     "name": "d",
+     "kind": "job",
+     "state": "STALLED",
+     "reason": "progress_timeout",
+     "heartbeat_age": 6.0,
+     "progress_age": 181.0,
+     "activity_age": 181.0,
+     "heartbeat_count": 20,
+     "progress_count": 1,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "DEFAULT",
+      "step": 1
+     }
+    },
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 375.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 20,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "STALLED",
+      "last_reason": "progress_timeout",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "d",
+     false,
+     false,
+     "back",
+     null,
+     382.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 382.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 21,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "back",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "d",
+     null,
+     false,
+     383.0
+    ],
+    "answer": {
+     "name": "d",
+     "kind": "job",
+     "state": "STALLED",
+     "reason": "progress_timeout",
+     "heartbeat_age": 1.0,
+     "progress_age": 183.0,
+     "activity_age": 183.0,
+     "heartbeat_count": 21,
+     "progress_count": 1,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "DEFAULT",
+      "step": 1
+     }
+    },
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 382.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 21,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "STALLED",
+      "last_reason": "progress_timeout",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "d",
+     null,
+     false,
+     427.0
+    ],
+    "answer": {
+     "name": "d",
+     "kind": "job",
+     "state": "STALLED",
+     "reason": "heartbeat_timeout",
+     "heartbeat_age": 45.0,
+     "progress_age": 227.0,
+     "activity_age": 227.0,
+     "heartbeat_count": 21,
+     "progress_count": 1,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "DEFAULT",
+      "step": 1
+     }
+    },
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 382.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 21,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "STALLED",
+      "last_reason": "heartbeat_timeout",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "d",
+     null,
+     false,
+     427.5
+    ],
+    "answer": {
+     "name": "d",
+     "kind": "job",
+     "state": "STALLED",
+     "reason": "heartbeat_timeout",
+     "heartbeat_age": 45.5,
+     "progress_age": 227.5,
+     "activity_age": 227.5,
+     "heartbeat_count": 21,
+     "progress_count": 1,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "DEFAULT",
+      "step": 1
+     }
+    },
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 382.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 21,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "STALLED",
+      "last_reason": "heartbeat_timeout",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "d",
+     null,
+     true,
+     427.5
+    ],
+    "answer": {
+     "name": "d",
+     "kind": "job",
+     "state": "STALLED",
+     "reason": "heartbeat_timeout_while_waiting",
+     "heartbeat_age": 45.5,
+     "progress_age": 227.5,
+     "activity_age": 227.5,
+     "heartbeat_count": 21,
+     "progress_count": 1,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "DEFAULT",
+      "step": 1
+     }
+    },
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 382.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 21,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "STALLED",
+      "last_reason": "heartbeat_timeout_while_waiting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "d",
+     null,
+     true,
+     383.5
+    ],
+    "answer": {
+     "name": "d",
+     "kind": "job",
+     "state": "WAITING",
+     "reason": "waiting",
+     "heartbeat_age": 1.5,
+     "progress_age": 183.5,
+     "activity_age": 183.5,
+     "heartbeat_count": 21,
+     "progress_count": 1,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "DEFAULT",
+      "step": 1
+     }
+    },
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 382.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 21,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "WAITING",
+      "last_reason": "waiting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "d",
+     10.0,
+     false,
+     427.5
+    ],
+    "answer": {
+     "name": "d",
+     "kind": "job",
+     "state": "HEALTHY",
+     "reason": "blocking_worker_alive_within_deadline",
+     "heartbeat_age": 45.5,
+     "progress_age": 227.5,
+     "activity_age": 227.5,
+     "heartbeat_count": 21,
+     "progress_count": 1,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "DEFAULT",
+      "step": 1
+     }
+    },
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 382.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 21,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "blocking_worker_alive_within_deadline",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "d",
+     0.0,
+     false,
+     427.5
+    ],
+    "answer": {
+     "name": "d",
+     "kind": "job",
+     "state": "HEALTHY",
+     "reason": "blocking_worker_alive_within_deadline",
+     "heartbeat_age": 45.5,
+     "progress_age": 227.5,
+     "activity_age": 227.5,
+     "heartbeat_count": 21,
+     "progress_count": 1,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "DEFAULT",
+      "step": 1
+     }
+    },
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 382.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 21,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "blocking_worker_alive_within_deadline",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "d",
+     599.99,
+     false,
+     427.5
+    ],
+    "answer": {
+     "name": "d",
+     "kind": "job",
+     "state": "HEALTHY",
+     "reason": "blocking_worker_alive_within_deadline",
+     "heartbeat_age": 45.5,
+     "progress_age": 227.5,
+     "activity_age": 227.5,
+     "heartbeat_count": 21,
+     "progress_count": 1,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "DEFAULT",
+      "step": 1
+     }
+    },
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 382.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 21,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "blocking_worker_alive_within_deadline",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "d",
+     600.0,
+     false,
+     427.5
+    ],
+    "answer": {
+     "name": "d",
+     "kind": "job",
+     "state": "STALLED",
+     "reason": "heartbeat_timeout",
+     "heartbeat_age": 45.5,
+     "progress_age": 227.5,
+     "activity_age": 227.5,
+     "heartbeat_count": 21,
+     "progress_count": 1,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "DEFAULT",
+      "step": 1
+     }
+    },
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 382.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 21,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "STALLED",
+      "last_reason": "heartbeat_timeout",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "d",
+     -1.0,
+     false,
+     427.5
+    ],
+    "answer": {
+     "name": "d",
+     "kind": "job",
+     "state": "STALLED",
+     "reason": "heartbeat_timeout",
+     "heartbeat_age": 45.5,
+     "progress_age": 227.5,
+     "activity_age": 227.5,
+     "heartbeat_count": 21,
+     "progress_count": 1,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "DEFAULT",
+      "step": 1
+     }
+    },
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 382.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 21,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "STALLED",
+      "last_reason": "heartbeat_timeout",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "d",
+     10.0,
+     true,
+     427.5
+    ],
+    "answer": {
+     "name": "d",
+     "kind": "job",
+     "state": "STALLED",
+     "reason": "heartbeat_timeout_while_waiting",
+     "heartbeat_age": 45.5,
+     "progress_age": 227.5,
+     "activity_age": 227.5,
+     "heartbeat_count": 21,
+     "progress_count": 1,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "DEFAULT",
+      "step": 1
+     }
+    },
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 382.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 21,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "STALLED",
+      "last_reason": "heartbeat_timeout_while_waiting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "d",
+     null,
+     false,
+     99.0
+    ],
+    "answer": {
+     "name": "d",
+     "kind": "job",
+     "state": "UNKNOWN",
+     "reason": "startup_grace",
+     "heartbeat_age": 0.0,
+     "progress_age": 0.0,
+     "activity_age": 0.0,
+     "heartbeat_count": 21,
+     "progress_count": 1,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "DEFAULT",
+      "step": 1
+     }
+    },
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 382.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 21,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "startup_grace",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "snapshot",
+     430.0
+    ],
+    "answer": [
+     {
+      "name": "d",
+      "kind": "job",
+      "state": "STALLED",
+      "reason": "heartbeat_timeout",
+      "heartbeat_age": 48.0,
+      "progress_age": 230.0,
+      "activity_age": 230.0,
+      "heartbeat_count": 21,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "last_action": "",
+      "last_action_age": null,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      }
+     }
+    ],
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 382.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 21,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "STALLED",
+      "last_reason": "heartbeat_timeout",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "d",
+     null,
+     true,
+     427.0
+    ],
+    "answer": {
+     "name": "d",
+     "kind": "job",
+     "state": "WAITING",
+     "reason": "waiting",
+     "heartbeat_age": 45.0,
+     "progress_age": 227.0,
+     "activity_age": 227.0,
+     "heartbeat_count": 21,
+     "progress_count": 1,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "DEFAULT",
+      "step": 1
+     }
+    },
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 382.0,
+      "last_progress": 200.0,
+      "last_activity": 200.0,
+      "heartbeat_count": 21,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "WAITING",
+      "last_reason": "waiting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "d",
+     false,
+     true,
+     "busy, not moving",
+     null,
+     431.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 431.0,
+      "last_progress": 200.0,
+      "last_activity": 431.0,
+      "heartbeat_count": 22,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "WAITING",
+      "last_reason": "busy, not moving",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "d",
+     null,
+     false,
+     432.0
+    ],
+    "answer": {
+     "name": "d",
+     "kind": "job",
+     "state": "STALLED",
+     "reason": "progress_timeout",
+     "heartbeat_age": 1.0,
+     "progress_age": 232.0,
+     "activity_age": 1.0,
+     "heartbeat_count": 22,
+     "progress_count": 1,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "DEFAULT",
+      "step": 1
+     }
+    },
+    "entries": [
+     {
+      "name": "d",
+      "kind": "job",
+      "started_at": 100.0,
+      "last_heartbeat": 431.0,
+      "last_progress": 200.0,
+      "last_activity": 431.0,
+      "heartbeat_count": 22,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "STALLED",
+      "last_reason": "progress_timeout",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT",
+       "step": 1
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   }
+  ],
+  "failure and recovery": [
+   {
+    "step": [
+     "register_job",
+     "f",
+     "telegram_transfer ",
+     false,
+     50.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 50.0,
+      "last_progress": 50.0,
+      "last_activity": 50.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER"
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "fail",
+     "f",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     {
+      "why": "test"
+     },
+     60.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 50.0,
+      "last_progress": 50.0,
+      "last_activity": 50.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 1,
+      "state": "FAILED",
+      "last_reason": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test"
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "f",
+     null,
+     false,
+     61.0
+    ],
+    "answer": {
+     "name": "f",
+     "kind": "job",
+     "state": "FAILED",
+     "reason": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "heartbeat_age": 11.0,
+     "progress_age": 11.0,
+     "activity_age": 11.0,
+     "heartbeat_count": 0,
+     "progress_count": 0,
+     "consecutive_failures": 1,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "TELEGRAM_TRANSFER",
+      "why": "test"
+     }
+    },
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 50.0,
+      "last_progress": 50.0,
+      "last_activity": 50.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 1,
+      "state": "FAILED",
+      "last_reason": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test"
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "f",
+     false,
+     false,
+     "after failure",
+     null,
+     62.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 62.0,
+      "last_progress": 50.0,
+      "last_activity": 50.0,
+      "heartbeat_count": 1,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "FAILED",
+      "last_reason": "after failure",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test"
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "f",
+     null,
+     false,
+     63.0
+    ],
+    "answer": {
+     "name": "f",
+     "kind": "job",
+     "state": "FAILED",
+     "reason": "after failure",
+     "heartbeat_age": 1.0,
+     "progress_age": 13.0,
+     "activity_age": 13.0,
+     "heartbeat_count": 1,
+     "progress_count": 0,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "job_type": "TELEGRAM_TRANSFER",
+      "why": "test"
+     }
+    },
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 62.0,
+      "last_progress": 50.0,
+      "last_activity": 50.0,
+      "heartbeat_count": 1,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "FAILED",
+      "last_reason": "after failure",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test"
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "mark_action",
+     "f",
+     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     64.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 62.0,
+      "last_progress": 50.0,
+      "last_activity": 50.0,
+      "heartbeat_count": 1,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "RECOVERING",
+      "last_reason": "after failure",
+      "last_action": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "last_action_at": 64.0,
+      "recovery_generation": 1,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test"
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "f",
+     null,
+     false,
+     70.5
+    ],
+    "answer": {
+     "name": "f",
+     "kind": "job",
+     "state": "RECOVERING",
+     "reason": "after failure",
+     "heartbeat_age": 8.5,
+     "progress_age": 20.5,
+     "activity_age": 20.5,
+     "heartbeat_count": 1,
+     "progress_count": 0,
+     "consecutive_failures": 0,
+     "last_action": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "last_action_age": 6.5,
+     "recovery_generation": 1,
+     "metadata": {
+      "job_type": "TELEGRAM_TRANSFER",
+      "why": "test"
+     }
+    },
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 62.0,
+      "last_progress": 50.0,
+      "last_activity": 50.0,
+      "heartbeat_count": 1,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "RECOVERING",
+      "last_reason": "after failure",
+      "last_action": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "last_action_at": 64.0,
+      "recovery_generation": 1,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test"
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "f",
+     false,
+     false,
+     "not verified",
+     {
+      "recovery_verified": false
+     },
+     71.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 71.0,
+      "last_progress": 50.0,
+      "last_activity": 50.0,
+      "heartbeat_count": 2,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "RECOVERING",
+      "last_reason": "not verified",
+      "last_action": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "last_action_at": 64.0,
+      "recovery_generation": 1,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test",
+       "recovery_verified": false
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "f",
+     null,
+     false,
+     72.0
+    ],
+    "answer": {
+     "name": "f",
+     "kind": "job",
+     "state": "RECOVERING",
+     "reason": "not verified",
+     "heartbeat_age": 1.0,
+     "progress_age": 22.0,
+     "activity_age": 22.0,
+     "heartbeat_count": 2,
+     "progress_count": 0,
+     "consecutive_failures": 0,
+     "last_action": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "last_action_age": 8.0,
+     "recovery_generation": 1,
+     "metadata": {
+      "job_type": "TELEGRAM_TRANSFER",
+      "why": "test",
+      "recovery_verified": false
+     }
+    },
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 71.0,
+      "last_progress": 50.0,
+      "last_activity": 50.0,
+      "heartbeat_count": 2,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "RECOVERING",
+      "last_reason": "not verified",
+      "last_action": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "last_action_at": 64.0,
+      "recovery_generation": 1,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test",
+       "recovery_verified": false
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "f",
+     true,
+     false,
+     "verified",
+     {
+      "recovery_verified": 1,
+      "extra": [
+       1,
+       2
+      ]
+     },
+     73.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 73.0,
+      "last_progress": 73.0,
+      "last_activity": 73.0,
+      "heartbeat_count": 3,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "verified",
+      "last_action": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "last_action_at": 64.0,
+      "recovery_generation": 1,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test",
+       "recovery_verified": 1,
+       "extra": [
+        1,
+        2
+       ]
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "f",
+     null,
+     false,
+     80.0
+    ],
+    "answer": {
+     "name": "f",
+     "kind": "job",
+     "state": "HEALTHY",
+     "reason": "ok",
+     "heartbeat_age": 7.0,
+     "progress_age": 7.0,
+     "activity_age": 7.0,
+     "heartbeat_count": 3,
+     "progress_count": 1,
+     "consecutive_failures": 0,
+     "last_action": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "last_action_age": 16.0,
+     "recovery_generation": 1,
+     "metadata": {
+      "job_type": "TELEGRAM_TRANSFER",
+      "why": "test",
+      "recovery_verified": 1,
+      "extra": [
+       1,
+       2
+      ]
+     }
+    },
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 73.0,
+      "last_progress": 73.0,
+      "last_activity": 73.0,
+      "heartbeat_count": 3,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "ok",
+      "last_action": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "last_action_at": 64.0,
+      "recovery_generation": 1,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test",
+       "recovery_verified": 1,
+       "extra": [
+        1,
+        2
+       ]
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "mark_action",
+     "f",
+     "again",
+     81.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 73.0,
+      "last_progress": 73.0,
+      "last_activity": 73.0,
+      "heartbeat_count": 3,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "RECOVERING",
+      "last_reason": "ok",
+      "last_action": "again",
+      "last_action_at": 81.0,
+      "recovery_generation": 2,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test",
+       "recovery_verified": 1,
+       "extra": [
+        1,
+        2
+       ]
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "f",
+     false,
+     false,
+     "verified text",
+     {
+      "recovery_verified": "yes"
+     },
+     82.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 82.0,
+      "last_progress": 73.0,
+      "last_activity": 73.0,
+      "heartbeat_count": 4,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "verified text",
+      "last_action": "again",
+      "last_action_at": 81.0,
+      "recovery_generation": 2,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test",
+       "recovery_verified": "yes",
+       "extra": [
+        1,
+        2
+       ]
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "f",
+     null,
+     false,
+     83.0
+    ],
+    "answer": {
+     "name": "f",
+     "kind": "job",
+     "state": "HEALTHY",
+     "reason": "ok",
+     "heartbeat_age": 1.0,
+     "progress_age": 10.0,
+     "activity_age": 10.0,
+     "heartbeat_count": 4,
+     "progress_count": 1,
+     "consecutive_failures": 0,
+     "last_action": "again",
+     "last_action_age": 2.0,
+     "recovery_generation": 2,
+     "metadata": {
+      "job_type": "TELEGRAM_TRANSFER",
+      "why": "test",
+      "recovery_verified": "yes",
+      "extra": [
+       1,
+       2
+      ]
+     }
+    },
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 82.0,
+      "last_progress": 73.0,
+      "last_activity": 73.0,
+      "heartbeat_count": 4,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "ok",
+      "last_action": "again",
+      "last_action_at": 81.0,
+      "recovery_generation": 2,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test",
+       "recovery_verified": "yes",
+       "extra": [
+        1,
+        2
+       ]
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "mark_action",
+     "nobody",
+     "noop",
+     84.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 82.0,
+      "last_progress": 73.0,
+      "last_activity": 73.0,
+      "heartbeat_count": 4,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "ok",
+      "last_action": "again",
+      "last_action_at": 81.0,
+      "recovery_generation": 2,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test",
+       "recovery_verified": "yes",
+       "extra": [
+        1,
+        2
+       ]
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "comp",
+     false,
+     false,
+     "first sight",
+     null,
+     85.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 82.0,
+      "last_progress": 73.0,
+      "last_activity": 73.0,
+      "heartbeat_count": 4,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "ok",
+      "last_action": "again",
+      "last_action_at": 81.0,
+      "recovery_generation": 2,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test",
+       "recovery_verified": "yes",
+       "extra": [
+        1,
+        2
+       ]
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "comp",
+      "kind": "component",
+      "started_at": 85.0,
+      "last_heartbeat": 85.0,
+      "last_progress": 85.0,
+      "last_activity": 85.0,
+      "heartbeat_count": 1,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "first sight",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "fail",
+     "dep",
+     "down",
+     null,
+     86.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 82.0,
+      "last_progress": 73.0,
+      "last_activity": 73.0,
+      "heartbeat_count": 4,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "ok",
+      "last_action": "again",
+      "last_action_at": 81.0,
+      "recovery_generation": 2,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test",
+       "recovery_verified": "yes",
+       "extra": [
+        1,
+        2
+       ]
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "comp",
+      "kind": "component",
+      "started_at": 85.0,
+      "last_heartbeat": 85.0,
+      "last_progress": 85.0,
+      "last_activity": 85.0,
+      "heartbeat_count": 1,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "first sight",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "dep",
+      "kind": "component",
+      "started_at": 86.0,
+      "last_heartbeat": 86.0,
+      "last_progress": 86.0,
+      "last_activity": 86.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 1,
+      "state": "FAILED",
+      "last_reason": "down",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "fail",
+     "dep",
+     "still down",
+     {},
+     87.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 82.0,
+      "last_progress": 73.0,
+      "last_activity": 73.0,
+      "heartbeat_count": 4,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "ok",
+      "last_action": "again",
+      "last_action_at": 81.0,
+      "recovery_generation": 2,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test",
+       "recovery_verified": "yes",
+       "extra": [
+        1,
+        2
+       ]
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "comp",
+      "kind": "component",
+      "started_at": 85.0,
+      "last_heartbeat": 85.0,
+      "last_progress": 85.0,
+      "last_activity": 85.0,
+      "heartbeat_count": 1,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "first sight",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "dep",
+      "kind": "component",
+      "started_at": 86.0,
+      "last_heartbeat": 86.0,
+      "last_progress": 86.0,
+      "last_activity": 86.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 2,
+      "state": "FAILED",
+      "last_reason": "still down",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "dep",
+     null,
+     false,
+     88.0
+    ],
+    "answer": {
+     "name": "dep",
+     "kind": "component",
+     "state": "FAILED",
+     "reason": "still down",
+     "heartbeat_age": 2.0,
+     "progress_age": 2.0,
+     "activity_age": 2.0,
+     "heartbeat_count": 0,
+     "progress_count": 0,
+     "consecutive_failures": 2,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {}
+    },
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 82.0,
+      "last_progress": 73.0,
+      "last_activity": 73.0,
+      "heartbeat_count": 4,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "ok",
+      "last_action": "again",
+      "last_action_at": 81.0,
+      "recovery_generation": 2,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test",
+       "recovery_verified": "yes",
+       "extra": [
+        1,
+        2
+       ]
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "comp",
+      "kind": "component",
+      "started_at": 85.0,
+      "last_heartbeat": 85.0,
+      "last_progress": 85.0,
+      "last_activity": 85.0,
+      "heartbeat_count": 1,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "first sight",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "dep",
+      "kind": "component",
+      "started_at": 86.0,
+      "last_heartbeat": 86.0,
+      "last_progress": 86.0,
+      "last_activity": 86.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 2,
+      "state": "FAILED",
+      "last_reason": "still down",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "snapshot",
+     100.0
+    ],
+    "answer": [
+     {
+      "name": "f",
+      "kind": "job",
+      "state": "HEALTHY",
+      "reason": "ok",
+      "heartbeat_age": 18.0,
+      "progress_age": 27.0,
+      "activity_age": 27.0,
+      "heartbeat_count": 4,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "last_action": "again",
+      "last_action_age": 19.0,
+      "recovery_generation": 2,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test",
+       "recovery_verified": "yes",
+       "extra": [
+        1,
+        2
+       ]
+      }
+     },
+     {
+      "name": "comp",
+      "kind": "component",
+      "state": "DEGRADED",
+      "reason": "heartbeat_lag",
+      "heartbeat_age": 15.0,
+      "progress_age": 15.0,
+      "activity_age": 15.0,
+      "heartbeat_count": 1,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "last_action": "",
+      "last_action_age": null,
+      "recovery_generation": 0,
+      "metadata": {}
+     },
+     {
+      "name": "dep",
+      "kind": "component",
+      "state": "FAILED",
+      "reason": "still down",
+      "heartbeat_age": 14.0,
+      "progress_age": 14.0,
+      "activity_age": 14.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 2,
+      "last_action": "",
+      "last_action_age": null,
+      "recovery_generation": 0,
+      "metadata": {}
+     }
+    ],
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 82.0,
+      "last_progress": 73.0,
+      "last_activity": 73.0,
+      "heartbeat_count": 4,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "ok",
+      "last_action": "again",
+      "last_action_at": 81.0,
+      "recovery_generation": 2,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test",
+       "recovery_verified": "yes",
+       "extra": [
+        1,
+        2
+       ]
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "comp",
+      "kind": "component",
+      "started_at": 85.0,
+      "last_heartbeat": 85.0,
+      "last_progress": 85.0,
+      "last_activity": 85.0,
+      "heartbeat_count": 1,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "DEGRADED",
+      "last_reason": "heartbeat_lag",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "dep",
+      "kind": "component",
+      "started_at": 86.0,
+      "last_heartbeat": 86.0,
+      "last_progress": 86.0,
+      "last_activity": 86.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 2,
+      "state": "FAILED",
+      "last_reason": "still down",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "unregister",
+     "comp"
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 82.0,
+      "last_progress": 73.0,
+      "last_activity": 73.0,
+      "heartbeat_count": 4,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "ok",
+      "last_action": "again",
+      "last_action_at": 81.0,
+      "recovery_generation": 2,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test",
+       "recovery_verified": "yes",
+       "extra": [
+        1,
+        2
+       ]
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "dep",
+      "kind": "component",
+      "started_at": 86.0,
+      "last_heartbeat": 86.0,
+      "last_progress": 86.0,
+      "last_activity": 86.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 2,
+      "state": "FAILED",
+      "last_reason": "still down",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "unregister",
+     "never"
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 82.0,
+      "last_progress": 73.0,
+      "last_activity": 73.0,
+      "heartbeat_count": 4,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "ok",
+      "last_action": "again",
+      "last_action_at": 81.0,
+      "recovery_generation": 2,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test",
+       "recovery_verified": "yes",
+       "extra": [
+        1,
+        2
+       ]
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "dep",
+      "kind": "component",
+      "started_at": 86.0,
+      "last_heartbeat": 86.0,
+      "last_progress": 86.0,
+      "last_activity": 86.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 2,
+      "state": "FAILED",
+      "last_reason": "still down",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "comp",
+     null,
+     false,
+     101.0
+    ],
+    "answer": {
+     "name": "comp",
+     "state": "UNKNOWN",
+     "reason": "not_registered"
+    },
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 82.0,
+      "last_progress": 73.0,
+      "last_activity": 73.0,
+      "heartbeat_count": 4,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "ok",
+      "last_action": "again",
+      "last_action_at": 81.0,
+      "recovery_generation": 2,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test",
+       "recovery_verified": "yes",
+       "extra": [
+        1,
+        2
+       ]
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "dep",
+      "kind": "component",
+      "started_at": 86.0,
+      "last_heartbeat": 86.0,
+      "last_progress": 86.0,
+      "last_activity": 86.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 2,
+      "state": "FAILED",
+      "last_reason": "still down",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "snapshot",
+     101.0
+    ],
+    "answer": [
+     {
+      "name": "f",
+      "kind": "job",
+      "state": "HEALTHY",
+      "reason": "ok",
+      "heartbeat_age": 19.0,
+      "progress_age": 28.0,
+      "activity_age": 28.0,
+      "heartbeat_count": 4,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "last_action": "again",
+      "last_action_age": 20.0,
+      "recovery_generation": 2,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test",
+       "recovery_verified": "yes",
+       "extra": [
+        1,
+        2
+       ]
+      }
+     },
+     {
+      "name": "dep",
+      "kind": "component",
+      "state": "FAILED",
+      "reason": "still down",
+      "heartbeat_age": 15.0,
+      "progress_age": 15.0,
+      "activity_age": 15.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 2,
+      "last_action": "",
+      "last_action_age": null,
+      "recovery_generation": 0,
+      "metadata": {}
+     }
+    ],
+    "entries": [
+     {
+      "name": "f",
+      "kind": "job",
+      "started_at": 50.0,
+      "last_heartbeat": 82.0,
+      "last_progress": 73.0,
+      "last_activity": 73.0,
+      "heartbeat_count": 4,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "ok",
+      "last_action": "again",
+      "last_action_at": 81.0,
+      "recovery_generation": 2,
+      "metadata": {
+       "job_type": "TELEGRAM_TRANSFER",
+       "why": "test",
+       "recovery_verified": "yes",
+       "extra": [
+        1,
+        2
+       ]
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 60.0,
+       "progress_warn": 120.0,
+       "progress_timeout": 300.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 900.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "dep",
+      "kind": "component",
+      "started_at": 86.0,
+      "last_heartbeat": 86.0,
+      "last_progress": 86.0,
+      "last_activity": 86.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 2,
+      "state": "FAILED",
+      "last_reason": "still down",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   }
+  ],
+  "who registers what": [
+   {
+    "step": [
+     "register_job",
+     "a",
+     "BACKUP_CREATE",
+     false,
+     10.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "a",
+      "kind": "job",
+      "started_at": 10.0,
+      "last_heartbeat": 10.0,
+      "last_progress": 10.0,
+      "last_activity": 10.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "BACKUP_CREATE"
+      },
+      "policy": {
+       "heartbeat_warn": 30.0,
+       "heartbeat_timeout": 120.0,
+       "progress_warn": 300.0,
+       "progress_timeout": 1800.0,
+       "suspect_after": 300.0,
+       "recovery_timeout": 3600.0,
+       "startup_grace": 20.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "a",
+     true,
+     false,
+     "moved",
+     {
+      "k": 1
+     },
+     11.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "a",
+      "kind": "job",
+      "started_at": 10.0,
+      "last_heartbeat": 11.0,
+      "last_progress": 11.0,
+      "last_activity": 11.0,
+      "heartbeat_count": 1,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "moved",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "BACKUP_CREATE",
+       "k": 1
+      },
+      "policy": {
+       "heartbeat_warn": 30.0,
+       "heartbeat_timeout": 120.0,
+       "progress_warn": 300.0,
+       "progress_timeout": 1800.0,
+       "suspect_after": 300.0,
+       "recovery_timeout": 3600.0,
+       "startup_grace": 20.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "register_job",
+     "a",
+     "UPLOAD_LOCAL",
+     false,
+     12.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "a",
+      "kind": "job",
+      "started_at": 10.0,
+      "last_heartbeat": 11.0,
+      "last_progress": 11.0,
+      "last_activity": 11.0,
+      "heartbeat_count": 1,
+      "progress_count": 1,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "moved",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "BACKUP_CREATE",
+       "k": 1
+      },
+      "policy": {
+       "heartbeat_warn": 30.0,
+       "heartbeat_timeout": 120.0,
+       "progress_warn": 300.0,
+       "progress_timeout": 1800.0,
+       "suspect_after": 300.0,
+       "recovery_timeout": 3600.0,
+       "startup_grace": 20.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "register_job",
+     "a",
+     "UPLOAD_LOCAL",
+     true,
+     13.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "a",
+      "kind": "job",
+      "started_at": 13.0,
+      "last_heartbeat": 13.0,
+      "last_progress": 13.0,
+      "last_activity": 13.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "UPLOAD_LOCAL"
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 90.0,
+       "progress_warn": 180.0,
+       "progress_timeout": 600.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 1200.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "register_job",
+     "b",
+     null,
+     false,
+     14.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "a",
+      "kind": "job",
+      "started_at": 13.0,
+      "last_heartbeat": 13.0,
+      "last_progress": 13.0,
+      "last_activity": 13.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "UPLOAD_LOCAL"
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 90.0,
+       "progress_warn": 180.0,
+       "progress_timeout": 600.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 1200.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "b",
+      "kind": "job",
+      "started_at": 14.0,
+      "last_heartbeat": 14.0,
+      "last_progress": 14.0,
+      "last_activity": 14.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "register_job",
+     "c",
+     "   ",
+     false,
+     15.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "a",
+      "kind": "job",
+      "started_at": 13.0,
+      "last_heartbeat": 13.0,
+      "last_progress": 13.0,
+      "last_activity": 13.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "UPLOAD_LOCAL"
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 90.0,
+       "progress_warn": 180.0,
+       "progress_timeout": 600.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 1200.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "b",
+      "kind": "job",
+      "started_at": 14.0,
+      "last_heartbeat": 14.0,
+      "last_progress": 14.0,
+      "last_activity": 14.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "c",
+      "kind": "job",
+      "started_at": 15.0,
+      "last_heartbeat": 15.0,
+      "last_progress": 15.0,
+      "last_activity": 15.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "register_job",
+     "e",
+     5,
+     false,
+     16.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "a",
+      "kind": "job",
+      "started_at": 13.0,
+      "last_heartbeat": 13.0,
+      "last_progress": 13.0,
+      "last_activity": 13.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "UPLOAD_LOCAL"
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 90.0,
+       "progress_warn": 180.0,
+       "progress_timeout": 600.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 1200.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "b",
+      "kind": "job",
+      "started_at": 14.0,
+      "last_heartbeat": 14.0,
+      "last_progress": 14.0,
+      "last_activity": 14.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "c",
+      "kind": "job",
+      "started_at": 15.0,
+      "last_heartbeat": 15.0,
+      "last_progress": 15.0,
+      "last_activity": 15.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "e",
+      "kind": "job",
+      "started_at": 16.0,
+      "last_heartbeat": 16.0,
+      "last_progress": 16.0,
+      "last_activity": 16.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "5"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "register_job",
+     "g",
+     "metadata_channel_pipeline",
+     false,
+     17.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "a",
+      "kind": "job",
+      "started_at": 13.0,
+      "last_heartbeat": 13.0,
+      "last_progress": 13.0,
+      "last_activity": 13.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "UPLOAD_LOCAL"
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 90.0,
+       "progress_warn": 180.0,
+       "progress_timeout": 600.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 1200.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "b",
+      "kind": "job",
+      "started_at": 14.0,
+      "last_heartbeat": 14.0,
+      "last_progress": 14.0,
+      "last_activity": 14.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "c",
+      "kind": "job",
+      "started_at": 15.0,
+      "last_heartbeat": 15.0,
+      "last_progress": 15.0,
+      "last_activity": 15.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "e",
+      "kind": "job",
+      "started_at": 16.0,
+      "last_heartbeat": 16.0,
+      "last_progress": 16.0,
+      "last_activity": 16.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "5"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "g",
+      "kind": "job",
+      "started_at": 17.0,
+      "last_heartbeat": 17.0,
+      "last_progress": 17.0,
+      "last_activity": 17.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "METADATA_CHANNEL_PIPELINE"
+      },
+      "policy": {
+       "heartbeat_warn": 30.0,
+       "heartbeat_timeout": 120.0,
+       "progress_warn": 300.0,
+       "progress_timeout": 1800.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 2400.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "register",
+     "h",
+     "component",
+     {
+      "heartbeat_warn": 5,
+      "heartbeat_timeout": 100,
+      "progress_warn": 10,
+      "progress_timeout": 1000,
+      "suspect_after": 30,
+      "recovery_timeout": 50,
+      "startup_grace": 0
+     },
+     {
+      "m": 1
+     },
+     18.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "a",
+      "kind": "job",
+      "started_at": 13.0,
+      "last_heartbeat": 13.0,
+      "last_progress": 13.0,
+      "last_activity": 13.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "UPLOAD_LOCAL"
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 90.0,
+       "progress_warn": 180.0,
+       "progress_timeout": 600.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 1200.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "b",
+      "kind": "job",
+      "started_at": 14.0,
+      "last_heartbeat": 14.0,
+      "last_progress": 14.0,
+      "last_activity": 14.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "c",
+      "kind": "job",
+      "started_at": 15.0,
+      "last_heartbeat": 15.0,
+      "last_progress": 15.0,
+      "last_activity": 15.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "e",
+      "kind": "job",
+      "started_at": 16.0,
+      "last_heartbeat": 16.0,
+      "last_progress": 16.0,
+      "last_activity": 16.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "5"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "g",
+      "kind": "job",
+      "started_at": 17.0,
+      "last_heartbeat": 17.0,
+      "last_progress": 17.0,
+      "last_activity": 17.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "METADATA_CHANNEL_PIPELINE"
+      },
+      "policy": {
+       "heartbeat_warn": 30.0,
+       "heartbeat_timeout": 120.0,
+       "progress_warn": 300.0,
+       "progress_timeout": 1800.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 2400.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "h",
+      "kind": "component",
+      "started_at": 18.0,
+      "last_heartbeat": 18.0,
+      "last_progress": 18.0,
+      "last_activity": 18.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "m": 1
+      },
+      "policy": {
+       "heartbeat_warn": 5.0,
+       "heartbeat_timeout": 100.0,
+       "progress_warn": 10.0,
+       "progress_timeout": 1000.0,
+       "suspect_after": 30.0,
+       "recovery_timeout": 50.0,
+       "startup_grace": 0.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "register",
+     "i",
+     "dependency",
+     null,
+     null,
+     19.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "a",
+      "kind": "job",
+      "started_at": 13.0,
+      "last_heartbeat": 13.0,
+      "last_progress": 13.0,
+      "last_activity": 13.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "UPLOAD_LOCAL"
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 90.0,
+       "progress_warn": 180.0,
+       "progress_timeout": 600.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 1200.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "b",
+      "kind": "job",
+      "started_at": 14.0,
+      "last_heartbeat": 14.0,
+      "last_progress": 14.0,
+      "last_activity": 14.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "c",
+      "kind": "job",
+      "started_at": 15.0,
+      "last_heartbeat": 15.0,
+      "last_progress": 15.0,
+      "last_activity": 15.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "e",
+      "kind": "job",
+      "started_at": 16.0,
+      "last_heartbeat": 16.0,
+      "last_progress": 16.0,
+      "last_activity": 16.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "5"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "g",
+      "kind": "job",
+      "started_at": 17.0,
+      "last_heartbeat": 17.0,
+      "last_progress": 17.0,
+      "last_activity": 17.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "METADATA_CHANNEL_PIPELINE"
+      },
+      "policy": {
+       "heartbeat_warn": 30.0,
+       "heartbeat_timeout": 120.0,
+       "progress_warn": 300.0,
+       "progress_timeout": 1800.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 2400.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "h",
+      "kind": "component",
+      "started_at": 18.0,
+      "last_heartbeat": 18.0,
+      "last_progress": 18.0,
+      "last_activity": 18.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "m": 1
+      },
+      "policy": {
+       "heartbeat_warn": 5.0,
+       "heartbeat_timeout": 100.0,
+       "progress_warn": 10.0,
+       "progress_timeout": 1000.0,
+       "suspect_after": 30.0,
+       "recovery_timeout": 50.0,
+       "startup_grace": 0.0
+      }
+     },
+     {
+      "name": "i",
+      "kind": "dependency",
+      "started_at": 19.0,
+      "last_heartbeat": 19.0,
+      "last_progress": 19.0,
+      "last_activity": 19.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "register",
+     "b",
+     "job",
+     null,
+     null,
+     20.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "a",
+      "kind": "job",
+      "started_at": 13.0,
+      "last_heartbeat": 13.0,
+      "last_progress": 13.0,
+      "last_activity": 13.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "UPLOAD_LOCAL"
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 90.0,
+       "progress_warn": 180.0,
+       "progress_timeout": 600.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 1200.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "b",
+      "kind": "job",
+      "started_at": 20.0,
+      "last_heartbeat": 20.0,
+      "last_progress": 20.0,
+      "last_activity": 20.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "c",
+      "kind": "job",
+      "started_at": 15.0,
+      "last_heartbeat": 15.0,
+      "last_progress": 15.0,
+      "last_activity": 15.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "e",
+      "kind": "job",
+      "started_at": 16.0,
+      "last_heartbeat": 16.0,
+      "last_progress": 16.0,
+      "last_activity": 16.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "5"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "g",
+      "kind": "job",
+      "started_at": 17.0,
+      "last_heartbeat": 17.0,
+      "last_progress": 17.0,
+      "last_activity": 17.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "METADATA_CHANNEL_PIPELINE"
+      },
+      "policy": {
+       "heartbeat_warn": 30.0,
+       "heartbeat_timeout": 120.0,
+       "progress_warn": 300.0,
+       "progress_timeout": 1800.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 2400.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "h",
+      "kind": "component",
+      "started_at": 18.0,
+      "last_heartbeat": 18.0,
+      "last_progress": 18.0,
+      "last_activity": 18.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "m": 1
+      },
+      "policy": {
+       "heartbeat_warn": 5.0,
+       "heartbeat_timeout": 100.0,
+       "progress_warn": 10.0,
+       "progress_timeout": 1000.0,
+       "suspect_after": 30.0,
+       "recovery_timeout": 50.0,
+       "startup_grace": 0.0
+      }
+     },
+     {
+      "name": "i",
+      "kind": "dependency",
+      "started_at": 19.0,
+      "last_heartbeat": 19.0,
+      "last_progress": 19.0,
+      "last_activity": 19.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "h",
+     null,
+     false,
+     18.0
+    ],
+    "answer": {
+     "name": "h",
+     "kind": "component",
+     "state": "HEALTHY",
+     "reason": "ok",
+     "heartbeat_age": 0.0,
+     "progress_age": 0.0,
+     "activity_age": 0.0,
+     "heartbeat_count": 0,
+     "progress_count": 0,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "m": 1
+     }
+    },
+    "entries": [
+     {
+      "name": "a",
+      "kind": "job",
+      "started_at": 13.0,
+      "last_heartbeat": 13.0,
+      "last_progress": 13.0,
+      "last_activity": 13.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "UPLOAD_LOCAL"
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 90.0,
+       "progress_warn": 180.0,
+       "progress_timeout": 600.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 1200.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "b",
+      "kind": "job",
+      "started_at": 20.0,
+      "last_heartbeat": 20.0,
+      "last_progress": 20.0,
+      "last_activity": 20.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "c",
+      "kind": "job",
+      "started_at": 15.0,
+      "last_heartbeat": 15.0,
+      "last_progress": 15.0,
+      "last_activity": 15.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "e",
+      "kind": "job",
+      "started_at": 16.0,
+      "last_heartbeat": 16.0,
+      "last_progress": 16.0,
+      "last_activity": 16.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "5"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "g",
+      "kind": "job",
+      "started_at": 17.0,
+      "last_heartbeat": 17.0,
+      "last_progress": 17.0,
+      "last_activity": 17.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "METADATA_CHANNEL_PIPELINE"
+      },
+      "policy": {
+       "heartbeat_warn": 30.0,
+       "heartbeat_timeout": 120.0,
+       "progress_warn": 300.0,
+       "progress_timeout": 1800.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 2400.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "h",
+      "kind": "component",
+      "started_at": 18.0,
+      "last_heartbeat": 18.0,
+      "last_progress": 18.0,
+      "last_activity": 18.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "HEALTHY",
+      "last_reason": "ok",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "m": 1
+      },
+      "policy": {
+       "heartbeat_warn": 5.0,
+       "heartbeat_timeout": 100.0,
+       "progress_warn": 10.0,
+       "progress_timeout": 1000.0,
+       "suspect_after": 30.0,
+       "recovery_timeout": 50.0,
+       "startup_grace": 0.0
+      }
+     },
+     {
+      "name": "i",
+      "kind": "dependency",
+      "started_at": 19.0,
+      "last_heartbeat": 19.0,
+      "last_progress": 19.0,
+      "last_activity": 19.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "h",
+     null,
+     false,
+     24.0
+    ],
+    "answer": {
+     "name": "h",
+     "kind": "component",
+     "state": "DEGRADED",
+     "reason": "heartbeat_lag",
+     "heartbeat_age": 6.0,
+     "progress_age": 6.0,
+     "activity_age": 6.0,
+     "heartbeat_count": 0,
+     "progress_count": 0,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "m": 1
+     }
+    },
+    "entries": [
+     {
+      "name": "a",
+      "kind": "job",
+      "started_at": 13.0,
+      "last_heartbeat": 13.0,
+      "last_progress": 13.0,
+      "last_activity": 13.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "UPLOAD_LOCAL"
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 90.0,
+       "progress_warn": 180.0,
+       "progress_timeout": 600.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 1200.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "b",
+      "kind": "job",
+      "started_at": 20.0,
+      "last_heartbeat": 20.0,
+      "last_progress": 20.0,
+      "last_activity": 20.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "c",
+      "kind": "job",
+      "started_at": 15.0,
+      "last_heartbeat": 15.0,
+      "last_progress": 15.0,
+      "last_activity": 15.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "e",
+      "kind": "job",
+      "started_at": 16.0,
+      "last_heartbeat": 16.0,
+      "last_progress": 16.0,
+      "last_activity": 16.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "5"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "g",
+      "kind": "job",
+      "started_at": 17.0,
+      "last_heartbeat": 17.0,
+      "last_progress": 17.0,
+      "last_activity": 17.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "METADATA_CHANNEL_PIPELINE"
+      },
+      "policy": {
+       "heartbeat_warn": 30.0,
+       "heartbeat_timeout": 120.0,
+       "progress_warn": 300.0,
+       "progress_timeout": 1800.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 2400.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "h",
+      "kind": "component",
+      "started_at": 18.0,
+      "last_heartbeat": 18.0,
+      "last_progress": 18.0,
+      "last_activity": 18.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "DEGRADED",
+      "last_reason": "heartbeat_lag",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "m": 1
+      },
+      "policy": {
+       "heartbeat_warn": 5.0,
+       "heartbeat_timeout": 100.0,
+       "progress_warn": 10.0,
+       "progress_timeout": 1000.0,
+       "suspect_after": 30.0,
+       "recovery_timeout": 50.0,
+       "startup_grace": 0.0
+      }
+     },
+     {
+      "name": "i",
+      "kind": "dependency",
+      "started_at": 19.0,
+      "last_heartbeat": 19.0,
+      "last_progress": 19.0,
+      "last_activity": 19.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "h",
+     null,
+     false,
+     29.0
+    ],
+    "answer": {
+     "name": "h",
+     "kind": "component",
+     "state": "DEGRADED",
+     "reason": "heartbeat_lag",
+     "heartbeat_age": 11.0,
+     "progress_age": 11.0,
+     "activity_age": 11.0,
+     "heartbeat_count": 0,
+     "progress_count": 0,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "m": 1
+     }
+    },
+    "entries": [
+     {
+      "name": "a",
+      "kind": "job",
+      "started_at": 13.0,
+      "last_heartbeat": 13.0,
+      "last_progress": 13.0,
+      "last_activity": 13.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "UPLOAD_LOCAL"
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 90.0,
+       "progress_warn": 180.0,
+       "progress_timeout": 600.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 1200.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "b",
+      "kind": "job",
+      "started_at": 20.0,
+      "last_heartbeat": 20.0,
+      "last_progress": 20.0,
+      "last_activity": 20.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "c",
+      "kind": "job",
+      "started_at": 15.0,
+      "last_heartbeat": 15.0,
+      "last_progress": 15.0,
+      "last_activity": 15.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "e",
+      "kind": "job",
+      "started_at": 16.0,
+      "last_heartbeat": 16.0,
+      "last_progress": 16.0,
+      "last_activity": 16.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "5"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "g",
+      "kind": "job",
+      "started_at": 17.0,
+      "last_heartbeat": 17.0,
+      "last_progress": 17.0,
+      "last_activity": 17.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "METADATA_CHANNEL_PIPELINE"
+      },
+      "policy": {
+       "heartbeat_warn": 30.0,
+       "heartbeat_timeout": 120.0,
+       "progress_warn": 300.0,
+       "progress_timeout": 1800.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 2400.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "h",
+      "kind": "component",
+      "started_at": 18.0,
+      "last_heartbeat": 18.0,
+      "last_progress": 18.0,
+      "last_activity": 18.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "DEGRADED",
+      "last_reason": "heartbeat_lag",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "m": 1
+      },
+      "policy": {
+       "heartbeat_warn": 5.0,
+       "heartbeat_timeout": 100.0,
+       "progress_warn": 10.0,
+       "progress_timeout": 1000.0,
+       "suspect_after": 30.0,
+       "recovery_timeout": 50.0,
+       "startup_grace": 0.0
+      }
+     },
+     {
+      "name": "i",
+      "kind": "dependency",
+      "started_at": 19.0,
+      "last_heartbeat": 19.0,
+      "last_progress": 19.0,
+      "last_activity": 19.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "h",
+     null,
+     false,
+     49.0
+    ],
+    "answer": {
+     "name": "h",
+     "kind": "component",
+     "state": "SUSPECTED",
+     "reason": "no_activity",
+     "heartbeat_age": 31.0,
+     "progress_age": 31.0,
+     "activity_age": 31.0,
+     "heartbeat_count": 0,
+     "progress_count": 0,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "m": 1
+     }
+    },
+    "entries": [
+     {
+      "name": "a",
+      "kind": "job",
+      "started_at": 13.0,
+      "last_heartbeat": 13.0,
+      "last_progress": 13.0,
+      "last_activity": 13.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "UPLOAD_LOCAL"
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 90.0,
+       "progress_warn": 180.0,
+       "progress_timeout": 600.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 1200.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "b",
+      "kind": "job",
+      "started_at": 20.0,
+      "last_heartbeat": 20.0,
+      "last_progress": 20.0,
+      "last_activity": 20.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "c",
+      "kind": "job",
+      "started_at": 15.0,
+      "last_heartbeat": 15.0,
+      "last_progress": 15.0,
+      "last_activity": 15.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "e",
+      "kind": "job",
+      "started_at": 16.0,
+      "last_heartbeat": 16.0,
+      "last_progress": 16.0,
+      "last_activity": 16.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "5"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "g",
+      "kind": "job",
+      "started_at": 17.0,
+      "last_heartbeat": 17.0,
+      "last_progress": 17.0,
+      "last_activity": 17.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "METADATA_CHANNEL_PIPELINE"
+      },
+      "policy": {
+       "heartbeat_warn": 30.0,
+       "heartbeat_timeout": 120.0,
+       "progress_warn": 300.0,
+       "progress_timeout": 1800.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 2400.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "h",
+      "kind": "component",
+      "started_at": 18.0,
+      "last_heartbeat": 18.0,
+      "last_progress": 18.0,
+      "last_activity": 18.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "SUSPECTED",
+      "last_reason": "no_activity",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "m": 1
+      },
+      "policy": {
+       "heartbeat_warn": 5.0,
+       "heartbeat_timeout": 100.0,
+       "progress_warn": 10.0,
+       "progress_timeout": 1000.0,
+       "suspect_after": 30.0,
+       "recovery_timeout": 50.0,
+       "startup_grace": 0.0
+      }
+     },
+     {
+      "name": "i",
+      "kind": "dependency",
+      "started_at": 19.0,
+      "last_heartbeat": 19.0,
+      "last_progress": 19.0,
+      "last_activity": 19.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "heartbeat",
+     "h",
+     false,
+     false,
+     "tick",
+     null,
+     60.0
+    ],
+    "answer": null,
+    "entries": [
+     {
+      "name": "a",
+      "kind": "job",
+      "started_at": 13.0,
+      "last_heartbeat": 13.0,
+      "last_progress": 13.0,
+      "last_activity": 13.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "UPLOAD_LOCAL"
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 90.0,
+       "progress_warn": 180.0,
+       "progress_timeout": 600.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 1200.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "b",
+      "kind": "job",
+      "started_at": 20.0,
+      "last_heartbeat": 20.0,
+      "last_progress": 20.0,
+      "last_activity": 20.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "c",
+      "kind": "job",
+      "started_at": 15.0,
+      "last_heartbeat": 15.0,
+      "last_progress": 15.0,
+      "last_activity": 15.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "e",
+      "kind": "job",
+      "started_at": 16.0,
+      "last_heartbeat": 16.0,
+      "last_progress": 16.0,
+      "last_activity": 16.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "5"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "g",
+      "kind": "job",
+      "started_at": 17.0,
+      "last_heartbeat": 17.0,
+      "last_progress": 17.0,
+      "last_activity": 17.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "METADATA_CHANNEL_PIPELINE"
+      },
+      "policy": {
+       "heartbeat_warn": 30.0,
+       "heartbeat_timeout": 120.0,
+       "progress_warn": 300.0,
+       "progress_timeout": 1800.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 2400.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "h",
+      "kind": "component",
+      "started_at": 18.0,
+      "last_heartbeat": 60.0,
+      "last_progress": 18.0,
+      "last_activity": 18.0,
+      "heartbeat_count": 1,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "SUSPECTED",
+      "last_reason": "tick",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "m": 1
+      },
+      "policy": {
+       "heartbeat_warn": 5.0,
+       "heartbeat_timeout": 100.0,
+       "progress_warn": 10.0,
+       "progress_timeout": 1000.0,
+       "suspect_after": 30.0,
+       "recovery_timeout": 50.0,
+       "startup_grace": 0.0
+      }
+     },
+     {
+      "name": "i",
+      "kind": "dependency",
+      "started_at": 19.0,
+      "last_heartbeat": 19.0,
+      "last_progress": 19.0,
+      "last_activity": 19.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "h",
+     null,
+     false,
+     69.0
+    ],
+    "answer": {
+     "name": "h",
+     "kind": "component",
+     "state": "STALLED",
+     "reason": "activity_timeout",
+     "heartbeat_age": 9.0,
+     "progress_age": 51.0,
+     "activity_age": 51.0,
+     "heartbeat_count": 1,
+     "progress_count": 0,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "m": 1
+     }
+    },
+    "entries": [
+     {
+      "name": "a",
+      "kind": "job",
+      "started_at": 13.0,
+      "last_heartbeat": 13.0,
+      "last_progress": 13.0,
+      "last_activity": 13.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "UPLOAD_LOCAL"
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 90.0,
+       "progress_warn": 180.0,
+       "progress_timeout": 600.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 1200.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "b",
+      "kind": "job",
+      "started_at": 20.0,
+      "last_heartbeat": 20.0,
+      "last_progress": 20.0,
+      "last_activity": 20.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "c",
+      "kind": "job",
+      "started_at": 15.0,
+      "last_heartbeat": 15.0,
+      "last_progress": 15.0,
+      "last_activity": 15.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "e",
+      "kind": "job",
+      "started_at": 16.0,
+      "last_heartbeat": 16.0,
+      "last_progress": 16.0,
+      "last_activity": 16.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "5"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "g",
+      "kind": "job",
+      "started_at": 17.0,
+      "last_heartbeat": 17.0,
+      "last_progress": 17.0,
+      "last_activity": 17.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "METADATA_CHANNEL_PIPELINE"
+      },
+      "policy": {
+       "heartbeat_warn": 30.0,
+       "heartbeat_timeout": 120.0,
+       "progress_warn": 300.0,
+       "progress_timeout": 1800.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 2400.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "h",
+      "kind": "component",
+      "started_at": 18.0,
+      "last_heartbeat": 60.0,
+      "last_progress": 18.0,
+      "last_activity": 18.0,
+      "heartbeat_count": 1,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "STALLED",
+      "last_reason": "activity_timeout",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "m": 1
+      },
+      "policy": {
+       "heartbeat_warn": 5.0,
+       "heartbeat_timeout": 100.0,
+       "progress_warn": 10.0,
+       "progress_timeout": 1000.0,
+       "suspect_after": 30.0,
+       "recovery_timeout": 50.0,
+       "startup_grace": 0.0
+      }
+     },
+     {
+      "name": "i",
+      "kind": "dependency",
+      "started_at": 19.0,
+      "last_heartbeat": 19.0,
+      "last_progress": 19.0,
+      "last_activity": 19.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "evaluate",
+     "h",
+     null,
+     false,
+     61.0
+    ],
+    "answer": {
+     "name": "h",
+     "kind": "component",
+     "state": "SUSPECTED",
+     "reason": "no_activity",
+     "heartbeat_age": 1.0,
+     "progress_age": 43.0,
+     "activity_age": 43.0,
+     "heartbeat_count": 1,
+     "progress_count": 0,
+     "consecutive_failures": 0,
+     "last_action": "",
+     "last_action_age": null,
+     "recovery_generation": 0,
+     "metadata": {
+      "m": 1
+     }
+    },
+    "entries": [
+     {
+      "name": "a",
+      "kind": "job",
+      "started_at": 13.0,
+      "last_heartbeat": 13.0,
+      "last_progress": 13.0,
+      "last_activity": 13.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "UPLOAD_LOCAL"
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 90.0,
+       "progress_warn": 180.0,
+       "progress_timeout": 600.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 1200.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "b",
+      "kind": "job",
+      "started_at": 20.0,
+      "last_heartbeat": 20.0,
+      "last_progress": 20.0,
+      "last_activity": 20.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "c",
+      "kind": "job",
+      "started_at": 15.0,
+      "last_heartbeat": 15.0,
+      "last_progress": 15.0,
+      "last_activity": 15.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "e",
+      "kind": "job",
+      "started_at": 16.0,
+      "last_heartbeat": 16.0,
+      "last_progress": 16.0,
+      "last_activity": 16.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "5"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "g",
+      "kind": "job",
+      "started_at": 17.0,
+      "last_heartbeat": 17.0,
+      "last_progress": 17.0,
+      "last_activity": 17.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "METADATA_CHANNEL_PIPELINE"
+      },
+      "policy": {
+       "heartbeat_warn": 30.0,
+       "heartbeat_timeout": 120.0,
+       "progress_warn": 300.0,
+       "progress_timeout": 1800.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 2400.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "h",
+      "kind": "component",
+      "started_at": 18.0,
+      "last_heartbeat": 60.0,
+      "last_progress": 18.0,
+      "last_activity": 18.0,
+      "heartbeat_count": 1,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "SUSPECTED",
+      "last_reason": "no_activity",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "m": 1
+      },
+      "policy": {
+       "heartbeat_warn": 5.0,
+       "heartbeat_timeout": 100.0,
+       "progress_warn": 10.0,
+       "progress_timeout": 1000.0,
+       "suspect_after": 30.0,
+       "recovery_timeout": 50.0,
+       "startup_grace": 0.0
+      }
+     },
+     {
+      "name": "i",
+      "kind": "dependency",
+      "started_at": 19.0,
+      "last_heartbeat": 19.0,
+      "last_progress": 19.0,
+      "last_activity": 19.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "UNKNOWN",
+      "last_reason": "starting",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   },
+   {
+    "step": [
+     "snapshot",
+     70.0
+    ],
+    "answer": [
+     {
+      "name": "a",
+      "kind": "job",
+      "state": "DEGRADED",
+      "reason": "heartbeat_lag",
+      "heartbeat_age": 57.0,
+      "progress_age": 57.0,
+      "activity_age": 57.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "last_action": "",
+      "last_action_age": null,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "UPLOAD_LOCAL"
+      }
+     },
+     {
+      "name": "b",
+      "kind": "job",
+      "state": "STALLED",
+      "reason": "heartbeat_timeout",
+      "heartbeat_age": 50.0,
+      "progress_age": 50.0,
+      "activity_age": 50.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "last_action": "",
+      "last_action_age": null,
+      "recovery_generation": 0,
+      "metadata": {}
+     },
+     {
+      "name": "c",
+      "kind": "job",
+      "state": "STALLED",
+      "reason": "heartbeat_timeout",
+      "heartbeat_age": 55.0,
+      "progress_age": 55.0,
+      "activity_age": 55.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "last_action": "",
+      "last_action_age": null,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      }
+     },
+     {
+      "name": "e",
+      "kind": "job",
+      "state": "STALLED",
+      "reason": "heartbeat_timeout",
+      "heartbeat_age": 54.0,
+      "progress_age": 54.0,
+      "activity_age": 54.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "last_action": "",
+      "last_action_age": null,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "5"
+      }
+     },
+     {
+      "name": "g",
+      "kind": "job",
+      "state": "DEGRADED",
+      "reason": "heartbeat_lag",
+      "heartbeat_age": 53.0,
+      "progress_age": 53.0,
+      "activity_age": 53.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "last_action": "",
+      "last_action_age": null,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "METADATA_CHANNEL_PIPELINE"
+      }
+     },
+     {
+      "name": "h",
+      "kind": "component",
+      "state": "STALLED",
+      "reason": "activity_timeout",
+      "heartbeat_age": 10.0,
+      "progress_age": 52.0,
+      "activity_age": 52.0,
+      "heartbeat_count": 1,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "last_action": "",
+      "last_action_age": null,
+      "recovery_generation": 0,
+      "metadata": {
+       "m": 1
+      }
+     },
+     {
+      "name": "i",
+      "kind": "dependency",
+      "state": "STALLED",
+      "reason": "heartbeat_timeout",
+      "heartbeat_age": 51.0,
+      "progress_age": 51.0,
+      "activity_age": 51.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "last_action": "",
+      "last_action_age": null,
+      "recovery_generation": 0,
+      "metadata": {}
+     }
+    ],
+    "entries": [
+     {
+      "name": "a",
+      "kind": "job",
+      "started_at": 13.0,
+      "last_heartbeat": 13.0,
+      "last_progress": 13.0,
+      "last_activity": 13.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "DEGRADED",
+      "last_reason": "heartbeat_lag",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "UPLOAD_LOCAL"
+      },
+      "policy": {
+       "heartbeat_warn": 20.0,
+       "heartbeat_timeout": 90.0,
+       "progress_warn": 180.0,
+       "progress_timeout": 600.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 1200.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "b",
+      "kind": "job",
+      "started_at": 20.0,
+      "last_heartbeat": 20.0,
+      "last_progress": 20.0,
+      "last_activity": 20.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "STALLED",
+      "last_reason": "heartbeat_timeout",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "c",
+      "kind": "job",
+      "started_at": 15.0,
+      "last_heartbeat": 15.0,
+      "last_progress": 15.0,
+      "last_activity": 15.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "STALLED",
+      "last_reason": "heartbeat_timeout",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "DEFAULT"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "e",
+      "kind": "job",
+      "started_at": 16.0,
+      "last_heartbeat": 16.0,
+      "last_progress": 16.0,
+      "last_activity": 16.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "STALLED",
+      "last_reason": "heartbeat_timeout",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "5"
+      },
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "g",
+      "kind": "job",
+      "started_at": 17.0,
+      "last_heartbeat": 17.0,
+      "last_progress": 17.0,
+      "last_activity": 17.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "DEGRADED",
+      "last_reason": "heartbeat_lag",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "job_type": "METADATA_CHANNEL_PIPELINE"
+      },
+      "policy": {
+       "heartbeat_warn": 30.0,
+       "heartbeat_timeout": 120.0,
+       "progress_warn": 300.0,
+       "progress_timeout": 1800.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 2400.0,
+       "startup_grace": 15.0
+      }
+     },
+     {
+      "name": "h",
+      "kind": "component",
+      "started_at": 18.0,
+      "last_heartbeat": 60.0,
+      "last_progress": 18.0,
+      "last_activity": 18.0,
+      "heartbeat_count": 1,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "STALLED",
+      "last_reason": "activity_timeout",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {
+       "m": 1
+      },
+      "policy": {
+       "heartbeat_warn": 5.0,
+       "heartbeat_timeout": 100.0,
+       "progress_warn": 10.0,
+       "progress_timeout": 1000.0,
+       "suspect_after": 30.0,
+       "recovery_timeout": 50.0,
+       "startup_grace": 0.0
+      }
+     },
+     {
+      "name": "i",
+      "kind": "dependency",
+      "started_at": 19.0,
+      "last_heartbeat": 19.0,
+      "last_progress": 19.0,
+      "last_activity": 19.0,
+      "heartbeat_count": 0,
+      "progress_count": 0,
+      "consecutive_failures": 0,
+      "state": "STALLED",
+      "last_reason": "heartbeat_timeout",
+      "last_action": "",
+      "last_action_at": 0.0,
+      "recovery_generation": 0,
+      "metadata": {},
+      "policy": {
+       "heartbeat_warn": 15.0,
+       "heartbeat_timeout": 45.0,
+       "progress_warn": 90.0,
+       "progress_timeout": 180.0,
+       "suspect_after": 120.0,
+       "recovery_timeout": 600.0,
+       "startup_grace": 15.0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "waiting_operation": [
+  {
+   "job": {},
+   "answer": false
+  },
+  {
+   "job": {
+    "status": "PAUSED"
+   },
+   "answer": true
+  },
+  {
+   "job": {
+    "status": "paused"
+   },
+   "answer": true
+  },
+  {
+   "job": {
+    "status": "PAUSING"
+   },
+   "answer": true
+  },
+  {
+   "job": {
+    "status": "CANCEL_REQUESTED"
+   },
+   "answer": true
+  },
+  {
+   "job": {
+    "status": "RUNNING"
+   },
+   "answer": false
+  },
+  {
+   "job": {
+    "status": "RUNNING",
+    "current_operation": "Waiting for resources"
+   },
+   "answer": true
+  },
+  {
+   "job": {
+    "current_operation": "Still waiting for the lane"
+   },
+   "answer": true
+  },
+  {
+   "job": {
+    "current_operation": "waitingroom"
+   },
+   "answer": true
+  },
+  {
+   "job": {
+    "current_operation": "Await"
+   },
+   "answer": false
+  },
+  {
+   "job": {
+    "admission_state": "WAITING"
+   },
+   "answer": true
+  },
+  {
+   "job": {
+    "admission_state": " Queued "
+   },
+   "answer": true
+  },
+  {
+   "job": {
+    "dependency_state": "polling"
+   },
+   "answer": true
+  },
+  {
+   "job": {
+    "worker_state": "IDLE"
+   },
+   "answer": true
+  },
+  {
+   "job": {
+    "current_state": "metadata_wait"
+   },
+   "answer": true
+  },
+  {
+   "job": {
+    "current_state": "waiting_dependency"
+   },
+   "answer": true
+  },
+  {
+   "job": {
+    "worker_state": "RUNNING"
+   },
+   "answer": false
+  },
+  {
+   "job": {
+    "admission_state": "READY"
+   },
+   "answer": false
+  },
+  {
+   "job": {
+    "job_type": "CONTENT_AUTOMATION",
+    "current_operation": "qBittorrent: checking"
+   },
+   "answer": true
+  },
+  {
+   "job": {
+    "job_type": "content_automation",
+    "current_operation": "Polling qbittorrent"
+   },
+   "answer": true
+  },
+  {
+   "job": {
+    "job_type": "CONTENT_AUTOMATION",
+    "current_operation": "qbittorrent download"
+   },
+   "answer": false
+  },
+  {
+   "job": {
+    "job_type": "CONTENT_AUTOMATION",
+    "current_operation": "torrent metadata"
+   },
+   "answer": false
+  },
+  {
+   "job": {
+    "job_type": "UPLOAD_LOCAL",
+    "current_operation": "qbittorrent stalled"
+   },
+   "answer": false
+  },
+  {
+   "job": {
+    "status": 0,
+    "current_operation": null,
+    "admission_state": false
+   },
+   "answer": false
+  },
+  {
+   "job": {
+    "status": [
+     "PAUSED"
+    ]
+   },
+   "answer": false
+  },
+  {
+   "job": {
+    "worker_state": 1
+   },
+   "answer": false
+  }
+ ],
+ "pipelines": [
+  {
+   "job_id": "other",
+   "active_blocking": 3,
+   "active_blocking_age": 9
+  },
+  {
+   "job_id": "j",
+   "active_blocking": 1,
+   "active_blocking_age": 2.5,
+   "last_operation": "decode"
+  },
+  {
+   "job_id": "j",
+   "active_blocking": 5,
+   "active_blocking_age": 99
+  }
+ ],
+ "pipeline_job_ids": [
+  {
+   "job_id": "j",
+   "answer": 2.5
+  },
+  {
+   "job_id": "other",
+   "answer": 9.0
+  },
+  {
+   "job_id": "none",
+   "answer": null
+  }
+ ],
+ "active_blocking_age": [
+  {
+   "observation": null,
+   "answer": null
+  },
+  {
+   "observation": {},
+   "answer": null
+  },
+  {
+   "observation": {
+    "active_blocking": 0,
+    "active_blocking_age": 4
+   },
+   "answer": null
+  },
+  {
+   "observation": {
+    "active_blocking": 1
+   },
+   "answer": 0.0
+  },
+  {
+   "observation": {
+    "active_blocking": 2,
+    "active_blocking_age": -3
+   },
+   "answer": 0.0
+  },
+  {
+   "observation": {
+    "active_blocking": "2",
+    "active_blocking_age": "1.5"
+   },
+   "answer": 1.5
+  },
+  {
+   "observation": {
+    "active_blocking": " 1_0 ",
+    "active_blocking_age": "1_000.25"
+   },
+   "answer": 1000.25
+  },
+  {
+   "observation": {
+    "active_blocking": "1.5",
+    "active_blocking_age": 1
+   },
+   "answer": null
+  },
+  {
+   "observation": {
+    "active_blocking": 1.9,
+    "active_blocking_age": 1
+   },
+   "answer": 1.0
+  },
+  {
+   "observation": {
+    "active_blocking": 0.6,
+    "active_blocking_age": 1
+   },
+   "answer": null
+  },
+  {
+   "observation": {
+    "active_blocking": "-",
+    "active_blocking_age": 1
+   },
+   "answer": null
+  },
+  {
+   "observation": {
+    "active_blocking": 1,
+    "active_blocking_age": "-Infinity"
+   },
+   "answer": 0.0
+  },
+  {
+   "observation": {
+    "active_blocking": true,
+    "active_blocking_age": true
+   },
+   "answer": 1.0
+  },
+  {
+   "observation": {
+    "active_blocking": [
+     1
+    ],
+    "active_blocking_age": 1
+   },
+   "answer": null
+  },
+  {
+   "observation": {
+    "active_blocking": 1,
+    "active_blocking_age": "nan"
+   },
+   "answer": 0.0
+  },
+  {
+   "observation": {
+    "active_blocking": 1,
+    "active_blocking_age": "-inf"
+   },
+   "answer": 0.0
+  },
+  {
+   "observation": {
+    "active_blocking": 1,
+    "active_blocking_age": "abc"
+   },
+   "answer": null
+  },
+  {
+   "observation": {
+    "active_blocking": 1,
+    "active_blocking_age": {
+     "a": 1
+    }
+   },
+   "answer": null
+  },
+  {
+   "observation": {
+    "active_blocking": -1,
+    "active_blocking_age": 3
+   },
+   "answer": null
+  },
+  {
+   "observation": {
+    "active_blocking": "",
+    "active_blocking_age": ""
+   },
+   "answer": null
+  },
+  {
+   "observation": {
+    "active_blocking": "1__0",
+    "active_blocking_age": 1
+   },
+   "answer": null
+  },
+  {
+   "observation": {
+    "active_blocking": 1,
+    "active_blocking_age": "1e2"
+   },
+   "answer": 100.0
+  },
+  {
+   "observation": {
+    "active_blocking": 1,
+    "active_blocking_age": "_1"
+   },
+   "answer": null
+  },
+  {
+   "observation": {
+    "active_blocking": "+3",
+    "active_blocking_age": " .5 "
+   },
+   "answer": 0.5
+  }
+ ],
+ "pipeline_snapshot_raises": null,
+ "job_detail": [
+  {
+   "job": {},
+   "answer": {}
+  },
+  {
+   "job": {
+    "detail": null
+   },
+   "answer": {}
+  },
+  {
+   "job": {
+    "detail": ""
+   },
+   "answer": {}
+  },
+  {
+   "job": {
+    "detail": "{}"
+   },
+   "answer": {}
+  },
+  {
+   "job": {
+    "detail": "{\"a\": 1}"
+   },
+   "answer": {
+    "a": 1
+   }
+  },
+  {
+   "job": {
+    "detail": "[1, 2]"
+   },
+   "answer": {}
+  },
+  {
+   "job": {
+    "detail": "not json"
+   },
+   "answer": {}
+  },
+  {
+   "job": {
+    "detail": "\"text\""
+   },
+   "answer": {}
+  },
+  {
+   "job": {
+    "detail": {
+     "b": 2
+    }
+   },
+   "answer": {
+    "b": 2
+   }
+  },
+  {
+   "job": {
+    "detail": 5
+   },
+   "answer": {}
+  },
+  {
+   "job": {
+    "detail": 0
+   },
+   "answer": {}
+  }
+ ],
+ "parent_job_id": [
+  {
+   "job": {
+    "detail": "{\"parent_job_id\": \" p1 \"}"
+   },
+   "supervised": null,
+   "answer": "p1"
+  },
+  {
+   "job": {
+    "detail": "{\"parent_transfer_job_id\": \"t1\"}"
+   },
+   "supervised": null,
+   "answer": "t1"
+  },
+  {
+   "job": {
+    "detail": "{\"parent_job_id\": \"\", \"parent_transfer_job_id\": \"t2\"}"
+   },
+   "supervised": null,
+   "answer": "t2"
+  },
+  {
+   "job": {
+    "detail": "{\"parent_job_id\": 7}"
+   },
+   "supervised": null,
+   "answer": "7"
+  },
+  {
+   "job": {
+    "id": "c1"
+   },
+   "supervised": {
+    "parent_job_id": " sup "
+   },
+   "answer": "sup"
+  },
+  {
+   "job": {
+    "job_id": "c2"
+   },
+   "supervised": {
+    "parent_job_id": "sup2"
+   },
+   "answer": "sup2"
+  },
+  {
+   "job": {
+    "id": "",
+    "job_id": "c3"
+   },
+   "supervised": {
+    "parent_job_id": "sup3"
+   },
+   "answer": "sup3"
+  },
+  {
+   "job": {
+    "id": "c4"
+   },
+   "supervised": null,
+   "answer": ""
+  },
+  {
+   "job": {
+    "id": "c5"
+   },
+   "supervised": "raise",
+   "answer": ""
+  },
+  {
+   "job": {
+    "id": "c6"
+   },
+   "supervised": [
+    "not",
+    "a",
+    "dict"
+   ],
+   "answer": ""
+  },
+  {
+   "job": {
+    "id": "c7"
+   },
+   "supervised": {
+    "parent_job_id": null
+   },
+   "answer": ""
+  },
+  {
+   "job": {},
+   "supervised": {
+    "parent_job_id": "ignored"
+   },
+   "answer": ""
+  },
+  {
+   "job": {
+    "id": "  "
+   },
+   "supervised": {
+    "parent_job_id": "ignored"
+   },
+   "answer": ""
+  },
+  {
+   "job": {
+    "id": "c8",
+    "detail": "{\"parent_job_id\": \"p8\"}"
+   },
+   "supervised": {
+    "parent_job_id": "other"
+   },
+   "answer": "p8"
+  }
+ ],
+ "execution_is_live": {
+  "now": "2031-03-08T06:27:00+00:00",
+  "cases": [
+   {
+    "job": {
+     "status": "RUNNING",
+     "execution_id": "e1"
+    },
+    "task": true,
+    "process": false,
+    "execution": {
+     "execution_id": "e1"
+    },
+    "answer": true
+   },
+   {
+    "job": {
+     "status": "pausing",
+     "execution_id": "e1"
+    },
+    "task": true,
+    "process": false,
+    "execution": {
+     "execution_id": "e1"
+    },
+    "answer": true
+   },
+   {
+    "job": {
+     "status": "QUEUED",
+     "execution_id": "e1"
+    },
+    "task": true,
+    "process": false,
+    "execution": {
+     "execution_id": "e1"
+    },
+    "answer": false
+   },
+   {
+    "job": {
+     "status": "RUNNING",
+     "execution_id": "e1"
+    },
+    "task": false,
+    "process": false,
+    "execution": {
+     "execution_id": "e1"
+    },
+    "answer": false
+   },
+   {
+    "job": {
+     "status": "RUNNING",
+     "execution_id": "e1"
+    },
+    "task": false,
+    "process": true,
+    "execution": {
+     "execution_id": "e1"
+    },
+    "answer": true
+   },
+   {
+    "job": {
+     "status": "RUNNING",
+     "execution_id": "e1"
+    },
+    "task": "raise",
+    "process": true,
+    "execution": {
+     "execution_id": "e1"
+    },
+    "answer": true
+   },
+   {
+    "job": {
+     "status": "RUNNING",
+     "execution_id": "e1"
+    },
+    "task": true,
+    "process": "raise",
+    "execution": {
+     "execution_id": "e1"
+    },
+    "answer": true
+   },
+   {
+    "job": {
+     "status": "RUNNING",
+     "execution_id": "e1"
+    },
+    "task": true,
+    "process": false,
+    "execution": {
+     "execution_id": "e2"
+    },
+    "answer": false
+   },
+   {
+    "job": {
+     "status": "RUNNING",
+     "execution_id": "e1"
+    },
+    "task": true,
+    "process": false,
+    "execution": null,
+    "answer": false
+   },
+   {
+    "job": {
+     "status": "RUNNING",
+     "execution_id": "e1"
+    },
+    "task": true,
+    "process": false,
+    "execution": "not a dict",
+    "answer": false
+   },
+   {
+    "job": {
+     "status": "RUNNING"
+    },
+    "task": true,
+    "process": false,
+    "execution": {
+     "execution_id": ""
+    },
+    "answer": false
+   },
+   {
+    "job": {
+     "status": "RUNNING",
+     "execution_id": " e1 "
+    },
+    "task": true,
+    "process": false,
+    "execution": {
+     "execution_id": "e1"
+    },
+    "answer": true
+   },
+   {
+    "job": {
+     "status": "RUNNING",
+     "execution_id": "e1",
+     "lease_expires_at": "2031-03-08T06:28:00+00:00"
+    },
+    "task": true,
+    "process": false,
+    "execution": {
+     "execution_id": "e1"
+    },
+    "answer": true
+   },
+   {
+    "job": {
+     "status": "RUNNING",
+     "execution_id": "e1",
+     "lease_expires_at": "2031-03-08T06:27:00Z"
+    },
+    "task": true,
+    "process": false,
+    "execution": {
+     "execution_id": "e1"
+    },
+    "answer": false
+   },
+   {
+    "job": {
+     "status": "RUNNING",
+     "execution_id": "e1",
+     "lease_expires_at": "2031-03-08T06:26:59"
+    },
+    "task": true,
+    "process": false,
+    "execution": {
+     "execution_id": "e1"
+    },
+    "answer": false
+   },
+   {
+    "job": {
+     "status": "RUNNING",
+     "execution_id": "e1",
+     "lease_expires_at": "2031-03-08T08:26:00+02:00"
+    },
+    "task": true,
+    "process": false,
+    "execution": {
+     "execution_id": "e1"
+    },
+    "answer": false
+   },
+   {
+    "job": {
+     "status": "RUNNING",
+     "execution_id": "e1",
+     "lease_expires_at": "garbage"
+    },
+    "task": true,
+    "process": false,
+    "execution": {
+     "execution_id": "e1"
+    },
+    "answer": true
+   },
+   {
+    "job": {
+     "status": "RUNNING",
+     "execution_id": "e1"
+    },
+    "task": true,
+    "process": false,
+    "execution": {
+     "execution_id": "e1",
+     "lease_expires_at": "2031-03-08T06:00:00+00:00"
+    },
+    "answer": false
+   },
+   {
+    "job": {
+     "status": "RUNNING",
+     "execution_id": "e1",
+     "lease_expires_at": "2031-03-08T07:00:00+00:00"
+    },
+    "task": true,
+    "process": false,
+    "execution": {
+     "execution_id": "e1",
+     "lease_expires_at": "2031-03-08T06:00:00+00:00"
+    },
+    "answer": true
+   },
+   {
+    "job": {
+     "status": "RUNNING",
+     "execution_id": "e1",
+     "lease_expires_at": ""
+    },
+    "task": true,
+    "process": false,
+    "execution": {
+     "execution_id": "e1",
+     "lease_expires_at": "2031-03-08T06:00:00+00:00"
+    },
+    "answer": false
+   }
+  ]
+ },
+ "idle_for_operator": [
+  {
+   "job_id": "j",
+   "job": {
+    "status": "PAUSED"
+   },
+   "process": null,
+   "runner": null,
+   "answer": true
+  },
+  {
+   "job_id": "j",
+   "job": {
+    "status": "INTERRUPTED"
+   },
+   "process": false,
+   "runner": null,
+   "answer": true
+  },
+  {
+   "job_id": "j",
+   "job": {
+    "status": "RECOVERING"
+   },
+   "process": true,
+   "runner": null,
+   "answer": false
+  },
+  {
+   "job_id": "j",
+   "job": {
+    "status": "RECOVERING"
+   },
+   "process": null,
+   "runner": null,
+   "answer": true
+  },
+  {
+   "job_id": "j",
+   "job": {
+    "status": "PAUSED"
+   },
+   "process": "raise",
+   "runner": null,
+   "answer": true
+  },
+  {
+   "job_id": "j",
+   "job": {
+    "status": "paused"
+   },
+   "process": null,
+   "runner": null,
+   "answer": false
+  },
+  {
+   "job_id": "j",
+   "job": {
+    "status": "RUNNING"
+   },
+   "process": null,
+   "runner": null,
+   "answer": false
+  },
+  {
+   "job_id": "j",
+   "job": {
+    "status": "PAUSED"
+   },
+   "process": null,
+   "runner": {
+    "job_id": "j",
+    "running": true
+   },
+   "answer": false
+  },
+  {
+   "job_id": "j",
+   "job": {
+    "status": "PAUSED"
+   },
+   "process": null,
+   "runner": {
+    "job_id": "j",
+    "running": false
+   },
+   "answer": true
+  },
+  {
+   "job_id": "j",
+   "job": {
+    "status": "PAUSED"
+   },
+   "process": null,
+   "runner": {
+    "job_id": "k",
+    "running": true
+   },
+   "answer": true
+  },
+  {
+   "job_id": "j",
+   "job": {
+    "status": "PAUSED"
+   },
+   "process": null,
+   "runner": {},
+   "answer": true
+  }
+ ],
+ "policies": {
+  "DEFAULT": {
+   "heartbeat_warn": 15.0,
+   "heartbeat_timeout": 45.0,
+   "progress_warn": 90.0,
+   "progress_timeout": 180.0,
+   "suspect_after": 120.0,
+   "recovery_timeout": 600.0,
+   "startup_grace": 15.0
+  },
+  "BACKUP_CREATE": {
+   "heartbeat_warn": 30.0,
+   "heartbeat_timeout": 120.0,
+   "progress_warn": 300.0,
+   "progress_timeout": 1800.0,
+   "suspect_after": 300.0,
+   "recovery_timeout": 3600.0,
+   "startup_grace": 20.0
+  },
+  "TELEGRAM_TRANSFER": {
+   "heartbeat_warn": 20.0,
+   "heartbeat_timeout": 60.0,
+   "progress_warn": 120.0,
+   "progress_timeout": 300.0,
+   "suspect_after": 120.0,
+   "recovery_timeout": 900.0,
+   "startup_grace": 15.0
+  },
+  "MEDIA_MANAGER": {
+   "heartbeat_warn": 20.0,
+   "heartbeat_timeout": 60.0,
+   "progress_warn": 120.0,
+   "progress_timeout": 300.0,
+   "suspect_after": 120.0,
+   "recovery_timeout": 900.0,
+   "startup_grace": 15.0
+  },
+  "UPLOAD_LOCAL": {
+   "heartbeat_warn": 20.0,
+   "heartbeat_timeout": 90.0,
+   "progress_warn": 180.0,
+   "progress_timeout": 600.0,
+   "suspect_after": 120.0,
+   "recovery_timeout": 1200.0,
+   "startup_grace": 15.0
+  },
+  "CONTENT_AUTOMATION": {
+   "heartbeat_warn": 30.0,
+   "heartbeat_timeout": 120.0,
+   "progress_warn": 300.0,
+   "progress_timeout": 900.0,
+   "suspect_after": 120.0,
+   "recovery_timeout": 1800.0,
+   "startup_grace": 15.0
+  },
+  "METADATA_ASSETS": {
+   "heartbeat_warn": 30.0,
+   "heartbeat_timeout": 120.0,
+   "progress_warn": 300.0,
+   "progress_timeout": 900.0,
+   "suspect_after": 120.0,
+   "recovery_timeout": 1800.0,
+   "startup_grace": 15.0
+  },
+  "METADATA_SYNC": {
+   "heartbeat_warn": 30.0,
+   "heartbeat_timeout": 120.0,
+   "progress_warn": 300.0,
+   "progress_timeout": 900.0,
+   "suspect_after": 120.0,
+   "recovery_timeout": 1800.0,
+   "startup_grace": 15.0
+  },
+  "SUGGESTION_SCAN": {
+   "heartbeat_warn": 30.0,
+   "heartbeat_timeout": 120.0,
+   "progress_warn": 300.0,
+   "progress_timeout": 900.0,
+   "suspect_after": 120.0,
+   "recovery_timeout": 1800.0,
+   "startup_grace": 15.0
+  },
+  "ENTITY_IMAGE_SYNC": {
+   "heartbeat_warn": 30.0,
+   "heartbeat_timeout": 120.0,
+   "progress_warn": 300.0,
+   "progress_timeout": 900.0,
+   "suspect_after": 120.0,
+   "recovery_timeout": 1800.0,
+   "startup_grace": 15.0
+  },
+  "THUMBNAIL_INDEXER": {
+   "heartbeat_warn": 20.0,
+   "heartbeat_timeout": 90.0,
+   "progress_warn": 180.0,
+   "progress_timeout": 900.0,
+   "suspect_after": 120.0,
+   "recovery_timeout": 1500.0,
+   "startup_grace": 15.0
+  },
+  "METADATA_CHANNEL_PIPELINE": {
+   "heartbeat_warn": 30.0,
+   "heartbeat_timeout": 120.0,
+   "progress_warn": 300.0,
+   "progress_timeout": 1800.0,
+   "suspect_after": 120.0,
+   "recovery_timeout": 2400.0,
+   "startup_grace": 15.0
+  },
+  "ASSET_PREFETCH": {
+   "heartbeat_warn": 20.0,
+   "heartbeat_timeout": 90.0,
+   "progress_warn": 180.0,
+   "progress_timeout": 600.0,
+   "suspect_after": 120.0,
+   "recovery_timeout": 1200.0,
+   "startup_grace": 15.0
+  },
+  "PREVIEW_PREFETCH": {
+   "heartbeat_warn": 30.0,
+   "heartbeat_timeout": 120.0,
+   "progress_warn": 300.0,
+   "progress_timeout": 1200.0,
+   "suspect_after": 120.0,
+   "recovery_timeout": 1800.0,
+   "startup_grace": 15.0
+  },
+  "COLLECTION": {
+   "heartbeat_warn": 15.0,
+   "heartbeat_timeout": 45.0,
+   "progress_warn": 90.0,
+   "progress_timeout": 180.0,
+   "suspect_after": 120.0,
+   "recovery_timeout": 600.0,
+   "startup_grace": 15.0
+  },
+  "backup_create": {
+   "heartbeat_warn": 15.0,
+   "heartbeat_timeout": 45.0,
+   "progress_warn": 90.0,
+   "progress_timeout": 180.0,
+   "suspect_after": 120.0,
+   "recovery_timeout": 600.0,
+   "startup_grace": 15.0
+  }
+ },
+ "grace": [
+  [
+   60.0,
+   60.0
+  ],
+  [
+   0.0,
+   1.0
+  ],
+  [
+   0.5,
+   1.0
+  ],
+  [
+   1.0,
+   1.0
+  ],
+  [
+   120.0,
+   120.0
+  ],
+  [
+   -5.0,
+   1.0
+  ]
+ ]
+}

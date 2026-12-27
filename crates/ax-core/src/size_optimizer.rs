@@ -1,7 +1,6 @@
 //! Port of the pure parts of `telegram_archive/core/size_optimizer.py`: bitrate maths and the FFmpeg command line.
 //!
-//! The async encode loop (`_run_encode`, `optimize_for_limit`) spawns FFmpeg and reports progress; it moves with the media worker in
-//! a later phase. Everything here is deterministic.
+//! The async encode loop (`_run_encode`, `optimize_for_limit`) is `ax_telegram::optimize`. Everything here is deterministic.
 
 use std::path::Path;
 

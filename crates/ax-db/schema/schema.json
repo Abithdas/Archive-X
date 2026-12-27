@@ -171,6 +171,12 @@
    "notnull": true,
    "pk": false,
    "type": "TEXT"
+  },
+  {
+   "name": "content_mode",
+   "notnull": true,
+   "pk": false,
+   "type": "TEXT"
   }
  ],
  "ai_investigations": [
@@ -218,6 +224,12 @@
   },
   {
    "name": "updated_at",
+   "notnull": true,
+   "pk": false,
+   "type": "TEXT"
+  },
+  {
+   "name": "content_mode",
    "notnull": true,
    "pk": false,
    "type": "TEXT"

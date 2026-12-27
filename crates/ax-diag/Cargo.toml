@@ -1,0 +1,17 @@
+[package]
+name = "ax-diag"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Diagnostics ported from Python: the in-memory observability ledger, the issue digest, the diagnostics stream and the log bundle"
+
+[dependencies]
+ax-core = { path = "../ax-core" }
+ax-ai = { path = "../ax-ai" }
+fancy-regex = "0.14"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+sha2 = "0.10"
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+
+[dev-dependencies]
+tempfile = "3"

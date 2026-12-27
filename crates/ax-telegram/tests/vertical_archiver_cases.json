@@ -1,0 +1,1443 @@
+{
+ "dims": [
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "h": 1080,
+     "supports_streaming": true,
+     "w": 1920
+    }
+   ],
+   "label": "landscape",
+   "out": [
+    1920,
+    1080,
+    0,
+    true
+   ]
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "h": 1280,
+     "w": 720
+    }
+   ],
+   "label": "portrait",
+   "out": [
+    720,
+    1280,
+    0,
+    null
+   ]
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "h": 1080,
+     "rotation": 90,
+     "w": 1920
+    }
+   ],
+   "label": "rotated 90",
+   "out": [
+    1080,
+    1920,
+    90,
+    null
+   ]
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "h": 1080,
+     "rotation": -90,
+     "w": 1920
+    }
+   ],
+   "label": "rotated -90",
+   "out": [
+    1080,
+    1920,
+    270,
+    null
+   ]
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "h": 1080,
+     "rotation": 450,
+     "w": 1920
+    }
+   ],
+   "label": "rotated 450",
+   "out": [
+    1080,
+    1920,
+    90,
+    null
+   ]
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "h": 1080,
+     "rotation": 180,
+     "w": 1920
+    }
+   ],
+   "label": "rotated 180",
+   "out": [
+    1920,
+    1080,
+    180,
+    null
+   ]
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "h": 1080,
+     "rotation": 270,
+     "w": 0
+    }
+   ],
+   "label": "rotated with a zero side",
+   "out": [
+    0,
+    1080,
+    270,
+    null
+   ]
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "h": 20,
+     "rotation": "90",
+     "w": 10
+    }
+   ],
+   "label": "rotation as text",
+   "out": [
+    20,
+    10,
+    90,
+    null
+   ]
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "h": 20,
+     "rotation": "x",
+     "w": 10
+    }
+   ],
+   "label": "rotation broken",
+   "out": [
+    10,
+    20,
+    0,
+    null
+   ]
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "h": 20,
+     "rotation": 270.9,
+     "w": 10
+    }
+   ],
+   "label": "rotation a float",
+   "out": [
+    20,
+    10,
+    270,
+    null
+   ]
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "h": 480.7,
+     "w": "640"
+    }
+   ],
+   "label": "sizes as text and floats",
+   "out": [
+    640,
+    480,
+    0,
+    null
+   ]
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "h": [
+      1
+     ],
+     "w": "wide"
+    }
+   ],
+   "label": "sizes broken",
+   "out": [
+    null,
+    null,
+    0,
+    null
+   ]
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeFilename"
+    },
+    {
+     "class": "DocumentAttributeVideo",
+     "h": 6,
+     "w": 5
+    }
+   ],
+   "label": "a filename first",
+   "out": [
+    5,
+    6,
+    0,
+    null
+   ]
+  },
+  {
+   "document": [
+    {
+     "class": "VideoSize",
+     "h": 8,
+     "w": 7
+    }
+   ],
+   "label": "another video attribute",
+   "out": [
+    7,
+    8,
+    0,
+    null
+   ]
+  },
+  {
+   "document": [
+    {
+     "class": "VideoSize",
+     "w": 7
+    },
+    {
+     "class": "MyVideo",
+     "h": 2,
+     "w": 1
+    }
+   ],
+   "label": "a video name without a size",
+   "out": [
+    1,
+    2,
+    0,
+    null
+   ]
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo"
+    }
+   ],
+   "height": 400,
+   "label": "the video attribute without a size",
+   "out": [
+    300,
+    400,
+    0,
+    null
+   ],
+   "width": 300
+  },
+  {
+   "document": null,
+   "height": 200,
+   "label": "no document",
+   "out": [
+    300,
+    200,
+    0,
+    null
+   ],
+   "width": 300
+  },
+  {
+   "document": null,
+   "label": "no document, no file size",
+   "out": [
+    null,
+    null,
+    0,
+    null
+   ]
+  },
+  {
+   "document": [],
+   "label": "only the media's",
+   "media": [
+    {
+     "class": "X",
+     "h": 22,
+     "rotation": 90,
+     "supports_streaming": false,
+     "w": 11
+    }
+   ],
+   "out": [
+    22,
+    11,
+    90,
+    false
+   ]
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "w": 9
+    }
+   ],
+   "label": "the media fills in",
+   "media": [
+    {
+     "class": "A",
+     "h": null
+    },
+    {
+     "class": "B",
+     "h": 33,
+     "rotation": 0
+    }
+   ],
+   "out": [
+    9,
+    33,
+    0,
+    null
+   ]
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "h": 5,
+     "w": null
+    }
+   ],
+   "label": "a None size falls through",
+   "out": [
+    44,
+    5,
+    0,
+    null
+   ],
+   "width": 44
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "h": 6,
+     "rotation": 90,
+     "supports_streaming": true,
+     "w": 5
+    }
+   ],
+   "label": "the media does not override",
+   "media": [
+    {
+     "class": "X",
+     "h": 200,
+     "rotation": 0,
+     "supports_streaming": false,
+     "w": 100
+    }
+   ],
+   "out": [
+    6,
+    5,
+    90,
+    true
+   ]
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "h": false,
+     "w": true
+    }
+   ],
+   "label": "booleans",
+   "out": [
+    1,
+    0,
+    0,
+    null
+   ]
+  }
+ ],
+ "keys": [
+  [
+   1,
+   2,
+   3,
+   "1:2:3"
+  ],
+  [
+   -100123,
+   5,
+   0,
+   "-100123:5:0"
+  ]
+ ],
+ "names": [
+  {
+   "answers": [
+    1
+   ],
+   "bytes": "J",
+   "events": [
+    [
+     "send_bytes",
+     900,
+     "J",
+     "Movie.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "file": "Movie_contact-sheet.jpg",
+   "label": "sheet 'Movie_contact-sheet.jpg'",
+   "ok": 1,
+   "op": "sheet",
+   "reuse_after": true
+  },
+  {
+   "answers": [
+    1
+   ],
+   "bytes": "J",
+   "events": [
+    [
+     "send_bytes",
+     900,
+     "J",
+     "Movie.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "file": "Movie_telegram_archive_contact_sheet.jpg",
+   "label": "sheet 'Movie_telegram_archive_contact_sheet.jpg'",
+   "ok": 1,
+   "op": "sheet",
+   "reuse_after": true
+  },
+  {
+   "answers": [
+    1
+   ],
+   "bytes": "J",
+   "events": [
+    [
+     "send_bytes",
+     900,
+     "J",
+     "thumbnail.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "file": "_contact-sheet.jpg",
+   "label": "sheet '_contact-sheet.jpg'",
+   "ok": 1,
+   "op": "sheet",
+   "reuse_after": true
+  },
+  {
+   "answers": [
+    1
+   ],
+   "bytes": "J",
+   "events": [
+    [
+     "send_bytes",
+     900,
+     "J",
+     "plain.jpg.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "file": "plain.jpg",
+   "label": "sheet 'plain.jpg'",
+   "ok": 1,
+   "op": "sheet",
+   "reuse_after": true
+  },
+  {
+   "answers": [
+    1
+   ],
+   "bytes": "J",
+   "events": [
+    [
+     "send_bytes",
+     900,
+     "J",
+     "a.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "file": "a_telegram_archive_contact_sheet.jpg_contact-sheet.jpg",
+   "label": "sheet 'a_telegram_archive_contact_sheet.jpg_contact-sheet.jpg'",
+   "ok": 1,
+   "op": "sheet",
+   "reuse_after": true
+  },
+  {
+   "answers": [
+    1
+   ],
+   "bytes": "J",
+   "events": [
+    [
+     "send_bytes",
+     900,
+     "J",
+     "x.png.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "file": "x.png",
+   "label": "sheet 'x.png'",
+   "ok": 1,
+   "op": "sheet",
+   "reuse_after": true
+  }
+ ],
+ "sends": [
+  {
+   "answers": [
+    501
+   ],
+   "events": [
+    [
+     "send_media",
+     900,
+     42,
+     {
+      "allow_cache": true,
+      "caption": null,
+      "force_document": false,
+      "supports_streaming": false
+     }
+    ]
+   ],
+   "label": "forward",
+   "ok": 501,
+   "op": "forward",
+   "reuse_after": true
+  },
+  {
+   "answers": [
+    [
+     502,
+     503
+    ]
+   ],
+   "events": [
+    [
+     "send_media",
+     900,
+     42,
+     {
+      "allow_cache": true,
+      "caption": null,
+      "force_document": false,
+      "supports_streaming": false
+     }
+    ]
+   ],
+   "label": "forward, a list",
+   "ok": 502,
+   "op": "forward",
+   "reuse_after": true
+  },
+  {
+   "answers": [
+    "flood:5",
+    504
+   ],
+   "events": [
+    [
+     "send_media",
+     900,
+     42,
+     {
+      "allow_cache": true,
+      "caption": null,
+      "force_document": false,
+      "supports_streaming": false
+     }
+    ],
+    [
+     "timer_flood",
+     5
+    ],
+    [
+     "print",
+     "\nTelegram flood wait detected: 5s. Waiting 7s..."
+    ],
+    [
+     "sleep",
+     7
+    ],
+    [
+     "send_media",
+     900,
+     42,
+     {
+      "allow_cache": true,
+      "caption": null,
+      "force_document": false,
+      "supports_streaming": false
+     }
+    ]
+   ],
+   "label": "forward, a flood",
+   "ok": 504,
+   "op": "forward",
+   "reuse_after": true
+  },
+  {
+   "answers": [
+    "text:RPCError:A wait of 7 seconds is required",
+    505
+   ],
+   "events": [
+    [
+     "send_media",
+     900,
+     42,
+     {
+      "allow_cache": true,
+      "caption": null,
+      "force_document": false,
+      "supports_streaming": false
+     }
+    ],
+    [
+     "timer_flood",
+     7
+    ],
+    [
+     "print",
+     "\nTelegram flood wait detected: 7s. Waiting 9s..."
+    ],
+    [
+     "sleep",
+     9
+    ],
+    [
+     "send_media",
+     900,
+     42,
+     {
+      "allow_cache": true,
+      "caption": null,
+      "force_document": false,
+      "supports_streaming": false
+     }
+    ]
+   ],
+   "label": "forward, a flood in the text",
+   "ok": 505,
+   "op": "forward",
+   "reuse_after": true
+  },
+  {
+   "answers": [
+    "text:ValueError:no media"
+   ],
+   "error": "ValueError",
+   "events": [
+    [
+     "send_media",
+     900,
+     42,
+     {
+      "allow_cache": true,
+      "caption": null,
+      "force_document": false,
+      "supports_streaming": false
+     }
+    ]
+   ],
+   "label": "forward, an error",
+   "op": "forward",
+   "reuse_after": true,
+   "text": "no media"
+  },
+  {
+   "answers": [
+    601
+   ],
+   "bytes": "JPGDATA",
+   "events": [
+    [
+     "send_bytes",
+     900,
+     "JPGDATA",
+     "Movie.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "file": "Movie_contact-sheet.jpg",
+   "label": "sheet",
+   "ok": 601,
+   "op": "sheet",
+   "reuse_after": true
+  },
+  {
+   "answers": [
+    "flood:3",
+    "flood:1",
+    602
+   ],
+   "bytes": "JPGDATA",
+   "events": [
+    [
+     "send_bytes",
+     900,
+     "JPGDATA",
+     "Movie.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ],
+    [
+     "timer_flood",
+     3
+    ],
+    [
+     "print",
+     "\nTelegram flood wait detected: 3s. Waiting 5s..."
+    ],
+    [
+     "sleep",
+     5
+    ],
+    [
+     "send_bytes",
+     900,
+     "JPGDATA",
+     "Movie.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ],
+    [
+     "timer_flood",
+     1
+    ],
+    [
+     "print",
+     "\nTelegram flood wait detected: 1s. Waiting 3s..."
+    ],
+    [
+     "sleep",
+     3
+    ],
+    [
+     "send_bytes",
+     900,
+     "JPGDATA",
+     "Movie.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "file": "Movie_contact-sheet.jpg",
+   "label": "sheet, a flood",
+   "ok": 602,
+   "op": "sheet",
+   "reuse_after": true
+  },
+  {
+   "answers": [],
+   "bytes": "",
+   "error": "RuntimeError",
+   "events": [],
+   "file": "Movie_contact-sheet.jpg",
+   "label": "sheet, empty",
+   "op": "sheet",
+   "reuse_after": true,
+   "text": "Telegram delivery contact sheet is missing or empty"
+  },
+  {
+   "answers": [],
+   "error": "RuntimeError",
+   "events": [],
+   "file": null,
+   "label": "sheet, missing",
+   "op": "sheet",
+   "reuse_after": true,
+   "text": "Telegram delivery contact sheet is missing or empty"
+  },
+  {
+   "answers": [
+    "text:ConnectionError:reset"
+   ],
+   "bytes": "J",
+   "error": "ConnectionError",
+   "events": [
+    [
+     "send_bytes",
+     900,
+     "J",
+     "a.jpg.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "file": "a.jpg",
+   "label": "sheet, an error",
+   "op": "sheet",
+   "reuse_after": true,
+   "text": "reset"
+  },
+  {
+   "answers": [
+    701
+   ],
+   "bytes": "THUMB",
+   "events": [
+    [
+     "send_bytes",
+     900,
+     "THUMB",
+     "Clip.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "label": "bytes",
+   "ok": 701,
+   "op": "bytes",
+   "reuse_after": true,
+   "video": "Clip.MP4"
+  },
+  {
+   "answers": [
+    702
+   ],
+   "bytes": "THUMB",
+   "events": [
+    [
+     "send_bytes",
+     900,
+     "THUMB",
+     "thumbnail.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "label": "bytes, no name",
+   "ok": 702,
+   "op": "bytes",
+   "reuse_after": true,
+   "video": " "
+  },
+  {
+   "answers": [],
+   "bytes": "",
+   "error": "RuntimeError",
+   "events": [],
+   "label": "bytes, empty",
+   "op": "bytes",
+   "reuse_after": true,
+   "text": "Cannot post an empty thumbnail",
+   "video": "Clip.mp4"
+  },
+  {
+   "answers": [
+    "flood:2",
+    703
+   ],
+   "bytes": "T",
+   "events": [
+    [
+     "send_bytes",
+     900,
+     "T",
+     "Clip.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ],
+    [
+     "timer_flood",
+     2
+    ],
+    [
+     "print",
+     "\nTelegram flood wait detected: 2s. Waiting 4s..."
+    ],
+    [
+     "sleep",
+     4
+    ],
+    [
+     "send_bytes",
+     900,
+     "T",
+     "Clip.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "label": "bytes, a flood",
+   "ok": 703,
+   "op": "bytes",
+   "reuse_after": true,
+   "video": "Clip.mp4"
+  },
+  {
+   "answers": [
+    801
+   ],
+   "bytes": "T",
+   "events": [
+    [
+     "send_uploaded",
+     900,
+     [
+      "Clip.jpg"
+     ],
+     {
+      "force_document": true,
+      "mime_type": "image/jpeg"
+     }
+    ],
+    [
+     "timer_reuse",
+     true
+    ]
+   ],
+   "label": "reused",
+   "ok": 801,
+   "op": "bytes",
+   "reuse_after": true,
+   "uploaded": true,
+   "video": "Clip.mp4"
+  },
+  {
+   "answers": [
+    "flood:4",
+    802
+   ],
+   "bytes": "T",
+   "events": [
+    [
+     "send_uploaded",
+     900,
+     [
+      "Clip.jpg"
+     ],
+     {
+      "force_document": true,
+      "mime_type": "image/jpeg"
+     }
+    ],
+    [
+     "timer_flood",
+     4
+    ],
+    [
+     "print",
+     "\nTelegram flood wait detected: 4s. Waiting 6s..."
+    ],
+    [
+     "sleep",
+     6
+    ],
+    [
+     "send_uploaded",
+     900,
+     [
+      "Clip.jpg"
+     ],
+     {
+      "force_document": true,
+      "mime_type": "image/jpeg"
+     }
+    ],
+    [
+     "timer_reuse",
+     true
+    ]
+   ],
+   "label": "reused, a flood",
+   "ok": 802,
+   "op": "bytes",
+   "reuse_after": true,
+   "uploaded": true,
+   "video": "Clip.mp4"
+  },
+  {
+   "answers": [
+    "text:FileReferenceExpiredError:expired",
+    803
+   ],
+   "bytes": "T",
+   "events": [
+    [
+     "send_uploaded",
+     900,
+     [
+      "Clip.jpg"
+     ],
+     {
+      "force_document": true,
+      "mime_type": "image/jpeg"
+     }
+    ],
+    [
+     "timer_reuse",
+     false
+    ],
+    [
+     "send_bytes",
+     900,
+     "T",
+     "Clip.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "label": "reuse refused",
+   "ok": 803,
+   "op": "bytes",
+   "reuse_after": false,
+   "uploaded": true,
+   "video": "Clip.mp4"
+  },
+  {
+   "answers": [
+    "text:RPCError:MEDIA_EMPTY",
+    804
+   ],
+   "bytes": "T",
+   "error": "RPCError",
+   "events": [
+    [
+     "send_uploaded",
+     900,
+     [
+      "Clip.jpg"
+     ],
+     {
+      "force_document": true,
+      "mime_type": "image/jpeg"
+     }
+    ]
+   ],
+   "label": "reuse refused by its text",
+   "op": "bytes",
+   "reuse_after": true,
+   "text": "MEDIA_EMPTY",
+   "uploaded": true,
+   "video": "Clip.mp4"
+  },
+  {
+   "answers": [
+    "text:OSError:boom"
+   ],
+   "bytes": "T",
+   "error": "OSError",
+   "events": [
+    [
+     "send_uploaded",
+     900,
+     [
+      "Clip.jpg"
+     ],
+     {
+      "force_document": true,
+      "mime_type": "image/jpeg"
+     }
+    ]
+   ],
+   "label": "reuse fails otherwise",
+   "op": "bytes",
+   "reuse_after": true,
+   "text": "boom",
+   "uploaded": true,
+   "video": "Clip.mp4"
+  },
+  {
+   "answers": [
+    805
+   ],
+   "bytes": "T",
+   "events": [
+    [
+     "send_bytes",
+     900,
+     "T",
+     "Clip.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "label": "reuse off",
+   "ok": 805,
+   "op": "bytes",
+   "reuse": false,
+   "reuse_after": false,
+   "uploaded": true,
+   "video": "Clip.mp4"
+  },
+  {
+   "answers": [
+    806
+   ],
+   "bytes": "T",
+   "events": [
+    [
+     "send_bytes",
+     900,
+     "T",
+     "Clip.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "label": "no handle",
+   "ok": 806,
+   "op": "bytes",
+   "reuse_after": true,
+   "uploaded": false,
+   "video": "Clip.mp4"
+  }
+ ],
+ "thumb_names": [
+  {
+   "answers": [
+    1
+   ],
+   "bytes": "T",
+   "events": [
+    [
+     "send_bytes",
+     900,
+     "T",
+     "Movie.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "label": "name 'Movie.mp4'",
+   "ok": 1,
+   "op": "bytes",
+   "reuse_after": true,
+   "video": "Movie.mp4"
+  },
+  {
+   "answers": [
+    1
+   ],
+   "bytes": "T",
+   "events": [
+    [
+     "send_bytes",
+     900,
+     "T",
+     "c.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "label": "name 'a/b/c.mkv'",
+   "ok": 1,
+   "op": "bytes",
+   "reuse_after": true,
+   "video": "a/b/c.mkv"
+  },
+  {
+   "answers": [
+    1
+   ],
+   "bytes": "T",
+   "events": [
+    [
+     "send_bytes",
+     900,
+     "T",
+     "thumbnail.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "label": "name ''",
+   "ok": 1,
+   "op": "bytes",
+   "reuse_after": true,
+   "video": ""
+  },
+  {
+   "answers": [
+    1
+   ],
+   "bytes": "T",
+   "events": [
+    [
+     "send_bytes",
+     900,
+     "T",
+     "thumbnail.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "label": "name '  '",
+   "ok": 1,
+   "op": "bytes",
+   "reuse_after": true,
+   "video": "  "
+  },
+  {
+   "answers": [
+    1
+   ],
+   "bytes": "T",
+   "events": [
+    [
+     "send_bytes",
+     900,
+     "T",
+     ".hidden.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "label": "name '.hidden'",
+   "ok": 1,
+   "op": "bytes",
+   "reuse_after": true,
+   "video": ".hidden"
+  },
+  {
+   "answers": [
+    1
+   ],
+   "bytes": "T",
+   "events": [
+    [
+     "send_bytes",
+     900,
+     "T",
+     "noext.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "label": "name 'noext'",
+   "ok": 1,
+   "op": "bytes",
+   "reuse_after": true,
+   "video": "noext"
+  },
+  {
+   "answers": [
+    1
+   ],
+   "bytes": "T",
+   "events": [
+    [
+     "send_bytes",
+     900,
+     "T",
+     "x.tar.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "label": "name 'x.tar.gz'",
+   "ok": 1,
+   "op": "bytes",
+   "reuse_after": true,
+   "video": "x.tar.gz"
+  },
+  {
+   "answers": [
+    1
+   ],
+   "bytes": "T",
+   "events": [
+    [
+     "send_bytes",
+     900,
+     "T",
+     ".jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "label": "name '/'",
+   "ok": 1,
+   "op": "bytes",
+   "reuse_after": true,
+   "video": "/"
+  },
+  {
+   "answers": [
+    1
+   ],
+   "bytes": "T",
+   "events": [
+    [
+     "send_bytes",
+     900,
+     "T",
+     "dir.jpg",
+     {
+      "force_document": true,
+      "progress_callback": true
+     }
+    ]
+   ],
+   "label": "name 'dir/'",
+   "ok": 1,
+   "op": "bytes",
+   "reuse_after": true,
+   "video": "dir/"
+  }
+ ],
+ "watch": [
+  {
+   "delay": 0.0,
+   "label": "quick",
+   "lines": [],
+   "ok": "done",
+   "timeout": 0.5
+  },
+  {
+   "delay": 0.3,
+   "label": "slow",
+   "lines": [
+    "  Thumbnail watchdog reached 0s for clip.mp4; continuing without cancellation so Telegram range requests can settle..."
+   ],
+   "ok": "done",
+   "timeout": 0.1
+  },
+  {
+   "delay": 0.3,
+   "label": "slow, a fraction",
+   "lines": [
+    "  Thumbnail watchdog reached 0s for clip.mp4; continuing without cancellation so Telegram range requests can settle..."
+   ],
+   "ok": "done",
+   "timeout": 0.15
+  },
+  {
+   "delay": 0.0,
+   "error": "ValueError",
+   "label": "fails quickly",
+   "lines": [],
+   "raise": "nope",
+   "text": "nope",
+   "timeout": 0.5
+  },
+  {
+   "delay": 0.3,
+   "error": "ValueError",
+   "label": "fails slowly",
+   "lines": [
+    "  Thumbnail watchdog reached 0s for clip.mp4; continuing without cancellation so Telegram range requests can settle..."
+   ],
+   "raise": "late",
+   "text": "late",
+   "timeout": 0.1
+  }
+ ]
+}

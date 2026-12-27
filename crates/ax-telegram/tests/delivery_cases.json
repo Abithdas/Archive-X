@@ -1,0 +1,8191 @@
+{
+ "meta": {
+  "audio_codec": "aac",
+  "duration": 12.5,
+  "height": 720,
+  "width": 1280
+ },
+ "pairs": [
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "floods": [],
+   "label": "a good pair",
+   "name": "Movie One.mp4",
+   "result": {
+    "ok": [
+     true,
+     "ok"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 3,
+   "video": 2
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "floods": [],
+   "label": "no name asked",
+   "name": "",
+   "result": {
+    "ok": [
+     true,
+     "ok"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 6,
+   "video": 2
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "floods": [],
+   "label": "the video gone",
+   "name": "Movie One.mp4",
+   "result": {
+    "ok": [
+     false,
+     "destination video msg 99 not found"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 3,
+   "video": 99
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "floods": [],
+   "label": "the thumbnail gone",
+   "name": "Movie One.mp4",
+   "result": {
+    "ok": [
+     false,
+     "destination thumbnail msg 98 not found"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 98,
+   "video": 2
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "floods": [],
+   "label": "a text as the video",
+   "name": "Movie One.mp4",
+   "result": {
+    "ok": [
+     false,
+     "destination msg 1 is not a native video"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 3,
+   "video": 1
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "floods": [],
+   "label": "a text allowed as the video",
+   "name": "",
+   "native": false,
+   "result": {
+    "ok": [
+     true,
+     "ok"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 3,
+   "video": 1
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "cover": true,
+   "floods": [],
+   "label": "no cover",
+   "name": "Movie One.mp4",
+   "result": {
+    "ok": [
+     false,
+     "destination video msg 4 has no verified custom cover"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 5,
+   "video": 4
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "floods": [],
+   "label": "no cover asked for",
+   "name": "Movie One.mp4",
+   "result": {
+    "ok": [
+     false,
+     "thumbnail filename mismatch: expected 'Movie One.mp4.jpg', got 'Other.jpg'"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 6,
+   "video": 4
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "floods": [],
+   "label": "another name",
+   "name": "Movie Two.mp4",
+   "result": {
+    "ok": [
+     false,
+     "filename mismatch: expected 'Movie Two.mp4', got 'Movie One.mp4'"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 3,
+   "video": 2
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "cover": true,
+   "floods": [],
+   "label": "the name shortened",
+   "name": "A Very Long Holiday Film Title That Telegram Shortens [Site](720P) Part One.mp4",
+   "result": {
+    "ok": [
+     true,
+     "ok"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 10,
+   "video": 7
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "floods": [],
+   "label": "the thumbnail's name shortened too far",
+   "name": "A Very Long Holiday Film Title That Telegram Shortens [Site](720P) Part One.mp4",
+   "result": {
+    "ok": [
+     false,
+     "thumbnail msg 6 is not after video msg 7"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 6,
+   "video": 7
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "floods": [],
+   "label": "a thumbnail that is not an image",
+   "name": "Movie One.mp4",
+   "result": {
+    "ok": [
+     false,
+     "destination thumbnail msg 5 is not an image"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 5,
+   "video": 2
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "floods": [],
+   "label": "a thumbnail before the video",
+   "name": "Movie One.mp4",
+   "result": {
+    "ok": [
+     false,
+     "thumbnail msg 3 is not after video msg 4"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 3,
+   "video": 4
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "floods": [],
+   "label": "the same message",
+   "name": "",
+   "native": false,
+   "result": {
+    "ok": [
+     false,
+     "thumbnail msg 3 is not after video msg 3"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 3,
+   "video": 3
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "floods": [],
+   "label": "a thumbnail without a name",
+   "name": "Movie One.mp4",
+   "result": {
+    "ok": [
+     true,
+     "ok"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 8,
+   "video": 2
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "floods": [],
+   "label": "a thumbnail named by its extension",
+   "name": "Movie One.mp4",
+   "result": {
+    "ok": [
+     false,
+     "thumbnail filename mismatch: expected 'Movie One.mp4.jpg', got 'cover.webp'"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 11,
+   "video": 2
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "floods": [],
+   "label": "the thumbnail's name another",
+   "name": "Movie One.mp4",
+   "result": {
+    "ok": [
+     false,
+     "thumbnail filename mismatch: expected 'Movie One.mp4.jpg', got 'Other.jpg'"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 6,
+   "video": 2
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "floods": [],
+   "label": "a name in spaces",
+   "name": "Movie One.mp4",
+   "native": false,
+   "result": {
+    "ok": [
+     false,
+     "thumbnail filename mismatch: expected 'Movie One.mp4.jpg', got 'A Very Long Holiday Film Title That Telegram.jpg'"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 10,
+   "video": 9
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "floods": [],
+   "label": "a name of punctuation",
+   "name": "!!!",
+   "result": {
+    "ok": [
+     false,
+     "thumbnail filename mismatch: expected '!!!.jpg', got 'Movie One.mp4.jpg'"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 3,
+   "video": 2
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "floods": [],
+   "label": "a name with a folder",
+   "name": "dir/Movie One.mp4",
+   "result": {
+    "ok": [
+     true,
+     "ok"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 3,
+   "video": 2
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "floods": [],
+   "label": "a name with a folder, the thumbnail another",
+   "name": "dir/Movie One.mp4",
+   "result": {
+    "ok": [
+     false,
+     "thumbnail filename mismatch: expected 'Movie One.mp4.jpg', got 'Other.jpg'"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 6,
+   "video": 2
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "floods": [],
+   "label": "shortened to 24 letters",
+   "name": "A Very Long Holiday Film Title That Telegram Shortens [Site](720P) Part One.mp4",
+   "native": false,
+   "result": {
+    "ok": [
+     false,
+     "filename mismatch: expected 'A Very Long Holiday Film Title That Telegram Shortens [Site](720P) Part One.mp4', got 'A Very Long Holiday Film'"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 31,
+   "video": 30
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "floods": [],
+   "label": "shortened to 20 letters",
+   "name": "A Very Long Holiday Film Title That Telegram Shortens [Site](720P) Part One.mp4",
+   "native": false,
+   "result": {
+    "ok": [
+     false,
+     "filename mismatch: expected 'A Very Long Holiday Film Title That Telegram Shortens [Site](720P) Part One.mp4', got 'A Very Long Holiday Fi.mp4'"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 30,
+   "video": 31
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "connection",
+     "method": "get_messages"
+    }
+   ],
+   "floods": [],
+   "label": "the video read failing",
+   "name": "Movie One.mp4",
+   "result": {
+    "ok": [
+     false,
+     "error checking destination video: Connection to Telegram failed"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 3,
+   "video": 2
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "faults": [
+    {
+     "call": 2,
+     "error": "connection",
+     "method": "get_messages"
+    }
+   ],
+   "floods": [],
+   "label": "the thumbnail read failing",
+   "name": "Movie One.mp4",
+   "result": {
+    "ok": [
+     false,
+     "error checking destination thumbnail: Connection to Telegram failed"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 3,
+   "video": 2
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "floods": [],
+   "label": "an unknown channel",
+   "name": "",
+   "peer": -1009999999999,
+   "result": {
+    "ok": [
+     false,
+     "error checking destination video: Invalid channel object. Make sure to pass the right types, for instance making sure that the request is designed for channels or otherwise look for a different one more suited (caused by NoneType)"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 3,
+   "video": 2
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "floods": [],
+   "kind": "delivery",
+   "label": "verify_delivery",
+   "name": "Movie One.mp4",
+   "result": {
+    "ok": [
+     true,
+     "ok"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 3,
+   "video": 2
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "floods": [],
+   "kind": "delivery",
+   "label": "verify_delivery without a cover",
+   "name": "Movie One.mp4",
+   "result": {
+    "ok": [
+     false,
+     "destination video msg 4 has no verified custom cover"
+    ]
+   },
+   "sleeps": [],
+   "thumb": 6,
+   "video": 4
+  }
+ ],
+ "probe": {
+  "audio_codec": "aac",
+  "duration": 600.4,
+  "height": 1080,
+  "width": 1920
+ },
+ "publishes": [
+  {
+   "calls": {
+    "send_file": 1
+   },
+   "floods": [],
+   "label": "a plain document",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     32,
+     "sheet_cache.jpg",
+     "image/jpeg",
+     4000,
+     null
+    ]
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "ok": {
+     "cover": null,
+     "id": 32,
+     "mime": "image/jpeg",
+     "name": "sheet_cache.jpg",
+     "size": 4000
+    }
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {
+    "send_file": 1
+   },
+   "file_name": "Movie One.jpg",
+   "floods": [],
+   "label": "under the video's name",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     32,
+     "Movie One.jpg",
+     "image/jpeg",
+     4000,
+     null
+    ]
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "ok": {
+     "cover": null,
+     "id": 32,
+     "mime": "image/jpeg",
+     "name": "Movie One.jpg",
+     "size": 4000
+    }
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {
+    "send_file": 1
+   },
+   "file_name": "dir/Movie One.jpg",
+   "floods": [],
+   "label": "under a name with a folder",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     32,
+     "Movie One.jpg",
+     "image/jpeg",
+     4000,
+     null
+    ]
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "ok": {
+     "cover": null,
+     "id": 32,
+     "mime": "image/jpeg",
+     "name": "Movie One.jpg",
+     "size": 4000
+    }
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {
+    "send_file": 2
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "flood_wait",
+     "method": "send_file",
+     "seconds": 30
+    }
+   ],
+   "file_name": "Movie One.jpg",
+   "floods": [],
+   "label": "a FloodWait waited out",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     32,
+     "Movie One.jpg",
+     "image/jpeg",
+     4000,
+     null
+    ]
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "ok": {
+     "cover": null,
+     "id": 32,
+     "mime": "image/jpeg",
+     "name": "Movie One.jpg",
+     "size": 4000
+    }
+   },
+   "sleeps": [
+    31.0
+   ]
+  },
+  {
+   "calls": {
+    "send_file": 2
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "flood_wait",
+     "method": "send_file",
+     "seconds": 90
+    }
+   ],
+   "floods": [],
+   "label": "a FloodWait at the limit",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     32,
+     "sheet_cache.jpg",
+     "image/jpeg",
+     4000,
+     null
+    ]
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "ok": {
+     "cover": null,
+     "id": 32,
+     "mime": "image/jpeg",
+     "name": "sheet_cache.jpg",
+     "size": 4000
+    }
+   },
+   "sleeps": [
+    91.0
+   ]
+  },
+  {
+   "calls": {
+    "send_file": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "flood_wait",
+     "method": "send_file",
+     "seconds": 91
+    }
+   ],
+   "floods": [],
+   "label": "a FloodWait too long",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ]
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "FloodWaitError",
+    "text": "A wait of 91 seconds is required (caused by NoneType)"
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {
+    "send_file": 2
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "flood_wait",
+     "method": "send_file",
+     "seconds": 3
+    },
+    {
+     "call": 2,
+     "error": "flood_wait",
+     "method": "send_file",
+     "seconds": 3
+    }
+   ],
+   "floods": [],
+   "label": "two FloodWaits",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ]
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "FloodWaitError",
+    "text": "A wait of 3 seconds is required (caused by NoneType)"
+   },
+   "sleeps": [
+    4.0
+   ]
+  },
+  {
+   "calls": {
+    "send_file": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "connection",
+     "method": "send_file"
+    }
+   ],
+   "floods": [],
+   "label": "a failed send",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ]
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "ConnectionError",
+    "text": "Connection to Telegram failed"
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {},
+   "file": null,
+   "file_name": "Movie One.jpg",
+   "floods": [],
+   "label": "no sheet",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ]
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "FileNotFoundError",
+    "text": "[Errno 2] No such file or directory: '<folder>/sheet_cache.jpg'"
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {
+    "send_file": 1
+   },
+   "floods": [],
+   "label": "an unknown channel",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ]
+   ],
+   "peer": -1009999999999,
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "ChannelInvalidError",
+    "text": "Invalid channel object. Make sure to pass the right types, for instance making sure that the request is designed for channels or otherwise look for a different one more suited (caused by NoneType)"
+   },
+   "sleeps": []
+  },
+  {
+   "baseline": 24,
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1,
+    "save_file_part": 1,
+    "send_media": 1
+   },
+   "file_name": "Movie One.jpg",
+   "floods": [],
+   "label": "with a request id",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     32,
+     "Movie One.jpg",
+     "image/jpeg",
+     4000,
+     null
+    ]
+   ],
+   "progress": {
+    "last": [
+     4000,
+     4000
+    ],
+    "steps": [
+     0,
+     4000
+    ],
+    "totals": [
+     4000,
+     4000
+    ]
+   },
+   "random_id": 4242,
+   "result": {
+    "ok": {
+     "cover": null,
+     "id": 32,
+     "mime": "image/jpeg",
+     "name": "Movie One.jpg",
+     "size": 4000
+    }
+   },
+   "sleeps": []
+  },
+  {
+   "baseline": 24,
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1,
+    "save_file_part": 1,
+    "send_media": 1
+   },
+   "floods": [],
+   "label": "with a request id and no name",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     32,
+     "sheet_cache.jpg",
+     "image/jpeg",
+     4000,
+     null
+    ]
+   ],
+   "progress": {
+    "last": [
+     4000,
+     4000
+    ],
+    "steps": [
+     0,
+     4000
+    ],
+    "totals": [
+     4000,
+     4000
+    ]
+   },
+   "random_id": 4242,
+   "result": {
+    "ok": {
+     "cover": null,
+     "id": 32,
+     "mime": "image/jpeg",
+     "name": "sheet_cache.jpg",
+     "size": 4000
+    }
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_history": 1,
+    "get_messages": 1,
+    "save_file_part": 1,
+    "send_media": 1
+   },
+   "file_name": "Movie One.jpg",
+   "floods": [],
+   "label": "with a request id and no baseline",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     32,
+     "Movie One.jpg",
+     "image/jpeg",
+     4000,
+     null
+    ]
+   ],
+   "progress": {
+    "last": [
+     4000,
+     4000
+    ],
+    "steps": [
+     0,
+     4000
+    ],
+    "totals": [
+     4000,
+     4000
+    ]
+   },
+   "random_id": 4242,
+   "result": {
+    "ok": {
+     "cover": null,
+     "id": 32,
+     "mime": "image/jpeg",
+     "name": "Movie One.jpg",
+     "size": 4000
+    }
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {
+    "get_entity": 1
+   },
+   "file_name": "Movie One.jpg",
+   "floods": [],
+   "label": "with a request id of 0",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ]
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "random_id": 0,
+   "result": {
+    "error": "ValueError",
+    "text": "A safe thumbnail filename and positive 63-bit Telegram request ID are required"
+   },
+   "sleeps": []
+  },
+  {
+   "baseline": 24,
+   "calls": {
+    "get_entity": 1,
+    "get_history": 1,
+    "save_file_part": 1,
+    "send_media": 3
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "lost",
+     "method": "send_media"
+    }
+   ],
+   "file_name": "Movie One.jpg",
+   "floods": [],
+   "label": "with a request id, the answer lost",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     32,
+     "Movie One.jpg",
+     "image/jpeg",
+     4000,
+     null
+    ]
+   ],
+   "progress": {
+    "last": [
+     4000,
+     4000
+    ],
+    "steps": [
+     0,
+     4000
+    ],
+    "totals": [
+     4000,
+     4000
+    ]
+   },
+   "random_id": 4242,
+   "result": {
+    "ok": {
+     "cover": null,
+     "id": 32,
+     "mime": "image/jpeg",
+     "name": "Movie One.jpg",
+     "size": 4000
+    }
+   },
+   "sleeps": [
+    1.0,
+    2.0
+   ]
+  }
+ ],
+ "reasons": [
+  [
+   "",
+   false
+  ],
+  [
+   "  ",
+   false
+  ],
+  [
+   "All split volumes are present and verified",
+   false
+  ],
+  [
+   "  all split volumes are present and verified, twice",
+   false
+  ],
+  [
+   "Could not verify split volumes: ConnectionError: x",
+   false
+  ],
+  [
+   "could not verify split volumes: later",
+   false
+  ],
+  [
+   "Invalid split volume checkpoint for a",
+   true
+  ],
+  [
+   "Telegram split volume is missing: a (message 3)",
+   true
+  ]
+ ],
+ "safe": 1000000,
+ "sends": [
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 2,
+    "save_file_part": 1,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "floods": [],
+   "kept": 0,
+   "label": "within the limit",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     32,
+     "movie.mp4",
+     "video/mp4",
+     400000,
+     800000
+    ]
+   ],
+   "progress": {
+    "last": [
+     400000,
+     400000
+    ],
+    "steps": [
+     0,
+     400000
+    ],
+    "totals": [
+     400000,
+     400000
+    ]
+   },
+   "reports": [],
+   "result": {
+    "video": {
+     "cover": 800000,
+     "id": 32,
+     "mime": "video/mp4",
+     "name": "movie.mp4",
+     "size": 400000
+    }
+   },
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.mp4",
+     "parts": 1,
+     "random_id": 5151,
+     "text": "Movie",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told_parts": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 2,
+    "save_file_part": 2,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "floods": [],
+   "kept": 0,
+   "label": "at the limit",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     32,
+     "movie.mp4",
+     "video/mp4",
+     1000000,
+     800000
+    ]
+   ],
+   "progress": {
+    "last": [
+     1000000,
+     1000000
+    ],
+    "steps": [
+     0,
+     475712,
+     524288
+    ],
+    "totals": [
+     1000000,
+     1000000,
+     1000000
+    ]
+   },
+   "reports": [],
+   "result": {
+    "video": {
+     "cover": 800000,
+     "id": 32,
+     "mime": "video/mp4",
+     "name": "movie.mp4",
+     "size": 1000000
+    }
+   },
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.mp4",
+     "parts": 2,
+     "random_id": 5151,
+     "text": "Movie",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "size": 1000000,
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told_parts": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 2,
+    "save_file_part": 1,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "floods": [],
+   "kept": 0,
+   "label": "within the limit, Skip chosen",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     32,
+     "movie.mp4",
+     "video/mp4",
+     400000,
+     800000
+    ]
+   ],
+   "policy": "skip",
+   "progress": {
+    "last": [
+     400000,
+     400000
+    ],
+    "steps": [
+     0,
+     400000
+    ],
+    "totals": [
+     400000,
+     400000
+    ]
+   },
+   "reports": [],
+   "result": {
+    "video": {
+     "cover": 800000,
+     "id": 32,
+     "mime": "video/mp4",
+     "name": "movie.mp4",
+     "size": 400000
+    }
+   },
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.mp4",
+     "parts": 1,
+     "random_id": 5151,
+     "text": "Movie",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told_parts": []
+  },
+  {
+   "calls": {},
+   "floods": [],
+   "kept": 0,
+   "label": "above the limit, Skip chosen",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ]
+   ],
+   "policy": "skip",
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "reports": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Oversized-file policy is Skip: movie.mp4 is 2.5 MB, above the 1.0 MB safe upload limit."
+   },
+   "sent": [],
+   "size": 2500000,
+   "sleeps": [],
+   "statuses": [],
+   "told_parts": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "save_file_part": 5,
+    "send_media": 3
+   },
+   "floods": [],
+   "kept": 0,
+   "label": "above the limit, Split chosen",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     32,
+     "movie.part01.mp4",
+     "video/mp4",
+     1000000,
+     null
+    ],
+    [
+     33,
+     "movie.part02.mp4",
+     "video/mp4",
+     1000000,
+     null
+    ],
+    [
+     34,
+     "movie.part03.mp4",
+     "video/mp4",
+     500000,
+     null
+    ]
+   ],
+   "policy": "split",
+   "progress": {
+    "last": [
+     2500000,
+     2500000
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     475712,
+     475712,
+     500000,
+     524288,
+     524288
+    ],
+    "totals": [
+     2500000,
+     2500000,
+     2500000,
+     2500000,
+     2500000,
+     2500000,
+     2500000,
+     2500000
+    ]
+   },
+   "reports": [],
+   "result": {
+    "split": {
+     "logical_filename": "movie.mp4",
+     "parts": [
+      [
+       1,
+       32,
+       "movie.part01.mp4",
+       1000000
+      ],
+      [
+       2,
+       33,
+       "movie.part02.mp4",
+       1000000
+      ],
+      [
+       3,
+       34,
+       "movie.part03.mp4",
+       500000
+      ]
+     ],
+     "primary": 32,
+     "total_size": 2500000
+    }
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "movie.part02.mp4",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1005,
+     "mime": "video/mp4",
+     "name": "movie.part03.mp4",
+     "parts": 1,
+     "random_id": 1006,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "size": 2500000,
+   "sleeps": [],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: movie.part01.mp4",
+     0
+    ],
+    [
+     "Uploading part 2/3: movie.part02.mp4",
+     0
+    ],
+    [
+     "Uploading part 3/3: movie.part03.mp4",
+     0
+    ]
+   ],
+   "told_parts": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     33
+    ],
+    [
+     3,
+     34
+    ]
+   ]
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "save_file_part": 5,
+    "send_media": 3
+   },
+   "floods": [],
+   "kept": 0,
+   "label": "above the limit, Split by the old setting",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     32,
+     "movie.part01.mp4",
+     "video/mp4",
+     1000000,
+     null
+    ],
+    [
+     33,
+     "movie.part02.mp4",
+     "video/mp4",
+     1000000,
+     null
+    ],
+    [
+     34,
+     "movie.part03.mp4",
+     "video/mp4",
+     500000,
+     null
+    ]
+   ],
+   "progress": {
+    "last": [
+     2500000,
+     2500000
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     475712,
+     475712,
+     500000,
+     524288,
+     524288
+    ],
+    "totals": [
+     2500000,
+     2500000,
+     2500000,
+     2500000,
+     2500000,
+     2500000,
+     2500000,
+     2500000
+    ]
+   },
+   "reports": [],
+   "result": {
+    "split": {
+     "logical_filename": "movie.mp4",
+     "parts": [
+      [
+       1,
+       32,
+       "movie.part01.mp4",
+       1000000
+      ],
+      [
+       2,
+       33,
+       "movie.part02.mp4",
+       1000000
+      ],
+      [
+       3,
+       34,
+       "movie.part03.mp4",
+       500000
+      ]
+     ],
+     "primary": 32,
+     "total_size": 2500000
+    }
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "movie.part02.mp4",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1005,
+     "mime": "video/mp4",
+     "name": "movie.part03.mp4",
+     "parts": 1,
+     "random_id": 1006,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "size": 2500000,
+   "sleeps": [],
+   "split_upload": true,
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: movie.part01.mp4",
+     0
+    ],
+    [
+     "Uploading part 2/3: movie.part02.mp4",
+     0
+    ],
+    [
+     "Uploading part 3/3: movie.part03.mp4",
+     0
+    ]
+   ],
+   "told_parts": [
+    [
+     1,
+     32
+    ],
+    [
+     2,
+     33
+    ],
+    [
+     3,
+     34
+    ]
+   ]
+  },
+  {
+   "calls": {},
+   "floods": [],
+   "kept": 0,
+   "label": "the old setting overruled",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ]
+   ],
+   "policy": "Skip ",
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "reports": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Oversized-file policy is Skip: movie.mp4 is 2.5 MB, above the 1.0 MB safe upload limit."
+   },
+   "sent": [],
+   "size": 2500000,
+   "sleeps": [],
+   "split_upload": true,
+   "statuses": [],
+   "told_parts": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 2,
+    "save_file_part": 2,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "floods": [],
+   "kept": 0,
+   "label": "above the limit, optimized",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     32,
+     "movie.mp4",
+     "video/mp4",
+     900000,
+     800000
+    ]
+   ],
+   "optimized": 900000,
+   "progress": {
+    "last": [
+     900000,
+     900000
+    ],
+    "steps": [
+     0,
+     375712,
+     524288
+    ],
+    "totals": [
+     900000,
+     900000,
+     900000
+    ]
+   },
+   "reports": [
+    [
+     "ffmpeg",
+     "movie.mp4",
+     1000000,
+     "ffprobe"
+    ]
+   ],
+   "result": {
+    "video": {
+     "cover": 800000,
+     "id": 32,
+     "mime": "video/mp4",
+     "name": "movie.mp4",
+     "size": 900000
+    }
+   },
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.mp4",
+     "parts": 2,
+     "random_id": 5151,
+     "text": "Movie",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "size": 2500000,
+   "sleeps": [],
+   "statuses": [
+    [
+     "Compressing movie.mp4: pass 1/3",
+     0
+    ],
+    [
+     "Optimized movie.mp4 to 900.0 KB using libx264; original preserved.",
+     0
+    ],
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told_parts": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 2,
+    "save_file_part": 2,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "encoder": "h264_nvenc",
+   "floods": [],
+   "kept": 0,
+   "label": "optimized, Optimize chosen",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     32,
+     "movie.mp4",
+     "video/mp4",
+     700000,
+     800000
+    ]
+   ],
+   "optimized": 700000,
+   "policy": "OPTIMIZE",
+   "progress": {
+    "last": [
+     700000,
+     700000
+    ],
+    "steps": [
+     0,
+     175712,
+     524288
+    ],
+    "totals": [
+     700000,
+     700000,
+     700000
+    ]
+   },
+   "reports": [
+    [
+     "ffmpeg",
+     "movie.mp4",
+     1000000,
+     "ffprobe"
+    ]
+   ],
+   "result": {
+    "video": {
+     "cover": 800000,
+     "id": 32,
+     "mime": "video/mp4",
+     "name": "movie.mp4",
+     "size": 700000
+    }
+   },
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.mp4",
+     "parts": 2,
+     "random_id": 5151,
+     "text": "Movie",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "size": 2500000,
+   "sleeps": [],
+   "statuses": [
+    [
+     "Compressing movie.mp4: pass 1/3",
+     0
+    ],
+    [
+     "Optimized movie.mp4 to 700.0 KB using h264_nvenc; original preserved.",
+     0
+    ],
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told_parts": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 2,
+    "save_file_part": 2,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "encoder": null,
+   "floods": [],
+   "kept": 0,
+   "label": "optimized with no encoder named",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     32,
+     "movie.mp4",
+     "video/mp4",
+     900000,
+     800000
+    ]
+   ],
+   "optimized": 900000,
+   "progress": {
+    "last": [
+     900000,
+     900000
+    ],
+    "steps": [
+     0,
+     375712,
+     524288
+    ],
+    "totals": [
+     900000,
+     900000,
+     900000
+    ]
+   },
+   "reports": [
+    [
+     "ffmpeg",
+     "movie.mp4",
+     1000000,
+     "ffprobe"
+    ]
+   ],
+   "result": {
+    "video": {
+     "cover": 800000,
+     "id": 32,
+     "mime": "video/mp4",
+     "name": "movie.mp4",
+     "size": 900000
+    }
+   },
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.mp4",
+     "parts": 2,
+     "random_id": 5151,
+     "text": "Movie",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "size": 2500000,
+   "sleeps": [],
+   "statuses": [
+    [
+     "Compressing movie.mp4: pass 1/3",
+     0
+    ],
+    [
+     "Optimized movie.mp4 to 900.0 KB using FFmpeg; original preserved.",
+     0
+    ],
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told_parts": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 2,
+    "save_file_part": 2,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "encoder": "null",
+   "floods": [],
+   "kept": 0,
+   "label": "optimized with the encoder unset",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     32,
+     "movie.mp4",
+     "video/mp4",
+     900000,
+     800000
+    ]
+   ],
+   "optimized": 900000,
+   "progress": {
+    "last": [
+     900000,
+     900000
+    ],
+    "steps": [
+     0,
+     375712,
+     524288
+    ],
+    "totals": [
+     900000,
+     900000,
+     900000
+    ]
+   },
+   "reports": [
+    [
+     "ffmpeg",
+     "movie.mp4",
+     1000000,
+     "ffprobe"
+    ]
+   ],
+   "result": {
+    "video": {
+     "cover": 800000,
+     "id": 32,
+     "mime": "video/mp4",
+     "name": "movie.mp4",
+     "size": 900000
+    }
+   },
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.mp4",
+     "parts": 2,
+     "random_id": 5151,
+     "text": "Movie",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "size": 2500000,
+   "sleeps": [],
+   "statuses": [
+    [
+     "Compressing movie.mp4: pass 1/3",
+     0
+    ],
+    [
+     "Optimized movie.mp4 to 900.0 KB using None; original preserved.",
+     0
+    ],
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told_parts": []
+  },
+  {
+   "calls": {},
+   "floods": [],
+   "kept": 0,
+   "label": "optimized still too large",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ]
+   ],
+   "optimized": 1200000,
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "reports": [
+    [
+     "ffmpeg",
+     "movie.mp4",
+     1000000,
+     "ffprobe"
+    ]
+   ],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Optimization did not produce a file within the safe upload limit: 1.2 MB > 1.0 MB"
+   },
+   "sent": [],
+   "size": 2500000,
+   "sleeps": [],
+   "statuses": [
+    [
+     "Compressing movie.mp4: pass 1/3",
+     0
+    ]
+   ],
+   "told_parts": []
+  },
+  {
+   "calls": {},
+   "floods": [],
+   "kept": 0,
+   "label": "optimized to nothing",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ]
+   ],
+   "optimized": 0,
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "reports": [
+    [
+     "ffmpeg",
+     "movie.mp4",
+     1000000,
+     "ffprobe"
+    ]
+   ],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Optimization did not produce a file within the safe upload limit: 0 B > 1.0 MB"
+   },
+   "sent": [],
+   "size": 2500000,
+   "sleeps": [],
+   "statuses": [
+    [
+     "Compressing movie.mp4: pass 1/3",
+     0
+    ]
+   ],
+   "told_parts": []
+  },
+  {
+   "calls": {},
+   "floods": [],
+   "kept": 0,
+   "label": "the optimizer failing",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ]
+   ],
+   "optimized": "x264 crashed",
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "reports": [
+    [
+     "ffmpeg",
+     "movie.mp4",
+     1000000,
+     "ffprobe"
+    ]
+   ],
+   "result": {
+    "error": "RuntimeError",
+    "text": "x264 crashed"
+   },
+   "sent": [],
+   "size": 2500000,
+   "sleeps": [],
+   "statuses": [
+    [
+     "Compressing movie.mp4: pass 1/3",
+     0
+    ]
+   ],
+   "told_parts": []
+  },
+  {
+   "calls": {},
+   "ffmpeg": false,
+   "floods": [],
+   "kept": 0,
+   "label": "no FFmpeg",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ]
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "reports": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "movie.mp4 exceeds the 1.0 MB safe upload limit and FFmpeg is unavailable for the Optimize policy. Choose Split or install FFmpeg."
+   },
+   "sent": [],
+   "size": 2500000,
+   "sleeps": [],
+   "statuses": [],
+   "told_parts": []
+  },
+  {
+   "calls": {},
+   "floods": [],
+   "kept": 0,
+   "label": "an unknown policy",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ]
+   ],
+   "policy": "shrink",
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "reports": [],
+   "result": {
+    "error": "ValueError",
+    "text": "Oversized file handling must be one of: skip, optimize, split"
+   },
+   "sent": [],
+   "sleeps": [],
+   "statuses": [],
+   "told_parts": []
+  },
+  {
+   "calls": {},
+   "file": null,
+   "floods": [],
+   "kept": 0,
+   "label": "no video",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ]
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "reports": [],
+   "result": {
+    "error": "FileNotFoundError",
+    "text": "[Errno 2] No such file or directory: '<folder>/absent.mp4'"
+   },
+   "sent": [],
+   "sleeps": [],
+   "statuses": [],
+   "told_parts": []
+  },
+  {
+   "calls": {},
+   "floods": [],
+   "kept": 0,
+   "label": "no sheet",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ]
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "reports": [],
+   "result": {
+    "error": "FileNotFoundError",
+    "text": "[Errno 2] No such file or directory: '<folder>/movie.sheet.jpg'"
+   },
+   "sent": [],
+   "sheet": false,
+   "sleeps": [],
+   "statuses": [],
+   "told_parts": []
+  },
+  {
+   "calls": {},
+   "floods": [],
+   "kept": 0,
+   "label": "an account with no safe limit",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ]
+   ],
+   "policy": "skip",
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "reports": [],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Oversized-file policy is Skip: movie.mp4 is 400.0 KB, above the 0 B safe upload limit."
+   },
+   "safe": 0,
+   "sent": [],
+   "sleeps": [],
+   "statuses": [],
+   "told_parts": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_history": 1,
+    "save_file_part": 1,
+    "send_media": 3,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "connection",
+     "method": "send_media"
+    },
+    {
+     "call": 2,
+     "error": "connection",
+     "method": "send_media"
+    },
+    {
+     "call": 3,
+     "error": "connection",
+     "method": "send_media"
+    }
+   ],
+   "floods": [],
+   "kept": 0,
+   "label": "a send failing",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ]
+   ],
+   "progress": {
+    "last": [
+     400000,
+     400000
+    ],
+    "steps": [
+     0,
+     400000
+    ],
+    "totals": [
+     400000,
+     400000
+    ]
+   },
+   "reports": [],
+   "result": {
+    "error": "ConnectionError",
+    "text": "Connection to Telegram failed"
+   },
+   "sent": [],
+   "sleeps": [
+    1.0,
+    2.0
+   ],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ]
+   ],
+   "told_parts": []
+  },
+  {
+   "calls": {
+    "get_entity": 1
+   },
+   "floods": [],
+   "kept": 0,
+   "label": "an unknown channel",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ]
+   ],
+   "peer": -1009999999999,
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "reports": [],
+   "result": {
+    "error": "ValueError",
+    "text": "Could not find the input entity for PeerChannel(channel_id=9999999999)"
+   },
+   "sent": [],
+   "sleeps": [],
+   "statuses": [],
+   "told_parts": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 2,
+    "save_file_part": 1,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "file_name": "Holiday.mp4",
+   "floods": [],
+   "kept": 0,
+   "label": "the name chosen",
+   "left": [
+    [
+     1,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     2,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     800500
+    ],
+    [
+     3,
+     "Movie One.mp4.jpg",
+     "image/jpeg",
+     300,
+     null
+    ],
+    [
+     4,
+     "Movie One.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     5,
+     "notes.pdf",
+     "application/pdf",
+     1000,
+     null
+    ],
+    [
+     6,
+     "Other.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     7,
+     "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+     "video/mp4",
+     5000,
+     800501
+    ],
+    [
+     8,
+     "",
+     "image/png",
+     1000,
+     null
+    ],
+    [
+     9,
+     "  Movie One.mp4  ",
+     "application/octet-stream",
+     5000,
+     null
+    ],
+    [
+     10,
+     "A Very Long Holiday Film Title That Telegram.jpg",
+     "image/jpeg",
+     1000,
+     null
+    ],
+    [
+     11,
+     "cover.webp",
+     "application/octet-stream",
+     1000,
+     null
+    ],
+    [
+     20,
+     "Movie.part01.mp4",
+     "video/mp4",
+     1000,
+     null
+    ],
+    [
+     21,
+     "Movie.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     22,
+     "Movie.mp4.001",
+     "application/octet-stream",
+     500,
+     null
+    ],
+    [
+     23,
+     "Movie.mp4.002",
+     "application/octet-stream",
+     300,
+     null
+    ],
+    [
+     24,
+     "Other.part02.mp4",
+     "video/mp4",
+     800,
+     null
+    ],
+    [
+     30,
+     "A Very Long Holiday Film",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     31,
+     "A Very Long Holiday Fi.mp4",
+     "video/mp4",
+     5000,
+     null
+    ],
+    [
+     32,
+     "Holiday.mp4",
+     "video/mp4",
+     400000,
+     800000
+    ]
+   ],
+   "progress": {
+    "last": [
+     400000,
+     400000
+    ],
+    "steps": [
+     0,
+     400000
+    ],
+    "totals": [
+     400000,
+     400000
+    ]
+   },
+   "reports": [],
+   "result": {
+    "video": {
+     "cover": 800000,
+     "id": 32,
+     "mime": "video/mp4",
+     "name": "Holiday.mp4",
+     "size": 400000
+    }
+   },
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "Holiday.mp4",
+     "parts": 1,
+     "random_id": 5151,
+     "text": "Movie",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told_parts": []
+  }
+ ],
+ "splits": [
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "data": {
+    "logical_filename": "Movie.mp4",
+    "parts": [
+     {
+      "message_id": 20,
+      "part_index": 1,
+      "size_bytes": 1000,
+      "telegram_filename": "Movie.part01.mp4"
+     },
+     {
+      "message_id": 21,
+      "part_index": 2,
+      "size_bytes": 800,
+      "telegram_filename": "Movie.part02.mp4"
+     }
+    ],
+    "total_size": 1800
+   },
+   "floods": [],
+   "label": "two playable parts",
+   "result": {
+    "ok": [
+     true,
+     "All split volumes are present and verified",
+     false
+    ]
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "data": {
+    "logical_filename": "Movie.mp4",
+    "parts": [
+     {
+      "message_id": 21,
+      "part_index": 2,
+      "size_bytes": 800,
+      "telegram_filename": "Movie.part02.mp4"
+     },
+     {
+      "message_id": 20,
+      "part_index": 1,
+      "size_bytes": 1000,
+      "telegram_filename": "Movie.part01.mp4"
+     }
+    ],
+    "total_size": 1800
+   },
+   "floods": [],
+   "label": "the parts out of order",
+   "result": {
+    "ok": [
+     true,
+     "All split volumes are present and verified",
+     false
+    ]
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "data": {
+    "logical_filename": "Movie.mp4",
+    "parts": [
+     {
+      "message_id": 22,
+      "part_index": 1,
+      "size_bytes": 500,
+      "telegram_filename": "Movie.mp4.001"
+     },
+     {
+      "message_id": 23,
+      "part_index": 2,
+      "size_bytes": 300,
+      "telegram_filename": "Movie.mp4.002"
+     }
+    ],
+    "total_size": 800
+   },
+   "floods": [],
+   "label": "older volumes",
+   "result": {
+    "ok": [
+     true,
+     "All split volumes are present and verified",
+     false
+    ]
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "data": {
+    "logical_filename": "dir/Movie.mp4",
+    "parts": [
+     {
+      "message_id": 20,
+      "part_index": 1,
+      "size_bytes": 1000,
+      "telegram_filename": "Movie.part01.mp4"
+     },
+     {
+      "message_id": 21,
+      "part_index": 2,
+      "size_bytes": 800,
+      "telegram_filename": "Movie.part02.mp4"
+     }
+    ],
+    "total_size": 1800
+   },
+   "floods": [],
+   "label": "the name with a folder",
+   "result": {
+    "ok": [
+     true,
+     "All split volumes are present and verified",
+     false
+    ]
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {},
+   "data": {
+    "parts": [
+     {
+      "message_id": 20,
+      "part_index": 1,
+      "size_bytes": 1000,
+      "telegram_filename": "Movie.part01.mp4"
+     },
+     {
+      "message_id": 21,
+      "part_index": 2,
+      "size_bytes": 800,
+      "telegram_filename": "Movie.part02.mp4"
+     }
+    ],
+    "total_size": 1800
+   },
+   "floods": [],
+   "label": "no name",
+   "result": {
+    "ok": [
+     false,
+     "Split upload checkpoint is missing its logical filename, parts, or total size",
+     true
+    ]
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {},
+   "data": {
+    "logical_filename": "Movie.mp4",
+    "parts": [],
+    "total_size": 1800
+   },
+   "floods": [],
+   "label": "no parts",
+   "result": {
+    "ok": [
+     false,
+     "Split upload checkpoint is missing its logical filename, parts, or total size",
+     true
+    ]
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {},
+   "data": {
+    "logical_filename": "Movie.mp4",
+    "parts": [
+     {
+      "message_id": 20,
+      "part_index": 1,
+      "size_bytes": 1000,
+      "telegram_filename": "Movie.part01.mp4"
+     },
+     {
+      "message_id": 21,
+      "part_index": 2,
+      "size_bytes": 800,
+      "telegram_filename": "Movie.part02.mp4"
+     }
+    ]
+   },
+   "floods": [],
+   "label": "no total",
+   "result": {
+    "ok": [
+     false,
+     "Split upload checkpoint is missing its logical filename, parts, or total size",
+     true
+    ]
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {},
+   "data": null,
+   "floods": [],
+   "label": "nothing",
+   "result": {
+    "ok": [
+     false,
+     "Split upload checkpoint is missing its logical filename, parts, or total size",
+     true
+    ]
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {},
+   "data": {
+    "logical_filename": "Movie.mp4",
+    "parts": [
+     {
+      "message_id": 21,
+      "part_index": 2,
+      "size_bytes": 800,
+      "telegram_filename": "Movie.part02.mp4"
+     }
+    ],
+    "total_size": 1800
+   },
+   "floods": [],
+   "label": "a part missing",
+   "result": {
+    "ok": [
+     false,
+     "Split upload checkpoint has missing or duplicate volume numbers",
+     true
+    ]
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {},
+   "data": {
+    "logical_filename": "Movie.mp4",
+    "parts": [
+     {
+      "message_id": 20,
+      "part_index": 1,
+      "size_bytes": 1000,
+      "telegram_filename": "Movie.part01.mp4"
+     },
+     {
+      "message_id": 20,
+      "part_index": 1,
+      "size_bytes": 1000,
+      "telegram_filename": "Movie.part01.mp4"
+     }
+    ],
+    "total_size": 1800
+   },
+   "floods": [],
+   "label": "a part twice",
+   "result": {
+    "ok": [
+     false,
+     "Split upload checkpoint has missing or duplicate volume numbers",
+     true
+    ]
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {},
+   "data": {
+    "logical_filename": "Movie.mp4",
+    "parts": [
+     {
+      "message_id": 20,
+      "part_index": 1,
+      "size_bytes": 1000,
+      "telegram_filename": "Movie.part01.mp4"
+     },
+     {
+      "message_id": 21,
+      "part_index": null,
+      "size_bytes": 800,
+      "telegram_filename": "Movie.part02.mp4"
+     }
+    ],
+    "total_size": 1800
+   },
+   "floods": [],
+   "label": "a part without a number",
+   "result": {
+    "ok": [
+     false,
+     "Split upload checkpoint has missing or duplicate volume numbers",
+     true
+    ]
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "data": {
+    "logical_filename": "Movie.mp4",
+    "parts": [
+     {
+      "message_id": "20",
+      "part_index": "1",
+      "size_bytes": 1000,
+      "telegram_filename": "Movie.part01.mp4"
+     },
+     {
+      "message_id": 21,
+      "part_index": 2,
+      "size_bytes": "800",
+      "telegram_filename": "Movie.part02.mp4"
+     }
+    ],
+    "total_size": "1800"
+   },
+   "floods": [],
+   "label": "numbers as text",
+   "result": {
+    "ok": [
+     true,
+     "All split volumes are present and verified",
+     false
+    ]
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {},
+   "data": {
+    "logical_filename": "Movie.mp4",
+    "parts": [
+     {
+      "message_id": 20,
+      "part_index": 1,
+      "size_bytes": 1000,
+      "telegram_filename": "Movie.part01.mp4"
+     },
+     {
+      "message_id": 21,
+      "part_index": 2,
+      "size_bytes": 800,
+      "telegram_filename": "Movie.part02.mp4"
+     }
+    ],
+    "total_size": "lots"
+   },
+   "floods": [],
+   "label": "a number unreadable",
+   "result": {
+    "ok": [
+     false,
+     "Could not verify split volumes: ValueError: invalid literal for int() with base 10: 'lots'",
+     false
+    ]
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "data": {
+    "logical_filename": "dir/Movie.mp4",
+    "parts": [
+     {
+      "message_id": 20,
+      "part_index": 1,
+      "size_bytes": 1000,
+      "telegram_filename": "Movie.part01.mp4"
+     },
+     {
+      "message_id": 21,
+      "part_index": 2,
+      "size_bytes": 800,
+      "telegram_filename": "x.bin"
+     }
+    ],
+    "total_size": 1800
+   },
+   "floods": [],
+   "label": "a folder in the name, a part wrong",
+   "result": {
+    "ok": [
+     false,
+     "Invalid split volume checkpoint for Movie.mp4.002",
+     true
+    ]
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "data": {
+    "logical_filename": "Movie.mp4",
+    "parts": [
+     {
+      "message_id": 20,
+      "part_index": 1,
+      "size_bytes": 1000,
+      "telegram_filename": "Movie.part01.mp4"
+     },
+     {
+      "message_id": "",
+      "part_index": 2,
+      "size_bytes": 800,
+      "telegram_filename": "Movie.part02.mp4"
+     }
+    ],
+    "total_size": 1800
+   },
+   "floods": [],
+   "label": "a message id of empty text",
+   "result": {
+    "ok": [
+     false,
+     "Invalid split volume checkpoint for Movie.part02.mp4",
+     true
+    ]
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "data": {
+    "logical_filename": "Movie.mp4",
+    "parts": [
+     {
+      "message_id": 20,
+      "part_index": 1,
+      "size_bytes": 1000,
+      "telegram_filename": "Movie.part01.mp4"
+     },
+     {
+      "message_id": 0,
+      "part_index": 2,
+      "size_bytes": 800,
+      "telegram_filename": "Movie.part02.mp4"
+     }
+    ],
+    "total_size": 1800
+   },
+   "floods": [],
+   "label": "no message id",
+   "result": {
+    "ok": [
+     false,
+     "Invalid split volume checkpoint for Movie.part02.mp4",
+     true
+    ]
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "data": {
+    "logical_filename": "Movie.mp4",
+    "parts": [
+     {
+      "message_id": 20,
+      "part_index": 1,
+      "size_bytes": 1000,
+      "telegram_filename": "Movie.part01.mp4"
+     },
+     {
+      "message_id": 21,
+      "part_index": 2,
+      "size_bytes": 0,
+      "telegram_filename": "Movie.part02.mp4"
+     }
+    ],
+    "total_size": 1800
+   },
+   "floods": [],
+   "label": "no size",
+   "result": {
+    "ok": [
+     false,
+     "Invalid split volume checkpoint for Movie.part02.mp4",
+     true
+    ]
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "data": {
+    "logical_filename": "Movie.mp4",
+    "parts": [
+     {
+      "message_id": 20,
+      "part_index": 1,
+      "size_bytes": 1000,
+      "telegram_filename": "Movie.part01.mp4"
+     },
+     {
+      "message_id": 21,
+      "part_index": 2,
+      "size_bytes": 800,
+      "telegram_filename": "Other.part02.mp4"
+     }
+    ],
+    "total_size": 1800
+   },
+   "floods": [],
+   "label": "a part under another name",
+   "result": {
+    "ok": [
+     false,
+     "Invalid split volume checkpoint for Movie.part02.mp4",
+     true
+    ]
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "data": {
+    "logical_filename": "Movie.mp4",
+    "parts": [
+     {
+      "message_id": 20,
+      "part_index": 1,
+      "size_bytes": 1000,
+      "telegram_filename": "Movie.part01.mp4"
+     },
+     {
+      "message_id": 97,
+      "part_index": 2,
+      "size_bytes": 800,
+      "telegram_filename": "Movie.part02.mp4"
+     }
+    ],
+    "total_size": 1800
+   },
+   "floods": [],
+   "label": "a part gone",
+   "result": {
+    "ok": [
+     false,
+     "Telegram split volume is missing: Movie.part02.mp4 (message 97)",
+     true
+    ]
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "data": {
+    "logical_filename": "Other.mp4",
+    "parts": [
+     {
+      "message_id": 20,
+      "part_index": 1,
+      "size_bytes": 1000,
+      "telegram_filename": "Other.part01.mp4"
+     },
+     {
+      "message_id": 24,
+      "part_index": 2,
+      "size_bytes": 800,
+      "telegram_filename": "Other.part02.mp4"
+     }
+    ],
+    "total_size": 1800
+   },
+   "floods": [],
+   "label": "a part's name another in Telegram",
+   "result": {
+    "ok": [
+     false,
+     "Telegram split volume mismatch for Other.part01.mp4: name='Movie.part01.mp4', size=1000, expected=1000",
+     true
+    ]
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "data": {
+    "logical_filename": "Movie.mp4",
+    "parts": [
+     {
+      "message_id": 20,
+      "part_index": 1,
+      "size_bytes": 1000,
+      "telegram_filename": "Movie.part01.mp4"
+     },
+     {
+      "message_id": 21,
+      "part_index": 2,
+      "size_bytes": 801,
+      "telegram_filename": "Movie.part02.mp4"
+     }
+    ],
+    "total_size": 1800
+   },
+   "floods": [],
+   "label": "a part's size another",
+   "result": {
+    "ok": [
+     false,
+     "Telegram split volume mismatch for Movie.part02.mp4: name='Movie.part02.mp4', size=800, expected=801",
+     true
+    ]
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "data": {
+    "logical_filename": "Movie.mp4",
+    "parts": [
+     {
+      "message_id": 20,
+      "part_index": 1,
+      "size_bytes": 1000,
+      "telegram_filename": "Movie.part01.mp4"
+     },
+     {
+      "message_id": 21,
+      "part_index": 2,
+      "size_bytes": 800,
+      "telegram_filename": "Movie.part02.mp4"
+     }
+    ],
+    "total_size": 1801
+   },
+   "floods": [],
+   "label": "the total another",
+   "result": {
+    "ok": [
+     false,
+     "Split volume byte total 1800 does not match original size 1801",
+     true
+    ]
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {
+    "get_messages": 2
+   },
+   "data": {
+    "logical_filename": "Movie.mp4",
+    "parts": [
+     {
+      "message_id": 20,
+      "part_index": 1,
+      "size_bytes": 1000,
+      "telegram_filename": "Movie.part01.mp4"
+     },
+     {
+      "message_id": 21,
+      "part_index": 2,
+      "size_bytes": 800,
+      "telegram_filename": "Movie.part02.mp4"
+     }
+    ],
+    "total_size": 1800
+   },
+   "faults": [
+    {
+     "call": 2,
+     "error": "connection",
+     "method": "get_messages"
+    }
+   ],
+   "floods": [],
+   "label": "the read failing",
+   "result": {
+    "ok": [
+     false,
+     "Could not verify split volumes: ConnectionError: Connection to Telegram failed",
+     false
+    ]
+   },
+   "sleeps": []
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "data": {
+    "logical_filename": "Movie.mp4",
+    "parts": [
+     {
+      "message_id": 20,
+      "part_index": 1,
+      "size_bytes": 1000,
+      "telegram_filename": "Movie.part01.mp4"
+     },
+     {
+      "message_id": 21,
+      "part_index": 2,
+      "size_bytes": 800,
+      "telegram_filename": "Movie.part02.mp4"
+     }
+    ],
+    "total_size": 1800
+   },
+   "floods": [],
+   "label": "an unknown channel",
+   "peer": -1009999999999,
+   "result": {
+    "ok": [
+     false,
+     "Could not verify split volumes: ChannelInvalidError: Invalid channel object. Make sure to pass the right types, for instance making sure that the request is designed for channels or otherwise look for a different one more suited (caused by NoneType)",
+     false
+    ]
+   },
+   "sleeps": []
+  }
+ ],
+ "world": {
+  "channels": [
+   {
+    "id": -1001000000010,
+    "messages": [
+     {
+      "id": 1,
+      "text": "hello"
+     },
+     {
+      "cover": 800500,
+      "document": {
+       "id": 9002,
+       "mime": "video/mp4",
+       "name": "Movie One.mp4",
+       "size": 5000,
+       "video": {
+        "duration": 60.0,
+        "h": 1080,
+        "w": 1920
+       }
+      },
+      "id": 2,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 9003,
+       "mime": "image/jpeg",
+       "name": "Movie One.mp4.jpg",
+       "size": 300
+      },
+      "id": 3,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 9004,
+       "mime": "video/mp4",
+       "name": "Movie One.mp4",
+       "size": 5000,
+       "video": {
+        "duration": 60.0,
+        "h": 1080,
+        "w": 1920
+       }
+      },
+      "id": 4,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 9005,
+       "mime": "application/pdf",
+       "name": "notes.pdf",
+       "size": 1000
+      },
+      "id": 5,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 9006,
+       "mime": "image/jpeg",
+       "name": "Other.jpg",
+       "size": 1000
+      },
+      "id": 6,
+      "text": ""
+     },
+     {
+      "cover": 800501,
+      "document": {
+       "id": 9007,
+       "mime": "video/mp4",
+       "name": "A Very Long Holiday Film Title That Telegram Shortens Site720P",
+       "size": 5000,
+       "video": {
+        "duration": 60.0,
+        "h": 1080,
+        "w": 1920
+       }
+      },
+      "id": 7,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 9008,
+       "mime": "image/png",
+       "name": "",
+       "size": 1000
+      },
+      "id": 8,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 9009,
+       "mime": "application/octet-stream",
+       "name": "  Movie One.mp4  ",
+       "size": 5000
+      },
+      "id": 9,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 9010,
+       "mime": "image/jpeg",
+       "name": "A Very Long Holiday Film Title That Telegram.jpg",
+       "size": 1000
+      },
+      "id": 10,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 9011,
+       "mime": "application/octet-stream",
+       "name": "cover.webp",
+       "size": 1000
+      },
+      "id": 11,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 9020,
+       "mime": "video/mp4",
+       "name": "Movie.part01.mp4",
+       "size": 1000,
+       "video": {
+        "duration": 60.0,
+        "h": 1080,
+        "w": 1920
+       }
+      },
+      "id": 20,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 9021,
+       "mime": "video/mp4",
+       "name": "Movie.part02.mp4",
+       "size": 800,
+       "video": {
+        "duration": 60.0,
+        "h": 1080,
+        "w": 1920
+       }
+      },
+      "id": 21,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 9022,
+       "mime": "application/octet-stream",
+       "name": "Movie.mp4.001",
+       "size": 500
+      },
+      "id": 22,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 9023,
+       "mime": "application/octet-stream",
+       "name": "Movie.mp4.002",
+       "size": 300
+      },
+      "id": 23,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 9024,
+       "mime": "video/mp4",
+       "name": "Other.part02.mp4",
+       "size": 800,
+       "video": {
+        "duration": 60.0,
+        "h": 1080,
+        "w": 1920
+       }
+      },
+      "id": 24,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 9030,
+       "mime": "video/mp4",
+       "name": "A Very Long Holiday Film",
+       "size": 5000,
+       "video": {
+        "duration": 60.0,
+        "h": 1080,
+        "w": 1920
+       }
+      },
+      "id": 30,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 9031,
+       "mime": "video/mp4",
+       "name": "A Very Long Holiday Fi.mp4",
+       "size": 5000,
+       "video": {
+        "duration": 60.0,
+        "h": 1080,
+        "w": 1920
+       }
+      },
+      "id": 31,
+      "text": ""
+     }
+    ],
+    "title": "Library"
+   }
+  ]
+ }
+}

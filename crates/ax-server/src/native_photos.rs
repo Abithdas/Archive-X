@@ -75,7 +75,7 @@ fn resolve_in_roots(value: &str, user_root: &Path, cache_root: &Path) -> Option<
 
 impl Native {
     /// The user-data and cache folders, asked of the backend once.
-    async fn photo_roots(&self) -> Option<(PathBuf, PathBuf)> {
+    pub(crate) async fn photo_roots(&self) -> Option<(PathBuf, PathBuf)> {
         if let Some(r) = self.photo_roots.lock().unwrap().clone() {
             return Some(r);
         }
@@ -154,7 +154,7 @@ impl Native {
 }
 
 /// Starlette's `FileResponse` for a whole file: type, length, `Accept-Ranges`, `Last-Modified`, `ETag`, plus the route's own headers.
-async fn send_photo(path: &Path, content_type: &'static str, cache: &'static str, inline: bool) -> Option<Response<Body>> {
+pub(crate) async fn send_photo(path: &Path, content_type: &'static str, cache: &'static str, inline: bool) -> Option<Response<Body>> {
     let file = tokio::fs::File::open(path).await.ok()?;
     let meta = file.metadata().await.ok()?;
     let size = meta.len();

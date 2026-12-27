@@ -1,0 +1,1090 @@
+{
+ "cases": [
+  {
+   "calls": [
+    [
+     "lock",
+     "abcdef0123456789",
+     "-1005001",
+     7,
+     "v7.mp4"
+    ],
+    [
+     "post_pair",
+     7
+    ],
+    [
+     "finish_moves",
+     1
+    ],
+    [
+     "unlock"
+    ]
+   ],
+   "label": "known by its oshash",
+   "result": {
+    "ok": true
+   },
+   "rows": [
+    [
+     "-1005001",
+     7,
+     "IDK",
+     "abcdef0123456789"
+    ],
+    [
+     "-1005001",
+     8,
+     "only-identity",
+     null
+    ],
+    [
+     "-1005001",
+     9,
+     null,
+     ""
+    ],
+    [
+     "-1005001",
+     10,
+     42,
+     0
+    ],
+    [
+     "-1005001",
+     13,
+     "id13",
+     ""
+    ],
+    [
+     "-1005002",
+     7,
+     "other channel",
+     "ffff"
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "only-identity",
+     "-1005001",
+     8,
+     "v8.mp4"
+    ],
+    [
+     "post_pair",
+     8
+    ],
+    [
+     "finish_moves",
+     1
+    ],
+    [
+     "unlock"
+    ]
+   ],
+   "label": "known by its identity key",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "v8.mp4",
+     "size": 1000
+    },
+    "id": 8,
+    "video": true
+   },
+   "result": {
+    "ok": true
+   },
+   "rows": [
+    [
+     "-1005001",
+     7,
+     "IDK",
+     "abcdef0123456789"
+    ],
+    [
+     "-1005001",
+     8,
+     "only-identity",
+     null
+    ],
+    [
+     "-1005001",
+     9,
+     null,
+     ""
+    ],
+    [
+     "-1005001",
+     10,
+     42,
+     0
+    ],
+    [
+     "-1005001",
+     13,
+     "id13",
+     ""
+    ],
+    [
+     "-1005002",
+     7,
+     "other channel",
+     "ffff"
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "",
+     "-1005001",
+     9,
+     "v9.mp4"
+    ],
+    [
+     "post_pair",
+     9
+    ],
+    [
+     "finish_moves",
+     1
+    ],
+    [
+     "unlock"
+    ]
+   ],
+   "label": "no identity saved",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "v9.mp4",
+     "size": 1000
+    },
+    "id": 9,
+    "video": true
+   },
+   "result": {
+    "ok": true
+   },
+   "rows": [
+    [
+     "-1005001",
+     7,
+     "IDK",
+     "abcdef0123456789"
+    ],
+    [
+     "-1005001",
+     8,
+     "only-identity",
+     null
+    ],
+    [
+     "-1005001",
+     9,
+     null,
+     ""
+    ],
+    [
+     "-1005001",
+     10,
+     42,
+     0
+    ],
+    [
+     "-1005001",
+     13,
+     "id13",
+     ""
+    ],
+    [
+     "-1005002",
+     7,
+     "other channel",
+     "ffff"
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "0",
+     "-1005001",
+     10,
+     "v10.mp4"
+    ],
+    [
+     "post_pair",
+     10
+    ],
+    [
+     "finish_moves",
+     1
+    ],
+    [
+     "unlock"
+    ]
+   ],
+   "label": "a number as identity key",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "v10.mp4",
+     "size": 1000
+    },
+    "id": 10,
+    "video": true
+   },
+   "result": {
+    "ok": true
+   },
+   "rows": [
+    [
+     "-1005001",
+     7,
+     "IDK",
+     "abcdef0123456789"
+    ],
+    [
+     "-1005001",
+     8,
+     "only-identity",
+     null
+    ],
+    [
+     "-1005001",
+     9,
+     null,
+     ""
+    ],
+    [
+     "-1005001",
+     10,
+     42,
+     0
+    ],
+    [
+     "-1005001",
+     13,
+     "id13",
+     ""
+    ],
+    [
+     "-1005002",
+     7,
+     "other channel",
+     "ffff"
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "id13",
+     "-1005001",
+     13,
+     "v13.mp4"
+    ],
+    [
+     "post_pair",
+     13
+    ],
+    [
+     "finish_moves",
+     1
+    ],
+    [
+     "unlock"
+    ]
+   ],
+   "label": "an empty oshash gives way to the identity key",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "v13.mp4",
+     "size": 1000
+    },
+    "id": 13,
+    "video": true
+   },
+   "result": {
+    "ok": true
+   },
+   "rows": [
+    [
+     "-1005001",
+     7,
+     "IDK",
+     "abcdef0123456789"
+    ],
+    [
+     "-1005001",
+     8,
+     "only-identity",
+     null
+    ],
+    [
+     "-1005001",
+     9,
+     null,
+     ""
+    ],
+    [
+     "-1005001",
+     10,
+     42,
+     0
+    ],
+    [
+     "-1005001",
+     13,
+     "id13",
+     ""
+    ],
+    [
+     "-1005002",
+     7,
+     "other channel",
+     "ffff"
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "",
+     "-1005001",
+     11,
+     "v11.mp4"
+    ],
+    [
+     "post_pair",
+     11
+    ],
+    [
+     "finish_moves",
+     1
+    ],
+    [
+     "unlock"
+    ]
+   ],
+   "label": "not in the record book",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "v11.mp4",
+     "size": 1000
+    },
+    "id": 11,
+    "video": true
+   },
+   "result": {
+    "ok": true
+   },
+   "rows": [
+    [
+     "-1005001",
+     7,
+     "IDK",
+     "abcdef0123456789"
+    ],
+    [
+     "-1005001",
+     8,
+     "only-identity",
+     null
+    ],
+    [
+     "-1005001",
+     9,
+     null,
+     ""
+    ],
+    [
+     "-1005001",
+     10,
+     42,
+     0
+    ],
+    [
+     "-1005001",
+     13,
+     "id13",
+     ""
+    ],
+    [
+     "-1005002",
+     7,
+     "other channel",
+     "ffff"
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "ffff",
+     "-1005002",
+     7,
+     "v7.mp4"
+    ],
+    [
+     "post_pair",
+     7
+    ],
+    [
+     "finish_moves",
+     1
+    ],
+    [
+     "unlock"
+    ]
+   ],
+   "label": "another channel",
+   "result": {
+    "ok": true
+   },
+   "rows": [
+    [
+     "-1005001",
+     7,
+     "IDK",
+     "abcdef0123456789"
+    ],
+    [
+     "-1005001",
+     8,
+     "only-identity",
+     null
+    ],
+    [
+     "-1005001",
+     9,
+     null,
+     ""
+    ],
+    [
+     "-1005001",
+     10,
+     42,
+     0
+    ],
+    [
+     "-1005001",
+     13,
+     "id13",
+     ""
+    ],
+    [
+     "-1005002",
+     7,
+     "other channel",
+     "ffff"
+    ]
+   ],
+   "source": 5002
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "",
+     "-1005001",
+     7,
+     "v7.mp4"
+    ],
+    [
+     "post_pair",
+     7
+    ],
+    [
+     "finish_moves",
+     1
+    ],
+    [
+     "unlock"
+    ]
+   ],
+   "db": false,
+   "label": "no database",
+   "result": {
+    "ok": true
+   }
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "",
+     "-1005001",
+     7,
+     "v7.mp4"
+    ],
+    [
+     "post_pair",
+     7
+    ],
+    [
+     "finish_moves",
+     1
+    ],
+    [
+     "unlock"
+    ]
+   ],
+   "label": "no media table",
+   "result": {
+    "ok": true
+   },
+   "table": false
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "",
+     "-1005001",
+     7,
+     "v7.mp4"
+    ],
+    [
+     "post_pair",
+     7
+    ],
+    [
+     "finish_moves",
+     1
+    ],
+    [
+     "unlock"
+    ]
+   ],
+   "label": "a media table without the columns",
+   "result": {
+    "ok": true
+   },
+   "schema": "CREATE TABLE media(source_channel TEXT, source_message_id INTEGER)"
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "",
+     "-1005001",
+     0,
+     "v0.mp4"
+    ],
+    [
+     "post_pair",
+     0
+    ],
+    [
+     "finish_moves",
+     1
+    ],
+    [
+     "unlock"
+    ]
+   ],
+   "label": "message id 0",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "v0.mp4",
+     "size": 1000
+    },
+    "id": 0,
+    "video": true
+   },
+   "result": {
+    "ok": true
+   },
+   "rows": [
+    [
+     "-1005001",
+     0,
+     "zero",
+     "z"
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "",
+     "-1005001",
+     12,
+     "telegram_12.mp4"
+    ],
+    [
+     "post_pair",
+     12
+    ],
+    [
+     "finish_moves",
+     1
+    ],
+    [
+     "unlock"
+    ]
+   ],
+   "label": "a message without a name",
+   "message": {
+    "document": [],
+    "file": {
+     "mime": "video/mp4",
+     "name": null,
+     "size": 1
+    },
+    "id": 12,
+    "video": true
+   },
+   "result": {
+    "ok": true
+   }
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "",
+     "-1005001",
+     7,
+     "v7.mp4"
+    ],
+    [
+     "post_pair",
+     7
+    ]
+   ],
+   "label": "posting fails",
+   "post_error": [
+    "OSError",
+    "upload"
+   ],
+   "result": {
+    "error": [
+     "OSError",
+     "upload"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "",
+     "-1005001",
+     7,
+     "v7.mp4"
+    ],
+    [
+     "post_pair",
+     7
+    ],
+    [
+     "finish_moves",
+     1
+    ]
+   ],
+   "finish_error": [
+    "RuntimeError",
+    "ledger"
+   ],
+   "label": "finishing fails",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "ledger"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "",
+     "-1005001",
+     7,
+     "v7.mp4"
+    ],
+    [
+     "post_pair",
+     7
+    ],
+    [
+     "finish_moves",
+     1
+    ]
+   ],
+   "label": "the video is not finished",
+   "result": {
+    "error": [
+     "ConnectionError",
+     "verify failed"
+    ]
+   },
+   "results": [
+    [
+     "ConnectionError",
+     "verify failed"
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "",
+     "-1005001",
+     7,
+     "v7.mp4"
+    ],
+    [
+     "post_pair",
+     7
+    ],
+    [
+     "finish_moves",
+     1
+    ]
+   ],
+   "label": "no result",
+   "result": {
+    "error": [
+     "ValueError",
+     "not enough values to unpack (expected 1, got 0)"
+    ]
+   },
+   "results": []
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "",
+     "-1005001",
+     7,
+     "v7.mp4"
+    ],
+    [
+     "post_pair",
+     7
+    ],
+    [
+     "finish_moves",
+     1
+    ]
+   ],
+   "label": "two results",
+   "result": {
+    "error": [
+     "ValueError",
+     "too many values to unpack (expected 1)"
+    ]
+   },
+   "results": [
+    null,
+    null
+   ]
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "abcdef0123456789",
+     "-1005001",
+     7,
+     "v7.mp4"
+    ],
+    [
+     "post_pair",
+     7
+    ],
+    [
+     "unlock"
+    ]
+   ],
+   "label": "post only: known by its oshash",
+   "op": "post",
+   "result": {
+    "ok": "P"
+   },
+   "rows": [
+    [
+     "-1005001",
+     7,
+     "IDK",
+     "abcdef0123456789"
+    ],
+    [
+     "-1005001",
+     8,
+     "only-identity",
+     null
+    ],
+    [
+     "-1005001",
+     9,
+     null,
+     ""
+    ],
+    [
+     "-1005001",
+     10,
+     42,
+     0
+    ],
+    [
+     "-1005001",
+     13,
+     "id13",
+     ""
+    ],
+    [
+     "-1005002",
+     7,
+     "other channel",
+     "ffff"
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "only-identity",
+     "-1005001",
+     8,
+     "v8.mp4"
+    ],
+    [
+     "post_pair",
+     8
+    ],
+    [
+     "unlock"
+    ]
+   ],
+   "label": "post only: known by its identity key",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "v8.mp4",
+     "size": 1000
+    },
+    "id": 8,
+    "video": true
+   },
+   "op": "post",
+   "result": {
+    "ok": "P"
+   },
+   "rows": [
+    [
+     "-1005001",
+     7,
+     "IDK",
+     "abcdef0123456789"
+    ],
+    [
+     "-1005001",
+     8,
+     "only-identity",
+     null
+    ],
+    [
+     "-1005001",
+     9,
+     null,
+     ""
+    ],
+    [
+     "-1005001",
+     10,
+     42,
+     0
+    ],
+    [
+     "-1005001",
+     13,
+     "id13",
+     ""
+    ],
+    [
+     "-1005002",
+     7,
+     "other channel",
+     "ffff"
+    ]
+   ]
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "",
+     "-1005001",
+     9,
+     "v9.mp4"
+    ],
+    [
+     "post_pair",
+     9
+    ],
+    [
+     "unlock"
+    ]
+   ],
+   "db": false,
+   "label": "post only: no database",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "v9.mp4",
+     "size": 1000
+    },
+    "id": 9,
+    "video": true
+   },
+   "op": "post",
+   "result": {
+    "ok": "P"
+   }
+  },
+  {
+   "calls": [
+    [
+     "lock",
+     "",
+     "-1005001",
+     7,
+     "v7.mp4"
+    ],
+    [
+     "post_pair",
+     7
+    ]
+   ],
+   "label": "post only: posting fails",
+   "op": "post",
+   "post_error": [
+    "OSError",
+    "upload"
+   ],
+   "result": {
+    "error": [
+     "OSError",
+     "upload"
+    ]
+   }
+  }
+ ],
+ "entities": {
+  "5001": {
+   "marked": "-1005001",
+   "raw_id": 5001,
+   "title": "Source A"
+  },
+  "5002": {
+   "marked": "-1005002",
+   "raw_id": 5002,
+   "title": "src_b"
+  },
+  "5003": {
+   "marked": "-5003",
+   "raw_id": 5003,
+   "title": "5003"
+  },
+  "5004": {
+   "marked": "-1005004",
+   "raw_id": 5004,
+   "title": "Ünïcode"
+  },
+  "6001": {
+   "marked": "-1006001",
+   "raw_id": 6001,
+   "title": "Destination"
+  },
+  "77": {
+   "marked": "77",
+   "raw_id": 77,
+   "title": "Saved"
+  }
+ }
+}

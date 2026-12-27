@@ -6,8 +6,31 @@ import json
 from .. import config
 
 
+_INVESTIGATION = "SELECT id,title,status,stage,local_session_id,summary,created_at,updated_at FROM ai_investigations"
+# Of an investigation made in the content mode that is open: a conversation names what was looked at, adult files included.
+_OF_MODE = "investigation_id IN (SELECT id FROM ai_investigations WHERE content_mode=?)"
+
+
+def content_mode_of(database) -> str:
+    """The content mode that is open ("sfw" or "nsfw"); when it cannot be read, SFW, the side that shows less."""
+    from ..core import content_mode
+    try:
+        return content_mode.get_mode(database)
+    except Exception:
+        return "sfw"
+
+
+def active_key(mode: str) -> str:
+    """The setting that holds a mode's active investigation; the NSFW one keeps the name it had before modes were kept apart."""
+    return "ai_active_investigation_id" if mode == "nsfw" else "ai_active_investigation_id_sfw"
+
+
 class AIPersistence:
-    """Own AI investigation queries while using the shared database connection."""
+    """Own AI investigation queries while using the shared database connection.
+
+    Each content mode has its own investigations, with their messages, observations and evidence: what was asked and found in NSFW
+    names adult files and channels, so SFW never lists or opens it (and the other way round).
+    """
 
     def __init__(self, database):
         self.database = database
@@ -101,56 +124,54 @@ class AIPersistence:
         clean_title = str(title or "New investigation").strip()[:160] or "New investigation"
         clean_stage = str(stage or "OBSERVE").upper()[:32]
         clean_status = str(status or "ACTIVE").upper()[:32]
+        mode = content_mode_of(self.database)
         with self.database.lock:
             cur = self.database.conn.execute(
-                "INSERT INTO ai_investigations(title,status,stage,created_at,updated_at) VALUES(?,?,?,?,?)",
-                (clean_title, clean_status, clean_stage, now, now),
+                "INSERT INTO ai_investigations(title,status,stage,content_mode,created_at,updated_at) VALUES(?,?,?,?,?,?)",
+                (clean_title, clean_status, clean_stage, mode, now, now),
             )
             self.database.conn.commit()
             return int(cur.lastrowid)
 
     def list_investigations(self, limit: int = 50) -> list[dict]:
         n = max(1, min(int(limit or 50), 100))
+        mode = content_mode_of(self.database)
         with self.database.lock:
             rows = self.database.conn.execute(
-                "SELECT id,title,status,stage,local_session_id,summary,created_at,updated_at "
-                "FROM ai_investigations ORDER BY updated_at DESC, id DESC LIMIT ?", (n,)
+                f"{_INVESTIGATION} WHERE content_mode=? ORDER BY updated_at DESC, id DESC LIMIT ?", (mode, n)
             ).fetchall()
         return [dict(row) for row in rows]
 
     def get_investigation(self, investigation_id: int | None) -> dict | None:
         if not investigation_id:
             return None
+        mode = content_mode_of(self.database)
         with self.database.lock:
             row = self.database.conn.execute(
-                "SELECT id,title,status,stage,local_session_id,summary,created_at,updated_at "
-                "FROM ai_investigations WHERE id=?",
-                (int(investigation_id),),
+                f"{_INVESTIGATION} WHERE id=? AND content_mode=?", (int(investigation_id), mode)
             ).fetchone()
         return dict(row) if row else None
 
     def active_investigation(self) -> dict:
         """Return the active investigation, creating or repairing the selection if needed."""
-        raw = self.database.setting("ai_active_investigation_id", None)
+        mode = content_mode_of(self.database)
+        raw = self.database.setting(active_key(mode), None)
         investigation = self.get_investigation(int(raw)) if raw else None
         if investigation:
             return investigation
         with self.database.lock:
-            row = self.database.conn.execute(
-                "SELECT id,title,status,stage,local_session_id,summary,created_at,updated_at "
-                "FROM ai_investigations ORDER BY id LIMIT 1"
-            ).fetchone()
+            row = self.database.conn.execute(f"{_INVESTIGATION} WHERE content_mode=? ORDER BY id LIMIT 1", (mode,)).fetchone()
             if row:
                 investigation_id = int(row["id"])
             else:
                 now = config.now_iso()
                 cur = self.database.conn.execute(
-                    "INSERT INTO ai_investigations(title,status,stage,created_at,updated_at) VALUES(?,?,?,?,?)",
-                    ("General", "ACTIVE", "OBSERVE", now, now),
+                    "INSERT INTO ai_investigations(title,status,stage,content_mode,created_at,updated_at) VALUES(?,?,?,?,?,?)",
+                    ("General", "ACTIVE", "OBSERVE", mode, now, now),
                 )
                 self.database.conn.commit()
                 investigation_id = int(cur.lastrowid)
-                with self.database.lock:
+                if mode == "nsfw":     # messages from before investigations existed: written before modes were kept apart
                     self.database.conn.execute(
                         "UPDATE ai_chat_messages SET investigation_id=? WHERE investigation_id IS NULL",
                         (investigation_id,),
@@ -160,7 +181,7 @@ class AIPersistence:
                         (investigation_id,),
                     )
                     self.database.conn.commit()
-        self.database.set_setting("ai_active_investigation_id", investigation_id)
+        self.database.set_setting(active_key(mode), investigation_id)
         return self.get_investigation(investigation_id) or {
             "id": investigation_id,
             "title": "General",
@@ -176,7 +197,7 @@ class AIPersistence:
         investigation = self.get_investigation(investigation_id)
         if not investigation:
             raise ValueError("Investigation not found")
-        self.database.set_setting("ai_active_investigation_id", int(investigation_id))
+        self.database.set_setting(active_key(content_mode_of(self.database)), int(investigation_id))
         return investigation
 
     def update_investigation(
@@ -248,8 +269,8 @@ class AIPersistence:
         with self.database.lock:
             rows = self.database.conn.execute(
                 "SELECT id,investigation_id,conversation_id,role,content,response_id,created_at "
-                "FROM ai_chat_messages WHERE investigation_id=? ORDER BY id DESC LIMIT ?",
-                (investigation_id, n),
+                f"FROM ai_chat_messages WHERE investigation_id=? AND {_OF_MODE} ORDER BY id DESC LIMIT ?",
+                (investigation_id, content_mode_of(self.database), n),
             ).fetchall()
         return [dict(row) for row in reversed(rows)]
 
@@ -257,7 +278,7 @@ class AIPersistence:
         investigation_id = investigation_id or int(self.active_investigation()["id"])
         with self.database.lock:
             self.database.conn.execute(
-                "DELETE FROM ai_chat_messages WHERE investigation_id=?", (investigation_id,)
+                f"DELETE FROM ai_chat_messages WHERE investigation_id=? AND {_OF_MODE}", (investigation_id, content_mode_of(self.database))
             )
             self.database.conn.commit()
 
@@ -282,8 +303,8 @@ class AIPersistence:
         with self.database.lock:
             rows = self.database.conn.execute(
                 "SELECT id,investigation_id,kind,content,created_at FROM ai_observations "
-                "WHERE investigation_id=? ORDER BY id DESC LIMIT ?",
-                (investigation_id, n),
+                f"WHERE investigation_id=? AND {_OF_MODE} ORDER BY id DESC LIMIT ?",
+                (investigation_id, content_mode_of(self.database), n),
             ).fetchall()
         return [dict(row) for row in reversed(rows)]
 
@@ -332,8 +353,8 @@ class AIPersistence:
             rows = self.database.conn.execute(
                 "SELECT evidence_id,investigation_id,kind,reason,scope,source_page,source,status,sha256,"
                 "summary_json,created_at,updated_at FROM ai_evidence_history "
-                "WHERE investigation_id=? ORDER BY id DESC LIMIT ?",
-                (investigation_id, n),
+                f"WHERE investigation_id=? AND {_OF_MODE} ORDER BY id DESC LIMIT ?",
+                (investigation_id, content_mode_of(self.database), n),
             ).fetchall()
         result = []
         for row in rows:

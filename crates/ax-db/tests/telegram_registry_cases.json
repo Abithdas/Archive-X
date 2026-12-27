@@ -1,0 +1,4766 @@
+{
+ "cases": [
+  {
+   "name": "register: a document, refreshed without it, seen again elsewhere",
+   "ops": [
+    {
+     "channel": "-1001000000001",
+     "media_id": 7,
+     "message": 10,
+     "op": "register",
+     "record": {
+      "access_hash": "77",
+      "caption": "caption 501",
+      "date": "2026-01-02T03:04:05",
+      "document_id": 501,
+      "duration": 12.5,
+      "file_reference_b64": "cmVm",
+      "height": 720,
+      "mime": "video/mp4",
+      "name": "clip501.mp4",
+      "size": 1501,
+      "width": 1280
+     },
+     "thumbnail_message_id": 11
+    },
+    {
+     "channel": "-1001000000001",
+     "message": 10,
+     "op": "register",
+     "record": {
+      "caption": "",
+      "companion_message_ids": [
+       12
+      ],
+      "name": "",
+      "size": 0
+     }
+    },
+    {
+     "channel": "-1001000000002",
+     "message": 40,
+     "op": "register",
+     "record": {
+      "access_hash": "77",
+      "caption": "",
+      "date": "2026-01-02T03:04:05",
+      "document_id": 501,
+      "duration": 12.5,
+      "file_reference_b64": "cmVm",
+      "height": 720,
+      "mime": null,
+      "mime_type": "video/x",
+      "name": "clip501.mp4",
+      "size": null,
+      "size_bytes": 5,
+      "width": 1280
+     }
+    },
+    {
+     "channel": "-1001000000001",
+     "message": 10,
+     "op": "register",
+     "record": {
+      "document_id": "0",
+      "oshash": "abc",
+      "video_phash": "ph"
+     },
+     "thumbnail_message_id": 11
+    },
+    {
+     "channel": "-1001000000001",
+     "message": 10,
+     "op": "document"
+    },
+    {
+     "channel": "-1001000000002",
+     "message": 40,
+     "op": "document"
+    },
+    {
+     "channel": "-1001000000001",
+     "message": 99,
+     "op": "document"
+    }
+   ],
+   "results": [
+    {
+     "answer": {
+      "document_id": "501",
+      "identity_kind": "TELEGRAM_DOCUMENT",
+      "registry_key": "doc:501"
+     },
+     "now": "2026-12-24T10:00:00+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "caption 501",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:00+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 10,
+        "registry_key": "doc:501",
+        "thumbnail_message_id": 11
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "caption 501",
+        "companion_message_ids_json": "[11]",
+        "created_at": "2026-12-24T10:00:00+00:00",
+        "document_id": "501",
+        "duration": 12.5,
+        "filename": "clip501.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": 7,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": null,
+        "prepared_json": "{}",
+        "prepared_state": "PENDING",
+        "registry_key": "doc:501",
+        "size_bytes": 1501,
+        "updated_at": "2026-12-24T10:00:00+00:00",
+        "width": 1280
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": {
+      "document_id": "501",
+      "identity_kind": "TELEGRAM_DOCUMENT",
+      "registry_key": "doc:501"
+     },
+     "now": "2026-12-24T10:00:01+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "caption 501",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:01+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 10,
+        "registry_key": "doc:501",
+        "thumbnail_message_id": 11
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "caption 501",
+        "companion_message_ids_json": "[12]",
+        "created_at": "2026-12-24T10:00:00+00:00",
+        "document_id": "501",
+        "duration": 12.5,
+        "filename": "clip501.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": 7,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": null,
+        "prepared_json": "{}",
+        "prepared_state": "PENDING",
+        "registry_key": "doc:501",
+        "size_bytes": 1501,
+        "updated_at": "2026-12-24T10:00:01+00:00",
+        "width": 1280
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": {
+      "document_id": "501",
+      "identity_kind": "TELEGRAM_DOCUMENT",
+      "registry_key": "doc:501"
+     },
+     "now": "2026-12-24T10:00:02+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "caption 501",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:01+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 10,
+        "registry_key": "doc:501",
+        "thumbnail_message_id": 11
+       },
+       {
+        "access_hash": "77",
+        "caption": "",
+        "channel_id": "-1001000000002",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:02+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 40,
+        "registry_key": "doc:501",
+        "thumbnail_message_id": null
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "caption 501",
+        "companion_message_ids_json": "[12]",
+        "created_at": "2026-12-24T10:00:00+00:00",
+        "document_id": "501",
+        "duration": 12.5,
+        "filename": "clip501.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": 7,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/x",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": null,
+        "prepared_json": "{}",
+        "prepared_state": "PENDING",
+        "registry_key": "doc:501",
+        "size_bytes": 5,
+        "updated_at": "2026-12-24T10:00:02+00:00",
+        "width": 1280
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": {
+      "document_id": "501",
+      "identity_kind": "TELEGRAM_DOCUMENT",
+      "registry_key": "doc:501"
+     },
+     "now": "2026-12-24T10:00:03+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "caption 501",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:03+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 10,
+        "registry_key": "doc:501",
+        "thumbnail_message_id": 11
+       },
+       {
+        "access_hash": "77",
+        "caption": "",
+        "channel_id": "-1001000000002",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:02+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 40,
+        "registry_key": "doc:501",
+        "thumbnail_message_id": null
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "caption 501",
+        "companion_message_ids_json": "[11]",
+        "created_at": "2026-12-24T10:00:00+00:00",
+        "document_id": "501",
+        "duration": 12.5,
+        "filename": "clip501.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": 7,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/x",
+        "oshash": "abc",
+        "phash": "ph",
+        "prepared_at": null,
+        "prepared_json": "{}",
+        "prepared_state": "PENDING",
+        "registry_key": "doc:501",
+        "size_bytes": 5,
+        "updated_at": "2026-12-24T10:00:03+00:00",
+        "width": 1280
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": {
+      "access_hash": "77",
+      "caption": "caption 501",
+      "companion_message_ids_json": "[11]",
+      "created_at": "2026-12-24T10:00:00+00:00",
+      "document_id": "501",
+      "duration": 12.5,
+      "file_reference_b64": "cmVm",
+      "filename": "clip501.mp4",
+      "grouped_id": "",
+      "height": 720,
+      "identity_kind": "TELEGRAM_DOCUMENT",
+      "known_state": "KNOWN",
+      "location_access_hash": "77",
+      "location_state": "PRESENT",
+      "media_id": 7,
+      "message_date": "2026-01-02T03:04:05",
+      "mime_type": "video/x",
+      "oshash": "abc",
+      "phash": "ph",
+      "prepared_at": null,
+      "prepared_json": "{}",
+      "prepared_state": "PENDING",
+      "registry_key": "doc:501",
+      "size_bytes": 5,
+      "thumbnail_message_id": 11,
+      "updated_at": "2026-12-24T10:00:03+00:00",
+      "width": 1280
+     },
+     "now": "2026-12-24T10:00:04+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "caption 501",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:03+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 10,
+        "registry_key": "doc:501",
+        "thumbnail_message_id": 11
+       },
+       {
+        "access_hash": "77",
+        "caption": "",
+        "channel_id": "-1001000000002",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:02+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 40,
+        "registry_key": "doc:501",
+        "thumbnail_message_id": null
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "caption 501",
+        "companion_message_ids_json": "[11]",
+        "created_at": "2026-12-24T10:00:00+00:00",
+        "document_id": "501",
+        "duration": 12.5,
+        "filename": "clip501.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": 7,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/x",
+        "oshash": "abc",
+        "phash": "ph",
+        "prepared_at": null,
+        "prepared_json": "{}",
+        "prepared_state": "PENDING",
+        "registry_key": "doc:501",
+        "size_bytes": 5,
+        "updated_at": "2026-12-24T10:00:03+00:00",
+        "width": 1280
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": {
+      "access_hash": "77",
+      "caption": "caption 501",
+      "companion_message_ids_json": "[11]",
+      "created_at": "2026-12-24T10:00:00+00:00",
+      "document_id": "501",
+      "duration": 12.5,
+      "file_reference_b64": "cmVm",
+      "filename": "clip501.mp4",
+      "grouped_id": "",
+      "height": 720,
+      "identity_kind": "TELEGRAM_DOCUMENT",
+      "known_state": "KNOWN",
+      "location_access_hash": "77",
+      "location_state": "PRESENT",
+      "media_id": 7,
+      "message_date": "2026-01-02T03:04:05",
+      "mime_type": "video/x",
+      "oshash": "abc",
+      "phash": "ph",
+      "prepared_at": null,
+      "prepared_json": "{}",
+      "prepared_state": "PENDING",
+      "registry_key": "doc:501",
+      "size_bytes": 5,
+      "thumbnail_message_id": null,
+      "updated_at": "2026-12-24T10:00:03+00:00",
+      "width": 1280
+     },
+     "now": "2026-12-24T10:00:05+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "caption 501",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:03+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 10,
+        "registry_key": "doc:501",
+        "thumbnail_message_id": 11
+       },
+       {
+        "access_hash": "77",
+        "caption": "",
+        "channel_id": "-1001000000002",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:02+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 40,
+        "registry_key": "doc:501",
+        "thumbnail_message_id": null
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "caption 501",
+        "companion_message_ids_json": "[11]",
+        "created_at": "2026-12-24T10:00:00+00:00",
+        "document_id": "501",
+        "duration": 12.5,
+        "filename": "clip501.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": 7,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/x",
+        "oshash": "abc",
+        "phash": "ph",
+        "prepared_at": null,
+        "prepared_json": "{}",
+        "prepared_state": "PENDING",
+        "registry_key": "doc:501",
+        "size_bytes": 5,
+        "updated_at": "2026-12-24T10:00:03+00:00",
+        "width": 1280
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": null,
+     "now": "2026-12-24T10:00:06+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "caption 501",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:03+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 10,
+        "registry_key": "doc:501",
+        "thumbnail_message_id": 11
+       },
+       {
+        "access_hash": "77",
+        "caption": "",
+        "channel_id": "-1001000000002",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:02+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 40,
+        "registry_key": "doc:501",
+        "thumbnail_message_id": null
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "caption 501",
+        "companion_message_ids_json": "[11]",
+        "created_at": "2026-12-24T10:00:00+00:00",
+        "document_id": "501",
+        "duration": 12.5,
+        "filename": "clip501.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": 7,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/x",
+        "oshash": "abc",
+        "phash": "ph",
+        "prepared_at": null,
+        "prepared_json": "{}",
+        "prepared_state": "PENDING",
+        "registry_key": "doc:501",
+        "size_bytes": 5,
+        "updated_at": "2026-12-24T10:00:03+00:00",
+        "width": 1280
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    }
+   ],
+   "seed": []
+  },
+  {
+   "name": "register: a legacy message upgraded to its document",
+   "ops": [
+    {
+     "channel": "-1001000000001",
+     "message": 20,
+     "op": "register",
+     "record": {
+      "companion_message_ids": [
+       "21",
+       "x"
+      ],
+      "duration": "4.5",
+      "name": "old.mp4",
+      "size": "300"
+     },
+     "thumbnail_message_id": 21
+    },
+    {
+     "channel": "-1001000000001",
+     "message": 20,
+     "op": "register",
+     "record": {
+      "access_hash": "77",
+      "caption": "caption 777",
+      "date": "2026-01-02T03:04:05",
+      "document_id": 777,
+      "duration": 12.5,
+      "file_reference_b64": "cmVm",
+      "height": "2",
+      "mime": "video/mp4",
+      "name": "clip777.mp4",
+      "size": 1777,
+      "width": -4
+     }
+    },
+    {
+     "channel": "-1001000000001",
+     "message": 21,
+     "op": "register",
+     "record": {
+      "date": "",
+      "grouped_id": 99,
+      "message_date": "2026-02-02"
+     }
+    }
+   ],
+   "results": [
+    {
+     "answer": {
+      "document_id": null,
+      "identity_kind": "LEGACY_MESSAGE",
+      "registry_key": "legacy:-1001000000001:20"
+     },
+     "now": "2026-12-24T10:00:00+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "",
+        "caption": "",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "",
+        "last_seen_at": "2026-12-24T10:00:00+00:00",
+        "location_state": "PRESENT",
+        "message_date": "",
+        "message_id": 20,
+        "registry_key": "legacy:-1001000000001:20",
+        "thumbnail_message_id": 21
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "",
+        "caption": "",
+        "companion_message_ids_json": "[\"21\",\"x\"]",
+        "created_at": "2026-12-24T10:00:00+00:00",
+        "document_id": null,
+        "duration": 4.5,
+        "filename": "old.mp4",
+        "grouped_id": "",
+        "height": 0,
+        "identity_kind": "LEGACY_MESSAGE",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "",
+        "mime_type": "",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": null,
+        "prepared_json": "{}",
+        "prepared_state": "PENDING",
+        "registry_key": "legacy:-1001000000001:20",
+        "size_bytes": 300,
+        "updated_at": "2026-12-24T10:00:00+00:00",
+        "width": 0
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": {
+      "document_id": "777",
+      "identity_kind": "TELEGRAM_DOCUMENT",
+      "registry_key": "doc:777"
+     },
+     "now": "2026-12-24T10:00:01+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "caption 777",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:01+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 20,
+        "registry_key": "doc:777",
+        "thumbnail_message_id": 21
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "caption 777",
+        "companion_message_ids_json": "[]",
+        "created_at": "2026-12-24T10:00:01+00:00",
+        "document_id": "777",
+        "duration": 12.5,
+        "filename": "clip777.mp4",
+        "grouped_id": "",
+        "height": 2,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": null,
+        "prepared_json": "{}",
+        "prepared_state": "PENDING",
+        "registry_key": "doc:777",
+        "size_bytes": 1777,
+        "updated_at": "2026-12-24T10:00:01+00:00",
+        "width": 0
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": {
+      "document_id": null,
+      "identity_kind": "LEGACY_MESSAGE",
+      "registry_key": "legacy:-1001000000001:21"
+     },
+     "now": "2026-12-24T10:00:02+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "caption 777",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:01+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 20,
+        "registry_key": "doc:777",
+        "thumbnail_message_id": 21
+       },
+       {
+        "access_hash": "",
+        "caption": "",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "",
+        "last_seen_at": "2026-12-24T10:00:02+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-02-02",
+        "message_id": 21,
+        "registry_key": "legacy:-1001000000001:21",
+        "thumbnail_message_id": null
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "caption 777",
+        "companion_message_ids_json": "[]",
+        "created_at": "2026-12-24T10:00:01+00:00",
+        "document_id": "777",
+        "duration": 12.5,
+        "filename": "clip777.mp4",
+        "grouped_id": "",
+        "height": 2,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": null,
+        "prepared_json": "{}",
+        "prepared_state": "PENDING",
+        "registry_key": "doc:777",
+        "size_bytes": 1777,
+        "updated_at": "2026-12-24T10:00:01+00:00",
+        "width": 0
+       },
+       {
+        "access_hash": "",
+        "caption": "",
+        "companion_message_ids_json": "[]",
+        "created_at": "2026-12-24T10:00:02+00:00",
+        "document_id": null,
+        "duration": 0.0,
+        "filename": "",
+        "grouped_id": "99",
+        "height": 0,
+        "identity_kind": "LEGACY_MESSAGE",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-02-02",
+        "mime_type": "",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": null,
+        "prepared_json": "{}",
+        "prepared_state": "PENDING",
+        "registry_key": "legacy:-1001000000001:21",
+        "size_bytes": 0,
+        "updated_at": "2026-12-24T10:00:02+00:00",
+        "width": 0
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    }
+   ],
+   "seed": []
+  },
+  {
+   "name": "register: what is refused",
+   "ops": [
+    {
+     "channel": "abc",
+     "message": 1,
+     "op": "register",
+     "record": {}
+    },
+    {
+     "channel": "-1001000000001",
+     "message": 0,
+     "op": "register",
+     "record": {}
+    },
+    {
+     "channel": "",
+     "message": 3,
+     "op": "register",
+     "record": {}
+    },
+    {
+     "channel": "12-3",
+     "message": 3,
+     "op": "register",
+     "record": {}
+    },
+    {
+     "channel": "-5",
+     "message": 3,
+     "op": "register",
+     "record": {}
+    }
+   ],
+   "results": [
+    {
+     "error": "not a Telegram channel id: abc",
+     "now": "2026-12-24T10:00:00+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "error": "channel_id and a positive message_id are required",
+     "now": "2026-12-24T10:00:01+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "error": "channel_id and a positive message_id are required",
+     "now": "2026-12-24T10:00:02+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "error": "not a Telegram channel id: 12-3",
+     "now": "2026-12-24T10:00:03+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": {
+      "document_id": null,
+      "identity_kind": "LEGACY_MESSAGE",
+      "registry_key": "legacy:-5:3"
+     },
+     "now": "2026-12-24T10:00:04+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "",
+        "caption": "",
+        "channel_id": "-5",
+        "file_reference_b64": "",
+        "last_seen_at": "2026-12-24T10:00:04+00:00",
+        "location_state": "PRESENT",
+        "message_date": "",
+        "message_id": 3,
+        "registry_key": "legacy:-5:3",
+        "thumbnail_message_id": null
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "",
+        "caption": "",
+        "companion_message_ids_json": "[]",
+        "created_at": "2026-12-24T10:00:04+00:00",
+        "document_id": null,
+        "duration": 0.0,
+        "filename": "",
+        "grouped_id": "",
+        "height": 0,
+        "identity_kind": "LEGACY_MESSAGE",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "",
+        "mime_type": "",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": null,
+        "prepared_json": "{}",
+        "prepared_state": "PENDING",
+        "registry_key": "legacy:-5:3",
+        "size_bytes": 0,
+        "updated_at": "2026-12-24T10:00:04+00:00",
+        "width": 0
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    }
+   ],
+   "seed": []
+  },
+  {
+   "name": "prepared once",
+   "ops": [
+    {
+     "channel": "-1001000000001",
+     "message": 10,
+     "op": "prepared",
+     "prepared": {
+      "a": 1
+     }
+    },
+    {
+     "channel": "-1001000000001",
+     "message": 10,
+     "op": "register",
+     "record": {
+      "access_hash": "77",
+      "caption": "caption 600",
+      "date": "2026-01-02T03:04:05",
+      "document_id": 600,
+      "duration": 12.5,
+      "file_reference_b64": "cmVm",
+      "height": 720,
+      "mime": "video/mp4",
+      "name": "clip600.mp4",
+      "size": 1600,
+      "width": 1280
+     }
+    },
+    {
+     "channel": "-1001000000001",
+     "message": 10,
+     "op": "prepared",
+     "oshash": "os1",
+     "prepared": {
+      "a": 1
+     }
+    },
+    {
+     "channel": "-1001000000001",
+     "message": 10,
+     "op": "prepared",
+     "phash": "ph2",
+     "prepared": {
+      "b": 2
+     }
+    },
+    {
+     "channel": "-1001000000001",
+     "message": 10,
+     "op": "prepared"
+    },
+    {
+     "channel": "-1001000000001",
+     "message": 10,
+     "op": "register",
+     "record": {
+      "access_hash": "77",
+      "caption": "new",
+      "date": "2026-01-02T03:04:05",
+      "document_id": 600,
+      "duration": 12.5,
+      "file_reference_b64": "cmVm",
+      "height": 720,
+      "mime": "video/mp4",
+      "name": "clip600.mp4",
+      "size": 1600,
+      "width": 1280
+     }
+    },
+    {
+     "channel": "-1001000000001",
+     "message": 10,
+     "op": "document"
+    }
+   ],
+   "results": [
+    {
+     "answer": false,
+     "now": "2026-12-24T10:00:00+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": {
+      "document_id": "600",
+      "identity_kind": "TELEGRAM_DOCUMENT",
+      "registry_key": "doc:600"
+     },
+     "now": "2026-12-24T10:00:01+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "caption 600",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:01+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 10,
+        "registry_key": "doc:600",
+        "thumbnail_message_id": null
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "caption 600",
+        "companion_message_ids_json": "[]",
+        "created_at": "2026-12-24T10:00:01+00:00",
+        "document_id": "600",
+        "duration": 12.5,
+        "filename": "clip600.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": null,
+        "prepared_json": "{}",
+        "prepared_state": "PENDING",
+        "registry_key": "doc:600",
+        "size_bytes": 1600,
+        "updated_at": "2026-12-24T10:00:01+00:00",
+        "width": 1280
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": true,
+     "now": "2026-12-24T10:00:02+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "caption 600",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:01+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 10,
+        "registry_key": "doc:600",
+        "thumbnail_message_id": null
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "caption 600",
+        "companion_message_ids_json": "[]",
+        "created_at": "2026-12-24T10:00:01+00:00",
+        "document_id": "600",
+        "duration": 12.5,
+        "filename": "clip600.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "os1",
+        "phash": "",
+        "prepared_at": "2026-12-24T10:00:02+00:00",
+        "prepared_json": "{\"a\":1}",
+        "prepared_state": "PREPARED",
+        "registry_key": "doc:600",
+        "size_bytes": 1600,
+        "updated_at": "2026-12-24T10:00:02+00:00",
+        "width": 1280
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": true,
+     "now": "2026-12-24T10:00:03+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "caption 600",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:01+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 10,
+        "registry_key": "doc:600",
+        "thumbnail_message_id": null
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "caption 600",
+        "companion_message_ids_json": "[]",
+        "created_at": "2026-12-24T10:00:01+00:00",
+        "document_id": "600",
+        "duration": 12.5,
+        "filename": "clip600.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "os1",
+        "phash": "ph2",
+        "prepared_at": "2026-12-24T10:00:02+00:00",
+        "prepared_json": "{\"a\":1}",
+        "prepared_state": "PREPARED",
+        "registry_key": "doc:600",
+        "size_bytes": 1600,
+        "updated_at": "2026-12-24T10:00:03+00:00",
+        "width": 1280
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": true,
+     "now": "2026-12-24T10:00:04+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "caption 600",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:01+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 10,
+        "registry_key": "doc:600",
+        "thumbnail_message_id": null
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "caption 600",
+        "companion_message_ids_json": "[]",
+        "created_at": "2026-12-24T10:00:01+00:00",
+        "document_id": "600",
+        "duration": 12.5,
+        "filename": "clip600.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "os1",
+        "phash": "ph2",
+        "prepared_at": "2026-12-24T10:00:02+00:00",
+        "prepared_json": "{\"a\":1}",
+        "prepared_state": "PREPARED",
+        "registry_key": "doc:600",
+        "size_bytes": 1600,
+        "updated_at": "2026-12-24T10:00:04+00:00",
+        "width": 1280
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": {
+      "document_id": "600",
+      "identity_kind": "TELEGRAM_DOCUMENT",
+      "registry_key": "doc:600"
+     },
+     "now": "2026-12-24T10:00:05+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "new",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:05+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 10,
+        "registry_key": "doc:600",
+        "thumbnail_message_id": null
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "new",
+        "companion_message_ids_json": "[]",
+        "created_at": "2026-12-24T10:00:01+00:00",
+        "document_id": "600",
+        "duration": 12.5,
+        "filename": "clip600.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "os1",
+        "phash": "ph2",
+        "prepared_at": "2026-12-24T10:00:02+00:00",
+        "prepared_json": "{\"a\":1}",
+        "prepared_state": "PREPARED",
+        "registry_key": "doc:600",
+        "size_bytes": 1600,
+        "updated_at": "2026-12-24T10:00:05+00:00",
+        "width": 1280
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": {
+      "access_hash": "77",
+      "caption": "new",
+      "companion_message_ids_json": "[]",
+      "created_at": "2026-12-24T10:00:01+00:00",
+      "document_id": "600",
+      "duration": 12.5,
+      "file_reference_b64": "cmVm",
+      "filename": "clip600.mp4",
+      "grouped_id": "",
+      "height": 720,
+      "identity_kind": "TELEGRAM_DOCUMENT",
+      "known_state": "KNOWN",
+      "location_access_hash": "77",
+      "location_state": "PRESENT",
+      "media_id": null,
+      "message_date": "2026-01-02T03:04:05",
+      "mime_type": "video/mp4",
+      "oshash": "os1",
+      "phash": "ph2",
+      "prepared_at": "2026-12-24T10:00:02+00:00",
+      "prepared_json": "{\"a\":1}",
+      "prepared_state": "PREPARED",
+      "registry_key": "doc:600",
+      "size_bytes": 1600,
+      "thumbnail_message_id": null,
+      "updated_at": "2026-12-24T10:00:05+00:00",
+      "width": 1280
+     },
+     "now": "2026-12-24T10:00:06+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "new",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:05+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 10,
+        "registry_key": "doc:600",
+        "thumbnail_message_id": null
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "new",
+        "companion_message_ids_json": "[]",
+        "created_at": "2026-12-24T10:00:01+00:00",
+        "document_id": "600",
+        "duration": 12.5,
+        "filename": "clip600.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "os1",
+        "phash": "ph2",
+        "prepared_at": "2026-12-24T10:00:02+00:00",
+        "prepared_json": "{\"a\":1}",
+        "prepared_state": "PREPARED",
+        "registry_key": "doc:600",
+        "size_bytes": 1600,
+        "updated_at": "2026-12-24T10:00:05+00:00",
+        "width": 1280
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    }
+   ],
+   "seed": []
+  },
+  {
+   "name": "channel scans and their diagnostics",
+   "ops": [
+    {
+     "limit": 12,
+     "op": "diagnostics"
+    },
+    {
+     "channel": "-1001000000001",
+     "detail": {
+      "floodwaits": 1,
+      "full_history": true,
+      "messages": 120,
+      "new_videos_found": 3
+     },
+     "high_water": 50,
+     "op": "scan",
+     "status": "COMPLETE"
+    },
+    {
+     "channel": "-1001000000001",
+     "detail": null,
+     "high_water": 20,
+     "op": "scan",
+     "status": "PARTIAL"
+    },
+    {
+     "channel": "-1001000000002",
+     "detail": {
+      "full_history": 0,
+      "messages": "7"
+     },
+     "high_water": -4,
+     "op": "scan",
+     "status": ""
+    },
+    {
+     "limit": 12,
+     "op": "diagnostics"
+    },
+    {
+     "limit": 1,
+     "op": "diagnostics"
+    },
+    {
+     "limit": 0,
+     "op": "diagnostics"
+    },
+    {
+     "limit": 500,
+     "op": "diagnostics"
+    },
+    {
+     "channel": "-1001000000001",
+     "message": 10,
+     "op": "high_water",
+     "status": "MOVE_REGISTERED"
+    },
+    {
+     "channel": "-1001000000001",
+     "message": 80,
+     "op": "high_water",
+     "status": "UPLOAD_REGISTERED"
+    },
+    {
+     "channel": "-1001000000003",
+     "message": -5,
+     "op": "high_water",
+     "status": "MOVE_REGISTERED"
+    },
+    {
+     "limit": 12,
+     "op": "diagnostics"
+    }
+   ],
+   "results": [
+    {
+     "answer": [],
+     "now": "2026-12-24T10:00:00+00:00",
+     "state": {
+      "settings": [
+       {
+        "key": "inventory_highwater_v1_-1001000000001",
+        "value": "60"
+       }
+      ],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": null,
+     "now": "2026-12-24T10:00:01+00:00",
+     "state": {
+      "settings": [
+       {
+        "key": "inventory_highwater_v1_-1001000000001",
+        "value": "60"
+       }
+      ],
+      "telegram_channel_registry_state": [
+       {
+        "channel_id": "-1001000000001",
+        "high_water_mark": 50,
+        "last_scan_at": "2026-12-24T10:00:01+00:00",
+        "last_scan_detail": "{\"floodwaits\":1,\"full_history\":true,\"messages\":120,\"new_videos_found\":3}",
+        "last_scan_status": "COMPLETE",
+        "updated_at": "2026-12-24T10:00:01+00:00"
+       }
+      ],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": null,
+     "now": "2026-12-24T10:00:02+00:00",
+     "state": {
+      "settings": [
+       {
+        "key": "inventory_highwater_v1_-1001000000001",
+        "value": "60"
+       }
+      ],
+      "telegram_channel_registry_state": [
+       {
+        "channel_id": "-1001000000001",
+        "high_water_mark": 50,
+        "last_scan_at": "2026-12-24T10:00:02+00:00",
+        "last_scan_detail": "{}",
+        "last_scan_status": "PARTIAL",
+        "updated_at": "2026-12-24T10:00:02+00:00"
+       }
+      ],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": null,
+     "now": "2026-12-24T10:00:03+00:00",
+     "state": {
+      "settings": [
+       {
+        "key": "inventory_highwater_v1_-1001000000001",
+        "value": "60"
+       }
+      ],
+      "telegram_channel_registry_state": [
+       {
+        "channel_id": "-1001000000001",
+        "high_water_mark": 50,
+        "last_scan_at": "2026-12-24T10:00:02+00:00",
+        "last_scan_detail": "{}",
+        "last_scan_status": "PARTIAL",
+        "updated_at": "2026-12-24T10:00:02+00:00"
+       },
+       {
+        "channel_id": "-1001000000002",
+        "high_water_mark": 0,
+        "last_scan_at": "2026-12-24T10:00:03+00:00",
+        "last_scan_detail": "{\"full_history\":0,\"messages\":\"7\"}",
+        "last_scan_status": "COMPLETE",
+        "updated_at": "2026-12-24T10:00:03+00:00"
+       }
+      ],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": [
+      {
+       "channel_id": "-1001000000002",
+       "floodwaits": 0,
+       "full_history": false,
+       "high_water_mark": 0,
+       "last_scan_at": "2026-12-24T10:00:03+00:00",
+       "messages_scanned": 7,
+       "new_videos_found": 0,
+       "status": "COMPLETE"
+      },
+      {
+       "channel_id": "-1001000000001",
+       "floodwaits": 0,
+       "full_history": false,
+       "high_water_mark": 50,
+       "last_scan_at": "2026-12-24T10:00:02+00:00",
+       "messages_scanned": 0,
+       "new_videos_found": 0,
+       "status": "PARTIAL"
+      }
+     ],
+     "now": "2026-12-24T10:00:04+00:00",
+     "state": {
+      "settings": [
+       {
+        "key": "inventory_highwater_v1_-1001000000001",
+        "value": "60"
+       }
+      ],
+      "telegram_channel_registry_state": [
+       {
+        "channel_id": "-1001000000001",
+        "high_water_mark": 50,
+        "last_scan_at": "2026-12-24T10:00:02+00:00",
+        "last_scan_detail": "{}",
+        "last_scan_status": "PARTIAL",
+        "updated_at": "2026-12-24T10:00:02+00:00"
+       },
+       {
+        "channel_id": "-1001000000002",
+        "high_water_mark": 0,
+        "last_scan_at": "2026-12-24T10:00:03+00:00",
+        "last_scan_detail": "{\"full_history\":0,\"messages\":\"7\"}",
+        "last_scan_status": "COMPLETE",
+        "updated_at": "2026-12-24T10:00:03+00:00"
+       }
+      ],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": [
+      {
+       "channel_id": "-1001000000002",
+       "floodwaits": 0,
+       "full_history": false,
+       "high_water_mark": 0,
+       "last_scan_at": "2026-12-24T10:00:03+00:00",
+       "messages_scanned": 7,
+       "new_videos_found": 0,
+       "status": "COMPLETE"
+      }
+     ],
+     "now": "2026-12-24T10:00:05+00:00",
+     "state": {
+      "settings": [
+       {
+        "key": "inventory_highwater_v1_-1001000000001",
+        "value": "60"
+       }
+      ],
+      "telegram_channel_registry_state": [
+       {
+        "channel_id": "-1001000000001",
+        "high_water_mark": 50,
+        "last_scan_at": "2026-12-24T10:00:02+00:00",
+        "last_scan_detail": "{}",
+        "last_scan_status": "PARTIAL",
+        "updated_at": "2026-12-24T10:00:02+00:00"
+       },
+       {
+        "channel_id": "-1001000000002",
+        "high_water_mark": 0,
+        "last_scan_at": "2026-12-24T10:00:03+00:00",
+        "last_scan_detail": "{\"full_history\":0,\"messages\":\"7\"}",
+        "last_scan_status": "COMPLETE",
+        "updated_at": "2026-12-24T10:00:03+00:00"
+       }
+      ],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": [
+      {
+       "channel_id": "-1001000000002",
+       "floodwaits": 0,
+       "full_history": false,
+       "high_water_mark": 0,
+       "last_scan_at": "2026-12-24T10:00:03+00:00",
+       "messages_scanned": 7,
+       "new_videos_found": 0,
+       "status": "COMPLETE"
+      }
+     ],
+     "now": "2026-12-24T10:00:06+00:00",
+     "state": {
+      "settings": [
+       {
+        "key": "inventory_highwater_v1_-1001000000001",
+        "value": "60"
+       }
+      ],
+      "telegram_channel_registry_state": [
+       {
+        "channel_id": "-1001000000001",
+        "high_water_mark": 50,
+        "last_scan_at": "2026-12-24T10:00:02+00:00",
+        "last_scan_detail": "{}",
+        "last_scan_status": "PARTIAL",
+        "updated_at": "2026-12-24T10:00:02+00:00"
+       },
+       {
+        "channel_id": "-1001000000002",
+        "high_water_mark": 0,
+        "last_scan_at": "2026-12-24T10:00:03+00:00",
+        "last_scan_detail": "{\"full_history\":0,\"messages\":\"7\"}",
+        "last_scan_status": "COMPLETE",
+        "updated_at": "2026-12-24T10:00:03+00:00"
+       }
+      ],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": [
+      {
+       "channel_id": "-1001000000002",
+       "floodwaits": 0,
+       "full_history": false,
+       "high_water_mark": 0,
+       "last_scan_at": "2026-12-24T10:00:03+00:00",
+       "messages_scanned": 7,
+       "new_videos_found": 0,
+       "status": "COMPLETE"
+      },
+      {
+       "channel_id": "-1001000000001",
+       "floodwaits": 0,
+       "full_history": false,
+       "high_water_mark": 50,
+       "last_scan_at": "2026-12-24T10:00:02+00:00",
+       "messages_scanned": 0,
+       "new_videos_found": 0,
+       "status": "PARTIAL"
+      }
+     ],
+     "now": "2026-12-24T10:00:07+00:00",
+     "state": {
+      "settings": [
+       {
+        "key": "inventory_highwater_v1_-1001000000001",
+        "value": "60"
+       }
+      ],
+      "telegram_channel_registry_state": [
+       {
+        "channel_id": "-1001000000001",
+        "high_water_mark": 50,
+        "last_scan_at": "2026-12-24T10:00:02+00:00",
+        "last_scan_detail": "{}",
+        "last_scan_status": "PARTIAL",
+        "updated_at": "2026-12-24T10:00:02+00:00"
+       },
+       {
+        "channel_id": "-1001000000002",
+        "high_water_mark": 0,
+        "last_scan_at": "2026-12-24T10:00:03+00:00",
+        "last_scan_detail": "{\"full_history\":0,\"messages\":\"7\"}",
+        "last_scan_status": "COMPLETE",
+        "updated_at": "2026-12-24T10:00:03+00:00"
+       }
+      ],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": 50,
+     "now": "2026-12-24T10:00:08+00:00",
+     "state": {
+      "settings": [
+       {
+        "key": "inventory_highwater_v1_-1001000000001",
+        "value": "60"
+       }
+      ],
+      "telegram_channel_registry_state": [
+       {
+        "channel_id": "-1001000000001",
+        "high_water_mark": 50,
+        "last_scan_at": "2026-12-24T10:00:02+00:00",
+        "last_scan_detail": "{\"source\":\"direct_message_registration\",\"message_id\":10}",
+        "last_scan_status": "MOVE_REGISTERED",
+        "updated_at": "2026-12-24T10:00:08+00:00"
+       },
+       {
+        "channel_id": "-1001000000002",
+        "high_water_mark": 0,
+        "last_scan_at": "2026-12-24T10:00:03+00:00",
+        "last_scan_detail": "{\"full_history\":0,\"messages\":\"7\"}",
+        "last_scan_status": "COMPLETE",
+        "updated_at": "2026-12-24T10:00:03+00:00"
+       }
+      ],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": 80,
+     "now": "2026-12-24T10:00:09+00:00",
+     "state": {
+      "settings": [
+       {
+        "key": "inventory_highwater_v1_-1001000000001",
+        "value": "80"
+       }
+      ],
+      "telegram_channel_registry_state": [
+       {
+        "channel_id": "-1001000000001",
+        "high_water_mark": 80,
+        "last_scan_at": "2026-12-24T10:00:02+00:00",
+        "last_scan_detail": "{\"source\":\"direct_message_registration\",\"message_id\":80}",
+        "last_scan_status": "UPLOAD_REGISTERED",
+        "updated_at": "2026-12-24T10:00:09+00:00"
+       },
+       {
+        "channel_id": "-1001000000002",
+        "high_water_mark": 0,
+        "last_scan_at": "2026-12-24T10:00:03+00:00",
+        "last_scan_detail": "{\"full_history\":0,\"messages\":\"7\"}",
+        "last_scan_status": "COMPLETE",
+        "updated_at": "2026-12-24T10:00:03+00:00"
+       }
+      ],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": 0,
+     "now": "2026-12-24T10:00:10+00:00",
+     "state": {
+      "settings": [
+       {
+        "key": "inventory_highwater_v1_-1001000000001",
+        "value": "80"
+       }
+      ],
+      "telegram_channel_registry_state": [
+       {
+        "channel_id": "-1001000000001",
+        "high_water_mark": 80,
+        "last_scan_at": "2026-12-24T10:00:02+00:00",
+        "last_scan_detail": "{\"source\":\"direct_message_registration\",\"message_id\":80}",
+        "last_scan_status": "UPLOAD_REGISTERED",
+        "updated_at": "2026-12-24T10:00:09+00:00"
+       },
+       {
+        "channel_id": "-1001000000002",
+        "high_water_mark": 0,
+        "last_scan_at": "2026-12-24T10:00:03+00:00",
+        "last_scan_detail": "{\"full_history\":0,\"messages\":\"7\"}",
+        "last_scan_status": "COMPLETE",
+        "updated_at": "2026-12-24T10:00:03+00:00"
+       },
+       {
+        "channel_id": "-1001000000003",
+        "high_water_mark": 0,
+        "last_scan_at": null,
+        "last_scan_detail": "{\"source\":\"direct_message_registration\",\"message_id\":0}",
+        "last_scan_status": "MOVE_REGISTERED",
+        "updated_at": "2026-12-24T10:00:10+00:00"
+       }
+      ],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": [
+      {
+       "channel_id": "-1001000000002",
+       "floodwaits": 0,
+       "full_history": false,
+       "high_water_mark": 0,
+       "last_scan_at": "2026-12-24T10:00:03+00:00",
+       "messages_scanned": 7,
+       "new_videos_found": 0,
+       "status": "COMPLETE"
+      },
+      {
+       "channel_id": "-1001000000001",
+       "floodwaits": 0,
+       "full_history": false,
+       "high_water_mark": 80,
+       "last_scan_at": "2026-12-24T10:00:02+00:00",
+       "messages_scanned": 0,
+       "new_videos_found": 0,
+       "status": "UPLOAD_REGISTERED"
+      }
+     ],
+     "now": "2026-12-24T10:00:11+00:00",
+     "state": {
+      "settings": [
+       {
+        "key": "inventory_highwater_v1_-1001000000001",
+        "value": "80"
+       }
+      ],
+      "telegram_channel_registry_state": [
+       {
+        "channel_id": "-1001000000001",
+        "high_water_mark": 80,
+        "last_scan_at": "2026-12-24T10:00:02+00:00",
+        "last_scan_detail": "{\"source\":\"direct_message_registration\",\"message_id\":80}",
+        "last_scan_status": "UPLOAD_REGISTERED",
+        "updated_at": "2026-12-24T10:00:09+00:00"
+       },
+       {
+        "channel_id": "-1001000000002",
+        "high_water_mark": 0,
+        "last_scan_at": "2026-12-24T10:00:03+00:00",
+        "last_scan_detail": "{\"full_history\":0,\"messages\":\"7\"}",
+        "last_scan_status": "COMPLETE",
+        "updated_at": "2026-12-24T10:00:03+00:00"
+       },
+       {
+        "channel_id": "-1001000000003",
+        "high_water_mark": 0,
+        "last_scan_at": null,
+        "last_scan_detail": "{\"source\":\"direct_message_registration\",\"message_id\":0}",
+        "last_scan_status": "MOVE_REGISTERED",
+        "updated_at": "2026-12-24T10:00:10+00:00"
+       }
+      ],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    }
+   ],
+   "seed": [],
+   "seed_settings": {
+    "inventory_highwater_v1_-1001000000001": 60
+   }
+  },
+  {
+   "name": "thumbnail links",
+   "ops": [
+    {
+     "channel": "-1001000000001",
+     "location": {
+      "thumbnail_message_id": 36
+     },
+     "media_thumb": 35,
+     "op": "resolve",
+     "video": 30
+    },
+    {
+     "channel": "-1001000000001",
+     "location": {
+      "thumbnail_message_id": 36
+     },
+     "media_thumb": 30,
+     "op": "resolve",
+     "video": 30
+    },
+    {
+     "channel": "-1001000000001",
+     "location": {
+      "thumbnail_message_id": "x"
+     },
+     "media_thumb": null,
+     "op": "resolve",
+     "video": 30
+    },
+    {
+     "channel": "-1001000000001",
+     "location": null,
+     "media_thumb": -3,
+     "op": "resolve",
+     "video": 30
+    },
+    {
+     "channel": "-1001000000001",
+     "location": null,
+     "media_thumb": null,
+     "op": "resolve",
+     "video": 40
+    },
+    {
+     "channel": "-1001000000002",
+     "location": null,
+     "media_thumb": null,
+     "op": "resolve",
+     "video": 30
+    }
+   ],
+   "results": [
+    {
+     "answer": 35,
+     "now": "2026-12-24T10:00:00+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": 36,
+     "now": "2026-12-24T10:00:01+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": 32,
+     "now": "2026-12-24T10:00:02+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": 32,
+     "now": "2026-12-24T10:00:03+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": 0,
+     "now": "2026-12-24T10:00:04+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": 0,
+     "now": "2026-12-24T10:00:05+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    }
+   ],
+   "seed": [
+    "INSERT INTO thumbnail_cache(source_channel,video_message_id,thumbnail_message_id,mime,data,updated_at) VALUES('-1001000000001',30,32,'image/jpeg',x'00','2026-01-03')",
+    "INSERT INTO thumbnail_cache(source_channel,video_message_id,thumbnail_message_id,mime,data,updated_at) VALUES('-1001000000001',40,40,'image/jpeg',x'00','2026-01-03')"
+   ]
+  },
+  {
+   "name": "a thumbnail shared or not",
+   "ops": [
+    {
+     "channel": "-1001000000001",
+     "op": "unshared",
+     "thumb": 51,
+     "video": 50
+    },
+    {
+     "channel": "-1001000000001",
+     "op": "unshared",
+     "thumb": 51,
+     "video": 60
+    },
+    {
+     "channel": "-1001000000001",
+     "op": "unshared",
+     "thumb": 71,
+     "video": 70
+    },
+    {
+     "channel": "-1001000000001",
+     "op": "unshared",
+     "thumb": 81,
+     "video": 80
+    },
+    {
+     "channel": "-1001000000001",
+     "op": "unshared",
+     "thumb": 91,
+     "video": 1
+    },
+    {
+     "channel": "-1001000000001",
+     "op": "unshared",
+     "thumb": 91,
+     "video": 90
+    },
+    {
+     "channel": "-1001000000001",
+     "op": "unshared",
+     "thumb": 93,
+     "video": 1
+    },
+    {
+     "channel": "-1001000000001",
+     "op": "unshared",
+     "thumb": 101,
+     "video": 1
+    },
+    {
+     "channel": "-1001000000001",
+     "op": "unshared",
+     "thumb": 101,
+     "video": 100
+    },
+    {
+     "channel": "-1001000000001",
+     "op": "unshared",
+     "thumb": 103,
+     "video": 1
+    },
+    {
+     "channel": "-1001000000001",
+     "op": "unshared",
+     "thumb": 5,
+     "video": 5
+    },
+    {
+     "channel": "-1001000000001",
+     "op": "unshared",
+     "thumb": 5,
+     "video": 0
+    },
+    {
+     "channel": "",
+     "op": "unshared",
+     "thumb": 6,
+     "video": 5
+    },
+    {
+     "channel": "-1001000000002",
+     "op": "unshared",
+     "thumb": 51,
+     "video": 50
+    }
+   ],
+   "results": [
+    {
+     "answer": true,
+     "now": "2026-12-24T10:00:00+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "PRESENT",
+        "message_date": null,
+        "message_id": 100,
+        "registry_key": "k",
+        "thumbnail_message_id": 101
+       },
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "deleted_by_archive_x",
+        "message_date": null,
+        "message_id": 102,
+        "registry_key": "k",
+        "thumbnail_message_id": 103
+       }
+      ],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": false,
+     "now": "2026-12-24T10:00:01+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "PRESENT",
+        "message_date": null,
+        "message_id": 100,
+        "registry_key": "k",
+        "thumbnail_message_id": 101
+       },
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "deleted_by_archive_x",
+        "message_date": null,
+        "message_id": 102,
+        "registry_key": "k",
+        "thumbnail_message_id": 103
+       }
+      ],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": false,
+     "now": "2026-12-24T10:00:02+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "PRESENT",
+        "message_date": null,
+        "message_id": 100,
+        "registry_key": "k",
+        "thumbnail_message_id": 101
+       },
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "deleted_by_archive_x",
+        "message_date": null,
+        "message_id": 102,
+        "registry_key": "k",
+        "thumbnail_message_id": 103
+       }
+      ],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": false,
+     "now": "2026-12-24T10:00:03+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "PRESENT",
+        "message_date": null,
+        "message_id": 100,
+        "registry_key": "k",
+        "thumbnail_message_id": 101
+       },
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "deleted_by_archive_x",
+        "message_date": null,
+        "message_id": 102,
+        "registry_key": "k",
+        "thumbnail_message_id": 103
+       }
+      ],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": false,
+     "now": "2026-12-24T10:00:04+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "PRESENT",
+        "message_date": null,
+        "message_id": 100,
+        "registry_key": "k",
+        "thumbnail_message_id": 101
+       },
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "deleted_by_archive_x",
+        "message_date": null,
+        "message_id": 102,
+        "registry_key": "k",
+        "thumbnail_message_id": 103
+       }
+      ],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": true,
+     "now": "2026-12-24T10:00:05+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "PRESENT",
+        "message_date": null,
+        "message_id": 100,
+        "registry_key": "k",
+        "thumbnail_message_id": 101
+       },
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "deleted_by_archive_x",
+        "message_date": null,
+        "message_id": 102,
+        "registry_key": "k",
+        "thumbnail_message_id": 103
+       }
+      ],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": true,
+     "now": "2026-12-24T10:00:06+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "PRESENT",
+        "message_date": null,
+        "message_id": 100,
+        "registry_key": "k",
+        "thumbnail_message_id": 101
+       },
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "deleted_by_archive_x",
+        "message_date": null,
+        "message_id": 102,
+        "registry_key": "k",
+        "thumbnail_message_id": 103
+       }
+      ],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": false,
+     "now": "2026-12-24T10:00:07+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "PRESENT",
+        "message_date": null,
+        "message_id": 100,
+        "registry_key": "k",
+        "thumbnail_message_id": 101
+       },
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "deleted_by_archive_x",
+        "message_date": null,
+        "message_id": 102,
+        "registry_key": "k",
+        "thumbnail_message_id": 103
+       }
+      ],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": true,
+     "now": "2026-12-24T10:00:08+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "PRESENT",
+        "message_date": null,
+        "message_id": 100,
+        "registry_key": "k",
+        "thumbnail_message_id": 101
+       },
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "deleted_by_archive_x",
+        "message_date": null,
+        "message_id": 102,
+        "registry_key": "k",
+        "thumbnail_message_id": 103
+       }
+      ],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": true,
+     "now": "2026-12-24T10:00:09+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "PRESENT",
+        "message_date": null,
+        "message_id": 100,
+        "registry_key": "k",
+        "thumbnail_message_id": 101
+       },
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "deleted_by_archive_x",
+        "message_date": null,
+        "message_id": 102,
+        "registry_key": "k",
+        "thumbnail_message_id": 103
+       }
+      ],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": false,
+     "now": "2026-12-24T10:00:10+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "PRESENT",
+        "message_date": null,
+        "message_id": 100,
+        "registry_key": "k",
+        "thumbnail_message_id": 101
+       },
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "deleted_by_archive_x",
+        "message_date": null,
+        "message_id": 102,
+        "registry_key": "k",
+        "thumbnail_message_id": 103
+       }
+      ],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": false,
+     "now": "2026-12-24T10:00:11+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "PRESENT",
+        "message_date": null,
+        "message_id": 100,
+        "registry_key": "k",
+        "thumbnail_message_id": 101
+       },
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "deleted_by_archive_x",
+        "message_date": null,
+        "message_id": 102,
+        "registry_key": "k",
+        "thumbnail_message_id": 103
+       }
+      ],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": false,
+     "now": "2026-12-24T10:00:12+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "PRESENT",
+        "message_date": null,
+        "message_id": 100,
+        "registry_key": "k",
+        "thumbnail_message_id": 101
+       },
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "deleted_by_archive_x",
+        "message_date": null,
+        "message_id": 102,
+        "registry_key": "k",
+        "thumbnail_message_id": 103
+       }
+      ],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": true,
+     "now": "2026-12-24T10:00:13+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "PRESENT",
+        "message_date": null,
+        "message_id": 100,
+        "registry_key": "k",
+        "thumbnail_message_id": 101
+       },
+       {
+        "access_hash": null,
+        "caption": null,
+        "channel_id": "-1001000000001",
+        "file_reference_b64": null,
+        "last_seen_at": "t",
+        "location_state": "deleted_by_archive_x",
+        "message_date": null,
+        "message_id": 102,
+        "registry_key": "k",
+        "thumbnail_message_id": 103
+       }
+      ],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    }
+   ],
+   "seed": [
+    "INSERT INTO media(source_channel,source_message_id,thumbnail_message_id,status,title) VALUES('-1001000000001',50,51,'READY','a')",
+    "INSERT INTO media(source_channel,source_message_id,thumbnail_message_id,status,title) VALUES('-1001000000001',60,51,'SOURCE_DELETED','b')",
+    "INSERT INTO media(source_channel,source_message_id,thumbnail_message_id,status,title) VALUES('-1001000000001',70,71,'READY','c')",
+    "INSERT INTO media(source_channel,source_message_id,thumbnail_message_id,status,title) VALUES('-1001000000001',72,71,'ready','d')",
+    "INSERT INTO media(source_channel,source_message_id,thumbnail_message_id,status,title) VALUES('-1001000000001',81,0,'READY','e')",
+    "INSERT INTO thumbnail_cache(source_channel,video_message_id,thumbnail_message_id,mime,data,updated_at) VALUES('-1001000000001',90,91,'image/jpeg',x'00','2026-01-01')",
+    "INSERT INTO thumbnail_cache(source_channel,video_message_id,thumbnail_message_id,mime,data,updated_at) VALUES('-1001000000001',92,93,'image/jpeg',x'00','2026-01-01')",
+    "INSERT INTO media(source_channel,source_message_id,thumbnail_message_id,status,title) VALUES('-1001000000001',92,0,'DELETED_BY_ARCHIVE_X','f')",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,thumbnail_message_id,location_state,last_seen_at) VALUES('-1001000000001',100,'k',101,'PRESENT','t')",
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,thumbnail_message_id,location_state,last_seen_at) VALUES('-1001000000001',102,'k',103,'deleted_by_archive_x','t')"
+   ]
+  },
+  {
+   "name": "a location moved",
+   "ops": [
+    {
+     "new_channel": "-1001000000002",
+     "new_message": 40,
+     "old_channel": "-1001000000001",
+     "old_message": 10,
+     "op": "rekey"
+    },
+    {
+     "channel": "-1001000000001",
+     "message": 10,
+     "op": "register",
+     "record": {
+      "access_hash": "77",
+      "caption": "caption 800",
+      "date": "2026-01-02T03:04:05",
+      "document_id": 800,
+      "duration": 12.5,
+      "file_reference_b64": "cmVm",
+      "height": 720,
+      "mime": "video/mp4",
+      "name": "clip800.mp4",
+      "size": 1800,
+      "width": 1280
+     },
+     "thumbnail_message_id": 11
+    },
+    {
+     "channel": "-1001000000001",
+     "message": 10,
+     "op": "prepared",
+     "prepared": {
+      "ready": true
+     }
+    },
+    {
+     "destination": {
+      "caption": "",
+      "date": "2026-03-03",
+      "file_reference_b64": "bmV3"
+     },
+     "new_channel": "-1001000000002",
+     "new_message": 40,
+     "old_channel": "-1001000000001",
+     "old_message": 10,
+     "op": "rekey",
+     "thumbnail": null
+    },
+    {
+     "channel": "-1001000000002",
+     "message": 40,
+     "op": "document"
+    },
+    {
+     "channel": "-1001000000001",
+     "message": 10,
+     "op": "document"
+    },
+    {
+     "channel": "-1001000000001",
+     "message": 12,
+     "op": "register",
+     "record": {
+      "access_hash": "77",
+      "caption": "caption 801",
+      "date": "2026-01-02T03:04:05",
+      "document_id": 801,
+      "duration": 12.5,
+      "file_reference_b64": "cmVm",
+      "height": 720,
+      "mime": "video/mp4",
+      "name": "clip801.mp4",
+      "size": 1801,
+      "width": 1280
+     }
+    },
+    {
+     "channel": "-1001000000002",
+     "message": 41,
+     "op": "register",
+     "record": {
+      "access_hash": "77",
+      "caption": "kept",
+      "date": "2026-01-02T03:04:05",
+      "document_id": 802,
+      "duration": 12.5,
+      "file_reference_b64": "cmVm",
+      "height": 720,
+      "mime": "video/mp4",
+      "name": "clip802.mp4",
+      "size": 1802,
+      "width": 1280
+     }
+    },
+    {
+     "new_channel": "-1001000000002",
+     "new_message": 41,
+     "old_channel": "-1001000000001",
+     "old_message": 12,
+     "op": "rekey",
+     "thumbnail": 45
+    },
+    {
+     "new_channel": "-1001000000002",
+     "new_message": 42,
+     "old_channel": "-1001000000001",
+     "old_message": 12,
+     "op": "rekey",
+     "thumbnail": 0
+    }
+   ],
+   "results": [
+    {
+     "answer": null,
+     "now": "2026-12-24T10:00:00+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [],
+      "telegram_document_registry": [],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": {
+      "document_id": "800",
+      "identity_kind": "TELEGRAM_DOCUMENT",
+      "registry_key": "doc:800"
+     },
+     "now": "2026-12-24T10:00:01+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:01+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 10,
+        "registry_key": "doc:800",
+        "thumbnail_message_id": 11
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "companion_message_ids_json": "[11]",
+        "created_at": "2026-12-24T10:00:01+00:00",
+        "document_id": "800",
+        "duration": 12.5,
+        "filename": "clip800.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": null,
+        "prepared_json": "{}",
+        "prepared_state": "PENDING",
+        "registry_key": "doc:800",
+        "size_bytes": 1800,
+        "updated_at": "2026-12-24T10:00:01+00:00",
+        "width": 1280
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": true,
+     "now": "2026-12-24T10:00:02+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:01+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 10,
+        "registry_key": "doc:800",
+        "thumbnail_message_id": 11
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "companion_message_ids_json": "[11]",
+        "created_at": "2026-12-24T10:00:01+00:00",
+        "document_id": "800",
+        "duration": 12.5,
+        "filename": "clip800.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": "2026-12-24T10:00:02+00:00",
+        "prepared_json": "{\"ready\":true}",
+        "prepared_state": "PREPARED",
+        "registry_key": "doc:800",
+        "size_bytes": 1800,
+        "updated_at": "2026-12-24T10:00:02+00:00",
+        "width": 1280
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": null,
+     "now": "2026-12-24T10:00:03+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:03+00:00",
+        "location_state": "MOVED_BY_ARCHIVE_X",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 10,
+        "registry_key": "doc:800",
+        "thumbnail_message_id": 11
+       },
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "channel_id": "-1001000000002",
+        "file_reference_b64": "bmV3",
+        "last_seen_at": "2026-12-24T10:00:03+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-03-03",
+        "message_id": 40,
+        "registry_key": "doc:800",
+        "thumbnail_message_id": 11
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "companion_message_ids_json": "[11]",
+        "created_at": "2026-12-24T10:00:01+00:00",
+        "document_id": "800",
+        "duration": 12.5,
+        "filename": "clip800.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": "2026-12-24T10:00:02+00:00",
+        "prepared_json": "{\"ready\":true}",
+        "prepared_state": "PREPARED",
+        "registry_key": "doc:800",
+        "size_bytes": 1800,
+        "updated_at": "2026-12-24T10:00:02+00:00",
+        "width": 1280
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": {
+      "access_hash": "77",
+      "caption": "caption 800",
+      "companion_message_ids_json": "[11]",
+      "created_at": "2026-12-24T10:00:01+00:00",
+      "document_id": "800",
+      "duration": 12.5,
+      "file_reference_b64": "bmV3",
+      "filename": "clip800.mp4",
+      "grouped_id": "",
+      "height": 720,
+      "identity_kind": "TELEGRAM_DOCUMENT",
+      "known_state": "KNOWN",
+      "location_access_hash": "77",
+      "location_state": "PRESENT",
+      "media_id": null,
+      "message_date": "2026-01-02T03:04:05",
+      "mime_type": "video/mp4",
+      "oshash": "",
+      "phash": "",
+      "prepared_at": "2026-12-24T10:00:02+00:00",
+      "prepared_json": "{\"ready\":true}",
+      "prepared_state": "PREPARED",
+      "registry_key": "doc:800",
+      "size_bytes": 1800,
+      "thumbnail_message_id": 11,
+      "updated_at": "2026-12-24T10:00:02+00:00",
+      "width": 1280
+     },
+     "now": "2026-12-24T10:00:04+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:03+00:00",
+        "location_state": "MOVED_BY_ARCHIVE_X",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 10,
+        "registry_key": "doc:800",
+        "thumbnail_message_id": 11
+       },
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "channel_id": "-1001000000002",
+        "file_reference_b64": "bmV3",
+        "last_seen_at": "2026-12-24T10:00:03+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-03-03",
+        "message_id": 40,
+        "registry_key": "doc:800",
+        "thumbnail_message_id": 11
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "companion_message_ids_json": "[11]",
+        "created_at": "2026-12-24T10:00:01+00:00",
+        "document_id": "800",
+        "duration": 12.5,
+        "filename": "clip800.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": "2026-12-24T10:00:02+00:00",
+        "prepared_json": "{\"ready\":true}",
+        "prepared_state": "PREPARED",
+        "registry_key": "doc:800",
+        "size_bytes": 1800,
+        "updated_at": "2026-12-24T10:00:02+00:00",
+        "width": 1280
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": {
+      "access_hash": "77",
+      "caption": "caption 800",
+      "companion_message_ids_json": "[11]",
+      "created_at": "2026-12-24T10:00:01+00:00",
+      "document_id": "800",
+      "duration": 12.5,
+      "file_reference_b64": "cmVm",
+      "filename": "clip800.mp4",
+      "grouped_id": "",
+      "height": 720,
+      "identity_kind": "TELEGRAM_DOCUMENT",
+      "known_state": "KNOWN",
+      "location_access_hash": "77",
+      "location_state": "MOVED_BY_ARCHIVE_X",
+      "media_id": null,
+      "message_date": "2026-01-02T03:04:05",
+      "mime_type": "video/mp4",
+      "oshash": "",
+      "phash": "",
+      "prepared_at": "2026-12-24T10:00:02+00:00",
+      "prepared_json": "{\"ready\":true}",
+      "prepared_state": "PREPARED",
+      "registry_key": "doc:800",
+      "size_bytes": 1800,
+      "thumbnail_message_id": 11,
+      "updated_at": "2026-12-24T10:00:02+00:00",
+      "width": 1280
+     },
+     "now": "2026-12-24T10:00:05+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:03+00:00",
+        "location_state": "MOVED_BY_ARCHIVE_X",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 10,
+        "registry_key": "doc:800",
+        "thumbnail_message_id": 11
+       },
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "channel_id": "-1001000000002",
+        "file_reference_b64": "bmV3",
+        "last_seen_at": "2026-12-24T10:00:03+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-03-03",
+        "message_id": 40,
+        "registry_key": "doc:800",
+        "thumbnail_message_id": 11
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "companion_message_ids_json": "[11]",
+        "created_at": "2026-12-24T10:00:01+00:00",
+        "document_id": "800",
+        "duration": 12.5,
+        "filename": "clip800.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": "2026-12-24T10:00:02+00:00",
+        "prepared_json": "{\"ready\":true}",
+        "prepared_state": "PREPARED",
+        "registry_key": "doc:800",
+        "size_bytes": 1800,
+        "updated_at": "2026-12-24T10:00:02+00:00",
+        "width": 1280
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": {
+      "document_id": "801",
+      "identity_kind": "TELEGRAM_DOCUMENT",
+      "registry_key": "doc:801"
+     },
+     "now": "2026-12-24T10:00:06+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:03+00:00",
+        "location_state": "MOVED_BY_ARCHIVE_X",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 10,
+        "registry_key": "doc:800",
+        "thumbnail_message_id": 11
+       },
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "channel_id": "-1001000000002",
+        "file_reference_b64": "bmV3",
+        "last_seen_at": "2026-12-24T10:00:03+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-03-03",
+        "message_id": 40,
+        "registry_key": "doc:800",
+        "thumbnail_message_id": 11
+       },
+       {
+        "access_hash": "77",
+        "caption": "caption 801",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:06+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 12,
+        "registry_key": "doc:801",
+        "thumbnail_message_id": null
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "companion_message_ids_json": "[11]",
+        "created_at": "2026-12-24T10:00:01+00:00",
+        "document_id": "800",
+        "duration": 12.5,
+        "filename": "clip800.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": "2026-12-24T10:00:02+00:00",
+        "prepared_json": "{\"ready\":true}",
+        "prepared_state": "PREPARED",
+        "registry_key": "doc:800",
+        "size_bytes": 1800,
+        "updated_at": "2026-12-24T10:00:02+00:00",
+        "width": 1280
+       },
+       {
+        "access_hash": "77",
+        "caption": "caption 801",
+        "companion_message_ids_json": "[]",
+        "created_at": "2026-12-24T10:00:06+00:00",
+        "document_id": "801",
+        "duration": 12.5,
+        "filename": "clip801.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": null,
+        "prepared_json": "{}",
+        "prepared_state": "PENDING",
+        "registry_key": "doc:801",
+        "size_bytes": 1801,
+        "updated_at": "2026-12-24T10:00:06+00:00",
+        "width": 1280
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": {
+      "document_id": "802",
+      "identity_kind": "TELEGRAM_DOCUMENT",
+      "registry_key": "doc:802"
+     },
+     "now": "2026-12-24T10:00:07+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:03+00:00",
+        "location_state": "MOVED_BY_ARCHIVE_X",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 10,
+        "registry_key": "doc:800",
+        "thumbnail_message_id": 11
+       },
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "channel_id": "-1001000000002",
+        "file_reference_b64": "bmV3",
+        "last_seen_at": "2026-12-24T10:00:03+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-03-03",
+        "message_id": 40,
+        "registry_key": "doc:800",
+        "thumbnail_message_id": 11
+       },
+       {
+        "access_hash": "77",
+        "caption": "caption 801",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:06+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 12,
+        "registry_key": "doc:801",
+        "thumbnail_message_id": null
+       },
+       {
+        "access_hash": "77",
+        "caption": "kept",
+        "channel_id": "-1001000000002",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:07+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 41,
+        "registry_key": "doc:802",
+        "thumbnail_message_id": null
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "companion_message_ids_json": "[11]",
+        "created_at": "2026-12-24T10:00:01+00:00",
+        "document_id": "800",
+        "duration": 12.5,
+        "filename": "clip800.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": "2026-12-24T10:00:02+00:00",
+        "prepared_json": "{\"ready\":true}",
+        "prepared_state": "PREPARED",
+        "registry_key": "doc:800",
+        "size_bytes": 1800,
+        "updated_at": "2026-12-24T10:00:02+00:00",
+        "width": 1280
+       },
+       {
+        "access_hash": "77",
+        "caption": "caption 801",
+        "companion_message_ids_json": "[]",
+        "created_at": "2026-12-24T10:00:06+00:00",
+        "document_id": "801",
+        "duration": 12.5,
+        "filename": "clip801.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": null,
+        "prepared_json": "{}",
+        "prepared_state": "PENDING",
+        "registry_key": "doc:801",
+        "size_bytes": 1801,
+        "updated_at": "2026-12-24T10:00:06+00:00",
+        "width": 1280
+       },
+       {
+        "access_hash": "77",
+        "caption": "kept",
+        "companion_message_ids_json": "[]",
+        "created_at": "2026-12-24T10:00:07+00:00",
+        "document_id": "802",
+        "duration": 12.5,
+        "filename": "clip802.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": null,
+        "prepared_json": "{}",
+        "prepared_state": "PENDING",
+        "registry_key": "doc:802",
+        "size_bytes": 1802,
+        "updated_at": "2026-12-24T10:00:07+00:00",
+        "width": 1280
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": null,
+     "now": "2026-12-24T10:00:08+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:03+00:00",
+        "location_state": "MOVED_BY_ARCHIVE_X",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 10,
+        "registry_key": "doc:800",
+        "thumbnail_message_id": 11
+       },
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "channel_id": "-1001000000002",
+        "file_reference_b64": "bmV3",
+        "last_seen_at": "2026-12-24T10:00:03+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-03-03",
+        "message_id": 40,
+        "registry_key": "doc:800",
+        "thumbnail_message_id": 11
+       },
+       {
+        "access_hash": "77",
+        "caption": "caption 801",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:08+00:00",
+        "location_state": "MOVED_BY_ARCHIVE_X",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 12,
+        "registry_key": "doc:801",
+        "thumbnail_message_id": null
+       },
+       {
+        "access_hash": "77",
+        "caption": "caption 801",
+        "channel_id": "-1001000000002",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:08+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 41,
+        "registry_key": "doc:801",
+        "thumbnail_message_id": 45
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "companion_message_ids_json": "[11]",
+        "created_at": "2026-12-24T10:00:01+00:00",
+        "document_id": "800",
+        "duration": 12.5,
+        "filename": "clip800.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": "2026-12-24T10:00:02+00:00",
+        "prepared_json": "{\"ready\":true}",
+        "prepared_state": "PREPARED",
+        "registry_key": "doc:800",
+        "size_bytes": 1800,
+        "updated_at": "2026-12-24T10:00:02+00:00",
+        "width": 1280
+       },
+       {
+        "access_hash": "77",
+        "caption": "caption 801",
+        "companion_message_ids_json": "[]",
+        "created_at": "2026-12-24T10:00:06+00:00",
+        "document_id": "801",
+        "duration": 12.5,
+        "filename": "clip801.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": null,
+        "prepared_json": "{}",
+        "prepared_state": "PENDING",
+        "registry_key": "doc:801",
+        "size_bytes": 1801,
+        "updated_at": "2026-12-24T10:00:06+00:00",
+        "width": 1280
+       },
+       {
+        "access_hash": "77",
+        "caption": "kept",
+        "companion_message_ids_json": "[]",
+        "created_at": "2026-12-24T10:00:07+00:00",
+        "document_id": "802",
+        "duration": 12.5,
+        "filename": "clip802.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": null,
+        "prepared_json": "{}",
+        "prepared_state": "PENDING",
+        "registry_key": "doc:802",
+        "size_bytes": 1802,
+        "updated_at": "2026-12-24T10:00:07+00:00",
+        "width": 1280
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    },
+    {
+     "answer": null,
+     "now": "2026-12-24T10:00:09+00:00",
+     "state": {
+      "settings": [],
+      "telegram_channel_registry_state": [],
+      "telegram_document_locations": [
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:03+00:00",
+        "location_state": "MOVED_BY_ARCHIVE_X",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 10,
+        "registry_key": "doc:800",
+        "thumbnail_message_id": 11
+       },
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "channel_id": "-1001000000002",
+        "file_reference_b64": "bmV3",
+        "last_seen_at": "2026-12-24T10:00:03+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-03-03",
+        "message_id": 40,
+        "registry_key": "doc:800",
+        "thumbnail_message_id": 11
+       },
+       {
+        "access_hash": "77",
+        "caption": "caption 801",
+        "channel_id": "-1001000000001",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:09+00:00",
+        "location_state": "MOVED_BY_ARCHIVE_X",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 12,
+        "registry_key": "doc:801",
+        "thumbnail_message_id": null
+       },
+       {
+        "access_hash": "77",
+        "caption": "caption 801",
+        "channel_id": "-1001000000002",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:08+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 41,
+        "registry_key": "doc:801",
+        "thumbnail_message_id": 45
+       },
+       {
+        "access_hash": "77",
+        "caption": "caption 801",
+        "channel_id": "-1001000000002",
+        "file_reference_b64": "cmVm",
+        "last_seen_at": "2026-12-24T10:00:09+00:00",
+        "location_state": "PRESENT",
+        "message_date": "2026-01-02T03:04:05",
+        "message_id": 42,
+        "registry_key": "doc:801",
+        "thumbnail_message_id": null
+       }
+      ],
+      "telegram_document_registry": [
+       {
+        "access_hash": "77",
+        "caption": "caption 800",
+        "companion_message_ids_json": "[11]",
+        "created_at": "2026-12-24T10:00:01+00:00",
+        "document_id": "800",
+        "duration": 12.5,
+        "filename": "clip800.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": "2026-12-24T10:00:02+00:00",
+        "prepared_json": "{\"ready\":true}",
+        "prepared_state": "PREPARED",
+        "registry_key": "doc:800",
+        "size_bytes": 1800,
+        "updated_at": "2026-12-24T10:00:02+00:00",
+        "width": 1280
+       },
+       {
+        "access_hash": "77",
+        "caption": "caption 801",
+        "companion_message_ids_json": "[]",
+        "created_at": "2026-12-24T10:00:06+00:00",
+        "document_id": "801",
+        "duration": 12.5,
+        "filename": "clip801.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": null,
+        "prepared_json": "{}",
+        "prepared_state": "PENDING",
+        "registry_key": "doc:801",
+        "size_bytes": 1801,
+        "updated_at": "2026-12-24T10:00:06+00:00",
+        "width": 1280
+       },
+       {
+        "access_hash": "77",
+        "caption": "kept",
+        "companion_message_ids_json": "[]",
+        "created_at": "2026-12-24T10:00:07+00:00",
+        "document_id": "802",
+        "duration": 12.5,
+        "filename": "clip802.mp4",
+        "grouped_id": "",
+        "height": 720,
+        "identity_kind": "TELEGRAM_DOCUMENT",
+        "known_state": "KNOWN",
+        "media_id": null,
+        "message_date": "2026-01-02T03:04:05",
+        "mime_type": "video/mp4",
+        "oshash": "",
+        "phash": "",
+        "prepared_at": null,
+        "prepared_json": "{}",
+        "prepared_state": "PENDING",
+        "registry_key": "doc:802",
+        "size_bytes": 1802,
+        "updated_at": "2026-12-24T10:00:07+00:00",
+        "width": 1280
+       }
+      ],
+      "telegram_move_cleanup": []
+     }
+    }
+   ],
+   "seed": []
+  }
+ ],
+ "cleanups": [
+  {
+   "answer": {
+    "checked": 9,
+    "deferred": 0,
+    "deleted": 4,
+    "needs_review": 5
+   },
+   "calls": {
+    "delete_messages": 2,
+    "get_messages": 8
+   },
+   "faults": [],
+   "limit": 10,
+   "locations": [
+    [
+     10
+    ],
+    [
+     13
+    ],
+    [
+     15
+    ]
+   ],
+   "name": "the moved sources are deleted when they are still the same",
+   "now": "2026-12-24T11:00:00+00:00",
+   "retries": [
+    [
+     10,
+     0,
+     "DONE"
+    ],
+    [
+     11,
+     0,
+     "NEEDS_REVIEW"
+    ],
+    [
+     12,
+     0,
+     "NEEDS_REVIEW"
+    ],
+    [
+     13,
+     0,
+     "DONE"
+    ],
+    [
+     15,
+     0,
+     "DONE"
+    ],
+    [
+     14,
+     0,
+     "NEEDS_REVIEW"
+    ],
+    [
+     16,
+     0,
+     "DONE"
+    ],
+    [
+     17,
+     0,
+     "NEEDS_REVIEW"
+    ],
+    [
+     18,
+     0,
+     "PENDING"
+    ],
+    [
+     19,
+     0,
+     "DONE"
+    ],
+    [
+     20,
+     0,
+     "NEEDS_REVIEW"
+    ]
+   ],
+   "seed": [
+    [
+     "INSERT INTO telegram_move_cleanup(source_channel,source_message_id,destination_channel,destination_message_id,document_id,retry_count,next_attempt_at,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+     [
+      "-1001000000001",
+      10,
+      "-1001000000002",
+      110,
+      "501",
+      0,
+      null,
+      "PENDING",
+      "2026-01-02",
+      "t"
+     ]
+    ],
+    [
+     "INSERT INTO telegram_move_cleanup(source_channel,source_message_id,destination_channel,destination_message_id,document_id,retry_count,next_attempt_at,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+     [
+      "-1001000000001",
+      11,
+      "-1001000000002",
+      111,
+      "999",
+      0,
+      null,
+      "PENDING",
+      "2026-01-03",
+      "t"
+     ]
+    ],
+    [
+     "INSERT INTO telegram_move_cleanup(source_channel,source_message_id,destination_channel,destination_message_id,document_id,retry_count,next_attempt_at,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+     [
+      "-1001000000001",
+      12,
+      "-1001000000002",
+      112,
+      "",
+      0,
+      null,
+      "PENDING",
+      "2026-01-04",
+      "t"
+     ]
+    ],
+    [
+     "INSERT INTO telegram_move_cleanup(source_channel,source_message_id,destination_channel,destination_message_id,document_id,retry_count,next_attempt_at,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+     [
+      "-1001000000001",
+      13,
+      "-1001000000002",
+      113,
+      "504",
+      0,
+      "2000-01-01 00:00:00",
+      "PENDING",
+      "2026-01-05",
+      "t"
+     ]
+    ],
+    [
+     "INSERT INTO telegram_move_cleanup(source_channel,source_message_id,destination_channel,destination_message_id,document_id,retry_count,next_attempt_at,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+     [
+      "-1001000000001",
+      15,
+      "-1001000000002",
+      115,
+      "505",
+      0,
+      null,
+      "PENDING",
+      "2026-01-07",
+      "t"
+     ]
+    ],
+    [
+     "INSERT INTO telegram_move_cleanup(source_channel,source_message_id,destination_channel,destination_message_id,document_id,retry_count,next_attempt_at,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+     [
+      "-1001000000001",
+      14,
+      "-1001000000002",
+      114,
+      "photo:abc",
+      0,
+      null,
+      "PENDING",
+      "2026-01-06",
+      "t"
+     ]
+    ],
+    [
+     "INSERT INTO telegram_move_cleanup(source_channel,source_message_id,destination_channel,destination_message_id,document_id,retry_count,next_attempt_at,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+     [
+      "-1001000000001",
+      16,
+      "-1001000000002",
+      116,
+      "photo:7",
+      0,
+      null,
+      "PENDING",
+      "2026-01-08",
+      "t"
+     ]
+    ],
+    [
+     "INSERT INTO telegram_move_cleanup(source_channel,source_message_id,destination_channel,destination_message_id,document_id,retry_count,next_attempt_at,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+     [
+      "-1001000000001",
+      17,
+      "-1001000000002",
+      117,
+      "photo:-3",
+      0,
+      null,
+      "PENDING",
+      "2026-01-09",
+      "t"
+     ]
+    ],
+    [
+     "INSERT INTO telegram_move_cleanup(source_channel,source_message_id,destination_channel,destination_message_id,document_id,retry_count,next_attempt_at,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+     [
+      "-1001000000001",
+      18,
+      "-1001000000002",
+      118,
+      "506",
+      0,
+      "2999-01-01 00:00:00",
+      "PENDING",
+      "2026-01-01",
+      "t"
+     ]
+    ],
+    [
+     "INSERT INTO telegram_move_cleanup(source_channel,source_message_id,destination_channel,destination_message_id,document_id,retry_count,next_attempt_at,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+     [
+      "-1001000000001",
+      19,
+      "-1001000000002",
+      119,
+      "507",
+      0,
+      null,
+      "DONE",
+      "2026-01-02",
+      "t"
+     ]
+    ],
+    [
+     "INSERT INTO telegram_move_cleanup(source_channel,source_message_id,destination_channel,destination_message_id,document_id,retry_count,next_attempt_at,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+     [
+      "-1001000000001",
+      20,
+      "-1001000000002",
+      120,
+      "photo:9",
+      0,
+      null,
+      "PENDING",
+      "2026-01-03",
+      "t"
+     ]
+    ]
+   ],
+   "state": {
+    "settings": [],
+    "telegram_channel_registry_state": [],
+    "telegram_document_locations": [
+     {
+      "access_hash": null,
+      "caption": null,
+      "channel_id": "-1001000000001",
+      "file_reference_b64": null,
+      "last_seen_at": "2026-12-24T11:00:00+00:00",
+      "location_state": "MOVED_BY_ARCHIVE_X",
+      "message_date": null,
+      "message_id": 10,
+      "registry_key": "doc:10",
+      "thumbnail_message_id": null
+     },
+     {
+      "access_hash": null,
+      "caption": null,
+      "channel_id": "-1001000000001",
+      "file_reference_b64": null,
+      "last_seen_at": "2026-12-24T11:00:00+00:00",
+      "location_state": "MOVED_BY_ARCHIVE_X",
+      "message_date": null,
+      "message_id": 13,
+      "registry_key": "doc:13",
+      "thumbnail_message_id": null
+     },
+     {
+      "access_hash": null,
+      "caption": null,
+      "channel_id": "-1001000000001",
+      "file_reference_b64": null,
+      "last_seen_at": "2026-12-24T11:00:00+00:00",
+      "location_state": "MOVED_BY_ARCHIVE_X",
+      "message_date": null,
+      "message_id": 15,
+      "registry_key": "doc:15",
+      "thumbnail_message_id": null
+     }
+    ],
+    "telegram_document_registry": [],
+    "telegram_move_cleanup": [
+     {
+      "created_at": "2026-01-02",
+      "destination_channel": "-1001000000002",
+      "destination_message_id": 110,
+      "document_id": "501",
+      "last_error": "",
+      "next_attempt_at": null,
+      "retry_count": 0,
+      "source_channel": "-1001000000001",
+      "source_message_id": 10,
+      "status": "DONE",
+      "updated_at": "2026-12-24T11:00:00+00:00"
+     },
+     {
+      "created_at": "2026-01-03",
+      "destination_channel": "-1001000000002",
+      "destination_message_id": 111,
+      "document_id": "999",
+      "last_error": "Source identity changed (expected document 999, saw 502)",
+      "next_attempt_at": null,
+      "retry_count": 0,
+      "source_channel": "-1001000000001",
+      "source_message_id": 11,
+      "status": "NEEDS_REVIEW",
+      "updated_at": "2026-12-24T11:00:00+00:00"
+     },
+     {
+      "created_at": "2026-01-04",
+      "destination_channel": "-1001000000002",
+      "destination_message_id": 112,
+      "document_id": "",
+      "last_error": "No valid document/photo identity was stored; automatic deletion was refused",
+      "next_attempt_at": null,
+      "retry_count": 0,
+      "source_channel": "-1001000000001",
+      "source_message_id": 12,
+      "status": "NEEDS_REVIEW",
+      "updated_at": "2026-12-24T11:00:00+00:00"
+     },
+     {
+      "created_at": "2026-01-05",
+      "destination_channel": "-1001000000002",
+      "destination_message_id": 113,
+      "document_id": "504",
+      "last_error": "",
+      "next_attempt_at": "2000-01-01 00:00:00",
+      "retry_count": 0,
+      "source_channel": "-1001000000001",
+      "source_message_id": 13,
+      "status": "DONE",
+      "updated_at": "2026-12-24T11:00:00+00:00"
+     },
+     {
+      "created_at": "2026-01-07",
+      "destination_channel": "-1001000000002",
+      "destination_message_id": 115,
+      "document_id": "505",
+      "last_error": "",
+      "next_attempt_at": null,
+      "retry_count": 0,
+      "source_channel": "-1001000000001",
+      "source_message_id": 15,
+      "status": "DONE",
+      "updated_at": "2026-12-24T11:00:00+00:00"
+     },
+     {
+      "created_at": "2026-01-06",
+      "destination_channel": "-1001000000002",
+      "destination_message_id": 114,
+      "document_id": "photo:abc",
+      "last_error": "No valid document/photo identity was stored; automatic deletion was refused",
+      "next_attempt_at": null,
+      "retry_count": 0,
+      "source_channel": "-1001000000001",
+      "source_message_id": 14,
+      "status": "NEEDS_REVIEW",
+      "updated_at": "2026-12-24T11:00:00+00:00"
+     },
+     {
+      "created_at": "2026-01-08",
+      "destination_channel": "-1001000000002",
+      "destination_message_id": 116,
+      "document_id": "photo:7",
+      "last_error": "",
+      "next_attempt_at": null,
+      "retry_count": 0,
+      "source_channel": "-1001000000001",
+      "source_message_id": 16,
+      "status": "DONE",
+      "updated_at": "2026-12-24T11:00:00+00:00"
+     },
+     {
+      "created_at": "2026-01-09",
+      "destination_channel": "-1001000000002",
+      "destination_message_id": 117,
+      "document_id": "photo:-3",
+      "last_error": "No valid document/photo identity was stored; automatic deletion was refused",
+      "next_attempt_at": null,
+      "retry_count": 0,
+      "source_channel": "-1001000000001",
+      "source_message_id": 17,
+      "status": "NEEDS_REVIEW",
+      "updated_at": "2026-12-24T11:00:00+00:00"
+     },
+     {
+      "created_at": "2026-01-01",
+      "destination_channel": "-1001000000002",
+      "destination_message_id": 118,
+      "document_id": "506",
+      "last_error": null,
+      "next_attempt_at": "2999-01-01 00:00:00",
+      "retry_count": 0,
+      "source_channel": "-1001000000001",
+      "source_message_id": 18,
+      "status": "PENDING",
+      "updated_at": "t"
+     },
+     {
+      "created_at": "2026-01-02",
+      "destination_channel": "-1001000000002",
+      "destination_message_id": 119,
+      "document_id": "507",
+      "last_error": null,
+      "next_attempt_at": null,
+      "retry_count": 0,
+      "source_channel": "-1001000000001",
+      "source_message_id": 19,
+      "status": "DONE",
+      "updated_at": "t"
+     },
+     {
+      "created_at": "2026-01-03",
+      "destination_channel": "-1001000000002",
+      "destination_message_id": 120,
+      "document_id": "photo:9",
+      "last_error": "Source identity changed (expected photo 9, saw none)",
+      "next_attempt_at": null,
+      "retry_count": 0,
+      "source_channel": "-1001000000001",
+      "source_message_id": 20,
+      "status": "NEEDS_REVIEW",
+      "updated_at": "2026-12-24T11:00:00+00:00"
+     }
+    ]
+   },
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 501,
+         "name": "a.mp4",
+         "size": 100
+        },
+        "id": 10
+       },
+       {
+        "document": {
+         "id": 502,
+         "name": "b.mp4",
+         "size": 100
+        },
+        "id": 11
+       },
+       {
+        "document": {
+         "id": 503,
+         "name": "c.mp4",
+         "size": 100
+        },
+        "id": 12
+       },
+       {
+        "document": {
+         "id": 504,
+         "name": "d.mp4",
+         "size": 100
+        },
+        "id": 13
+       },
+       {
+        "id": 14,
+        "text": "no document"
+       },
+       {
+        "id": 20,
+        "text": "not a photo either"
+       }
+      ],
+      "title": "Source"
+     }
+    ],
+    "faults": []
+   }
+  },
+  {
+   "answer": {
+    "checked": 1,
+    "deferred": 1,
+    "deleted": 0,
+    "needs_review": 0
+   },
+   "calls": {
+    "delete_messages": 1,
+    "get_messages": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "connection",
+     "method": "delete_messages"
+    }
+   ],
+   "limit": 10,
+   "locations": [],
+   "name": "a deletion that fails is tried later",
+   "now": "2026-12-24T11:00:00+00:00",
+   "retries": [
+    [
+     10,
+     4,
+     "PENDING"
+    ]
+   ],
+   "seed": [
+    [
+     "INSERT INTO telegram_move_cleanup(source_channel,source_message_id,destination_channel,destination_message_id,document_id,retry_count,next_attempt_at,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+     [
+      "-1001000000001",
+      10,
+      "-1001000000002",
+      110,
+      "501",
+      3,
+      null,
+      "PENDING",
+      "2026-01-02",
+      "t"
+     ]
+    ]
+   ],
+   "state": {
+    "settings": [],
+    "telegram_channel_registry_state": [],
+    "telegram_document_locations": [],
+    "telegram_document_registry": [],
+    "telegram_move_cleanup": [
+     {
+      "created_at": "2026-01-02",
+      "destination_channel": "-1001000000002",
+      "destination_message_id": 110,
+      "document_id": "501",
+      "last_error": "<error>",
+      "next_attempt_at": "<in 16 minutes>",
+      "retry_count": 4,
+      "source_channel": "-1001000000001",
+      "source_message_id": 10,
+      "status": "PENDING",
+      "updated_at": "2026-12-24T11:00:00+00:00"
+     }
+    ]
+   },
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 501,
+         "name": "a.mp4",
+         "size": 100
+        },
+        "id": 10
+       },
+       {
+        "document": {
+         "id": 502,
+         "name": "b.mp4",
+         "size": 100
+        },
+        "id": 11
+       },
+       {
+        "document": {
+         "id": 503,
+         "name": "c.mp4",
+         "size": 100
+        },
+        "id": 12
+       },
+       {
+        "document": {
+         "id": 504,
+         "name": "d.mp4",
+         "size": 100
+        },
+        "id": 13
+       },
+       {
+        "id": 14,
+        "text": "no document"
+       },
+       {
+        "id": 20,
+        "text": "not a photo either"
+       }
+      ],
+      "title": "Source"
+     }
+    ],
+    "faults": [
+     {
+      "call": 1,
+      "error": "connection",
+      "method": "delete_messages"
+     }
+    ]
+   }
+  },
+  {
+   "answer": {
+    "checked": 1,
+    "deferred": 1,
+    "deleted": 0,
+    "needs_review": 0
+   },
+   "calls": {
+    "get_messages": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "channel_private",
+     "method": "get_messages"
+    }
+   ],
+   "limit": 10,
+   "locations": [],
+   "name": "a lookup that fails is tried later, at most 6 hours on",
+   "now": "2026-12-24T11:00:00+00:00",
+   "retries": [
+    [
+     10,
+     13,
+     "PENDING"
+    ]
+   ],
+   "seed": [
+    [
+     "INSERT INTO telegram_move_cleanup(source_channel,source_message_id,destination_channel,destination_message_id,document_id,retry_count,next_attempt_at,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+     [
+      "-1001000000001",
+      10,
+      "-1001000000002",
+      110,
+      "501",
+      12,
+      null,
+      "PENDING",
+      "2026-01-02",
+      "t"
+     ]
+    ]
+   ],
+   "state": {
+    "settings": [],
+    "telegram_channel_registry_state": [],
+    "telegram_document_locations": [],
+    "telegram_document_registry": [],
+    "telegram_move_cleanup": [
+     {
+      "created_at": "2026-01-02",
+      "destination_channel": "-1001000000002",
+      "destination_message_id": 110,
+      "document_id": "501",
+      "last_error": "<error>",
+      "next_attempt_at": "<in 256 minutes>",
+      "retry_count": 13,
+      "source_channel": "-1001000000001",
+      "source_message_id": 10,
+      "status": "PENDING",
+      "updated_at": "2026-12-24T11:00:00+00:00"
+     }
+    ]
+   },
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 501,
+         "name": "a.mp4",
+         "size": 100
+        },
+        "id": 10
+       },
+       {
+        "document": {
+         "id": 502,
+         "name": "b.mp4",
+         "size": 100
+        },
+        "id": 11
+       },
+       {
+        "document": {
+         "id": 503,
+         "name": "c.mp4",
+         "size": 100
+        },
+        "id": 12
+       },
+       {
+        "document": {
+         "id": 504,
+         "name": "d.mp4",
+         "size": 100
+        },
+        "id": 13
+       },
+       {
+        "id": 14,
+        "text": "no document"
+       },
+       {
+        "id": 20,
+        "text": "not a photo either"
+       }
+      ],
+      "title": "Source"
+     }
+    ],
+    "faults": [
+     {
+      "call": 1,
+      "error": "channel_private",
+      "method": "get_messages"
+     }
+    ]
+   }
+  },
+  {
+   "answer": {
+    "checked": 2,
+    "deferred": 0,
+    "deleted": 2,
+    "needs_review": 0
+   },
+   "calls": {
+    "delete_messages": 2,
+    "get_messages": 4
+   },
+   "faults": [],
+   "limit": 2,
+   "locations": [],
+   "name": "the limit",
+   "now": "2026-12-24T11:00:00+00:00",
+   "retries": [
+    [
+     10,
+     0,
+     "DONE"
+    ],
+    [
+     11,
+     0,
+     "DONE"
+    ],
+    [
+     12,
+     0,
+     "PENDING"
+    ]
+   ],
+   "seed": [
+    [
+     "INSERT INTO telegram_move_cleanup(source_channel,source_message_id,destination_channel,destination_message_id,document_id,retry_count,next_attempt_at,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+     [
+      "-1001000000001",
+      10,
+      "-1001000000002",
+      110,
+      "501",
+      0,
+      null,
+      "PENDING",
+      "2026-01-02",
+      "t"
+     ]
+    ],
+    [
+     "INSERT INTO telegram_move_cleanup(source_channel,source_message_id,destination_channel,destination_message_id,document_id,retry_count,next_attempt_at,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+     [
+      "-1001000000001",
+      11,
+      "-1001000000002",
+      111,
+      "502",
+      0,
+      null,
+      "PENDING",
+      "2026-01-03",
+      "t"
+     ]
+    ],
+    [
+     "INSERT INTO telegram_move_cleanup(source_channel,source_message_id,destination_channel,destination_message_id,document_id,retry_count,next_attempt_at,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+     [
+      "-1001000000001",
+      12,
+      "-1001000000002",
+      112,
+      "503",
+      0,
+      null,
+      "PENDING",
+      "2026-01-04",
+      "t"
+     ]
+    ]
+   ],
+   "state": {
+    "settings": [],
+    "telegram_channel_registry_state": [],
+    "telegram_document_locations": [],
+    "telegram_document_registry": [],
+    "telegram_move_cleanup": [
+     {
+      "created_at": "2026-01-02",
+      "destination_channel": "-1001000000002",
+      "destination_message_id": 110,
+      "document_id": "501",
+      "last_error": "",
+      "next_attempt_at": null,
+      "retry_count": 0,
+      "source_channel": "-1001000000001",
+      "source_message_id": 10,
+      "status": "DONE",
+      "updated_at": "2026-12-24T11:00:00+00:00"
+     },
+     {
+      "created_at": "2026-01-03",
+      "destination_channel": "-1001000000002",
+      "destination_message_id": 111,
+      "document_id": "502",
+      "last_error": "",
+      "next_attempt_at": null,
+      "retry_count": 0,
+      "source_channel": "-1001000000001",
+      "source_message_id": 11,
+      "status": "DONE",
+      "updated_at": "2026-12-24T11:00:00+00:00"
+     },
+     {
+      "created_at": "2026-01-04",
+      "destination_channel": "-1001000000002",
+      "destination_message_id": 112,
+      "document_id": "503",
+      "last_error": null,
+      "next_attempt_at": null,
+      "retry_count": 0,
+      "source_channel": "-1001000000001",
+      "source_message_id": 12,
+      "status": "PENDING",
+      "updated_at": "t"
+     }
+    ]
+   },
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 501,
+         "name": "a.mp4",
+         "size": 100
+        },
+        "id": 10
+       },
+       {
+        "document": {
+         "id": 502,
+         "name": "b.mp4",
+         "size": 100
+        },
+        "id": 11
+       },
+       {
+        "document": {
+         "id": 503,
+         "name": "c.mp4",
+         "size": 100
+        },
+        "id": 12
+       },
+       {
+        "document": {
+         "id": 504,
+         "name": "d.mp4",
+         "size": 100
+        },
+        "id": 13
+       },
+       {
+        "id": 14,
+        "text": "no document"
+       },
+       {
+        "id": 20,
+        "text": "not a photo either"
+       }
+      ],
+      "title": "Source"
+     }
+    ],
+    "faults": []
+   }
+  },
+  {
+   "answer": {
+    "checked": 1,
+    "deferred": 0,
+    "deleted": 1,
+    "needs_review": 0
+   },
+   "calls": {
+    "delete_messages": 1,
+    "get_messages": 2
+   },
+   "faults": [],
+   "limit": 0,
+   "locations": [],
+   "name": "the limit is at least one",
+   "now": "2026-12-24T11:00:00+00:00",
+   "retries": [
+    [
+     10,
+     0,
+     "DONE"
+    ],
+    [
+     11,
+     0,
+     "PENDING"
+    ]
+   ],
+   "seed": [
+    [
+     "INSERT INTO telegram_move_cleanup(source_channel,source_message_id,destination_channel,destination_message_id,document_id,retry_count,next_attempt_at,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+     [
+      "-1001000000001",
+      10,
+      "-1001000000002",
+      110,
+      "501",
+      0,
+      null,
+      "PENDING",
+      "2026-01-02",
+      "t"
+     ]
+    ],
+    [
+     "INSERT INTO telegram_move_cleanup(source_channel,source_message_id,destination_channel,destination_message_id,document_id,retry_count,next_attempt_at,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+     [
+      "-1001000000001",
+      11,
+      "-1001000000002",
+      111,
+      "502",
+      0,
+      null,
+      "PENDING",
+      "2026-01-03",
+      "t"
+     ]
+    ]
+   ],
+   "state": {
+    "settings": [],
+    "telegram_channel_registry_state": [],
+    "telegram_document_locations": [],
+    "telegram_document_registry": [],
+    "telegram_move_cleanup": [
+     {
+      "created_at": "2026-01-02",
+      "destination_channel": "-1001000000002",
+      "destination_message_id": 110,
+      "document_id": "501",
+      "last_error": "",
+      "next_attempt_at": null,
+      "retry_count": 0,
+      "source_channel": "-1001000000001",
+      "source_message_id": 10,
+      "status": "DONE",
+      "updated_at": "2026-12-24T11:00:00+00:00"
+     },
+     {
+      "created_at": "2026-01-03",
+      "destination_channel": "-1001000000002",
+      "destination_message_id": 111,
+      "document_id": "502",
+      "last_error": null,
+      "next_attempt_at": null,
+      "retry_count": 0,
+      "source_channel": "-1001000000001",
+      "source_message_id": 11,
+      "status": "PENDING",
+      "updated_at": "t"
+     }
+    ]
+   },
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 501,
+         "name": "a.mp4",
+         "size": 100
+        },
+        "id": 10
+       },
+       {
+        "document": {
+         "id": 502,
+         "name": "b.mp4",
+         "size": 100
+        },
+        "id": 11
+       },
+       {
+        "document": {
+         "id": 503,
+         "name": "c.mp4",
+         "size": 100
+        },
+        "id": 12
+       },
+       {
+        "document": {
+         "id": 504,
+         "name": "d.mp4",
+         "size": 100
+        },
+        "id": 13
+       },
+       {
+        "id": 14,
+        "text": "no document"
+       },
+       {
+        "id": 20,
+        "text": "not a photo either"
+       }
+      ],
+      "title": "Source"
+     }
+    ],
+    "faults": []
+   }
+  }
+ ],
+ "schema": [
+  "CREATE TABLE media (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                source_channel TEXT,\n                source_message_id INTEGER,\n                filename TEXT,\n                title TEXT,\n                size INTEGER,\n                duration REAL,\n                width INTEGER,\n                height INTEGER,\n                fps REAL,\n                bitrate INTEGER,\n                codec TEXT,\n                audio_codec TEXT,\n                orientation TEXT,\n                resolution_category TEXT,\n                streamable INTEGER,\n                thumbnail_message_id INTEGER,\n                thumbnail_status TEXT,\n                caption TEXT,\n                identity_key TEXT,\n                oshash TEXT,\n                upload_date TEXT,\n                release_date TEXT,\n                favorite INTEGER DEFAULT 0,\n                status TEXT,\n                created_at TEXT,\n                updated_at TEXT, metadata_source TEXT, provider_scene_id TEXT, provider_updated_at TEXT, metadata_synced_at TEXT, scene_type TEXT, site_name TEXT, site_url TEXT, provider_url TEXT, provider_payload TEXT, identification_state TEXT, video_phash TEXT, uploaded_oshash TEXT, uploaded_probe_json TEXT,\n                UNIQUE(source_channel, source_message_id)\n            )",
+  "CREATE TABLE settings (\n                key TEXT PRIMARY KEY,\n                value TEXT NOT NULL\n            )",
+  "CREATE TABLE telegram_channel_registry_state (\n            channel_id TEXT PRIMARY KEY,\n            high_water_mark INTEGER NOT NULL DEFAULT 0,\n            last_scan_at TEXT,\n            last_scan_status TEXT NOT NULL DEFAULT 'NEVER',\n            last_scan_detail TEXT NOT NULL DEFAULT '{}',\n            updated_at TEXT NOT NULL\n        )",
+  "CREATE TABLE telegram_document_locations (\n            channel_id TEXT NOT NULL,\n            message_id INTEGER NOT NULL,\n            registry_key TEXT NOT NULL,\n            access_hash TEXT,\n            file_reference_b64 TEXT,\n            thumbnail_message_id INTEGER,\n            message_date TEXT,\n            caption TEXT,\n            location_state TEXT NOT NULL DEFAULT 'PRESENT',\n            last_seen_at TEXT NOT NULL,\n            PRIMARY KEY(channel_id,message_id)\n        )",
+  "CREATE TABLE telegram_document_registry (\n            registry_key TEXT PRIMARY KEY,\n            document_id TEXT,\n            identity_kind TEXT NOT NULL DEFAULT 'LEGACY_MESSAGE',\n            access_hash TEXT,\n            filename TEXT,\n            size_bytes INTEGER NOT NULL DEFAULT 0,\n            duration REAL NOT NULL DEFAULT 0,\n            width INTEGER NOT NULL DEFAULT 0,\n            height INTEGER NOT NULL DEFAULT 0,\n            mime_type TEXT,\n            caption TEXT,\n            message_date TEXT,\n            grouped_id TEXT,\n            companion_message_ids_json TEXT NOT NULL DEFAULT '[]',\n            known_state TEXT NOT NULL DEFAULT 'KNOWN',\n            prepared_state TEXT NOT NULL DEFAULT 'PENDING',\n            prepared_at TEXT,\n            prepared_json TEXT NOT NULL DEFAULT '{}',\n            oshash TEXT,\n            phash TEXT,\n            media_id INTEGER,\n            created_at TEXT NOT NULL,\n            updated_at TEXT NOT NULL\n        )",
+  "CREATE TABLE telegram_move_cleanup (\n            source_channel TEXT NOT NULL,\n            source_message_id INTEGER NOT NULL,\n            destination_channel TEXT NOT NULL,\n            destination_message_id INTEGER NOT NULL,\n            document_id TEXT,\n            retry_count INTEGER NOT NULL DEFAULT 0,\n            last_error TEXT,\n            next_attempt_at TEXT,\n            status TEXT NOT NULL DEFAULT 'PENDING',\n            created_at TEXT NOT NULL,\n            updated_at TEXT NOT NULL,\n            PRIMARY KEY(source_channel,source_message_id)\n        )",
+  "CREATE TABLE thumbnail_cache (\n                source_channel TEXT NOT NULL,\n                video_message_id INTEGER NOT NULL,\n                thumbnail_message_id INTEGER,\n                mime TEXT NOT NULL,\n                width INTEGER DEFAULT 0,\n                height INTEGER DEFAULT 0,\n                data BLOB NOT NULL,\n                source TEXT DEFAULT 'telegram',\n                updated_at TEXT NOT NULL, visual_hash TEXT,\n                PRIMARY KEY (source_channel, video_message_id)\n            )",
+  "CREATE INDEX idx_media_channel_msg ON media(source_channel, source_message_id)",
+  "CREATE INDEX idx_media_duration_id ON media(duration DESC, id DESC)",
+  "CREATE INDEX idx_media_effective_date_id ON media(COALESCE(NULLIF(upload_date,''),created_at) DESC, id DESC)",
+  "CREATE INDEX idx_media_favorite_upload_date_id ON media(favorite, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_filename_nocase ON media(filename COLLATE NOCASE, id)",
+  "CREATE INDEX idx_media_height_upload_date_id ON media(height, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_identification_state ON media(identification_state)",
+  "CREATE INDEX idx_media_identity ON media(identity_key)",
+  "CREATE INDEX idx_media_metadata_source ON media(metadata_source)",
+  "CREATE INDEX idx_media_resolution ON media(resolution_category)",
+  "CREATE INDEX idx_media_resolution_upload_date_id ON media(resolution_category, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_size_id ON media(size DESC, id DESC)",
+  "CREATE INDEX idx_media_source_channel_date ON media(source_channel, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_source_effective_date_id ON media(source_channel, COALESCE(NULLIF(upload_date,''),created_at) DESC, id DESC)",
+  "CREATE INDEX idx_media_thumbnail_status_id ON media(thumbnail_status, id)",
+  "CREATE INDEX idx_media_thumbnail_updated ON media(thumbnail_status, updated_at)",
+  "CREATE INDEX idx_media_upload ON media(upload_date)",
+  "CREATE INDEX idx_media_upload_date_id ON media(upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_video_phash ON media(video_phash)",
+  "CREATE INDEX idx_telegram_locations_channel ON telegram_document_locations(channel_id,location_state,message_id)",
+  "CREATE INDEX idx_telegram_locations_registry ON telegram_document_locations(registry_key,location_state)",
+  "CREATE INDEX idx_telegram_move_cleanup_due ON telegram_move_cleanup(status,next_attempt_at)",
+  "CREATE UNIQUE INDEX idx_telegram_registry_document_id\n            ON telegram_document_registry(document_id) WHERE document_id IS NOT NULL AND document_id<>''",
+  "CREATE INDEX idx_telegram_registry_oshash ON telegram_document_registry(oshash) WHERE oshash IS NOT NULL AND oshash<>''",
+  "CREATE INDEX idx_telegram_registry_prepared ON telegram_document_registry(prepared_state,updated_at)",
+  "CREATE INDEX idx_thumbnail_cache_updated ON thumbnail_cache(updated_at)"
+ ]
+}

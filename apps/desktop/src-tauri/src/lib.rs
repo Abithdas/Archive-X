@@ -8,7 +8,7 @@ use std::path::PathBuf;
 use std::sync::Mutex;
 use std::time::Duration;
 
-use archive_x_launcher_core::{backend_exe_in, tools_dir_in, Backend, FrontDoorOptions, LaunchOptions};
+use archive_x_launcher_core::{backend_exe_in, rust_jobs_requested, tools_dir_in, Backend, FrontDoorOptions, LaunchOptions};
 use tauri::{Manager, RunEvent, Url};
 use tauri_plugin_dialog::{DialogExt, MessageDialogKind};
 
@@ -67,7 +67,9 @@ fn start_backend(app: tauri::AppHandle) {
     // ARCHIVE_X_LANDING overrides the page the window opens; the default is the React UI at "/".
     let landing = std::env::var("ARCHIVE_X_LANDING").ok();
     let front_door = locate_front_door(&app);
-    let backend = match Backend::spawn(&LaunchOptions { exe, data_dir, tools_dir, landing, front_door, ..Default::default() }) {
+    // The front door runs the job manager (the Rust one); ARCHIVE_X_RUST_JOBS=0 leaves the jobs to the backend's.
+    let rust_jobs = rust_jobs_requested();
+    let backend = match Backend::spawn(&LaunchOptions { exe, data_dir, tools_dir, landing, front_door, rust_jobs, ..Default::default() }) {
         Ok(b) => b,
         Err(e) => return fail(&app, e.to_string()),
     };

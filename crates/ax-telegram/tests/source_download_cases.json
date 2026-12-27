@@ -1,0 +1,1348 @@
+{
+ "cases": [
+  {
+   "calls": {
+    "get_file": 1,
+    "get_messages": 1
+   },
+   "events": [
+    [
+     "progress",
+     307200,
+     307200
+    ],
+    [
+     "complete",
+     307200
+    ]
+   ],
+   "existing": null,
+   "fallback": null,
+   "files": {
+    "out/clip.mp4": {
+     "len": 307200,
+     "sha256": "f03ae445731362e20217df57137c3906985dd012f032e7f96a9db9094fd1f61a"
+    }
+   },
+   "name": "a small document",
+   "op": "governed",
+   "reads": [
+    [
+     7001,
+     0,
+     307200
+    ]
+   ],
+   "reporter": true,
+   "result": {
+    "ok": "<root>/out/clip.mp4"
+   },
+   "target": "out/clip.mp4",
+   "thumb": false,
+   "to_path": true,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 307200
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ]
+   }
+  },
+  {
+   "calls": {
+    "get_file": 6,
+    "get_messages": 1
+   },
+   "events": [
+    [
+     "progress",
+     524288,
+     2813955
+    ],
+    [
+     "progress",
+     1048576,
+     2813955
+    ],
+    [
+     "progress",
+     1572864,
+     2813955
+    ],
+    [
+     "progress",
+     2097152,
+     2813955
+    ],
+    [
+     "progress",
+     2621440,
+     2813955
+    ],
+    [
+     "progress",
+     2813955,
+     2813955
+    ],
+    [
+     "complete",
+     2813955
+    ]
+   ],
+   "existing": null,
+   "fallback": null,
+   "files": {
+    "out/clip.mp4": {
+     "len": 2813955,
+     "sha256": "2b8f7f409e662dd3a13da9db86b3da7690c146c2ed732d9c2e131519285b0fbd"
+    }
+   },
+   "name": "chunks across mebibytes",
+   "op": "governed",
+   "reads": [
+    [
+     7001,
+     0,
+     524288
+    ],
+    [
+     7001,
+     524288,
+     524288
+    ],
+    [
+     7001,
+     1048576,
+     524288
+    ],
+    [
+     7001,
+     1572864,
+     524288
+    ],
+    [
+     7001,
+     2097152,
+     524288
+    ],
+    [
+     7001,
+     2621440,
+     193536
+    ]
+   ],
+   "reporter": true,
+   "result": {
+    "ok": "<root>/out/clip.mp4"
+   },
+   "target": "out/clip.mp4",
+   "thumb": false,
+   "to_path": true,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 2813955
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ]
+   }
+  },
+  {
+   "calls": {
+    "get_file": 3,
+    "get_messages": 1
+   },
+   "events": [
+    [
+     "print",
+     "\rTelegram transfer · video download 49% · 0.0 MB/s · ETA --:-- · clip.mp4",
+     "\r"
+    ],
+    [
+     "print",
+     "\rTelegram transfer · video download 100% · 0.0 MB/s · ETA --:-- · clip.mp4",
+     "\n"
+    ],
+    [
+     "print",
+     "Telegram download complete: clip.mp4 — 1.0 MB in 0 s (1000.0 MB/s)",
+     "\n"
+    ]
+   ],
+   "existing": null,
+   "fallback": null,
+   "files": {
+    "out/clip.mp4": {
+     "len": 1048581,
+     "sha256": "3be0679d10ef44b924ce0cef30b2743d02c90cfaf7c0544513a26c07c7677507"
+    }
+   },
+   "name": "a large document gets the manager's reporter",
+   "op": "governed",
+   "reads": [
+    [
+     7001,
+     0,
+     524288
+    ],
+    [
+     7001,
+     524288,
+     524288
+    ],
+    [
+     7001,
+     1048576,
+     1024
+    ]
+   ],
+   "reporter": false,
+   "result": {
+    "ok": "<root>/out/clip.mp4"
+   },
+   "target": "out/clip.mp4",
+   "thumb": false,
+   "to_path": true,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 1048581
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ]
+   }
+  },
+  {
+   "calls": {
+    "get_file": 1,
+    "get_messages": 1
+   },
+   "events": [],
+   "existing": null,
+   "fallback": null,
+   "files": {
+    "out/clip.mp4": {
+     "len": 1000,
+     "sha256": "a3205f5be9e7f42374975c6b24726703cf1bc0872b91adcf512fb5ecef31b48b"
+    }
+   },
+   "name": "a small document without a reporter",
+   "op": "governed",
+   "reads": [
+    [
+     7001,
+     0,
+     1024
+    ]
+   ],
+   "reporter": false,
+   "result": {
+    "ok": "<root>/out/clip.mp4"
+   },
+   "target": "out/clip.mp4",
+   "thumb": false,
+   "to_path": true,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 1000
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ]
+   }
+  },
+  {
+   "calls": {
+    "get_file": 2,
+    "get_messages": 1
+   },
+   "events": [
+    [
+     "progress",
+     524288,
+     1331200
+    ]
+   ],
+   "existing": "old bytes",
+   "fallback": null,
+   "files": {
+    "out/clip.mp4": {
+     "len": 9,
+     "sha256": "b4dddecf813201f4a83f2ae71f6fa1a03ea961c3738e3da7fff94859c5ad1c17"
+    }
+   },
+   "name": "a read fails: the old file stays",
+   "op": "governed",
+   "reads": [
+    [
+     7001,
+     0,
+     524288
+    ]
+   ],
+   "reporter": true,
+   "result": {
+    "error": "channel_private"
+   },
+   "target": "out/clip.mp4",
+   "thumb": false,
+   "to_path": true,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 1331200
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ],
+    "faults": [
+     {
+      "call": 2,
+      "error": "channel_private",
+      "method": "get_file"
+     }
+    ]
+   }
+  },
+  {
+   "calls": {
+    "get_file": 1,
+    "get_messages": 1
+   },
+   "events": [],
+   "existing": null,
+   "fallback": null,
+   "files": {},
+   "name": "a read fails without an old file",
+   "op": "governed",
+   "reads": [],
+   "reporter": true,
+   "result": {
+    "error": "connection"
+   },
+   "target": "out/clip.mp4",
+   "thumb": false,
+   "to_path": true,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 1331200
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ],
+    "faults": [
+     {
+      "call": 1,
+      "error": "connection",
+      "method": "get_file"
+     }
+    ]
+   }
+  },
+  {
+   "calls": {
+    "get_file": 5,
+    "get_messages": 2
+   },
+   "events": [
+    [
+     "progress",
+     524288,
+     2097152
+    ],
+    [
+     "progress",
+     1048576,
+     2097152
+    ],
+    [
+     "progress",
+     1572864,
+     2097152
+    ],
+    [
+     "progress",
+     2097152,
+     2097152
+    ],
+    [
+     "complete",
+     2097152
+    ]
+   ],
+   "existing": null,
+   "fallback": null,
+   "files": {
+    "out/clip.mp4": {
+     "len": 2097152,
+     "sha256": "349e122a6768c4e69658c0da58966664021578160e32ab7fb4da8c6a44a8d6ba"
+    }
+   },
+   "name": "the reference expires once",
+   "op": "governed",
+   "reads": [
+    [
+     7001,
+     0,
+     524288
+    ],
+    [
+     7001,
+     524288,
+     524288
+    ],
+    [
+     7001,
+     1048576,
+     524288
+    ],
+    [
+     7001,
+     1048576,
+     524288
+    ],
+    [
+     7001,
+     1572864,
+     524288
+    ]
+   ],
+   "reporter": true,
+   "result": {
+    "ok": "<root>/out/clip.mp4"
+   },
+   "target": "out/clip.mp4",
+   "thumb": false,
+   "to_path": true,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 2097152
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ],
+    "reference_lifetime": 2
+   }
+  },
+  {
+   "calls": {
+    "get_file": 2,
+    "get_messages": 2
+   },
+   "events": [
+    [
+     "progress",
+     524288,
+     2097152
+    ]
+   ],
+   "existing": null,
+   "fallback": null,
+   "files": {},
+   "name": "the reference expires and cannot be read again",
+   "op": "governed",
+   "reads": [
+    [
+     7001,
+     0,
+     524288
+    ]
+   ],
+   "reporter": true,
+   "result": {
+    "error": "file_reference_expired"
+   },
+   "target": "out/clip.mp4",
+   "thumb": false,
+   "to_path": true,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 2097152
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ],
+    "faults": [
+     {
+      "call": 2,
+      "document": 7001,
+      "error": "file_reference_expired",
+      "method": "get_file"
+     },
+     {
+      "call": 2,
+      "error": "connection",
+      "method": "get_messages"
+     }
+    ]
+   }
+  },
+  {
+   "calls": {
+    "get_file": 3,
+    "get_messages": 1
+   },
+   "events": [
+    [
+     "progress",
+     524288,
+     1048576
+    ],
+    [
+     "status",
+     "Telegram asked to slow down — resuming in 6s",
+     6
+    ],
+    [
+     "sleep",
+     6
+    ],
+    [
+     "progress",
+     1048576,
+     1048576
+    ],
+    [
+     "complete",
+     1048576
+    ]
+   ],
+   "existing": null,
+   "fallback": null,
+   "files": {
+    "out/clip.mp4": {
+     "len": 1048576,
+     "sha256": "be479517bed462aa35c21eb743c1dad2cbe0d1eec0109bb6df7ab39d817c1f7a"
+    }
+   },
+   "name": "a floodwait is waited out",
+   "op": "governed",
+   "reads": [
+    [
+     7001,
+     0,
+     524288
+    ],
+    [
+     7001,
+     524288,
+     524288
+    ]
+   ],
+   "reporter": true,
+   "result": {
+    "ok": "<root>/out/clip.mp4"
+   },
+   "target": "out/clip.mp4",
+   "thumb": false,
+   "to_path": true,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 1048576
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ],
+    "faults": [
+     {
+      "call": 2,
+      "error": "flood_wait",
+      "method": "get_file",
+      "seconds": 6
+     }
+    ]
+   }
+  },
+  {
+   "calls": {
+    "get_file": 2,
+    "get_messages": 1
+   },
+   "events": [
+    [
+     "status",
+     "Telegram asked to slow down — resuming in 3s",
+     3
+    ],
+    [
+     "sleep",
+     3
+    ]
+   ],
+   "existing": null,
+   "fallback": null,
+   "files": {},
+   "name": "two floodwaits",
+   "op": "governed",
+   "reads": [],
+   "reporter": true,
+   "result": {
+    "error": "flood_wait",
+    "seconds": 4
+   },
+   "target": "out/clip.mp4",
+   "thumb": false,
+   "to_path": true,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 1048576
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ],
+    "faults": [
+     {
+      "call": 1,
+      "error": "flood_wait",
+      "method": "get_file",
+      "seconds": 3
+     },
+     {
+      "call": 2,
+      "error": "flood_wait",
+      "method": "get_file",
+      "seconds": 4
+     }
+    ]
+   }
+  },
+  {
+   "calls": {
+    "get_file": 1,
+    "get_messages": 1
+   },
+   "events": [
+    [
+     "progress",
+     4000,
+     4000
+    ],
+    [
+     "complete",
+     4000
+    ]
+   ],
+   "existing": "old",
+   "fallback": null,
+   "files": {
+    "out/clip.mp4": {
+     "len": 4000,
+     "sha256": "c99312f98b460959946de4f8fd3862a8d9e3a469179b426cbb23fb4d8ba96995"
+    }
+   },
+   "name": "over an existing file",
+   "op": "governed",
+   "reads": [
+    [
+     7001,
+     0,
+     4096
+    ]
+   ],
+   "reporter": true,
+   "result": {
+    "ok": "<root>/out/clip.mp4"
+   },
+   "target": "out/clip.mp4",
+   "thumb": false,
+   "to_path": true,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 4000
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ]
+   }
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "events": [
+    [
+     "download_media",
+     [
+      "file",
+      "thumb"
+     ]
+    ],
+    [
+     "complete",
+     2097152
+    ]
+   ],
+   "existing": null,
+   "fallback": null,
+   "files": {
+    "out/clip.mp4": {
+     "len": 12,
+     "sha256": "f9f54d862e7b030356c9eaa68624000aead2ec90141ed93d3b97f594f0b39d01"
+    }
+   },
+   "name": "a thumbnail is Telegram's own download",
+   "op": "governed",
+   "reads": [],
+   "reporter": true,
+   "result": {
+    "ok": "<root>/out/clip.mp4"
+   },
+   "target": "out/clip.mp4",
+   "thumb": true,
+   "to_path": true,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 2097152
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ]
+   }
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "events": [
+    [
+     "download_media",
+     [
+      "file",
+      "thumb"
+     ]
+    ]
+   ],
+   "existing": null,
+   "fallback": null,
+   "files": {
+    "out/clip.mp4": {
+     "len": 12,
+     "sha256": "f9f54d862e7b030356c9eaa68624000aead2ec90141ed93d3b97f594f0b39d01"
+    }
+   },
+   "name": "a small thumbnail",
+   "op": "governed",
+   "reads": [],
+   "reporter": true,
+   "result": {
+    "ok": "<root>/out/clip.mp4"
+   },
+   "target": "out/clip.mp4",
+   "thumb": true,
+   "to_path": true,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 4000
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ]
+   }
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "events": [
+    [
+     "download_media",
+     [
+      "file"
+     ]
+    ],
+    [
+     "complete",
+     2097152
+    ]
+   ],
+   "existing": null,
+   "fallback": null,
+   "files": {},
+   "name": "bytes in memory are Telegram's own download",
+   "op": "governed",
+   "reads": [],
+   "reporter": true,
+   "result": {
+    "ok": null
+   },
+   "target": "out/clip.mp4",
+   "thumb": false,
+   "to_path": false,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 2097152
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ]
+   }
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "events": [
+    [
+     "download_media",
+     [
+      "file"
+     ]
+    ]
+   ],
+   "existing": null,
+   "fallback": null,
+   "files": {
+    "out/clip.mp4": {
+     "len": 12,
+     "sha256": "f9f54d862e7b030356c9eaa68624000aead2ec90141ed93d3b97f594f0b39d01"
+    }
+   },
+   "name": "no document is Telegram's own download",
+   "op": "governed",
+   "reads": [],
+   "reporter": true,
+   "result": {
+    "ok": "<root>/out/clip.mp4"
+   },
+   "target": "out/clip.mp4",
+   "thumb": false,
+   "to_path": true,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ]
+   }
+  },
+  {
+   "calls": {
+    "get_file": 1,
+    "get_messages": 1
+   },
+   "events": [
+    [
+     "progress",
+     512000,
+     512000
+    ],
+    [
+     "complete",
+     512000
+    ]
+   ],
+   "existing": null,
+   "fallback": null,
+   "files": {
+    "out/clip.mp4": {
+     "len": 512000,
+     "sha256": "d84ae539d0347ec3bdcfe8faec0e2b92035afac8ceb54cfa4c9c362906aaab5b"
+    }
+   },
+   "name": "the source file",
+   "op": "source",
+   "reads": [
+    [
+     7001,
+     0,
+     512000
+    ]
+   ],
+   "reporter": true,
+   "result": {
+    "ok": "<root>/out/clip.mp4"
+   },
+   "target": "out/clip.mp4",
+   "thumb": false,
+   "to_path": true,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 512000
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ]
+   }
+  },
+  {
+   "calls": {
+    "get_file": 1,
+    "get_messages": 1
+   },
+   "events": [
+    [
+     "progress",
+     512000,
+     512000
+    ],
+    [
+     "complete",
+     512000
+    ]
+   ],
+   "existing": null,
+   "fallback": null,
+   "files": {
+    "a/b/c/clip.mp4": {
+     "len": 512000,
+     "sha256": "d84ae539d0347ec3bdcfe8faec0e2b92035afac8ceb54cfa4c9c362906aaab5b"
+    }
+   },
+   "name": "the source file into a new folder",
+   "op": "source",
+   "reads": [
+    [
+     7001,
+     0,
+     512000
+    ]
+   ],
+   "reporter": true,
+   "result": {
+    "ok": "<root>/a/b/c/clip.mp4"
+   },
+   "target": "a/b/c/clip.mp4",
+   "thumb": false,
+   "to_path": true,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 512000
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ]
+   }
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "events": [
+    [
+     "download_media",
+     [
+      "file"
+     ]
+    ]
+   ],
+   "existing": null,
+   "fallback": "nothing",
+   "files": {},
+   "name": "the source file, Telegram's own download, nothing saved",
+   "op": "source",
+   "reads": [],
+   "reporter": true,
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Telegram source download failed for message 10"
+    ]
+   },
+   "target": "out/clip.mp4",
+   "thumb": false,
+   "to_path": true,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ]
+   }
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "events": [
+    [
+     "download_media",
+     [
+      "file"
+     ]
+    ]
+   ],
+   "existing": null,
+   "fallback": "empty",
+   "files": {
+    "out/clip.mp4": {
+     "len": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+   },
+   "name": "the source file, Telegram's own download, an empty file",
+   "op": "source",
+   "reads": [],
+   "reporter": true,
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Telegram source download failed for message 10"
+    ]
+   },
+   "target": "out/clip.mp4",
+   "thumb": false,
+   "to_path": true,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ]
+   }
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "events": [
+    [
+     "download_media",
+     [
+      "file"
+     ]
+    ]
+   ],
+   "existing": null,
+   "fallback": "file",
+   "files": {
+    "out/clip.mp4": {
+     "len": 12,
+     "sha256": "f9f54d862e7b030356c9eaa68624000aead2ec90141ed93d3b97f594f0b39d01"
+    }
+   },
+   "name": "the source file, Telegram's own download, a file",
+   "op": "source",
+   "reads": [],
+   "reporter": true,
+   "result": {
+    "ok": "<root>/out/clip.mp4"
+   },
+   "target": "out/clip.mp4",
+   "thumb": false,
+   "to_path": true,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ]
+   }
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "events": [
+    [
+     "download_media",
+     [
+      "file"
+     ]
+    ]
+   ],
+   "existing": null,
+   "fallback": "elsewhere",
+   "files": {
+    "out/clip.mp4.mp4": {
+     "len": 12,
+     "sha256": "f9f54d862e7b030356c9eaa68624000aead2ec90141ed93d3b97f594f0b39d01"
+    }
+   },
+   "name": "the source file, Telegram's own download under another name",
+   "op": "source",
+   "reads": [],
+   "reporter": true,
+   "result": {
+    "ok": "<root>/out/clip.mp4.mp4"
+   },
+   "target": "out/clip.mp4",
+   "thumb": false,
+   "to_path": true,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ]
+   }
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "events": [
+    [
+     "download_media",
+     [
+      "file"
+     ]
+    ]
+   ],
+   "existing": null,
+   "fallback": null,
+   "files": {
+    "out/clip.mp4": {
+     "len": 12,
+     "sha256": "f9f54d862e7b030356c9eaa68624000aead2ec90141ed93d3b97f594f0b39d01"
+    }
+   },
+   "name": "a document of no size is Telegram's own download",
+   "op": "governed",
+   "reads": [],
+   "reporter": true,
+   "result": {
+    "ok": "<root>/out/clip.mp4"
+   },
+   "target": "out/clip.mp4",
+   "thumb": false,
+   "to_path": true,
+   "world": {
+    "channels": [
+     {
+      "id": -1001000000001,
+      "messages": [
+       {
+        "document": {
+         "id": 7001,
+         "mime": "video/mp4",
+         "name": "clip.mp4",
+         "size": 0
+        },
+        "id": 10,
+        "text": "clip"
+       }
+      ],
+      "title": "Source"
+     }
+    ]
+   }
+  }
+ ]
+}

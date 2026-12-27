@@ -1,0 +1,258 @@
+{
+ "sfw": {
+  "/api/screen/of-media?ids=1,2,3,4,5,6,7,8,99": [
+   200,
+   "application/json",
+   "",
+   "{\"titles\":[{\"id\":12,\"kind\":\"tv\",\"title\":\"Alpha\",\"year\":null,\"poster\":\"\",\"videos\":1},{\"id\":13,\"kind\":\"movie\",\"title\":\"alpha\",\"year\":2001.5,\"poster\":\"\",\"videos\":1},{\"id\":11,\"kind\":\"tv\",\"title\":\"breaking Bad\",\"year\":2008,\"poster\":\"http://img/bb.jpg\",\"videos\":2},{\"id\":14,\"kind\":null,\"title\":null,\"year\":null,\"poster\":\"https://image.tmdb.org/t/p/w342/n.jpg\",\"videos\":1},{\"id\":10,\"kind\":\"movie\",\"title\":\"The Matrix\",\"year\":1999,\"poster\":\"https://image.tmdb.org/t/p/w342/m.jpg\",\"videos\":1}],\"loose\":[7,8,99]}"
+  ],
+  "/api/screen/of-media?ids=%201,%202%20,x,,3,3,007,-1,0,1.5": [
+   200,
+   "application/json",
+   "",
+   "{\"titles\":[{\"id\":11,\"kind\":\"tv\",\"title\":\"breaking Bad\",\"year\":2008,\"poster\":\"http://img/bb.jpg\",\"videos\":2},{\"id\":10,\"kind\":\"movie\",\"title\":\"The Matrix\",\"year\":1999,\"poster\":\"https://image.tmdb.org/t/p/w342/m.jpg\",\"videos\":1}],\"loose\":[7,0]}"
+  ],
+  "/api/screen/of-media?ids=7,8": [
+   200,
+   "application/json",
+   "",
+   "{\"titles\":[],\"loose\":[7,8]}"
+  ],
+  "/api/screen/of-media?ids=13,14,11,12": [
+   200,
+   "application/json",
+   "",
+   "{\"titles\":[{\"id\":19,\"kind\":\"tv\",\"title\":\"Zed éééééééééééééééééééééééééééééééééééééééééééééééééé\",\"year\":2021,\"poster\":\"https://image.tmdb.org/t/p/w342/z.jpg\",\"videos\":1},{\"id\":15,\"kind\":\"tv\",\"title\":\"Émile, the; Show\",\"year\":2020,\"poster\":\"https://image.tmdb.org/t/p/w342/e.jpg\",\"videos\":1}],\"loose\":[11,12]}"
+  ],
+  "/api/screen/of-media?ids=8,3,2": [
+   200,
+   "application/json",
+   "",
+   "{\"titles\":[{\"id\":11,\"kind\":\"tv\",\"title\":\"breaking Bad\",\"year\":2008,\"poster\":\"http://img/bb.jpg\",\"videos\":2}],\"loose\":[8]}"
+  ],
+  "/api/screen/of-media?ids=5,4": [
+   200,
+   "application/json",
+   "",
+   "{\"titles\":[{\"id\":12,\"kind\":\"tv\",\"title\":\"Alpha\",\"year\":null,\"poster\":\"\",\"videos\":1},{\"id\":13,\"kind\":\"movie\",\"title\":\"alpha\",\"year\":2001.5,\"poster\":\"\",\"videos\":1}],\"loose\":[]}"
+  ],
+  "/api/screen/of-media?ids=": [
+   200,
+   "application/json",
+   "",
+   "{\"titles\":[],\"loose\":[]}"
+  ],
+  "/api/screen/of-media": [
+   200,
+   "application/json",
+   "",
+   "{\"titles\":[],\"loose\":[]}"
+  ],
+  "/api/screen/of-media?ids=abc": [
+   200,
+   "application/json",
+   "",
+   "{\"titles\":[],\"loose\":[]}"
+  ],
+  "/api/screen/calendar.ics": [
+   200,
+   "text/calendar; charset=utf-8",
+   "attachment; filename=\"archive-x-airing.ics\"",
+   "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Archive X//Airing//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Archive X: airing\r\nBEGIN:VEVENT\r\nUID:ep-11-1-4@archive-x\r\nDTSTAMP:<D+0>T000000Z\r\nDTSTART;VALUE=DATE:<D+0>\r\nSUMMARY:breaking Bad S1E4\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-1@archive-x\r\nDTSTAMP:<D+1>T000000Z\r\nDTSTART;VALUE=DATE:<D+1>\r\nSUMMARY:breaking Bad S3E1\r\nDESCRIPTION:Tomorrow\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-15-1-1@archive-x\r\nDTSTAMP:<D+2>T000000Z\r\nDTSTART;VALUE=DATE:<D+2>\r\nSUMMARY:Émile\\, the\\; Show S1E1\r\nDESCRIPTION:Ep\\nx\\\\y\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-12-None-1@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:Alpha SNoneE1\r\nDESCRIPTION:No season\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-3@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:breaking Bad S1E3\r\nDESCRIPTION:Cat's\\, in\\; the\\nBag\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-20-1-1@archive-x\r\nDTSTAMP:<D+4>T000000Z\r\nDTSTART;VALUE=DATE:<D+4>\r\nSUMMARY:None S1E1\r\nDESCRIPTION:Untitled\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-12-1-2@archive-x\r\nDTSTAMP:<D+6>T000000Z\r\nDTSTART;VALUE=DATE:<D+6>\r\nSUMMARY:Alpha S1E2\r\nDESCRIPTION:Dated text\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-19-1-1@archive-x\r\nDTSTAMP:<D+10>T000000Z\r\nDTSTART;VALUE=DATE:<D+10>\r\nSUMMARY:Zed ééééééééééééééééééééééééééééééé\r\n ééééééééééééééééééé S1E1\r\nDESCRIPTION:ééééééééééééééééééééééééééééééé\r\n ééééééééééééééééééééééééééééééééééééé\r\n ééééééééééé\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-3@archive-x\r\nDTSTAMP:<D+20>T000000Z\r\nDTSTART;VALUE=DATE:<D+20>\r\nSUMMARY:breaking Bad S3E3\r\nDESCRIPTION:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n x\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-5@archive-x\r\nDTSTAMP:<D+30>T000000Z\r\nDTSTART;VALUE=DATE:<D+30>\r\nSUMMARY:breaking Bad S1E5\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-2@archive-x\r\nDTSTAMP:<D+60>T000000Z\r\nDTSTART;VALUE=DATE:<D+60>\r\nSUMMARY:breaking Bad S3E2\r\nDESCRIPTION:Sixty days on\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  ],
+  "/api/screen/calendar.ics?days=1": [
+   200,
+   "text/calendar; charset=utf-8",
+   "attachment; filename=\"archive-x-airing.ics\"",
+   "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Archive X//Airing//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Archive X: airing\r\nBEGIN:VEVENT\r\nUID:ep-11-1-4@archive-x\r\nDTSTAMP:<D+0>T000000Z\r\nDTSTART;VALUE=DATE:<D+0>\r\nSUMMARY:breaking Bad S1E4\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-1@archive-x\r\nDTSTAMP:<D+1>T000000Z\r\nDTSTART;VALUE=DATE:<D+1>\r\nSUMMARY:breaking Bad S3E1\r\nDESCRIPTION:Tomorrow\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  ],
+  "/api/screen/calendar.ics?days=0": [
+   200,
+   "text/calendar; charset=utf-8",
+   "attachment; filename=\"archive-x-airing.ics\"",
+   "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Archive X//Airing//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Archive X: airing\r\nBEGIN:VEVENT\r\nUID:ep-11-1-4@archive-x\r\nDTSTAMP:<D+0>T000000Z\r\nDTSTART;VALUE=DATE:<D+0>\r\nSUMMARY:breaking Bad S1E4\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-1@archive-x\r\nDTSTAMP:<D+1>T000000Z\r\nDTSTART;VALUE=DATE:<D+1>\r\nSUMMARY:breaking Bad S3E1\r\nDESCRIPTION:Tomorrow\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  ],
+  "/api/screen/calendar.ics?days=-3": [
+   200,
+   "text/calendar; charset=utf-8",
+   "attachment; filename=\"archive-x-airing.ics\"",
+   "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Archive X//Airing//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Archive X: airing\r\nBEGIN:VEVENT\r\nUID:ep-11-1-4@archive-x\r\nDTSTAMP:<D+0>T000000Z\r\nDTSTART;VALUE=DATE:<D+0>\r\nSUMMARY:breaking Bad S1E4\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-1@archive-x\r\nDTSTAMP:<D+1>T000000Z\r\nDTSTART;VALUE=DATE:<D+1>\r\nSUMMARY:breaking Bad S3E1\r\nDESCRIPTION:Tomorrow\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  ],
+  "/api/screen/calendar.ics?days=4": [
+   200,
+   "text/calendar; charset=utf-8",
+   "attachment; filename=\"archive-x-airing.ics\"",
+   "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Archive X//Airing//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Archive X: airing\r\nBEGIN:VEVENT\r\nUID:ep-11-1-4@archive-x\r\nDTSTAMP:<D+0>T000000Z\r\nDTSTART;VALUE=DATE:<D+0>\r\nSUMMARY:breaking Bad S1E4\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-1@archive-x\r\nDTSTAMP:<D+1>T000000Z\r\nDTSTART;VALUE=DATE:<D+1>\r\nSUMMARY:breaking Bad S3E1\r\nDESCRIPTION:Tomorrow\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-15-1-1@archive-x\r\nDTSTAMP:<D+2>T000000Z\r\nDTSTART;VALUE=DATE:<D+2>\r\nSUMMARY:Émile\\, the\\; Show S1E1\r\nDESCRIPTION:Ep\\nx\\\\y\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-12-None-1@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:Alpha SNoneE1\r\nDESCRIPTION:No season\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-3@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:breaking Bad S1E3\r\nDESCRIPTION:Cat's\\, in\\; the\\nBag\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-20-1-1@archive-x\r\nDTSTAMP:<D+4>T000000Z\r\nDTSTART;VALUE=DATE:<D+4>\r\nSUMMARY:None S1E1\r\nDESCRIPTION:Untitled\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  ],
+  "/api/screen/calendar.ics?days=30": [
+   200,
+   "text/calendar; charset=utf-8",
+   "attachment; filename=\"archive-x-airing.ics\"",
+   "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Archive X//Airing//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Archive X: airing\r\nBEGIN:VEVENT\r\nUID:ep-11-1-4@archive-x\r\nDTSTAMP:<D+0>T000000Z\r\nDTSTART;VALUE=DATE:<D+0>\r\nSUMMARY:breaking Bad S1E4\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-1@archive-x\r\nDTSTAMP:<D+1>T000000Z\r\nDTSTART;VALUE=DATE:<D+1>\r\nSUMMARY:breaking Bad S3E1\r\nDESCRIPTION:Tomorrow\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-15-1-1@archive-x\r\nDTSTAMP:<D+2>T000000Z\r\nDTSTART;VALUE=DATE:<D+2>\r\nSUMMARY:Émile\\, the\\; Show S1E1\r\nDESCRIPTION:Ep\\nx\\\\y\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-12-None-1@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:Alpha SNoneE1\r\nDESCRIPTION:No season\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-3@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:breaking Bad S1E3\r\nDESCRIPTION:Cat's\\, in\\; the\\nBag\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-20-1-1@archive-x\r\nDTSTAMP:<D+4>T000000Z\r\nDTSTART;VALUE=DATE:<D+4>\r\nSUMMARY:None S1E1\r\nDESCRIPTION:Untitled\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-12-1-2@archive-x\r\nDTSTAMP:<D+6>T000000Z\r\nDTSTART;VALUE=DATE:<D+6>\r\nSUMMARY:Alpha S1E2\r\nDESCRIPTION:Dated text\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-19-1-1@archive-x\r\nDTSTAMP:<D+10>T000000Z\r\nDTSTART;VALUE=DATE:<D+10>\r\nSUMMARY:Zed ééééééééééééééééééééééééééééééé\r\n ééééééééééééééééééé S1E1\r\nDESCRIPTION:ééééééééééééééééééééééééééééééé\r\n ééééééééééééééééééééééééééééééééééééé\r\n ééééééééééé\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-3@archive-x\r\nDTSTAMP:<D+20>T000000Z\r\nDTSTART;VALUE=DATE:<D+20>\r\nSUMMARY:breaking Bad S3E3\r\nDESCRIPTION:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n x\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-5@archive-x\r\nDTSTAMP:<D+30>T000000Z\r\nDTSTART;VALUE=DATE:<D+30>\r\nSUMMARY:breaking Bad S1E5\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  ],
+  "/api/screen/calendar.ics?days=90": [
+   200,
+   "text/calendar; charset=utf-8",
+   "attachment; filename=\"archive-x-airing.ics\"",
+   "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Archive X//Airing//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Archive X: airing\r\nBEGIN:VEVENT\r\nUID:ep-11-1-4@archive-x\r\nDTSTAMP:<D+0>T000000Z\r\nDTSTART;VALUE=DATE:<D+0>\r\nSUMMARY:breaking Bad S1E4\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-1@archive-x\r\nDTSTAMP:<D+1>T000000Z\r\nDTSTART;VALUE=DATE:<D+1>\r\nSUMMARY:breaking Bad S3E1\r\nDESCRIPTION:Tomorrow\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-15-1-1@archive-x\r\nDTSTAMP:<D+2>T000000Z\r\nDTSTART;VALUE=DATE:<D+2>\r\nSUMMARY:Émile\\, the\\; Show S1E1\r\nDESCRIPTION:Ep\\nx\\\\y\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-12-None-1@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:Alpha SNoneE1\r\nDESCRIPTION:No season\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-3@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:breaking Bad S1E3\r\nDESCRIPTION:Cat's\\, in\\; the\\nBag\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-20-1-1@archive-x\r\nDTSTAMP:<D+4>T000000Z\r\nDTSTART;VALUE=DATE:<D+4>\r\nSUMMARY:None S1E1\r\nDESCRIPTION:Untitled\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-12-1-2@archive-x\r\nDTSTAMP:<D+6>T000000Z\r\nDTSTART;VALUE=DATE:<D+6>\r\nSUMMARY:Alpha S1E2\r\nDESCRIPTION:Dated text\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-19-1-1@archive-x\r\nDTSTAMP:<D+10>T000000Z\r\nDTSTART;VALUE=DATE:<D+10>\r\nSUMMARY:Zed ééééééééééééééééééééééééééééééé\r\n ééééééééééééééééééé S1E1\r\nDESCRIPTION:ééééééééééééééééééééééééééééééé\r\n ééééééééééééééééééééééééééééééééééééé\r\n ééééééééééé\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-3@archive-x\r\nDTSTAMP:<D+20>T000000Z\r\nDTSTART;VALUE=DATE:<D+20>\r\nSUMMARY:breaking Bad S3E3\r\nDESCRIPTION:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n x\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-5@archive-x\r\nDTSTAMP:<D+30>T000000Z\r\nDTSTART;VALUE=DATE:<D+30>\r\nSUMMARY:breaking Bad S1E5\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-2@archive-x\r\nDTSTAMP:<D+60>T000000Z\r\nDTSTART;VALUE=DATE:<D+60>\r\nSUMMARY:breaking Bad S3E2\r\nDESCRIPTION:Sixty days on\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  ],
+  "/api/screen/calendar.ics?days=91": [
+   200,
+   "text/calendar; charset=utf-8",
+   "attachment; filename=\"archive-x-airing.ics\"",
+   "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Archive X//Airing//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Archive X: airing\r\nBEGIN:VEVENT\r\nUID:ep-11-1-4@archive-x\r\nDTSTAMP:<D+0>T000000Z\r\nDTSTART;VALUE=DATE:<D+0>\r\nSUMMARY:breaking Bad S1E4\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-1@archive-x\r\nDTSTAMP:<D+1>T000000Z\r\nDTSTART;VALUE=DATE:<D+1>\r\nSUMMARY:breaking Bad S3E1\r\nDESCRIPTION:Tomorrow\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-15-1-1@archive-x\r\nDTSTAMP:<D+2>T000000Z\r\nDTSTART;VALUE=DATE:<D+2>\r\nSUMMARY:Émile\\, the\\; Show S1E1\r\nDESCRIPTION:Ep\\nx\\\\y\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-12-None-1@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:Alpha SNoneE1\r\nDESCRIPTION:No season\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-3@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:breaking Bad S1E3\r\nDESCRIPTION:Cat's\\, in\\; the\\nBag\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-20-1-1@archive-x\r\nDTSTAMP:<D+4>T000000Z\r\nDTSTART;VALUE=DATE:<D+4>\r\nSUMMARY:None S1E1\r\nDESCRIPTION:Untitled\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-12-1-2@archive-x\r\nDTSTAMP:<D+6>T000000Z\r\nDTSTART;VALUE=DATE:<D+6>\r\nSUMMARY:Alpha S1E2\r\nDESCRIPTION:Dated text\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-19-1-1@archive-x\r\nDTSTAMP:<D+10>T000000Z\r\nDTSTART;VALUE=DATE:<D+10>\r\nSUMMARY:Zed ééééééééééééééééééééééééééééééé\r\n ééééééééééééééééééé S1E1\r\nDESCRIPTION:ééééééééééééééééééééééééééééééé\r\n ééééééééééééééééééééééééééééééééééééé\r\n ééééééééééé\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-3@archive-x\r\nDTSTAMP:<D+20>T000000Z\r\nDTSTART;VALUE=DATE:<D+20>\r\nSUMMARY:breaking Bad S3E3\r\nDESCRIPTION:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n x\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-5@archive-x\r\nDTSTAMP:<D+30>T000000Z\r\nDTSTART;VALUE=DATE:<D+30>\r\nSUMMARY:breaking Bad S1E5\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-2@archive-x\r\nDTSTAMP:<D+60>T000000Z\r\nDTSTART;VALUE=DATE:<D+60>\r\nSUMMARY:breaking Bad S3E2\r\nDESCRIPTION:Sixty days on\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-2-1@archive-x\r\nDTSTAMP:<D+91>T000000Z\r\nDTSTART;VALUE=DATE:<D+91>\r\nSUMMARY:breaking Bad S2E1\r\nDESCRIPTION:Late\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  ],
+  "/api/screen/calendar.ics?days=365": [
+   200,
+   "text/calendar; charset=utf-8",
+   "attachment; filename=\"archive-x-airing.ics\"",
+   "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Archive X//Airing//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Archive X: airing\r\nBEGIN:VEVENT\r\nUID:ep-11-1-4@archive-x\r\nDTSTAMP:<D+0>T000000Z\r\nDTSTART;VALUE=DATE:<D+0>\r\nSUMMARY:breaking Bad S1E4\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-1@archive-x\r\nDTSTAMP:<D+1>T000000Z\r\nDTSTART;VALUE=DATE:<D+1>\r\nSUMMARY:breaking Bad S3E1\r\nDESCRIPTION:Tomorrow\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-15-1-1@archive-x\r\nDTSTAMP:<D+2>T000000Z\r\nDTSTART;VALUE=DATE:<D+2>\r\nSUMMARY:Émile\\, the\\; Show S1E1\r\nDESCRIPTION:Ep\\nx\\\\y\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-12-None-1@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:Alpha SNoneE1\r\nDESCRIPTION:No season\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-3@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:breaking Bad S1E3\r\nDESCRIPTION:Cat's\\, in\\; the\\nBag\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-20-1-1@archive-x\r\nDTSTAMP:<D+4>T000000Z\r\nDTSTART;VALUE=DATE:<D+4>\r\nSUMMARY:None S1E1\r\nDESCRIPTION:Untitled\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-12-1-2@archive-x\r\nDTSTAMP:<D+6>T000000Z\r\nDTSTART;VALUE=DATE:<D+6>\r\nSUMMARY:Alpha S1E2\r\nDESCRIPTION:Dated text\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-19-1-1@archive-x\r\nDTSTAMP:<D+10>T000000Z\r\nDTSTART;VALUE=DATE:<D+10>\r\nSUMMARY:Zed ééééééééééééééééééééééééééééééé\r\n ééééééééééééééééééé S1E1\r\nDESCRIPTION:ééééééééééééééééééééééééééééééé\r\n ééééééééééééééééééééééééééééééééééééé\r\n ééééééééééé\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-3@archive-x\r\nDTSTAMP:<D+20>T000000Z\r\nDTSTART;VALUE=DATE:<D+20>\r\nSUMMARY:breaking Bad S3E3\r\nDESCRIPTION:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n x\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-5@archive-x\r\nDTSTAMP:<D+30>T000000Z\r\nDTSTART;VALUE=DATE:<D+30>\r\nSUMMARY:breaking Bad S1E5\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-2@archive-x\r\nDTSTAMP:<D+60>T000000Z\r\nDTSTART;VALUE=DATE:<D+60>\r\nSUMMARY:breaking Bad S3E2\r\nDESCRIPTION:Sixty days on\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-2-1@archive-x\r\nDTSTAMP:<D+91>T000000Z\r\nDTSTART;VALUE=DATE:<D+91>\r\nSUMMARY:breaking Bad S2E1\r\nDESCRIPTION:Late\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-2-2@archive-x\r\nDTSTAMP:<D+200>T000000Z\r\nDTSTART;VALUE=DATE:<D+200>\r\nSUMMARY:breaking Bad S2E2\r\nDESCRIPTION:Far\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  ],
+  "/api/screen/calendar.ics?days=4000": [
+   200,
+   "text/calendar; charset=utf-8",
+   "attachment; filename=\"archive-x-airing.ics\"",
+   "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Archive X//Airing//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Archive X: airing\r\nBEGIN:VEVENT\r\nUID:ep-11-1-4@archive-x\r\nDTSTAMP:<D+0>T000000Z\r\nDTSTART;VALUE=DATE:<D+0>\r\nSUMMARY:breaking Bad S1E4\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-1@archive-x\r\nDTSTAMP:<D+1>T000000Z\r\nDTSTART;VALUE=DATE:<D+1>\r\nSUMMARY:breaking Bad S3E1\r\nDESCRIPTION:Tomorrow\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-15-1-1@archive-x\r\nDTSTAMP:<D+2>T000000Z\r\nDTSTART;VALUE=DATE:<D+2>\r\nSUMMARY:Émile\\, the\\; Show S1E1\r\nDESCRIPTION:Ep\\nx\\\\y\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-12-None-1@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:Alpha SNoneE1\r\nDESCRIPTION:No season\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-3@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:breaking Bad S1E3\r\nDESCRIPTION:Cat's\\, in\\; the\\nBag\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-20-1-1@archive-x\r\nDTSTAMP:<D+4>T000000Z\r\nDTSTART;VALUE=DATE:<D+4>\r\nSUMMARY:None S1E1\r\nDESCRIPTION:Untitled\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-12-1-2@archive-x\r\nDTSTAMP:<D+6>T000000Z\r\nDTSTART;VALUE=DATE:<D+6>\r\nSUMMARY:Alpha S1E2\r\nDESCRIPTION:Dated text\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-19-1-1@archive-x\r\nDTSTAMP:<D+10>T000000Z\r\nDTSTART;VALUE=DATE:<D+10>\r\nSUMMARY:Zed ééééééééééééééééééééééééééééééé\r\n ééééééééééééééééééé S1E1\r\nDESCRIPTION:ééééééééééééééééééééééééééééééé\r\n ééééééééééééééééééééééééééééééééééééé\r\n ééééééééééé\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-3@archive-x\r\nDTSTAMP:<D+20>T000000Z\r\nDTSTART;VALUE=DATE:<D+20>\r\nSUMMARY:breaking Bad S3E3\r\nDESCRIPTION:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n x\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-5@archive-x\r\nDTSTAMP:<D+30>T000000Z\r\nDTSTART;VALUE=DATE:<D+30>\r\nSUMMARY:breaking Bad S1E5\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-2@archive-x\r\nDTSTAMP:<D+60>T000000Z\r\nDTSTART;VALUE=DATE:<D+60>\r\nSUMMARY:breaking Bad S3E2\r\nDESCRIPTION:Sixty days on\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-2-1@archive-x\r\nDTSTAMP:<D+91>T000000Z\r\nDTSTART;VALUE=DATE:<D+91>\r\nSUMMARY:breaking Bad S2E1\r\nDESCRIPTION:Late\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-2-2@archive-x\r\nDTSTAMP:<D+200>T000000Z\r\nDTSTART;VALUE=DATE:<D+200>\r\nSUMMARY:breaking Bad S2E2\r\nDESCRIPTION:Far\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  ],
+  "/api/screen/calendar.ics?days=007": [
+   200,
+   "text/calendar; charset=utf-8",
+   "attachment; filename=\"archive-x-airing.ics\"",
+   "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Archive X//Airing//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Archive X: airing\r\nBEGIN:VEVENT\r\nUID:ep-11-1-4@archive-x\r\nDTSTAMP:<D+0>T000000Z\r\nDTSTART;VALUE=DATE:<D+0>\r\nSUMMARY:breaking Bad S1E4\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-1@archive-x\r\nDTSTAMP:<D+1>T000000Z\r\nDTSTART;VALUE=DATE:<D+1>\r\nSUMMARY:breaking Bad S3E1\r\nDESCRIPTION:Tomorrow\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-15-1-1@archive-x\r\nDTSTAMP:<D+2>T000000Z\r\nDTSTART;VALUE=DATE:<D+2>\r\nSUMMARY:Émile\\, the\\; Show S1E1\r\nDESCRIPTION:Ep\\nx\\\\y\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-12-None-1@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:Alpha SNoneE1\r\nDESCRIPTION:No season\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-3@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:breaking Bad S1E3\r\nDESCRIPTION:Cat's\\, in\\; the\\nBag\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-20-1-1@archive-x\r\nDTSTAMP:<D+4>T000000Z\r\nDTSTART;VALUE=DATE:<D+4>\r\nSUMMARY:None S1E1\r\nDESCRIPTION:Untitled\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-12-1-2@archive-x\r\nDTSTAMP:<D+6>T000000Z\r\nDTSTART;VALUE=DATE:<D+6>\r\nSUMMARY:Alpha S1E2\r\nDESCRIPTION:Dated text\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  ],
+  "/api/screen/review": [
+   200,
+   "application/json",
+   "",
+   "{\"items\":[{\"id\":18,\"filename\":\"Amélie (2001) {tmdb-194}.mkv\",\"title\":\"Amélie\",\"state\":\"REVIEW\",\"season\":null,\"episode\":null,\"candidates\":[],\"parsed\":{\"kind\":\"movie\",\"title\":\"Amélie\",\"year\":2001,\"season\":null,\"episode\":null,\"ids\":{\"tmdb\":194,\"imdb\":null}}},{\"id\":16,\"filename\":\"Breaking.Bad.S01E05.720p.HDTV.x264.mkv\",\"title\":\"BB 5\",\"state\":\"REVIEW\",\"season\":1,\"episode\":5,\"candidates\":[{\"id\":1396,\"title\":\"Breaking Bad\",\"score\":0.7,\"year\":2008},{\"id\":2,\"title\":\"Bad\",\"score\":0.56}],\"parsed\":{\"kind\":\"episode\",\"title\":\"Breaking Bad\",\"year\":null,\"season\":1,\"episode\":5,\"ids\":{\"tmdb\":null,\"imdb\":null}}},{\"id\":22,\"filename\":\"C:\\\\Films\\\\Heat (1995)\\\\Heat.1995.tt0113277.mkv\",\"title\":\"Heat\",\"state\":\"REVIEW\",\"season\":null,\"episode\":null,\"candidates\":{\"not\":\"a list\"},\"parsed\":{\"kind\":\"movie\",\"title\":\"Heat\",\"year\":1995,\"season\":null,\"episode\":null,\"ids\":{\"tmdb\":null,\"imdb\":\"tt0113277\"}}},{\"id\":20,\"filename\":\"İstanbul S01E02 [Group].mkv\",\"title\":\"İ\",\"state\":\"REVIEW\",\"season\":1,\"episode\":2,\"candidates\":[1.5,\"x\",null,true,{\"a\":2}],\"parsed\":{\"kind\":\"episode\",\"title\":\"İstanbul\",\"year\":null,\"season\":1,\"episode\":2,\"ids\":{\"tmdb\":null,\"imdb\":null}}},{\"id\":19,\"filename\":null,\"title\":\"no file\",\"state\":\"UNMATCHED\",\"season\":null,\"episode\":null,\"candidates\":[],\"parsed\":{\"kind\":\"movie\",\"title\":\"\",\"year\":null,\"season\":null,\"episode\":null,\"ids\":{\"tmdb\":null,\"imdb\":null}}},{\"id\":17,\"filename\":\"Show Name/Season 2/07.mkv\",\"title\":null,\"state\":\"UNMATCHED\",\"season\":2,\"episode\":7,\"candidates\":[],\"parsed\":{\"kind\":\"episode\",\"title\":\"Show Name\",\"year\":null,\"season\":2,\"episode\":7,\"ids\":{\"tmdb\":null,\"imdb\":null}}},{\"id\":23,\"filename\":\"a\",\"title\":\"short\",\"state\":\"UNMATCHED\",\"season\":null,\"episode\":null,\"candidates\":\"text\",\"parsed\":{\"kind\":\"movie\",\"title\":\"a\",\"year\":null,\"season\":null,\"episode\":null,\"ids\":{\"tmdb\":null,\"imdb\":null}}}]}"
+  ]
+ },
+ "nsfw": {
+  "/api/screen/of-media?ids=1,2,3,4,5,6,7,8,99": [
+   200,
+   "application/json",
+   "",
+   "{\"titles\":[{\"id\":16,\"kind\":\"tv\",\"title\":\"Adult Show\",\"year\":2010,\"poster\":\"https://image.tmdb.org/t/p/w342/a.jpg\",\"videos\":1},{\"id\":11,\"kind\":\"tv\",\"title\":\"breaking Bad\",\"year\":2008,\"poster\":\"http://img/bb.jpg\",\"videos\":1}],\"loose\":[1,2,3,4,5,6,99]}"
+  ],
+  "/api/screen/of-media?ids=%201,%202%20,x,,3,3,007,-1,0,1.5": [
+   200,
+   "application/json",
+   "",
+   "{\"titles\":[{\"id\":16,\"kind\":\"tv\",\"title\":\"Adult Show\",\"year\":2010,\"poster\":\"https://image.tmdb.org/t/p/w342/a.jpg\",\"videos\":1}],\"loose\":[1,2,3,0]}"
+  ],
+  "/api/screen/of-media?ids=7,8": [
+   200,
+   "application/json",
+   "",
+   "{\"titles\":[{\"id\":16,\"kind\":\"tv\",\"title\":\"Adult Show\",\"year\":2010,\"poster\":\"https://image.tmdb.org/t/p/w342/a.jpg\",\"videos\":1},{\"id\":11,\"kind\":\"tv\",\"title\":\"breaking Bad\",\"year\":2008,\"poster\":\"http://img/bb.jpg\",\"videos\":1}],\"loose\":[]}"
+  ],
+  "/api/screen/of-media?ids=13,14,11,12": [
+   200,
+   "application/json",
+   "",
+   "{\"titles\":[],\"loose\":[13,14,11,12]}"
+  ],
+  "/api/screen/of-media?ids=8,3,2": [
+   200,
+   "application/json",
+   "",
+   "{\"titles\":[{\"id\":11,\"kind\":\"tv\",\"title\":\"breaking Bad\",\"year\":2008,\"poster\":\"http://img/bb.jpg\",\"videos\":1}],\"loose\":[3,2]}"
+  ],
+  "/api/screen/of-media?ids=5,4": [
+   200,
+   "application/json",
+   "",
+   "{\"titles\":[],\"loose\":[5,4]}"
+  ],
+  "/api/screen/of-media?ids=": [
+   200,
+   "application/json",
+   "",
+   "{\"titles\":[],\"loose\":[]}"
+  ],
+  "/api/screen/of-media": [
+   200,
+   "application/json",
+   "",
+   "{\"titles\":[],\"loose\":[]}"
+  ],
+  "/api/screen/of-media?ids=abc": [
+   200,
+   "application/json",
+   "",
+   "{\"titles\":[],\"loose\":[]}"
+  ],
+  "/api/screen/calendar.ics": [
+   200,
+   "text/calendar; charset=utf-8",
+   "attachment; filename=\"archive-x-airing.ics\"",
+   "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Archive X//Airing//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Archive X: airing\r\nBEGIN:VEVENT\r\nUID:ep-11-1-4@archive-x\r\nDTSTAMP:<D+0>T000000Z\r\nDTSTART;VALUE=DATE:<D+0>\r\nSUMMARY:breaking Bad S1E4\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-1@archive-x\r\nDTSTAMP:<D+1>T000000Z\r\nDTSTART;VALUE=DATE:<D+1>\r\nSUMMARY:breaking Bad S3E1\r\nDESCRIPTION:Tomorrow\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-3@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:breaking Bad S1E3\r\nDESCRIPTION:Cat's\\, in\\; the\\nBag\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-16-1-1@archive-x\r\nDTSTAMP:<D+5>T000000Z\r\nDTSTART;VALUE=DATE:<D+5>\r\nSUMMARY:Adult Show S1E1\r\nDESCRIPTION:Adult ep\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-3@archive-x\r\nDTSTAMP:<D+20>T000000Z\r\nDTSTART;VALUE=DATE:<D+20>\r\nSUMMARY:breaking Bad S3E3\r\nDESCRIPTION:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n x\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-5@archive-x\r\nDTSTAMP:<D+30>T000000Z\r\nDTSTART;VALUE=DATE:<D+30>\r\nSUMMARY:breaking Bad S1E5\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-2@archive-x\r\nDTSTAMP:<D+60>T000000Z\r\nDTSTART;VALUE=DATE:<D+60>\r\nSUMMARY:breaking Bad S3E2\r\nDESCRIPTION:Sixty days on\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  ],
+  "/api/screen/calendar.ics?days=1": [
+   200,
+   "text/calendar; charset=utf-8",
+   "attachment; filename=\"archive-x-airing.ics\"",
+   "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Archive X//Airing//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Archive X: airing\r\nBEGIN:VEVENT\r\nUID:ep-11-1-4@archive-x\r\nDTSTAMP:<D+0>T000000Z\r\nDTSTART;VALUE=DATE:<D+0>\r\nSUMMARY:breaking Bad S1E4\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-1@archive-x\r\nDTSTAMP:<D+1>T000000Z\r\nDTSTART;VALUE=DATE:<D+1>\r\nSUMMARY:breaking Bad S3E1\r\nDESCRIPTION:Tomorrow\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  ],
+  "/api/screen/calendar.ics?days=0": [
+   200,
+   "text/calendar; charset=utf-8",
+   "attachment; filename=\"archive-x-airing.ics\"",
+   "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Archive X//Airing//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Archive X: airing\r\nBEGIN:VEVENT\r\nUID:ep-11-1-4@archive-x\r\nDTSTAMP:<D+0>T000000Z\r\nDTSTART;VALUE=DATE:<D+0>\r\nSUMMARY:breaking Bad S1E4\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-1@archive-x\r\nDTSTAMP:<D+1>T000000Z\r\nDTSTART;VALUE=DATE:<D+1>\r\nSUMMARY:breaking Bad S3E1\r\nDESCRIPTION:Tomorrow\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  ],
+  "/api/screen/calendar.ics?days=-3": [
+   200,
+   "text/calendar; charset=utf-8",
+   "attachment; filename=\"archive-x-airing.ics\"",
+   "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Archive X//Airing//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Archive X: airing\r\nBEGIN:VEVENT\r\nUID:ep-11-1-4@archive-x\r\nDTSTAMP:<D+0>T000000Z\r\nDTSTART;VALUE=DATE:<D+0>\r\nSUMMARY:breaking Bad S1E4\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-1@archive-x\r\nDTSTAMP:<D+1>T000000Z\r\nDTSTART;VALUE=DATE:<D+1>\r\nSUMMARY:breaking Bad S3E1\r\nDESCRIPTION:Tomorrow\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  ],
+  "/api/screen/calendar.ics?days=4": [
+   200,
+   "text/calendar; charset=utf-8",
+   "attachment; filename=\"archive-x-airing.ics\"",
+   "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Archive X//Airing//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Archive X: airing\r\nBEGIN:VEVENT\r\nUID:ep-11-1-4@archive-x\r\nDTSTAMP:<D+0>T000000Z\r\nDTSTART;VALUE=DATE:<D+0>\r\nSUMMARY:breaking Bad S1E4\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-1@archive-x\r\nDTSTAMP:<D+1>T000000Z\r\nDTSTART;VALUE=DATE:<D+1>\r\nSUMMARY:breaking Bad S3E1\r\nDESCRIPTION:Tomorrow\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-3@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:breaking Bad S1E3\r\nDESCRIPTION:Cat's\\, in\\; the\\nBag\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  ],
+  "/api/screen/calendar.ics?days=30": [
+   200,
+   "text/calendar; charset=utf-8",
+   "attachment; filename=\"archive-x-airing.ics\"",
+   "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Archive X//Airing//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Archive X: airing\r\nBEGIN:VEVENT\r\nUID:ep-11-1-4@archive-x\r\nDTSTAMP:<D+0>T000000Z\r\nDTSTART;VALUE=DATE:<D+0>\r\nSUMMARY:breaking Bad S1E4\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-1@archive-x\r\nDTSTAMP:<D+1>T000000Z\r\nDTSTART;VALUE=DATE:<D+1>\r\nSUMMARY:breaking Bad S3E1\r\nDESCRIPTION:Tomorrow\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-3@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:breaking Bad S1E3\r\nDESCRIPTION:Cat's\\, in\\; the\\nBag\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-16-1-1@archive-x\r\nDTSTAMP:<D+5>T000000Z\r\nDTSTART;VALUE=DATE:<D+5>\r\nSUMMARY:Adult Show S1E1\r\nDESCRIPTION:Adult ep\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-3@archive-x\r\nDTSTAMP:<D+20>T000000Z\r\nDTSTART;VALUE=DATE:<D+20>\r\nSUMMARY:breaking Bad S3E3\r\nDESCRIPTION:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n x\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-5@archive-x\r\nDTSTAMP:<D+30>T000000Z\r\nDTSTART;VALUE=DATE:<D+30>\r\nSUMMARY:breaking Bad S1E5\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  ],
+  "/api/screen/calendar.ics?days=90": [
+   200,
+   "text/calendar; charset=utf-8",
+   "attachment; filename=\"archive-x-airing.ics\"",
+   "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Archive X//Airing//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Archive X: airing\r\nBEGIN:VEVENT\r\nUID:ep-11-1-4@archive-x\r\nDTSTAMP:<D+0>T000000Z\r\nDTSTART;VALUE=DATE:<D+0>\r\nSUMMARY:breaking Bad S1E4\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-1@archive-x\r\nDTSTAMP:<D+1>T000000Z\r\nDTSTART;VALUE=DATE:<D+1>\r\nSUMMARY:breaking Bad S3E1\r\nDESCRIPTION:Tomorrow\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-3@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:breaking Bad S1E3\r\nDESCRIPTION:Cat's\\, in\\; the\\nBag\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-16-1-1@archive-x\r\nDTSTAMP:<D+5>T000000Z\r\nDTSTART;VALUE=DATE:<D+5>\r\nSUMMARY:Adult Show S1E1\r\nDESCRIPTION:Adult ep\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-3@archive-x\r\nDTSTAMP:<D+20>T000000Z\r\nDTSTART;VALUE=DATE:<D+20>\r\nSUMMARY:breaking Bad S3E3\r\nDESCRIPTION:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n x\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-5@archive-x\r\nDTSTAMP:<D+30>T000000Z\r\nDTSTART;VALUE=DATE:<D+30>\r\nSUMMARY:breaking Bad S1E5\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-2@archive-x\r\nDTSTAMP:<D+60>T000000Z\r\nDTSTART;VALUE=DATE:<D+60>\r\nSUMMARY:breaking Bad S3E2\r\nDESCRIPTION:Sixty days on\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  ],
+  "/api/screen/calendar.ics?days=91": [
+   200,
+   "text/calendar; charset=utf-8",
+   "attachment; filename=\"archive-x-airing.ics\"",
+   "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Archive X//Airing//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Archive X: airing\r\nBEGIN:VEVENT\r\nUID:ep-11-1-4@archive-x\r\nDTSTAMP:<D+0>T000000Z\r\nDTSTART;VALUE=DATE:<D+0>\r\nSUMMARY:breaking Bad S1E4\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-1@archive-x\r\nDTSTAMP:<D+1>T000000Z\r\nDTSTART;VALUE=DATE:<D+1>\r\nSUMMARY:breaking Bad S3E1\r\nDESCRIPTION:Tomorrow\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-3@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:breaking Bad S1E3\r\nDESCRIPTION:Cat's\\, in\\; the\\nBag\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-16-1-1@archive-x\r\nDTSTAMP:<D+5>T000000Z\r\nDTSTART;VALUE=DATE:<D+5>\r\nSUMMARY:Adult Show S1E1\r\nDESCRIPTION:Adult ep\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-3@archive-x\r\nDTSTAMP:<D+20>T000000Z\r\nDTSTART;VALUE=DATE:<D+20>\r\nSUMMARY:breaking Bad S3E3\r\nDESCRIPTION:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n x\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-5@archive-x\r\nDTSTAMP:<D+30>T000000Z\r\nDTSTART;VALUE=DATE:<D+30>\r\nSUMMARY:breaking Bad S1E5\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-2@archive-x\r\nDTSTAMP:<D+60>T000000Z\r\nDTSTART;VALUE=DATE:<D+60>\r\nSUMMARY:breaking Bad S3E2\r\nDESCRIPTION:Sixty days on\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-2-1@archive-x\r\nDTSTAMP:<D+91>T000000Z\r\nDTSTART;VALUE=DATE:<D+91>\r\nSUMMARY:breaking Bad S2E1\r\nDESCRIPTION:Late\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  ],
+  "/api/screen/calendar.ics?days=365": [
+   200,
+   "text/calendar; charset=utf-8",
+   "attachment; filename=\"archive-x-airing.ics\"",
+   "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Archive X//Airing//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Archive X: airing\r\nBEGIN:VEVENT\r\nUID:ep-11-1-4@archive-x\r\nDTSTAMP:<D+0>T000000Z\r\nDTSTART;VALUE=DATE:<D+0>\r\nSUMMARY:breaking Bad S1E4\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-1@archive-x\r\nDTSTAMP:<D+1>T000000Z\r\nDTSTART;VALUE=DATE:<D+1>\r\nSUMMARY:breaking Bad S3E1\r\nDESCRIPTION:Tomorrow\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-3@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:breaking Bad S1E3\r\nDESCRIPTION:Cat's\\, in\\; the\\nBag\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-16-1-1@archive-x\r\nDTSTAMP:<D+5>T000000Z\r\nDTSTART;VALUE=DATE:<D+5>\r\nSUMMARY:Adult Show S1E1\r\nDESCRIPTION:Adult ep\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-3@archive-x\r\nDTSTAMP:<D+20>T000000Z\r\nDTSTART;VALUE=DATE:<D+20>\r\nSUMMARY:breaking Bad S3E3\r\nDESCRIPTION:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n x\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-5@archive-x\r\nDTSTAMP:<D+30>T000000Z\r\nDTSTART;VALUE=DATE:<D+30>\r\nSUMMARY:breaking Bad S1E5\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-2@archive-x\r\nDTSTAMP:<D+60>T000000Z\r\nDTSTART;VALUE=DATE:<D+60>\r\nSUMMARY:breaking Bad S3E2\r\nDESCRIPTION:Sixty days on\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-2-1@archive-x\r\nDTSTAMP:<D+91>T000000Z\r\nDTSTART;VALUE=DATE:<D+91>\r\nSUMMARY:breaking Bad S2E1\r\nDESCRIPTION:Late\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-2-2@archive-x\r\nDTSTAMP:<D+200>T000000Z\r\nDTSTART;VALUE=DATE:<D+200>\r\nSUMMARY:breaking Bad S2E2\r\nDESCRIPTION:Far\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  ],
+  "/api/screen/calendar.ics?days=4000": [
+   200,
+   "text/calendar; charset=utf-8",
+   "attachment; filename=\"archive-x-airing.ics\"",
+   "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Archive X//Airing//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Archive X: airing\r\nBEGIN:VEVENT\r\nUID:ep-11-1-4@archive-x\r\nDTSTAMP:<D+0>T000000Z\r\nDTSTART;VALUE=DATE:<D+0>\r\nSUMMARY:breaking Bad S1E4\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-1@archive-x\r\nDTSTAMP:<D+1>T000000Z\r\nDTSTART;VALUE=DATE:<D+1>\r\nSUMMARY:breaking Bad S3E1\r\nDESCRIPTION:Tomorrow\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-3@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:breaking Bad S1E3\r\nDESCRIPTION:Cat's\\, in\\; the\\nBag\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-16-1-1@archive-x\r\nDTSTAMP:<D+5>T000000Z\r\nDTSTART;VALUE=DATE:<D+5>\r\nSUMMARY:Adult Show S1E1\r\nDESCRIPTION:Adult ep\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-3@archive-x\r\nDTSTAMP:<D+20>T000000Z\r\nDTSTART;VALUE=DATE:<D+20>\r\nSUMMARY:breaking Bad S3E3\r\nDESCRIPTION:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n x\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-5@archive-x\r\nDTSTAMP:<D+30>T000000Z\r\nDTSTART;VALUE=DATE:<D+30>\r\nSUMMARY:breaking Bad S1E5\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-2@archive-x\r\nDTSTAMP:<D+60>T000000Z\r\nDTSTART;VALUE=DATE:<D+60>\r\nSUMMARY:breaking Bad S3E2\r\nDESCRIPTION:Sixty days on\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-2-1@archive-x\r\nDTSTAMP:<D+91>T000000Z\r\nDTSTART;VALUE=DATE:<D+91>\r\nSUMMARY:breaking Bad S2E1\r\nDESCRIPTION:Late\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-2-2@archive-x\r\nDTSTAMP:<D+200>T000000Z\r\nDTSTART;VALUE=DATE:<D+200>\r\nSUMMARY:breaking Bad S2E2\r\nDESCRIPTION:Far\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  ],
+  "/api/screen/calendar.ics?days=007": [
+   200,
+   "text/calendar; charset=utf-8",
+   "attachment; filename=\"archive-x-airing.ics\"",
+   "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Archive X//Airing//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Archive X: airing\r\nBEGIN:VEVENT\r\nUID:ep-11-1-4@archive-x\r\nDTSTAMP:<D+0>T000000Z\r\nDTSTART;VALUE=DATE:<D+0>\r\nSUMMARY:breaking Bad S1E4\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-3-1@archive-x\r\nDTSTAMP:<D+1>T000000Z\r\nDTSTART;VALUE=DATE:<D+1>\r\nSUMMARY:breaking Bad S3E1\r\nDESCRIPTION:Tomorrow\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-11-1-3@archive-x\r\nDTSTAMP:<D+3>T000000Z\r\nDTSTART;VALUE=DATE:<D+3>\r\nSUMMARY:breaking Bad S1E3\r\nDESCRIPTION:Cat's\\, in\\; the\\nBag\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:ep-16-1-1@archive-x\r\nDTSTAMP:<D+5>T000000Z\r\nDTSTART;VALUE=DATE:<D+5>\r\nSUMMARY:Adult Show S1E1\r\nDESCRIPTION:Adult ep\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+  ],
+  "/api/screen/review": [
+   200,
+   "application/json",
+   "",
+   "{\"items\":[{\"id\":25,\"filename\":\"Adult.Show.S01E01.mkv\",\"title\":\"adult\",\"state\":\"REVIEW\",\"season\":1,\"episode\":1,\"candidates\":[{\"id\":9,\"title\":\"Adult Show\"}],\"parsed\":{\"kind\":\"episode\",\"title\":\"Adult Show\",\"year\":null,\"season\":1,\"episode\":1,\"ids\":{\"tmdb\":null,\"imdb\":null}}}]}"
+  ]
+ }
+}

@@ -138,6 +138,7 @@ async fn door(extra: impl FnOnce(&Connection)) -> Door {
         native_routes: vec!["source_channels".into(), "studio_family".into(), "library_channels".into()],
         launch_secret: None,
         session_touch_interval: Duration::from_secs(300),
+        rust_jobs: false,
     });
     tokio::spawn(async move {
         let _ = server::serve(l, cfg, std::future::pending()).await;

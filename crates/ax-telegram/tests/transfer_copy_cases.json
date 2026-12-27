@@ -1,0 +1,1172 @@
+{
+ "cases": [
+  {
+   "calls": [
+    [
+     "send_document",
+     [
+      "cover-bytes",
+      "Clip One.mp4.jpg"
+     ],
+     "<b>c</b>",
+     "html",
+     true,
+     true
+    ]
+   ],
+   "files_left": [],
+   "label": "file copy",
+   "mode": "FILE",
+   "result": {
+    "ok": 100
+   }
+  },
+  {
+   "calls": [
+    [
+     "send_document",
+     null,
+     "<b>c</b>",
+     "html",
+     true,
+     true
+    ]
+   ],
+   "cover": null,
+   "files_left": [],
+   "label": "file copy without a cover",
+   "mode": "FILE",
+   "result": {
+    "ok": 100
+   }
+  },
+  {
+   "calls": [
+    [
+     "send_document",
+     null,
+     "<b>c</b>",
+     "html",
+     true,
+     true
+    ]
+   ],
+   "cover": "",
+   "files_left": [],
+   "label": "file copy, empty cover",
+   "mode": "FILE",
+   "result": {
+    "ok": 100
+   }
+  },
+  {
+   "answers": {
+    "document": [
+     {
+      "list": [
+       5,
+       6
+      ]
+     }
+    ]
+   },
+   "calls": [
+    [
+     "send_document",
+     [
+      "cover-bytes",
+      "Clip One.mp4.jpg"
+     ],
+     "<b>c</b>",
+     "html",
+     true,
+     true
+    ]
+   ],
+   "files_left": [],
+   "label": "file copy gives a list",
+   "mode": "FILE",
+   "result": {
+    "ok": 5
+   }
+  },
+  {
+   "answers": {
+    "document": [
+     {
+      "list": []
+     }
+    ]
+   },
+   "calls": [
+    [
+     "send_document",
+     [
+      "cover-bytes",
+      "Clip One.mp4.jpg"
+     ],
+     "<b>c</b>",
+     "html",
+     true,
+     true
+    ]
+   ],
+   "files_left": [],
+   "label": "file copy gives an empty list",
+   "mode": "FILE",
+   "result": {
+    "error": [
+     "IndexError",
+     "list index out of range"
+    ]
+   }
+  },
+  {
+   "answers": {
+    "document": [
+     {
+      "error": {
+       "class": "FloodWaitError",
+       "seconds": 3,
+       "text": "flood"
+      }
+     },
+     {
+      "error": {
+       "class": "RPCError",
+       "text": "A wait of 5 seconds is required"
+      }
+     },
+     {
+      "id": 9
+     }
+    ]
+   },
+   "calls": [
+    [
+     "send_document",
+     [
+      "cover-bytes",
+      "Clip One.mp4.jpg"
+     ],
+     "<b>c</b>",
+     "html",
+     true,
+     true
+    ],
+    [
+     "flood",
+     3
+    ],
+    [
+     "print",
+     "\nTelegram flood wait: 3s. Waiting 5s..."
+    ],
+    [
+     "sleep",
+     5
+    ],
+    [
+     "send_document",
+     [
+      "cover-bytes",
+      "Clip One.mp4.jpg"
+     ],
+     "<b>c</b>",
+     "html",
+     true,
+     true
+    ],
+    [
+     "flood",
+     5
+    ],
+    [
+     "print",
+     "\nTelegram flood wait: 5s. Waiting 7s..."
+    ],
+    [
+     "sleep",
+     7
+    ],
+    [
+     "send_document",
+     [
+      "cover-bytes",
+      "Clip One.mp4.jpg"
+     ],
+     "<b>c</b>",
+     "html",
+     true,
+     true
+    ]
+   ],
+   "files_left": [],
+   "label": "file copy waits out floods",
+   "mode": "FILE",
+   "result": {
+    "ok": 9
+   }
+  },
+  {
+   "answers": {
+    "document": [
+     {
+      "error": {
+       "class": "ValueError",
+       "text": "bad"
+      }
+     }
+    ]
+   },
+   "calls": [
+    [
+     "send_document",
+     [
+      "cover-bytes",
+      "Clip One.mp4.jpg"
+     ],
+     "<b>c</b>",
+     "html",
+     true,
+     true
+    ]
+   ],
+   "files_left": [],
+   "label": "file copy fails",
+   "mode": "FILE",
+   "result": {
+    "error": [
+     "ValueError",
+     "bad"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "send_document",
+     [
+      "cover-bytes",
+      "Source File.mkv.jpg"
+     ],
+     "",
+     "html",
+     true,
+     true
+    ]
+   ],
+   "caption": "",
+   "files_left": [],
+   "label": "file copy of a file",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 1000
+    },
+    "id": 8,
+    "video": false
+   },
+   "mode": "FILE",
+   "result": {
+    "ok": 100
+   }
+  },
+  {
+   "calls": [
+    [
+     "send_existing_video",
+     "cover-bytes",
+     "<b>c</b>"
+    ]
+   ],
+   "files_left": [],
+   "label": "video again with cover",
+   "result": {
+    "ok": 100
+   }
+  },
+  {
+   "calls": [],
+   "cover": null,
+   "files_left": [],
+   "label": "video without a cover",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Telegram Media Manager requires a custom cover for every destination video"
+    ]
+   }
+  },
+  {
+   "answers": {
+    "existing": [
+     {
+      "error": {
+       "class": "FloodWaitError",
+       "seconds": 3,
+       "text": "flood"
+      }
+     }
+    ]
+   },
+   "calls": [
+    [
+     "send_existing_video",
+     "cover-bytes",
+     "<b>c</b>"
+    ]
+   ],
+   "files_left": [],
+   "label": "video send fails, not retried",
+   "result": {
+    "error": [
+     "FloodWaitError",
+     "flood"
+    ]
+   }
+  },
+  {
+   "calls": [],
+   "cover": "",
+   "files_left": [],
+   "label": "file without a cover",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 1000
+    },
+    "id": 8,
+    "video": false
+   },
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Telegram Media Manager requires a custom cover for every destination video"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "  FILE -> VIDEO HIFI: uploading prepared streamable MP4 Out.mp4 (2.0 KB)"
+    ],
+    [
+     "send_local_video",
+     "TMP/prep/Out.mp4",
+     "cover-bytes",
+     "<b>c</b>",
+     [
+      {
+       "width": 1
+      },
+      "Nice.mp4"
+     ],
+     true
+    ]
+   ],
+   "display": "Nice.mp4",
+   "files": {
+    "prep/Out.mp4": 2048
+   },
+   "files_left": [
+    "prep/Out.mp4"
+   ],
+   "label": "prepared upload",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 1000
+    },
+    "id": 8,
+    "video": false
+   },
+   "meta": {
+    "width": 1
+   },
+   "prepared": "TMP/prep/Out.mp4",
+   "result": {
+    "ok": 100
+   }
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "  FILE -> VIDEO HIFI: uploading prepared streamable MP4 Out.mp4 (5.0 B)"
+    ],
+    [
+     "send_local_video",
+     "TMP/prep/Out.mp4",
+     "cover-bytes",
+     "<b>c</b>",
+     [
+      null,
+      "Out.mp4"
+     ],
+     true
+    ]
+   ],
+   "display": "",
+   "files": {
+    "prep/Out.mp4": 5
+   },
+   "files_left": [
+    "prep/Out.mp4"
+   ],
+   "label": "prepared upload, no display name",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 1000
+    },
+    "id": 8,
+    "video": false
+   },
+   "prepared": "TMP/prep/Out.mp4",
+   "result": {
+    "ok": 100
+   }
+  },
+  {
+   "answers": {
+    "local": [
+     {
+      "error": {
+       "class": "FloodWaitError",
+       "seconds": 3,
+       "text": "flood"
+      }
+     },
+     {
+      "id": 4
+     }
+    ]
+   },
+   "calls": [
+    [
+     "print",
+     "  FILE -> VIDEO HIFI: uploading prepared streamable MP4 p.mp4 (9.0 B)"
+    ],
+    [
+     "send_local_video",
+     "TMP/p.mp4",
+     "cover-bytes",
+     "<b>c</b>",
+     [
+      null,
+      "p.mp4"
+     ],
+     true
+    ],
+    [
+     "flood",
+     3
+    ],
+    [
+     "print",
+     "\nTelegram flood wait: 3s. Waiting 5s..."
+    ],
+    [
+     "sleep",
+     5
+    ],
+    [
+     "send_local_video",
+     "TMP/p.mp4",
+     "cover-bytes",
+     "<b>c</b>",
+     [
+      null,
+      "p.mp4"
+     ],
+     true
+    ]
+   ],
+   "files": {
+    "p.mp4": 9
+   },
+   "files_left": [
+    "p.mp4"
+   ],
+   "label": "prepared upload waits out floods",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 1000
+    },
+    "id": 8,
+    "video": false
+   },
+   "prepared": "TMP/p.mp4",
+   "result": {
+    "ok": 4
+   }
+  },
+  {
+   "answers": {
+    "local": [
+     {
+      "error": {
+       "class": "ValueError",
+       "text": "bad"
+      }
+     }
+    ]
+   },
+   "calls": [
+    [
+     "print",
+     "  FILE -> VIDEO HIFI: uploading prepared streamable MP4 p.mp4 (9.0 B)"
+    ],
+    [
+     "send_local_video",
+     "TMP/p.mp4",
+     "cover-bytes",
+     "<b>c</b>",
+     [
+      null,
+      "p.mp4"
+     ],
+     true
+    ]
+   ],
+   "files": {
+    "p.mp4": 9
+   },
+   "files_left": [
+    "p.mp4"
+   ],
+   "label": "prepared upload fails",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 1000
+    },
+    "id": 8,
+    "video": false
+   },
+   "prepared": "TMP/p.mp4",
+   "result": {
+    "error": [
+     "ValueError",
+     "bad"
+    ]
+   }
+  },
+  {
+   "calls": [],
+   "files_left": [],
+   "label": "prepared output missing",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 1000
+    },
+    "id": 8,
+    "video": false
+   },
+   "prepared": "TMP/none.mp4",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "prepared FILE->VIDEO output is missing: TMP/none.mp4"
+    ]
+   }
+  },
+  {
+   "calls": [],
+   "files": {
+    "e.mp4": 0
+   },
+   "files_left": [
+    "e.mp4"
+   ],
+   "label": "prepared output empty",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 1000
+    },
+    "id": 8,
+    "video": false
+   },
+   "prepared": "TMP/e.mp4",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "prepared FILE->VIDEO output is missing: TMP/e.mp4"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "  FILE -> VIDEO: HIFI temporary download + normalize + VIDEO upload."
+    ],
+    [
+     "download",
+     "TMP/work/Source File.mkv"
+    ],
+    [
+     "send_local_video",
+     "TMP/work/Source File.mkv",
+     "cover-bytes",
+     "<b>c</b>",
+     null,
+     true
+    ]
+   ],
+   "files_left": [],
+   "label": "download and upload",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 1000
+    },
+    "id": 8,
+    "video": false
+   },
+   "result": {
+    "ok": 100
+   }
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "  FILE -> VIDEO: HIFI temporary download + normalize + VIDEO upload."
+    ],
+    [
+     "download",
+     "TMP/work/v9.mp4"
+    ],
+    [
+     "send_local_video",
+     "TMP/work/v9.mp4",
+     "cover-bytes",
+     "<b>c</b>",
+     null,
+     true
+    ]
+   ],
+   "files_left": [],
+   "label": "download and upload, no name",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "v9.mp4",
+     "size": 1000
+    },
+    "id": 9,
+    "video": false
+   },
+   "result": {
+    "ok": 100
+   }
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "  FILE -> VIDEO: HIFI temporary download + normalize + VIDEO upload."
+    ],
+    [
+     "download",
+     "TMP/work/Source File.mkv"
+    ],
+    [
+     "send_local_video",
+     "TMP/other.mkv",
+     "cover-bytes",
+     "<b>c</b>",
+     null,
+     true
+    ]
+   ],
+   "download": {
+    "returns": "TMP/other.mkv"
+   },
+   "files": {
+    "other.mkv": 3
+   },
+   "files_left": [],
+   "label": "download elsewhere",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 1000
+    },
+    "id": 8,
+    "video": false
+   },
+   "result": {
+    "ok": 100
+   }
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "  FILE -> VIDEO: HIFI temporary download + normalize + VIDEO upload."
+    ],
+    [
+     "download",
+     "TMP/work/Source File.mkv"
+    ]
+   ],
+   "download": {
+    "returns": null
+   },
+   "files_left": [],
+   "label": "download gives nothing",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 1000
+    },
+    "id": 8,
+    "video": false
+   },
+   "result": {
+    "error": [
+     "RuntimeError",
+     "source file download failed"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "  FILE -> VIDEO: HIFI temporary download + normalize + VIDEO upload."
+    ],
+    [
+     "download",
+     "TMP/work/Source File.mkv"
+    ]
+   ],
+   "download": {
+    "returns": ""
+   },
+   "files_left": [],
+   "label": "download gives an empty path",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 1000
+    },
+    "id": 8,
+    "video": false
+   },
+   "result": {
+    "error": [
+     "RuntimeError",
+     "source file download failed"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "  FILE -> VIDEO: HIFI temporary download + normalize + VIDEO upload."
+    ],
+    [
+     "download",
+     "TMP/work/Source File.mkv"
+    ]
+   ],
+   "download": {
+    "returns": "TMP/gone.mkv"
+   },
+   "files_left": [],
+   "label": "download gives a missing file",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 1000
+    },
+    "id": 8,
+    "video": false
+   },
+   "result": {
+    "error": [
+     "RuntimeError",
+     "source file download failed"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "  FILE -> VIDEO: HIFI temporary download + normalize + VIDEO upload."
+    ],
+    [
+     "download",
+     "TMP/work/Source File.mkv"
+    ]
+   ],
+   "download": {
+    "error": {
+     "class": "ConnectionError",
+     "text": "down"
+    }
+   },
+   "files_left": [],
+   "label": "download fails",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 1000
+    },
+    "id": 8,
+    "video": false
+   },
+   "result": {
+    "error": [
+     "ConnectionError",
+     "down"
+    ]
+   }
+  },
+  {
+   "answers": {
+    "local": [
+     {
+      "error": {
+       "class": "FloodWaitError",
+       "seconds": 3,
+       "text": "flood"
+      }
+     },
+     {
+      "error": {
+       "class": "FloodWaitError",
+       "seconds": 3,
+       "text": "flood"
+      }
+     },
+     {
+      "id": 3
+     }
+    ]
+   },
+   "calls": [
+    [
+     "print",
+     "  FILE -> VIDEO: HIFI temporary download + normalize + VIDEO upload."
+    ],
+    [
+     "download",
+     "TMP/work/Source File.mkv"
+    ],
+    [
+     "send_local_video",
+     "TMP/work/Source File.mkv",
+     "cover-bytes",
+     "<b>c</b>",
+     null,
+     true
+    ],
+    [
+     "flood",
+     3
+    ],
+    [
+     "print",
+     "\nTelegram flood wait: 3s. Waiting 5s..."
+    ],
+    [
+     "sleep",
+     5
+    ],
+    [
+     "send_local_video",
+     "TMP/work/Source File.mkv",
+     "cover-bytes",
+     "<b>c</b>",
+     null,
+     true
+    ],
+    [
+     "flood",
+     3
+    ],
+    [
+     "print",
+     "\nTelegram flood wait: 3s. Waiting 5s..."
+    ],
+    [
+     "sleep",
+     5
+    ],
+    [
+     "send_local_video",
+     "TMP/work/Source File.mkv",
+     "cover-bytes",
+     "<b>c</b>",
+     null,
+     true
+    ]
+   ],
+   "files_left": [],
+   "label": "download, upload waits out floods",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 1000
+    },
+    "id": 8,
+    "video": false
+   },
+   "result": {
+    "ok": 3
+   }
+  },
+  {
+   "answers": {
+    "local": [
+     {
+      "error": {
+       "class": "ValueError",
+       "text": "bad"
+      }
+     }
+    ]
+   },
+   "calls": [
+    [
+     "print",
+     "  FILE -> VIDEO: HIFI temporary download + normalize + VIDEO upload."
+    ],
+    [
+     "download",
+     "TMP/work/Source File.mkv"
+    ],
+    [
+     "send_local_video",
+     "TMP/work/Source File.mkv",
+     "cover-bytes",
+     "<b>c</b>",
+     null,
+     true
+    ]
+   ],
+   "files_left": [],
+   "label": "download, upload fails",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 1000
+    },
+    "id": 8,
+    "video": false
+   },
+   "result": {
+    "error": [
+     "ValueError",
+     "bad"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "  FILE -> VIDEO: HIFI temporary download + normalize + VIDEO upload."
+    ],
+    [
+     "download",
+     "TMP/work/Source File.mkv"
+    ],
+    [
+     "send_local_video",
+     "TMP/work/Source File.mkv",
+     "cover-bytes",
+     "<b>c</b>",
+     null,
+     true
+    ]
+   ],
+   "files_left": [],
+   "label": "another mode is video",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 1000
+    },
+    "id": 8,
+    "video": false
+   },
+   "mode": "BOTH",
+   "result": {
+    "ok": 100
+   }
+  }
+ ]
+}

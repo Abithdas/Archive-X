@@ -1,0 +1,42 @@
+[package]
+name = "ax-telegram"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Telegram for the Rust backend: the TelegramApi trait every Telegram call goes through, and a fake Telegram for tests"
+
+[dependencies]
+# the registry's rows of moved sources still to be deleted (move_cleanup)
+ax-db = { path = "../ax-db" }
+# Python's casefold (safe_message_move's file-name checks)
+ax-core = { path = "../ax-core" }
+# Python's repr of a name in an error text (safe_move)
+ax-config = { path = "../ax-config" }
+# a copied message's file reference, as Python's base64 (safe_message_move)
+base64 = "0.22"
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+tokio = { version = "1", features = ["sync", "time", "process", "io-util", "rt"] }
+# the photo a channel sync sends (channels::normalize_telegram_photo), and a local photo's header (local_scan::image_info)
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp", "tiff"] }
+# the HTML5 named character references, for Python's html.unescape (caption length)
+web_atoms = "0.2"
+# the FloodWait and missing-part texts of an error (send_retry)
+regex = "1"
+# the parallel upload's workers, side by side in one task, and a small file's checksum (part_upload, the fake's upload_bytes)
+futures-util = { version = "0.3", default-features = false, features = ["alloc"] }
+md5 = "0.7"
+# NFC and NFKC of a photo's file name (photo_upload)
+unicode-normalization = "0.1"
+# a photo's fingerprint (photo_upload)
+sha2 = "0.10"
+
+# the range bridge's Date header (range_bridge)
+httpdate = "1"
+
+# the staging folder of a split upload (split_send)
+tempfile = "3"
+
+[dev-dependencies]
+base64 = "0.22"
+sha2 = "0.10"
+tokio = { version = "1", features = ["sync", "rt", "macros", "time", "test-util"] }

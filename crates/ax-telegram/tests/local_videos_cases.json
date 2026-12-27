@@ -1,0 +1,1765 @@
+{
+ "index": [
+  {
+   "channel": "-9000000000001",
+   "name": "a folder indexed, changed, moved and emptied",
+   "results": [
+    {
+     "answer": {
+      "added": 6,
+      "moved": 0,
+      "removed": 0,
+      "videos": 5
+     },
+     "files": [
+      [
+       "-9000000000001",
+       1,
+       "<folder>/a.mp4",
+       100,
+       "2023-11-14T22:13:20",
+       0,
+       0
+      ],
+      [
+       "-9000000000001",
+       2,
+       "<folder>/b.mkv",
+       200,
+       "2023-11-14T22:15:00",
+       0,
+       0
+      ],
+      [
+       "-9000000000001",
+       3,
+       "<folder>/c.avi",
+       300,
+       "2023-11-14T22:16:40",
+       0,
+       0
+      ],
+      [
+       "-9000000000001",
+       4,
+       "<folder>/d1.mp4",
+       50,
+       "2023-11-14T22:18:20",
+       0,
+       0
+      ],
+      [
+       "-9000000000001",
+       5,
+       "<folder>/d2.mp4",
+       50,
+       "2023-11-14T22:18:20",
+       0,
+       0
+      ],
+      [
+       "-9000000000001",
+       6,
+       "<folder>/a.mp4",
+       100,
+       "2023-11-14T22:13:20",
+       0,
+       0
+      ]
+     ],
+     "frames": [],
+     "media": [
+      [
+       "-9000000000001",
+       1,
+       "a.mp4",
+       "a",
+       100,
+       null,
+       1,
+       "SCANNED",
+       "2023-11-14T22:13:20",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ],
+      [
+       "-9000000000001",
+       2,
+       "b.mkv",
+       "b",
+       200,
+       null,
+       1,
+       "SCANNED",
+       "2023-11-14T22:15:00",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ],
+      [
+       "-9000000000001",
+       3,
+       "c.avi",
+       "c",
+       300,
+       null,
+       1,
+       "SCANNED",
+       "2023-11-14T22:16:40",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ],
+      [
+       "-9000000000001",
+       4,
+       "d1.mp4",
+       "d1",
+       50,
+       null,
+       1,
+       "SCANNED",
+       "2023-11-14T22:18:20",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ],
+      [
+       "-9000000000001",
+       5,
+       "d2.mp4",
+       "d2",
+       50,
+       null,
+       1,
+       "SCANNED",
+       "2023-11-14T22:18:20",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ],
+      [
+       "-9000000000001",
+       6,
+       "a.mp4",
+       "a",
+       100,
+       null,
+       1,
+       "SCANNED",
+       "2023-11-14T22:13:20",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ]
+     ],
+     "thumbnails": [],
+     "timelines": []
+    },
+    {
+     "answer": {
+      "added": 0,
+      "moved": 0,
+      "removed": 0,
+      "videos": 5
+     },
+     "files": [
+      [
+       "-9000000000001",
+       1,
+       "<folder>/a.mp4",
+       100,
+       "2023-11-14T22:13:20",
+       0,
+       0
+      ],
+      [
+       "-9000000000001",
+       2,
+       "<folder>/b.mkv",
+       200,
+       "2023-11-14T22:15:00",
+       0,
+       0
+      ],
+      [
+       "-9000000000001",
+       3,
+       "<folder>/c.avi",
+       300,
+       "2023-11-14T22:16:40",
+       0,
+       0
+      ],
+      [
+       "-9000000000001",
+       4,
+       "<folder>/d1.mp4",
+       50,
+       "2023-11-14T22:18:20",
+       0,
+       0
+      ],
+      [
+       "-9000000000001",
+       5,
+       "<folder>/d2.mp4",
+       50,
+       "2023-11-14T22:18:20",
+       0,
+       0
+      ],
+      [
+       "-9000000000001",
+       6,
+       "<folder>/a.mp4",
+       100,
+       "2023-11-14T22:13:20",
+       0,
+       0
+      ]
+     ],
+     "frames": [],
+     "media": [
+      [
+       "-9000000000001",
+       1,
+       "a.mp4",
+       "a",
+       100,
+       null,
+       1,
+       "SCANNED",
+       "2023-11-14T22:13:20",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ],
+      [
+       "-9000000000001",
+       2,
+       "b.mkv",
+       "b",
+       200,
+       null,
+       1,
+       "SCANNED",
+       "2023-11-14T22:15:00",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ],
+      [
+       "-9000000000001",
+       3,
+       "c.avi",
+       "c",
+       300,
+       null,
+       1,
+       "SCANNED",
+       "2023-11-14T22:16:40",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ],
+      [
+       "-9000000000001",
+       4,
+       "d1.mp4",
+       "d1",
+       50,
+       null,
+       1,
+       "SCANNED",
+       "2023-11-14T22:18:20",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ],
+      [
+       "-9000000000001",
+       5,
+       "d2.mp4",
+       "d2",
+       50,
+       null,
+       1,
+       "SCANNED",
+       "2023-11-14T22:18:20",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ],
+      [
+       "-9000000000001",
+       6,
+       "a.mp4",
+       "a",
+       100,
+       null,
+       1,
+       "SCANNED",
+       "2023-11-14T22:13:20",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ]
+     ],
+     "thumbnails": [],
+     "timelines": []
+    },
+    {
+     "answer": {
+      "added": 0,
+      "moved": 2,
+      "removed": 0,
+      "videos": 5
+     },
+     "files": [
+      [
+       "-9000000000001",
+       1,
+       "<folder>/a.mp4",
+       100,
+       "2023-11-14T22:13:20",
+       1,
+       1
+      ],
+      [
+       "-9000000000001",
+       2,
+       "<folder>/b.mkv",
+       201,
+       "2023-11-14T22:15:00",
+       0,
+       0
+      ],
+      [
+       "-9000000000001",
+       3,
+       "<folder>/c.avi",
+       300,
+       "2023-11-14T22:16:50",
+       0,
+       0
+      ],
+      [
+       "-9000000000001",
+       4,
+       "<folder>/e.mp4",
+       50,
+       "2023-11-14T22:18:20",
+       1,
+       1
+      ],
+      [
+       "-9000000000001",
+       5,
+       "<folder>/d2.mp4",
+       50,
+       "2023-11-14T22:18:20",
+       1,
+       1
+      ],
+      [
+       "-9000000000001",
+       6,
+       "<folder>/sub/a2.mp4",
+       100,
+       "2023-11-14T22:13:20",
+       1,
+       1
+      ]
+     ],
+     "frames": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "media": [
+      [
+       "-9000000000001",
+       1,
+       "a.mp4",
+       "a",
+       100,
+       12.5,
+       1,
+       "SCANNED",
+       "2023-11-14T22:13:20",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ],
+      [
+       "-9000000000001",
+       2,
+       "b.mkv",
+       "b",
+       201,
+       null,
+       1,
+       "SCANNED",
+       "2023-11-14T22:15:00",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ],
+      [
+       "-9000000000001",
+       3,
+       "c.avi",
+       "c",
+       300,
+       12.5,
+       1,
+       "SCANNED",
+       "2023-11-14T22:16:40",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ],
+      [
+       "-9000000000001",
+       4,
+       "e.mp4",
+       "d1",
+       50,
+       12.5,
+       1,
+       "SCANNED",
+       "2023-11-14T22:18:20",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ],
+      [
+       "-9000000000001",
+       5,
+       "d2.mp4",
+       "d2",
+       50,
+       12.5,
+       1,
+       "SCANNED",
+       "2023-11-14T22:18:20",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ],
+      [
+       "-9000000000001",
+       6,
+       "a2.mp4",
+       "a",
+       100,
+       12.5,
+       1,
+       "SCANNED",
+       "2023-11-14T22:13:20",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ]
+     ],
+     "thumbnails": [
+      [
+       "-9000000000001",
+       1
+      ],
+      [
+       "-9000000000001",
+       2
+      ],
+      [
+       "-9000000000001",
+       3
+      ],
+      [
+       "-9000000000001",
+       4
+      ],
+      [
+       "-9000000000001",
+       5
+      ],
+      [
+       "-9000000000002",
+       1
+      ]
+     ],
+     "timelines": [
+      [
+       "-9000000000001",
+       1
+      ],
+      [
+       "-9000000000001",
+       2
+      ],
+      [
+       "-9000000000001",
+       3
+      ],
+      [
+       "-9000000000001",
+       4
+      ],
+      [
+       "-9000000000001",
+       5
+      ],
+      [
+       "-9000000000002",
+       1
+      ]
+     ]
+    },
+    {
+     "answer": {
+      "added": 2,
+      "moved": 1,
+      "removed": 4,
+      "videos": 4
+     },
+     "files": [
+      [
+       "-9000000000001",
+       2,
+       "<folder>/b.mkv",
+       201,
+       "2023-11-14T22:15:00",
+       0,
+       0
+      ],
+      [
+       "-9000000000001",
+       3,
+       "<folder>/h.mp4",
+       300,
+       "2023-11-14T22:16:50",
+       0,
+       0
+      ],
+      [
+       "-9000000000001",
+       7,
+       "<folder>/i.mp4",
+       100,
+       "2023-11-14T22:13:20",
+       0,
+       0
+      ],
+      [
+       "-9000000000001",
+       8,
+       "<folder>/j.mp4",
+       50,
+       "2023-11-14T22:18:20",
+       0,
+       0
+      ]
+     ],
+     "frames": [
+      2,
+      3
+     ],
+     "media": [
+      [
+       "-9000000000001",
+       2,
+       "b.mkv",
+       "b",
+       201,
+       null,
+       1,
+       "SCANNED",
+       "2023-11-14T22:15:00",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ],
+      [
+       "-9000000000001",
+       3,
+       "h.mp4",
+       "c",
+       300,
+       12.5,
+       1,
+       "SCANNED",
+       "2023-11-14T22:16:40",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ],
+      [
+       "-9000000000001",
+       7,
+       "i.mp4",
+       "i",
+       100,
+       null,
+       1,
+       "SCANNED",
+       "2023-11-14T22:13:20",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ],
+      [
+       "-9000000000001",
+       8,
+       "j.mp4",
+       "j",
+       50,
+       null,
+       1,
+       "SCANNED",
+       "2023-11-14T22:18:20",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ]
+     ],
+     "thumbnails": [
+      [
+       "-9000000000001",
+       2
+      ],
+      [
+       "-9000000000001",
+       3
+      ],
+      [
+       "-9000000000002",
+       1
+      ]
+     ],
+     "timelines": [
+      [
+       "-9000000000001",
+       2
+      ],
+      [
+       "-9000000000001",
+       3
+      ],
+      [
+       "-9000000000002",
+       1
+      ]
+     ]
+    },
+    {
+     "answer": {
+      "added": 0,
+      "moved": 0,
+      "removed": 4,
+      "videos": 0
+     },
+     "files": [],
+     "frames": [],
+     "media": [],
+     "thumbnails": [
+      [
+       "-9000000000002",
+       1
+      ]
+     ],
+     "timelines": [
+      [
+       "-9000000000002",
+       1
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "files": [
+      [
+       "a.mp4",
+       100,
+       1700000000.0
+      ],
+      [
+       "b.mkv",
+       200,
+       1700000100.5
+      ],
+      [
+       "c.avi",
+       300,
+       1700000200.0
+      ],
+      [
+       "d1.mp4",
+       50,
+       1700000300.0
+      ],
+      [
+       "d2.mp4",
+       50,
+       1700000300.0
+      ]
+     ],
+     "op": "write"
+    },
+    {
+     "op": "index",
+     "paths": [
+      "a.mp4",
+      "b.mkv",
+      "c.avi",
+      "d1.mp4",
+      "d2.mp4",
+      "missing.mp4",
+      "a.mp4"
+     ]
+    },
+    {
+     "op": "index",
+     "paths": [
+      "a.mp4",
+      "b.mkv",
+      "c.avi",
+      "d1.mp4",
+      "d2.mp4"
+     ]
+    },
+    {
+     "op": "sql",
+     "sql": "UPDATE media SET duration=12.5;UPDATE local_video_files SET probed=1,snapshots=1;INSERT INTO thumbnail_cache(source_channel,video_message_id,mime,data,updated_at) VALUES('-9000000000001',1,'image/jpeg',x'00','t'),('-9000000000001',2,'image/jpeg',x'00','t'),('-9000000000001',3,'image/jpeg',x'00','t'),('-9000000000001',4,'image/jpeg',x'00','t'),('-9000000000001',5,'image/jpeg',x'00','t');INSERT INTO timeline_preview_cache(source_channel,video_message_id,path,updated_at) VALUES('-9000000000001',1,'p','t'),('-9000000000001',2,'p','t'),('-9000000000001',3,'p','t'),('-9000000000001',4,'p','t'),('-9000000000001',5,'p','t');INSERT INTO thumbnail_cache(source_channel,video_message_id,mime,data,updated_at) VALUES('-9000000000002',1,'image/jpeg',x'00','t');INSERT INTO timeline_preview_cache(source_channel,video_message_id,path,updated_at) VALUES('-9000000000002',1,'p','t')"
+    },
+    {
+     "mids": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "op": "frames"
+    },
+    {
+     "from": "a.mp4",
+     "op": "move",
+     "to": "sub/a2.mp4"
+    },
+    {
+     "files": [
+      [
+       "b.mkv",
+       201,
+       1700000100.5
+      ],
+      [
+       "c.avi",
+       300,
+       1700000210.0
+      ],
+      [
+       "e.mp4",
+       50,
+       1700000300.0
+      ]
+     ],
+     "op": "write"
+    },
+    {
+     "op": "delete",
+     "paths": [
+      "d1.mp4"
+     ]
+    },
+    {
+     "op": "index",
+     "paths": [
+      "sub/a2.mp4",
+      "b.mkv",
+      "c.avi",
+      "d2.mp4",
+      "e.mp4"
+     ]
+    },
+    {
+     "op": "delete",
+     "paths": [
+      "sub/a2.mp4",
+      "c.avi",
+      "d2.mp4",
+      "e.mp4"
+     ]
+    },
+    {
+     "files": [
+      [
+       "h.mp4",
+       300,
+       1700000210.0
+      ],
+      [
+       "i.mp4",
+       100,
+       1700000000.0
+      ],
+      [
+       "j.mp4",
+       50,
+       1700000300.0
+      ]
+     ],
+     "op": "write"
+    },
+    {
+     "op": "index",
+     "paths": [
+      "b.mkv",
+      "h.mp4",
+      "i.mp4",
+      "j.mp4"
+     ]
+    },
+    {
+     "op": "index",
+     "paths": []
+    }
+   ]
+  },
+  {
+   "channel": "-9000000000001",
+   "name": "two new copies of one missing file",
+   "results": [
+    {
+     "answer": {
+      "added": 1,
+      "moved": 0,
+      "removed": 0,
+      "videos": 1
+     },
+     "files": [
+      [
+       "-9000000000001",
+       1,
+       "<folder>/one.mp4",
+       10,
+       "2023-11-14T22:13:20",
+       0,
+       0
+      ]
+     ],
+     "frames": [],
+     "media": [
+      [
+       "-9000000000001",
+       1,
+       "one.mp4",
+       "one",
+       10,
+       null,
+       1,
+       "SCANNED",
+       "2023-11-14T22:13:20",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ]
+     ],
+     "thumbnails": [],
+     "timelines": []
+    },
+    {
+     "answer": {
+      "added": 1,
+      "moved": 1,
+      "removed": 0,
+      "videos": 2
+     },
+     "files": [
+      [
+       "-9000000000001",
+       1,
+       "<folder>/copy1.mp4",
+       10,
+       "2023-11-14T22:13:20",
+       0,
+       0
+      ],
+      [
+       "-9000000000001",
+       2,
+       "<folder>/copy2.mp4",
+       10,
+       "2023-11-14T22:13:20",
+       0,
+       0
+      ]
+     ],
+     "frames": [],
+     "media": [
+      [
+       "-9000000000001",
+       1,
+       "copy1.mp4",
+       "one",
+       10,
+       null,
+       1,
+       "SCANNED",
+       "2023-11-14T22:13:20",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ],
+      [
+       "-9000000000001",
+       2,
+       "copy2.mp4",
+       "copy2",
+       10,
+       null,
+       1,
+       "SCANNED",
+       "2023-11-14T22:13:20",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ]
+     ],
+     "thumbnails": [],
+     "timelines": []
+    }
+   ],
+   "steps": [
+    {
+     "files": [
+      [
+       "one.mp4",
+       10,
+       1700000000.0
+      ]
+     ],
+     "op": "write"
+    },
+    {
+     "op": "index",
+     "paths": [
+      "one.mp4"
+     ]
+    },
+    {
+     "op": "delete",
+     "paths": [
+      "one.mp4"
+     ]
+    },
+    {
+     "files": [
+      [
+       "copy1.mp4",
+       10,
+       1700000000.0
+      ],
+      [
+       "copy2.mp4",
+       10,
+       1700000000.0
+      ]
+     ],
+     "op": "write"
+    },
+    {
+     "op": "index",
+     "paths": [
+      "copy1.mp4",
+      "copy2.mp4"
+     ]
+    }
+   ]
+  },
+  {
+   "channel": "local-x",
+   "name": "a channel that is not a number keeps its snapshots",
+   "results": [
+    {
+     "answer": {
+      "added": 1,
+      "moved": 0,
+      "removed": 0,
+      "videos": 1
+     },
+     "files": [
+      [
+       "local-x",
+       1,
+       "<folder>/v.mp4",
+       5,
+       "2023-11-14T22:13:20",
+       0,
+       0
+      ]
+     ],
+     "frames": [],
+     "media": [
+      [
+       "local-x",
+       1,
+       "v.mp4",
+       "v",
+       5,
+       null,
+       1,
+       "SCANNED",
+       "2023-11-14T22:13:20",
+       "2026-12-25T10:00:00+00:00",
+       "2026-12-25T10:00:00+00:00"
+      ]
+     ],
+     "thumbnails": [],
+     "timelines": []
+    },
+    {
+     "answer": {
+      "added": 0,
+      "moved": 0,
+      "removed": 1,
+      "videos": 0
+     },
+     "files": [],
+     "frames": [],
+     "media": [],
+     "thumbnails": [
+      [
+       "local-x",
+       1
+      ]
+     ],
+     "timelines": [
+      [
+       "local-x",
+       1
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "files": [
+      [
+       "v.mp4",
+       5,
+       1700000000.0
+      ]
+     ],
+     "op": "write"
+    },
+    {
+     "op": "index",
+     "paths": [
+      "v.mp4"
+     ]
+    },
+    {
+     "op": "sql",
+     "sql": "INSERT INTO thumbnail_cache(source_channel,video_message_id,mime,data,updated_at) VALUES('local-x',1,'image/jpeg',x'00','t');INSERT INTO timeline_preview_cache(source_channel,video_message_id,path,updated_at) VALUES('local-x',1,'p','t')"
+    },
+    {
+     "op": "index",
+     "paths": []
+    }
+   ]
+  }
+ ],
+ "links": [
+  [
+   "link",
+   "linked.mp4",
+   "top.MP4"
+  ],
+  [
+   "link",
+   "linkdir",
+   "sub"
+  ]
+ ],
+ "now": "2026-12-25T10:00:00+00:00",
+ "pure": {
+  "channel_ids": [
+   [
+    0,
+    "-9000000000000"
+   ],
+   [
+    1,
+    "-9000000000001"
+   ],
+   [
+    2,
+    "-9000000000002"
+   ],
+   [
+    12345,
+    "-9000000012345"
+   ]
+  ],
+  "channels": [
+   {
+    "channel": "-9000000000001",
+    "local": true,
+    "source": 1
+   },
+   {
+    "channel": "-9000000000000",
+    "local": false,
+    "source": null
+   },
+   {
+    "channel": "-9000000000002",
+    "local": true,
+    "source": 2
+   },
+   {
+    "channel": "-1001234",
+    "local": false,
+    "source": null
+   },
+   {
+    "channel": "abc",
+    "local": false,
+    "source": null
+   },
+   {
+    "channel": "",
+    "local": false,
+    "source": null
+   },
+   {
+    "channel": " -9000000000005 ",
+    "local": true,
+    "source": 5
+   },
+   {
+    "channel": "-9_000_000_000_010",
+    "local": true,
+    "source": 10
+   },
+   {
+    "channel": "+5",
+    "local": false,
+    "source": null
+   },
+   {
+    "channel": "-99999999999999999999",
+    "local": true,
+    "source": 99999990999999999999
+   }
+  ],
+  "mtimes": [
+   [
+    0,
+    "1970-01-01T00:00:00"
+   ],
+   [
+    1.5,
+    "1970-01-01T00:00:01"
+   ],
+   [
+    1700000000.9,
+    "2023-11-14T22:13:20"
+   ],
+   [
+    -1.5,
+    "1969-12-31T23:59:58"
+   ],
+   [
+    -0.25,
+    "1969-12-31T23:59:59"
+   ],
+   [
+    253402300799,
+    "9999-12-31T23:59:59"
+   ],
+   [
+    951782400,
+    "2000-02-29T00:00:00"
+   ]
+  ],
+  "resolutions": [
+   [
+    0,
+    ""
+   ],
+   [
+    -5,
+    "-5p"
+   ],
+   [
+    1,
+    "1p"
+   ],
+   [
+    480,
+    "480p"
+   ],
+   [
+    719,
+    "719p"
+   ],
+   [
+    720,
+    "720p"
+   ],
+   [
+    1079,
+    "720p"
+   ],
+   [
+    1080,
+    "1080p"
+   ],
+   [
+    1439,
+    "1080p"
+   ],
+   [
+    1440,
+    "1440p"
+   ],
+   [
+    2159,
+    "1440p"
+   ],
+   [
+    2160,
+    "4K"
+   ],
+   [
+    4320,
+    "4K"
+   ]
+  ],
+  "splitext": [
+   [
+    "a.mp4",
+    [
+     "a",
+     ".mp4"
+    ]
+   ],
+   [
+    "Movie_Name.2024.mkv",
+    [
+     "Movie_Name.2024",
+     ".mkv"
+    ]
+   ],
+   [
+    "..hidden",
+    [
+     "..hidden",
+     ""
+    ]
+   ],
+   [
+    ".mp4",
+    [
+     ".mp4",
+     ""
+    ]
+   ],
+   [
+    "a.",
+    [
+     "a",
+     "."
+    ]
+   ],
+   [
+    "noext",
+    [
+     "noext",
+     ""
+    ]
+   ],
+   [
+    "x.tar.gz",
+    [
+     "x.tar",
+     ".gz"
+    ]
+   ],
+   [
+    "__.mp4",
+    [
+     "__",
+     ".mp4"
+    ]
+   ],
+   [
+    "  spaced   name .avi",
+    [
+     "  spaced   name ",
+     ".avi"
+    ]
+   ],
+   [
+    "dir/sub.x/file",
+    [
+     "dir/sub.x/file",
+     ""
+    ]
+   ],
+   [
+    "...",
+    [
+     "...",
+     ""
+    ]
+   ],
+   [
+    "a..b",
+    [
+     "a.",
+     ".b"
+    ]
+   ],
+   [
+    "_._.mp4",
+    [
+     "_._",
+     ".mp4"
+    ]
+   ],
+   [
+    "tab\there　wide.webm",
+    [
+     "tab\there　wide",
+     ".webm"
+    ]
+   ],
+   [
+    "émile.MOV",
+    [
+     "émile",
+     ".MOV"
+    ]
+   ]
+  ],
+  "titles": [
+   [
+    "a.mp4",
+    "a"
+   ],
+   [
+    "Movie_Name.2024.mkv",
+    "Movie Name 2024"
+   ],
+   [
+    "..hidden",
+    "hidden"
+   ],
+   [
+    ".mp4",
+    "mp4"
+   ],
+   [
+    "a.",
+    "a"
+   ],
+   [
+    "noext",
+    "noext"
+   ],
+   [
+    "x.tar.gz",
+    "x tar"
+   ],
+   [
+    "__.mp4",
+    "__.mp4"
+   ],
+   [
+    "  spaced   name .avi",
+    "spaced name"
+   ],
+   [
+    "dir/sub.x/file",
+    "dir/sub x/file"
+   ],
+   [
+    "...",
+    "..."
+   ],
+   [
+    "a..b",
+    "a"
+   ],
+   [
+    "_._.mp4",
+    "_._.mp4"
+   ],
+   [
+    "tab\there　wide.webm",
+    "tab here wide"
+   ],
+   [
+    "émile.MOV",
+    "émile"
+   ]
+  ]
+ },
+ "schema": [
+  "CREATE TABLE local_video_files (\n            channel_id TEXT NOT NULL,\n            message_id INTEGER NOT NULL,\n            path TEXT NOT NULL,\n            size INTEGER NOT NULL DEFAULT 0,\n            mtime TEXT NOT NULL DEFAULT '',\n            probed INTEGER NOT NULL DEFAULT 0,\n            snapshots INTEGER NOT NULL DEFAULT 0,\n            PRIMARY KEY (channel_id, message_id)\n        )",
+  "CREATE TABLE media (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                source_channel TEXT,\n                source_message_id INTEGER,\n                filename TEXT,\n                title TEXT,\n                size INTEGER,\n                duration REAL,\n                width INTEGER,\n                height INTEGER,\n                fps REAL,\n                bitrate INTEGER,\n                codec TEXT,\n                audio_codec TEXT,\n                orientation TEXT,\n                resolution_category TEXT,\n                streamable INTEGER,\n                thumbnail_message_id INTEGER,\n                thumbnail_status TEXT,\n                caption TEXT,\n                identity_key TEXT,\n                oshash TEXT,\n                upload_date TEXT,\n                release_date TEXT,\n                favorite INTEGER DEFAULT 0,\n                status TEXT,\n                created_at TEXT,\n                updated_at TEXT, metadata_source TEXT, provider_scene_id TEXT, provider_updated_at TEXT, metadata_synced_at TEXT, scene_type TEXT, site_name TEXT, site_url TEXT, provider_url TEXT, provider_payload TEXT, identification_state TEXT, video_phash TEXT, uploaded_oshash TEXT, uploaded_probe_json TEXT,\n                UNIQUE(source_channel, source_message_id)\n            )",
+  "CREATE TABLE thumbnail_cache (\n                source_channel TEXT NOT NULL,\n                video_message_id INTEGER NOT NULL,\n                thumbnail_message_id INTEGER,\n                mime TEXT NOT NULL,\n                width INTEGER DEFAULT 0,\n                height INTEGER DEFAULT 0,\n                data BLOB NOT NULL,\n                source TEXT DEFAULT 'telegram',\n                updated_at TEXT NOT NULL, visual_hash TEXT,\n                PRIMARY KEY (source_channel, video_message_id)\n            )",
+  "CREATE TABLE timeline_preview_cache (\n                source_channel TEXT NOT NULL,\n                video_message_id INTEGER NOT NULL,\n                path TEXT NOT NULL,\n                status TEXT NOT NULL DEFAULT 'READY',\n                duration REAL DEFAULT 0,\n                width INTEGER DEFAULT 0,\n                height INTEGER DEFAULT 0,\n                frame_count INTEGER DEFAULT 36,\n                version INTEGER DEFAULT 6,\n                error TEXT,\n                updated_at TEXT NOT NULL, frame_times TEXT, frames_path TEXT,\n                PRIMARY KEY (source_channel, video_message_id)\n            )",
+  "CREATE INDEX idx_media_channel_msg ON media(source_channel, source_message_id)",
+  "CREATE INDEX idx_media_duration_id ON media(duration DESC, id DESC)",
+  "CREATE INDEX idx_media_effective_date_id ON media(COALESCE(NULLIF(upload_date,''),created_at) DESC, id DESC)",
+  "CREATE INDEX idx_media_favorite_upload_date_id ON media(favorite, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_filename_nocase ON media(filename COLLATE NOCASE, id)",
+  "CREATE INDEX idx_media_height_upload_date_id ON media(height, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_identification_state ON media(identification_state)",
+  "CREATE INDEX idx_media_identity ON media(identity_key)",
+  "CREATE INDEX idx_media_metadata_source ON media(metadata_source)",
+  "CREATE INDEX idx_media_resolution ON media(resolution_category)",
+  "CREATE INDEX idx_media_resolution_upload_date_id ON media(resolution_category, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_size_id ON media(size DESC, id DESC)",
+  "CREATE INDEX idx_media_source_channel_date ON media(source_channel, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_source_effective_date_id ON media(source_channel, COALESCE(NULLIF(upload_date,''),created_at) DESC, id DESC)",
+  "CREATE INDEX idx_media_thumbnail_status_id ON media(thumbnail_status, id)",
+  "CREATE INDEX idx_media_thumbnail_updated ON media(thumbnail_status, updated_at)",
+  "CREATE INDEX idx_media_upload ON media(upload_date)",
+  "CREATE INDEX idx_media_upload_date_id ON media(upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_video_phash ON media(video_phash)",
+  "CREATE INDEX idx_thumbnail_cache_updated ON thumbnail_cache(updated_at)",
+  "CREATE INDEX idx_timeline_preview_status\n                ON timeline_preview_cache(status, updated_at)"
+ ],
+ "tree": [
+  [
+   "file",
+   "top.MP4"
+  ],
+  [
+   "file",
+   "pic.Jpg"
+  ],
+  [
+   "file",
+   "notes.txt"
+  ],
+  [
+   "file",
+   ".hidden.mp4"
+  ],
+  [
+   "file",
+   "noext"
+  ],
+  [
+   "file",
+   "a."
+  ],
+  [
+   "file",
+   "clip.M2TS"
+  ],
+  [
+   "file",
+   "x.tiff"
+  ],
+  [
+   "dir",
+   ".git"
+  ],
+  [
+   "file",
+   ".git/inside.mp4"
+  ],
+  [
+   "dir",
+   "$RECYCLE.BIN"
+  ],
+  [
+   "file",
+   "$RECYCLE.BIN/r.mp4"
+  ],
+  [
+   "dir",
+   "Node_Modules"
+  ],
+  [
+   "file",
+   "Node_Modules/n.mp4"
+  ],
+  [
+   "dir",
+   "System Volume Information"
+  ],
+  [
+   "file",
+   "System Volume Information/s.png"
+  ],
+  [
+   "dir",
+   "sub"
+  ],
+  [
+   "file",
+   "sub/one.mkv"
+  ],
+  [
+   "dir",
+   "sub/deeper"
+  ],
+  [
+   "file",
+   "sub/deeper/two.webp"
+  ],
+  [
+   "dir",
+   "skip"
+  ],
+  [
+   "file",
+   "skip/no.mp4"
+  ],
+  [
+   "dir",
+   "skip2"
+  ],
+  [
+   "file",
+   "skip2/kept.mp4"
+  ],
+  [
+   "dir",
+   "sub/skipme"
+  ],
+  [
+   "file",
+   "sub/skipme/no.gif"
+  ]
+ ],
+ "walks": [
+  {
+   "excluded": [],
+   "found": [
+    [
+     "clip.M2TS",
+     "video"
+    ],
+    [
+     "pic.Jpg",
+     "image"
+    ],
+    [
+     "skip/no.mp4",
+     "video"
+    ],
+    [
+     "skip2/kept.mp4",
+     "video"
+    ],
+    [
+     "sub/deeper/two.webp",
+     "image"
+    ],
+    [
+     "sub/one.mkv",
+     "video"
+    ],
+    [
+     "sub/skipme/no.gif",
+     "image"
+    ],
+    [
+     "top.MP4",
+     "video"
+    ],
+    [
+     "x.tiff",
+     "image"
+    ]
+   ],
+   "name": "recursive",
+   "recursive": true
+  },
+  {
+   "excluded": [],
+   "found": [
+    [
+     "clip.M2TS",
+     "video"
+    ],
+    [
+     "pic.Jpg",
+     "image"
+    ],
+    [
+     "top.MP4",
+     "video"
+    ],
+    [
+     "x.tiff",
+     "image"
+    ]
+   ],
+   "name": "not recursive",
+   "recursive": false
+  },
+  {
+   "excluded": [
+    "skip",
+    "sub/skipme",
+    "  ",
+    "",
+    "missing/folder",
+    "./sub/../skip2/.."
+   ],
+   "found": [
+    [
+     "clip.M2TS",
+     "video"
+    ],
+    [
+     "pic.Jpg",
+     "image"
+    ],
+    [
+     "top.MP4",
+     "video"
+    ],
+    [
+     "x.tiff",
+     "image"
+    ]
+   ],
+   "name": "excluded folders",
+   "recursive": true
+  },
+  {
+   "excluded": [
+    "",
+    "  ",
+    "\t"
+   ],
+   "found": [
+    [
+     "clip.M2TS",
+     "video"
+    ],
+    [
+     "pic.Jpg",
+     "image"
+    ],
+    [
+     "skip/no.mp4",
+     "video"
+    ],
+    [
+     "skip2/kept.mp4",
+     "video"
+    ],
+    [
+     "sub/deeper/two.webp",
+     "image"
+    ],
+    [
+     "sub/one.mkv",
+     "video"
+    ],
+    [
+     "sub/skipme/no.gif",
+     "image"
+    ],
+    [
+     "top.MP4",
+     "video"
+    ],
+    [
+     "x.tiff",
+     "image"
+    ]
+   ],
+   "name": "blank exclusions exclude nothing",
+   "recursive": true
+  },
+  {
+   "excluded": [
+    "sk"
+   ],
+   "found": [
+    [
+     "clip.M2TS",
+     "video"
+    ],
+    [
+     "pic.Jpg",
+     "image"
+    ],
+    [
+     "skip/no.mp4",
+     "video"
+    ],
+    [
+     "skip2/kept.mp4",
+     "video"
+    ],
+    [
+     "sub/deeper/two.webp",
+     "image"
+    ],
+    [
+     "sub/one.mkv",
+     "video"
+    ],
+    [
+     "sub/skipme/no.gif",
+     "image"
+    ],
+    [
+     "top.MP4",
+     "video"
+    ],
+    [
+     "x.tiff",
+     "image"
+    ]
+   ],
+   "name": "an excluded name that only starts the same",
+   "recursive": true
+  },
+  {
+   "excluded": [],
+   "found": [
+    [
+     "clip.M2TS",
+     "video"
+    ],
+    [
+     "pic.Jpg",
+     "image"
+    ],
+    [
+     "skip/no.mp4",
+     "video"
+    ],
+    [
+     "skip2/kept.mp4",
+     "video"
+    ],
+    [
+     "sub/deeper/two.webp",
+     "image"
+    ],
+    [
+     "sub/one.mkv",
+     "video"
+    ],
+    [
+     "sub/skipme/no.gif",
+     "image"
+    ],
+    [
+     "top.MP4",
+     "video"
+    ],
+    [
+     "x.tiff",
+     "image"
+    ]
+   ],
+   "links": true,
+   "name": "links are not followed",
+   "recursive": true
+  },
+  {
+   "excluded": [],
+   "found": 3,
+   "limit": 3,
+   "name": "stops at the limit",
+   "recursive": true
+  }
+ ]
+}

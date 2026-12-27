@@ -1,0 +1,1878 @@
+{
+ "diagnose": [
+  {
+   "events": [
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "SOURCE DIAGNOSTICS (why nothing was selected)"
+    ],
+    [
+     "print",
+     "  Channel            : Source (id 5001)"
+    ],
+    [
+     "print",
+     "  Messages read      : 0"
+    ],
+    [
+     "print",
+     "  Native videos      : 0"
+    ],
+    [
+     "print",
+     "  Videos sent as file: 0"
+    ],
+    [
+     "print",
+     "  Images             : 0"
+    ],
+    [
+     "print",
+     "  Other media        : 0"
+    ],
+    [
+     "print",
+     "  Videos without width/height: 0   portrait: 0"
+    ],
+    [
+     "print",
+     "  RESULT: Telegram returned 0 messages - the channel is empty or this account cannot read it."
+    ],
+    [
+     "log",
+     "Telegram Media Manager: source Source: 0 native videos, 0 videos as files, 0 selected (VIDEO)",
+     "WARN"
+    ]
+   ],
+   "messages": [],
+   "name": "empty channel"
+  },
+  {
+   "events": [
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "SOURCE DIAGNOSTICS (why nothing was selected)"
+    ],
+    [
+     "print",
+     "  Channel            : Source (id 5001)"
+    ],
+    [
+     "print",
+     "  Messages read      : 3"
+    ],
+    [
+     "print",
+     "  Native videos      : 0"
+    ],
+    [
+     "print",
+     "  Videos sent as file: 0"
+    ],
+    [
+     "print",
+     "  Images             : 1"
+    ],
+    [
+     "print",
+     "  Other media        : 1"
+    ],
+    [
+     "print",
+     "  Videos without width/height: 0   portrait: 0"
+    ],
+    [
+     "print",
+     "  RESULT: the channel has messages but 0 videos."
+    ],
+    [
+     "log",
+     "Telegram Media Manager: source Source: 0 native videos, 0 videos as files, 0 selected (VIDEO)",
+     "WARN"
+    ]
+   ],
+   "messages": [
+    [
+     1,
+     {
+      "h": 0,
+      "kind": "image",
+      "w": 0
+     }
+    ],
+    [
+     1,
+     {
+      "h": 0,
+      "kind": "text",
+      "w": 0
+     }
+    ],
+    [
+     1,
+     {
+      "h": 0,
+      "kind": "other",
+      "w": 0
+     }
+    ]
+   ],
+   "name": "no videos"
+  },
+  {
+   "events": [
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "SOURCE DIAGNOSTICS (why nothing was selected)"
+    ],
+    [
+     "print",
+     "  Channel            : Source (id 5001)"
+    ],
+    [
+     "print",
+     "  Messages read      : 2"
+    ],
+    [
+     "print",
+     "  Native videos      : 0"
+    ],
+    [
+     "print",
+     "  Videos sent as file: 2"
+    ],
+    [
+     "print",
+     "  Images             : 0"
+    ],
+    [
+     "print",
+     "  Other media        : 0"
+    ],
+    [
+     "print",
+     "  Videos without width/height: 1   portrait: 1"
+    ],
+    [
+     "print",
+     "  RESULT: all videos are sent as FILES. Start again and choose SOURCE type 2 (FILE)."
+    ],
+    [
+     "log",
+     "Telegram Media Manager: source Source: 0 native videos, 2 videos as files, 0 selected (VIDEO)",
+     "WARN"
+    ]
+   ],
+   "messages": [
+    [
+     1,
+     {
+      "h": 1920,
+      "kind": "file",
+      "w": 1080
+     }
+    ],
+    [
+     1,
+     {
+      "h": 0,
+      "kind": "file",
+      "w": 0
+     }
+    ]
+   ],
+   "mode": "VIDEO",
+   "name": "files only, VIDEO asked"
+  },
+  {
+   "events": [
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "SOURCE DIAGNOSTICS (why nothing was selected)"
+    ],
+    [
+     "print",
+     "  Channel            : Source (id 5001)"
+    ],
+    [
+     "print",
+     "  Messages read      : 1"
+    ],
+    [
+     "print",
+     "  Native videos      : 1"
+    ],
+    [
+     "print",
+     "  Videos sent as file: 0"
+    ],
+    [
+     "print",
+     "  Images             : 0"
+    ],
+    [
+     "print",
+     "  Other media        : 0"
+    ],
+    [
+     "print",
+     "  Videos without width/height: 0   portrait: 0"
+    ],
+    [
+     "print",
+     "  RESULT: all videos are native Telegram videos. Start again and choose SOURCE type 1 (VIDEO)."
+    ],
+    [
+     "log",
+     "Telegram Media Manager: source Source: 1 native videos, 0 videos as files, 0 selected (FILE)",
+     "WARN"
+    ]
+   ],
+   "messages": [
+    [
+     1,
+     {
+      "h": 1080,
+      "kind": "video",
+      "w": 1920
+     }
+    ]
+   ],
+   "mode": "FILE",
+   "name": "native only, FILE asked"
+  },
+  {
+   "events": [
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "SOURCE DIAGNOSTICS (why nothing was selected)"
+    ],
+    [
+     "print",
+     "  Channel            : Source (id 5001)"
+    ],
+    [
+     "print",
+     "  Messages read      : 3"
+    ],
+    [
+     "print",
+     "  Native videos      : 2"
+    ],
+    [
+     "print",
+     "  Videos sent as file: 1"
+    ],
+    [
+     "print",
+     "  Images             : 0"
+    ],
+    [
+     "print",
+     "  Other media        : 0"
+    ],
+    [
+     "print",
+     "  Videos without width/height: 1   portrait: 0"
+    ],
+    [
+     "print",
+     "  RESULT: videos exist, but none is portrait (or their size is unknown). Use the Content mover for videos of any orientation."
+    ],
+    [
+     "log",
+     "Telegram Media Manager: source Source: 2 native videos, 1 videos as files, 0 selected (VIDEO)",
+     "WARN"
+    ]
+   ],
+   "messages": [
+    [
+     1,
+     {
+      "h": 1080,
+      "kind": "video",
+      "w": 1920
+     }
+    ],
+    [
+     1,
+     {
+      "h": 500,
+      "kind": "video",
+      "w": 0
+     }
+    ],
+    [
+     1,
+     {
+      "h": 1000,
+      "kind": "file",
+      "w": 1000
+     }
+    ]
+   ],
+   "mode": "VIDEO",
+   "name": "no portrait"
+  },
+  {
+   "any": true,
+   "events": [
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "SOURCE DIAGNOSTICS (why nothing was selected)"
+    ],
+    [
+     "print",
+     "  Channel            : Source (id 5001)"
+    ],
+    [
+     "print",
+     "  Messages read      : 2"
+    ],
+    [
+     "print",
+     "  Native videos      : 1"
+    ],
+    [
+     "print",
+     "  Videos sent as file: 1"
+    ],
+    [
+     "print",
+     "  Images             : 0"
+    ],
+    [
+     "print",
+     "  Other media        : 0"
+    ],
+    [
+     "print",
+     "  Videos without width/height: 0   portrait: 2"
+    ],
+    [
+     "print",
+     "  RESULT: videos exist but none matched the selected source type; check the choice above."
+    ],
+    [
+     "log",
+     "Telegram Media Manager: source Source: 1 native videos, 1 videos as files, 0 selected (VIDEO)",
+     "WARN"
+    ]
+   ],
+   "messages": [
+    [
+     1,
+     {
+      "h": 1920,
+      "kind": "video",
+      "w": 1080
+     }
+    ],
+    [
+     1,
+     {
+      "h": 1920,
+      "kind": "file",
+      "w": 1080
+     }
+    ]
+   ],
+   "mode": "VIDEO",
+   "name": "any orientation"
+  },
+  {
+   "events": [
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "SOURCE DIAGNOSTICS (why nothing was selected)"
+    ],
+    [
+     "print",
+     "  Channel            : Source (id 5001)"
+    ],
+    [
+     "print",
+     "  Messages read      : 2"
+    ],
+    [
+     "print",
+     "  Native videos      : 1"
+    ],
+    [
+     "print",
+     "  Videos sent as file: 1"
+    ],
+    [
+     "print",
+     "  Images             : 0"
+    ],
+    [
+     "print",
+     "  Other media        : 0"
+    ],
+    [
+     "print",
+     "  Videos without width/height: 0   portrait: 2"
+    ],
+    [
+     "print",
+     "  RESULT: videos exist, but none is portrait (or their size is unknown). Use the Content mover for videos of any orientation."
+    ],
+    [
+     "log",
+     "Telegram Media Manager: source Source: 1 native videos, 1 videos as files, 0 selected (FILE)",
+     "WARN"
+    ]
+   ],
+   "messages": [
+    [
+     1,
+     {
+      "h": 1920,
+      "kind": "video",
+      "w": 1080
+     }
+    ],
+    [
+     1,
+     {
+      "h": 1920,
+      "kind": "file",
+      "w": 1080
+     }
+    ]
+   ],
+   "mode": "FILE",
+   "name": "portrait but none matched"
+  },
+  {
+   "error_at": 1,
+   "events": [
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "SOURCE DIAGNOSTICS (why nothing was selected)"
+    ],
+    [
+     "print",
+     "  Channel            : Source (id 5001)"
+    ],
+    [
+     "print",
+     "  Could not read the channel: ConnectionError: Connection to Telegram failed"
+    ]
+   ],
+   "messages": [
+    [
+     1,
+     {
+      "h": 0,
+      "kind": "video",
+      "w": 0
+     }
+    ],
+    [
+     1,
+     {
+      "h": 0,
+      "kind": "image",
+      "w": 0
+     }
+    ]
+   ],
+   "name": "an error part way"
+  },
+  {
+   "error_at": 0,
+   "events": [
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "SOURCE DIAGNOSTICS (why nothing was selected)"
+    ],
+    [
+     "print",
+     "  Channel            : Source (id 5001)"
+    ],
+    [
+     "print",
+     "  Could not read the channel: ConnectionError: Connection to Telegram failed"
+    ]
+   ],
+   "messages": [],
+   "name": "an error at once"
+  },
+  {
+   "db": false,
+   "events": [
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "SOURCE DIAGNOSTICS (why nothing was selected)"
+    ],
+    [
+     "print",
+     "  Channel            : Source (id 5001)"
+    ],
+    [
+     "print",
+     "  Messages read      : 1"
+    ],
+    [
+     "print",
+     "  Native videos      : 1"
+    ],
+    [
+     "print",
+     "  Videos sent as file: 0"
+    ],
+    [
+     "print",
+     "  Images             : 0"
+    ],
+    [
+     "print",
+     "  Other media        : 0"
+    ],
+    [
+     "print",
+     "  Videos without width/height: 0   portrait: 1"
+    ],
+    [
+     "print",
+     "  RESULT: videos exist, but none is portrait (or their size is unknown). Use the Content mover for videos of any orientation."
+    ]
+   ],
+   "messages": [
+    [
+     1,
+     {
+      "h": 20,
+      "kind": "video",
+      "w": 10
+     }
+    ]
+   ],
+   "name": "no database"
+  },
+  {
+   "events": [
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "SOURCE DIAGNOSTICS (why nothing was selected)"
+    ],
+    [
+     "print",
+     "  Channel            : chan_u (id 5001)"
+    ],
+    [
+     "print",
+     "  Messages read      : 1"
+    ],
+    [
+     "print",
+     "  Native videos      : 1"
+    ],
+    [
+     "print",
+     "  Videos sent as file: 0"
+    ],
+    [
+     "print",
+     "  Images             : 0"
+    ],
+    [
+     "print",
+     "  Other media        : 0"
+    ],
+    [
+     "print",
+     "  Videos without width/height: 1   portrait: 0"
+    ],
+    [
+     "print",
+     "  RESULT: videos exist, but none is portrait (or their size is unknown). Use the Content mover for videos of any orientation."
+    ],
+    [
+     "log",
+     "Telegram Media Manager: source chan_u: 1 native videos, 0 videos as files, 0 selected (VIDEO)",
+     "WARN"
+    ]
+   ],
+   "messages": [
+    [
+     1,
+     {
+      "h": 0,
+      "kind": "video",
+      "w": 0
+     }
+    ]
+   ],
+   "name": "a username, no title",
+   "title": null,
+   "username": "chan_u"
+  },
+  {
+   "events": [
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "SOURCE DIAGNOSTICS (why nothing was selected)"
+    ],
+    [
+     "print",
+     "  Channel            : Source (id ?)"
+    ],
+    [
+     "print",
+     "  Messages read      : 1"
+    ],
+    [
+     "print",
+     "  Native videos      : 1"
+    ],
+    [
+     "print",
+     "  Videos sent as file: 0"
+    ],
+    [
+     "print",
+     "  Images             : 0"
+    ],
+    [
+     "print",
+     "  Other media        : 0"
+    ],
+    [
+     "print",
+     "  Videos without width/height: 1   portrait: 0"
+    ],
+    [
+     "print",
+     "  RESULT: videos exist, but none is portrait (or their size is unknown). Use the Content mover for videos of any orientation."
+    ],
+    [
+     "log",
+     "Telegram Media Manager: source Source: 1 native videos, 0 videos as files, 0 selected (VIDEO)",
+     "WARN"
+    ]
+   ],
+   "id": "none",
+   "messages": [
+    [
+     1,
+     {
+      "h": 0,
+      "kind": "video",
+      "w": 0
+     }
+    ]
+   ],
+   "name": "no id"
+  },
+  {
+   "events": [
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "SOURCE DIAGNOSTICS (why nothing was selected)"
+    ],
+    [
+     "print",
+     "  Channel            : Source (id 5001)"
+    ],
+    [
+     "print",
+     "  Messages read      : 2,235"
+    ],
+    [
+     "print",
+     "  Native videos      : 1,001"
+    ],
+    [
+     "print",
+     "  Videos sent as file: 0"
+    ],
+    [
+     "print",
+     "  Images             : 0"
+    ],
+    [
+     "print",
+     "  Other media        : 0"
+    ],
+    [
+     "print",
+     "  Videos without width/height: 0   portrait: 1,001"
+    ],
+    [
+     "print",
+     "  RESULT: videos exist, but none is portrait (or their size is unknown). Use the Content mover for videos of any orientation."
+    ],
+    [
+     "log",
+     "Telegram Media Manager: source Source: 1001 native videos, 0 videos as files, 0 selected (VIDEO)",
+     "WARN"
+    ]
+   ],
+   "messages": [
+    [
+     1234,
+     {
+      "h": 0,
+      "kind": "text",
+      "w": 0
+     }
+    ],
+    [
+     1001,
+     {
+      "h": 2,
+      "kind": "video",
+      "w": 1
+     }
+    ]
+   ],
+   "mode": "VIDEO",
+   "name": "many messages"
+  },
+  {
+   "events": [
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "SOURCE DIAGNOSTICS (why nothing was selected)"
+    ],
+    [
+     "print",
+     "  Channel            : Source (id 5001)"
+    ],
+    [
+     "print",
+     "  Messages read      : 50,000 (first 50,000 messages)"
+    ],
+    [
+     "print",
+     "  Native videos      : 0"
+    ],
+    [
+     "print",
+     "  Videos sent as file: 0"
+    ],
+    [
+     "print",
+     "  Images             : 0"
+    ],
+    [
+     "print",
+     "  Other media        : 0"
+    ],
+    [
+     "print",
+     "  Videos without width/height: 0   portrait: 0"
+    ],
+    [
+     "print",
+     "  RESULT: the channel has messages but 0 videos."
+    ],
+    [
+     "log",
+     "Telegram Media Manager: source Source: 0 native videos, 0 videos as files, 0 selected (VIDEO)",
+     "WARN"
+    ]
+   ],
+   "messages": [
+    [
+     50000,
+     {
+      "h": 0,
+      "kind": "text",
+      "w": 0
+     }
+    ]
+   ],
+   "mode": "VIDEO",
+   "name": "fifty thousand messages"
+  },
+  {
+   "events": [
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "SOURCE DIAGNOSTICS (why nothing was selected)"
+    ],
+    [
+     "print",
+     "  Channel            : Source (id 5001)"
+    ],
+    [
+     "print",
+     "  Messages read      : 50,000 (first 50,000 messages)"
+    ],
+    [
+     "print",
+     "  Native videos      : 1"
+    ],
+    [
+     "print",
+     "  Videos sent as file: 0"
+    ],
+    [
+     "print",
+     "  Images             : 0"
+    ],
+    [
+     "print",
+     "  Other media        : 0"
+    ],
+    [
+     "print",
+     "  Videos without width/height: 0   portrait: 1"
+    ],
+    [
+     "print",
+     "  RESULT: videos exist, but none is portrait (or their size is unknown). Use the Content mover for videos of any orientation."
+    ],
+    [
+     "log",
+     "Telegram Media Manager: source Source: 1 native videos, 0 videos as files, 0 selected (VIDEO)",
+     "WARN"
+    ]
+   ],
+   "messages": [
+    [
+     49999,
+     {
+      "h": 0,
+      "kind": "text",
+      "w": 0
+     }
+    ],
+    [
+     2,
+     {
+      "h": 2,
+      "kind": "video",
+      "w": 1
+     }
+    ]
+   ],
+   "mode": "VIDEO",
+   "name": "more than fifty thousand messages"
+  },
+  {
+   "events": [
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "SOURCE DIAGNOSTICS (why nothing was selected)"
+    ],
+    [
+     "print",
+     "  Channel            : Source (id 5001)"
+    ],
+    [
+     "print",
+     "  Messages read      : 1"
+    ],
+    [
+     "print",
+     "  Native videos      : 1"
+    ],
+    [
+     "print",
+     "  Videos sent as file: 0"
+    ],
+    [
+     "print",
+     "  Images             : 0"
+    ],
+    [
+     "print",
+     "  Other media        : 0"
+    ],
+    [
+     "print",
+     "  Videos without width/height: 1   portrait: 0"
+    ],
+    [
+     "print",
+     "  RESULT: videos exist, but none is portrait (or their size is unknown). Use the Content mover for videos of any orientation."
+    ],
+    [
+     "log",
+     "Telegram Media Manager: source Source: 1 native videos, 0 videos as files, 0 selected (VIDEO)",
+     "WARN"
+    ]
+   ],
+   "messages": [
+    [
+     1,
+     {
+      "h": 0,
+      "kind": "video",
+      "w": 500
+     }
+    ]
+   ],
+   "mode": "VIDEO",
+   "name": "a width but no height"
+  },
+  {
+   "events": [
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "SOURCE DIAGNOSTICS (why nothing was selected)"
+    ],
+    [
+     "print",
+     "  Channel            : Source (id 5001)"
+    ],
+    [
+     "print",
+     "  Messages read      : 1"
+    ],
+    [
+     "print",
+     "  Native videos      : 0"
+    ],
+    [
+     "print",
+     "  Videos sent as file: 1"
+    ],
+    [
+     "print",
+     "  Images             : 0"
+    ],
+    [
+     "print",
+     "  Other media        : 0"
+    ],
+    [
+     "print",
+     "  Videos without width/height: 0   portrait: 0"
+    ],
+    [
+     "print",
+     "  RESULT: videos exist, but none is portrait (or their size is unknown). Use the Content mover for videos of any orientation."
+    ],
+    [
+     "log",
+     "Telegram Media Manager: source Source: 0 native videos, 1 videos as files, 0 selected (FILE)",
+     "WARN"
+    ]
+   ],
+   "messages": [
+    [
+     1,
+     {
+      "h": 1080,
+      "kind": "file",
+      "w": 1920
+     }
+    ]
+   ],
+   "mode": "FILE",
+   "name": "files only, FILE asked"
+  }
+ ],
+ "load": [
+  {
+   "name": "all present",
+   "path": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "path_before": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "pillow": true,
+   "preflight": {
+    "av": {
+     "error": "",
+     "ok": true,
+     "version": "12.0"
+    },
+    "cryptg": {
+     "error": "",
+     "ok": true,
+     "optional": true,
+     "version": "0.4"
+    },
+    "ffmpeg": {
+     "ok": true,
+     "path": "/usr/bin/ffmpeg"
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/usr/bin/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "",
+     "ok": true,
+     "version": "11.1"
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "",
+     "ok": true,
+     "version": "1.36"
+    },
+    "thumbnails_ok": true
+   },
+   "reason": null,
+   "startup_errors": [],
+   "summary": [
+    "Dependency check (Python: /opt/py/bin/python3)",
+    "  Telethon  OK 1.36",
+    "  PyAV      OK 12.0",
+    "  Pillow    OK 11.1",
+    "  cryptg    OK 0.4",
+    "  FFmpeg    OK /usr/bin/ffmpeg",
+    "  FFprobe   OK /usr/bin/ffprobe"
+   ]
+  },
+  {
+   "name": "no PyAV",
+   "path": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "path_before": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "pillow": true,
+   "preflight": {
+    "av": {
+     "error": "DLL load failed",
+     "ok": false,
+     "version": null
+    },
+    "cryptg": {
+     "error": "",
+     "ok": true,
+     "optional": true,
+     "version": "0.4"
+    },
+    "ffmpeg": {
+     "ok": true,
+     "path": "/usr/bin/ffmpeg"
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/usr/bin/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "",
+     "ok": true,
+     "version": "11.1"
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "",
+     "ok": true,
+     "version": "1.36"
+    },
+    "thumbnails_ok": true
+   },
+   "reason": null,
+   "startup_errors": [],
+   "summary": [
+    "Dependency check (Python: /opt/py/bin/python3)",
+    "  Telethon  OK 1.36",
+    "  PyAV      MISSING",
+    "  Pillow    OK 11.1",
+    "  cryptg    OK 0.4",
+    "  FFmpeg    OK /usr/bin/ffmpeg",
+    "  FFprobe   OK /usr/bin/ffprobe",
+    "  PyAV import error: DLL load failed",
+    "  Fix: close the app and run Setup-And-Run.ps1; it installs only missing packages and does not reinstall healthy PyAV.",
+    "  PyAV is unavailable; internal media features will use external FFmpeg only for operations PyAV cannot perform."
+   ]
+  },
+  {
+   "name": "no Pillow, no PyAV",
+   "path": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "path_before": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "pillow": false,
+   "preflight": {
+    "av": {
+     "error": "DLL load failed",
+     "ok": false,
+     "version": null
+    },
+    "cryptg": {
+     "error": "",
+     "ok": true,
+     "optional": true,
+     "version": "0.4"
+    },
+    "ffmpeg": {
+     "ok": true,
+     "path": "/usr/bin/ffmpeg"
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/usr/bin/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "No module named 'PIL'",
+     "ok": false,
+     "version": null
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "",
+     "ok": true,
+     "version": "1.36"
+    },
+    "thumbnails_ok": false
+   },
+   "reason": "thumbnail generation unavailable: PyAV and Pillow not available/healthy in this Python (DLL load failed; No module named 'PIL'). Fix: \"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+   "startup_errors": [],
+   "summary": [
+    "Dependency check (Python: /opt/py/bin/python3)",
+    "  Telethon  OK 1.36",
+    "  PyAV      MISSING",
+    "  Pillow    MISSING",
+    "  cryptg    OK 0.4",
+    "  FFmpeg    OK /usr/bin/ffmpeg",
+    "  FFprobe   OK /usr/bin/ffprobe",
+    "  PyAV import error: DLL load failed",
+    "  Pillow import error: No module named 'PIL'",
+    "  Fix: close the app and run Setup-And-Run.ps1; it installs only missing packages and does not reinstall healthy PyAV.",
+    "  PyAV is unavailable; internal media features will use external FFmpeg only for operations PyAV cannot perform."
+   ]
+  },
+  {
+   "name": "no Telethon",
+   "path": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "path_before": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "pillow": true,
+   "preflight": {
+    "av": {
+     "error": "",
+     "ok": true,
+     "version": "12.0"
+    },
+    "cryptg": {
+     "error": "",
+     "ok": true,
+     "optional": true,
+     "version": "0.4"
+    },
+    "ffmpeg": {
+     "ok": true,
+     "path": "/usr/bin/ffmpeg"
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/usr/bin/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "",
+     "ok": true,
+     "version": "11.1"
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "No module named 'telethon'",
+     "ok": false,
+     "version": null
+    },
+    "thumbnails_ok": false
+   },
+   "reason": "thumbnail generation unavailable:  not available/healthy in this Python (). Fix: \"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+   "startup_errors": [
+    "Telethon cannot be imported: No module named 'telethon'. Fix: \"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\""
+   ],
+   "summary": [
+    "Dependency check (Python: /opt/py/bin/python3)",
+    "  Telethon  MISSING",
+    "  PyAV      OK 12.0",
+    "  Pillow    OK 11.1",
+    "  cryptg    OK 0.4",
+    "  FFmpeg    OK /usr/bin/ffmpeg",
+    "  FFprobe   OK /usr/bin/ffprobe",
+    "  Telethon import error: No module named 'telethon'",
+    "  Fix: close the app and run Setup-And-Run.ps1; it installs only missing packages and does not reinstall healthy PyAV."
+   ]
+  },
+  {
+   "name": "nothing",
+   "path": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "path_before": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "pillow": false,
+   "preflight": {
+    "av": {
+     "error": "DLL load failed",
+     "ok": false,
+     "version": null
+    },
+    "cryptg": {
+     "error": "No module named 'cryptg'",
+     "ok": false,
+     "optional": true,
+     "version": null
+    },
+    "ffmpeg": {
+     "ok": false,
+     "path": ""
+    },
+    "ffprobe": {
+     "ok": false,
+     "path": ""
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "No module named 'PIL'",
+     "ok": false,
+     "version": null
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "No module named 'telethon'",
+     "ok": false,
+     "version": null
+    },
+    "thumbnails_ok": false
+   },
+   "reason": "thumbnail generation unavailable: PyAV and Pillow not available/healthy in this Python (DLL load failed; No module named 'PIL'). Fix: \"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+   "startup_errors": [
+    "Telethon cannot be imported: No module named 'telethon'. Fix: \"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\""
+   ],
+   "summary": [
+    "Dependency check (Python: /opt/py/bin/python3)",
+    "  Telethon  MISSING",
+    "  PyAV      MISSING",
+    "  Pillow    MISSING",
+    "  cryptg    MISSING",
+    "  FFmpeg    MISSING",
+    "  FFprobe   MISSING",
+    "  Telethon import error: No module named 'telethon'",
+    "  PyAV import error: DLL load failed",
+    "  Pillow import error: No module named 'PIL'",
+    "  cryptg is optional; installing it can reduce Telethon crypto CPU overhead during heavy media transfers.",
+    "  Fix: close the app and run Setup-And-Run.ps1; it installs only missing packages and does not reinstall healthy PyAV.",
+    "  PyAV is unavailable; internal media features will use external FFmpeg only for operations PyAV cannot perform.",
+    "  External FFmpeg fallback is unavailable; core PyAV media operations remain available when PyAV is healthy."
+   ]
+  },
+  {
+   "name": "no cryptg",
+   "path": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "path_before": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "pillow": true,
+   "preflight": {
+    "av": {
+     "error": "",
+     "ok": true,
+     "version": "12.0"
+    },
+    "cryptg": {
+     "error": "No module named 'cryptg'",
+     "ok": false,
+     "optional": true,
+     "version": null
+    },
+    "ffmpeg": {
+     "ok": true,
+     "path": "/usr/bin/ffmpeg"
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/usr/bin/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "",
+     "ok": true,
+     "version": "11.1"
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "",
+     "ok": true,
+     "version": "1.36"
+    },
+    "thumbnails_ok": true
+   },
+   "reason": null,
+   "startup_errors": [],
+   "summary": [
+    "Dependency check (Python: /opt/py/bin/python3)",
+    "  Telethon  OK 1.36",
+    "  PyAV      OK 12.0",
+    "  Pillow    OK 11.1",
+    "  cryptg    MISSING",
+    "  FFmpeg    OK /usr/bin/ffmpeg",
+    "  FFprobe   OK /usr/bin/ffprobe",
+    "  cryptg is optional; installing it can reduce Telethon crypto CPU overhead during heavy media transfers."
+   ]
+  },
+  {
+   "name": "no cryptg entry",
+   "path": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "path_before": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "pillow": true,
+   "preflight": {
+    "av": {
+     "error": "",
+     "ok": true,
+     "version": "12.0"
+    },
+    "ffmpeg": {
+     "ok": true,
+     "path": "/usr/bin/ffmpeg"
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/usr/bin/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "",
+     "ok": true,
+     "version": "11.1"
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "",
+     "ok": true,
+     "version": "1.36"
+    },
+    "thumbnails_ok": true
+   },
+   "reason": null,
+   "startup_errors": [],
+   "summary": [
+    "Dependency check (Python: /opt/py/bin/python3)",
+    "  Telethon  OK 1.36",
+    "  PyAV      OK 12.0",
+    "  Pillow    OK 11.1",
+    "  cryptg    MISSING",
+    "  FFmpeg    OK /usr/bin/ffmpeg",
+    "  FFprobe   OK /usr/bin/ffprobe"
+   ]
+  },
+  {
+   "name": "cryptg of no answer",
+   "path": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "path_before": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "pillow": true,
+   "preflight": {
+    "av": {
+     "error": "",
+     "ok": true,
+     "version": "12.0"
+    },
+    "cryptg": {
+     "error": "",
+     "ok": null,
+     "version": null
+    },
+    "ffmpeg": {
+     "ok": true,
+     "path": "/usr/bin/ffmpeg"
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/usr/bin/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "",
+     "ok": true,
+     "version": "11.1"
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "",
+     "ok": true,
+     "version": "1.36"
+    },
+    "thumbnails_ok": true
+   },
+   "reason": null,
+   "startup_errors": [],
+   "summary": [
+    "Dependency check (Python: /opt/py/bin/python3)",
+    "  Telethon  OK 1.36",
+    "  PyAV      OK 12.0",
+    "  Pillow    OK 11.1",
+    "  cryptg    MISSING",
+    "  FFmpeg    OK /usr/bin/ffmpeg",
+    "  FFprobe   OK /usr/bin/ffprobe"
+   ]
+  },
+  {
+   "name": "no FFmpeg",
+   "path": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "path_before": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "pillow": true,
+   "preflight": {
+    "av": {
+     "error": "",
+     "ok": true,
+     "version": "12.0"
+    },
+    "cryptg": {
+     "error": "",
+     "ok": true,
+     "optional": true,
+     "version": "0.4"
+    },
+    "ffmpeg": {
+     "ok": false,
+     "path": ""
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/usr/bin/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "",
+     "ok": true,
+     "version": "11.1"
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "",
+     "ok": true,
+     "version": "1.36"
+    },
+    "thumbnails_ok": true
+   },
+   "reason": null,
+   "startup_errors": [],
+   "summary": [
+    "Dependency check (Python: /opt/py/bin/python3)",
+    "  Telethon  OK 1.36",
+    "  PyAV      OK 12.0",
+    "  Pillow    OK 11.1",
+    "  cryptg    OK 0.4",
+    "  FFmpeg    MISSING",
+    "  FFprobe   OK /usr/bin/ffprobe",
+    "  External FFmpeg fallback is unavailable; core PyAV media operations remain available when PyAV is healthy."
+   ]
+  },
+  {
+   "name": "a version-less dependency shows its path",
+   "path": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "path_before": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "pillow": true,
+   "preflight": {
+    "av": {
+     "error": "",
+     "ok": true,
+     "version": "12.0"
+    },
+    "cryptg": {
+     "error": "",
+     "ok": true,
+     "optional": true,
+     "version": "0.4"
+    },
+    "ffmpeg": {
+     "ok": true,
+     "path": "/usr/bin/ffmpeg"
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/usr/bin/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "",
+     "ok": true,
+     "path": "/site/PIL",
+     "version": null
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "",
+     "ok": true,
+     "version": "1.36"
+    },
+    "thumbnails_ok": true
+   },
+   "reason": null,
+   "startup_errors": [],
+   "summary": [
+    "Dependency check (Python: /opt/py/bin/python3)",
+    "  Telethon  OK 1.36",
+    "  PyAV      OK 12.0",
+    "  Pillow    OK /site/PIL",
+    "  cryptg    OK 0.4",
+    "  FFmpeg    OK /usr/bin/ffmpeg",
+    "  FFprobe   OK /usr/bin/ffprobe"
+   ]
+  },
+  {
+   "name": "thumbnails off without Telethon only",
+   "path": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "path_before": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "pillow": true,
+   "preflight": {
+    "av": {
+     "error": "",
+     "ok": true,
+     "version": "12.0"
+    },
+    "cryptg": {
+     "error": "",
+     "ok": true,
+     "optional": true,
+     "version": "0.4"
+    },
+    "ffmpeg": {
+     "ok": true,
+     "path": "/usr/bin/ffmpeg"
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/usr/bin/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "",
+     "ok": true,
+     "version": "11.1"
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "No module named 'telethon'",
+     "ok": false,
+     "version": null
+    },
+    "thumbnails_ok": false
+   },
+   "reason": "thumbnail generation unavailable:  not available/healthy in this Python (). Fix: \"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+   "startup_errors": [
+    "Telethon cannot be imported: No module named 'telethon'. Fix: \"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\""
+   ],
+   "summary": [
+    "Dependency check (Python: /opt/py/bin/python3)",
+    "  Telethon  MISSING",
+    "  PyAV      OK 12.0",
+    "  Pillow    OK 11.1",
+    "  cryptg    OK 0.4",
+    "  FFmpeg    OK /usr/bin/ffmpeg",
+    "  FFprobe   OK /usr/bin/ffprobe",
+    "  Telethon import error: No module named 'telethon'",
+    "  Fix: close the app and run Setup-And-Run.ps1; it installs only missing packages and does not reinstall healthy PyAV."
+   ]
+  },
+  {
+   "name": "FFmpeg in a folder already on PATH",
+   "path": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "path_before": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "pillow": true,
+   "preflight": {
+    "av": {
+     "error": "",
+     "ok": true,
+     "version": "12.0"
+    },
+    "cryptg": {
+     "error": "",
+     "ok": true,
+     "optional": true,
+     "version": "0.4"
+    },
+    "ffmpeg": {
+     "ok": true,
+     "path": "/opt/ff/bin/ffmpeg"
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/opt/ff/bin/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "",
+     "ok": true,
+     "version": "11.1"
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "",
+     "ok": true,
+     "version": "1.36"
+    },
+    "thumbnails_ok": true
+   },
+   "reason": null,
+   "startup_errors": [],
+   "summary": [
+    "Dependency check (Python: /opt/py/bin/python3)",
+    "  Telethon  OK 1.36",
+    "  PyAV      OK 12.0",
+    "  Pillow    OK 11.1",
+    "  cryptg    OK 0.4",
+    "  FFmpeg    OK /opt/ff/bin/ffmpeg",
+    "  FFprobe   OK /opt/ff/bin/ffprobe"
+   ]
+  },
+  {
+   "name": "FFmpeg and FFprobe in two new folders",
+   "path": "/b:/opt/a:/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "path_before": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "pillow": true,
+   "preflight": {
+    "av": {
+     "error": "",
+     "ok": true,
+     "version": "12.0"
+    },
+    "cryptg": {
+     "error": "",
+     "ok": true,
+     "optional": true,
+     "version": "0.4"
+    },
+    "ffmpeg": {
+     "ok": true,
+     "path": "/opt/a//ffmpeg"
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/b/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "",
+     "ok": true,
+     "version": "11.1"
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "",
+     "ok": true,
+     "version": "1.36"
+    },
+    "thumbnails_ok": true
+   },
+   "reason": null,
+   "startup_errors": [],
+   "summary": [
+    "Dependency check (Python: /opt/py/bin/python3)",
+    "  Telethon  OK 1.36",
+    "  PyAV      OK 12.0",
+    "  Pillow    OK 11.1",
+    "  cryptg    OK 0.4",
+    "  FFmpeg    OK /opt/a//ffmpeg",
+    "  FFprobe   OK /b/ffprobe"
+   ]
+  },
+  {
+   "name": "a bare tool name",
+   "path": "/:/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "path_before": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "pillow": true,
+   "preflight": {
+    "av": {
+     "error": "",
+     "ok": true,
+     "version": "12.0"
+    },
+    "cryptg": {
+     "error": "",
+     "ok": true,
+     "optional": true,
+     "version": "0.4"
+    },
+    "ffmpeg": {
+     "ok": true,
+     "path": "ffmpeg"
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "",
+     "ok": true,
+     "version": "11.1"
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "",
+     "ok": true,
+     "version": "1.36"
+    },
+    "thumbnails_ok": true
+   },
+   "reason": null,
+   "startup_errors": [],
+   "summary": [
+    "Dependency check (Python: /opt/py/bin/python3)",
+    "  Telethon  OK 1.36",
+    "  PyAV      OK 12.0",
+    "  Pillow    OK 11.1",
+    "  cryptg    OK 0.4",
+    "  FFmpeg    OK ffmpeg",
+    "  FFprobe   OK /ffprobe"
+   ]
+  },
+  {
+   "name": "a version before the path",
+   "path": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "path_before": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "pillow": true,
+   "preflight": {
+    "av": {
+     "error": "",
+     "ok": true,
+     "version": "12.0"
+    },
+    "cryptg": {
+     "error": "",
+     "ok": true,
+     "optional": true,
+     "version": "0.4"
+    },
+    "ffmpeg": {
+     "ok": true,
+     "path": "/usr/bin/ffmpeg",
+     "version": "6.1"
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/usr/bin/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "",
+     "ok": true,
+     "version": "11.1"
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "",
+     "ok": true,
+     "version": "1.36"
+    },
+    "thumbnails_ok": true
+   },
+   "reason": null,
+   "startup_errors": [],
+   "summary": [
+    "Dependency check (Python: /opt/py/bin/python3)",
+    "  Telethon  OK 1.36",
+    "  PyAV      OK 12.0",
+    "  Pillow    OK 11.1",
+    "  cryptg    OK 0.4",
+    "  FFmpeg    OK 6.1",
+    "  FFprobe   OK /usr/bin/ffprobe"
+   ]
+  },
+  {
+   "name": "present with no version or path",
+   "path": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "path_before": "/usr/local/bin:/opt/ff/bin:/usr/bin",
+   "pillow": true,
+   "preflight": {
+    "av": {
+     "error": "",
+     "ok": true,
+     "version": "12.0"
+    },
+    "cryptg": {
+     "error": "",
+     "ok": true,
+     "version": null
+    },
+    "ffmpeg": {
+     "ok": true,
+     "path": "/usr/bin/ffmpeg"
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/usr/bin/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "",
+     "ok": true,
+     "version": "11.1"
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "",
+     "ok": true,
+     "version": "1.36"
+    },
+    "thumbnails_ok": true
+   },
+   "reason": null,
+   "startup_errors": [],
+   "summary": [
+    "Dependency check (Python: /opt/py/bin/python3)",
+    "  Telethon  OK 1.36",
+    "  PyAV      OK 12.0",
+    "  Pillow    OK 11.1",
+    "  cryptg    OK",
+    "  FFmpeg    OK /usr/bin/ffmpeg",
+    "  FFprobe   OK /usr/bin/ffprobe"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,918 @@
+{
+ "cases": [
+  {
+   "facts": {
+    "app_commit": "abc1234",
+    "app_version": "30.1.0",
+    "cpu": 16,
+    "data": "C:\\Users\\me\\AppData\\Roaming\\Archive X",
+    "disk": [
+     512110190592,
+     101000000000,
+     150049999999
+    ],
+    "executable": "C:\\Archive X\\python.exe",
+    "ffmpeg": "C:\\ffmpeg\\bin\\ffmpeg.exe",
+    "ffmpeg_out": "ffmpeg version 7.1-full_build Copyright (c) 2000-2024\nbuilt with gcc\n",
+    "log": "C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs",
+    "machine": "AMD64",
+    "memory": [
+     8250000000,
+     34359738368
+    ],
+    "platform": "Windows-11-10.0.26100-SP0",
+    "version": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024) [MSC v.1941 64 bit (AMD64)]"
+   },
+   "kind": "system",
+   "name": "every fact",
+   "runtime": "3.12.7  C:\\Archive X\\python.exe",
+   "text": "app version : 30.1.0 (abc1234)\ntime        : 2027-01-15T08:12:45+05:30\nos          : Windows-11-10.0.26100-SP0  (AMD64)\npython      : 3.12.7  C:\\Archive X\\python.exe\ncpu cores   : 16\ndata folder : C:\\Users\\me\\AppData\\Roaming\\Archive X\nlog folder  : C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs\ndisk (data) : 150.0 GB free of 512.1 GB\nmemory      : 8.2 GB free of 34.4 GB\nffmpeg      : C:\\ffmpeg\\bin\\ffmpeg.exe\nffmpeg ver  : ffmpeg version 7.1-full_build Copyright (c) 2000-2024\n",
+   "time": "2027-01-15T08:12:45+05:30"
+  },
+  {
+   "facts": {
+    "app_commit": "",
+    "app_version": "30.1.0",
+    "cpu": 16,
+    "data": "C:\\Users\\me\\AppData\\Roaming\\Archive X",
+    "disk": [
+     512110190592,
+     101000000000,
+     150049999999
+    ],
+    "executable": "C:\\Archive X\\python.exe",
+    "ffmpeg": "C:\\ffmpeg\\bin\\ffmpeg.exe",
+    "ffmpeg_out": "ffmpeg version 7.1-full_build Copyright (c) 2000-2024\nbuilt with gcc\n",
+    "log": "C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs",
+    "machine": "AMD64",
+    "memory": [
+     8250000000,
+     34359738368
+    ],
+    "platform": "Windows-11-10.0.26100-SP0",
+    "version": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024) [MSC v.1941 64 bit (AMD64)]"
+   },
+   "kind": "system",
+   "name": "no commit",
+   "runtime": "3.12.7  C:\\Archive X\\python.exe",
+   "text": "app version : 30.1.0\ntime        : 2027-01-15T08:12:45+05:30\nos          : Windows-11-10.0.26100-SP0  (AMD64)\npython      : 3.12.7  C:\\Archive X\\python.exe\ncpu cores   : 16\ndata folder : C:\\Users\\me\\AppData\\Roaming\\Archive X\nlog folder  : C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs\ndisk (data) : 150.0 GB free of 512.1 GB\nmemory      : 8.2 GB free of 34.4 GB\nffmpeg      : C:\\ffmpeg\\bin\\ffmpeg.exe\nffmpeg ver  : ffmpeg version 7.1-full_build Copyright (c) 2000-2024\n",
+   "time": "2027-01-15T08:12:45+05:30"
+  },
+  {
+   "facts": {
+    "app_commit": "abc1234",
+    "app_version": null,
+    "cpu": 16,
+    "data": null,
+    "disk": [
+     512110190592,
+     101000000000,
+     150049999999
+    ],
+    "executable": "C:\\Archive X\\python.exe",
+    "ffmpeg": "C:\\ffmpeg\\bin\\ffmpeg.exe",
+    "ffmpeg_out": "ffmpeg version 7.1-full_build Copyright (c) 2000-2024\nbuilt with gcc\n",
+    "log": null,
+    "machine": "AMD64",
+    "memory": [
+     8250000000,
+     34359738368
+    ],
+    "platform": "Windows-11-10.0.26100-SP0",
+    "version": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024) [MSC v.1941 64 bit (AMD64)]"
+   },
+   "kind": "system",
+   "name": "no version or folders",
+   "runtime": "3.12.7  C:\\Archive X\\python.exe",
+   "text": "app version : ? (abc1234)\ntime        : 2027-01-15T08:12:45+05:30\nos          : Windows-11-10.0.26100-SP0  (AMD64)\npython      : 3.12.7  C:\\Archive X\\python.exe\ncpu cores   : 16\ndata folder : ?\nlog folder  : ?\ndisk (data) : 150.0 GB free of 512.1 GB\nmemory      : 8.2 GB free of 34.4 GB\nffmpeg      : C:\\ffmpeg\\bin\\ffmpeg.exe\nffmpeg ver  : ffmpeg version 7.1-full_build Copyright (c) 2000-2024\n",
+   "time": "2027-01-15T08:12:45+05:30"
+  },
+  {
+   "facts": {
+    "app_commit": "abc1234",
+    "app_version": "30.1.0",
+    "cpu": null,
+    "data": "C:\\Users\\me\\AppData\\Roaming\\Archive X",
+    "disk": [
+     512110190592,
+     101000000000,
+     150049999999
+    ],
+    "executable": "C:\\Archive X\\python.exe",
+    "ffmpeg": "C:\\ffmpeg\\bin\\ffmpeg.exe",
+    "ffmpeg_out": "ffmpeg version 7.1-full_build Copyright (c) 2000-2024\nbuilt with gcc\n",
+    "log": "C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs",
+    "machine": "AMD64",
+    "memory": [
+     8250000000,
+     34359738368
+    ],
+    "platform": "Windows-11-10.0.26100-SP0",
+    "version": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024) [MSC v.1941 64 bit (AMD64)]"
+   },
+   "kind": "system",
+   "name": "no cpu count",
+   "runtime": "3.12.7  C:\\Archive X\\python.exe",
+   "text": "app version : 30.1.0 (abc1234)\ntime        : 2027-01-15T08:12:45+05:30\nos          : Windows-11-10.0.26100-SP0  (AMD64)\npython      : 3.12.7  C:\\Archive X\\python.exe\ncpu cores   : None\ndata folder : C:\\Users\\me\\AppData\\Roaming\\Archive X\nlog folder  : C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs\ndisk (data) : 150.0 GB free of 512.1 GB\nmemory      : 8.2 GB free of 34.4 GB\nffmpeg      : C:\\ffmpeg\\bin\\ffmpeg.exe\nffmpeg ver  : ffmpeg version 7.1-full_build Copyright (c) 2000-2024\n",
+   "time": "2027-01-15T08:12:45+05:30"
+  },
+  {
+   "facts": {
+    "app_commit": "abc1234",
+    "app_version": "30.1.0",
+    "cpu": 16,
+    "data": "C:\\Users\\me\\AppData\\Roaming\\Archive X",
+    "disk": null,
+    "executable": "C:\\Archive X\\python.exe",
+    "ffmpeg": "C:\\ffmpeg\\bin\\ffmpeg.exe",
+    "ffmpeg_out": "ffmpeg version 7.1-full_build Copyright (c) 2000-2024\nbuilt with gcc\n",
+    "log": "C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs",
+    "machine": "AMD64",
+    "memory": [
+     8250000000,
+     34359738368
+    ],
+    "platform": "Windows-11-10.0.26100-SP0",
+    "version": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024) [MSC v.1941 64 bit (AMD64)]"
+   },
+   "kind": "system",
+   "name": "the disk cannot be read",
+   "runtime": "3.12.7  C:\\Archive X\\python.exe",
+   "text": "app version : 30.1.0 (abc1234)\ntime        : 2027-01-15T08:12:45+05:30\nos          : Windows-11-10.0.26100-SP0  (AMD64)\npython      : 3.12.7  C:\\Archive X\\python.exe\ncpu cores   : 16\ndata folder : C:\\Users\\me\\AppData\\Roaming\\Archive X\nlog folder  : C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs\nmemory      : 8.2 GB free of 34.4 GB\nffmpeg      : C:\\ffmpeg\\bin\\ffmpeg.exe\nffmpeg ver  : ffmpeg version 7.1-full_build Copyright (c) 2000-2024\n",
+   "time": "2027-01-15T08:12:45+05:30"
+  },
+  {
+   "facts": {
+    "app_commit": "abc1234",
+    "app_version": "30.1.0",
+    "cpu": 16,
+    "data": "C:\\Users\\me\\AppData\\Roaming\\Archive X",
+    "disk": [
+     512110190592,
+     101000000000,
+     150049999999
+    ],
+    "executable": "C:\\Archive X\\python.exe",
+    "ffmpeg": "C:\\ffmpeg\\bin\\ffmpeg.exe",
+    "ffmpeg_out": "ffmpeg version 7.1-full_build Copyright (c) 2000-2024\nbuilt with gcc\n",
+    "log": "C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs",
+    "machine": "AMD64",
+    "memory": null,
+    "platform": "Windows-11-10.0.26100-SP0",
+    "version": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024) [MSC v.1941 64 bit (AMD64)]"
+   },
+   "kind": "system",
+   "name": "no psutil",
+   "runtime": "3.12.7  C:\\Archive X\\python.exe",
+   "text": "app version : 30.1.0 (abc1234)\ntime        : 2027-01-15T08:12:45+05:30\nos          : Windows-11-10.0.26100-SP0  (AMD64)\npython      : 3.12.7  C:\\Archive X\\python.exe\ncpu cores   : 16\ndata folder : C:\\Users\\me\\AppData\\Roaming\\Archive X\nlog folder  : C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs\ndisk (data) : 150.0 GB free of 512.1 GB\nffmpeg      : C:\\ffmpeg\\bin\\ffmpeg.exe\nffmpeg ver  : ffmpeg version 7.1-full_build Copyright (c) 2000-2024\n",
+   "time": "2027-01-15T08:12:45+05:30"
+  },
+  {
+   "facts": {
+    "app_commit": "abc1234",
+    "app_version": "30.1.0",
+    "cpu": 16,
+    "data": "C:\\Users\\me\\AppData\\Roaming\\Archive X",
+    "disk": [
+     512110190592,
+     101000000000,
+     150049999999
+    ],
+    "executable": "C:\\Archive X\\python.exe",
+    "ffmpeg": "C:\\ffmpeg\\bin\\ffmpeg.exe",
+    "ffmpeg_out": "ffmpeg version 7.1-full_build Copyright (c) 2000-2024\nbuilt with gcc\n",
+    "log": "C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs",
+    "machine": "AMD64",
+    "memory": "raises",
+    "platform": "Windows-11-10.0.26100-SP0",
+    "version": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024) [MSC v.1941 64 bit (AMD64)]"
+   },
+   "kind": "system",
+   "name": "memory that cannot be read",
+   "runtime": "3.12.7  C:\\Archive X\\python.exe",
+   "text": "app version : 30.1.0 (abc1234)\ntime        : 2027-01-15T08:12:45+05:30\nos          : Windows-11-10.0.26100-SP0  (AMD64)\npython      : 3.12.7  C:\\Archive X\\python.exe\ncpu cores   : 16\ndata folder : C:\\Users\\me\\AppData\\Roaming\\Archive X\nlog folder  : C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs\ndisk (data) : 150.0 GB free of 512.1 GB\nffmpeg      : C:\\ffmpeg\\bin\\ffmpeg.exe\nffmpeg ver  : ffmpeg version 7.1-full_build Copyright (c) 2000-2024\n",
+   "time": "2027-01-15T08:12:45+05:30"
+  },
+  {
+   "facts": {
+    "app_commit": "abc1234",
+    "app_version": "30.1.0",
+    "cpu": 16,
+    "data": "C:\\Users\\me\\AppData\\Roaming\\Archive X",
+    "disk": [
+     512110190592,
+     101000000000,
+     150049999999
+    ],
+    "executable": "C:\\Archive X\\python.exe",
+    "ffmpeg": null,
+    "ffmpeg_out": "ffmpeg version 7.1-full_build Copyright (c) 2000-2024\nbuilt with gcc\n",
+    "log": "C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs",
+    "machine": "AMD64",
+    "memory": [
+     8250000000,
+     34359738368
+    ],
+    "platform": "Windows-11-10.0.26100-SP0",
+    "version": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024) [MSC v.1941 64 bit (AMD64)]"
+   },
+   "kind": "system",
+   "name": "no ffmpeg",
+   "runtime": "3.12.7  C:\\Archive X\\python.exe",
+   "text": "app version : 30.1.0 (abc1234)\ntime        : 2027-01-15T08:12:45+05:30\nos          : Windows-11-10.0.26100-SP0  (AMD64)\npython      : 3.12.7  C:\\Archive X\\python.exe\ncpu cores   : 16\ndata folder : C:\\Users\\me\\AppData\\Roaming\\Archive X\nlog folder  : C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs\ndisk (data) : 150.0 GB free of 512.1 GB\nmemory      : 8.2 GB free of 34.4 GB\nffmpeg      : not found\n",
+   "time": "2027-01-15T08:12:45+05:30"
+  },
+  {
+   "facts": {
+    "app_commit": "abc1234",
+    "app_version": "30.1.0",
+    "cpu": 16,
+    "data": "C:\\Users\\me\\AppData\\Roaming\\Archive X",
+    "disk": [
+     512110190592,
+     101000000000,
+     150049999999
+    ],
+    "executable": "C:\\Archive X\\python.exe",
+    "ffmpeg": "",
+    "ffmpeg_out": "ffmpeg version 7.1-full_build Copyright (c) 2000-2024\nbuilt with gcc\n",
+    "log": "C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs",
+    "machine": "AMD64",
+    "memory": [
+     8250000000,
+     34359738368
+    ],
+    "platform": "Windows-11-10.0.26100-SP0",
+    "version": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024) [MSC v.1941 64 bit (AMD64)]"
+   },
+   "kind": "system",
+   "name": "an empty ffmpeg path",
+   "runtime": "3.12.7  C:\\Archive X\\python.exe",
+   "text": "app version : 30.1.0 (abc1234)\ntime        : 2027-01-15T08:12:45+05:30\nos          : Windows-11-10.0.26100-SP0  (AMD64)\npython      : 3.12.7  C:\\Archive X\\python.exe\ncpu cores   : 16\ndata folder : C:\\Users\\me\\AppData\\Roaming\\Archive X\nlog folder  : C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs\ndisk (data) : 150.0 GB free of 512.1 GB\nmemory      : 8.2 GB free of 34.4 GB\nffmpeg      : not found\n",
+   "time": "2027-01-15T08:12:45+05:30"
+  },
+  {
+   "facts": {
+    "app_commit": "abc1234",
+    "app_version": "30.1.0",
+    "cpu": 16,
+    "data": "C:\\Users\\me\\AppData\\Roaming\\Archive X",
+    "disk": [
+     512110190592,
+     101000000000,
+     150049999999
+    ],
+    "executable": "C:\\Archive X\\python.exe",
+    "ffmpeg": "C:\\ffmpeg\\bin\\ffmpeg.exe",
+    "ffmpeg_out": "",
+    "log": "C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs",
+    "machine": "AMD64",
+    "memory": [
+     8250000000,
+     34359738368
+    ],
+    "platform": "Windows-11-10.0.26100-SP0",
+    "version": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024) [MSC v.1941 64 bit (AMD64)]"
+   },
+   "kind": "system",
+   "name": "ffmpeg writes nothing",
+   "runtime": "3.12.7  C:\\Archive X\\python.exe",
+   "text": "app version : 30.1.0 (abc1234)\ntime        : 2027-01-15T08:12:45+05:30\nos          : Windows-11-10.0.26100-SP0  (AMD64)\npython      : 3.12.7  C:\\Archive X\\python.exe\ncpu cores   : 16\ndata folder : C:\\Users\\me\\AppData\\Roaming\\Archive X\nlog folder  : C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs\ndisk (data) : 150.0 GB free of 512.1 GB\nmemory      : 8.2 GB free of 34.4 GB\nffmpeg      : C:\\ffmpeg\\bin\\ffmpeg.exe\nffmpeg ver  : ?\n",
+   "time": "2027-01-15T08:12:45+05:30"
+  },
+  {
+   "facts": {
+    "app_commit": "abc1234",
+    "app_version": "30.1.0",
+    "cpu": 16,
+    "data": "C:\\Users\\me\\AppData\\Roaming\\Archive X",
+    "disk": [
+     512110190592,
+     101000000000,
+     150049999999
+    ],
+    "executable": "C:\\Archive X\\python.exe",
+    "ffmpeg": "C:\\ffmpeg\\bin\\ffmpeg.exe",
+    "ffmpeg_out": "\n",
+    "log": "C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs",
+    "machine": "AMD64",
+    "memory": [
+     8250000000,
+     34359738368
+    ],
+    "platform": "Windows-11-10.0.26100-SP0",
+    "version": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024) [MSC v.1941 64 bit (AMD64)]"
+   },
+   "kind": "system",
+   "name": "ffmpeg writes only a newline",
+   "runtime": "3.12.7  C:\\Archive X\\python.exe",
+   "text": "app version : 30.1.0 (abc1234)\ntime        : 2027-01-15T08:12:45+05:30\nos          : Windows-11-10.0.26100-SP0  (AMD64)\npython      : 3.12.7  C:\\Archive X\\python.exe\ncpu cores   : 16\ndata folder : C:\\Users\\me\\AppData\\Roaming\\Archive X\nlog folder  : C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs\ndisk (data) : 150.0 GB free of 512.1 GB\nmemory      : 8.2 GB free of 34.4 GB\nffmpeg      : C:\\ffmpeg\\bin\\ffmpeg.exe\nffmpeg ver  : \n",
+   "time": "2027-01-15T08:12:45+05:30"
+  },
+  {
+   "facts": {
+    "app_commit": "abc1234",
+    "app_version": "30.1.0",
+    "cpu": 16,
+    "data": "C:\\Users\\me\\AppData\\Roaming\\Archive X",
+    "disk": [
+     512110190592,
+     101000000000,
+     150049999999
+    ],
+    "executable": "C:\\Archive X\\python.exe",
+    "ffmpeg": "C:\\ffmpeg\\bin\\ffmpeg.exe",
+    "ffmpeg_out": "ffmpeg version 6\rsecond\n",
+    "log": "C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs",
+    "machine": "AMD64",
+    "memory": [
+     8250000000,
+     34359738368
+    ],
+    "platform": "Windows-11-10.0.26100-SP0",
+    "version": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024) [MSC v.1941 64 bit (AMD64)]"
+   },
+   "kind": "system",
+   "name": "ffmpeg's first line ends with a carriage return",
+   "runtime": "3.12.7  C:\\Archive X\\python.exe",
+   "text": "app version : 30.1.0 (abc1234)\ntime        : 2027-01-15T08:12:45+05:30\nos          : Windows-11-10.0.26100-SP0  (AMD64)\npython      : 3.12.7  C:\\Archive X\\python.exe\ncpu cores   : 16\ndata folder : C:\\Users\\me\\AppData\\Roaming\\Archive X\nlog folder  : C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs\ndisk (data) : 150.0 GB free of 512.1 GB\nmemory      : 8.2 GB free of 34.4 GB\nffmpeg      : C:\\ffmpeg\\bin\\ffmpeg.exe\nffmpeg ver  : ffmpeg version 6\n",
+   "time": "2027-01-15T08:12:45+05:30"
+  },
+  {
+   "facts": {
+    "app_commit": "abc1234",
+    "app_version": "30.1.0",
+    "cpu": 16,
+    "data": "C:\\Users\\me\\AppData\\Roaming\\Archive X",
+    "disk": [
+     512110190592,
+     101000000000,
+     150049999999
+    ],
+    "executable": "C:\\Archive X\\python.exe",
+    "ffmpeg": "C:\\ffmpeg\\bin\\ffmpeg.exe",
+    "ffmpeg_out": "ffmpeg version 5\u2028rest",
+    "log": "C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs",
+    "machine": "AMD64",
+    "memory": [
+     8250000000,
+     34359738368
+    ],
+    "platform": "Windows-11-10.0.26100-SP0",
+    "version": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024) [MSC v.1941 64 bit (AMD64)]"
+   },
+   "kind": "system",
+   "name": "ffmpeg's first line ends at a line separator",
+   "runtime": "3.12.7  C:\\Archive X\\python.exe",
+   "text": "app version : 30.1.0 (abc1234)\ntime        : 2027-01-15T08:12:45+05:30\nos          : Windows-11-10.0.26100-SP0  (AMD64)\npython      : 3.12.7  C:\\Archive X\\python.exe\ncpu cores   : 16\ndata folder : C:\\Users\\me\\AppData\\Roaming\\Archive X\nlog folder  : C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs\ndisk (data) : 150.0 GB free of 512.1 GB\nmemory      : 8.2 GB free of 34.4 GB\nffmpeg      : C:\\ffmpeg\\bin\\ffmpeg.exe\nffmpeg ver  : ffmpeg version 5\n",
+   "time": "2027-01-15T08:12:45+05:30"
+  },
+  {
+   "facts": {
+    "app_commit": "abc1234",
+    "app_version": "30.1.0",
+    "cpu": 16,
+    "data": "C:\\Users\\me\\AppData\\Roaming\\Archive X",
+    "disk": [
+     512110190592,
+     101000000000,
+     150049999999
+    ],
+    "executable": "C:\\Archive X\\python.exe",
+    "ffmpeg": "C:\\ffmpeg\\bin\\ffmpeg.exe",
+    "ffmpeg_out": "raises:FileNotFoundError",
+    "log": "C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs",
+    "machine": "AMD64",
+    "memory": [
+     8250000000,
+     34359738368
+    ],
+    "platform": "Windows-11-10.0.26100-SP0",
+    "version": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024) [MSC v.1941 64 bit (AMD64)]"
+   },
+   "kind": "system",
+   "name": "ffmpeg cannot be run",
+   "runtime": "3.12.7  C:\\Archive X\\python.exe",
+   "text": "app version : 30.1.0 (abc1234)\ntime        : 2027-01-15T08:12:45+05:30\nos          : Windows-11-10.0.26100-SP0  (AMD64)\npython      : 3.12.7  C:\\Archive X\\python.exe\ncpu cores   : 16\ndata folder : C:\\Users\\me\\AppData\\Roaming\\Archive X\nlog folder  : C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs\ndisk (data) : 150.0 GB free of 512.1 GB\nmemory      : 8.2 GB free of 34.4 GB\nffmpeg      : C:\\ffmpeg\\bin\\ffmpeg.exe\nffmpeg ver  : could not run (FileNotFoundError)\n",
+   "time": "2027-01-15T08:12:45+05:30"
+  },
+  {
+   "facts": {
+    "app_commit": "abc1234",
+    "app_version": "30.1.0",
+    "cpu": 16,
+    "data": "C:\\Users\\me\\AppData\\Roaming\\Archive X",
+    "disk": [
+     512110190592,
+     101000000000,
+     150049999999
+    ],
+    "executable": "C:\\Archive X\\python.exe",
+    "ffmpeg": "C:\\ffmpeg\\bin\\ffmpeg.exe",
+    "ffmpeg_out": "raises:TimeoutExpired",
+    "log": "C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs",
+    "machine": "AMD64",
+    "memory": [
+     8250000000,
+     34359738368
+    ],
+    "platform": "Windows-11-10.0.26100-SP0",
+    "version": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024) [MSC v.1941 64 bit (AMD64)]"
+   },
+   "kind": "system",
+   "name": "ffmpeg takes too long",
+   "runtime": "3.12.7  C:\\Archive X\\python.exe",
+   "text": "app version : 30.1.0 (abc1234)\ntime        : 2027-01-15T08:12:45+05:30\nos          : Windows-11-10.0.26100-SP0  (AMD64)\npython      : 3.12.7  C:\\Archive X\\python.exe\ncpu cores   : 16\ndata folder : C:\\Users\\me\\AppData\\Roaming\\Archive X\nlog folder  : C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs\ndisk (data) : 150.0 GB free of 512.1 GB\nmemory      : 8.2 GB free of 34.4 GB\nffmpeg      : C:\\ffmpeg\\bin\\ffmpeg.exe\nffmpeg ver  : could not run (TimeoutExpired)\n",
+   "time": "2027-01-15T08:12:45+05:30"
+  },
+  {
+   "facts": {
+    "app_commit": "abc1234",
+    "app_version": "30.1.0",
+    "cpu": 16,
+    "data": "C:\\Users\\me\\AppData\\Roaming\\Archive X",
+    "disk": [
+     2250000000,
+     0,
+     50000000
+    ],
+    "executable": "C:\\Archive X\\python.exe",
+    "ffmpeg": "C:\\ffmpeg\\bin\\ffmpeg.exe",
+    "ffmpeg_out": "ffmpeg version 7.1-full_build Copyright (c) 2000-2024\nbuilt with gcc\n",
+    "log": "C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs",
+    "machine": "AMD64",
+    "memory": [
+     150000000,
+     250000000
+    ],
+    "platform": "Windows-11-10.0.26100-SP0",
+    "version": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024) [MSC v.1941 64 bit (AMD64)]"
+   },
+   "kind": "system",
+   "name": "halves round to even",
+   "runtime": "3.12.7  C:\\Archive X\\python.exe",
+   "text": "app version : 30.1.0 (abc1234)\ntime        : 2027-01-15T08:12:45+05:30\nos          : Windows-11-10.0.26100-SP0  (AMD64)\npython      : 3.12.7  C:\\Archive X\\python.exe\ncpu cores   : 16\ndata folder : C:\\Users\\me\\AppData\\Roaming\\Archive X\nlog folder  : C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs\ndisk (data) : 0.1 GB free of 2.2 GB\nmemory      : 0.1 GB free of 0.2 GB\nffmpeg      : C:\\ffmpeg\\bin\\ffmpeg.exe\nffmpeg ver  : ffmpeg version 7.1-full_build Copyright (c) 2000-2024\n",
+   "time": "2027-01-15T08:12:45+05:30"
+  },
+  {
+   "facts": {
+    "app_commit": "abc1234",
+    "app_version": "30.1.0",
+    "cpu": 16,
+    "data": "C:\\Users\\me\\AppData\\Roaming\\Archive X",
+    "disk": [
+     0,
+     0,
+     0
+    ],
+    "executable": "C:\\Archive X\\python.exe",
+    "ffmpeg": "C:\\ffmpeg\\bin\\ffmpeg.exe",
+    "ffmpeg_out": "ffmpeg version 7.1-full_build Copyright (c) 2000-2024\nbuilt with gcc\n",
+    "log": "C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs",
+    "machine": "AMD64",
+    "memory": [
+     8250000000,
+     34359738368
+    ],
+    "platform": "Windows-11-10.0.26100-SP0",
+    "version": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024) [MSC v.1941 64 bit (AMD64)]"
+   },
+   "kind": "system",
+   "name": "an empty disk",
+   "runtime": "3.12.7  C:\\Archive X\\python.exe",
+   "text": "app version : 30.1.0 (abc1234)\ntime        : 2027-01-15T08:12:45+05:30\nos          : Windows-11-10.0.26100-SP0  (AMD64)\npython      : 3.12.7  C:\\Archive X\\python.exe\ncpu cores   : 16\ndata folder : C:\\Users\\me\\AppData\\Roaming\\Archive X\nlog folder  : C:\\Users\\me\\AppData\\Roaming\\Archive X\\logs\ndisk (data) : 0.0 GB free of 0.0 GB\nmemory      : 8.2 GB free of 34.4 GB\nffmpeg      : C:\\ffmpeg\\bin\\ffmpeg.exe\nffmpeg ver  : ffmpeg version 7.1-full_build Copyright (c) 2000-2024\n",
+   "time": "2027-01-15T08:12:45+05:30"
+  },
+  {
+   "asked": [
+    [
+     "ignored",
+     200
+    ],
+    [
+     "recent",
+     300
+    ]
+   ],
+   "extras": "[[\"system/system.txt\", \"system facts\\n\"], [\"system/environment.txt\", \"ARCHIVE_X_API_KEY=<REDACTED>\\nARCHIVE_X_PORT=8899\\nOS=Windows_NT\\nTELEGRAM_ARCHIVE_SESSION=<REDACTED>\\n\"], [\"diagnostics/ignored-errors.json\", [{\"where\": \"a.b\", \"count\": 3, \"message\": \"token=abc\"}]], [\"diagnostics/playback-and-events.json\", {\"captured_at\": \"2027-01-15T08:12:45+05:30\", \"browser\": {\"sessions\": {\"s\": {\"events\": [1, 2]}}, \"z\": 1, \"a\": 2}, \"recent_events\": [{\"event\": \"x\", \"limit\": null}]}], [\"diagnostics/route-usage.json\", {\"routes\": {\"/b\": 2, \"/a\": 1}}], [\"diagnostics/database.json\", {\"size\": 10, \"ok\": true}], [\"diagnostics/report.txt\", \"the report text\\n\"], [\"activity/events.txt\", \"[7] [None] 5\\n[None] [WARN] older\\n[2026-01-02] [INFO] newest\\n\"]]",
+   "kind": "extras",
+   "name": "every part",
+   "now": "2027-01-15T08:12:45+05:30",
+   "world": "{\"environ\": {\"ARCHIVE_X_PORT\": \"8899\", \"ARCHIVE_X_API_KEY\": \"k\", \"PATH\": \"/bin\", \"OS\": \"Windows_NT\", \"TELEGRAM_ARCHIVE_SESSION\": \"s\"}, \"ignored\": [{\"where\": \"a.b\", \"count\": 3, \"message\": \"token=abc\"}], \"browser\": {\"sessions\": {\"s\": {\"events\": [1, 2]}}, \"z\": 1, \"a\": 2}, \"recent\": [{\"event\": \"x\", \"limit\": null}], \"route_usage\": {\"routes\": {\"/b\": 2, \"/a\": 1}}, \"database\": {\"size\": 10, \"ok\": true}, \"report\": \"the report text\\n\", \"rows\": [{\"level\": \"INFO\", \"message\": \"newest\", \"created_at\": \"2026-01-02\"}, {\"level\": \"WARN\", \"message\": \"older\", \"created_at\": null}, {\"level\": null, \"message\": 5, \"created_at\": 7}], \"raises\": [], \"no_report\": false}"
+  },
+  {
+   "asked": [
+    [
+     "ignored",
+     200
+    ],
+    [
+     "recent",
+     300
+    ]
+   ],
+   "extras": "[[\"system/system.txt\", \"system facts\\n\"], [\"system/environment.txt\", \"ARCHIVE_X_API_KEY=<REDACTED>\\nARCHIVE_X_PORT=8899\\nOS=Windows_NT\\nTELEGRAM_ARCHIVE_SESSION=<REDACTED>\\n\"], [\"diagnostics/ignored-errors.json\", [{\"where\": \"a.b\", \"count\": 3, \"message\": \"token=abc\"}]], [\"diagnostics/playback-and-events.json\", {\"captured_at\": \"2027-01-15T08:12:45+05:30\", \"browser\": {\"sessions\": {\"s\": {\"events\": [1, 2]}}, \"z\": 1, \"a\": 2}, \"recent_events\": [{\"event\": \"x\", \"limit\": null}]}], [\"diagnostics/route-usage.json\", {\"routes\": {\"/b\": 2, \"/a\": 1}}], [\"diagnostics/database.json\", {\"size\": 10, \"ok\": true}], [\"activity/events.txt\", \"[7] [None] 5\\n[None] [WARN] older\\n[2026-01-02] [INFO] newest\\n\"]]",
+   "kind": "extras",
+   "name": "no report asked for",
+   "now": "2027-01-15T08:12:45+05:30",
+   "world": "{\"environ\": {\"ARCHIVE_X_PORT\": \"8899\", \"ARCHIVE_X_API_KEY\": \"k\", \"PATH\": \"/bin\", \"OS\": \"Windows_NT\", \"TELEGRAM_ARCHIVE_SESSION\": \"s\"}, \"ignored\": [{\"where\": \"a.b\", \"count\": 3, \"message\": \"token=abc\"}], \"browser\": {\"sessions\": {\"s\": {\"events\": [1, 2]}}, \"z\": 1, \"a\": 2}, \"recent\": [{\"event\": \"x\", \"limit\": null}], \"route_usage\": {\"routes\": {\"/b\": 2, \"/a\": 1}}, \"database\": {\"size\": 10, \"ok\": true}, \"report\": \"the report text\\n\", \"rows\": [{\"level\": \"INFO\", \"message\": \"newest\", \"created_at\": \"2026-01-02\"}, {\"level\": \"WARN\", \"message\": \"older\", \"created_at\": null}, {\"level\": null, \"message\": 5, \"created_at\": 7}], \"raises\": [], \"no_report\": true}"
+  },
+  {
+   "asked": [
+    [
+     "ignored",
+     200
+    ],
+    [
+     "recent",
+     300
+    ]
+   ],
+   "extras": "[[\"system/system.txt\", \"system facts\\n\"], [\"system/environment.txt\", \"ARCHIVE_X_API_KEY=<REDACTED>\\nARCHIVE_X_PORT=8899\\nOS=Windows_NT\\nTELEGRAM_ARCHIVE_SESSION=<REDACTED>\\n\"], [\"diagnostics/ignored-errors.json\", [{\"where\": \"a.b\", \"count\": 3, \"message\": \"token=abc\"}]], [\"diagnostics/playback-and-events.json\", {\"captured_at\": \"2027-01-15T08:12:45+05:30\", \"browser\": {\"sessions\": {\"s\": {\"events\": [1, 2]}}, \"z\": 1, \"a\": 2}, \"recent_events\": [{\"event\": \"x\", \"limit\": null}]}], [\"diagnostics/route-usage.json\", {\"routes\": {\"/b\": 2, \"/a\": 1}}], [\"diagnostics/database.json\", {\"size\": 10, \"ok\": true}], [\"diagnostics/report.txt\", \"the report text\\n\"], [\"activity/events.txt\", \"\\n\"]]",
+   "kind": "extras",
+   "name": "no events",
+   "now": "2027-01-15T08:12:45+05:30",
+   "world": "{\"environ\": {\"ARCHIVE_X_PORT\": \"8899\", \"ARCHIVE_X_API_KEY\": \"k\", \"PATH\": \"/bin\", \"OS\": \"Windows_NT\", \"TELEGRAM_ARCHIVE_SESSION\": \"s\"}, \"ignored\": [{\"where\": \"a.b\", \"count\": 3, \"message\": \"token=abc\"}], \"browser\": {\"sessions\": {\"s\": {\"events\": [1, 2]}}, \"z\": 1, \"a\": 2}, \"recent\": [{\"event\": \"x\", \"limit\": null}], \"route_usage\": {\"routes\": {\"/b\": 2, \"/a\": 1}}, \"database\": {\"size\": 10, \"ok\": true}, \"report\": \"the report text\\n\", \"rows\": [], \"raises\": [], \"no_report\": false}"
+  },
+  {
+   "asked": [
+    [
+     "ignored",
+     200
+    ],
+    [
+     "recent",
+     300
+    ]
+   ],
+   "extras": "[[\"system/system.txt\", \"system facts\\n\"], [\"system/environment.txt\", \"\\n\"], [\"diagnostics/ignored-errors.json\", [{\"where\": \"a.b\", \"count\": 3, \"message\": \"token=abc\"}]], [\"diagnostics/playback-and-events.json\", {\"captured_at\": \"2027-01-15T08:12:45+05:30\", \"browser\": {\"sessions\": {\"s\": {\"events\": [1, 2]}}, \"z\": 1, \"a\": 2}, \"recent_events\": [{\"event\": \"x\", \"limit\": null}]}], [\"diagnostics/route-usage.json\", {\"routes\": {\"/b\": 2, \"/a\": 1}}], [\"diagnostics/database.json\", {\"size\": 10, \"ok\": true}], [\"diagnostics/report.txt\", \"the report text\\n\"], [\"activity/events.txt\", \"[7] [None] 5\\n[None] [WARN] older\\n[2026-01-02] [INFO] newest\\n\"]]",
+   "kind": "extras",
+   "name": "an empty environment",
+   "now": "2027-01-15T08:12:45+05:30",
+   "world": "{\"environ\": {}, \"ignored\": [{\"where\": \"a.b\", \"count\": 3, \"message\": \"token=abc\"}], \"browser\": {\"sessions\": {\"s\": {\"events\": [1, 2]}}, \"z\": 1, \"a\": 2}, \"recent\": [{\"event\": \"x\", \"limit\": null}], \"route_usage\": {\"routes\": {\"/b\": 2, \"/a\": 1}}, \"database\": {\"size\": 10, \"ok\": true}, \"report\": \"the report text\\n\", \"rows\": [{\"level\": \"INFO\", \"message\": \"newest\", \"created_at\": \"2026-01-02\"}, {\"level\": \"WARN\", \"message\": \"older\", \"created_at\": null}, {\"level\": null, \"message\": 5, \"created_at\": 7}], \"raises\": [], \"no_report\": false}"
+  },
+  {
+   "asked": [
+    [
+     "ignored",
+     200
+    ],
+    [
+     "recent",
+     300
+    ]
+   ],
+   "extras": "[[\"system/environment.txt\", \"ARCHIVE_X_API_KEY=<REDACTED>\\nARCHIVE_X_PORT=8899\\nOS=Windows_NT\\nTELEGRAM_ARCHIVE_SESSION=<REDACTED>\\n\"], [\"diagnostics/ignored-errors.json\", [{\"where\": \"a.b\", \"count\": 3, \"message\": \"token=abc\"}]], [\"diagnostics/playback-and-events.json\", {\"captured_at\": \"2027-01-15T08:12:45+05:30\", \"browser\": {\"sessions\": {\"s\": {\"events\": [1, 2]}}, \"z\": 1, \"a\": 2}, \"recent_events\": [{\"event\": \"x\", \"limit\": null}]}], [\"diagnostics/route-usage.json\", {\"routes\": {\"/b\": 2, \"/a\": 1}}], [\"diagnostics/database.json\", {\"size\": 10, \"ok\": true}], [\"diagnostics/report.txt\", \"the report text\\n\"], [\"activity/events.txt\", \"[7] [None] 5\\n[None] [WARN] older\\n[2026-01-02] [INFO] newest\\n\"], [\"diagnostics/collection-errors.txt\", \"system/system.txt: RuntimeError: system broke\\n\"]]",
+   "kind": "extras",
+   "name": "the system facts fail",
+   "now": "2027-01-15T08:12:45+05:30",
+   "world": "{\"environ\": {\"ARCHIVE_X_PORT\": \"8899\", \"ARCHIVE_X_API_KEY\": \"k\", \"PATH\": \"/bin\", \"OS\": \"Windows_NT\", \"TELEGRAM_ARCHIVE_SESSION\": \"s\"}, \"ignored\": [{\"where\": \"a.b\", \"count\": 3, \"message\": \"token=abc\"}], \"browser\": {\"sessions\": {\"s\": {\"events\": [1, 2]}}, \"z\": 1, \"a\": 2}, \"recent\": [{\"event\": \"x\", \"limit\": null}], \"route_usage\": {\"routes\": {\"/b\": 2, \"/a\": 1}}, \"database\": {\"size\": 10, \"ok\": true}, \"report\": \"the report text\\n\", \"rows\": [{\"level\": \"INFO\", \"message\": \"newest\", \"created_at\": \"2026-01-02\"}, {\"level\": \"WARN\", \"message\": \"older\", \"created_at\": null}, {\"level\": null, \"message\": 5, \"created_at\": 7}], \"raises\": [\"system\"], \"no_report\": false}"
+  },
+  {
+   "asked": [
+    [
+     "ignored",
+     200
+    ]
+   ],
+   "extras": "[[\"system/system.txt\", \"system facts\\n\"], [\"system/environment.txt\", \"ARCHIVE_X_API_KEY=<REDACTED>\\nARCHIVE_X_PORT=8899\\nOS=Windows_NT\\nTELEGRAM_ARCHIVE_SESSION=<REDACTED>\\n\"], [\"diagnostics/ignored-errors.json\", [{\"where\": \"a.b\", \"count\": 3, \"message\": \"token=abc\"}]], [\"diagnostics/route-usage.json\", {\"routes\": {\"/b\": 2, \"/a\": 1}}], [\"diagnostics/database.json\", {\"size\": 10, \"ok\": true}], [\"diagnostics/report.txt\", \"the report text\\n\"], [\"activity/events.txt\", \"[7] [None] 5\\n[None] [WARN] older\\n[2026-01-02] [INFO] newest\\n\"], [\"diagnostics/collection-errors.txt\", \"diagnostics/playback-and-events.json: RuntimeError: browser broke\\n\"]]",
+   "kind": "extras",
+   "name": "the browser fails",
+   "now": "2027-01-15T08:12:45+05:30",
+   "world": "{\"environ\": {\"ARCHIVE_X_PORT\": \"8899\", \"ARCHIVE_X_API_KEY\": \"k\", \"PATH\": \"/bin\", \"OS\": \"Windows_NT\", \"TELEGRAM_ARCHIVE_SESSION\": \"s\"}, \"ignored\": [{\"where\": \"a.b\", \"count\": 3, \"message\": \"token=abc\"}], \"browser\": {\"sessions\": {\"s\": {\"events\": [1, 2]}}, \"z\": 1, \"a\": 2}, \"recent\": [{\"event\": \"x\", \"limit\": null}], \"route_usage\": {\"routes\": {\"/b\": 2, \"/a\": 1}}, \"database\": {\"size\": 10, \"ok\": true}, \"report\": \"the report text\\n\", \"rows\": [{\"level\": \"INFO\", \"message\": \"newest\", \"created_at\": \"2026-01-02\"}, {\"level\": \"WARN\", \"message\": \"older\", \"created_at\": null}, {\"level\": null, \"message\": 5, \"created_at\": 7}], \"raises\": [\"browser\"], \"no_report\": false}"
+  },
+  {
+   "asked": [
+    [
+     "ignored",
+     200
+    ],
+    [
+     "recent",
+     300
+    ]
+   ],
+   "extras": "[[\"system/system.txt\", \"system facts\\n\"], [\"system/environment.txt\", \"ARCHIVE_X_API_KEY=<REDACTED>\\nARCHIVE_X_PORT=8899\\nOS=Windows_NT\\nTELEGRAM_ARCHIVE_SESSION=<REDACTED>\\n\"], [\"diagnostics/ignored-errors.json\", [{\"where\": \"a.b\", \"count\": 3, \"message\": \"token=abc\"}]], [\"diagnostics/route-usage.json\", {\"routes\": {\"/b\": 2, \"/a\": 1}}], [\"diagnostics/database.json\", {\"size\": 10, \"ok\": true}], [\"diagnostics/report.txt\", \"the report text\\n\"], [\"activity/events.txt\", \"[7] [None] 5\\n[None] [WARN] older\\n[2026-01-02] [INFO] newest\\n\"], [\"diagnostics/collection-errors.txt\", \"diagnostics/playback-and-events.json: RuntimeError: recent broke\\n\"]]",
+   "kind": "extras",
+   "name": "the recent events fail",
+   "now": "2027-01-15T08:12:45+05:30",
+   "world": "{\"environ\": {\"ARCHIVE_X_PORT\": \"8899\", \"ARCHIVE_X_API_KEY\": \"k\", \"PATH\": \"/bin\", \"OS\": \"Windows_NT\", \"TELEGRAM_ARCHIVE_SESSION\": \"s\"}, \"ignored\": [{\"where\": \"a.b\", \"count\": 3, \"message\": \"token=abc\"}], \"browser\": {\"sessions\": {\"s\": {\"events\": [1, 2]}}, \"z\": 1, \"a\": 2}, \"recent\": [{\"event\": \"x\", \"limit\": null}], \"route_usage\": {\"routes\": {\"/b\": 2, \"/a\": 1}}, \"database\": {\"size\": 10, \"ok\": true}, \"report\": \"the report text\\n\", \"rows\": [{\"level\": \"INFO\", \"message\": \"newest\", \"created_at\": \"2026-01-02\"}, {\"level\": \"WARN\", \"message\": \"older\", \"created_at\": null}, {\"level\": null, \"message\": 5, \"created_at\": 7}], \"raises\": [\"recent\"], \"no_report\": false}"
+  },
+  {
+   "asked": [
+    [
+     "ignored",
+     200
+    ]
+   ],
+   "extras": "[[\"system/environment.txt\", \"ARCHIVE_X_API_KEY=<REDACTED>\\nARCHIVE_X_PORT=8899\\nOS=Windows_NT\\nTELEGRAM_ARCHIVE_SESSION=<REDACTED>\\n\"], [\"diagnostics/collection-errors.txt\", \"system/system.txt: RuntimeError: system broke\\ndiagnostics/ignored-errors.json: RuntimeError: ignored broke\\ndiagnostics/playback-and-events.json: RuntimeError: browser broke\\ndiagnostics/route-usage.json: RuntimeError: route_usage broke\\ndiagnostics/database.json: RuntimeError: database broke\\ndiagnostics/report.txt: RuntimeError: report broke\\nactivity/events.txt: RuntimeError: events broke\\n\"]]",
+   "kind": "extras",
+   "name": "every read fails",
+   "now": "2027-01-15T08:12:45+05:30",
+   "world": "{\"environ\": {\"ARCHIVE_X_PORT\": \"8899\", \"ARCHIVE_X_API_KEY\": \"k\", \"PATH\": \"/bin\", \"OS\": \"Windows_NT\", \"TELEGRAM_ARCHIVE_SESSION\": \"s\"}, \"ignored\": [{\"where\": \"a.b\", \"count\": 3, \"message\": \"token=abc\"}], \"browser\": {\"sessions\": {\"s\": {\"events\": [1, 2]}}, \"z\": 1, \"a\": 2}, \"recent\": [{\"event\": \"x\", \"limit\": null}], \"route_usage\": {\"routes\": {\"/b\": 2, \"/a\": 1}}, \"database\": {\"size\": 10, \"ok\": true}, \"report\": \"the report text\\n\", \"rows\": [{\"level\": \"INFO\", \"message\": \"newest\", \"created_at\": \"2026-01-02\"}, {\"level\": \"WARN\", \"message\": \"older\", \"created_at\": null}, {\"level\": null, \"message\": 5, \"created_at\": 7}], \"raises\": [\"system\", \"ignored\", \"browser\", \"recent\", \"route_usage\", \"database\", \"report\", \"events\"], \"no_report\": false}"
+  },
+  {
+   "asked": [
+    [
+     "ignored",
+     200
+    ],
+    [
+     "recent",
+     300
+    ]
+   ],
+   "extras": "[[\"system/system.txt\", \"system facts\\n\"], [\"system/environment.txt\", \"ARCHIVE_X_API_KEY=<REDACTED>\\nARCHIVE_X_PORT=8899\\nOS=Windows_NT\\nTELEGRAM_ARCHIVE_SESSION=<REDACTED>\\n\"], [\"diagnostics/ignored-errors.json\", [{\"where\": \"a.b\", \"count\": 3, \"message\": \"token=abc\"}]], [\"diagnostics/playback-and-events.json\", {\"captured_at\": \"2027-01-15T08:12:45+05:30\", \"browser\": {\"sessions\": {\"s\": {\"events\": [1, 2]}}, \"z\": 1, \"a\": 2}, \"recent_events\": [{\"event\": \"x\", \"limit\": null}]}], [\"diagnostics/route-usage.json\", {\"routes\": {\"/b\": 2, \"/a\": 1}}], [\"diagnostics/database.json\", {\"size\": 10, \"ok\": true}], [\"activity/events.txt\", \"[7] [None] 5\\n[None] [WARN] older\\n[2026-01-02] [INFO] newest\\n\"], [\"diagnostics/collection-errors.txt\", \"diagnostics/report.txt: TimeoutError: the diagnostic report took longer than 25 s and was left out\\n\"]]",
+   "kind": "extras",
+   "name": "the report times out",
+   "now": "2027-01-15T08:12:45+05:30",
+   "world": "{\"environ\": {\"ARCHIVE_X_PORT\": \"8899\", \"ARCHIVE_X_API_KEY\": \"k\", \"PATH\": \"/bin\", \"OS\": \"Windows_NT\", \"TELEGRAM_ARCHIVE_SESSION\": \"s\"}, \"ignored\": [{\"where\": \"a.b\", \"count\": 3, \"message\": \"token=abc\"}], \"browser\": {\"sessions\": {\"s\": {\"events\": [1, 2]}}, \"z\": 1, \"a\": 2}, \"recent\": [{\"event\": \"x\", \"limit\": null}], \"route_usage\": {\"routes\": {\"/b\": 2, \"/a\": 1}}, \"database\": {\"size\": 10, \"ok\": true}, \"report\": \"the report text\\n\", \"rows\": [{\"level\": \"INFO\", \"message\": \"newest\", \"created_at\": \"2026-01-02\"}, {\"level\": \"WARN\", \"message\": \"older\", \"created_at\": null}, {\"level\": null, \"message\": 5, \"created_at\": 7}], \"raises\": [\"report_timeout\"], \"no_report\": false}"
+  },
+  {
+   "asked": [
+    [
+     "ignored",
+     200
+    ],
+    [
+     "recent",
+     300
+    ]
+   ],
+   "extras": "[[\"system/system.txt\", \"system facts\\n\"], [\"system/environment.txt\", \"ARCHIVE_X_API_KEY=<REDACTED>\\nARCHIVE_X_PORT=8899\\nOS=Windows_NT\\nTELEGRAM_ARCHIVE_SESSION=<REDACTED>\\n\"], [\"diagnostics/ignored-errors.json\", []], [\"diagnostics/playback-and-events.json\", {\"captured_at\": \"2027-01-15T08:12:45+05:30\", \"browser\": {\"sessions\": {\"s\": {\"events\": [1, 2]}}, \"z\": 1, \"a\": 2}, \"recent_events\": [{\"event\": \"x\", \"limit\": null}]}], [\"diagnostics/route-usage.json\", {\"routes\": {\"/b\": 2, \"/a\": 1}}], [\"diagnostics/database.json\", \"already text\"], [\"diagnostics/report.txt\", \"the report text\\n\"], [\"activity/events.txt\", \"[7] [None] 5\\n[None] [WARN] older\\n[2026-01-02] [INFO] newest\\n\"]]",
+   "kind": "extras",
+   "name": "a text part and a list",
+   "now": "2027-01-15T08:12:45+05:30",
+   "world": "{\"environ\": {\"ARCHIVE_X_PORT\": \"8899\", \"ARCHIVE_X_API_KEY\": \"k\", \"PATH\": \"/bin\", \"OS\": \"Windows_NT\", \"TELEGRAM_ARCHIVE_SESSION\": \"s\"}, \"ignored\": [], \"browser\": {\"sessions\": {\"s\": {\"events\": [1, 2]}}, \"z\": 1, \"a\": 2}, \"recent\": [{\"event\": \"x\", \"limit\": null}], \"route_usage\": {\"routes\": {\"/b\": 2, \"/a\": 1}}, \"database\": \"already text\", \"report\": \"the report text\\n\", \"rows\": [{\"level\": \"INFO\", \"message\": \"newest\", \"created_at\": \"2026-01-02\"}, {\"level\": \"WARN\", \"message\": \"older\", \"created_at\": null}, {\"level\": null, \"message\": 5, \"created_at\": 7}], \"raises\": [], \"no_report\": false}"
+  },
+  {
+   "body": null,
+   "calls": "[[\"mkdtemp\", \"archive-x-logs-\"], [\"wait_for\", 90], [\"collect_extras\", \"FFMPEG\"], [\"build_to_file\", \"TEMP\", [\"system/system.txt\"]]]",
+   "client": "testclient",
+   "file": "PKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+   "flushed": 1,
+   "headers": {
+    "cache-control": "no-store",
+    "content-disposition": "attachment; filename=\"archive-x-logs-2027-01-15_08-12-45.zip\"",
+    "content-type": "application/zip"
+   },
+   "kind": "route",
+   "name": "the bundle as a download",
+   "outcome": "done",
+   "report": "[]",
+   "save": "0",
+   "saved": [],
+   "status": 200,
+   "temp_left": false
+  },
+  {
+   "body": null,
+   "calls": "[[\"mkdtemp\", \"archive-x-logs-\"], [\"wait_for\", 90], [\"collect_extras\", \"FFMPEG\"], [\"build_to_file\", \"TEMP\", [\"system/system.txt\"]]]",
+   "client": "testclient",
+   "file": "PKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+   "flushed": 1,
+   "headers": {
+    "cache-control": "no-store",
+    "content-disposition": "attachment; filename=\"archive-x-logs-2027-01-15_08-12-45.zip\"",
+    "content-type": "application/zip"
+   },
+   "kind": "route",
+   "name": "the bundle by default",
+   "outcome": "done",
+   "report": "[]",
+   "save": null,
+   "saved": [],
+   "status": 200,
+   "temp_left": false
+  },
+  {
+   "body": "{\"ok\":true,\"name\":\"archive-x-logs-2027-01-15_08-12-45.zip\",\"path\":\"DOWNLOADS/archive-x-logs-2027-01-15_08-12-45.zip\",\"bytes\":100,\"files\":3,\"skipped\":1}",
+   "calls": "[[\"downloads_dir\"], [\"wait_for\", 90], [\"collect_extras\", \"FFMPEG\"], [\"build_to_file\", \"DOWNLOADS\", [\"system/system.txt\"]]]",
+   "client": "127.0.0.1",
+   "file": null,
+   "flushed": 1,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "kind": "route",
+   "name": "the bundle saved from this PC",
+   "outcome": "done",
+   "report": "[]",
+   "save": "1",
+   "saved": [
+    "archive-x-logs-2027-01-15_08-12-45.zip"
+   ],
+   "status": 200,
+   "temp_left": false
+  },
+  {
+   "body": "{\"ok\":true,\"name\":\"archive-x-logs-2027-01-15_08-12-45.zip\",\"path\":\"DOWNLOADS/archive-x-logs-2027-01-15_08-12-45.zip\",\"bytes\":100,\"files\":3,\"skipped\":1}",
+   "calls": "[[\"downloads_dir\"], [\"wait_for\", 90], [\"collect_extras\", \"FFMPEG\"], [\"build_to_file\", \"DOWNLOADS\", [\"system/system.txt\"]]]",
+   "client": "::1",
+   "file": null,
+   "flushed": 1,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "kind": "route",
+   "name": "the bundle saved from this PC over IPv6",
+   "outcome": "done",
+   "report": "[]",
+   "save": "2",
+   "saved": [
+    "archive-x-logs-2027-01-15_08-12-45.zip"
+   ],
+   "status": 200,
+   "temp_left": false
+  },
+  {
+   "body": "{\"ok\":true,\"name\":\"archive-x-logs-2027-01-15_08-12-45.zip\",\"path\":\"DOWNLOADS/archive-x-logs-2027-01-15_08-12-45.zip\",\"bytes\":100,\"files\":3,\"skipped\":1}",
+   "calls": "[[\"downloads_dir\"], [\"wait_for\", 90], [\"collect_extras\", \"FFMPEG\"], [\"build_to_file\", \"DOWNLOADS\", [\"system/system.txt\"]]]",
+   "client": "localhost",
+   "file": null,
+   "flushed": 1,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "kind": "route",
+   "name": "the bundle saved from this PC by name",
+   "outcome": "done",
+   "report": "[]",
+   "save": "-1",
+   "saved": [
+    "archive-x-logs-2027-01-15_08-12-45.zip"
+   ],
+   "status": 200,
+   "temp_left": false
+  },
+  {
+   "body": "{\"detail\":\"Saving to a folder is only available on the PC that runs Archive X\"}",
+   "calls": "[]",
+   "client": "192.168.1.5",
+   "file": null,
+   "flushed": 0,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "kind": "route",
+   "name": "saving from another PC",
+   "outcome": "done",
+   "report": "[]",
+   "save": "1",
+   "saved": [],
+   "status": 403,
+   "temp_left": false
+  },
+  {
+   "body": "{\"detail\":\"Saving to a folder is only available on the PC that runs Archive X\"}",
+   "calls": "[]",
+   "client": "127.0.0.10",
+   "file": null,
+   "flushed": 0,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "kind": "route",
+   "name": "saving from a name that only starts like this PC",
+   "outcome": "done",
+   "report": "[]",
+   "save": "1",
+   "saved": [],
+   "status": 403,
+   "temp_left": false
+  },
+  {
+   "body": null,
+   "calls": "[[\"mkdtemp\", \"archive-x-logs-\"], [\"wait_for\", 90], [\"collect_extras\", \"FFMPEG\"], [\"build_to_file\", \"TEMP\", [\"system/system.txt\"]]]",
+   "client": "192.168.1.5",
+   "file": "PKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+   "flushed": 1,
+   "headers": {
+    "cache-control": "no-store",
+    "content-disposition": "attachment; filename=\"archive-x-logs-2027-01-15_08-12-45.zip\"",
+    "content-type": "application/zip"
+   },
+   "kind": "route",
+   "name": "a download from another PC",
+   "outcome": "done",
+   "report": "[]",
+   "save": "0",
+   "saved": [],
+   "status": 200,
+   "temp_left": false
+  },
+  {
+   "body": "{\"detail\":\"Could not make the log bundle: OSError: [Errno 28] No space left on device\"}",
+   "calls": "[[\"mkdtemp\", \"archive-x-logs-\"], [\"wait_for\", 90], [\"collect_extras\", \"FFMPEG\"], [\"build_to_file\", \"TEMP\", [\"system/system.txt\"]]]",
+   "client": "testclient",
+   "file": null,
+   "flushed": 1,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "kind": "route",
+   "name": "the bundle fails",
+   "outcome": "raise",
+   "report": "[]",
+   "save": "0",
+   "saved": [],
+   "status": 500,
+   "temp_left": false
+  },
+  {
+   "body": "{\"detail\":\"Could not make the log bundle: OSError: [Errno 28] No space left on device\"}",
+   "calls": "[[\"downloads_dir\"], [\"wait_for\", 90], [\"collect_extras\", \"FFMPEG\"], [\"build_to_file\", \"DOWNLOADS\", [\"system/system.txt\"]]]",
+   "client": "127.0.0.1",
+   "file": null,
+   "flushed": 1,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "kind": "route",
+   "name": "the bundle fails while saving",
+   "outcome": "raise",
+   "report": "[]",
+   "save": "1",
+   "saved": [],
+   "status": 500,
+   "temp_left": false
+  },
+  {
+   "body": "{\"detail\":\"Could not make the log bundle: TimeoutError: \"}",
+   "calls": "[[\"mkdtemp\", \"archive-x-logs-\"], [\"wait_for\", 90], [\"collect_extras\", \"FFMPEG\"], [\"build_to_file\", \"TEMP\", [\"system/system.txt\"]]]",
+   "client": "testclient",
+   "file": null,
+   "flushed": 1,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "kind": "route",
+   "name": "the bundle times out",
+   "outcome": "timeout",
+   "report": "[]",
+   "save": "0",
+   "saved": [],
+   "status": 500,
+   "temp_left": false
+  },
+  {
+   "body": "{\"detail\":\"Logs can mention adult file and channel names. Switch to NSFW to export them.\"}",
+   "calls": "[]",
+   "client": "192.168.1.5",
+   "file": null,
+   "flushed": 0,
+   "headers": {
+    "content-type": "application/json"
+   },
+   "kind": "route",
+   "mode": "sfw",
+   "name": "the bundle in SFW",
+   "outcome": "done",
+   "report": "[]",
+   "save": "1",
+   "saved": [],
+   "status": 403,
+   "temp_left": false
+  },
+  {
+   "body": null,
+   "calls": "[[\"mkdtemp\", \"archive-x-logs-\"], [\"wait_for\", 90], [\"collect_extras\", \"FFMPEG\"], [\"build_to_file\", \"TEMP\", [\"system/system.txt\"]]]",
+   "client": "testclient",
+   "file": "PKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+   "flushed": 1,
+   "headers": {
+    "cache-control": "no-store",
+    "content-disposition": "attachment; filename=\"archive-x-logs-2027-01-15_08-12-45.zip\"",
+    "content-type": "application/zip"
+   },
+   "kind": "route",
+   "name": "the report made for the bundle",
+   "outcome": "report",
+   "report": "[[\"asked\", {\"launch_id\": null, \"requested_items\": [\"PLAYBACK_LOG\", \"PLAYBACK_STATUS\", \"APPLICATION_LOGS\", \"CLI_LAUNCHER_LOG\", \"APPLICATION_EVENTS\", \"RUNTIME_SNAPSHOT\", \"ENVIRONMENT\", \"CORRELATION_INDEX\", \"PROCESS_TOPOLOGY\", \"BROWSER_DIAGNOSTICS\", \"METADATA_ASSETS\"], \"max_chars\": 180000}], [\"waited\", 25], [\"text\", \"the report\"]]",
+   "save": "0",
+   "saved": [],
+   "status": 200,
+   "temp_left": false
+  },
+  {
+   "body": null,
+   "calls": "[[\"mkdtemp\", \"archive-x-logs-\"], [\"wait_for\", 90], [\"collect_extras\", \"FFMPEG\"], [\"build_to_file\", \"TEMP\", [\"system/system.txt\"]]]",
+   "client": "testclient",
+   "file": "PKzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+   "flushed": 1,
+   "headers": {
+    "cache-control": "no-store",
+    "content-disposition": "attachment; filename=\"archive-x-logs-2027-01-15_08-12-45.zip\"",
+    "content-type": "application/zip"
+   },
+   "kind": "route",
+   "name": "the report for the bundle times out",
+   "outcome": "report_timeout",
+   "report": "[[\"asked\", {\"launch_id\": null, \"requested_items\": [\"PLAYBACK_LOG\", \"PLAYBACK_STATUS\", \"APPLICATION_LOGS\", \"CLI_LAUNCHER_LOG\", \"APPLICATION_EVENTS\", \"RUNTIME_SNAPSHOT\", \"ENVIRONMENT\", \"CORRELATION_INDEX\", \"PROCESS_TOPOLOGY\", \"BROWSER_DIAGNOSTICS\", \"METADATA_ASSETS\"], \"max_chars\": 180000}], [\"waited\", 25], [\"raised\", \"TimeoutError\", \"the diagnostic report took longer than 25 s and was left out\"]]",
+   "save": "0",
+   "saved": [],
+   "status": 200,
+   "temp_left": false
+  }
+ ]
+}

@@ -1,0 +1,881 @@
+{
+ "constants": {
+  "inline_max": 90,
+  "max_attempts": 10,
+  "max_workers": 32,
+  "part_bytes": 524288,
+  "resume_ttl": 900.0,
+  "small_file": 10485760,
+  "stall": 75.0
+ },
+ "floods": [
+  {
+   "flood": 0,
+   "text": ""
+  },
+  {
+   "flood": 30,
+   "text": "FLOOD_WAIT_30"
+  },
+  {
+   "flood": 7,
+   "text": "flood_wait_7"
+  },
+  {
+   "flood": 45,
+   "text": "A wait of 45 seconds is required"
+  },
+  {
+   "flood": 1,
+   "text": "a  wait\tof 1 second"
+  },
+  {
+   "flood": 12,
+   "text": "FLOOD_PREMIUM_WAIT_12"
+  },
+  {
+   "flood": 3,
+   "text": "FLOOD_WAIT 3"
+  },
+  {
+   "flood": 0,
+   "text": "FLOOD_WAIT_"
+  },
+  {
+   "flood": 0,
+   "text": "FLOOD-WAIT-5"
+  },
+  {
+   "flood": 4,
+   "text": "x FLOOD_WAIT_4 then FLOOD_WAIT_9"
+  },
+  {
+   "flood": 8,
+   "text": "a wait of 2 seconds and FLOOD_WAIT_8"
+  },
+  {
+   "flood": 999999999999999999999999,
+   "text": "FLOOD_WAIT_999999999999999999999999"
+  },
+  {
+   "flood": 0,
+   "text": "a wait of seconds"
+  },
+  {
+   "flood": 0,
+   "text": "Telegram asked to wait 30 s (FLOOD_WAIT)"
+  },
+  {
+   "flood": 0,
+   "text": "SLOWMODE_WAIT_10"
+  },
+  {
+   "flood": 20,
+   "seconds": 20,
+   "text": ""
+  },
+  {
+   "flood": 5,
+   "seconds": 5,
+   "text": "FLOOD_WAIT_30"
+  },
+  {
+   "flood": 30,
+   "seconds": 0,
+   "text": "FLOOD_WAIT_30"
+  },
+  {
+   "flood": 30,
+   "seconds": -4,
+   "text": "FLOOD_WAIT_30"
+  },
+  {
+   "flood": 91,
+   "seconds": 91,
+   "text": ""
+  }
+ ],
+ "ledger": [
+  {
+   "bytes": 10,
+   "file": "a.mp4",
+   "mtime_ns": 1700000000000000000,
+   "op": "write"
+  },
+  {
+   "bytes": 20,
+   "file": "b.mp4",
+   "mtime_ns": 1700000000000000000,
+   "op": "write"
+  },
+  {
+   "big": false,
+   "confirmed": [],
+   "file": "a.mp4",
+   "file_id": 5,
+   "kept": 1,
+   "now": 100.0,
+   "op": "entry",
+   "size": 10
+  },
+  {
+   "big": false,
+   "confirmed": [
+    0,
+    2
+   ],
+   "file": "a.mp4",
+   "file_id": 5,
+   "kept": 1,
+   "now": 101.0,
+   "op": "confirm",
+   "parts": [
+    0,
+    2
+   ],
+   "size": 10
+  },
+  {
+   "big": false,
+   "confirmed": [
+    0,
+    2
+   ],
+   "file": "a.mp4",
+   "file_id": 5,
+   "kept": 1,
+   "now": 500.0,
+   "op": "entry",
+   "size": 10
+  },
+  {
+   "big": true,
+   "confirmed": [],
+   "file": "a.mp4",
+   "file_id": -9223372036854775808,
+   "kept": 2,
+   "now": 501.0,
+   "op": "entry",
+   "size": 10
+  },
+  {
+   "big": false,
+   "confirmed": [],
+   "file": "a.mp4",
+   "file_id": -1,
+   "kept": 3,
+   "now": 502.0,
+   "op": "entry",
+   "size": 11
+  },
+  {
+   "big": false,
+   "confirmed": [
+    0,
+    2
+   ],
+   "file": "./a.mp4",
+   "file_id": 5,
+   "kept": 3,
+   "now": 503.0,
+   "op": "entry",
+   "size": 10
+  },
+  {
+   "big": true,
+   "confirmed": [],
+   "file": "b.mp4",
+   "file_id": 9223372036854775807,
+   "kept": 4,
+   "now": 504.0,
+   "op": "entry",
+   "size": 20
+  },
+  {
+   "bytes": 10,
+   "file": "a.mp4",
+   "mtime_ns": 1700000000000000100,
+   "op": "write"
+  },
+  {
+   "big": false,
+   "confirmed": [],
+   "file": "a.mp4",
+   "file_id": 123456789,
+   "kept": 5,
+   "now": 600.0,
+   "op": "entry",
+   "size": 10
+  },
+  {
+   "big": true,
+   "confirmed": [],
+   "file": "b.mp4",
+   "file_id": 9223372036854775807,
+   "kept": 2,
+   "now": 1404.0,
+   "op": "entry",
+   "size": 20
+  },
+  {
+   "big": true,
+   "confirmed": [],
+   "file": "b.mp4",
+   "file_id": 0,
+   "kept": 1,
+   "now": 2304.5,
+   "op": "entry",
+   "size": 20
+  },
+  {
+   "big": false,
+   "error": "FileNotFoundError",
+   "file": "missing.mp4",
+   "kept": 1,
+   "now": 2305.0,
+   "op": "entry",
+   "size": 1
+  },
+  {
+   "big": false,
+   "error": "FileNotFoundError",
+   "file": "missing.mp4",
+   "kept": 0,
+   "now": 9999.0,
+   "op": "entry",
+   "size": 1
+  },
+  {
+   "bytes": 5,
+   "file": "c.mp4",
+   "mtime_ns": 1700000000000000000,
+   "op": "write"
+  },
+  {
+   "file": "sub",
+   "op": "mkdir"
+  },
+  {
+   "big": false,
+   "confirmed": [],
+   "file": "c.mp4",
+   "file_id": 42,
+   "kept": 1,
+   "now": 10000.0,
+   "op": "entry",
+   "size": 5
+  },
+  {
+   "big": false,
+   "confirmed": [],
+   "file": "sub/../c.mp4",
+   "file_id": 42,
+   "kept": 1,
+   "now": 10800.0,
+   "op": "entry",
+   "size": 5
+  },
+  {
+   "big": false,
+   "confirmed": [],
+   "file": "c.mp4",
+   "file_id": 42,
+   "kept": 1,
+   "now": 11500.0,
+   "op": "entry",
+   "size": 5
+  }
+ ],
+ "random_bits": [
+  "5",
+  "9223372036854775808",
+  "18446744073709551615",
+  "9223372036854775807",
+  "123456789",
+  "0",
+  "42",
+  "7",
+  "8",
+  "9"
+ ],
+ "retries": [
+  {
+   "attempts": 3,
+   "calls": 1,
+   "floods": [],
+   "label": "first try",
+   "outcomes": [
+    {
+     "ok": 1
+    }
+   ],
+   "result": {
+    "ok": 1
+   },
+   "sleeps": []
+  },
+  {
+   "attempts": 3,
+   "calls": 3,
+   "floods": [],
+   "label": "two faults then through",
+   "outcomes": [
+    {
+     "error": {
+      "text": "timeout"
+     }
+    },
+    {
+     "error": {
+      "text": "reset"
+     }
+    },
+    {
+     "ok": 2
+    }
+   ],
+   "result": {
+    "ok": 2
+   },
+   "sleeps": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "attempts": 3,
+   "calls": 3,
+   "floods": [],
+   "label": "every try fails",
+   "outcomes": [
+    {
+     "error": {
+      "text": "a"
+     }
+    },
+    {
+     "error": {
+      "text": "b"
+     }
+    },
+    {
+     "error": {
+      "text": "c"
+     }
+    }
+   ],
+   "result": {
+    "error": "c"
+   },
+   "sleeps": [
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "attempts": 3,
+   "calls": 2,
+   "floods": [
+    10
+   ],
+   "label": "a short FloodWait waited",
+   "outcomes": [
+    {
+     "error": {
+      "text": "FLOOD_WAIT_10"
+     }
+    },
+    {
+     "ok": 3
+    }
+   ],
+   "result": {
+    "ok": 3
+   },
+   "sleeps": [
+    11.0
+   ]
+  },
+  {
+   "attempts": 2,
+   "calls": 2,
+   "floods": [
+    90
+   ],
+   "label": "the longest FloodWait waited",
+   "outcomes": [
+    {
+     "error": {
+      "seconds": 90,
+      "text": ""
+     }
+    },
+    {
+     "ok": 4
+    }
+   ],
+   "result": {
+    "ok": 4
+   },
+   "sleeps": [
+    91.0
+   ]
+  },
+  {
+   "attempts": 5,
+   "calls": 1,
+   "floods": [],
+   "label": "a long FloodWait returned",
+   "outcomes": [
+    {
+     "error": {
+      "text": "FLOOD_WAIT_91"
+     }
+    },
+    {
+     "ok": 5
+    }
+   ],
+   "result": {
+    "error": "FLOOD_WAIT_91"
+   },
+   "sleeps": []
+  },
+  {
+   "attempts": 5,
+   "calls": 2,
+   "floods": [],
+   "label": "stop_if",
+   "outcomes": [
+    {
+     "error": {
+      "text": "x"
+     }
+    },
+    {
+     "error": {
+      "stop": true,
+      "text": "y"
+     }
+    },
+    {
+     "ok": 6
+    }
+   ],
+   "result": {
+    "error": "y"
+   },
+   "sleeps": [
+    1.0
+   ],
+   "stop_if": true
+  },
+  {
+   "attempts": 5,
+   "calls": 2,
+   "floods": [],
+   "label": "stop_if not given",
+   "outcomes": [
+    {
+     "error": {
+      "stop": true,
+      "text": "y"
+     }
+    },
+    {
+     "ok": 7
+    }
+   ],
+   "result": {
+    "ok": 7
+   },
+   "sleeps": [
+    1.0
+   ]
+  },
+  {
+   "attempts": 0,
+   "calls": 1,
+   "floods": [],
+   "label": "no attempts still tries once",
+   "outcomes": [
+    {
+     "error": {
+      "text": "x"
+     }
+    },
+    {
+     "ok": 8
+    }
+   ],
+   "result": {
+    "error": "x"
+   },
+   "sleeps": []
+  },
+  {
+   "attempts": -3,
+   "calls": 1,
+   "floods": [],
+   "label": "negative attempts",
+   "outcomes": [
+    {
+     "ok": 9
+    }
+   ],
+   "result": {
+    "ok": 9
+   },
+   "sleeps": []
+  },
+  {
+   "attempts": 8,
+   "base_delay": 2.5,
+   "calls": 8,
+   "floods": [],
+   "label": "the pause grows to its ceiling",
+   "max_delay": 12.0,
+   "outcomes": [
+    {
+     "error": {
+      "text": "e"
+     }
+    },
+    {
+     "error": {
+      "text": "e"
+     }
+    },
+    {
+     "error": {
+      "text": "e"
+     }
+    },
+    {
+     "error": {
+      "text": "e"
+     }
+    },
+    {
+     "error": {
+      "text": "e"
+     }
+    },
+    {
+     "error": {
+      "text": "e"
+     }
+    },
+    {
+     "error": {
+      "text": "e"
+     }
+    },
+    {
+     "ok": 10
+    }
+   ],
+   "result": {
+    "ok": 10
+   },
+   "sleeps": [
+    2.5,
+    5.0,
+    10.0,
+    12.0,
+    12.0,
+    12.0,
+    12.0
+   ]
+  },
+  {
+   "attempts": 2,
+   "calls": 2,
+   "floods": [],
+   "label": "a FloodWait on the last try",
+   "outcomes": [
+    {
+     "error": {
+      "text": "e"
+     }
+    },
+    {
+     "error": {
+      "text": "FLOOD_WAIT_3"
+     }
+    }
+   ],
+   "result": {
+    "error": "FLOOD_WAIT_3"
+   },
+   "sleeps": [
+    1.0
+   ]
+  },
+  {
+   "attempts": 4,
+   "base_delay": 0.5,
+   "calls": 4,
+   "floods": [
+    2
+   ],
+   "label": "FloodWait then faults",
+   "max_delay": 30.0,
+   "outcomes": [
+    {
+     "error": {
+      "text": "e"
+     }
+    },
+    {
+     "error": {
+      "text": "A wait of 2 seconds is required"
+     }
+    },
+    {
+     "error": {
+      "text": "e"
+     }
+    },
+    {
+     "ok": 11
+    }
+   ],
+   "result": {
+    "ok": 11
+   },
+   "sleeps": [
+    0.5,
+    3.0,
+    2.0
+   ]
+  },
+  {
+   "attempts": 3,
+   "base_delay": 0.0,
+   "calls": 2,
+   "floods": [],
+   "label": "no pause",
+   "max_delay": 0.0,
+   "outcomes": [
+    {
+     "error": {
+      "text": "e"
+     }
+    },
+    {
+     "ok": 12
+    }
+   ],
+   "result": {
+    "ok": 12
+   },
+   "sleeps": [
+    0.0
+   ]
+  }
+ ],
+ "stages": [
+  {
+   "finish": 3.0,
+   "interval": 15.0,
+   "label": "done before the first tick",
+   "messages": [
+    "Registering the cover"
+   ],
+   "result": "sent",
+   "status": "yes"
+  },
+  {
+   "finish": 50.0,
+   "interval": 15.0,
+   "label": "three ticks",
+   "messages": [
+    "Registering the cover",
+    "Still waiting for Telegram: Registering the cover (15s)",
+    "Still waiting for Telegram: Registering the cover (30s)",
+    "Still waiting for Telegram: Registering the cover (45s)"
+   ],
+   "result": "sent",
+   "status": "yes"
+  },
+  {
+   "finish": 2.3,
+   "interval": 0.4,
+   "label": "short ticks",
+   "messages": [
+    "Registering the cover",
+    "Still waiting for Telegram: Registering the cover (1s)",
+    "Still waiting for Telegram: Registering the cover (1s)",
+    "Still waiting for Telegram: Registering the cover (1s)",
+    "Still waiting for Telegram: Registering the cover (1s)",
+    "Still waiting for Telegram: Registering the cover (2s)"
+   ],
+   "result": "sent",
+   "status": "yes"
+  },
+  {
+   "finish": 0.0035,
+   "interval": 0.0,
+   "label": "a tick of no time",
+   "messages": [
+    "Registering the cover",
+    "Still waiting for Telegram: Registering the cover (1s)",
+    "Still waiting for Telegram: Registering the cover (1s)",
+    "Still waiting for Telegram: Registering the cover (1s)"
+   ],
+   "result": "sent",
+   "status": "yes"
+  },
+  {
+   "finish": 40.0,
+   "interval": 15.0,
+   "label": "no status",
+   "messages": [],
+   "result": "sent",
+   "status": "no"
+  },
+  {
+   "finish": 25.0,
+   "interval": 10.0,
+   "label": "a status that fails",
+   "messages": [
+    "Registering the cover",
+    "Still waiting for Telegram: Registering the cover (10s)",
+    "Still waiting for Telegram: Registering the cover (20s)"
+   ],
+   "result": "sent",
+   "status": "raises"
+  },
+  {
+   "finish": 200.0,
+   "interval": 15.0,
+   "label": "long",
+   "messages": [
+    "Registering the cover",
+    "Still waiting for Telegram: Registering the cover (15s)",
+    "Still waiting for Telegram: Registering the cover (30s)",
+    "Still waiting for Telegram: Registering the cover (45s)",
+    "Still waiting for Telegram: Registering the cover (60s)",
+    "Still waiting for Telegram: Registering the cover (75s)",
+    "Still waiting for Telegram: Registering the cover (90s)",
+    "Still waiting for Telegram: Registering the cover (105s)",
+    "Still waiting for Telegram: Registering the cover (120s)",
+    "Still waiting for Telegram: Registering the cover (135s)",
+    "Still waiting for Telegram: Registering the cover (150s)",
+    "Still waiting for Telegram: Registering the cover (165s)",
+    "Still waiting for Telegram: Registering the cover (180s)",
+    "Still waiting for Telegram: Registering the cover (195s)"
+   ],
+   "result": "sent",
+   "status": "yes"
+  }
+ ],
+ "uploads": [
+  {
+   "missing": true,
+   "text": "The file part 3 is missing (caused by SaveBigFilePartRequest)",
+   "type": "FilePartMissingError"
+  },
+  {
+   "missing": true,
+   "text": "FILE_PART_3_MISSING",
+   "type": "RPCError"
+  },
+  {
+   "missing": true,
+   "text": "FILE_PARTS_EXPIRED",
+   "type": "RPCError"
+  },
+  {
+   "missing": true,
+   "text": "FILE_PART_EXPIRED",
+   "type": "RPCError"
+  },
+  {
+   "missing": true,
+   "text": "file_part_12_missing",
+   "type": "RPCError"
+  },
+  {
+   "missing": true,
+   "text": "The number of file parts is invalid",
+   "type": "FilePartsInvalidError"
+  },
+  {
+   "missing": true,
+   "text": "FILE_PARTS_INVALID",
+   "type": "RPCError"
+  },
+  {
+   "missing": true,
+   "text": "file part missing",
+   "type": "RPCError"
+  },
+  {
+   "missing": true,
+   "text": "Upload file expired",
+   "type": "RPCError"
+  },
+  {
+   "missing": false,
+   "text": "FILE_PART_X_MISSING",
+   "type": "RPCError"
+  },
+  {
+   "missing": true,
+   "text": "FILE_PART_MISSINGNO",
+   "type": "RPCError"
+  },
+  {
+   "missing": true,
+   "text": "",
+   "type": "FilePart7Expired"
+  },
+  {
+   "missing": false,
+   "text": "FILE_REFERENCE_EXPIRED",
+   "type": "RPCError"
+  },
+  {
+   "missing": false,
+   "text": "FILE_PART_SIZE_INVALID",
+   "type": "RPCError"
+  },
+  {
+   "missing": false,
+   "text": "",
+   "type": "TimeoutError"
+  },
+  {
+   "missing": true,
+   "text": "FILE PARTS EXPIRED",
+   "type": "RPCError"
+  },
+  {
+   "missing": true,
+   "text": "file-part-missing",
+   "type": "RPCError"
+  },
+  {
+   "missing": true,
+   "text": "FILE_PART_٣_MISSING",
+   "type": "RPCError"
+  },
+  {
+   "missing": true,
+   "text": "straße FILE_PART_MISSING",
+   "type": "RPCError"
+  },
+  {
+   "missing": true,
+   "text": "FILE_PART_É_MISSING",
+   "type": "RPCError"
+  },
+  {
+   "missing": true,
+   "text": "FILE_PARTS_Ω_INVALID",
+   "type": "RPCError"
+  }
+ ]
+}

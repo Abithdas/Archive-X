@@ -176,6 +176,7 @@ def test_the_four_new_tools_are_offered_and_work(tree, db):
 
 
 def test_search_logs_shows_warnings_by_default_and_filters_by_words(db):
+    db.set_setting("content_mode", "nsfw")      # SFW reads no log text (test_jobs_by_mode.py)
     db.log("All good here", "INFO")
     db.log("Telegram send failed for video 7", "ERROR")
     db.log("Slow query warning on the library page", "WARN")
@@ -188,9 +189,10 @@ def test_search_logs_shows_warnings_by_default_and_filters_by_words(db):
 
 
 def test_a_log_line_with_a_secret_is_hidden_from_the_model(db):
+    db.set_setting("content_mode", "nsfw")      # where the log text is read at all
     db.log("Request failed with api_key=LEAKEDKEY99887766 for stashdb", "ERROR")
     out = AIToolRegistry(db).execute("search_logs", {})
-    assert "LEAKEDKEY99887766" not in str(out)
+    assert "LEAKEDKEY99887766" not in str(out) and "stashdb" in str(out)
 
 
 def test_the_tool_list_stays_small_enough_for_a_short_context_window(db):

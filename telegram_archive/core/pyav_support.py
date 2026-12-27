@@ -255,6 +255,7 @@ def _diagnose_uncached() -> dict:
     except subprocess.TimeoutExpired:
         return {"ok": False, "version": "", "error": "PyAV diagnostic timed out after 25 seconds",
                 "dll_paths": prepare_dll_search_paths(), "python": sys.executable}
-    except BaseException as exc:
-        return {"ok": False, "version": "", "error": f"{type(exc).__name__}: {exc}",
+    except BaseException:
+        _swallowed_note("pyav_support.diagnose")   # the reason goes to the log, not to the page
+        return {"ok": False, "version": "", "error": "PyAV could not be checked (the reason is in the logs)",
                 "dll_paths": prepare_dll_search_paths(), "python": sys.executable}

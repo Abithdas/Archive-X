@@ -1,0 +1,5218 @@
+{
+ "captions": [
+  [
+   "Watch Clip.mkv now",
+   "Clip.mkv",
+   "Clip.mp4",
+   "Watch Clip.mp4 now"
+  ],
+  [
+   "",
+   "Clip.mkv",
+   "Clip.mp4",
+   ""
+  ],
+  [
+   "x",
+   "",
+   "Clip.mp4",
+   "x"
+  ],
+  [
+   "x",
+   "Clip.mkv",
+   "",
+   "x"
+  ],
+  [
+   "same Clip.mp4",
+   "Clip.mp4",
+   "Clip.mp4",
+   "same Clip.mp4"
+  ],
+  [
+   "dir/a.mkv and a.mkv",
+   "dir/a.mkv",
+   "a.mp4",
+   "a.mp4 and a.mkv"
+  ],
+  [
+   "only a.mkv here",
+   "dir/a.mkv",
+   "a.mp4",
+   "only a.mp4 here"
+  ],
+  [
+   "only a.mkv here",
+   "dir/a.mkv",
+   "b.mp4",
+   "only a.mkv here"
+  ],
+  [
+   "no name here",
+   "dir/a.mkv",
+   "a.mp4",
+   "no name here"
+  ],
+  [
+   "dotted .hidden",
+   ".hidden",
+   ".hidden.mp4",
+   "dotted .hidden.mp4"
+  ],
+  [
+   "a. b",
+   "a.",
+   "a.mp4",
+   "a.mp4 b"
+  ],
+  [
+   "Clip.MKV Clip.mkv",
+   "Clip.mkv",
+   "Clip.mp4",
+   "Clip.MKV Clip.mp4"
+  ]
+ ],
+ "cases": [
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1920x1080 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "route": "MAIN_STREAMABLE",
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "Clip.mp4",
+     "Clip.mp4",
+     true
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Uploading CONVERTED native VIDEO -> Main with custom cover"
+    ],
+    [
+     "send_local",
+     -200,
+     "Clip.mp4",
+     true,
+     "GRID",
+     "Watch Clip.mp4",
+     "P:VIDEO UPLOAD:True",
+     "S:VIDEO UPLOAD",
+     true
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     {
+      "duration": 60.0,
+      "height": 1080,
+      "video_codec": "h264",
+      "width": 1920
+     },
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Associated SOURCE thumbnail found: msg=6"
+    ],
+    [
+     "cleanup",
+     -100,
+     5,
+     "Clip.mp4",
+     true
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5,
+      6
+     ]
+    ],
+    [
+     "mark",
+     -100,
+     6
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_deleted": true,
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER CONVERSION + VERIFICATION: [5, 6]"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "caption": "Watch Clip.mp4",
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "route": "MAIN_STREAMABLE",
+    "source_deleted": true,
+    "source_thumbnail_message_id_to_delete": 6,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "horizontal",
+   "record": {
+    "message_id": 5
+   },
+   "resolve": 6
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1080x1920 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "route": "VERTICAL",
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "Clip.mp4",
+     "Clip.mp4",
+     true
+    ],
+    [
+     "lock",
+     -300
+    ],
+    [
+     "print",
+     "  Uploading CONVERTED native VIDEO -> Vertical with custom cover"
+    ],
+    [
+     "send_local",
+     -300,
+     "Clip.mp4",
+     true,
+     "GRID",
+     "Watch Clip.mp4",
+     "P:VIDEO UPLOAD:True",
+     "S:VIDEO UPLOAD",
+     true
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_video_id": 50,
+      "route": "VERTICAL",
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -300,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "VERTICAL",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -300
+    ],
+    [
+     "verify",
+     -300,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     {
+      "height": 1920,
+      "video_codec": "h264",
+      "width": 1080
+     },
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Vertical | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "cleanup",
+     -100,
+     5,
+     "Clip.mp4",
+     true
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "VERTICAL",
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER CONVERSION + VERIFICATION: [5]"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "caption": "Watch Clip.mp4",
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "route": "VERTICAL",
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "vertical",
+   "meta": {
+    "height": 1920,
+    "video_codec": "h264",
+    "width": 1080
+   }
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1080x1920 | None"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "route": "VERTICAL",
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "Clip.mp4",
+     "Clip.mp4",
+     true
+    ],
+    [
+     "lock",
+     -300
+    ],
+    [
+     "print",
+     "  Uploading CONVERTED native VIDEO -> Vertical with custom cover"
+    ],
+    [
+     "send_local",
+     -300,
+     "Clip.mp4",
+     true,
+     "GRID",
+     "Watch Clip.mp4",
+     "P:VIDEO UPLOAD:True",
+     "S:VIDEO UPLOAD",
+     true
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_video_id": 50,
+      "route": "VERTICAL",
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -300,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "VERTICAL",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -300
+    ],
+    [
+     "verify",
+     -300,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     {
+      "height": "1920",
+      "width": "1080"
+     },
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Vertical | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "cleanup",
+     -100,
+     5,
+     "Clip.mp4",
+     true
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "VERTICAL",
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER CONVERSION + VERIFICATION: [5]"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "caption": "Watch Clip.mp4",
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "route": "VERTICAL",
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "sizes as text",
+   "meta": {
+    "height": "1920",
+    "width": "1080"
+   }
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | NonexNone | None"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "route": "MAIN_STREAMABLE",
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "Clip.mp4",
+     "Clip.mp4",
+     true
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Uploading CONVERTED native VIDEO -> Main with custom cover"
+    ],
+    [
+     "send_local",
+     -200,
+     "Clip.mp4",
+     true,
+     "GRID",
+     "Watch Clip.mp4",
+     "P:VIDEO UPLOAD:True",
+     "S:VIDEO UPLOAD",
+     true
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     {},
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "cleanup",
+     -100,
+     5,
+     "Clip.mp4",
+     true
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER CONVERSION + VERIFICATION: [5]"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "caption": "Watch Clip.mp4",
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "route": "MAIN_STREAMABLE",
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "no sizes",
+   "meta": {}
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1xtall | None"
+    ]
+   ],
+   "error": [
+    "ValueError",
+    "invalid literal for int() with base 10: 'tall'"
+   ],
+   "final": {},
+   "label": "size not a number",
+   "meta": {
+    "height": "tall",
+    "width": 1
+   }
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1x2 | None"
+    ]
+   ],
+   "dests": {
+    "MAIN_STREAMABLE": {
+     "id": -200,
+     "title": "Main",
+     "username": null
+    }
+   },
+   "error": [
+    "KeyError",
+    "'VERTICAL'"
+   ],
+   "final": {},
+   "label": "no vertical destination",
+   "meta": {
+    "height": 2,
+    "width": 1
+   }
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     false
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 5.0 MB | 1920x1080 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "route": "MAIN_STREAMABLE",
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "Clip.mp4",
+     "Clip.mp4",
+     true
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Uploading CONVERTED native VIDEO -> Main with custom cover"
+    ],
+    [
+     "send_local",
+     -200,
+     "Clip.mp4",
+     true,
+     "GRID",
+     "Watch Clip.mp4",
+     "P:VIDEO UPLOAD:True",
+     "S:VIDEO UPLOAD",
+     true
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     {
+      "duration": 60.0,
+      "height": 1080,
+      "video_codec": "h264",
+      "width": 1920
+     },
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "cleanup",
+     -100,
+     5,
+     "Clip.mp4",
+     true
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER CONVERSION + VERIFICATION: [5]"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "caption": "Watch Clip.mp4",
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "route": "MAIN_STREAMABLE",
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "get": {
+    "id": 5,
+    "name": "Clip.mkv",
+    "size": 1048575
+   },
+   "label": "small file",
+   "out_bytes": 5242880
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1920x1080 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "route": "MAIN_STREAMABLE",
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "Clip.mp4",
+     "Clip.mp4",
+     true
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Uploading CONVERTED native VIDEO -> Main with custom cover"
+    ],
+    [
+     "send_local",
+     -200,
+     "Clip.mp4",
+     true,
+     "GRID",
+     "Watch Clip.mp4",
+     "P:VIDEO UPLOAD:True",
+     "S:VIDEO UPLOAD",
+     true
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     {
+      "duration": 60.0,
+      "height": 1080,
+      "video_codec": "h264",
+      "width": 1920
+     },
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "cleanup",
+     -100,
+     5,
+     "Clip.mp4",
+     true
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER CONVERSION + VERIFICATION: [5]"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "caption": "Watch Clip.mp4",
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "route": "MAIN_STREAMABLE",
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "get": {
+    "id": 5,
+    "name": "Clip.mkv",
+    "size": 1048576
+   },
+   "label": "exactly a mebibyte"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "telegram_5.mp4",
+     false
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "telegram_5.mp4",
+     "telegram_5.mp4",
+     "CONV:telegram_5.mp4"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1920x1080 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "telegram_5.mp4",
+      "route": "MAIN_STREAMABLE",
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "telegram_5.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "telegram_5.mp4",
+     "telegram_5.mp4",
+     true
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Uploading CONVERTED native VIDEO -> Main with custom cover"
+    ],
+    [
+     "send_local",
+     -200,
+     "telegram_5.mp4",
+     true,
+     "GRID",
+     "telegram_5.mp4 x",
+     "P:VIDEO UPLOAD:True",
+     "S:VIDEO UPLOAD",
+     true
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "save",
+     {
+      "caption": "telegram_5.mp4 x",
+      "conversion": "SUCCESS",
+      "converted_filename": "telegram_5.mp4",
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "telegram_5.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "telegram_5.mp4 x",
+      "conversion": "SUCCESS",
+      "converted_filename": "telegram_5.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "telegram_5.mp4",
+     "VIDEO",
+     {
+      "duration": 60.0,
+      "height": 1080,
+      "video_codec": "h264",
+      "width": 1920
+     },
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "cleanup",
+     -100,
+     5,
+     "telegram_5.mp4",
+     true
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "telegram_5.mp4 x",
+      "conversion": "SUCCESS",
+      "converted_filename": "telegram_5.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER CONVERSION + VERIFICATION: [5]"
+    ]
+   ],
+   "caption": "telegram_5.mp4 x",
+   "error": null,
+   "final": {
+    "caption": "telegram_5.mp4 x",
+    "conversion": "SUCCESS",
+    "converted_filename": "telegram_5.mp4",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "route": "MAIN_STREAMABLE",
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "get": {
+    "id": 5,
+    "name": null,
+    "size": 10
+   },
+   "label": "nameless"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "file.xyz.mp4",
+     false
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "file.xyz.mp4",
+     "file.xyz.mp4",
+     "CONV:file.xyz.mp4"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1920x1080 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "file.xyz.mp4",
+      "route": "MAIN_STREAMABLE",
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "file.xyz.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "file.xyz.mp4",
+     "file.xyz.mp4",
+     true
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Uploading CONVERTED native VIDEO -> Main with custom cover"
+    ],
+    [
+     "send_local",
+     -200,
+     "file.xyz.mp4",
+     true,
+     "GRID",
+     "file.xyz",
+     "P:VIDEO UPLOAD:True",
+     "S:VIDEO UPLOAD",
+     true
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "save",
+     {
+      "caption": "file.xyz",
+      "conversion": "SUCCESS",
+      "converted_filename": "file.xyz.mp4",
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "file.xyz.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "file.xyz",
+      "conversion": "SUCCESS",
+      "converted_filename": "file.xyz.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "file.xyz.mp4",
+     "VIDEO",
+     {
+      "duration": 60.0,
+      "height": 1080,
+      "video_codec": "h264",
+      "width": 1920
+     },
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "cleanup",
+     -100,
+     5,
+     "file.xyz.mp4",
+     true
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "file.xyz",
+      "conversion": "SUCCESS",
+      "converted_filename": "file.xyz.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER CONVERSION + VERIFICATION: [5]"
+    ]
+   ],
+   "caption": "file.xyz",
+   "error": null,
+   "final": {
+    "caption": "file.xyz",
+    "conversion": "SUCCESS",
+    "converted_filename": "file.xyz.mp4",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "route": "MAIN_STREAMABLE",
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "get": {
+    "id": 5,
+    "name": "file.xyz",
+    "size": 10
+   },
+   "label": "odd extension"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "b.mkv",
+     false
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "b.mkv",
+     "b.mp4",
+     "CONV:dir/b.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1920x1080 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "b.mp4",
+      "route": "MAIN_STREAMABLE",
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "dir/b.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "b.mp4",
+     "b.mp4",
+     true
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Uploading CONVERTED native VIDEO -> Main with custom cover"
+    ],
+    [
+     "send_local",
+     -200,
+     "b.mp4",
+     true,
+     "GRID",
+     "see b.mp4",
+     "P:VIDEO UPLOAD:True",
+     "S:VIDEO UPLOAD",
+     true
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "save",
+     {
+      "caption": "see b.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "b.mp4",
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "b.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "see b.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "b.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "b.mp4",
+     "VIDEO",
+     {
+      "duration": 60.0,
+      "height": 1080,
+      "video_codec": "h264",
+      "width": 1920
+     },
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "cleanup",
+     -100,
+     5,
+     "b.mp4",
+     true
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "see b.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "b.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER CONVERSION + VERIFICATION: [5]"
+    ]
+   ],
+   "caption": "see b.mkv",
+   "error": null,
+   "final": {
+    "caption": "see b.mp4",
+    "conversion": "SUCCESS",
+    "converted_filename": "b.mp4",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "route": "MAIN_STREAMABLE",
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "get": {
+    "id": 5,
+    "name": "dir/b.mkv",
+    "size": 10
+   },
+   "label": "name with a folder"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "get",
+     -100,
+     6
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1920x1080 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "route": "MAIN_STREAMABLE",
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     6,
+     true,
+     false,
+     "Clip.mp4",
+     "Clip.mp4",
+     true
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Uploading CONVERTED native VIDEO -> Main with custom cover"
+    ],
+    [
+     "send_local",
+     -200,
+     "Clip.mp4",
+     true,
+     "GRID",
+     "Watch Clip.mp4",
+     "P:VIDEO UPLOAD:True",
+     "S:VIDEO UPLOAD",
+     true
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     {
+      "duration": 60.0,
+      "height": 1080,
+      "video_codec": "h264",
+      "width": 1920
+     },
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "cleanup",
+     -100,
+     5,
+     "Clip.mp4",
+     true
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER CONVERSION + VERIFICATION: [5]"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "caption": "Watch Clip.mp4",
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "route": "MAIN_STREAMABLE",
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "with thumbnail",
+   "record": {
+    "message_id": 5,
+    "thumbnail_id": 6
+   }
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "get",
+     -100,
+     6
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1920x1080 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "route": "MAIN_STREAMABLE",
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     "6",
+     true,
+     false,
+     "Clip.mp4",
+     "Clip.mp4",
+     true
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Uploading CONVERTED native VIDEO -> Main with custom cover"
+    ],
+    [
+     "send_local",
+     -200,
+     "Clip.mp4",
+     true,
+     "GRID",
+     "Watch Clip.mp4",
+     "P:VIDEO UPLOAD:True",
+     "S:VIDEO UPLOAD",
+     true
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     {
+      "duration": 60.0,
+      "height": 1080,
+      "video_codec": "h264",
+      "width": 1920
+     },
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "cleanup",
+     -100,
+     5,
+     "Clip.mp4",
+     true
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER CONVERSION + VERIFICATION: [5]"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "caption": "Watch Clip.mp4",
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "route": "MAIN_STREAMABLE",
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "thumbnail id as text",
+   "record": {
+    "message_id": 5,
+    "thumbnail_id": "6"
+   }
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ]
+   ],
+   "error": [
+    "ValueError",
+    "invalid literal for int() with base 10: 'six'"
+   ],
+   "final": {},
+   "label": "thumbnail id not a number",
+   "record": {
+    "message_id": 5,
+    "thumbnail_id": "six"
+   }
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "get",
+     -100,
+     6
+    ]
+   ],
+   "error": [
+    "ConnectionError",
+    "reset"
+   ],
+   "final": {},
+   "get_thumb": "error:ConnectionError:reset",
+   "label": "thumbnail read fails",
+   "record": {
+    "message_id": 5,
+    "thumbnail_id": 6
+   }
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ]
+   ],
+   "error": [
+    "RuntimeError",
+    "source video message no longer exists"
+   ],
+   "final": {},
+   "get": null,
+   "label": "source gone"
+  },
+  {
+   "calls": [],
+   "error": [
+    "KeyError",
+    "'message_id'"
+   ],
+   "final": {},
+   "label": "no id",
+   "record": {}
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ]
+   ],
+   "caption": "error:ValueError:bad",
+   "error": [
+    "ValueError",
+    "bad"
+   ],
+   "final": {},
+   "label": "caption fails"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ]
+   ],
+   "download": "error:TimeoutError:slow",
+   "error": [
+    "TimeoutError",
+    "slow"
+   ],
+   "final": {},
+   "label": "download fails"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION FAILED: RuntimeError: ffmpeg exited 1"
+    ],
+    [
+     "save",
+     {
+      "conversion": "FAILED",
+      "conversion_error": "RuntimeError: ffmpeg exited 1",
+      "source_deleted": false,
+      "status": "CONVERSION_FAILED"
+     }
+    ]
+   ],
+   "error": [
+    "RuntimeError",
+    "Video conversion failed; source was NOT deleted and the original was NOT silently moved. Retry conversion or explicitly choose a FILE fallback. RuntimeError: ffmpeg exited 1"
+   ],
+   "final": {
+    "conversion": "FAILED",
+    "conversion_error": "RuntimeError: ffmpeg exited 1",
+    "source_deleted": false,
+    "status": "CONVERSION_FAILED"
+   },
+   "label": "conversion fails",
+   "meta": "error:RuntimeError:ffmpeg exited 1"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION FAILED: TimeoutError: "
+    ],
+    [
+     "save",
+     {
+      "conversion": "FAILED",
+      "conversion_error": "TimeoutError: ",
+      "source_deleted": false,
+      "status": "CONVERSION_FAILED"
+     }
+    ]
+   ],
+   "error": [
+    "RuntimeError",
+    "Video conversion failed; source was NOT deleted and the original was NOT silently moved. Retry conversion or explicitly choose a FILE fallback. TimeoutError: "
+   ],
+   "final": {
+    "conversion": "FAILED",
+    "conversion_error": "TimeoutError: ",
+    "source_deleted": false,
+    "status": "CONVERSION_FAILED"
+   },
+   "label": "conversion times out",
+   "meta": "error:TimeoutError:"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION FAILED: FileNotFoundError: [Errno 2] No such file or directory: '<td>/Clip.mp4'"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "route": "MAIN_STREAMABLE",
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "Clip.mp4",
+     "Clip.mp4",
+     true
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Uploading CONVERTED native VIDEO -> Main with custom cover"
+    ],
+    [
+     "send_local",
+     -200,
+     "Clip.mp4",
+     false,
+     "GRID",
+     "Watch Clip.mp4",
+     "P:VIDEO UPLOAD:True",
+     "S:VIDEO UPLOAD",
+     true
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     {
+      "duration": 60.0,
+      "height": 1080,
+      "video_codec": "h264",
+      "width": 1920
+     },
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "cleanup",
+     -100,
+     5,
+     "Clip.mp4",
+     true
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER CONVERSION + VERIFICATION: [5]"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "caption": "Watch Clip.mp4",
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "route": "MAIN_STREAMABLE",
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "no converted file",
+   "no_output": true
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION FAILED: RuntimeError: x"
+    ],
+    [
+     "save",
+     {
+      "conversion": "FAILED",
+      "conversion_error": "RuntimeError: x",
+      "source_deleted": false,
+      "status": "CONVERSION_FAILED"
+     }
+    ]
+   ],
+   "error": [
+    "OSError",
+    "disk full"
+   ],
+   "fail_save": 1,
+   "final": {
+    "conversion": "FAILED",
+    "conversion_error": "RuntimeError: x",
+    "source_deleted": false,
+    "status": "CONVERSION_FAILED"
+   },
+   "label": "failure save fails",
+   "meta": "error:RuntimeError:x"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1920x1080 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "route": "MAIN_STREAMABLE",
+      "status": "CONVERTED"
+     }
+    ]
+   ],
+   "error": [
+    "OSError",
+    "disk full"
+   ],
+   "fail_save": 1,
+   "final": {
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "route": "MAIN_STREAMABLE",
+    "status": "CONVERTED"
+   },
+   "label": "converted save fails"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1920x1080 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "route": "MAIN_STREAMABLE",
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "Clip.mp4",
+     "Clip.mp4",
+     true
+    ]
+   ],
+   "error": [
+    "ContactSheetUnavailable",
+    "Needs snapshots"
+   ],
+   "final": {
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "route": "MAIN_STREAMABLE",
+    "status": "CONVERTED"
+   },
+   "label": "sheet fails",
+   "sheet": "error:ContactSheetUnavailable:Needs snapshots"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1920x1080 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "route": "MAIN_STREAMABLE",
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "Clip.mp4",
+     "Clip.mp4",
+     true
+    ]
+   ],
+   "error": [
+    "RuntimeError",
+    "No usable thumbnail was available or generated"
+   ],
+   "final": {
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "route": "MAIN_STREAMABLE",
+    "status": "CONVERTED"
+   },
+   "label": "sheet empty",
+   "sheet": {
+    "data": "",
+    "kind": "k",
+    "path": null
+   }
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1920x1080 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "CONVERTED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "Clip.mp4",
+     "Clip.mp4",
+     true
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Destination VIDEO already exists: msg=50"
+    ],
+    [
+     "print",
+     "  Destination THUMBNAIL already exists: msg=51"
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     {
+      "duration": 60.0,
+      "height": 1080,
+      "video_codec": "h264",
+      "width": 1920
+     },
+     false
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "cleanup",
+     -100,
+     5,
+     "Clip.mp4",
+     true
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER CONVERSION + VERIFICATION: [5]"
+    ]
+   ],
+   "entry": {
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "error": null,
+   "final": {
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "route": "MAIN_STREAMABLE",
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "already there"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1920x1080 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 49,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "Clip.mp4",
+     "Clip.mp4",
+     true
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Destination VIDEO already exists: msg=50"
+    ],
+    [
+     "print",
+     "  Replacing legacy destination thumbnail msg=49 with the 36-frame contact sheet..."
+    ],
+    [
+     "delete_dest",
+     -200,
+     [
+      49
+     ]
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "VIDEO_COPIED"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 52,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     52,
+     "Clip.mp4",
+     "VIDEO",
+     {
+      "duration": 60.0,
+      "height": 1080,
+      "video_codec": "h264",
+      "width": 1920
+     },
+     false
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=52 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "cleanup",
+     -100,
+     5,
+     "Clip.mp4",
+     true
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 52,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER CONVERSION + VERIFICATION: [5]"
+    ]
+   ],
+   "entry": {
+    "destination_thumbnail_id": 49,
+    "destination_video_id": 50
+   },
+   "error": null,
+   "final": {
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "destination_thumbnail_id": 52,
+    "destination_video_id": 50,
+    "route": "MAIN_STREAMABLE",
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "legacy thumbnail",
+   "upload": 52
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1920x1080 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "route": "MAIN_STREAMABLE",
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "Clip.mp4",
+     "Clip.mp4",
+     true
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Uploading CONVERTED native VIDEO -> Main with custom cover"
+    ],
+    [
+     "send_local",
+     -200,
+     "Clip.mp4",
+     true,
+     "GRID",
+     "Watch Clip.mp4",
+     "P:VIDEO UPLOAD:True",
+     "S:VIDEO UPLOAD",
+     true
+    ],
+    [
+     "unlock",
+     -200
+    ]
+   ],
+   "error": [
+    "ConnectionError",
+    "reset"
+   ],
+   "final": {
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "route": "MAIN_STREAMABLE",
+    "status": "CONVERTED"
+   },
+   "label": "send fails",
+   "send": "error:ConnectionError:reset"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1920x1080 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "route": "MAIN_STREAMABLE",
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "Clip.mp4",
+     "Clip.mp4",
+     true
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Uploading CONVERTED native VIDEO -> Main with custom cover"
+    ],
+    [
+     "send_local",
+     -200,
+     "Clip.mp4",
+     true,
+     "GRID",
+     "Watch Clip.mp4",
+     "P:VIDEO UPLOAD:True",
+     "S:VIDEO UPLOAD",
+     true
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "unlock",
+     -200
+    ]
+   ],
+   "error": [
+    "RuntimeError",
+    "Thumbnail was not posted after video: video=50, thumbnail=40"
+   ],
+   "final": {
+    "caption": "Watch Clip.mp4",
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "destination_video_id": 50,
+    "route": "MAIN_STREAMABLE",
+    "status": "VIDEO_COPIED",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "thumbnail before video",
+   "upload": 40
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1920x1080 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "route": "MAIN_STREAMABLE",
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "Clip.mp4",
+     "Clip.mp4",
+     true
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Uploading CONVERTED native VIDEO -> Main with custom cover"
+    ],
+    [
+     "send_local",
+     -200,
+     "Clip.mp4",
+     true,
+     "GRID",
+     "Watch Clip.mp4",
+     "P:VIDEO UPLOAD:True",
+     "S:VIDEO UPLOAD",
+     true
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     {
+      "duration": 60.0,
+      "height": 1080,
+      "video_codec": "h264",
+      "width": 1920
+     },
+     true
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "error": "converted width mismatch",
+      "route": "MAIN_STREAMABLE",
+      "status": "DESTINATION_VERIFY_FAILED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ]
+   ],
+   "error": [
+    "RuntimeError",
+    "destination verification failed: converted width mismatch"
+   ],
+   "final": {
+    "caption": "Watch Clip.mp4",
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "error": "converted width mismatch",
+    "route": "MAIN_STREAMABLE",
+    "status": "DESTINATION_VERIFY_FAILED",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "verify fails",
+   "verify": [
+    false,
+    "converted width mismatch"
+   ]
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1920x1080 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "route": "MAIN_STREAMABLE",
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "Clip.mp4",
+     "Clip.mp4",
+     true
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Uploading CONVERTED native VIDEO -> Main with custom cover"
+    ],
+    [
+     "send_local",
+     -200,
+     "Clip.mp4",
+     true,
+     "GRID",
+     "Watch Clip.mp4",
+     "P:VIDEO UPLOAD:True",
+     "S:VIDEO UPLOAD",
+     true
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     {
+      "duration": 60.0,
+      "height": 1080,
+      "video_codec": "h264",
+      "width": 1920
+     },
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     6
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "cleanup",
+     -100,
+     5,
+     "Clip.mp4",
+     true
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5,
+      6
+     ]
+    ],
+    [
+     "mark",
+     -100,
+     6
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_deleted": true,
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER CONVERSION + VERIFICATION: [5, 6]"
+    ]
+   ],
+   "entry": {
+    "source_thumbnail_message_id_to_delete": 6
+   },
+   "error": null,
+   "final": {
+    "caption": "Watch Clip.mp4",
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "route": "MAIN_STREAMABLE",
+    "source_deleted": true,
+    "source_thumbnail_message_id_to_delete": 6,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "known source thumbnail",
+   "resolve": 6
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1920x1080 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "error": "old",
+      "route": "MAIN_STREAMABLE",
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "Clip.mp4",
+     "Clip.mp4",
+     true
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Uploading CONVERTED native VIDEO -> Main with custom cover"
+    ],
+    [
+     "send_local",
+     -200,
+     "Clip.mp4",
+     true,
+     "GRID",
+     "Watch Clip.mp4",
+     "P:VIDEO UPLOAD:True",
+     "S:VIDEO UPLOAD",
+     true
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_video_id": 50,
+      "error": "old",
+      "route": "MAIN_STREAMABLE",
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "error": "old",
+      "route": "MAIN_STREAMABLE",
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     {
+      "duration": 60.0,
+      "height": 1080,
+      "video_codec": "h264",
+      "width": 1920
+     },
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     6
+    ],
+    [
+     "cleanup",
+     -100,
+     5,
+     "Clip.mp4",
+     true
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER CONVERSION + VERIFICATION: [5]"
+    ]
+   ],
+   "entry": {
+    "error": "old",
+    "source_thumbnail_message_id_to_delete": 6
+   },
+   "error": null,
+   "final": {
+    "caption": "Watch Clip.mp4",
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "route": "MAIN_STREAMABLE",
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "known one gone",
+   "resolve": null
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1920x1080 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "route": "MAIN_STREAMABLE",
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "Clip.mp4",
+     "Clip.mp4",
+     true
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Uploading CONVERTED native VIDEO -> Main with custom cover"
+    ],
+    [
+     "send_local",
+     -200,
+     "Clip.mp4",
+     true,
+     "GRID",
+     "Watch Clip.mp4",
+     "P:VIDEO UPLOAD:True",
+     "S:VIDEO UPLOAD",
+     true
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     {
+      "duration": 60.0,
+      "height": 1080,
+      "video_codec": "h264",
+      "width": 1920
+     },
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_thumbnail_message_id_to_delete": 5,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Associated SOURCE thumbnail found: msg=5"
+    ],
+    [
+     "cleanup",
+     -100,
+     5,
+     "Clip.mp4",
+     true
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_deleted": true,
+      "source_thumbnail_message_id_to_delete": 5,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER CONVERSION + VERIFICATION: [5]"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "caption": "Watch Clip.mp4",
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "route": "MAIN_STREAMABLE",
+    "source_deleted": true,
+    "source_thumbnail_message_id_to_delete": 5,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "thumbnail is the video",
+   "resolve": 5
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1920x1080 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "route": "MAIN_STREAMABLE",
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "Clip.mp4",
+     "Clip.mp4",
+     true
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Uploading CONVERTED native VIDEO -> Main with custom cover"
+    ],
+    [
+     "send_local",
+     -200,
+     "Clip.mp4",
+     true,
+     "GRID",
+     "Watch Clip.mp4",
+     "P:VIDEO UPLOAD:True",
+     "S:VIDEO UPLOAD",
+     true
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     {
+      "duration": 60.0,
+      "height": 1080,
+      "video_codec": "h264",
+      "width": 1920
+     },
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "cleanup",
+     -100,
+     5,
+     "Clip.mp4",
+     true
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER CONVERSION + VERIFICATION: [5]"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "caption": "Watch Clip.mp4",
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "route": "MAIN_STREAMABLE",
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "resolved zero",
+   "resolve": 0
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1920x1080 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "route": "MAIN_STREAMABLE",
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "Clip.mp4",
+     "Clip.mp4",
+     true
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Uploading CONVERTED native VIDEO -> Main with custom cover"
+    ],
+    [
+     "send_local",
+     -200,
+     "Clip.mp4",
+     true,
+     "GRID",
+     "Watch Clip.mp4",
+     "P:VIDEO UPLOAD:True",
+     "S:VIDEO UPLOAD",
+     true
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     {
+      "duration": 60.0,
+      "height": 1080,
+      "video_codec": "h264",
+      "width": 1920
+     },
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Associated SOURCE thumbnail found: msg=6"
+    ],
+    [
+     "cleanup",
+     -100,
+     5,
+     "Clip.mp4",
+     true
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5,
+      6
+     ]
+    ]
+   ],
+   "delete_source": "error:RuntimeError:still there",
+   "error": [
+    "RuntimeError",
+    "still there"
+   ],
+   "final": {
+    "caption": "Watch Clip.mp4",
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "route": "MAIN_STREAMABLE",
+    "source_thumbnail_message_id_to_delete": 6,
+    "status": "PAIR_COPIED",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "delete fails",
+   "resolve": 6
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1920x1080 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "route": "MAIN_STREAMABLE",
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "Clip.mp4",
+     "Clip.mp4",
+     true
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Uploading CONVERTED native VIDEO -> Main with custom cover"
+    ],
+    [
+     "send_local",
+     -200,
+     "Clip.mp4",
+     true,
+     "GRID",
+     "Watch Clip.mp4",
+     "P:VIDEO UPLOAD:True",
+     "S:VIDEO UPLOAD",
+     true
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     {
+      "duration": 60.0,
+      "height": 1080,
+      "video_codec": "h264",
+      "width": 1920
+     },
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Associated SOURCE thumbnail found: msg=6"
+    ],
+    [
+     "cleanup",
+     -100,
+     5,
+     "Clip.mp4",
+     true
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5,
+      6
+     ]
+    ],
+    [
+     "mark",
+     -100,
+     6
+    ]
+   ],
+   "error": [
+    "ValueError",
+    "no"
+   ],
+   "final": {
+    "caption": "Watch Clip.mp4",
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "route": "MAIN_STREAMABLE",
+    "source_thumbnail_message_id_to_delete": 6,
+    "status": "PAIR_COPIED",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "mark fails",
+   "mark": "error:ValueError:no",
+   "resolve": 6
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "download",
+     -100,
+     5,
+     "Clip.mkv",
+     true
+    ],
+    [
+     "wait_for",
+     14400
+    ],
+    [
+     "convert",
+     "Clip.mkv",
+     "Clip.mp4",
+     "CONV:Clip.mkv"
+    ],
+    [
+     "print",
+     "  CONVERSION SUCCESS: 2.0 KB | 1920x1080 | h264"
+    ],
+    [
+     "save",
+     {
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "route": "MAIN_STREAMABLE",
+      "status": "CONVERTED"
+     }
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mkv"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     "Clip.mp4",
+     "Clip.mp4",
+     true
+    ],
+    [
+     "lock",
+     -400
+    ],
+    [
+     "print",
+     "  Uploading CONVERTED native VIDEO -> -400 with custom cover"
+    ],
+    [
+     "send_local",
+     -400,
+     "Clip.mp4",
+     true,
+     "GRID",
+     "Watch Clip.mp4",
+     "P:VIDEO UPLOAD:True",
+     "S:VIDEO UPLOAD",
+     true
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -400,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -400
+    ],
+    [
+     "verify",
+     -400,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     {
+      "duration": 60.0,
+      "height": 1080,
+      "video_codec": "h264",
+      "width": 1920
+     },
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: -400 | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "cleanup",
+     -100,
+     5,
+     "Clip.mp4",
+     true
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "Watch Clip.mp4",
+      "conversion": "SUCCESS",
+      "converted_filename": "Clip.mp4",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "route": "MAIN_STREAMABLE",
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER CONVERSION + VERIFICATION: [5]"
+    ]
+   ],
+   "dests": {
+    "MAIN_STREAMABLE": {
+     "id": -400,
+     "title": null,
+     "username": null
+    }
+   },
+   "error": null,
+   "final": {
+    "caption": "Watch Clip.mp4",
+    "conversion": "SUCCESS",
+    "converted_filename": "Clip.mp4",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "route": "MAIN_STREAMABLE",
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "bare destination"
+  }
+ ],
+ "source": {
+  "id": -100,
+  "title": "Source",
+  "username": null
+ }
+}

@@ -84,6 +84,17 @@ pub(crate) fn local_stamp_now() -> String {
     local_stamp_at(now_unix())
 }
 
+/// The local date and minute (`datetime.now().date().isoformat()` and `datetime.now().strftime("%H:%M")`).
+pub fn local_date_and_minute_at(unix: i64) -> (String, String) {
+    let (y, mo, d, h, mi, _) = fields(unix, local_offset(unix));
+    (format!("{y:04}-{mo:02}-{d:02}"), format!("{h:02}:{mi:02}"))
+}
+
+/// [`local_date_and_minute_at`] now.
+pub fn local_date_and_minute_now() -> (String, String) {
+    local_date_and_minute_at(now_unix())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -95,5 +106,14 @@ mod tests {
         assert_eq!(utc_iso_at(951_782_400), "2000-02-29T00:00:00+00:00");
         assert_eq!(utc_iso_at(1_930_713_967), "2031-03-08T05:26:07+00:00");
         assert_eq!(utc_iso_at(-1), "1969-12-31T23:59:59+00:00");
+    }
+
+    #[test]
+    fn local_date_and_minute_follow_the_local_offset() {
+        let unix = 1_700_000_000;
+        let (y, mo, d, h, mi, _) = fields(unix, local_offset(unix));
+        assert_eq!(local_date_and_minute_at(unix), (format!("{y:04}-{mo:02}-{d:02}"), format!("{h:02}:{mi:02}")));
+        let (date, minute) = local_date_and_minute_at(0);
+        assert_eq!((date.len(), minute.len(), &minute[2..3]), (10, 5, ":"));
     }
 }

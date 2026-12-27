@@ -10,7 +10,8 @@ use serde_json::{Map, Value};
 
 use crate::jobs::{allowed_transitions, append_job_journal, invalid, now_iso, JobError, JournalEntry, JOB_STATUSES};
 
-fn rows_as_maps(c: &Connection, sql: &str, p: impl rusqlite::Params) -> rusqlite::Result<Vec<Map<String, Value>>> {
+/// The rows of a query as `dict(row)` gives them (a blob reads as `None`).
+pub fn rows_as_maps(c: &Connection, sql: &str, p: impl rusqlite::Params) -> rusqlite::Result<Vec<Map<String, Value>>> {
     let mut st = c.prepare(sql)?;
     let names: Vec<String> = st.column_names().map(|s| s.to_string()).collect();
     let rows = st.query_map(p, |r| {

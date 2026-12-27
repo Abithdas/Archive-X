@@ -165,6 +165,7 @@ def test_a_show_lists_its_episodes_in_order_and_follows_the_mode(tmp_path, monke
     assert c.get("/api/screen/series/999").status_code == 404
     assert c.post("/api/content-mode", json={"mode": "nsfw", "new_pin": "2468"}, headers=H).status_code == 200
     assert c.get("/api/screen/series").json()["items"] == []            # not shown in the other mode
+    assert c.get("/api/screen/of-media?ids=1,2,99").json() == {"titles": [], "loose": [1, 2, 99]}   # nor named for an id of the other mode
 
 
 def test_a_direct_link_to_something_the_mode_hides_is_refused(tmp_path):

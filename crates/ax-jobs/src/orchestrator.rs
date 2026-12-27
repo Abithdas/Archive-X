@@ -234,11 +234,13 @@ fn job_str<'a>(job: &'a Map<String, Value>, key: &str) -> &'a str {
     job.get(key).and_then(Value::as_str).unwrap_or("")
 }
 
-fn priority_of(job: &Map<String, Value>) -> i64 {
+/// `job_priority(job)`.
+pub fn priority_of(job: &Map<String, Value>) -> i64 {
     job_priority(job.get("priority"), job_str(job, "job_type"), job.get("detail"))
 }
 
 /// A failure, as the orchestrator classifies it.
+#[derive(Debug, Clone, Copy)]
 pub struct FailureInfo<'a> {
     pub type_name: &'a str,
     /// `str(exc)`.
@@ -252,13 +254,13 @@ pub struct Orchestrator {
     pub lease_seconds: i64,
     pub heartbeat_interval: f64,
     pub retry_max_delay: f64,
-    now: Box<dyn Fn() -> Now>,
-    mono: Box<dyn Fn() -> f64>,
+    now: Box<dyn Fn() -> Now + Send>,
+    mono: Box<dyn Fn() -> f64 + Send>,
     last_heartbeat: HashMap<String, f64>,
 }
 
 impl Orchestrator {
-    pub fn new(now: Box<dyn Fn() -> Now>, mono: Box<dyn Fn() -> f64>) -> Self {
+    pub fn new(now: Box<dyn Fn() -> Now + Send>, mono: Box<dyn Fn() -> f64 + Send>) -> Self {
         Orchestrator { lease_seconds: 45, heartbeat_interval: 2.0, retry_max_delay: 300.0, now, mono, last_heartbeat: HashMap::new() }
     }
 

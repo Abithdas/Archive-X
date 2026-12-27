@@ -1,7 +1,7 @@
 //! The Rust resource policy must decide like Python's `InteractiveResourceManager`. The cases are recorded by
 //! `tools/parity/gen_resource_policy_vectors.py`: the same operations, with the full snapshot after each one.
 
-use ax_core::resource_policy::ResourcePolicy;
+use ax_core::resource_policy::{InteractiveExpiry, ResourcePolicy};
 use serde_json::{json, Map, Value};
 use std::sync::{Arc, Mutex};
 
@@ -65,6 +65,13 @@ fn every_recorded_operation_gives_the_recorded_answer_and_state() {
                     }
                     "reconcile" => result = json!(rm.reconcile_playback(step["expected"].as_i64().unwrap())),
                     "note" => rm.note_playback_activity(),
+                    "leaked" => result = json!(rm.release_leaked_slots()),
+                    "expire" => {
+                        result = json!(match rm.interactive_expiry_check() {
+                            InteractiveExpiry::Fresh => "watching",
+                            InteractiveExpiry::Ended | InteractiveExpiry::Expired { .. } => "ended",
+                        })
+                    }
                     "checkpoint" => result = json!(if rm.checkpoint_must_wait(category) { "waits" } else { "passes" }),
                     "service" => {
                         if rm.service_must_wait(step["block_playback"].as_bool().unwrap()) {

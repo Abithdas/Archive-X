@@ -657,13 +657,12 @@ def sync_media_state(db, media_id: int, *, catalogue: str | None = None,
         "entity_state": entity, "provider_state": provider,
     }
     fields = {k: v for k, v in fields.items() if v is not None}
-    if bump_revision:
-        fields["content_revision"] = "content_revision + 1"
-        fields["metadata_revision"] = "metadata_revision + 1"
     from .. import config
     with db.lock:
-        sets = [f"{k}=?" if not isinstance(v, str) or not v.startswith("content_revision +") else f"{k}={v}" for k,v in fields.items()]
-        vals = [v for v in fields.values() if not (isinstance(v, str) and v.startswith("content_revision +"))]
+        sets = [f"{k}=?" for k in fields]
+        vals = list(fields.values())
+        if bump_revision:   # both counters go up by one (a state value is never read as SQL)
+            sets += ["content_revision=content_revision + 1", "metadata_revision=metadata_revision + 1"]
         sets += ["last_reason=?", "last_external_access=?", "updated_at=?"]
         vals += [reason, external_access, config.now_iso(), int(media_id)]
         db.conn.execute("INSERT OR IGNORE INTO resource_state(media_id,updated_at) VALUES(?,?)", (int(media_id), config.now_iso()))

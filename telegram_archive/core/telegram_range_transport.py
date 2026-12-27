@@ -328,7 +328,9 @@ class DirectTelegramRangeSource:
     async def _refresh_message(self):
         """Resolve one fresh message/file_reference after Telegram invalidates it."""
         try:
-            entity = self.entity or getattr(self.message, "chat_id", None) or self.message.peer_id
+            # (no self.entity here: this reader is built from the message alone; reading one raised, was swallowed,
+            # and every expired file reference failed the read)
+            entity = getattr(self.message, "chat_id", None) or self.message.peer_id
             fresh = await self.client.get_messages(entity, ids=int(self.message.id))
             if fresh:
                 self.message = fresh
@@ -347,9 +349,12 @@ class DirectTelegramRangeSource:
             self.client, self.message, int(offset), limit, fallback=True,
             telethon_functions=telethon_lazy.functions(), telethon_types=telethon_lazy.types(),
             refresh_message=self._refresh_message,
-            # OSHASH must not wait for a snapshot-owned cache reservation for
-            # the same bytes: its two tiny reads are independently scheduled.
-            cache_policy="none" if self.fingerprint_lane else "coalesce", admission_managed=True,
+            # No cache here, in either lane. The ordinary lane claims, fills and
+            # stores the shared cache itself (_fill_shared_block_sync) and holds
+            # the claim on these bytes while it asks: "coalesce" here saw that
+            # claim, waited for itself 90 s and never asked Telegram. OSHASH
+            # must not wait for a snapshot-owned reservation of the same bytes.
+            cache_policy="none", admission_managed=True,
             priority="fingerprint" if self.fingerprint_lane else "range",
             file_slot_held=self.fingerprint_lane,
             message_scoped_floodwait=self.fingerprint_lane,

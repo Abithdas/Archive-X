@@ -45,12 +45,13 @@ fn database(extra: impl FnOnce(&Connection)) -> (tempfile::TempDir, std::path::P
     let far = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64() + 86_400.0;
     c.execute("INSERT INTO web_sessions VALUES (?1,'admin',?2)", (token_hash("tok"), far)).unwrap();
     c.execute_batch(
-        "INSERT INTO ai_investigations(id,title,status,stage,local_session_id,summary,created_at,updated_at) VALUES
-            (1,'General','ACTIVE','OBSERVE','','','2026-01-01T00:00:00+00:00','2026-01-01T00:00:00+00:00'),
-            (2,'Uploads stop','ACTIVE','DIAGNOSE','s','Remux silent','2026-01-02T00:00:00+00:00','2026-01-05T00:00:00+00:00');
+        "INSERT INTO ai_investigations(id,title,status,stage,local_session_id,summary,content_mode,created_at,updated_at) VALUES
+            (1,'General','ACTIVE','OBSERVE','','','nsfw','2026-01-01T00:00:00+00:00','2026-01-01T00:00:00+00:00'),
+            (2,'Uploads stop','ACTIVE','DIAGNOSE','s','Remux silent','nsfw','2026-01-02T00:00:00+00:00','2026-01-05T00:00:00+00:00'),
+            (3,'Films look','ACTIVE','OBSERVE','','','sfw','2026-01-03T00:00:00+00:00','2026-01-06T00:00:00+00:00');
          INSERT INTO ai_chat_messages(id,conversation_id,role,content,response_id,created_at,investigation_id) VALUES
             (1,'c','user','first','', '2026-01-02T00:00:01+00:00',2),(2,'c','assistant','second','r','2026-01-02T00:00:02+00:00',2),
-            (3,'c','user','other investigation','','2026-01-02T00:00:03+00:00',1);
+            (3,'c','user','other investigation','','2026-01-02T00:00:03+00:00',1),(4,'c','user','about films','','2026-01-03T00:00:01+00:00',3);
          INSERT INTO ai_observations(id,kind,content,created_at,investigation_id) VALUES (1,'PROBLEM','note','2026-01-03T00:00:00+00:00',2);
          INSERT INTO ai_evidence_history(id,evidence_id,investigation_id,kind,reason,scope,source_page,source,status,sha256,summary_json,created_at,updated_at)
             VALUES (1,'e1',2,'logs','','','','','SENT','','{\"lines\": 3}','2026-01-04T00:00:00+00:00','2026-01-04T00:00:00+00:00'),
@@ -101,6 +102,7 @@ async fn door(extra: impl FnOnce(&Connection)) -> Door {
         native_routes: vec!["ai_history".into(), "ai_investigations".into()],
         launch_secret: None,
         session_touch_interval: Duration::from_secs(300),
+        rust_jobs: false,
     });
     tokio::spawn(async move {
         let _ = server::serve(l, cfg, std::future::pending()).await;
@@ -148,6 +150,31 @@ fn json(r: &Reply) -> serde_json::Value {
 fn active(id: &'static str) -> impl FnOnce(&Connection) {
     move |c: &Connection| {
         c.execute("INSERT INTO settings(key,value) VALUES ('ai_active_investigation_id',?1)", [id]).unwrap();
+        c.execute("INSERT INTO settings(key,value) VALUES ('content_mode','\"nsfw\"')", []).unwrap();
+    }
+}
+
+#[tokio::test]
+async fn each_content_mode_sees_only_its_own_investigations() {
+    // SFW keeps its own active investigation: the NSFW one, and its messages, are never shown there
+    let d = door(|c: &Connection| {
+        c.execute_batch("INSERT INTO settings(key,value) VALUES ('ai_active_investigation_id','2'),('ai_active_investigation_id_sfw','3'),('content_mode','\"sfw\"');")
+            .unwrap();
+    })
+    .await;
+    let r = get(d.addr, "/api/ai/history", "").await;
+    assert_eq!(r.headers["x-served-by"], "rust");
+    let v = json(&r);
+    assert_eq!(v["investigation"]["title"], "Films look");
+    let texts: Vec<&str> = v["messages"].as_array().unwrap().iter().map(|m| m["content"].as_str().unwrap()).collect();
+    assert_eq!(texts, ["about films"]);
+    let v = json(&get(d.addr, "/api/ai/investigations", "").await);
+    let ids: Vec<i64> = v["investigations"].as_array().unwrap().iter().map(|i| i["id"].as_i64().unwrap()).collect();
+    assert_eq!((v["active_id"].as_i64(), ids), (Some(3), vec![3]));
+    // the SFW choice naming an NSFW investigation is not followed: Python picks the mode's own
+    for setup in ["('ai_active_investigation_id','2'),('content_mode','\"sfw\"')", "('ai_active_investigation_id_sfw','2'),('content_mode','\"sfw\"')"] {
+        let d = door(move |c: &Connection| c.execute_batch(&format!("INSERT INTO settings(key,value) VALUES {setup};")).unwrap()).await;
+        assert_eq!(json(&get(d.addr, "/api/ai/history", "").await)["from"], "python", "{setup}");
     }
 }
 
@@ -184,6 +211,7 @@ async fn a_text_id_is_read_like_python_s_int() {
 async fn anything_python_would_repair_goes_to_python() {
     for setup in [None, Some("99"), Some("0"), Some("\"abc\""), Some("null"), Some("[2]")] {
         let d = door(move |c: &Connection| {
+            c.execute("INSERT INTO settings(key,value) VALUES ('content_mode','\"nsfw\"')", []).unwrap();
             if let Some(v) = setup {
                 c.execute("INSERT INTO settings(key,value) VALUES ('ai_active_investigation_id',?1)", [v]).unwrap();
             }

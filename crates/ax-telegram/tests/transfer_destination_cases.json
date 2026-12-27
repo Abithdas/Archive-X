@@ -1,0 +1,7431 @@
+{
+ "cases": [
+  {
+   "calls": [
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " DESTINATION DUPLICATE CHECK",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Destination         : Dest",
+     "\n"
+    ],
+    [
+     "print",
+     "Scan bytes          : NO full media download",
+     "\n"
+    ],
+    [
+     "iter"
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 6 | Videos: 4",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 11 | Videos: 8",
+     ""
+    ],
+    [
+     "print",
+     "\n[DESTINATION INDEX COMPLETE] Messages: 11 | Videos: 8 | Elapsed: 2.7s",
+     "\n"
+    ]
+   ],
+   "channel_id": "-1002",
+   "display": "Dest",
+   "label": "no database",
+   "result": {
+    "index": [
+     [
+      [
+       "document_id",
+       "111"
+      ],
+      [
+       10,
+       17
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "movieone",
+        5000,
+        1080,
+        1920,
+        90.46
+       ]
+      ],
+      [
+       10
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "same",
+        700,
+        1080,
+        1920,
+        10.01
+       ]
+      ],
+      [
+       11,
+       12
+      ]
+     ],
+     [
+      [
+       "document_id",
+       "444"
+      ],
+      [
+       14
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "docbin",
+        1000,
+        1080,
+        1920,
+        0.0
+       ]
+      ],
+      [
+       14
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "telegram16",
+        0,
+        0,
+        0,
+        0.0
+       ]
+      ],
+      [
+       16
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "abmovie",
+        1000,
+        1080,
+        1920,
+        2.67
+       ]
+      ],
+      [
+       17
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "nodoc",
+        3,
+        0,
+        0,
+        0.0
+       ]
+      ],
+      [
+       18
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "lone",
+        1000,
+        1080,
+        1920,
+        60.0
+       ]
+      ],
+      [
+       20
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " DESTINATION DUPLICATE CHECK",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Destination         : Dest",
+     "\n"
+    ],
+    [
+     "print",
+     "Scan bytes          : NO full media download",
+     "\n"
+    ],
+    [
+     "iter"
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 6 | Videos: 4",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 11 | Videos: 8",
+     ""
+    ],
+    [
+     "print",
+     "\n[DESTINATION INDEX COMPLETE] Messages: 11 | Videos: 8 | Elapsed: 2.7s",
+     "\n"
+    ]
+   ],
+   "channel_id": "-1002",
+   "display": "Dest",
+   "label": "nothing saved",
+   "result": {
+    "index": [
+     [
+      [
+       "document_id",
+       "111"
+      ],
+      [
+       10,
+       17
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "movieone",
+        5000,
+        1080,
+        1920,
+        90.46
+       ]
+      ],
+      [
+       10
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "same",
+        700,
+        1080,
+        1920,
+        10.01
+       ]
+      ],
+      [
+       11,
+       12
+      ]
+     ],
+     [
+      [
+       "document_id",
+       "444"
+      ],
+      [
+       14
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "docbin",
+        1000,
+        1080,
+        1920,
+        0.0
+       ]
+      ],
+      [
+       14
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "telegram16",
+        0,
+        0,
+        0,
+        0.0
+       ]
+      ],
+      [
+       16
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "abmovie",
+        1000,
+        1080,
+        1920,
+        2.67
+       ]
+      ],
+      [
+       17
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "nodoc",
+        3,
+        0,
+        0,
+        0.0
+       ]
+      ],
+      [
+       18
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "lone",
+        1000,
+        1080,
+        1920,
+        60.0
+       ]
+      ],
+      [
+       20
+      ]
+     ]
+    ]
+   },
+   "rows": []
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " DESTINATION DUPLICATE CHECK",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Destination         : Dest",
+     "\n"
+    ],
+    [
+     "print",
+     "Scan bytes          : NO full media download",
+     "\n"
+    ],
+    [
+     "iter"
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 6 | Videos: 4",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 11 | Videos: 8",
+     ""
+    ],
+    [
+     "print",
+     "\n[DESTINATION INDEX COMPLETE] Messages: 11 | Videos: 8 | Elapsed: 2.7s",
+     "\n"
+    ]
+   ],
+   "channel_id": "-1002",
+   "display": "Dest",
+   "label": "saved hashes added",
+   "result": {
+    "index": [
+     [
+      [
+       "document_id",
+       "111"
+      ],
+      [
+       10,
+       17
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "movieone",
+        5000,
+        1080,
+        1920,
+        90.46
+       ]
+      ],
+      [
+       10
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "same",
+        700,
+        1080,
+        1920,
+        10.01
+       ]
+      ],
+      [
+       11,
+       12
+      ]
+     ],
+     [
+      [
+       "document_id",
+       "444"
+      ],
+      [
+       14
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "docbin",
+        1000,
+        1080,
+        1920,
+        0.0
+       ]
+      ],
+      [
+       14
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "telegram16",
+        0,
+        0,
+        0,
+        0.0
+       ]
+      ],
+      [
+       16
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "abmovie",
+        1000,
+        1080,
+        1920,
+        2.67
+       ]
+      ],
+      [
+       17
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "nodoc",
+        3,
+        0,
+        0,
+        0.0
+       ]
+      ],
+      [
+       18
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "lone",
+        1000,
+        1080,
+        1920,
+        60.0
+       ]
+      ],
+      [
+       20
+      ]
+     ],
+     [
+      [
+       "oshash",
+       "0123456789abcdef"
+      ],
+      [
+       10,
+       20
+      ]
+     ],
+     [
+      [
+       "oshash",
+       "fedcba9876543210"
+      ],
+      [
+       11
+      ]
+     ]
+    ]
+   },
+   "rows": [
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',10,'doc:111','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:111','111','0123456789abcdef','Movie.One.mkv',5000,90.456,1280,720,'T','T')",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',11,'Same.mp4',1000,60.0,1920,1080,'fedcba9876543210',NULL,NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',20,'Lone.mp4',1000,60.0,1920,1080,NULL,'0123456789abcdef',NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',99,'Elsewhere.mp4',1000,60.0,1920,1080,'fedcba9876543210',NULL,NULL)"
+   ]
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " DESTINATION DUPLICATE CHECK",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Destination         : Dest",
+     "\n"
+    ],
+    [
+     "print",
+     "Scan bytes          : NO full media download",
+     "\n"
+    ],
+    [
+     "print",
+     "[DESTINATION INDEX REUSED] Registry rows: 4 | keys: 7 | no Telegram history scan | elapsed: 0.30s",
+     "\n"
+    ]
+   ],
+   "channel_id": "-1002",
+   "display": "Dest",
+   "label": "saved index reused",
+   "result": {
+    "index": [
+     [
+      [
+       "oshash",
+       "0123456789abcdef"
+      ],
+      [
+       10,
+       20
+      ]
+     ],
+     [
+      [
+       "document_id",
+       "111"
+      ],
+      [
+       10
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "movieone",
+        5000,
+        1280,
+        720,
+        90.46
+       ]
+      ],
+      [
+       10
+      ]
+     ],
+     [
+      [
+       "oshash",
+       "fedcba9876543210"
+      ],
+      [
+       11,
+       99
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "same",
+        1000,
+        1920,
+        1080,
+        60.0
+       ]
+      ],
+      [
+       11
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "lone",
+        1000,
+        1920,
+        1080,
+        60.0
+       ]
+      ],
+      [
+       20
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "elsewhere",
+        1000,
+        1920,
+        1080,
+        60.0
+       ]
+      ],
+      [
+       99
+      ]
+     ]
+    ]
+   },
+   "rows": [
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',10,'doc:111','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:111','111','0123456789abcdef','Movie.One.mkv',5000,90.456,1280,720,'T','T')",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',11,'Same.mp4',1000,60.0,1920,1080,'fedcba9876543210',NULL,NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',20,'Lone.mp4',1000,60.0,1920,1080,NULL,'0123456789abcdef',NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',99,'Elsewhere.mp4',1000,60.0,1920,1080,'fedcba9876543210',NULL,NULL)",
+    "INSERT INTO telegram_channel_registry_state(channel_id,last_scan_status,updated_at) VALUES('-1002','COMPLETE','T')"
+   ]
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " DESTINATION DUPLICATE CHECK",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Destination         : Dest",
+     "\n"
+    ],
+    [
+     "print",
+     "Scan bytes          : NO full media download",
+     "\n"
+    ],
+    [
+     "print",
+     "[DESTINATION INDEX REUSED] Registry rows: 4 | keys: 7 | no Telegram history scan | elapsed: 2.00s",
+     "\n"
+    ]
+   ],
+   "channel_id": "-1002",
+   "display": "Dest",
+   "label": "saved index reused, slow clock",
+   "result": {
+    "index": [
+     [
+      [
+       "oshash",
+       "0123456789abcdef"
+      ],
+      [
+       10,
+       20
+      ]
+     ],
+     [
+      [
+       "document_id",
+       "111"
+      ],
+      [
+       10
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "movieone",
+        5000,
+        1280,
+        720,
+        90.46
+       ]
+      ],
+      [
+       10
+      ]
+     ],
+     [
+      [
+       "oshash",
+       "fedcba9876543210"
+      ],
+      [
+       11,
+       99
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "same",
+        1000,
+        1920,
+        1080,
+        60.0
+       ]
+      ],
+      [
+       11
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "lone",
+        1000,
+        1920,
+        1080,
+        60.0
+       ]
+      ],
+      [
+       20
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "elsewhere",
+        1000,
+        1920,
+        1080,
+        60.0
+       ]
+      ],
+      [
+       99
+      ]
+     ]
+    ]
+   },
+   "rows": [
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',10,'doc:111','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:111','111','0123456789abcdef','Movie.One.mkv',5000,90.456,1280,720,'T','T')",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',11,'Same.mp4',1000,60.0,1920,1080,'fedcba9876543210',NULL,NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',20,'Lone.mp4',1000,60.0,1920,1080,NULL,'0123456789abcdef',NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',99,'Elsewhere.mp4',1000,60.0,1920,1080,'fedcba9876543210',NULL,NULL)",
+    "INSERT INTO telegram_channel_registry_state(channel_id,last_scan_status,updated_at) VALUES('-1002','COMPLETE','T')"
+   ],
+   "step": 2.0
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " DESTINATION DUPLICATE CHECK",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Destination         : Dest",
+     "\n"
+    ],
+    [
+     "print",
+     "Scan bytes          : NO full media download",
+     "\n"
+    ],
+    [
+     "iter"
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 6 | Videos: 4",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 11 | Videos: 8",
+     ""
+    ],
+    [
+     "print",
+     "\n[DESTINATION INDEX COMPLETE] Messages: 11 | Videos: 8 | Elapsed: 2.7s",
+     "\n"
+    ],
+    [
+     "db_log",
+     "Transfer destination registry index failed for channel -1002: OperationalError: no such table: telegram_channel_registry_state",
+     "WARN"
+    ],
+    [
+     "db_log",
+     "Transfer duplicate OSHASH lookup failed for channel -1002: OperationalError: no such table: media",
+     "WARN"
+    ]
+   ],
+   "channel_id": "-1002",
+   "display": "Dest",
+   "label": "no tables",
+   "result": {
+    "index": [
+     [
+      [
+       "document_id",
+       "111"
+      ],
+      [
+       10,
+       17
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "movieone",
+        5000,
+        1080,
+        1920,
+        90.46
+       ]
+      ],
+      [
+       10
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "same",
+        700,
+        1080,
+        1920,
+        10.01
+       ]
+      ],
+      [
+       11,
+       12
+      ]
+     ],
+     [
+      [
+       "document_id",
+       "444"
+      ],
+      [
+       14
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "docbin",
+        1000,
+        1080,
+        1920,
+        0.0
+       ]
+      ],
+      [
+       14
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "telegram16",
+        0,
+        0,
+        0,
+        0.0
+       ]
+      ],
+      [
+       16
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "abmovie",
+        1000,
+        1080,
+        1920,
+        2.67
+       ]
+      ],
+      [
+       17
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "nodoc",
+        3,
+        0,
+        0,
+        0.0
+       ]
+      ],
+      [
+       18
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "lone",
+        1000,
+        1080,
+        1920,
+        60.0
+       ]
+      ],
+      [
+       20
+      ]
+     ]
+    ]
+   },
+   "rows": [],
+   "tables": false
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " DESTINATION DUPLICATE CHECK",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Destination         : Dest",
+     "\n"
+    ],
+    [
+     "print",
+     "Scan bytes          : NO full media download",
+     "\n"
+    ],
+    [
+     "iter"
+    ],
+    [
+     "print",
+     "\n[DESTINATION INDEX COMPLETE] Messages: 0 | Videos: 0 | Elapsed: 0.3s",
+     "\n"
+    ]
+   ],
+   "channel_id": "-1002",
+   "display": "Dest",
+   "label": "an empty destination",
+   "messages": [],
+   "result": {
+    "index": []
+   }
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " DESTINATION DUPLICATE CHECK",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Destination         : Dest",
+     "\n"
+    ],
+    [
+     "print",
+     "Scan bytes          : NO full media download",
+     "\n"
+    ],
+    [
+     "iter"
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 20 | Videos: 20",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 40 | Videos: 40",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 60 | Videos: 60",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 80 | Videos: 80",
+     ""
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 100 | Videos: 100",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 120 | Videos: 120",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 140 | Videos: 140",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 160 | Videos: 160",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 180 | Videos: 180",
+     ""
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 200 | Videos: 200",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 220 | Videos: 220",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 240 | Videos: 240",
+     ""
+    ],
+    [
+     "print",
+     "\n[DESTINATION INDEX COMPLETE] Messages: 259 | Videos: 259 | Elapsed: 13.0s",
+     "\n"
+    ]
+   ],
+   "channel_id": "-1002",
+   "display": "Dest",
+   "label": "many messages",
+   "messages": [
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 1,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 2,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 3,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 4,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 5,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 6,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 7,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 8,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 9,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 10,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 11,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 12,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 13,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 14,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 15,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 16,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 17,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 18,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 19,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 20,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 21,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 22,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 23,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 24,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 25,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 26,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 27,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 28,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 29,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 30,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 31,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 32,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 33,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 34,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 35,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 36,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 37,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 38,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 39,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 40,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 41,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 42,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 43,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 44,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 45,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 46,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 47,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 48,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 49,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 50,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 51,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 52,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 53,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 54,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 55,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 56,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 57,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 58,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 59,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 60,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 61,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 62,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 63,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 64,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 65,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 66,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 67,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 68,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 69,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 70,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 71,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 72,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 73,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 74,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 75,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 76,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 77,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 78,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 79,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 80,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 81,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 82,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 83,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 84,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 85,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 86,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 87,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 88,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 89,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 90,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 91,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 92,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 93,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 94,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 95,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 96,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 97,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 98,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 99,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 100,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 101,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 102,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 103,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 104,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 105,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 106,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 107,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 108,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 109,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 110,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 111,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 112,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 113,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 114,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 115,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 116,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 117,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 118,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 119,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 120,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 121,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 122,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 123,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 124,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 125,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 126,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 127,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 128,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 129,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 130,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 131,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 132,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 133,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 134,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 135,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 136,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 137,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 138,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 139,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 140,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 141,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 142,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 143,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 144,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 145,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 146,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 147,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 148,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 149,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 150,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 151,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 152,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 153,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 154,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 155,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 156,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 157,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 158,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 159,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 160,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 161,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 162,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 163,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 164,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 165,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 166,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 167,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 168,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 169,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 170,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 171,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 172,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 173,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 174,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 175,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 176,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 177,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 178,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 179,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 180,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 181,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 182,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 183,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 184,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 185,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 186,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 187,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 188,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 189,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 190,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 191,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 192,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 193,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 194,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 195,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 196,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 197,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 198,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 199,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 200,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 201,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 202,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 203,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 204,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 205,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 206,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 207,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 208,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 209,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 210,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 211,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 212,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 213,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 214,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 215,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 216,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 217,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 218,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 219,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 220,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 221,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 222,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 223,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 224,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 225,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 226,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 227,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 228,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 229,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 230,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 231,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 232,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 233,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 234,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 235,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 236,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 237,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 238,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 239,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 240,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 241,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 242,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 243,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 244,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 245,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 246,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 247,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 248,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 249,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 250,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 251,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 252,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 1000
+     },
+     "id": 253,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 1000
+     },
+     "id": 254,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 0.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 1000
+     },
+     "id": 255,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 1.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 1000
+     },
+     "id": 256,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 2.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 1000
+     },
+     "id": 257,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 3.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 1000
+     },
+     "id": 258,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "duration": 4.0,
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v0.mp4",
+      "size": 1000
+     },
+     "id": 259,
+     "video": true
+    }
+   ],
+   "result": {
+    "index": [
+     [
+      [
+       "signature",
+       [
+        "v1",
+        1000,
+        1080,
+        1920,
+        1.0
+       ]
+      ],
+      [
+       1,
+       36,
+       71,
+       106,
+       141,
+       176,
+       211,
+       246
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v2",
+        1000,
+        1080,
+        1920,
+        2.0
+       ]
+      ],
+      [
+       2,
+       37,
+       72,
+       107,
+       142,
+       177,
+       212,
+       247
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v3",
+        1000,
+        1080,
+        1920,
+        3.0
+       ]
+      ],
+      [
+       3,
+       38,
+       73,
+       108,
+       143,
+       178,
+       213,
+       248
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v4",
+        1000,
+        1080,
+        1920,
+        4.0
+       ]
+      ],
+      [
+       4,
+       39,
+       74,
+       109,
+       144,
+       179,
+       214,
+       249
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v5",
+        1000,
+        1080,
+        1920,
+        0.0
+       ]
+      ],
+      [
+       5,
+       40,
+       75,
+       110,
+       145,
+       180,
+       215,
+       250
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v6",
+        1000,
+        1080,
+        1920,
+        1.0
+       ]
+      ],
+      [
+       6,
+       41,
+       76,
+       111,
+       146,
+       181,
+       216,
+       251
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v0",
+        1000,
+        1080,
+        1920,
+        2.0
+       ]
+      ],
+      [
+       7,
+       42,
+       77,
+       112,
+       147,
+       182,
+       217,
+       252
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v1",
+        1000,
+        1080,
+        1920,
+        3.0
+       ]
+      ],
+      [
+       8,
+       43,
+       78,
+       113,
+       148,
+       183,
+       218,
+       253
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v2",
+        1000,
+        1080,
+        1920,
+        4.0
+       ]
+      ],
+      [
+       9,
+       44,
+       79,
+       114,
+       149,
+       184,
+       219,
+       254
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v3",
+        1000,
+        1080,
+        1920,
+        0.0
+       ]
+      ],
+      [
+       10,
+       45,
+       80,
+       115,
+       150,
+       185,
+       220,
+       255
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v4",
+        1000,
+        1080,
+        1920,
+        1.0
+       ]
+      ],
+      [
+       11,
+       46,
+       81,
+       116,
+       151,
+       186,
+       221,
+       256
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v5",
+        1000,
+        1080,
+        1920,
+        2.0
+       ]
+      ],
+      [
+       12,
+       47,
+       82,
+       117,
+       152,
+       187,
+       222,
+       257
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v6",
+        1000,
+        1080,
+        1920,
+        3.0
+       ]
+      ],
+      [
+       13,
+       48,
+       83,
+       118,
+       153,
+       188,
+       223,
+       258
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v0",
+        1000,
+        1080,
+        1920,
+        4.0
+       ]
+      ],
+      [
+       14,
+       49,
+       84,
+       119,
+       154,
+       189,
+       224,
+       259
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v1",
+        1000,
+        1080,
+        1920,
+        0.0
+       ]
+      ],
+      [
+       15,
+       50,
+       85,
+       120,
+       155,
+       190,
+       225
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v2",
+        1000,
+        1080,
+        1920,
+        1.0
+       ]
+      ],
+      [
+       16,
+       51,
+       86,
+       121,
+       156,
+       191,
+       226
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v3",
+        1000,
+        1080,
+        1920,
+        2.0
+       ]
+      ],
+      [
+       17,
+       52,
+       87,
+       122,
+       157,
+       192,
+       227
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v4",
+        1000,
+        1080,
+        1920,
+        3.0
+       ]
+      ],
+      [
+       18,
+       53,
+       88,
+       123,
+       158,
+       193,
+       228
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v5",
+        1000,
+        1080,
+        1920,
+        4.0
+       ]
+      ],
+      [
+       19,
+       54,
+       89,
+       124,
+       159,
+       194,
+       229
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v6",
+        1000,
+        1080,
+        1920,
+        0.0
+       ]
+      ],
+      [
+       20,
+       55,
+       90,
+       125,
+       160,
+       195,
+       230
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v0",
+        1000,
+        1080,
+        1920,
+        1.0
+       ]
+      ],
+      [
+       21,
+       56,
+       91,
+       126,
+       161,
+       196,
+       231
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v1",
+        1000,
+        1080,
+        1920,
+        2.0
+       ]
+      ],
+      [
+       22,
+       57,
+       92,
+       127,
+       162,
+       197,
+       232
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v2",
+        1000,
+        1080,
+        1920,
+        3.0
+       ]
+      ],
+      [
+       23,
+       58,
+       93,
+       128,
+       163,
+       198,
+       233
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v3",
+        1000,
+        1080,
+        1920,
+        4.0
+       ]
+      ],
+      [
+       24,
+       59,
+       94,
+       129,
+       164,
+       199,
+       234
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v4",
+        1000,
+        1080,
+        1920,
+        0.0
+       ]
+      ],
+      [
+       25,
+       60,
+       95,
+       130,
+       165,
+       200,
+       235
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v5",
+        1000,
+        1080,
+        1920,
+        1.0
+       ]
+      ],
+      [
+       26,
+       61,
+       96,
+       131,
+       166,
+       201,
+       236
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v6",
+        1000,
+        1080,
+        1920,
+        2.0
+       ]
+      ],
+      [
+       27,
+       62,
+       97,
+       132,
+       167,
+       202,
+       237
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v0",
+        1000,
+        1080,
+        1920,
+        3.0
+       ]
+      ],
+      [
+       28,
+       63,
+       98,
+       133,
+       168,
+       203,
+       238
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v1",
+        1000,
+        1080,
+        1920,
+        4.0
+       ]
+      ],
+      [
+       29,
+       64,
+       99,
+       134,
+       169,
+       204,
+       239
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v2",
+        1000,
+        1080,
+        1920,
+        0.0
+       ]
+      ],
+      [
+       30,
+       65,
+       100,
+       135,
+       170,
+       205,
+       240
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v3",
+        1000,
+        1080,
+        1920,
+        1.0
+       ]
+      ],
+      [
+       31,
+       66,
+       101,
+       136,
+       171,
+       206,
+       241
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v4",
+        1000,
+        1080,
+        1920,
+        2.0
+       ]
+      ],
+      [
+       32,
+       67,
+       102,
+       137,
+       172,
+       207,
+       242
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v5",
+        1000,
+        1080,
+        1920,
+        3.0
+       ]
+      ],
+      [
+       33,
+       68,
+       103,
+       138,
+       173,
+       208,
+       243
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v6",
+        1000,
+        1080,
+        1920,
+        4.0
+       ]
+      ],
+      [
+       34,
+       69,
+       104,
+       139,
+       174,
+       209,
+       244
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "v0",
+        1000,
+        1080,
+        1920,
+        0.0
+       ]
+      ],
+      [
+       35,
+       70,
+       105,
+       140,
+       175,
+       210,
+       245
+      ]
+     ],
+     [
+      [
+       "oshash",
+       "0123456789abcdef"
+      ],
+      [
+       10,
+       20
+      ]
+     ],
+     [
+      [
+       "oshash",
+       "fedcba9876543210"
+      ],
+      [
+       11,
+       99
+      ]
+     ]
+    ]
+   },
+   "rows": [
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',10,'doc:111','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:111','111','0123456789abcdef','Movie.One.mkv',5000,90.456,1280,720,'T','T')",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',11,'Same.mp4',1000,60.0,1920,1080,'fedcba9876543210',NULL,NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',20,'Lone.mp4',1000,60.0,1920,1080,NULL,'0123456789abcdef',NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',99,'Elsewhere.mp4',1000,60.0,1920,1080,'fedcba9876543210',NULL,NULL)"
+   ],
+   "step": 0.05
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " DESTINATION DUPLICATE CHECK",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Destination         : Dest",
+     "\n"
+    ],
+    [
+     "print",
+     "Scan bytes          : NO full media download",
+     "\n"
+    ],
+    [
+     "iter"
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 1 | Videos: 1",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 2 | Videos: 2",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 3 | Videos: 3",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 6 | Videos: 4",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 8 | Videos: 5",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 9 | Videos: 6",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 10 | Videos: 7",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 11 | Videos: 8",
+     ""
+    ],
+    [
+     "print",
+     "\n[DESTINATION INDEX COMPLETE] Messages: 11 | Videos: 8 | Elapsed: 13.5s",
+     "\n"
+    ]
+   ],
+   "channel_id": "-1002",
+   "display": "Dest",
+   "label": "slow clock",
+   "result": {
+    "index": [
+     [
+      [
+       "document_id",
+       "111"
+      ],
+      [
+       10,
+       17
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "movieone",
+        5000,
+        1080,
+        1920,
+        90.46
+       ]
+      ],
+      [
+       10
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "same",
+        700,
+        1080,
+        1920,
+        10.01
+       ]
+      ],
+      [
+       11,
+       12
+      ]
+     ],
+     [
+      [
+       "document_id",
+       "444"
+      ],
+      [
+       14
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "docbin",
+        1000,
+        1080,
+        1920,
+        0.0
+       ]
+      ],
+      [
+       14
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "telegram16",
+        0,
+        0,
+        0,
+        0.0
+       ]
+      ],
+      [
+       16
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "abmovie",
+        1000,
+        1080,
+        1920,
+        2.67
+       ]
+      ],
+      [
+       17
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "nodoc",
+        3,
+        0,
+        0,
+        0.0
+       ]
+      ],
+      [
+       18
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "lone",
+        1000,
+        1080,
+        1920,
+        60.0
+       ]
+      ],
+      [
+       20
+      ]
+     ]
+    ]
+   },
+   "step": 1.5
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " DESTINATION DUPLICATE CHECK",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Destination         : Dest",
+     "\n"
+    ],
+    [
+     "print",
+     "Scan bytes          : NO full media download",
+     "\n"
+    ],
+    [
+     "iter"
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 2 | Videos: 2",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 6 | Videos: 4",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 9 | Videos: 6",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 11 | Videos: 8",
+     ""
+    ],
+    [
+     "print",
+     "\n[DESTINATION INDEX COMPLETE] Messages: 11 | Videos: 8 | Elapsed: 4.5s",
+     "\n"
+    ]
+   ],
+   "channel_id": "-1002",
+   "display": "Dest",
+   "label": "a second between readings",
+   "result": {
+    "index": [
+     [
+      [
+       "document_id",
+       "111"
+      ],
+      [
+       10,
+       17
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "movieone",
+        5000,
+        1080,
+        1920,
+        90.46
+       ]
+      ],
+      [
+       10
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "same",
+        700,
+        1080,
+        1920,
+        10.01
+       ]
+      ],
+      [
+       11,
+       12
+      ]
+     ],
+     [
+      [
+       "document_id",
+       "444"
+      ],
+      [
+       14
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "docbin",
+        1000,
+        1080,
+        1920,
+        0.0
+       ]
+      ],
+      [
+       14
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "telegram16",
+        0,
+        0,
+        0,
+        0.0
+       ]
+      ],
+      [
+       16
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "abmovie",
+        1000,
+        1080,
+        1920,
+        2.67
+       ]
+      ],
+      [
+       17
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "nodoc",
+        3,
+        0,
+        0,
+        0.0
+       ]
+      ],
+      [
+       18
+      ]
+     ],
+     [
+      [
+       "signature",
+       [
+        "lone",
+        1000,
+        1080,
+        1920,
+        60.0
+       ]
+      ],
+      [
+       20
+      ]
+     ]
+    ]
+   },
+   "step": 0.5
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " DESTINATION DUPLICATE CHECK",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Destination         : Dest",
+     "\n"
+    ],
+    [
+     "print",
+     "Scan bytes          : NO full media download",
+     "\n"
+    ],
+    [
+     "iter"
+    ]
+   ],
+   "channel_id": "-1002",
+   "display": "Dest",
+   "error": {
+    "class": "ConnectionError",
+    "text": "down"
+   },
+   "fail_after": 3,
+   "label": "read fails",
+   "result": {
+    "error": [
+     "ConnectionError",
+     "down"
+    ]
+   },
+   "rows": [
+    "INSERT INTO telegram_document_locations(channel_id,message_id,registry_key,location_state,last_seen_at) VALUES('-1002',10,'doc:111','PRESENT','T')",
+    "INSERT INTO telegram_document_registry(registry_key,document_id,oshash,filename,size_bytes,duration,width,height,created_at,updated_at) VALUES('doc:111','111','0123456789abcdef','Movie.One.mkv',5000,90.456,1280,720,'T','T')",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',11,'Same.mp4',1000,60.0,1920,1080,'fedcba9876543210',NULL,NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',20,'Lone.mp4',1000,60.0,1920,1080,NULL,'0123456789abcdef',NULL)",
+    "INSERT INTO media(source_channel,source_message_id,filename,size,duration,width,height,oshash,uploaded_oshash,status) VALUES('-1002',99,'Elsewhere.mp4',1000,60.0,1920,1080,'fedcba9876543210',NULL,NULL)"
+   ]
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " DESTINATION DUPLICATE CHECK",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Destination         : Dest",
+     "\n"
+    ],
+    [
+     "print",
+     "Scan bytes          : NO full media download",
+     "\n"
+    ],
+    [
+     "iter"
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 6 | Videos: 4",
+     ""
+    ],
+    [
+     "print",
+     "\r[DESTINATION INDEX] Messages: 11 | Videos: 8",
+     ""
+    ]
+   ],
+   "channel_id": "-1002",
+   "display": "Dest",
+   "error": {
+    "class": "FloodWaitError",
+    "seconds": 4,
+    "text": "flood"
+   },
+   "fail_after": 11,
+   "label": "read fails at the end",
+   "result": {
+    "error": [
+     "FloodWaitError",
+     "flood"
+    ]
+   }
+  }
+ ],
+ "messages": [
+  {
+   "doc_id": 111,
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "duration": 90.456,
+     "h": 1920,
+     "w": 1080
+    }
+   ],
+   "file": {
+    "mime": "video/mp4",
+    "name": "Movie.One.mkv",
+    "size": 5000
+   },
+   "id": 10,
+   "video": true
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "duration": 10.005,
+     "h": 1920,
+     "w": 1080
+    }
+   ],
+   "file": {
+    "mime": "video/mp4",
+    "name": "Same.mp4",
+    "size": 700
+   },
+   "id": 11,
+   "video": true
+  },
+  {
+   "doc_id": 0,
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "duration": 10.005,
+     "h": 1920,
+     "w": 1080
+    }
+   ],
+   "file": {
+    "mime": "video/mp4",
+    "name": "Same.mp4",
+    "size": 700
+   },
+   "id": 12,
+   "video": true
+  },
+  null,
+  {
+   "id": 13,
+   "photo": true
+  },
+  {
+   "doc_id": "444",
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "h": 1920,
+     "w": 1080
+    }
+   ],
+   "file": {
+    "mime": "application/octet-stream",
+    "name": "doc.bin",
+    "size": 1000
+   },
+   "id": 14,
+   "video": false
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeFilename"
+    }
+   ],
+   "file": {
+    "mime": "text/plain",
+    "name": "notes.txt"
+   },
+   "id": 15
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "h": 0,
+     "w": 0
+    }
+   ],
+   "file": {
+    "mime": "video/mp4",
+    "name": null,
+    "size": 0
+   },
+   "id": 16,
+   "video": true
+  },
+  {
+   "doc_id": 111,
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "duration": 2.675,
+     "h": 1920,
+     "w": 1080
+    }
+   ],
+   "file": {
+    "mime": "video/mp4",
+    "name": "A.B.Movie.MP4",
+    "size": 1000
+   },
+   "id": 17,
+   "video": true
+  },
+  {
+   "file": {
+    "mime": "video/mp4",
+    "name": "nodoc.mp4",
+    "size": 3
+   },
+   "id": 18,
+   "video": true
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "duration": 60.0,
+     "h": 1920,
+     "w": 1080
+    }
+   ],
+   "file": {
+    "mime": "video/mp4",
+    "name": "Lone.mp4",
+    "size": 1000
+   },
+   "id": 20,
+   "video": true
+  }
+ ],
+ "schema": [
+  "CREATE TABLE media (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                source_channel TEXT,\n                source_message_id INTEGER,\n                filename TEXT,\n                title TEXT,\n                size INTEGER,\n                duration REAL,\n                width INTEGER,\n                height INTEGER,\n                fps REAL,\n                bitrate INTEGER,\n                codec TEXT,\n                audio_codec TEXT,\n                orientation TEXT,\n                resolution_category TEXT,\n                streamable INTEGER,\n                thumbnail_message_id INTEGER,\n                thumbnail_status TEXT,\n                caption TEXT,\n                identity_key TEXT,\n                oshash TEXT,\n                upload_date TEXT,\n                release_date TEXT,\n                favorite INTEGER DEFAULT 0,\n                status TEXT,\n                created_at TEXT,\n                updated_at TEXT, metadata_source TEXT, provider_scene_id TEXT, provider_updated_at TEXT, metadata_synced_at TEXT, scene_type TEXT, site_name TEXT, site_url TEXT, provider_url TEXT, provider_payload TEXT, identification_state TEXT, video_phash TEXT, uploaded_oshash TEXT, uploaded_probe_json TEXT,\n                UNIQUE(source_channel, source_message_id)\n            )",
+  "CREATE TABLE telegram_channel_registry_state (\n            channel_id TEXT PRIMARY KEY,\n            high_water_mark INTEGER NOT NULL DEFAULT 0,\n            last_scan_at TEXT,\n            last_scan_status TEXT NOT NULL DEFAULT 'NEVER',\n            last_scan_detail TEXT NOT NULL DEFAULT '{}',\n            updated_at TEXT NOT NULL\n        )",
+  "CREATE TABLE telegram_document_locations (\n            channel_id TEXT NOT NULL,\n            message_id INTEGER NOT NULL,\n            registry_key TEXT NOT NULL,\n            access_hash TEXT,\n            file_reference_b64 TEXT,\n            thumbnail_message_id INTEGER,\n            message_date TEXT,\n            caption TEXT,\n            location_state TEXT NOT NULL DEFAULT 'PRESENT',\n            last_seen_at TEXT NOT NULL,\n            PRIMARY KEY(channel_id,message_id)\n        )",
+  "CREATE TABLE telegram_document_registry (\n            registry_key TEXT PRIMARY KEY,\n            document_id TEXT,\n            identity_kind TEXT NOT NULL DEFAULT 'LEGACY_MESSAGE',\n            access_hash TEXT,\n            filename TEXT,\n            size_bytes INTEGER NOT NULL DEFAULT 0,\n            duration REAL NOT NULL DEFAULT 0,\n            width INTEGER NOT NULL DEFAULT 0,\n            height INTEGER NOT NULL DEFAULT 0,\n            mime_type TEXT,\n            caption TEXT,\n            message_date TEXT,\n            grouped_id TEXT,\n            companion_message_ids_json TEXT NOT NULL DEFAULT '[]',\n            known_state TEXT NOT NULL DEFAULT 'KNOWN',\n            prepared_state TEXT NOT NULL DEFAULT 'PENDING',\n            prepared_at TEXT,\n            prepared_json TEXT NOT NULL DEFAULT '{}',\n            oshash TEXT,\n            phash TEXT,\n            media_id INTEGER,\n            created_at TEXT NOT NULL,\n            updated_at TEXT NOT NULL\n        )",
+  "CREATE INDEX idx_media_channel_msg ON media(source_channel, source_message_id)",
+  "CREATE INDEX idx_media_duration_id ON media(duration DESC, id DESC)",
+  "CREATE INDEX idx_media_effective_date_id ON media(COALESCE(NULLIF(upload_date,''),created_at) DESC, id DESC)",
+  "CREATE INDEX idx_media_favorite_upload_date_id ON media(favorite, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_filename_nocase ON media(filename COLLATE NOCASE, id)",
+  "CREATE INDEX idx_media_height_upload_date_id ON media(height, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_identification_state ON media(identification_state)",
+  "CREATE INDEX idx_media_identity ON media(identity_key)",
+  "CREATE INDEX idx_media_metadata_source ON media(metadata_source)",
+  "CREATE INDEX idx_media_resolution ON media(resolution_category)",
+  "CREATE INDEX idx_media_resolution_upload_date_id ON media(resolution_category, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_size_id ON media(size DESC, id DESC)",
+  "CREATE INDEX idx_media_source_channel_date ON media(source_channel, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_source_effective_date_id ON media(source_channel, COALESCE(NULLIF(upload_date,''),created_at) DESC, id DESC)",
+  "CREATE INDEX idx_media_thumbnail_status_id ON media(thumbnail_status, id)",
+  "CREATE INDEX idx_media_thumbnail_updated ON media(thumbnail_status, updated_at)",
+  "CREATE INDEX idx_media_upload ON media(upload_date)",
+  "CREATE INDEX idx_media_upload_date_id ON media(upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_video_phash ON media(video_phash)",
+  "CREATE INDEX idx_telegram_locations_channel ON telegram_document_locations(channel_id,location_state,message_id)",
+  "CREATE INDEX idx_telegram_locations_registry ON telegram_document_locations(registry_key,location_state)",
+  "CREATE UNIQUE INDEX idx_telegram_registry_document_id\n            ON telegram_document_registry(document_id) WHERE document_id IS NOT NULL AND document_id<>''",
+  "CREATE INDEX idx_telegram_registry_oshash ON telegram_document_registry(oshash) WHERE oshash IS NOT NULL AND oshash<>''",
+  "CREATE INDEX idx_telegram_registry_prepared ON telegram_document_registry(prepared_state,updated_at)"
+ ],
+ "signatures": [
+  {
+   "keys": [
+    [
+     "document_id",
+     "111"
+    ],
+    [
+     "signature",
+     [
+      "movieone",
+      5000,
+      1080,
+      1920,
+      90.46
+     ]
+    ]
+   ],
+   "message": {
+    "doc_id": 111,
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 90.456,
+      "h": 1920,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "Movie.One.mkv",
+     "size": 5000
+    },
+    "id": 10,
+    "video": true
+   },
+   "signature": [
+    "movieone",
+    5000,
+    1080,
+    1920,
+    90.46
+   ]
+  },
+  {
+   "keys": [
+    [
+     "signature",
+     [
+      "same",
+      700,
+      1080,
+      1920,
+      10.01
+     ]
+    ]
+   ],
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 10.005,
+      "h": 1920,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "Same.mp4",
+     "size": 700
+    },
+    "id": 11,
+    "video": true
+   },
+   "signature": [
+    "same",
+    700,
+    1080,
+    1920,
+    10.01
+   ]
+  },
+  {
+   "keys": [
+    [
+     "signature",
+     [
+      "same",
+      700,
+      1080,
+      1920,
+      10.01
+     ]
+    ]
+   ],
+   "message": {
+    "doc_id": 0,
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 10.005,
+      "h": 1920,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "Same.mp4",
+     "size": 700
+    },
+    "id": 12,
+    "video": true
+   },
+   "signature": [
+    "same",
+    700,
+    1080,
+    1920,
+    10.01
+   ]
+  },
+  {
+   "keys": [
+    [
+     "signature",
+     [
+      "telegram13",
+      0,
+      0,
+      0,
+      0.0
+     ]
+    ]
+   ],
+   "message": {
+    "id": 13,
+    "photo": true
+   },
+   "signature": [
+    "telegram13",
+    0,
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "keys": [
+    [
+     "document_id",
+     "444"
+    ],
+    [
+     "signature",
+     [
+      "docbin",
+      1000,
+      1080,
+      1920,
+      0.0
+     ]
+    ]
+   ],
+   "message": {
+    "doc_id": "444",
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "doc.bin",
+     "size": 1000
+    },
+    "id": 14,
+    "video": false
+   },
+   "signature": [
+    "docbin",
+    1000,
+    1080,
+    1920,
+    0.0
+   ]
+  },
+  {
+   "keys": [
+    [
+     "signature",
+     [
+      "notestxt",
+      0,
+      0,
+      0,
+      0.0
+     ]
+    ]
+   ],
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeFilename"
+     }
+    ],
+    "file": {
+     "mime": "text/plain",
+     "name": "notes.txt"
+    },
+    "id": 15
+   },
+   "signature": [
+    "notestxt",
+    0,
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "keys": [
+    [
+     "signature",
+     [
+      "telegram16",
+      0,
+      0,
+      0,
+      0.0
+     ]
+    ]
+   ],
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 0,
+      "w": 0
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": null,
+     "size": 0
+    },
+    "id": 16,
+    "video": true
+   },
+   "signature": [
+    "telegram16",
+    0,
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "keys": [
+    [
+     "document_id",
+     "111"
+    ],
+    [
+     "signature",
+     [
+      "abmovie",
+      1000,
+      1080,
+      1920,
+      2.67
+     ]
+    ]
+   ],
+   "message": {
+    "doc_id": 111,
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 2.675,
+      "h": 1920,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "A.B.Movie.MP4",
+     "size": 1000
+    },
+    "id": 17,
+    "video": true
+   },
+   "signature": [
+    "abmovie",
+    1000,
+    1080,
+    1920,
+    2.67
+   ]
+  },
+  {
+   "keys": [
+    [
+     "signature",
+     [
+      "nodoc",
+      3,
+      0,
+      0,
+      0.0
+     ]
+    ]
+   ],
+   "message": {
+    "file": {
+     "mime": "video/mp4",
+     "name": "nodoc.mp4",
+     "size": 3
+    },
+    "id": 18,
+    "video": true
+   },
+   "signature": [
+    "nodoc",
+    3,
+    0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "keys": [
+    [
+     "signature",
+     [
+      "lone",
+      1000,
+      1080,
+      1920,
+      60.0
+     ]
+    ]
+   ],
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "duration": 60.0,
+      "h": 1920,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "Lone.mp4",
+     "size": 1000
+    },
+    "id": 20,
+    "video": true
+   },
+   "signature": [
+    "lone",
+    1000,
+    1080,
+    1920,
+    60.0
+   ]
+  }
+ ]
+}

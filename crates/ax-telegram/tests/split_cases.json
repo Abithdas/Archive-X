@@ -1,0 +1,3364 @@
+{
+ "expected": [
+  [
+   "Movie.mkv",
+   1,
+   "",
+   "Movie.mkv.001"
+  ],
+  [
+   "Movie.mkv",
+   2,
+   "Movie.part02.mkv",
+   "Movie.part02.mkv"
+  ],
+  [
+   "Movie.mkv",
+   2,
+   "Movie.mkv.002",
+   "Movie.mkv.002"
+  ],
+  [
+   "Movie.mp4",
+   3,
+   "x.part03.mp4",
+   "Movie.part03.mp4"
+  ],
+  [
+   "Movie.MOV",
+   1,
+   "Movie.part01.mp4",
+   "Movie.part01.mp4"
+  ],
+  [
+   "Movie.mov",
+   1,
+   "whatever",
+   "Movie.mov.001"
+  ],
+  [
+   "dir/Movie.avi",
+   12,
+   "a.PART12.mkv",
+   "Movie.part12.mkv"
+  ],
+  [
+   "Movie.mkv",
+   1,
+   "a.part01.ſ",
+   "Movie.part01.mkv"
+  ],
+  [
+   "Movie.mkv",
+   1,
+   "a.part01.K",
+   "Movie.part01.mkv"
+  ],
+  [
+   "Movie.mkv",
+   1,
+   "a.part1.mkv",
+   "Movie.mkv.001"
+  ]
+ ],
+ "inventories": [
+  {
+   "groups": [
+    {
+     "_split_group_part_count": 2,
+     "_split_group_part_ids": [
+      10,
+      11
+     ],
+     "_split_group_parts": [
+      {
+       "logical_filename": "Movie.mkv",
+       "message_id": 10,
+       "part_index": 1,
+       "record": {
+        "codec": "h264",
+        "height": 1080
+       },
+       "size_bytes": 100,
+       "telegram_filename": "Movie.mkv.001"
+      },
+      {
+       "logical_filename": "Movie.mkv",
+       "message_id": 11,
+       "part_index": 2,
+       "record": {},
+       "size_bytes": 50,
+       "telegram_filename": "Movie.mkv.002"
+      }
+     ],
+     "_split_group_seen_part_ids": [
+      10,
+      11
+     ],
+     "audio_codec": "",
+     "bitrate": 0,
+     "caption": "",
+     "codec": "h264",
+     "duration": 12.5,
+     "fps": 0.0,
+     "height": 1080,
+     "id": 10,
+     "is_split_group": true,
+     "mime": "application/octet-stream",
+     "name": "Movie.mkv",
+     "size": 150,
+     "thumbnail_message_id": 12,
+     "width": 1920
+    }
+   ],
+   "name": "one group with its sheet",
+   "rows": [
+    {
+     "duration": "12.5",
+     "id": 10,
+     "name": "Movie.mkv.001",
+     "record": {
+      "codec": "h264",
+      "height": 1080
+     },
+     "size": 100,
+     "width": 1920
+    },
+    {
+     "id": 11,
+     "name": "Movie.mkv.002",
+     "size": 50
+    },
+    {
+     "id": 12,
+     "name": "Movie.jpg",
+     "size": 5
+    },
+    {
+     "id": 13,
+     "name": "Other.jpg",
+     "size": 5
+    }
+   ]
+  },
+  {
+   "groups": [
+    {
+     "_split_group_part_count": 3,
+     "_split_group_part_ids": [
+      30,
+      31,
+      32
+     ],
+     "_split_group_parts": [
+      {
+       "logical_filename": "A.mp4",
+       "message_id": 30,
+       "part_index": 1,
+       "record": {},
+       "size_bytes": 7,
+       "telegram_filename": "A.mp4.001"
+      },
+      {
+       "logical_filename": "A.mp4",
+       "message_id": 31,
+       "part_index": 2,
+       "record": {},
+       "size_bytes": 8,
+       "telegram_filename": "A.mp4.002"
+      },
+      {
+       "logical_filename": "A.mp4",
+       "message_id": 32,
+       "part_index": 3,
+       "record": {},
+       "size_bytes": 9,
+       "telegram_filename": "A.mp4.003"
+      }
+     ],
+     "_split_group_seen_part_ids": [
+      30,
+      31,
+      32
+     ],
+     "audio_codec": "",
+     "bitrate": 0,
+     "caption": "",
+     "codec": "",
+     "duration": 0.0,
+     "fps": 0.0,
+     "height": 0,
+     "id": 30,
+     "is_split_group": true,
+     "mime": "video/mp4",
+     "name": "A.mp4",
+     "size": 24,
+     "thumbnail_message_id": 33,
+     "width": 0
+    },
+    {
+     "_split_group_part_count": 2,
+     "_split_group_part_ids": [
+      20,
+      21
+     ],
+     "_split_group_parts": [
+      {
+       "logical_filename": "A.mp4",
+       "message_id": 20,
+       "part_index": 1,
+       "record": {},
+       "size_bytes": 10,
+       "telegram_filename": "A.mp4.001"
+      },
+      {
+       "logical_filename": "A.mp4",
+       "message_id": 21,
+       "part_index": 2,
+       "record": {},
+       "size_bytes": 10,
+       "telegram_filename": "A.mp4.002"
+      }
+     ],
+     "_split_group_seen_part_ids": [
+      20,
+      21
+     ],
+     "audio_codec": "",
+     "bitrate": 0,
+     "caption": "",
+     "codec": "",
+     "duration": 0.0,
+     "fps": 0.0,
+     "height": 0,
+     "id": 20,
+     "is_split_group": true,
+     "mime": "video/mp4",
+     "name": "A.mp4",
+     "size": 20,
+     "thumbnail_message_id": 22,
+     "width": 0
+    }
+   ],
+   "name": "a name uploaded twice gets two groups and two sheets",
+   "rows": [
+    {
+     "id": 20,
+     "name": "A.mp4.001",
+     "size": 10
+    },
+    {
+     "id": 21,
+     "name": "A.mp4.002",
+     "size": 10
+    },
+    {
+     "id": 22,
+     "name": "a.JPEG",
+     "size": 1
+    },
+    {
+     "id": 30,
+     "name": "A.mp4.001",
+     "size": 7
+    },
+    {
+     "id": 31,
+     "name": "A.mp4.002",
+     "size": 8
+    },
+    {
+     "id": 32,
+     "name": "A.mp4.003",
+     "size": 9
+    },
+    {
+     "id": 33,
+     "name": "A.jpg",
+     "size": 1
+    },
+    {
+     "id": 34,
+     "name": "A.jpg",
+     "size": 1
+    }
+   ]
+  },
+  {
+   "groups": [
+    {
+     "_split_group_part_count": 2,
+     "_split_group_part_ids": [
+      45,
+      46
+     ],
+     "_split_group_parts": [
+      {
+       "logical_filename": "B.avi",
+       "message_id": 45,
+       "part_index": 1,
+       "record": {},
+       "size_bytes": 10,
+       "telegram_filename": "B.avi.001"
+      },
+      {
+       "logical_filename": "B.avi",
+       "message_id": 46,
+       "part_index": 2,
+       "record": {},
+       "size_bytes": 10,
+       "telegram_filename": "B.avi.002"
+      }
+     ],
+     "_split_group_seen_part_ids": [
+      45,
+      46
+     ],
+     "audio_codec": "",
+     "bitrate": 0,
+     "caption": "",
+     "codec": "",
+     "duration": 0.0,
+     "fps": 0.0,
+     "height": 0,
+     "id": 45,
+     "is_split_group": true,
+     "mime": "video/x-msvideo",
+     "name": "B.avi",
+     "size": 20,
+     "thumbnail_message_id": 47,
+     "width": 0
+    },
+    {
+     "_split_group_part_count": 2,
+     "_split_group_part_ids": [
+      40,
+      41
+     ],
+     "_split_group_parts": [
+      {
+       "logical_filename": "B.avi",
+       "message_id": 40,
+       "part_index": 1,
+       "record": {},
+       "size_bytes": 10,
+       "telegram_filename": "B.avi.001"
+      },
+      {
+       "logical_filename": "B.avi",
+       "message_id": 41,
+       "part_index": 2,
+       "record": {},
+       "size_bytes": 10,
+       "telegram_filename": "B.avi.002"
+      }
+     ],
+     "_split_group_seen_part_ids": [
+      40,
+      41
+     ],
+     "audio_codec": "",
+     "bitrate": 0,
+     "caption": "",
+     "codec": "",
+     "duration": 0.0,
+     "fps": 0.0,
+     "height": 0,
+     "id": 40,
+     "is_split_group": true,
+     "mime": "video/x-msvideo",
+     "name": "B.avi",
+     "size": 20,
+     "thumbnail_message_id": null,
+     "width": 0
+    }
+   ],
+   "name": "a sheet after the next upload belongs to that one",
+   "rows": [
+    {
+     "id": 40,
+     "name": "B.avi.001",
+     "size": 10
+    },
+    {
+     "id": 41,
+     "name": "B.avi.002",
+     "size": 10
+    },
+    {
+     "id": 45,
+     "name": "B.avi.001",
+     "size": 10
+    },
+    {
+     "id": 46,
+     "name": "B.avi.002",
+     "size": 10
+    },
+    {
+     "id": 47,
+     "name": "B.jpg",
+     "size": 2
+    }
+   ]
+  },
+  {
+   "groups": [
+    {
+     "_split_group_part_count": 2,
+     "_split_group_part_ids": [
+      90,
+      92
+     ],
+     "_split_group_parts": [
+      {
+       "logical_filename": "G.mkv",
+       "message_id": 90,
+       "part_index": 1,
+       "record": {},
+       "size_bytes": 5,
+       "telegram_filename": "G.mkv.001"
+      },
+      {
+       "logical_filename": "G.mkv",
+       "message_id": 92,
+       "part_index": 2,
+       "record": {},
+       "size_bytes": 5,
+       "telegram_filename": "G.mkv.002"
+      }
+     ],
+     "_split_group_seen_part_ids": [
+      90,
+      92
+     ],
+     "audio_codec": "",
+     "bitrate": 0,
+     "caption": "",
+     "codec": "",
+     "duration": 0.0,
+     "fps": 0.0,
+     "height": 0,
+     "id": 90,
+     "is_split_group": true,
+     "mime": "application/octet-stream",
+     "name": "G.mkv",
+     "size": 10,
+     "thumbnail_message_id": null,
+     "width": 0
+    }
+   ],
+   "name": "gaps, orphans, single volumes and empty volumes are not groups",
+   "rows": [
+    {
+     "id": 50,
+     "name": "C.mkv.002",
+     "size": 10
+    },
+    {
+     "id": 51,
+     "name": "C.mkv.003",
+     "size": 10
+    },
+    {
+     "id": 60,
+     "name": "D.mkv.001",
+     "size": 10
+    },
+    {
+     "id": 70,
+     "name": "E.mkv.001",
+     "size": 10
+    },
+    {
+     "id": 71,
+     "name": "E.mkv.003",
+     "size": 10
+    },
+    {
+     "id": 80,
+     "name": "F.mkv.001",
+     "size": 10
+    },
+    {
+     "id": 81,
+     "name": "F.mkv.002",
+     "size": 0
+    },
+    {
+     "id": 90,
+     "name": "G.mkv.001",
+     "size": 5
+    },
+    {
+     "id": 92,
+     "name": "G.mkv.002",
+     "size": 5
+    }
+   ]
+  },
+  {
+   "groups": [],
+   "name": "a negative id is not a volume, the same id twice is not two",
+   "rows": [
+    {
+     "id": -1,
+     "name": "P.mkv.001",
+     "size": 5
+    },
+    {
+     "id": 5,
+     "name": "P.mkv.002",
+     "size": 5
+    },
+    {
+     "id": 111,
+     "name": "Q.mkv.001",
+     "size": 5
+    },
+    {
+     "id": 111,
+     "name": "Q.mkv.002",
+     "size": 5
+    }
+   ]
+  },
+  {
+   "groups": [],
+   "name": "volumes posted out of their order are not a group",
+   "rows": [
+    {
+     "id": 120,
+     "name": "R.mkv.001",
+     "size": 5
+    },
+    {
+     "id": 123,
+     "name": "R.mkv.002",
+     "size": 5
+    },
+    {
+     "id": 122,
+     "name": "R.mkv.003",
+     "size": 5
+    }
+   ]
+  },
+  {
+   "groups": [],
+   "name": "volumes out of order in the channel",
+   "rows": [
+    {
+     "id": 101,
+     "name": "H.mkv.002",
+     "size": 10
+    },
+    {
+     "id": 100,
+     "name": "H.mkv.001",
+     "size": 10
+    },
+    {
+     "id": 103,
+     "name": "H.mkv.003",
+     "size": 10
+    },
+    {
+     "id": 102,
+     "name": "H.mkv.002",
+     "size": 9
+    }
+   ]
+  },
+  {
+   "groups": [
+    {
+     "_split_group_part_count": 2,
+     "_split_group_part_ids": [
+      300,
+      301
+     ],
+     "_split_group_parts": [
+      {
+       "logical_filename": "K.zip",
+       "message_id": 300,
+       "part_index": 1,
+       "record": {},
+       "size_bytes": 4,
+       "telegram_filename": "K.zip.001"
+      },
+      {
+       "logical_filename": "K.zip",
+       "message_id": 301,
+       "part_index": 2,
+       "record": {},
+       "size_bytes": 1,
+       "telegram_filename": "K.zip.002"
+      }
+     ],
+     "_split_group_seen_part_ids": [
+      300,
+      301
+     ],
+     "audio_codec": "",
+     "bitrate": 0,
+     "caption": "",
+     "codec": "",
+     "duration": 0.0,
+     "fps": 0.0,
+     "height": 0,
+     "id": 300,
+     "is_split_group": true,
+     "mime": "application/zip",
+     "name": "K.zip",
+     "size": 5,
+     "thumbnail_message_id": 303,
+     "width": 0
+    },
+    {
+     "_split_group_part_count": 2,
+     "_split_group_part_ids": [
+      200,
+      201
+     ],
+     "_split_group_parts": [
+      {
+       "logical_filename": "I.ts",
+       "message_id": 200,
+       "part_index": 1,
+       "record": {},
+       "size_bytes": 30,
+       "telegram_filename": "I.ts.001"
+      },
+      {
+       "logical_filename": "I.ts",
+       "message_id": 201,
+       "part_index": 2,
+       "record": {},
+       "size_bytes": 5,
+       "telegram_filename": "I.ts.002"
+      }
+     ],
+     "_split_group_seen_part_ids": [
+      200,
+      201
+     ],
+     "audio_codec": "",
+     "bitrate": 0,
+     "caption": "7",
+     "codec": "",
+     "duration": 0.0,
+     "fps": 0.0,
+     "height": 0,
+     "id": 200,
+     "is_split_group": true,
+     "mime": "video/mp2t",
+     "name": "I.ts",
+     "size": 35,
+     "thumbnail_message_id": 202,
+     "width": 0
+    }
+   ],
+   "name": "message_id, size_bytes, filename and odd values",
+   "rows": [
+    {
+     "caption": 7,
+     "filename": "path/I.ts.001",
+     "message_id": "200",
+     "mime": "video/mp2t",
+     "size_bytes": "30"
+    },
+    {
+     "bitrate": "123",
+     "filename": "I.ts.002",
+     "fps": "29.97",
+     "message_id": 201.9,
+     "size_bytes": 5.5
+    },
+    {
+     "filename": "I.jpg",
+     "id": 0,
+     "message_id": 202,
+     "name": "",
+     "size": 3
+    },
+    {
+     "id": "x",
+     "name": "J.mkv.001",
+     "size": 1
+    },
+    {
+     "id": -5,
+     "name": "J.mkv.001",
+     "size": 1
+    },
+    {
+     "id": 300,
+     "name": "K.zip.001",
+     "size": null,
+     "size_bytes": 4
+    },
+    {
+     "id": 301,
+     "name": "K.zip.002",
+     "size": true
+    },
+    "not a row",
+    {
+     "id": 302,
+     "name": "K.jpg",
+     "size": 0
+    },
+    {
+     "id": 303,
+     "name": "K.jpg",
+     "record": null,
+     "size": 1
+    }
+   ]
+  },
+  {
+   "groups": [
+    {
+     "_split_group_part_count": 2,
+     "_split_group_part_ids": [
+      430,
+      431
+     ],
+     "_split_group_parts": [
+      {
+       "logical_filename": "O.mkv",
+       "message_id": 430,
+       "part_index": 1,
+       "record": {},
+       "size_bytes": 1,
+       "telegram_filename": "O.mkv.001"
+      },
+      {
+       "logical_filename": "O.mkv",
+       "message_id": 431,
+       "part_index": 2,
+       "record": {},
+       "size_bytes": 1,
+       "telegram_filename": "O.mkv.002"
+      }
+     ],
+     "_split_group_seen_part_ids": [
+      430,
+      431
+     ],
+     "audio_codec": "",
+     "bitrate": 0,
+     "caption": "",
+     "codec": "",
+     "duration": 0.0,
+     "fps": 0.0,
+     "height": 0,
+     "id": 430,
+     "is_split_group": true,
+     "mime": "application/octet-stream",
+     "name": "O.mkv",
+     "size": 2,
+     "thumbnail_message_id": null,
+     "width": 0
+    },
+    {
+     "_split_group_part_count": 2,
+     "_split_group_part_ids": [
+      420,
+      421
+     ],
+     "_split_group_parts": [
+      {
+       "logical_filename": "N.MP4",
+       "message_id": 420,
+       "part_index": 1,
+       "record": {},
+       "size_bytes": 1,
+       "telegram_filename": "N.MP4.001"
+      },
+      {
+       "logical_filename": "N.MP4",
+       "message_id": 421,
+       "part_index": 2,
+       "record": {},
+       "size_bytes": 1,
+       "telegram_filename": "N.MP4.002"
+      }
+     ],
+     "_split_group_seen_part_ids": [
+      420,
+      421
+     ],
+     "audio_codec": "",
+     "bitrate": 0,
+     "caption": "",
+     "codec": "",
+     "duration": 0.0,
+     "fps": 0.0,
+     "height": 0,
+     "id": 420,
+     "is_split_group": true,
+     "mime": "video/mp4",
+     "name": "N.MP4",
+     "size": 2,
+     "thumbnail_message_id": null,
+     "width": 0
+    },
+    {
+     "_split_group_part_count": 2,
+     "_split_group_part_ids": [
+      410,
+      411
+     ],
+     "_split_group_parts": [
+      {
+       "logical_filename": "M.weird",
+       "message_id": 410,
+       "part_index": 1,
+       "record": {},
+       "size_bytes": 1,
+       "telegram_filename": "M.weird.001"
+      },
+      {
+       "logical_filename": "M.weird",
+       "message_id": 411,
+       "part_index": 2,
+       "record": {},
+       "size_bytes": 1,
+       "telegram_filename": "M.weird.002"
+      }
+     ],
+     "_split_group_seen_part_ids": [
+      410,
+      411
+     ],
+     "audio_codec": "",
+     "bitrate": 0,
+     "caption": "",
+     "codec": "",
+     "duration": 0.0,
+     "fps": 0.0,
+     "height": 0,
+     "id": 410,
+     "is_split_group": true,
+     "mime": "x/row",
+     "name": "M.weird",
+     "size": 2,
+     "thumbnail_message_id": null,
+     "width": 0
+    },
+    {
+     "_split_group_part_count": 2,
+     "_split_group_part_ids": [
+      400,
+      401
+     ],
+     "_split_group_parts": [
+      {
+       "logical_filename": "L.weird",
+       "message_id": 400,
+       "part_index": 1,
+       "record": {
+        "mime": "x/rec"
+       },
+       "size_bytes": 1,
+       "telegram_filename": "L.weird.001"
+      },
+      {
+       "logical_filename": "L.weird",
+       "message_id": 401,
+       "part_index": 2,
+       "record": {},
+       "size_bytes": 1,
+       "telegram_filename": "L.weird.002"
+      }
+     ],
+     "_split_group_seen_part_ids": [
+      400,
+      401
+     ],
+     "audio_codec": "",
+     "bitrate": 0,
+     "caption": "",
+     "codec": "",
+     "duration": 0.0,
+     "fps": 0.0,
+     "height": 0,
+     "id": 400,
+     "is_split_group": true,
+     "mime": "x/rec",
+     "name": "L.weird",
+     "size": 2,
+     "thumbnail_message_id": null,
+     "width": 0
+    }
+   ],
+   "name": "MIME from the name, else the row, else the record",
+   "rows": [
+    {
+     "id": 400,
+     "name": "L.weird.001",
+     "record": {
+      "mime": "x/rec"
+     },
+     "size": 1
+    },
+    {
+     "id": 401,
+     "name": "L.weird.002",
+     "size": 1
+    },
+    {
+     "id": 410,
+     "mime": "x/row",
+     "name": "M.weird.001",
+     "size": 1
+    },
+    {
+     "id": 411,
+     "name": "M.weird.002",
+     "size": 1
+    },
+    {
+     "id": 420,
+     "mime": "x/row",
+     "name": "N.MP4.001",
+     "size": 1
+    },
+    {
+     "id": 421,
+     "name": "N.MP4.002",
+     "size": 1
+    },
+    {
+     "id": 430,
+     "name": "O.mkv.001",
+     "size": 1
+    },
+    {
+     "id": 431,
+     "name": "O.mkv.002",
+     "size": 1
+    }
+   ]
+  }
+ ],
+ "names": [
+  [
+   "Movie.mkv.001",
+   [
+    "Movie.mkv",
+    1,
+    3
+   ]
+  ],
+  [
+   "Movie.mkv.002",
+   [
+    "Movie.mkv",
+    2,
+    3
+   ]
+  ],
+  [
+   "Movie.mkv.0001",
+   null
+  ],
+  [
+   "Movie.mkv.000",
+   null
+  ],
+  [
+   "Movie.mkv.01",
+   null
+  ],
+  [
+   "Movie.mkv.1000",
+   [
+    "Movie.mkv",
+    1000,
+    4
+   ]
+  ],
+  [
+   "Movie.mkv.999",
+   [
+    "Movie.mkv",
+    999,
+    3
+   ]
+  ],
+  [
+   "Show Part 01.mkv",
+   null
+  ],
+  [
+   "Movie CD01.mkv",
+   null
+  ],
+  [
+   ".mkv.001",
+   null
+  ],
+  [
+   "a.b.001",
+   [
+    "a.b",
+    1,
+    3
+   ]
+  ],
+  [
+   "x.tar.gz.001",
+   [
+    "x.tar.gz",
+    1,
+    3
+   ]
+  ],
+  [
+   "dir/sub/Movie.mp4.003",
+   [
+    "Movie.mp4",
+    3,
+    3
+   ]
+  ],
+  [
+   "Movie.mp4.003/",
+   [
+    "Movie.mp4",
+    3,
+    3
+   ]
+  ],
+  [
+   "Movie..001",
+   null
+  ],
+  [
+   "Movie.-x.001",
+   null
+  ],
+  [
+   "Movie._x.001",
+   null
+  ],
+  [
+   "Movie.x-y_z.012",
+   [
+    "Movie.x-y_z",
+    12,
+    3
+   ]
+  ],
+  [
+   "Movie.ſ.001",
+   [
+    "Movie.ſ",
+    1,
+    3
+   ]
+  ],
+  [
+   "Movie.K.001",
+   [
+    "Movie.K",
+    1,
+    3
+   ]
+  ],
+  [
+   "Movie.İ.001",
+   [
+    "Movie.İ",
+    1,
+    3
+   ]
+  ],
+  [
+   "Movie.ı.001",
+   [
+    "Movie.ı",
+    1,
+    3
+   ]
+  ],
+  [
+   "Movie.é.001",
+   null
+  ],
+  [
+   "Movie.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.001",
+   [
+    "Movie.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    1,
+    3
+   ]
+  ],
+  [
+   "Movie.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.001",
+   null
+  ],
+  [
+   "Mo\nvie.mkv.001",
+   null
+  ],
+  [
+   "Movie.MKV.002",
+   [
+    "Movie.MKV",
+    2,
+    3
+   ]
+  ],
+  [
+   "Movie.mkv.001\n",
+   null
+  ],
+  [
+   "Movie.mkv.١٢٣",
+   null
+  ],
+  [
+   "",
+   null
+  ],
+  [
+   "001",
+   null
+  ],
+  [
+   ".001",
+   null
+  ]
+ ],
+ "packets": [
+  {
+   "cuts": [
+    2.0,
+    4.0
+   ],
+   "name": "cuts before each part grows past the target",
+   "packets": "0,0.000000,0.000000,100,K__\n1,0.010000,N/A,10,K_\n0,1.000000,1.0,100,__\n0,2.000000,2.0,100,K_\n0,3.000000,3.0,100,__\n0,4.000000,4.0,100,K_\n0,5.0,5.0,100,K_\n0,6.0,6.0,100,K_\n",
+   "runs": 2,
+   "target": 250,
+   "vprobe": "0\n"
+  },
+  {
+   "cuts": [
+    1.0,
+    2.0
+   ],
+   "name": "the video stream is not the first",
+   "packets": "0,0,0,50,K\n1,0,0,50,K\n1,1,1,50,K\n1,2,2,50,K\n0,2.5,,999,K\n1,3,3,50,K",
+   "runs": 2,
+   "target": 60,
+   "vprobe": "1"
+  },
+  {
+   "cuts": [
+    1.5
+   ],
+   "name": "N/A pts uses dts, bad lines are skipped",
+   "packets": "0,N/A,0.5,10,K\n0,,1.5,10,K\nbad\n0,x,1,10,K\n0,2.5,2.5,ten,K\n0,3.5,3.5,10,K\n0,4.5,4.5,10\n",
+   "runs": 2,
+   "target": 15,
+   "vprobe": "0"
+  },
+  {
+   "cuts": [],
+   "name": "one keyframe is not enough",
+   "packets": "0,0,0,10,K\n0,1,1,10,_",
+   "runs": 2,
+   "target": 1,
+   "vprobe": "0"
+  },
+  {
+   "cuts": [],
+   "name": "no packets",
+   "packets": "",
+   "runs": 2,
+   "target": 1,
+   "vprobe": "0"
+  },
+  {
+   "cuts": [
+    1.0,
+    2.0
+   ],
+   "name": "an empty stream index means 0",
+   "packets": "0,0,0,10,K\n0,1,1,10,K\n0,2,2,10,K\n0,3,3,10,K",
+   "runs": 2,
+   "target": 5,
+   "vprobe": ""
+  },
+  {
+   "cuts": [],
+   "name": "a blank stream index stops it",
+   "packets": "0,0,0,10,K\n0,1,1,10,K\n0,2,2,10,K",
+   "runs": 1,
+   "target": 5,
+   "vprobe": " \n"
+  },
+  {
+   "cuts": [],
+   "name": "a bad stream index stops it",
+   "packets": "0,0,0,10,K\n0,1,1,10,K",
+   "runs": 1,
+   "target": 5,
+   "vprobe": "v"
+  },
+  {
+   "cuts": [],
+   "name": "FFprobe failing",
+   "packets": "0,0,0,10,K\n0,1,1,10,K",
+   "runs": 1,
+   "target": 5,
+   "vprobe": "0",
+   "vprobe_code": 1
+  },
+  {
+   "cuts": [
+    1.0,
+    2.0,
+    3.0
+   ],
+   "name": "packets unsorted",
+   "packets": "0,3,3,10,K\n0,1,1,10,K\n0,0,0,10,K\n0,2,2,10,K\n0,4,4,10,K",
+   "runs": 2,
+   "target": 15,
+   "vprobe": "0"
+  },
+  {
+   "cuts": [
+    1.0,
+    2.0
+   ],
+   "name": "keyframes at the same time are cut once, never at 0",
+   "packets": "0,0,0,100,K\n0,0,0,100,K\n0,1,1,100,K\n0,1,1,100,K\n0,2,2,100,K\n0,2,2,100,K\n0,3,3,100,K",
+   "runs": 2,
+   "target": 50,
+   "vprobe": "0"
+  },
+  {
+   "cuts": [
+    1.0,
+    2.0
+   ],
+   "name": "a big first part",
+   "packets": "0,0,0,1000,K\n0,1,1,10,K\n0,2,2,10,K\n0,3,3,10,K",
+   "runs": 2,
+   "target": 5,
+   "vprobe": "0"
+  }
+ ],
+ "ranges": [
+  {
+   "end": 0,
+   "parts": [
+    {
+     "message_id": 11,
+     "part_index": 1,
+     "size_bytes": 10,
+     "telegram_filename": "dir/A.mkv.001"
+    },
+    {
+     "message_id": 12,
+     "part_index": 2,
+     "size_bytes": 5,
+     "telegram_filename": "A.mkv.002"
+    },
+    {
+     "message_id": 13,
+     "part_index": 3,
+     "size_bytes": 20,
+     "telegram_filename": null
+    }
+   ],
+   "ranges": [
+    {
+     "local_end": 0,
+     "local_start": 0,
+     "logical_end": 0,
+     "logical_start": 0,
+     "message_id": 11,
+     "part_index": 1,
+     "telegram_filename": "A.mkv.001"
+    }
+   ],
+   "start": 0
+  },
+  {
+   "end": 34,
+   "parts": [
+    {
+     "message_id": 11,
+     "part_index": 1,
+     "size_bytes": 10,
+     "telegram_filename": "dir/A.mkv.001"
+    },
+    {
+     "message_id": 12,
+     "part_index": 2,
+     "size_bytes": 5,
+     "telegram_filename": "A.mkv.002"
+    },
+    {
+     "message_id": 13,
+     "part_index": 3,
+     "size_bytes": 20,
+     "telegram_filename": null
+    }
+   ],
+   "ranges": [
+    {
+     "local_end": 9,
+     "local_start": 0,
+     "logical_end": 9,
+     "logical_start": 0,
+     "message_id": 11,
+     "part_index": 1,
+     "telegram_filename": "A.mkv.001"
+    },
+    {
+     "local_end": 4,
+     "local_start": 0,
+     "logical_end": 14,
+     "logical_start": 10,
+     "message_id": 12,
+     "part_index": 2,
+     "telegram_filename": "A.mkv.002"
+    },
+    {
+     "local_end": 19,
+     "local_start": 0,
+     "logical_end": 34,
+     "logical_start": 15,
+     "message_id": 13,
+     "part_index": 3,
+     "telegram_filename": ""
+    }
+   ],
+   "start": 0
+  },
+  {
+   "end": 10,
+   "parts": [
+    {
+     "message_id": 11,
+     "part_index": 1,
+     "size_bytes": 10,
+     "telegram_filename": "dir/A.mkv.001"
+    },
+    {
+     "message_id": 12,
+     "part_index": 2,
+     "size_bytes": 5,
+     "telegram_filename": "A.mkv.002"
+    },
+    {
+     "message_id": 13,
+     "part_index": 3,
+     "size_bytes": 20,
+     "telegram_filename": null
+    }
+   ],
+   "ranges": [
+    {
+     "local_end": 9,
+     "local_start": 9,
+     "logical_end": 9,
+     "logical_start": 9,
+     "message_id": 11,
+     "part_index": 1,
+     "telegram_filename": "A.mkv.001"
+    },
+    {
+     "local_end": 0,
+     "local_start": 0,
+     "logical_end": 10,
+     "logical_start": 10,
+     "message_id": 12,
+     "part_index": 2,
+     "telegram_filename": "A.mkv.002"
+    }
+   ],
+   "start": 9
+  },
+  {
+   "end": 14,
+   "parts": [
+    {
+     "message_id": 11,
+     "part_index": 1,
+     "size_bytes": 10,
+     "telegram_filename": "dir/A.mkv.001"
+    },
+    {
+     "message_id": 12,
+     "part_index": 2,
+     "size_bytes": 5,
+     "telegram_filename": "A.mkv.002"
+    },
+    {
+     "message_id": 13,
+     "part_index": 3,
+     "size_bytes": 20,
+     "telegram_filename": null
+    }
+   ],
+   "ranges": [
+    {
+     "local_end": 4,
+     "local_start": 0,
+     "logical_end": 14,
+     "logical_start": 10,
+     "message_id": 12,
+     "part_index": 2,
+     "telegram_filename": "A.mkv.002"
+    }
+   ],
+   "start": 10
+  },
+  {
+   "end": 15,
+   "parts": [
+    {
+     "message_id": 11,
+     "part_index": 1,
+     "size_bytes": 10,
+     "telegram_filename": "dir/A.mkv.001"
+    },
+    {
+     "message_id": 12,
+     "part_index": 2,
+     "size_bytes": 5,
+     "telegram_filename": "A.mkv.002"
+    },
+    {
+     "message_id": 13,
+     "part_index": 3,
+     "size_bytes": 20,
+     "telegram_filename": null
+    }
+   ],
+   "ranges": [
+    {
+     "local_end": 4,
+     "local_start": 4,
+     "logical_end": 14,
+     "logical_start": 14,
+     "message_id": 12,
+     "part_index": 2,
+     "telegram_filename": "A.mkv.002"
+    },
+    {
+     "local_end": 0,
+     "local_start": 0,
+     "logical_end": 15,
+     "logical_start": 15,
+     "message_id": 13,
+     "part_index": 3,
+     "telegram_filename": ""
+    }
+   ],
+   "start": 14
+  },
+  {
+   "end": 1000000000,
+   "parts": [
+    {
+     "message_id": 11,
+     "part_index": 1,
+     "size_bytes": 10,
+     "telegram_filename": "dir/A.mkv.001"
+    },
+    {
+     "message_id": 12,
+     "part_index": 2,
+     "size_bytes": 5,
+     "telegram_filename": "A.mkv.002"
+    },
+    {
+     "message_id": 13,
+     "part_index": 3,
+     "size_bytes": 20,
+     "telegram_filename": null
+    }
+   ],
+   "ranges": [
+    {
+     "local_end": 9,
+     "local_start": 5,
+     "logical_end": 9,
+     "logical_start": 5,
+     "message_id": 11,
+     "part_index": 1,
+     "telegram_filename": "A.mkv.001"
+    },
+    {
+     "local_end": 4,
+     "local_start": 0,
+     "logical_end": 14,
+     "logical_start": 10,
+     "message_id": 12,
+     "part_index": 2,
+     "telegram_filename": "A.mkv.002"
+    },
+    {
+     "local_end": 19,
+     "local_start": 0,
+     "logical_end": 34,
+     "logical_start": 15,
+     "message_id": 13,
+     "part_index": 3,
+     "telegram_filename": ""
+    }
+   ],
+   "start": 5
+  },
+  {
+   "end": 34,
+   "parts": [
+    {
+     "message_id": 11,
+     "part_index": 1,
+     "size_bytes": 10,
+     "telegram_filename": "dir/A.mkv.001"
+    },
+    {
+     "message_id": 12,
+     "part_index": 2,
+     "size_bytes": 5,
+     "telegram_filename": "A.mkv.002"
+    },
+    {
+     "message_id": 13,
+     "part_index": 3,
+     "size_bytes": 20,
+     "telegram_filename": null
+    }
+   ],
+   "ranges": [
+    {
+     "local_end": 19,
+     "local_start": 19,
+     "logical_end": 34,
+     "logical_start": 34,
+     "message_id": 13,
+     "part_index": 3,
+     "telegram_filename": ""
+    }
+   ],
+   "start": 34
+  },
+  {
+   "end": 40,
+   "error": "ValueError",
+   "parts": [
+    {
+     "message_id": 11,
+     "part_index": 1,
+     "size_bytes": 10,
+     "telegram_filename": "dir/A.mkv.001"
+    },
+    {
+     "message_id": 12,
+     "part_index": 2,
+     "size_bytes": 5,
+     "telegram_filename": "A.mkv.002"
+    },
+    {
+     "message_id": 13,
+     "part_index": 3,
+     "size_bytes": 20,
+     "telegram_filename": null
+    }
+   ],
+   "start": 35,
+   "text": "Invalid split-file byte range"
+  },
+  {
+   "end": 3,
+   "error": "ValueError",
+   "parts": [
+    {
+     "message_id": 11,
+     "part_index": 1,
+     "size_bytes": 10,
+     "telegram_filename": "dir/A.mkv.001"
+    },
+    {
+     "message_id": 12,
+     "part_index": 2,
+     "size_bytes": 5,
+     "telegram_filename": "A.mkv.002"
+    },
+    {
+     "message_id": 13,
+     "part_index": 3,
+     "size_bytes": 20,
+     "telegram_filename": null
+    }
+   ],
+   "start": -1,
+   "text": "Invalid split-file byte range"
+  },
+  {
+   "end": 4,
+   "error": "ValueError",
+   "parts": [
+    {
+     "message_id": 11,
+     "part_index": 1,
+     "size_bytes": 10,
+     "telegram_filename": "dir/A.mkv.001"
+    },
+    {
+     "message_id": 12,
+     "part_index": 2,
+     "size_bytes": 5,
+     "telegram_filename": "A.mkv.002"
+    },
+    {
+     "message_id": 13,
+     "part_index": 3,
+     "size_bytes": 20,
+     "telegram_filename": null
+    }
+   ],
+   "start": 5,
+   "text": "Invalid split-file byte range"
+  },
+  {
+   "end": 3,
+   "parts": [
+    {
+     "message_id": 11,
+     "part_index": 1,
+     "size_bytes": 10,
+     "telegram_filename": "dir/A.mkv.001"
+    },
+    {
+     "message_id": 12,
+     "part_index": 2,
+     "size_bytes": 5,
+     "telegram_filename": "A.mkv.002"
+    },
+    {
+     "message_id": 13,
+     "part_index": 3,
+     "size_bytes": 20,
+     "telegram_filename": null
+    }
+   ],
+   "ranges": [
+    {
+     "local_end": 3,
+     "local_start": 0,
+     "logical_end": 3,
+     "logical_start": 0,
+     "message_id": 11,
+     "part_index": 1,
+     "telegram_filename": "A.mkv.001"
+    }
+   ],
+   "start": 0,
+   "total": 35
+  },
+  {
+   "end": 3,
+   "error": "SplitFileError",
+   "parts": [
+    {
+     "message_id": 11,
+     "part_index": 1,
+     "size_bytes": 10,
+     "telegram_filename": "dir/A.mkv.001"
+    },
+    {
+     "message_id": 12,
+     "part_index": 2,
+     "size_bytes": 5,
+     "telegram_filename": "A.mkv.002"
+    },
+    {
+     "message_id": 13,
+     "part_index": 3,
+     "size_bytes": 20,
+     "telegram_filename": null
+    }
+   ],
+   "start": 0,
+   "text": "Split-file part sizes total 35; expected logical size 36",
+   "total": 36
+  },
+  {
+   "end": 20,
+   "parts": [
+    {
+     "message_id": 13,
+     "part_index": 3,
+     "size_bytes": 20,
+     "telegram_filename": null
+    },
+    {
+     "message_id": 12,
+     "part_index": 2,
+     "size_bytes": 5,
+     "telegram_filename": "A.mkv.002"
+    },
+    {
+     "message_id": 11,
+     "part_index": 1,
+     "size_bytes": 10,
+     "telegram_filename": "dir/A.mkv.001"
+    }
+   ],
+   "ranges": [
+    {
+     "local_end": 9,
+     "local_start": 8,
+     "logical_end": 9,
+     "logical_start": 8,
+     "message_id": 11,
+     "part_index": 1,
+     "telegram_filename": "A.mkv.001"
+    },
+    {
+     "local_end": 4,
+     "local_start": 0,
+     "logical_end": 14,
+     "logical_start": 10,
+     "message_id": 12,
+     "part_index": 2,
+     "telegram_filename": "A.mkv.002"
+    },
+    {
+     "local_end": 5,
+     "local_start": 0,
+     "logical_end": 20,
+     "logical_start": 15,
+     "message_id": 13,
+     "part_index": 3,
+     "telegram_filename": ""
+    }
+   ],
+   "start": 8
+  },
+  {
+   "end": 0,
+   "error": "SplitFileError",
+   "parts": [],
+   "start": 0,
+   "text": "Split-file range has no registered volumes"
+  },
+  {
+   "end": 0,
+   "error": "SplitFileError",
+   "parts": [
+    {
+     "message_id": 11,
+     "part_index": 1,
+     "size_bytes": 10,
+     "telegram_filename": "dir/A.mkv.001"
+    },
+    {
+     "message_id": 13,
+     "part_index": 3,
+     "size_bytes": 20,
+     "telegram_filename": null
+    }
+   ],
+   "start": 0,
+   "text": "Split-file range has missing or duplicate volume indices"
+  },
+  {
+   "end": 0,
+   "error": "SplitFileError",
+   "parts": [
+    {
+     "message_id": 11,
+     "part_index": 1,
+     "size_bytes": 10,
+     "telegram_filename": "dir/A.mkv.001"
+    },
+    {
+     "message_id": 12,
+     "part_index": 1,
+     "size_bytes": 5,
+     "telegram_filename": "A.mkv.002"
+    }
+   ],
+   "start": 0,
+   "text": "Split-file range has missing or duplicate volume indices"
+  },
+  {
+   "end": 0,
+   "error": "SplitFileError",
+   "parts": [
+    {
+     "message_id": 11,
+     "part_index": 1,
+     "size_bytes": 10,
+     "telegram_filename": "dir/A.mkv.001"
+    },
+    {
+     "message_id": 12,
+     "part_index": 2,
+     "size_bytes": 0,
+     "telegram_filename": "A.mkv.002"
+    }
+   ],
+   "start": 0,
+   "text": "Split-file range contains an empty or invalid volume"
+  },
+  {
+   "end": 3,
+   "parts": [
+    {
+     "message_id": 11,
+     "part_index": 1,
+     "size_bytes": 10,
+     "telegram_filename": "dir/A.mkv.001"
+    },
+    {
+     "message_id": 0,
+     "part_index": 2,
+     "size_bytes": 5,
+     "telegram_filename": "A.mkv.002"
+    }
+   ],
+   "ranges": [
+    {
+     "local_end": 3,
+     "local_start": 0,
+     "logical_end": 3,
+     "logical_start": 0,
+     "message_id": 11,
+     "part_index": 1,
+     "telegram_filename": "A.mkv.001"
+    }
+   ],
+   "start": 0
+  },
+  {
+   "end": 12,
+   "error": "SplitFileError",
+   "parts": [
+    {
+     "message_id": 11,
+     "part_index": 1,
+     "size_bytes": 10,
+     "telegram_filename": "dir/A.mkv.001"
+    },
+    {
+     "message_id": 0,
+     "part_index": 2,
+     "size_bytes": 5,
+     "telegram_filename": "A.mkv.002"
+    }
+   ],
+   "start": 0,
+   "text": "Split volume 2 has no valid Telegram message ID"
+  },
+  {
+   "end": 12,
+   "parts": [
+    {
+     "message_id": 11,
+     "part_index": "1",
+     "size_bytes": 10,
+     "telegram_filename": "dir/A.mkv.001"
+    },
+    {
+     "message_id": "12",
+     "part_index": 2.0,
+     "size_bytes": "5",
+     "telegram_filename": "A.mkv.002"
+    }
+   ],
+   "ranges": [
+    {
+     "local_end": 9,
+     "local_start": 3,
+     "logical_end": 9,
+     "logical_start": 3,
+     "message_id": 11,
+     "part_index": 1,
+     "telegram_filename": "A.mkv.001"
+    },
+    {
+     "local_end": 2,
+     "local_start": 0,
+     "logical_end": 12,
+     "logical_start": 10,
+     "message_id": 12,
+     "part_index": 2,
+     "telegram_filename": "A.mkv.002"
+    }
+   ],
+   "start": 3
+  }
+ ],
+ "splits": [
+  {
+   "answer": {
+    "logical_filename": "Movie.mkv",
+    "total_size": 1000,
+    "volumes": [
+     [
+      1,
+      "<root>/out/Movie.part01.mkv",
+      350
+     ],
+     [
+      2,
+      "<root>/out/Movie.part02.mkv",
+      350
+     ],
+     [
+      3,
+      "<root>/out/Movie.part03.mkv",
+      300
+     ]
+    ]
+   },
+   "commands": [
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-show_format",
+     "-show_streams",
+     "-of",
+     "json",
+     "<root>/in/Movie.mkv"
+    ],
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-select_streams",
+     "v:0",
+     "-show_entries",
+     "stream=index",
+     "-of",
+     "csv=p=0",
+     "<root>/in/Movie.mkv"
+    ],
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-show_entries",
+     "packet=stream_index,pts_time,dts_time,size,flags",
+     "-of",
+     "csv=p=0",
+     "<root>/in/Movie.mkv"
+    ],
+    [
+     "ffmpeg",
+     "-y",
+     "-nostdin",
+     "-loglevel",
+     "error",
+     "-i",
+     "<root>/in/Movie.mkv",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-map",
+     "0:s?",
+     "-dn",
+     "-c",
+     "copy",
+     "-avoid_negative_ts",
+     "make_zero",
+     "-f",
+     "segment",
+     "-segment_times",
+     "36.000000,72.000000",
+     "-reset_timestamps",
+     "1",
+     "-break_non_keyframes",
+     "0",
+     "-segment_format",
+     "matroska",
+     "<root>/out/.segments_0/seg%05d.mkv"
+    ]
+   ],
+   "ffmpeg": [
+    {
+     "sizes": [
+      350,
+      350,
+      300
+     ]
+    }
+   ],
+   "left": [
+    "in/",
+    "in/Movie.mkv 1000",
+    "out/",
+    "out/Movie.part01.mkv 350",
+    "out/Movie.part02.mkv 350",
+    "out/Movie.part03.mkv 300"
+   ],
+   "limit": 400,
+   "name": "fits first time (packed cuts)",
+   "packets": {
+    "stdout": "0,0.0,0.0,10,K\n0,1.0,1.0,10,K\n0,2.0,2.0,10,K\n0,3.0,3.0,10,K\n0,4.0,4.0,10,K\n0,5.0,5.0,10,K\n0,6.0,6.0,10,K\n0,7.0,7.0,10,K\n0,8.0,8.0,10,K\n0,9.0,9.0,10,K\n0,10.0,10.0,10,K\n0,11.0,11.0,10,K\n0,12.0,12.0,10,K\n0,13.0,13.0,10,K\n0,14.0,14.0,10,K\n0,15.0,15.0,10,K\n0,16.0,16.0,10,K\n0,17.0,17.0,10,K\n0,18.0,18.0,10,K\n0,19.0,19.0,10,K\n0,20.0,20.0,10,K\n0,21.0,21.0,10,K\n0,22.0,22.0,10,K\n0,23.0,23.0,10,K\n0,24.0,24.0,10,K\n0,25.0,25.0,10,K\n0,26.0,26.0,10,K\n0,27.0,27.0,10,K\n0,28.0,28.0,10,K\n0,29.0,29.0,10,K\n0,30.0,30.0,10,K\n0,31.0,31.0,10,K\n0,32.0,32.0,10,K\n0,33.0,33.0,10,K\n0,34.0,34.0,10,K\n0,35.0,35.0,10,K\n0,36.0,36.0,10,K\n0,37.0,37.0,10,K\n0,38.0,38.0,10,K\n0,39.0,39.0,10,K\n0,40.0,40.0,10,K\n0,41.0,41.0,10,K\n0,42.0,42.0,10,K\n0,43.0,43.0,10,K\n0,44.0,44.0,10,K\n0,45.0,45.0,10,K\n0,46.0,46.0,10,K\n0,47.0,47.0,10,K\n0,48.0,48.0,10,K\n0,49.0,49.0,10,K\n0,50.0,50.0,10,K\n0,51.0,51.0,10,K\n0,52.0,52.0,10,K\n0,53.0,53.0,10,K\n0,54.0,54.0,10,K\n0,55.0,55.0,10,K\n0,56.0,56.0,10,K\n0,57.0,57.0,10,K\n0,58.0,58.0,10,K\n0,59.0,59.0,10,K\n0,60.0,60.0,10,K\n0,61.0,61.0,10,K\n0,62.0,62.0,10,K\n0,63.0,63.0,10,K\n0,64.0,64.0,10,K\n0,65.0,65.0,10,K\n0,66.0,66.0,10,K\n0,67.0,67.0,10,K\n0,68.0,68.0,10,K\n0,69.0,69.0,10,K\n0,70.0,70.0,10,K\n0,71.0,71.0,10,K\n0,72.0,72.0,10,K\n0,73.0,73.0,10,K\n0,74.0,74.0,10,K\n0,75.0,75.0,10,K\n0,76.0,76.0,10,K\n0,77.0,77.0,10,K\n0,78.0,78.0,10,K\n0,79.0,79.0,10,K\n0,80.0,80.0,10,K\n0,81.0,81.0,10,K\n0,82.0,82.0,10,K\n0,83.0,83.0,10,K\n0,84.0,84.0,10,K\n0,85.0,85.0,10,K\n0,86.0,86.0,10,K\n0,87.0,87.0,10,K\n0,88.0,88.0,10,K\n0,89.0,89.0,10,K\n0,90.0,90.0,10,K\n0,91.0,91.0,10,K\n0,92.0,92.0,10,K\n0,93.0,93.0,10,K\n0,94.0,94.0,10,K\n0,95.0,95.0,10,K\n0,96.0,96.0,10,K\n0,97.0,97.0,10,K\n0,98.0,98.0,10,K\n0,99.0,99.0,10,K\n"
+   },
+   "probe": {
+    "stdout": "{\"format\": {\"duration\": \"100.0\"}, \"streams\": [{\"codec_type\": \"video\"}, {\"codec_type\": \"audio\"}]}"
+   },
+   "size": 1000,
+   "source": "Movie.mkv",
+   "vprobe": {
+    "stdout": "0\n"
+   }
+  },
+  {
+   "answer": {
+    "logical_filename": "Holiday.mov",
+    "total_size": 1000,
+    "volumes": [
+     [
+      1,
+      "<root>/out/Holiday.part01.mp4",
+      300
+     ],
+     [
+      2,
+      "<root>/out/Holiday.part02.mp4",
+      300
+     ],
+     [
+      3,
+      "<root>/out/Holiday.part03.mp4",
+      300
+     ],
+     [
+      4,
+      "<root>/out/Holiday.part04.mp4",
+      100
+     ]
+    ]
+   },
+   "commands": [
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-show_format",
+     "-show_streams",
+     "-of",
+     "json",
+     "<root>/in/clip.MOV"
+    ],
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-select_streams",
+     "v:0",
+     "-show_entries",
+     "stream=index",
+     "-of",
+     "csv=p=0",
+     "<root>/in/clip.MOV"
+    ],
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-show_entries",
+     "packet=stream_index,pts_time,dts_time,size,flags",
+     "-of",
+     "csv=p=0",
+     "<root>/in/clip.MOV"
+    ],
+    [
+     "ffmpeg",
+     "-y",
+     "-nostdin",
+     "-loglevel",
+     "error",
+     "-i",
+     "<root>/in/clip.MOV",
+     "-map",
+     "0:v:0",
+     "-map",
+     "0:a?",
+     "-sn",
+     "-dn",
+     "-c",
+     "copy",
+     "-avoid_negative_ts",
+     "make_zero",
+     "-f",
+     "segment",
+     "-segment_time",
+     "36.800",
+     "-reset_timestamps",
+     "1",
+     "-break_non_keyframes",
+     "0",
+     "-segment_format",
+     "mp4",
+     "-segment_format_options",
+     "movflags=+faststart",
+     "<root>/out/.segments_0/seg%05d.mp4"
+    ]
+   ],
+   "ffmpeg": [
+    {
+     "sizes": [
+      300,
+      300,
+      300,
+      100
+     ]
+    }
+   ],
+   "left": [
+    "in/",
+    "in/clip.MOV 1000",
+    "out/",
+    "out/Holiday.part01.mp4 300",
+    "out/Holiday.part02.mp4 300",
+    "out/Holiday.part03.mp4 300",
+    "out/Holiday.part04.mp4 100"
+   ],
+   "limit": 400,
+   "logical": "dir/Holiday.mov",
+   "name": "an mp4 keeps mp4 and its own logical name",
+   "packets": {
+    "stdout": ""
+   },
+   "probe": {
+    "stdout": "{\"format\": {\"duration\": \"100.0\"}, \"streams\": [{\"codec_type\": \"video\"}, {\"codec_type\": \"audio\"}]}"
+   },
+   "size": 1000,
+   "source": "clip.MOV",
+   "vprobe": {
+    "stdout": "0"
+   }
+  },
+  {
+   "answer": {
+    "logical_filename": "Movie.mkv",
+    "total_size": 1000,
+    "volumes": [
+     [
+      1,
+      "<root>/out/Movie.part01.mkv",
+      390
+     ],
+     [
+      2,
+      "<root>/out/Movie.part02.mkv",
+      390
+     ],
+     [
+      3,
+      "<root>/out/Movie.part03.mkv",
+      220
+     ]
+    ]
+   },
+   "commands": [
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-show_format",
+     "-show_streams",
+     "-of",
+     "json",
+     "<root>/in/Movie.mkv"
+    ],
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-select_streams",
+     "v:0",
+     "-show_entries",
+     "stream=index",
+     "-of",
+     "csv=p=0",
+     "<root>/in/Movie.mkv"
+    ],
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-show_entries",
+     "packet=stream_index,pts_time,dts_time,size,flags",
+     "-of",
+     "csv=p=0",
+     "<root>/in/Movie.mkv"
+    ],
+    [
+     "ffmpeg",
+     "-y",
+     "-nostdin",
+     "-loglevel",
+     "error",
+     "-i",
+     "<root>/in/Movie.mkv",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-map",
+     "0:s?",
+     "-dn",
+     "-c",
+     "copy",
+     "-avoid_negative_ts",
+     "make_zero",
+     "-f",
+     "segment",
+     "-segment_times",
+     "36.000000,72.000000",
+     "-reset_timestamps",
+     "1",
+     "-break_non_keyframes",
+     "0",
+     "-segment_format",
+     "matroska",
+     "<root>/out/.segments_0/seg%05d.mkv"
+    ],
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-select_streams",
+     "v:0",
+     "-show_entries",
+     "stream=index",
+     "-of",
+     "csv=p=0",
+     "<root>/in/Movie.mkv"
+    ],
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-show_entries",
+     "packet=stream_index,pts_time,dts_time,size,flags",
+     "-of",
+     "csv=p=0",
+     "<root>/in/Movie.mkv"
+    ],
+    [
+     "ffmpeg",
+     "-y",
+     "-nostdin",
+     "-loglevel",
+     "error",
+     "-i",
+     "<root>/in/Movie.mkv",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-map",
+     "0:s?",
+     "-dn",
+     "-c",
+     "copy",
+     "-avoid_negative_ts",
+     "make_zero",
+     "-f",
+     "segment",
+     "-segment_times",
+     "27.000000,54.000000,81.000000",
+     "-reset_timestamps",
+     "1",
+     "-break_non_keyframes",
+     "0",
+     "-segment_format",
+     "matroska",
+     "<root>/out/.segments_1/seg%05d.mkv"
+    ]
+   ],
+   "ffmpeg": [
+    {
+     "sizes": [
+      500,
+      500
+     ]
+    },
+    {
+     "sizes": [
+      390,
+      0,
+      390,
+      220
+     ]
+    }
+   ],
+   "left": [
+    "in/",
+    "in/Movie.mkv 1000",
+    "out/",
+    "out/.segments_1/",
+    "out/.segments_1/seg00001.mkv 0",
+    "out/Movie.part01.mkv 390",
+    "out/Movie.part02.mkv 390",
+    "out/Movie.part03.mkv 220"
+   ],
+   "limit": 400,
+   "name": "a part too big re-packs with a smaller target",
+   "packets": {
+    "stdout": "0,0.0,0.0,10,K\n0,1.0,1.0,10,K\n0,2.0,2.0,10,K\n0,3.0,3.0,10,K\n0,4.0,4.0,10,K\n0,5.0,5.0,10,K\n0,6.0,6.0,10,K\n0,7.0,7.0,10,K\n0,8.0,8.0,10,K\n0,9.0,9.0,10,K\n0,10.0,10.0,10,K\n0,11.0,11.0,10,K\n0,12.0,12.0,10,K\n0,13.0,13.0,10,K\n0,14.0,14.0,10,K\n0,15.0,15.0,10,K\n0,16.0,16.0,10,K\n0,17.0,17.0,10,K\n0,18.0,18.0,10,K\n0,19.0,19.0,10,K\n0,20.0,20.0,10,K\n0,21.0,21.0,10,K\n0,22.0,22.0,10,K\n0,23.0,23.0,10,K\n0,24.0,24.0,10,K\n0,25.0,25.0,10,K\n0,26.0,26.0,10,K\n0,27.0,27.0,10,K\n0,28.0,28.0,10,K\n0,29.0,29.0,10,K\n0,30.0,30.0,10,K\n0,31.0,31.0,10,K\n0,32.0,32.0,10,K\n0,33.0,33.0,10,K\n0,34.0,34.0,10,K\n0,35.0,35.0,10,K\n0,36.0,36.0,10,K\n0,37.0,37.0,10,K\n0,38.0,38.0,10,K\n0,39.0,39.0,10,K\n0,40.0,40.0,10,K\n0,41.0,41.0,10,K\n0,42.0,42.0,10,K\n0,43.0,43.0,10,K\n0,44.0,44.0,10,K\n0,45.0,45.0,10,K\n0,46.0,46.0,10,K\n0,47.0,47.0,10,K\n0,48.0,48.0,10,K\n0,49.0,49.0,10,K\n0,50.0,50.0,10,K\n0,51.0,51.0,10,K\n0,52.0,52.0,10,K\n0,53.0,53.0,10,K\n0,54.0,54.0,10,K\n0,55.0,55.0,10,K\n0,56.0,56.0,10,K\n0,57.0,57.0,10,K\n0,58.0,58.0,10,K\n0,59.0,59.0,10,K\n0,60.0,60.0,10,K\n0,61.0,61.0,10,K\n0,62.0,62.0,10,K\n0,63.0,63.0,10,K\n0,64.0,64.0,10,K\n0,65.0,65.0,10,K\n0,66.0,66.0,10,K\n0,67.0,67.0,10,K\n0,68.0,68.0,10,K\n0,69.0,69.0,10,K\n0,70.0,70.0,10,K\n0,71.0,71.0,10,K\n0,72.0,72.0,10,K\n0,73.0,73.0,10,K\n0,74.0,74.0,10,K\n0,75.0,75.0,10,K\n0,76.0,76.0,10,K\n0,77.0,77.0,10,K\n0,78.0,78.0,10,K\n0,79.0,79.0,10,K\n0,80.0,80.0,10,K\n0,81.0,81.0,10,K\n0,82.0,82.0,10,K\n0,83.0,83.0,10,K\n0,84.0,84.0,10,K\n0,85.0,85.0,10,K\n0,86.0,86.0,10,K\n0,87.0,87.0,10,K\n0,88.0,88.0,10,K\n0,89.0,89.0,10,K\n0,90.0,90.0,10,K\n0,91.0,91.0,10,K\n0,92.0,92.0,10,K\n0,93.0,93.0,10,K\n0,94.0,94.0,10,K\n0,95.0,95.0,10,K\n0,96.0,96.0,10,K\n0,97.0,97.0,10,K\n0,98.0,98.0,10,K\n0,99.0,99.0,10,K\n"
+   },
+   "probe": {
+    "stdout": "{\"format\": {\"duration\": \"100.0\"}, \"streams\": [{\"codec_type\": \"video\"}, {\"codec_type\": \"audio\"}]}"
+   },
+   "size": 1000,
+   "source": "Movie.mkv",
+   "vprobe": {
+    "stdout": "0"
+   }
+  },
+  {
+   "answer": {
+    "logical_filename": "Movie.mkv",
+    "total_size": 1000,
+    "volumes": [
+     [
+      1,
+      "<root>/out/Movie.part01.mkv",
+      400
+     ],
+     [
+      2,
+      "<root>/out/Movie.part02.mkv",
+      400
+     ],
+     [
+      3,
+      "<root>/out/Movie.part03.mkv",
+      200
+     ]
+    ]
+   },
+   "commands": [
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-show_format",
+     "-show_streams",
+     "-of",
+     "json",
+     "<root>/in/Movie.mkv"
+    ],
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-select_streams",
+     "v:0",
+     "-show_entries",
+     "stream=index",
+     "-of",
+     "csv=p=0",
+     "<root>/in/Movie.mkv"
+    ],
+    [
+     "ffmpeg",
+     "-y",
+     "-nostdin",
+     "-loglevel",
+     "error",
+     "-i",
+     "<root>/in/Movie.mkv",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-map",
+     "0:s?",
+     "-dn",
+     "-c",
+     "copy",
+     "-avoid_negative_ts",
+     "make_zero",
+     "-f",
+     "segment",
+     "-segment_time",
+     "36.800",
+     "-reset_timestamps",
+     "1",
+     "-break_non_keyframes",
+     "0",
+     "-segment_format",
+     "matroska",
+     "<root>/out/.segments_0/seg%05d.mkv"
+    ]
+   ],
+   "ffmpeg": [
+    {
+     "sizes": [
+      400,
+      400,
+      200
+     ]
+    }
+   ],
+   "left": [
+    "in/",
+    "in/Movie.mkv 1000",
+    "out/",
+    "out/Movie.part01.mkv 400",
+    "out/Movie.part02.mkv 400",
+    "out/Movie.part03.mkv 200"
+   ],
+   "limit": 400,
+   "name": "a part of exactly the limit fits",
+   "packets": {
+    "stdout": ""
+   },
+   "probe": {
+    "stdout": "{\"format\": {\"duration\": \"100.0\"}, \"streams\": [{\"codec_type\": \"video\"}, {\"codec_type\": \"audio\"}]}"
+   },
+   "size": 1000,
+   "source": "Movie.mkv",
+   "vprobe": {
+    "code": 1
+   }
+  },
+  {
+   "answer": {
+    "logical_filename": "Movie.avi",
+    "total_size": 1000,
+    "volumes": [
+     [
+      1,
+      "<root>/out/Movie.part01.mkv",
+      380
+     ],
+     [
+      2,
+      "<root>/out/Movie.part02.mkv",
+      380
+     ],
+     [
+      3,
+      "<root>/out/Movie.part03.mkv",
+      240
+     ]
+    ]
+   },
+   "commands": [
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-show_format",
+     "-show_streams",
+     "-of",
+     "json",
+     "<root>/in/Movie.avi"
+    ],
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-select_streams",
+     "v:0",
+     "-show_entries",
+     "stream=index",
+     "-of",
+     "csv=p=0",
+     "<root>/in/Movie.avi"
+    ],
+    [
+     "ffmpeg",
+     "-y",
+     "-nostdin",
+     "-loglevel",
+     "error",
+     "-i",
+     "<root>/in/Movie.avi",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-map",
+     "0:s?",
+     "-dn",
+     "-c",
+     "copy",
+     "-avoid_negative_ts",
+     "make_zero",
+     "-f",
+     "segment",
+     "-segment_time",
+     "36.800",
+     "-reset_timestamps",
+     "1",
+     "-break_non_keyframes",
+     "0",
+     "-segment_format",
+     "matroska",
+     "<root>/out/.segments_0/seg%05d.mkv"
+    ],
+    [
+     "ffmpeg",
+     "-y",
+     "-nostdin",
+     "-loglevel",
+     "error",
+     "-i",
+     "<root>/in/Movie.avi",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-map",
+     "0:s?",
+     "-dn",
+     "-c",
+     "copy",
+     "-avoid_negative_ts",
+     "make_zero",
+     "-f",
+     "segment",
+     "-segment_time",
+     "20.314",
+     "-reset_timestamps",
+     "1",
+     "-break_non_keyframes",
+     "0",
+     "-segment_format",
+     "matroska",
+     "<root>/out/.segments_1/seg%05d.mkv"
+    ]
+   ],
+   "ffmpeg": [
+    {
+     "sizes": [
+      600,
+      400
+     ]
+    },
+    {
+     "sizes": [
+      380,
+      380,
+      240
+     ]
+    }
+   ],
+   "left": [
+    "in/",
+    "in/Movie.avi 1000",
+    "out/",
+    "out/Movie.part01.mkv 380",
+    "out/Movie.part02.mkv 380",
+    "out/Movie.part03.mkv 240"
+   ],
+   "limit": 400,
+   "name": "by time, then shorter segments",
+   "packets": {
+    "stdout": ""
+   },
+   "probe": {
+    "stdout": "{\"format\": {\"duration\": \"100.0\"}, \"streams\": [{\"codec_type\": \"video\"}, {\"codec_type\": \"audio\"}]}"
+   },
+   "size": 1000,
+   "source": "Movie.avi",
+   "vprobe": {
+    "code": 1
+   }
+  },
+  {
+   "answer": {
+    "error": "SplitFileError",
+    "text": "Cannot split Movie.avi into parts below 400 bytes: a single keyframe interval is larger than the limit (800 bytes). Re-encode with shorter keyframe spacing or use Optimize."
+   },
+   "commands": [
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-show_format",
+     "-show_streams",
+     "-of",
+     "json",
+     "<root>/in/Movie.avi"
+    ],
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-select_streams",
+     "v:0",
+     "-show_entries",
+     "stream=index",
+     "-of",
+     "csv=p=0",
+     "<root>/in/Movie.avi"
+    ],
+    [
+     "ffmpeg",
+     "-y",
+     "-nostdin",
+     "-loglevel",
+     "error",
+     "-i",
+     "<root>/in/Movie.avi",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-map",
+     "0:s?",
+     "-dn",
+     "-c",
+     "copy",
+     "-avoid_negative_ts",
+     "make_zero",
+     "-f",
+     "segment",
+     "-segment_time",
+     "2.000",
+     "-reset_timestamps",
+     "1",
+     "-break_non_keyframes",
+     "0",
+     "-segment_format",
+     "matroska",
+     "<root>/out/.segments_0/seg%05d.mkv"
+    ]
+   ],
+   "ffmpeg": [
+    {
+     "sizes": [
+      800,
+      200
+     ]
+    }
+   ],
+   "left": [
+    "in/",
+    "in/Movie.avi 1000",
+    "out/"
+   ],
+   "limit": 400,
+   "name": "a keyframe interval above the limit",
+   "packets": {
+    "stdout": ""
+   },
+   "probe": {
+    "stdout": "{\"format\": {\"duration\": \"4\"}, \"streams\": [{\"codec_type\": \"video\"}]}"
+   },
+   "size": 1000,
+   "source": "Movie.avi",
+   "vprobe": {
+    "code": 1
+   }
+  },
+  {
+   "answer": {
+    "error": "SplitFileError",
+    "text": "Could not split Movie.mkv under the 1000-byte part limit"
+   },
+   "commands": [
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-show_format",
+     "-show_streams",
+     "-of",
+     "json",
+     "<root>/in/Movie.mkv"
+    ],
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-select_streams",
+     "v:0",
+     "-show_entries",
+     "stream=index",
+     "-of",
+     "csv=p=0",
+     "<root>/in/Movie.mkv"
+    ],
+    [
+     "ffmpeg",
+     "-y",
+     "-nostdin",
+     "-loglevel",
+     "error",
+     "-i",
+     "<root>/in/Movie.mkv",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-map",
+     "0:s?",
+     "-dn",
+     "-c",
+     "copy",
+     "-avoid_negative_ts",
+     "make_zero",
+     "-f",
+     "segment",
+     "-segment_time",
+     "92.000",
+     "-reset_timestamps",
+     "1",
+     "-break_non_keyframes",
+     "0",
+     "-segment_format",
+     "matroska",
+     "<root>/out/.segments_0/seg%05d.mkv"
+    ],
+    [
+     "ffmpeg",
+     "-y",
+     "-nostdin",
+     "-loglevel",
+     "error",
+     "-i",
+     "<root>/in/Movie.mkv",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-map",
+     "0:s?",
+     "-dn",
+     "-c",
+     "copy",
+     "-avoid_negative_ts",
+     "make_zero",
+     "-f",
+     "segment",
+     "-segment_time",
+     "76.100",
+     "-reset_timestamps",
+     "1",
+     "-break_non_keyframes",
+     "0",
+     "-segment_format",
+     "matroska",
+     "<root>/out/.segments_1/seg%05d.mkv"
+    ],
+    [
+     "ffmpeg",
+     "-y",
+     "-nostdin",
+     "-loglevel",
+     "error",
+     "-i",
+     "<root>/in/Movie.mkv",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-map",
+     "0:s?",
+     "-dn",
+     "-c",
+     "copy",
+     "-avoid_negative_ts",
+     "make_zero",
+     "-f",
+     "segment",
+     "-segment_time",
+     "62.948",
+     "-reset_timestamps",
+     "1",
+     "-break_non_keyframes",
+     "0",
+     "-segment_format",
+     "matroska",
+     "<root>/out/.segments_2/seg%05d.mkv"
+    ],
+    [
+     "ffmpeg",
+     "-y",
+     "-nostdin",
+     "-loglevel",
+     "error",
+     "-i",
+     "<root>/in/Movie.mkv",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-map",
+     "0:s?",
+     "-dn",
+     "-c",
+     "copy",
+     "-avoid_negative_ts",
+     "make_zero",
+     "-f",
+     "segment",
+     "-segment_time",
+     "52.069",
+     "-reset_timestamps",
+     "1",
+     "-break_non_keyframes",
+     "0",
+     "-segment_format",
+     "matroska",
+     "<root>/out/.segments_3/seg%05d.mkv"
+    ],
+    [
+     "ffmpeg",
+     "-y",
+     "-nostdin",
+     "-loglevel",
+     "error",
+     "-i",
+     "<root>/in/Movie.mkv",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-map",
+     "0:s?",
+     "-dn",
+     "-c",
+     "copy",
+     "-avoid_negative_ts",
+     "make_zero",
+     "-f",
+     "segment",
+     "-segment_time",
+     "43.070",
+     "-reset_timestamps",
+     "1",
+     "-break_non_keyframes",
+     "0",
+     "-segment_format",
+     "matroska",
+     "<root>/out/.segments_4/seg%05d.mkv"
+    ],
+    [
+     "ffmpeg",
+     "-y",
+     "-nostdin",
+     "-loglevel",
+     "error",
+     "-i",
+     "<root>/in/Movie.mkv",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-map",
+     "0:s?",
+     "-dn",
+     "-c",
+     "copy",
+     "-avoid_negative_ts",
+     "make_zero",
+     "-f",
+     "segment",
+     "-segment_time",
+     "35.626",
+     "-reset_timestamps",
+     "1",
+     "-break_non_keyframes",
+     "0",
+     "-segment_format",
+     "matroska",
+     "<root>/out/.segments_5/seg%05d.mkv"
+    ],
+    [
+     "ffmpeg",
+     "-y",
+     "-nostdin",
+     "-loglevel",
+     "error",
+     "-i",
+     "<root>/in/Movie.mkv",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-map",
+     "0:s?",
+     "-dn",
+     "-c",
+     "copy",
+     "-avoid_negative_ts",
+     "make_zero",
+     "-f",
+     "segment",
+     "-segment_time",
+     "29.469",
+     "-reset_timestamps",
+     "1",
+     "-break_non_keyframes",
+     "0",
+     "-segment_format",
+     "matroska",
+     "<root>/out/.segments_6/seg%05d.mkv"
+    ],
+    [
+     "ffmpeg",
+     "-y",
+     "-nostdin",
+     "-loglevel",
+     "error",
+     "-i",
+     "<root>/in/Movie.mkv",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-map",
+     "0:s?",
+     "-dn",
+     "-c",
+     "copy",
+     "-avoid_negative_ts",
+     "make_zero",
+     "-f",
+     "segment",
+     "-segment_time",
+     "24.376",
+     "-reset_timestamps",
+     "1",
+     "-break_non_keyframes",
+     "0",
+     "-segment_format",
+     "matroska",
+     "<root>/out/.segments_7/seg%05d.mkv"
+    ]
+   ],
+   "ffmpeg": [
+    {
+     "sizes": [
+      1001
+     ]
+    },
+    {
+     "sizes": [
+      1001
+     ]
+    },
+    {
+     "sizes": [
+      1001
+     ]
+    },
+    {
+     "sizes": [
+      1001
+     ]
+    },
+    {
+     "sizes": [
+      1001
+     ]
+    },
+    {
+     "sizes": [
+      1001
+     ]
+    },
+    {
+     "sizes": [
+      1001
+     ]
+    },
+    {
+     "sizes": [
+      1001
+     ]
+    }
+   ],
+   "left": [
+    "in/",
+    "in/Movie.mkv 1000000",
+    "out/"
+   ],
+   "limit": 1000,
+   "name": "eight tries are not enough",
+   "packets": {
+    "stdout": ""
+   },
+   "probe": {
+    "stdout": "{\"format\": {\"duration\": \"100000\"}, \"streams\": [{\"codec_type\": \"video\"}]}"
+   },
+   "size": 1000000,
+   "source": "Movie.mkv",
+   "vprobe": {
+    "code": 1
+   }
+  },
+  {
+   "answer": {
+    "error": "SplitFileError",
+    "text": "FFmpeg split failed: boom xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "commands": [
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-show_format",
+     "-show_streams",
+     "-of",
+     "json",
+     "<root>/in/Movie.mkv"
+    ],
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-select_streams",
+     "v:0",
+     "-show_entries",
+     "stream=index",
+     "-of",
+     "csv=p=0",
+     "<root>/in/Movie.mkv"
+    ],
+    [
+     "ffmpeg",
+     "-y",
+     "-nostdin",
+     "-loglevel",
+     "error",
+     "-i",
+     "<root>/in/Movie.mkv",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-map",
+     "0:s?",
+     "-dn",
+     "-c",
+     "copy",
+     "-avoid_negative_ts",
+     "make_zero",
+     "-f",
+     "segment",
+     "-segment_time",
+     "36.800",
+     "-reset_timestamps",
+     "1",
+     "-break_non_keyframes",
+     "0",
+     "-segment_format",
+     "matroska",
+     "<root>/out/.segments_0/seg%05d.mkv"
+    ]
+   ],
+   "ffmpeg": [
+    {
+     "code": 1,
+     "sizes": [
+      10
+     ],
+     "stderr": "  boom xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   ],
+   "left": [
+    "in/",
+    "in/Movie.mkv 1000",
+    "out/",
+    "out/.segments_0/",
+    "out/.segments_0/seg00000.mkv 10"
+   ],
+   "limit": 400,
+   "name": "FFmpeg failing",
+   "packets": {
+    "stdout": ""
+   },
+   "probe": {
+    "stdout": "{\"format\": {\"duration\": \"100.0\"}, \"streams\": [{\"codec_type\": \"video\"}, {\"codec_type\": \"audio\"}]}"
+   },
+   "size": 1000,
+   "source": "Movie.mkv",
+   "vprobe": {
+    "code": 1
+   }
+  },
+  {
+   "answer": {
+    "error": "SplitFileError",
+    "text": "FFmpeg produced no output parts"
+   },
+   "commands": [
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-show_format",
+     "-show_streams",
+     "-of",
+     "json",
+     "<root>/in/Movie.mkv"
+    ],
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-select_streams",
+     "v:0",
+     "-show_entries",
+     "stream=index",
+     "-of",
+     "csv=p=0",
+     "<root>/in/Movie.mkv"
+    ],
+    [
+     "ffmpeg",
+     "-y",
+     "-nostdin",
+     "-loglevel",
+     "error",
+     "-i",
+     "<root>/in/Movie.mkv",
+     "-map",
+     "0:v",
+     "-map",
+     "0:a?",
+     "-map",
+     "0:s?",
+     "-dn",
+     "-c",
+     "copy",
+     "-avoid_negative_ts",
+     "make_zero",
+     "-f",
+     "segment",
+     "-segment_time",
+     "36.800",
+     "-reset_timestamps",
+     "1",
+     "-break_non_keyframes",
+     "0",
+     "-segment_format",
+     "matroska",
+     "<root>/out/.segments_0/seg%05d.mkv"
+    ]
+   ],
+   "ffmpeg": [
+    {
+     "sizes": [
+      0
+     ]
+    }
+   ],
+   "left": [
+    "in/",
+    "in/Movie.mkv 1000",
+    "out/",
+    "out/.segments_0/",
+    "out/.segments_0/seg00000.mkv 0"
+   ],
+   "limit": 400,
+   "name": "FFmpeg making nothing",
+   "packets": {
+    "stdout": ""
+   },
+   "probe": {
+    "stdout": "{\"format\": {\"duration\": \"100.0\"}, \"streams\": [{\"codec_type\": \"video\"}, {\"codec_type\": \"audio\"}]}"
+   },
+   "size": 1000,
+   "source": "Movie.mkv",
+   "vprobe": {
+    "code": 1
+   }
+  },
+  {
+   "answer": {
+    "error": "SplitFileError",
+    "text": "FFprobe failed on Movie.mkv: Command '['ffprobe', '-v', 'error', '-show_format', '-show_streams', '-of', 'json', '<root>/in/Movie.mkv']' returned non-zero exit status 2."
+   },
+   "commands": [
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-show_format",
+     "-show_streams",
+     "-of",
+     "json",
+     "<root>/in/Movie.mkv"
+    ]
+   ],
+   "left": [
+    "in/",
+    "in/Movie.mkv 1000"
+   ],
+   "limit": 400,
+   "name": "FFprobe failing",
+   "probe": {
+    "code": 2
+   },
+   "size": 1000,
+   "source": "Movie.mkv"
+  },
+  {
+   "answer": {
+    "error": "SplitFileError",
+    "text": "Cannot split Movie.mkv: no duration detected"
+   },
+   "commands": [
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-show_format",
+     "-show_streams",
+     "-of",
+     "json",
+     "<root>/in/Movie.mkv"
+    ]
+   ],
+   "left": [
+    "in/",
+    "in/Movie.mkv 1000"
+   ],
+   "limit": 400,
+   "name": "no duration",
+   "probe": {
+    "stdout": "{\"format\": {}, \"streams\": []}"
+   },
+   "size": 1000,
+   "source": "Movie.mkv"
+  },
+  {
+   "answer": {
+    "error": "SplitFileError",
+    "text": "Cannot split Movie.mkv: no video stream"
+   },
+   "commands": [
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-show_format",
+     "-show_streams",
+     "-of",
+     "json",
+     "<root>/in/Movie.mkv"
+    ]
+   ],
+   "left": [
+    "in/",
+    "in/Movie.mkv 1000"
+   ],
+   "limit": 400,
+   "name": "no video",
+   "probe": {
+    "stdout": "{\"format\": {\"duration\": 5}, \"streams\": [{\"codec_type\": \"audio\"}]}"
+   },
+   "size": 1000,
+   "source": "Movie.mkv"
+  },
+  {
+   "answer": {
+    "error": "SplitFileError",
+    "text": "Cannot split Movie.mkv: no duration detected"
+   },
+   "commands": [
+    [
+     "ffprobe",
+     "-v",
+     "error",
+     "-show_format",
+     "-show_streams",
+     "-of",
+     "json",
+     "<root>/in/Movie.mkv"
+    ]
+   ],
+   "left": [
+    "in/",
+    "in/Movie.mkv 1000"
+   ],
+   "limit": 400,
+   "name": "an empty FFprobe answer",
+   "probe": {
+    "stdout": ""
+   },
+   "size": 1000,
+   "source": "Movie.mkv"
+  },
+  {
+   "answer": {
+    "error": "ValueError",
+    "text": "max_part_bytes must be positive"
+   },
+   "commands": [],
+   "left": [
+    "in/",
+    "in/Movie.mkv 1000"
+   ],
+   "limit": 0,
+   "name": "no limit",
+   "size": 1000,
+   "source": "Movie.mkv"
+  },
+  {
+   "answer": {
+    "error": "SplitFileError",
+    "text": "Split-upload source must be a non-empty regular file"
+   },
+   "commands": [],
+   "left": [
+    "in/",
+    "in/Movie.mkv 0"
+   ],
+   "limit": 10,
+   "name": "an empty source",
+   "size": 0,
+   "source": "Movie.mkv"
+  },
+  {
+   "answer": {
+    "error": "SplitFileError",
+    "text": "Split-upload source must be a non-empty regular file"
+   },
+   "commands": [],
+   "left": [
+    "in/"
+   ],
+   "limit": 10,
+   "name": "a missing source",
+   "source": null
+  },
+  {
+   "answer": {
+    "error": "SplitFileError",
+    "text": "A safe logical filename is required for split upload"
+   },
+   "commands": [],
+   "left": [
+    "in/",
+    "in/Movie.mkv 10"
+   ],
+   "limit": 10,
+   "logical": "a/..",
+   "name": "no safe name",
+   "size": 10,
+   "source": "Movie.mkv"
+  }
+ ]
+}

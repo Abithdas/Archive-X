@@ -10,8 +10,9 @@ use std::fs;
 use std::path::Path;
 
 /// Functions of the "not in the app" libraries that only read (or only compute), so `ax-server` may call them.
-const READ_ONLY: [&str; 9] = [
+const READ_ONLY: [&str; 10] = [
     "ax_db::jobs::iso_from_unix",
+    "ax_db::settings::SettingsError",
     "ax_db::settings::get_read_only",
     "ax_db::settings::py_str",
     "ax_db::settings::Stores",
@@ -33,7 +34,8 @@ fn written_tables(text: &str) -> BTreeSet<String> {
             "insert" if at(1) == "into" => found.insert(at(2).to_string()),
             "insert" if at(1) == "or" && at(3) == "into" => found.insert(at(4).to_string()),
             "replace" if at(1) == "into" && (i == 0 || words[i - 1] != "or") => found.insert(at(2).to_string()),
-            "delete" if at(1) == "from" => found.insert(at(2).to_string()),
+            // "delete from the source" is English: no table is named after an article.
+            "delete" if at(1) == "from" && !["the", "a", "an", "this", "that"].contains(&at(2)) => found.insert(at(2).to_string()),
             "update" if at(2) == "set" && at(1) != "do" => found.insert(at(1).to_string()),
             _ => false,
         };
@@ -69,7 +71,11 @@ fn listed() -> Listed {
     Listed { writers, library_only }
 }
 
-/// table -> files that write it, found in `crates/*/src`.
+/// The opening steps of an old database (`ax_db::upgrade`): they write Python's tables as Python's own opening does, on a file no other
+/// process has open, so they are listed in OWNERSHIP.md as a whole ("Opening an old database") rather than table by table.
+const OPENING: &str = "crates/ax-db/src/upgrade/";
+
+/// table -> files that write it, found in `crates/*/src` (not the opening steps).
 fn found_writes(root: &Path) -> BTreeMap<String, BTreeSet<String>> {
     let mut files = Vec::new();
     for krate in fs::read_dir(root.join("crates")).unwrap().flatten() {
@@ -78,6 +84,9 @@ fn found_writes(root: &Path) -> BTreeMap<String, BTreeSet<String>> {
     let mut found: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
     for file in files {
         let rel = file.strip_prefix(root).unwrap().to_string_lossy().replace('\\', "/");
+        if rel.starts_with(OPENING) {
+            continue;
+        }
         for table in written_tables(&string_literals_joined(&fs::read_to_string(&file).unwrap())) {
             found.entry(table).or_default().insert(rel.clone());
         }
@@ -94,7 +103,7 @@ fn the_scanner_sees_the_statement_shapes_the_code_uses() {
         let d = r#"DELETE FROM four WHERE id=?"#;
         // DELETE FROM not_a_table: comments are not code
         let e = '"'; let f = "REPLACE INTO five(x) VALUES(1)";
-        let g = "the values the UPDATE would write";
+        let g = "the values the UPDATE would write"; let h = "verify, record, delete from the source";
         #[cfg(test)]
         mod tests { const T: &str = "INSERT INTO fixture VALUES(1)"; }
     "##;
@@ -158,4 +167,23 @@ fn the_app_calls_only_read_functions_of_the_libraries_not_in_charge_of_their_tab
         }
     }
     assert!(problems.is_empty(), "{}", problems.join("\n"));
+}
+
+#[test]
+fn the_opening_steps_are_run_only_by_the_upgrade_tool() {
+    let root = workspace();
+    let text = fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("OWNERSHIP.md")).unwrap();
+    assert!(text.contains("## Opening an old database") && text.contains(OPENING), "OWNERSHIP.md must describe the opening steps ({OPENING})");
+    let mut files = Vec::new();
+    for krate in fs::read_dir(root.join("crates")).unwrap().flatten() {
+        rust_files(&krate.path().join("src"), &mut files);
+    }
+    for entry in ["ax_db::upgrade::upgrade", "ax_db::upgrade::legacy_repairs"] {
+        let callers: Vec<String> = files
+            .iter()
+            .filter(|f| fs::read_to_string(f).unwrap().contains(entry))
+            .map(|f| f.strip_prefix(&root).unwrap().to_string_lossy().replace('\\', "/"))
+            .collect();
+        assert_eq!(callers, ["crates/ax-server/src/tool.rs"], "only `ax-server tool db-upgrade` / `db-legacy-repairs` may call {entry}");
+    }
 }

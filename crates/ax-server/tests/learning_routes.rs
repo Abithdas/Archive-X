@@ -147,6 +147,7 @@ async fn start(f: &Fixture) -> SocketAddr {
         native_routes: vec!["face_learning".into()],
         launch_secret: None,
         session_touch_interval: Duration::from_secs(300),
+        rust_jobs: false,
     });
     tokio::spawn(async move {
         let _ = server::serve(l, cfg, std::future::pending()).await;

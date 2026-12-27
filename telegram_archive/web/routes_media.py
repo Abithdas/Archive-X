@@ -370,6 +370,10 @@ def register_media_routes(
             media_id = 0
         if not media_id:
             raise HTTPException(400, "media_id is required")
+        from ..core import content_guard
+        if content_guard.media_hidden(db, media_id):
+            # the other mode's video: its caption is not this mode's to show
+            raise HTTPException(404, "Not found")
         from ..engines.caption_sync import get_caption_sync_state
         return {"state": get_caption_sync_state(db, media_id)}
 

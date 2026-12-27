@@ -233,7 +233,7 @@ def register_job_routes(
         """POST /api/jobs/{job_id}/cancel: Cancel job."""
         require_auth(request)
         try:
-            status = jobs.cancel(job_id)
+            status = await jobs.cancel_and_wait(job_id)
         except ValueError as exc:
             raise HTTPException(409 if str(exc) != "Job not found" else 404, str(exc))
         from ..media_manager.runner import RUNNER

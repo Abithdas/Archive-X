@@ -1,0 +1,7660 @@
+{
+ "commits": [
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "committed",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {},
+   "channels": [],
+   "events": [],
+   "file": null,
+   "label": "the source gone",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.ts"
+    ]
+   ],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Verified Telegram post is still pending registration, but its local source is missing: Clip One.mp4"
+   },
+   "state": {}
+  },
+  {
+   "calls": {},
+   "channels": [],
+   "events": [],
+   "file": 0,
+   "label": "the source empty",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.ts"
+    ]
+   ],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Verified Telegram post is still pending registration, but its local source is missing: Clip One.mp4"
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "the staging id only in the manifest",
+   "manifest": {
+    "media_id": 7
+   },
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "oshash": "",
+   "prepared_media_id": 0,
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 99,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 99,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "the staging id from the hash, its message id given",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "prepared_media_id": 0,
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "source_message_id": 99,
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "codec": "avc1",
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "phash": "cd34",
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "codec": "avc1",
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "phash": "cd34",
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "a probe naming both codecs",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "meta": {
+    "audio_codec": "aac",
+    "bitrate": 4000000,
+    "codec": "avc1",
+    "duration": 30.0,
+    "fps": 25.0,
+    "height": 1080,
+    "phash": "cd34",
+    "video_codec": "h264",
+    "video_phash": "ab12",
+    "width": 1920
+   },
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {},
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      0,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 0,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 0,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      null
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      0,
+      {
+       "caption": "<b>Clip</b>",
+       "duration": 30.0,
+       "height": 1080,
+       "id": 0,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5,
+       "width": 1920
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      0,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      0,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "a video id of 0",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.ts"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {},
+   "video_id": 0
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "the staging id from the manifest",
+   "manifest": {
+    "media_id": 7
+   },
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "prepared_media_id": 0,
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "the staging id from the hash",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "oshash": "  CLIP-ONE-OSHASH ",
+   "prepared_media_id": 0,
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "the hash from the manifest",
+   "manifest": {
+    "oshash": "clip-one-oshash"
+   },
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "oshash": "",
+   "prepared_media_id": 0,
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {},
+   "channels": [],
+   "events": [],
+   "label": "no staging record",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.ts"
+    ]
+   ],
+   "oshash": "unknown-oshash",
+   "prepared_media_id": 0,
+   "result": {
+    "error": "RuntimeError",
+    "text": "Verified Telegram post for Clip One.mp4 has no local staging record to register."
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 99,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 99,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "the message id given",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "source_message_id": 99,
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 55,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 55,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "the message id from the manifest",
+   "manifest": {
+    "media_message_id": 55
+   },
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "row_message": null,
+   "source_message_id": 0,
+   "state": {}
+  },
+  {
+   "calls": {},
+   "channels": [],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "label": "changed since it was prepared",
+   "manifest": {
+    "metadata_signature": {
+     "mtime_ns": 1700000000123456700,
+     "size": 6
+    }
+   },
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.ts"
+    ]
+   ],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Local source changed after delivery was prepared: Clip One.mp4"
+   },
+   "state": {}
+  },
+  {
+   "calls": {},
+   "channels": [],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "label": "touched since it was prepared",
+   "manifest": {
+    "metadata_signature": {
+     "mtime_ns": 1700000000123456800,
+     "size": 5
+    }
+   },
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.ts"
+    ]
+   ],
+   "result": {
+    "error": "RuntimeError",
+    "text": "Local source changed after delivery was prepared: Clip One.mp4"
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "unchanged since it was prepared",
+   "manifest": {
+    "metadata_signature": {
+     "mtime_ns": 1700000000123456700,
+     "size": 5
+    }
+   },
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {},
+   "channels": [],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ]
+   ],
+   "label": "a size that does not read",
+   "manifest": {
+    "metadata_signature": {
+     "size": "five"
+    }
+   },
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.ts"
+    ]
+   ],
+   "result": {
+    "error": "ValueError",
+    "text": "invalid literal for int() with base 10: 'five'"
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "an empty signature",
+   "manifest": {
+    "metadata_signature": {}
+   },
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "caption": "",
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "From state",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "the manifest from the saved state",
+   "manifest": null,
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {
+    "file_manifest": {
+     "<folder>/Clip One.mp4": {
+      "caption": "From state",
+      "media_id": 7
+     }
+    }
+   }
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "caption": "",
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "build_caption",
+     [
+      "<folder>/Clip One.mp4",
+      {
+       "audio_codec": "aac",
+       "bitrate": 4000000,
+       "duration": 30.0,
+       "fps": 25.0,
+       "height": 1080,
+       "video_codec": "h264",
+       "video_phash": "ab12",
+       "width": 1920
+      },
+      "clip-one-oshash",
+      7
+     ]
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<i>Built</i>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "no saved state",
+   "manifest": null,
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "",
+      "bitrate": 0,
+      "caption": "<b>Clip</b>",
+      "codec": "",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 12.5,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 0.0,
+      "height": 360,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 640
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "",
+        "duration": 12.5,
+        "height": 360,
+        "width": 640
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "",
+        "duration": 12.5,
+        "height": 360,
+        "width": 640
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      ""
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "the probe from the manifest",
+   "manifest": {
+    "probe": {
+     "duration": 12.5,
+     "height": 360,
+     "width": 640
+    }
+   },
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "meta": {},
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "",
+      "bitrate": 0,
+      "caption": "<b>Clip</b>",
+      "codec": "hevc",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 61.5,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 0.0,
+      "height": 720,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1280
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "",
+        "duration": 61.5,
+        "height": 720,
+        "video_codec": "hevc",
+        "width": 1280
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "",
+        "duration": 61.5,
+        "height": 720,
+        "video_codec": "hevc",
+        "width": 1280
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      ""
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "the probe completed from Telegram",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "meta": {
+    "video_codec": "hevc"
+   },
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      42,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "",
+      "bitrate": 0,
+      "caption": "<b>Clip</b>",
+      "codec": "",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 42,
+      "duration": 0.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 700,
+      "filename": "Clip One.mp4",
+      "fps": 0.0,
+      "height": 0,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 0
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 42,
+       "video_meta": {
+        "audio_codec": "",
+        "duration": 0,
+        "height": 0,
+        "width": 0
+       }
+      },
+      42
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      42,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9042,
+       "duration": 0.0,
+       "file_reference_b64": "cmVmLTkwNDItMA==",
+       "grouped_id": "",
+       "height": 0,
+       "id": 42,
+       "mime": "application/pdf",
+       "name": "notes.pdf",
+       "oshash": "clip-one-oshash",
+       "phash": "",
+       "size": 700,
+       "width": 0
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      42,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "",
+        "duration": 0,
+        "height": 0,
+        "width": 0
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      ""
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      42,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "the probe from a message without video",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.ts"
+    ]
+   ],
+   "meta": {},
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {},
+   "video_id": 42
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      77,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "",
+      "bitrate": 0,
+      "caption": "<b>Clip</b>",
+      "codec": "",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 77,
+      "duration": 0.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5,
+      "filename": "Clip One.mp4",
+      "fps": 0.0,
+      "height": 0,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 0
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 77,
+       "video_meta": {
+        "audio_codec": "",
+        "duration": 0,
+        "height": 0,
+        "width": 0
+       }
+      },
+      null
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      77,
+      {
+       "caption": "<b>Clip</b>",
+       "duration": 0.0,
+       "height": 0,
+       "id": 77,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "",
+       "size": 5,
+       "width": 0
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      77,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "",
+        "duration": 0,
+        "height": 0,
+        "width": 0
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      ""
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      77,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "no message found",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.ts"
+    ]
+   ],
+   "meta": {},
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {},
+   "video_id": 77
+  },
+  {
+   "calls": {},
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "given_message": 40,
+   "label": "the given message used",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "given_message": 42,
+   "label": "another message given",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "prepare_assets",
+     [
+      "<folder>/Clip One.mp4",
+      "clip-one-oshash",
+      {
+       "audio_codec": "aac",
+       "bitrate": 4000000,
+       "duration": 30.0,
+       "fps": 25.0,
+       "height": 1080,
+       "video_codec": "h264",
+       "video_phash": "ab12",
+       "width": 1920
+      }
+     ]
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "made still"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "the representative made",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "representative": null,
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "prepare_assets",
+     [
+      "<folder>/Clip One.mp4",
+      "clip-one-oshash",
+      {
+       "audio_codec": "aac",
+       "bitrate": 4000000,
+       "duration": 30.0,
+       "fps": 25.0,
+       "height": 1080,
+       "video_codec": "h264",
+       "video_phash": "ab12",
+       "width": 1920
+      }
+     ]
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "made still"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "the representative empty",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "representative": "empty",
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "caption": "  ",
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "build_caption",
+     [
+      "<folder>/Clip One.mp4",
+      {
+       "audio_codec": "aac",
+       "bitrate": 4000000,
+       "duration": 30.0,
+       "fps": 25.0,
+       "height": 1080,
+       "video_codec": "h264",
+       "video_phash": "ab12",
+       "width": 1920
+      },
+      "clip-one-oshash",
+      7
+     ]
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<i>Built</i>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "the caption from the manifest",
+   "manifest": {
+    "caption": " <i>From manifest</i> "
+   },
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "caption": "",
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "build_caption",
+     [
+      "<folder>/Clip One.mp4",
+      {
+       "audio_codec": "aac",
+       "bitrate": 4000000,
+       "duration": 30.0,
+       "fps": 25.0,
+       "height": 1080,
+       "video_codec": "h264",
+       "video_phash": "ab12",
+       "width": 1920
+      },
+      "clip-one-oshash",
+      7
+     ]
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<i>Built</i>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "the caption built",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "store_split_group",
+     {
+      "destination_channel": "-1001000000010",
+      "group_id": "g1",
+      "identity_key": "clip-one-oshash",
+      "logical_filename": "Clip One.mp4",
+      "metadata": {
+       "audio_codec": "aac",
+       "bitrate": 4000000,
+       "caption": "<b>Clip</b>",
+       "duration": 30.0,
+       "fps": 25.0,
+       "height": 1080,
+       "mime_type": "video/mp4",
+       "video_codec": "h264",
+       "video_phash": "ab12",
+       "width": 1920
+      },
+      "parts": [
+       {
+        "message_id": 40,
+        "part_index": 1,
+        "size": 600
+       },
+       {
+        "message_id": 42,
+        "part_index": 2,
+        "size": 300
+       }
+      ],
+      "primary_message_id": 40,
+      "status": "PREPARING",
+      "thumbnail_message_id": 41,
+      "total_size": 900
+     }
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 900,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "logical_filename": "Clip One.mp4",
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "probe_details",
+        "split_file_group"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "split_group_id": "g1",
+       "split_part_count": 2,
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ],
+    [
+     "finalize_split_group",
+     [
+      "g1",
+      "VERIFIED"
+     ]
+    ]
+   ],
+   "label": "a split delivery",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.ts"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "split": {
+    "group_id": "g1",
+    "logical_filename": "Clip One.mp4",
+    "mime_type": "video/mp4",
+    "parts": [
+     {
+      "message_id": 40,
+      "part_index": 1,
+      "size": 600
+     },
+     {
+      "message_id": 42,
+      "part_index": 2,
+      "size": 300
+     }
+    ],
+    "total_size": 900
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "a split without parts",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "split": {
+    "group_id": "g1",
+    "logical_filename": "Clip One.mp4",
+    "mime_type": "video/mp4",
+    "parts": [],
+    "total_size": 900
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "store_split_group",
+     {
+      "destination_channel": "-1001000000010",
+      "group_id": "g2",
+      "identity_key": "clip-one-oshash",
+      "logical_filename": "Clip One.mp4",
+      "metadata": {
+       "audio_codec": "aac",
+       "bitrate": 4000000,
+       "caption": "<b>Clip</b>",
+       "duration": 30.0,
+       "fps": 25.0,
+       "height": 1080,
+       "mime_type": "application/octet-stream",
+       "video_codec": "h264",
+       "video_phash": "ab12",
+       "width": 1920
+      },
+      "parts": [
+       {
+        "message_id": 40,
+        "part_index": 1,
+        "size": 600
+       }
+      ],
+      "primary_message_id": 40,
+      "status": "PREPARING",
+      "thumbnail_message_id": 41,
+      "total_size": 0
+     }
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 0,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "logical_filename": "Clip One.mp4",
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "probe_details",
+        "split_file_group"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "split_group_id": "g2",
+       "split_part_count": 1,
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ],
+    [
+     "finalize_split_group",
+     [
+      "g2",
+      "VERIFIED"
+     ]
+    ]
+   ],
+   "label": "a split without names",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.ts"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "split": {
+    "group_id": "g2",
+    "parts": [
+     {
+      "message_id": 40,
+      "part_index": 1,
+      "size": 600
+     }
+    ]
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ]
+   ],
+   "fail": [
+    "record_verified_delivery"
+   ],
+   "label": "the ledger failing",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.ts"
+    ]
+   ],
+   "result": {
+    "error": "RuntimeError",
+    "text": "record_verified_delivery failed"
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "log",
+     [
+      "Could not carry the identification of Clip One.mp4 onto its Telegram copy: RuntimeError: carry_identity failed",
+      "WARN"
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "fail": [
+    "carry_identity"
+   ],
+   "label": "the identity not carried",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "log",
+     [
+      "Verified local upload playback-cache registration incomplete for Clip One.mp4: RuntimeError: register_playback_assets failed",
+      "WARN"
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "fail": [
+    "register_playback_assets"
+   ],
+   "label": "the playback assets failing",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "log",
+     [
+      "Verified local upload for Clip One.mp4 succeeded, but document registry reconciliation needs retry: RuntimeError: register_known_message failed",
+      "WARN"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "fail": [
+    "register_known_message"
+   ],
+   "label": "the registry failing",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "log",
+     [
+      "Verified local upload for Clip One.mp4 succeeded, but document registry reconciliation needs retry: RuntimeError: advance_high_water failed",
+      "WARN"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "fail": [
+    "advance_high_water"
+   ],
+   "label": "the high-water mark failing",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "caption_sync": {
+    "detail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "ok": false,
+    "status": "failed"
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ],
+    [
+     "activity",
+     {
+      "current_item": "Clip One.mp4",
+      "details": {
+       "detail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "media_id": 77,
+       "status": "failed"
+      },
+      "event": "local_upload.caption_sync_failed",
+      "level": "WARN",
+      "message": "Telegram caption needs retry for Clip One.mp4",
+      "operation": "Local Upload · caption sync needs retry",
+      "progress": true
+     }
+    ]
+   ],
+   "label": "the caption sync needing a retry",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "detail": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "ok": false,
+      "status": "failed"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "caption_sync": {
+    "ok": false,
+    "status": "failed"
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ],
+    [
+     "activity",
+     {
+      "current_item": "Clip One.mp4",
+      "details": {
+       "detail": "",
+       "media_id": 77,
+       "status": "failed"
+      },
+      "event": "local_upload.caption_sync_failed",
+      "level": "WARN",
+      "message": "Telegram caption needs retry for Clip One.mp4",
+      "operation": "Local Upload · caption sync needs retry",
+      "progress": true
+     }
+    ]
+   ],
+   "label": "the caption sync without detail",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": false,
+      "status": "failed"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      0
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      null,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": null,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ]
+   ],
+   "label": "no Library video",
+   "ledger": {},
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": false,
+      "status": "not_started"
+     },
+     "delivery": {}
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "a Library id as text",
+   "ledger": {
+    "library_media_id": "77"
+   },
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": "77"
+     }
+    }
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      77,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 77,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One_upload.mp4",
+      "file_size": 9,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One_upload.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 77,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      null
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      77,
+      {
+       "caption": "<b>Clip</b>",
+       "duration": 30.0,
+       "height": 1080,
+       "id": 77,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 9,
+       "width": 1920
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      77,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      77,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "the converted copy delivered",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.ts"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {},
+   "upload": 9,
+   "video_id": 77
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      77,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 77,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 77,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      null
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      77,
+      {
+       "caption": "<b>Clip</b>",
+       "duration": 30.0,
+       "height": 1080,
+       "id": 77,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5,
+       "width": 1920
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      77,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      77,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "a converted copy gone",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.ts"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {},
+   "upload": null,
+   "video_id": 77
+  },
+  {
+   "calls": {},
+   "channels": [],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "log",
+     [
+      "Local Upload preparation is incomplete for media_id=7: 36 validated snapshots",
+      "WARN"
+     ]
+    ]
+   ],
+   "label": "not ready to register",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.ts"
+    ]
+   ],
+   "quality": {
+    "ready": false
+   },
+   "result": {
+    "error": "RuntimeError",
+    "text": "Local Upload is waiting for 36 validated snapshots; scene identification may finish later."
+   },
+   "state": {}
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "lib",
+     "lib"
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "a destination named by its username",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {},
+   "title": null,
+   "username": "lib"
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Channel -1001000000010",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 5000,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_playback_assets",
+     [
+      {
+       "destination_channel": "-1001000000010",
+       "file_path": "<folder>/Clip One.mp4",
+       "original_oshash": "clip-one-oshash",
+       "source_channel": "local_upload",
+       "source_message_id": 7112504754826420391,
+       "video_id": 40,
+       "video_meta": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       }
+      },
+      40
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "mp4_index",
+        "keyframe_index",
+        "probe_details"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "label": "a destination without a name",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.mp4"
+    ]
+   ],
+   "result": {
+    "ok": {
+     "caption_sync": {
+      "ok": true,
+      "status": "synced"
+     },
+     "delivery": {
+      "library_media_id": 77
+     }
+    }
+   },
+   "state": {},
+   "title": null,
+   "username": null
+  },
+  {
+   "calls": {
+    "get_messages": 1
+   },
+   "channels": [
+    [
+     "-1001000000010",
+     "Library",
+     ""
+    ]
+   ],
+   "events": [
+    [
+     "ensure"
+    ],
+    [
+     "frame_quality",
+     "<folder>/frames/Clip One.mp4"
+    ],
+    [
+     "store_thumb",
+     [
+      "-1001000000010",
+      40,
+      41,
+      "rrr"
+     ]
+    ],
+    [
+     "store_split_group",
+     {
+      "destination_channel": "-1001000000010",
+      "group_id": "g1",
+      "identity_key": "clip-one-oshash",
+      "logical_filename": "Clip One.mp4",
+      "metadata": {
+       "audio_codec": "aac",
+       "bitrate": 4000000,
+       "caption": "<b>Clip</b>",
+       "duration": 30.0,
+       "fps": 25.0,
+       "height": 1080,
+       "mime_type": "video/mp4",
+       "video_codec": "h264",
+       "video_phash": "ab12",
+       "width": 1920
+      },
+      "parts": [
+       {
+        "message_id": 40,
+        "part_index": 1,
+        "size": 600
+       },
+       {
+        "message_id": 42,
+        "part_index": 2,
+        "size": 300
+       }
+      ],
+      "primary_message_id": 40,
+      "status": "PREPARING",
+      "thumbnail_message_id": 41,
+      "total_size": 900
+     }
+    ],
+    [
+     "record_verified_delivery",
+     {
+      "action": "UPLOAD_LOCAL",
+      "audio_codec": "aac",
+      "bitrate": 4000000,
+      "caption": "<b>Clip</b>",
+      "codec": "h264",
+      "destination_channel": "-1001000000010",
+      "destination_thumbnail_message_id": 41,
+      "destination_video_message_id": 40,
+      "duration": 30.0,
+      "file_path": "<folder>/Clip One.mp4",
+      "file_size": 900,
+      "filename": "Clip One.mp4",
+      "fps": 25.0,
+      "height": 1080,
+      "identity_key": "clip-one-oshash",
+      "source_channel": "local_upload",
+      "source_media_id": 7,
+      "source_message_id": 7112504754826420391,
+      "width": 1920
+     }
+    ],
+    [
+     "carry_identity",
+     [
+      "<folder>/Clip One.mp4",
+      77
+     ]
+    ],
+    [
+     "register_known_message",
+     [
+      "-1001000000010",
+      40,
+      {
+       "access_hash": "24301",
+       "caption": "",
+       "date": "2026-01-01T00:00:00+00:00",
+       "document_id": 9040,
+       "duration": 61.5,
+       "file_reference_b64": "cmVmLTkwNDAtMA==",
+       "grouped_id": "",
+       "height": 720,
+       "id": 40,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "oshash": "clip-one-oshash",
+       "phash": "ab12",
+       "size": 5000,
+       "width": 1280
+      },
+      77,
+      41
+     ]
+    ],
+    [
+     "mark_prepared",
+     [
+      "-1001000000010",
+      40,
+      {
+       "contact_sheet_message_id": 41,
+       "logical_filename": "Clip One.mp4",
+       "media_id": 77,
+       "prepared_assets": [
+        "36_snapshots",
+        "sprite",
+        "contact_sheet",
+        "probe_details",
+        "split_file_group"
+       ],
+       "probe": {
+        "audio_codec": "aac",
+        "bitrate": 4000000,
+        "duration": 30.0,
+        "fps": 25.0,
+        "height": 1080,
+        "video_codec": "h264",
+        "video_phash": "ab12",
+        "width": 1920
+       },
+       "source": "verified_local_upload",
+       "split_group_id": "g1",
+       "split_part_count": 2,
+       "uploaded_file": "Clip One.mp4"
+      },
+      "clip-one-oshash",
+      "ab12"
+     ]
+    ],
+    [
+     "advance_high_water",
+     [
+      "-1001000000010",
+      40,
+      "DELIVERY_REGISTERED"
+     ]
+    ],
+    [
+     "sync_caption",
+     77
+    ]
+   ],
+   "fail": [
+    "finalize_split_group"
+   ],
+   "label": "a split finalized failing",
+   "media": [
+    [
+     7,
+     "Clip One.mp4"
+    ],
+    [
+     8,
+     "Clip One.ts"
+    ]
+   ],
+   "result": {
+    "error": "RuntimeError",
+    "text": "finalize_split_group failed"
+   },
+   "split": {
+    "group_id": "g1",
+    "logical_filename": "Clip One.mp4",
+    "mime_type": "video/mp4",
+    "parts": [
+     {
+      "message_id": 40,
+      "part_index": 1,
+      "size": 600
+     },
+     {
+      "message_id": 42,
+      "part_index": 2,
+      "size": 300
+     }
+    ],
+    "total_size": 900
+   },
+   "state": {}
+  }
+ ],
+ "world": {
+  "channels": [
+   {
+    "id": -1001000000010,
+    "messages": [
+     {
+      "document": {
+       "id": 9040,
+       "mime": "video/mp4",
+       "name": "Clip One.mp4",
+       "size": 5000,
+       "video": {
+        "duration": 61.5,
+        "h": 720,
+        "w": 1280
+       }
+      },
+      "id": 40,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 9041,
+       "mime": "image/jpeg",
+       "name": "Clip One.jpg",
+       "size": 300
+      },
+      "id": 41,
+      "text": ""
+     },
+     {
+      "document": {
+       "id": 9042,
+       "mime": "application/pdf",
+       "name": "notes.pdf",
+       "size": 700
+      },
+      "id": 42,
+      "text": ""
+     }
+    ],
+    "title": "Library"
+   }
+  ]
+ }
+}

@@ -210,8 +210,14 @@ def _key(title: str) -> str:
 
 
 class Findings:
+    """The assistant's notebook. Each content mode has its own: a finding made in NSFW can name adult files and channels."""
+
     def __init__(self, db):
         self.db = db
+
+    def _mode(self) -> str:
+        from .ai_persistence import content_mode_of
+        return content_mode_of(self.db)
 
     def record(self, kind: str, title: str, detail: str = "") -> dict[str, Any]:
         """Write a problem or idea in the notebook. A rejected one is not written again; a repeat only refreshes the detail."""
@@ -222,6 +228,8 @@ class Findings:
         k = str(kind or "note").lower()
         k = k if k in FINDING_KINDS else "note"
         d = redact_text(str(detail or ""))[:1200]
+        mode = self._mode()
+        key = key if mode == "nsfw" else f"{mode}:{key}"     # the key is unique in the table, and the same title may come up in both modes
         with self.db.lock:
             row = self.db.conn.execute("SELECT id,status FROM ai_findings WHERE title_key=?", (key,)).fetchone()
             if row is not None:
@@ -230,15 +238,15 @@ class Findings:
                 self.db.conn.execute("UPDATE ai_findings SET detail=?,updated_at=? WHERE id=?", (d or "", _now(), row["id"]))
                 self.db.conn.commit()
                 return {"recorded": True, "id": int(row["id"]), "status": row["status"], "repeat": True}
-            open_now = int(self.db.conn.execute("SELECT COUNT(*) FROM ai_findings WHERE status='OPEN'").fetchone()[0])
+            open_now = int(self.db.conn.execute("SELECT COUNT(*) FROM ai_findings WHERE status='OPEN' AND content_mode=?", (mode,)).fetchone()[0])
             if open_now >= MAX_OPEN_FINDINGS:
                 return {"recorded": False, "reason": "The notebook is full of open findings: review some first."}
-            cur = self.db.conn.execute("INSERT INTO ai_findings(kind,title,title_key,detail,status,created_at,updated_at) VALUES (?,?,?,?,'OPEN',?,?)", (k, t, key, d, _now(), _now()))
+            cur = self.db.conn.execute("INSERT INTO ai_findings(kind,title,title_key,detail,status,content_mode,created_at,updated_at) VALUES (?,?,?,?,'OPEN',?,?,?)", (k, t, key, d, mode, _now(), _now()))
             self.db.conn.commit()
             return {"recorded": True, "id": int(cur.lastrowid), "status": "OPEN", "repeat": False}
 
     def list(self, status: str | None = None, limit: int = 50) -> list[dict[str, Any]]:
-        where, params = ("WHERE status=?", [status]) if status in STATUSES else ("", [])
+        where, params = ("WHERE content_mode=? AND status=?", [self._mode(), status]) if status in STATUSES else ("WHERE content_mode=?", [self._mode()])
         with self.db.lock:
             rows = self.db.conn.execute(f"SELECT id,kind,title,detail,status,created_at,updated_at FROM ai_findings {where} ORDER BY id DESC LIMIT ?", params + [max(1, min(200, int(limit)))]).fetchall()
         return [dict(r) for r in rows]
@@ -247,11 +255,11 @@ class Findings:
         if status not in STATUSES:
             raise ValueError("Unknown status")
         with self.db.lock:
-            cur = self.db.conn.execute("UPDATE ai_findings SET status=?,updated_at=? WHERE id=?", (status, _now(), int(finding_id)))
+            cur = self.db.conn.execute("UPDATE ai_findings SET status=?,updated_at=? WHERE id=? AND content_mode=?", (status, _now(), int(finding_id), self._mode()))
             self.db.conn.commit()
             return cur.rowcount > 0
 
     def counts(self) -> dict[str, int]:
         with self.db.lock:
-            have = {r[0]: int(r[1]) for r in self.db.conn.execute("SELECT status,COUNT(*) FROM ai_findings GROUP BY status").fetchall()}
+            have = {r[0]: int(r[1]) for r in self.db.conn.execute("SELECT status,COUNT(*) FROM ai_findings WHERE content_mode=? GROUP BY status", (self._mode(),)).fetchall()}
         return {s: have.get(s, 0) for s in STATUSES}

@@ -1,0 +1,7430 @@
+{
+ "files": [
+  {
+   "name": "a.mp4",
+   "size": 5
+  },
+  {
+   "name": "b.mp4",
+   "probe": {
+    "codec": "mpeg4",
+    "duration": 3.0,
+    "height": 480,
+    "width": 640
+   },
+   "size": 2000
+  }
+ ],
+ "hd": {
+  "audio_codec": "aac",
+  "duration": 12.5,
+  "extra": 1,
+  "format_name": "mp4",
+  "height": 1080,
+  "video_codec": "h264",
+  "width": 1920
+ },
+ "mtime": 1700000000123456700,
+ "prefetches": [
+  {
+   "calls": [
+    [
+     "oshash_file",
+     "<folder>/a.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/b.mp4"
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/a.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/b.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      2,
+      "a.mp4",
+      "Reading file details 1/2"
+     ]
+    ],
+    [
+     "report",
+     [
+      2,
+      2,
+      "b.mp4",
+      "Reading file details 2/2"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 3.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 2005
+      }
+     }
+    ]
+   ],
+   "final_state": {
+    "file_manifest": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 3.0,
+     "files": 2,
+     "order": "size_ascending",
+     "prefetched": 2,
+     "total_bytes": 2005
+    }
+   },
+   "label": "two files read",
+   "result": {
+    "ok": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    }
+   }
+  },
+  {
+   "calls": [],
+   "events": [
+    [
+     "save_state",
+     {}
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {},
+      "manifest_summary": {
+       "elapsed_seconds": 1.0,
+       "files": 0,
+       "order": "size_ascending",
+       "prefetched": 0,
+       "total_bytes": 0
+      }
+     }
+    ]
+   ],
+   "files": [],
+   "final_state": {
+    "file_manifest": {},
+    "manifest_summary": {
+     "elapsed_seconds": 1.0,
+     "files": 0,
+     "order": "size_ascending",
+     "prefetched": 0,
+     "total_bytes": 0
+    }
+   },
+   "label": "no files",
+   "result": {
+    "ok": {}
+   }
+  },
+  {
+   "calls": [
+    [
+     "oshash_file",
+     "<folder>/a.mp4"
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/a.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      2,
+      "a.mp4",
+      "Reading file details 1/2"
+     ]
+    ],
+    [
+     "report",
+     [
+      2,
+      2,
+      "gone.mp4",
+      "Reading file details 2/2"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/gone.mp4": {
+        "error": "stat: [Errno 2] No such file or directory: '<folder>/gone.mp4'",
+        "name": "gone.mp4",
+        "path": "<folder>/gone.mp4",
+        "size": 0
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/gone.mp4": {
+        "error": "stat: [Errno 2] No such file or directory: '<folder>/gone.mp4'",
+        "name": "gone.mp4",
+        "path": "<folder>/gone.mp4",
+        "size": 0
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 3.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 1,
+       "total_bytes": 5
+      }
+     }
+    ]
+   ],
+   "files": [
+    {
+     "name": "a.mp4",
+     "size": 5
+    },
+    {
+     "name": "gone.mp4",
+     "size": null
+    }
+   ],
+   "final_state": {
+    "file_manifest": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/gone.mp4": {
+      "error": "stat: [Errno 2] No such file or directory: '<folder>/gone.mp4'",
+      "name": "gone.mp4",
+      "path": "<folder>/gone.mp4",
+      "size": 0
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 3.0,
+     "files": 2,
+     "order": "size_ascending",
+     "prefetched": 1,
+     "total_bytes": 5
+    }
+   },
+   "label": "a file gone",
+   "result": {
+    "ok": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/gone.mp4": {
+      "error": "stat: [Errno 2] No such file or directory: '<folder>/gone.mp4'",
+      "name": "gone.mp4",
+      "path": "<folder>/gone.mp4",
+      "size": 0
+     }
+    }
+   }
+  },
+  {
+   "calls": [],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      1,
+      "gone.mp4",
+      "Reading file details 1/1"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "old.mp4": {
+        "size": 9
+       }
+      },
+      "other": 1
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/gone.mp4": {
+        "error": "stat: [Errno 2] No such file or directory: '<folder>/gone.mp4'",
+        "name": "gone.mp4",
+        "path": "<folder>/gone.mp4",
+        "size": 0
+       },
+       "old.mp4": {
+        "size": 9
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 2.0,
+       "files": 1,
+       "order": "size_ascending",
+       "prefetched": 0,
+       "total_bytes": 0
+      },
+      "other": 1
+     }
+    ]
+   ],
+   "files": [
+    {
+     "name": "gone.mp4",
+     "size": null
+    }
+   ],
+   "final_state": {
+    "file_manifest": {
+     "<folder>/gone.mp4": {
+      "error": "stat: [Errno 2] No such file or directory: '<folder>/gone.mp4'",
+      "name": "gone.mp4",
+      "path": "<folder>/gone.mp4",
+      "size": 0
+     },
+     "old.mp4": {
+      "size": 9
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 2.0,
+     "files": 1,
+     "order": "size_ascending",
+     "prefetched": 0,
+     "total_bytes": 0
+    },
+    "other": 1
+   },
+   "label": "only gone files, an old manifest kept",
+   "result": {
+    "ok": {
+     "<folder>/gone.mp4": {
+      "error": "stat: [Errno 2] No such file or directory: '<folder>/gone.mp4'",
+      "name": "gone.mp4",
+      "path": "<folder>/gone.mp4",
+      "size": 0
+     },
+     "old.mp4": {
+      "size": 9
+     }
+    }
+   },
+   "state": {
+    "file_manifest": {
+     "old.mp4": {
+      "size": 9
+     }
+    },
+    "other": 1
+   }
+  },
+  {
+   "calls": [
+    [
+     "oshash_file",
+     "<folder>/b.mp4"
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/a.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/b.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      2,
+      "a.mp4",
+      "Reading file details 1/2"
+     ]
+    ],
+    [
+     "report",
+     [
+      2,
+      2,
+      "b.mp4",
+      "Reading file details 2/2"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "metadata_error": "RuntimeError: ffprobe failed",
+        "metadata_status": "PARTIAL",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "path": "<folder>/a.mp4",
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "metadata_error": "RuntimeError: ffprobe failed",
+        "metadata_status": "PARTIAL",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "path": "<folder>/a.mp4",
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 3.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 1,
+       "total_bytes": 2005
+      }
+     }
+    ]
+   ],
+   "files": [
+    {
+     "name": "a.mp4",
+     "probe": "fail",
+     "size": 5
+    },
+    {
+     "name": "b.mp4",
+     "probe": {
+      "codec": "mpeg4",
+      "duration": 3.0,
+      "height": 480,
+      "width": 640
+     },
+     "size": 2000
+    }
+   ],
+   "final_state": {
+    "file_manifest": {
+     "<folder>/a.mp4": {
+      "metadata_error": "RuntimeError: ffprobe failed",
+      "metadata_status": "PARTIAL",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "path": "<folder>/a.mp4",
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 3.0,
+     "files": 2,
+     "order": "size_ascending",
+     "prefetched": 1,
+     "total_bytes": 2005
+    }
+   },
+   "label": "the probe failing",
+   "result": {
+    "ok": {
+     "<folder>/a.mp4": {
+      "metadata_error": "RuntimeError: ffprobe failed",
+      "metadata_status": "PARTIAL",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "path": "<folder>/a.mp4",
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/a.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      1,
+      "a.mp4",
+      "Reading file details 1/1"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "metadata_error": "AttributeError: 'list' object has no attribute 'get'",
+        "metadata_status": "PARTIAL",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "path": "<folder>/a.mp4",
+        "size": 5,
+        "size_human": "5.0 B"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "metadata_error": "AttributeError: 'list' object has no attribute 'get'",
+        "metadata_status": "PARTIAL",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "path": "<folder>/a.mp4",
+        "size": 5,
+        "size_human": "5.0 B"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 2.0,
+       "files": 1,
+       "order": "size_ascending",
+       "prefetched": 0,
+       "total_bytes": 5
+      }
+     }
+    ]
+   ],
+   "files": [
+    {
+     "name": "a.mp4",
+     "probe": [
+      1,
+      2
+     ],
+     "size": 5
+    }
+   ],
+   "final_state": {
+    "file_manifest": {
+     "<folder>/a.mp4": {
+      "metadata_error": "AttributeError: 'list' object has no attribute 'get'",
+      "metadata_status": "PARTIAL",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "path": "<folder>/a.mp4",
+      "size": 5,
+      "size_human": "5.0 B"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 2.0,
+     "files": 1,
+     "order": "size_ascending",
+     "prefetched": 0,
+     "total_bytes": 5
+    }
+   },
+   "label": "the probe not a dict",
+   "result": {
+    "ok": {
+     "<folder>/a.mp4": {
+      "metadata_error": "AttributeError: 'list' object has no attribute 'get'",
+      "metadata_status": "PARTIAL",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "path": "<folder>/a.mp4",
+      "size": 5,
+      "size_human": "5.0 B"
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "oshash_file",
+     "<folder>/a.mp4"
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/a.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      1,
+      "a.mp4",
+      "Reading file details 1/1"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "",
+        "oshash_error": "[Errno 5] Input/output error",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "",
+        "oshash_error": "[Errno 5] Input/output error",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 2.0,
+       "files": 1,
+       "order": "size_ascending",
+       "prefetched": 1,
+       "total_bytes": 5
+      }
+     }
+    ]
+   ],
+   "files": [
+    {
+     "name": "a.mp4",
+     "oshash": "fail",
+     "size": 5
+    }
+   ],
+   "final_state": {
+    "file_manifest": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "",
+      "oshash_error": "[Errno 5] Input/output error",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 2.0,
+     "files": 1,
+     "order": "size_ascending",
+     "prefetched": 1,
+     "total_bytes": 5
+    }
+   },
+   "label": "the hash failing",
+   "result": {
+    "ok": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "",
+      "oshash_error": "[Errno 5] Input/output error",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "oshash_file",
+     "<folder>/a.mp4"
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/a.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/b.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      2,
+      "a.mp4",
+      "Reading file details 1/2"
+     ]
+    ],
+    [
+     "report",
+     [
+      2,
+      2,
+      "b.mp4",
+      "Reading file details 2/2"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "",
+        "oshash_skipped": "source_resolution_filter",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "",
+        "oshash_skipped": "source_resolution_filter",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 3.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 2005
+      }
+     }
+    ]
+   ],
+   "filter": "1080p",
+   "final_state": {
+    "file_manifest": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "",
+      "oshash_skipped": "source_resolution_filter",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 3.0,
+     "files": 2,
+     "order": "size_ascending",
+     "prefetched": 2,
+     "total_bytes": 2005
+    }
+   },
+   "label": "a 1080p filter",
+   "result": {
+    "ok": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "",
+      "oshash_skipped": "source_resolution_filter",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "oshash_file",
+     "<folder>/b.mp4"
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/a.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/b.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      2,
+      "a.mp4",
+      "Reading file details 1/2"
+     ]
+    ],
+    [
+     "report",
+     [
+      2,
+      2,
+      "b.mp4",
+      "Reading file details 2/2"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "",
+        "oshash_skipped": "source_resolution_filter",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "",
+        "oshash_skipped": "source_resolution_filter",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 3.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 2005
+      }
+     }
+    ]
+   ],
+   "filter": "480",
+   "final_state": {
+    "file_manifest": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "",
+      "oshash_skipped": "source_resolution_filter",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 3.0,
+     "files": 2,
+     "order": "size_ascending",
+     "prefetched": 2,
+     "total_bytes": 2005
+    }
+   },
+   "label": "a 480 filter",
+   "result": {
+    "ok": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "",
+      "oshash_skipped": "source_resolution_filter",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "oshash_file",
+     "<folder>/a.mp4"
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/a.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      1,
+      "a.mp4",
+      "Reading file details 1/1"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": null,
+         "format_name": null,
+         "height": "1080",
+         "video_codec": null,
+         "width": "1920"
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": null,
+         "format_name": null,
+         "height": "1080",
+         "video_codec": null,
+         "width": "1920"
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 2.0,
+       "files": 1,
+       "order": "size_ascending",
+       "prefetched": 1,
+       "total_bytes": 5
+      }
+     }
+    ]
+   ],
+   "files": [
+    {
+     "name": "a.mp4",
+     "probe": {
+      "height": "1080",
+      "width": "1920"
+     },
+     "size": 5
+    }
+   ],
+   "filter": "1080P",
+   "final_state": {
+    "file_manifest": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": null,
+       "duration": null,
+       "format_name": null,
+       "height": "1080",
+       "video_codec": null,
+       "width": "1920"
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 2.0,
+     "files": 1,
+     "order": "size_ascending",
+     "prefetched": 1,
+     "total_bytes": 5
+    }
+   },
+   "label": "a filter on dimensions as text",
+   "result": {
+    "ok": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": null,
+       "duration": null,
+       "format_name": null,
+       "height": "1080",
+       "video_codec": null,
+       "width": "1920"
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/a.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      1,
+      "a.mp4",
+      "Reading file details 1/1"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "",
+        "oshash_skipped": "source_resolution_filter",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": null,
+         "format_name": null,
+         "height": 1080,
+         "video_codec": null,
+         "width": "wide"
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "",
+        "oshash_skipped": "source_resolution_filter",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": null,
+         "format_name": null,
+         "height": 1080,
+         "video_codec": null,
+         "width": "wide"
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 2.0,
+       "files": 1,
+       "order": "size_ascending",
+       "prefetched": 1,
+       "total_bytes": 5
+      }
+     }
+    ]
+   ],
+   "files": [
+    {
+     "name": "a.mp4",
+     "probe": {
+      "height": 1080,
+      "width": "wide"
+     },
+     "size": 5
+    }
+   ],
+   "filter": "1080P",
+   "final_state": {
+    "file_manifest": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "",
+      "oshash_skipped": "source_resolution_filter",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": null,
+       "duration": null,
+       "format_name": null,
+       "height": 1080,
+       "video_codec": null,
+       "width": "wide"
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 2.0,
+     "files": 1,
+     "order": "size_ascending",
+     "prefetched": 1,
+     "total_bytes": 5
+    }
+   },
+   "label": "a filter on dimensions that do not read",
+   "result": {
+    "ok": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "",
+      "oshash_skipped": "source_resolution_filter",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": null,
+       "duration": null,
+       "format_name": null,
+       "height": 1080,
+       "video_codec": null,
+       "width": "wide"
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/a.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      1,
+      "a.mp4",
+      "Reading file details 1/1"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "",
+        "oshash_skipped": "source_resolution_filter",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": null,
+         "format_name": null,
+         "height": null,
+         "video_codec": null,
+         "width": null
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "",
+        "oshash_skipped": "source_resolution_filter",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": null,
+         "duration": null,
+         "format_name": null,
+         "height": null,
+         "video_codec": null,
+         "width": null
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 2.0,
+       "files": 1,
+       "order": "size_ascending",
+       "prefetched": 1,
+       "total_bytes": 5
+      }
+     }
+    ]
+   ],
+   "files": [
+    {
+     "name": "a.mp4",
+     "probe": {},
+     "size": 5
+    }
+   ],
+   "filter": "720P",
+   "final_state": {
+    "file_manifest": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "",
+      "oshash_skipped": "source_resolution_filter",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": null,
+       "duration": null,
+       "format_name": null,
+       "height": null,
+       "video_codec": null,
+       "width": null
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 2.0,
+     "files": 1,
+     "order": "size_ascending",
+     "prefetched": 1,
+     "total_bytes": 5
+    }
+   },
+   "label": "a filter on missing dimensions",
+   "result": {
+    "ok": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "",
+      "oshash_skipped": "source_resolution_filter",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": null,
+       "duration": null,
+       "format_name": null,
+       "height": null,
+       "video_codec": null,
+       "width": null
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     }
+    }
+   }
+  },
+  {
+   "calls": [],
+   "events": [],
+   "filter": "900",
+   "final_state": {},
+   "label": "an unknown filter",
+   "result": {
+    "error": "ValueError",
+    "text": "Choose Any resolution or a supported resolution tier"
+   }
+  },
+  {
+   "calls": [
+    [
+     "oshash_file",
+     "<folder>/a.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/b.mp4"
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/a.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/b.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      2,
+      "a.mp4",
+      "Reading file details 1/2"
+     ]
+    ],
+    [
+     "report",
+     [
+      2,
+      2,
+      "b.mp4",
+      "Reading file details 2/2"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 3.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 2005
+      }
+     }
+    ]
+   ],
+   "filter": "",
+   "final_state": {
+    "file_manifest": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 3.0,
+     "files": 2,
+     "order": "size_ascending",
+     "prefetched": 2,
+     "total_bytes": 2005
+    }
+   },
+   "label": "an empty filter",
+   "result": {
+    "ok": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "display_rotation",
+     "<folder>/a.mp4"
+    ],
+    [
+     "display_rotation",
+     "<folder>/b.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/a.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/b.mp4"
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/a.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/b.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      2,
+      "a.mp4",
+      "Reading file details 1/2"
+     ]
+    ],
+    [
+     "report",
+     [
+      2,
+      2,
+      "b.mp4",
+      "Reading file details 2/2"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "rotation": 90,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "rotation": 0,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "rotation": 90,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "rotation": 0,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 3.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 2005
+      }
+     }
+    ]
+   ],
+   "files": [
+    {
+     "name": "a.mp4",
+     "rotation": 90,
+     "size": 5
+    },
+    {
+     "name": "b.mp4",
+     "probe": {
+      "codec": "mpeg4",
+      "duration": 3.0,
+      "height": 480,
+      "width": 640
+     },
+     "size": 2000
+    }
+   ],
+   "final_state": {
+    "file_manifest": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "rotation": 90,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "rotation": 0,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 3.0,
+     "files": 2,
+     "order": "size_ascending",
+     "prefetched": 2,
+     "total_bytes": 2005
+    }
+   },
+   "label": "the rotation read",
+   "orientation": "portrait",
+   "result": {
+    "ok": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "rotation": 90,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "rotation": 0,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "display_rotation",
+     "<folder>/a.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/a.mp4"
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/a.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      1,
+      "a.mp4",
+      "Reading file details 1/1"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "metadata_error": "ValueError: no display matrix",
+        "metadata_status": "PARTIAL",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash_error": "[Errno 5] Input/output error",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "metadata_error": "ValueError: no display matrix",
+        "metadata_status": "PARTIAL",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash_error": "[Errno 5] Input/output error",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 2.0,
+       "files": 1,
+       "order": "size_ascending",
+       "prefetched": 0,
+       "total_bytes": 5
+      }
+     }
+    ]
+   ],
+   "files": [
+    {
+     "name": "a.mp4",
+     "oshash": "fail",
+     "rotation": "fail",
+     "size": 5
+    }
+   ],
+   "final_state": {
+    "file_manifest": {
+     "<folder>/a.mp4": {
+      "metadata_error": "ValueError: no display matrix",
+      "metadata_status": "PARTIAL",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash_error": "[Errno 5] Input/output error",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 2.0,
+     "files": 1,
+     "order": "size_ascending",
+     "prefetched": 0,
+     "total_bytes": 5
+    }
+   },
+   "label": "the rotation failing",
+   "orientation": "LANDSCAPE",
+   "result": {
+    "ok": {
+     "<folder>/a.mp4": {
+      "metadata_error": "ValueError: no display matrix",
+      "metadata_status": "PARTIAL",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash_error": "[Errno 5] Input/output error",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "oshash_file",
+     "<folder>/a.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/b.mp4"
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/a.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/b.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      2,
+      "a.mp4",
+      "Reading file details 1/2"
+     ]
+    ],
+    [
+     "report",
+     [
+      2,
+      2,
+      "b.mp4",
+      "Reading file details 2/2"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 3.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 2005
+      }
+     }
+    ]
+   ],
+   "final_state": {
+    "file_manifest": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 3.0,
+     "files": 2,
+     "order": "size_ascending",
+     "prefetched": 2,
+     "total_bytes": 2005
+    }
+   },
+   "label": "both orientations",
+   "orientation": "both",
+   "result": {
+    "ok": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "oshash_file",
+     "<folder>/a.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/b.mp4"
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/a.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/b.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      2,
+      "a.mp4",
+      "Reading file details 1/2"
+     ]
+    ],
+    [
+     "report",
+     [
+      2,
+      2,
+      "b.mp4",
+      "Reading file details 2/2"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 3.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 2005
+      }
+     }
+    ]
+   ],
+   "final_state": {
+    "file_manifest": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 3.0,
+     "files": 2,
+     "order": "size_ascending",
+     "prefetched": 2,
+     "total_bytes": 2005
+    }
+   },
+   "label": "no orientation",
+   "orientation": null,
+   "result": {
+    "ok": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "oshash_file",
+     "<folder>/a.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/b.mp4"
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/a.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/b.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      2,
+      "a.mp4",
+      "Reading file details 1/2"
+     ]
+    ],
+    [
+     "report",
+     [
+      2,
+      2,
+      "b.mp4",
+      "Reading file details 2/2"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "extra": 1,
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "extra": 1,
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 3.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 2005
+      }
+     }
+    ]
+   ],
+   "final_state": {
+    "file_manifest": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "extra": 1,
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 3.0,
+     "files": 2,
+     "order": "size_ascending",
+     "prefetched": 2,
+     "total_bytes": 2005
+    }
+   },
+   "label": "an earlier entry updated",
+   "result": {
+    "ok": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "extra": 1,
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    }
+   },
+   "state": {
+    "file_manifest": {
+     "{a}": {
+      "caption": "kept?",
+      "extra": 1,
+      "metadata_status": "OLD"
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "oshash_file",
+     "<folder>/a.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/b.mp4"
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/a.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/b.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      2,
+      "a.mp4",
+      "Reading file details 1/2"
+     ]
+    ],
+    [
+     "report",
+     [
+      2,
+      2,
+      "b.mp4",
+      "Reading file details 2/2"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "note": "pair",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "note": "pair",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 3.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 2005
+      }
+     }
+    ]
+   ],
+   "final_state": {
+    "file_manifest": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "note": "pair",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 3.0,
+     "files": 2,
+     "order": "size_ascending",
+     "prefetched": 2,
+     "total_bytes": 2005
+    }
+   },
+   "label": "an earlier entry of pairs",
+   "result": {
+    "ok": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "note": "pair",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    }
+   },
+   "state": {
+    "file_manifest": {
+     "{a}": [
+      [
+       "note",
+       "pair"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "oshash_file",
+     "<folder>/b.mp4"
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/b.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      2,
+      "b.mp4",
+      "Reading file details 1/2"
+     ]
+    ]
+   ],
+   "final_state": {
+    "file_manifest": {
+     "<folder>/a.mp4": "x",
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    }
+   },
+   "label": "an earlier entry that is not a dict",
+   "result": {
+    "error": "ValueError",
+    "text": "dictionary update sequence element #0 has length 1; 2 is required"
+   },
+   "state": {
+    "file_manifest": {
+     "{a}": "x"
+    }
+   }
+  },
+  {
+   "calls": [],
+   "events": [],
+   "final_state": {
+    "file_manifest": 5
+   },
+   "label": "a manifest that is not a dict",
+   "result": {
+    "error": "TypeError",
+    "text": "'int' object is not iterable"
+   },
+   "state": {
+    "file_manifest": 5
+   }
+  },
+  {
+   "calls": [
+    [
+     "oshash_file",
+     "<folder>/a.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/b.mp4"
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/a.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/b.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      2,
+      "a.mp4",
+      "Reading file details 1/2"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       }
+      }
+     }
+    ],
+    [
+     "report",
+     [
+      2,
+      2,
+      "b.mp4",
+      "Reading file details 2/2"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 15.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 2005
+      }
+     }
+    ]
+   ],
+   "final_state": {
+    "file_manifest": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 15.0,
+     "files": 2,
+     "order": "size_ascending",
+     "prefetched": 2,
+     "total_bytes": 2005
+    }
+   },
+   "label": "saved every file",
+   "result": {
+    "ok": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    }
+   },
+   "step": 5.0
+  },
+  {
+   "calls": [
+    [
+     "oshash_file",
+     "<folder>/a.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/b.mp4"
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/a.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/b.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      2,
+      "a.mp4",
+      "Reading file details 1/2"
+     ]
+    ],
+    [
+     "report",
+     [
+      2,
+      2,
+      "b.mp4",
+      "Reading file details 2/2"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 0.001,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 2005
+      }
+     }
+    ]
+   ],
+   "final_state": {
+    "file_manifest": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 0.001,
+     "files": 2,
+     "order": "size_ascending",
+     "prefetched": 2,
+     "total_bytes": 2005
+    }
+   },
+   "label": "never saved while reading",
+   "result": {
+    "ok": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    }
+   },
+   "step": 0.0
+  },
+  {
+   "calls": [
+    [
+     "oshash_file",
+     "<folder>/f0.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/f1.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/f2.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/f3.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/f4.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/f5.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/f6.mp4"
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/f0.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/f1.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/f2.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/f3.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/f4.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/f5.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/f6.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      7,
+      "f0.mp4",
+      "Reading file details 1/7"
+     ]
+    ],
+    [
+     "report",
+     [
+      2,
+      7,
+      "f1.mp4",
+      "Reading file details 2/7"
+     ]
+    ],
+    [
+     "report",
+     [
+      3,
+      7,
+      "f2.mp4",
+      "Reading file details 3/7"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/f0.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "f0.mp4",
+        "oshash": "f0-oshash",
+        "path": "<folder>/f0.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 1,
+        "size_human": "1.0 B"
+       },
+       "<folder>/f1.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "f1.mp4",
+        "oshash": "f1-oshash",
+        "path": "<folder>/f1.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 2,
+        "size_human": "2.0 B"
+       },
+       "<folder>/f2.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "f2.mp4",
+        "oshash": "f2-oshash",
+        "path": "<folder>/f2.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       }
+      }
+     }
+    ],
+    [
+     "report",
+     [
+      4,
+      7,
+      "f3.mp4",
+      "Reading file details 4/7"
+     ]
+    ],
+    [
+     "report",
+     [
+      5,
+      7,
+      "f4.mp4",
+      "Reading file details 5/7"
+     ]
+    ],
+    [
+     "report",
+     [
+      6,
+      7,
+      "f5.mp4",
+      "Reading file details 6/7"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/f0.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "f0.mp4",
+        "oshash": "f0-oshash",
+        "path": "<folder>/f0.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 1,
+        "size_human": "1.0 B"
+       },
+       "<folder>/f1.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "f1.mp4",
+        "oshash": "f1-oshash",
+        "path": "<folder>/f1.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 2,
+        "size_human": "2.0 B"
+       },
+       "<folder>/f2.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "f2.mp4",
+        "oshash": "f2-oshash",
+        "path": "<folder>/f2.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       },
+       "<folder>/f3.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "f3.mp4",
+        "oshash": "f3-oshash",
+        "path": "<folder>/f3.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 4,
+        "size_human": "4.0 B"
+       },
+       "<folder>/f4.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "f4.mp4",
+        "oshash": "f4-oshash",
+        "path": "<folder>/f4.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/f5.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "f5.mp4",
+        "oshash": "f5-oshash",
+        "path": "<folder>/f5.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 6,
+        "size_human": "6.0 B"
+       }
+      }
+     }
+    ],
+    [
+     "report",
+     [
+      7,
+      7,
+      "f6.mp4",
+      "Reading file details 7/7"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/f0.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "f0.mp4",
+        "oshash": "f0-oshash",
+        "path": "<folder>/f0.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 1,
+        "size_human": "1.0 B"
+       },
+       "<folder>/f1.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "f1.mp4",
+        "oshash": "f1-oshash",
+        "path": "<folder>/f1.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 2,
+        "size_human": "2.0 B"
+       },
+       "<folder>/f2.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "f2.mp4",
+        "oshash": "f2-oshash",
+        "path": "<folder>/f2.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       },
+       "<folder>/f3.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "f3.mp4",
+        "oshash": "f3-oshash",
+        "path": "<folder>/f3.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 4,
+        "size_human": "4.0 B"
+       },
+       "<folder>/f4.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "f4.mp4",
+        "oshash": "f4-oshash",
+        "path": "<folder>/f4.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/f5.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "f5.mp4",
+        "oshash": "f5-oshash",
+        "path": "<folder>/f5.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 6,
+        "size_human": "6.0 B"
+       },
+       "<folder>/f6.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "f6.mp4",
+        "oshash": "f6-oshash",
+        "path": "<folder>/f6.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 7,
+        "size_human": "7.0 B"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/f0.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "f0.mp4",
+        "oshash": "f0-oshash",
+        "path": "<folder>/f0.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 1,
+        "size_human": "1.0 B"
+       },
+       "<folder>/f1.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "f1.mp4",
+        "oshash": "f1-oshash",
+        "path": "<folder>/f1.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 2,
+        "size_human": "2.0 B"
+       },
+       "<folder>/f2.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "f2.mp4",
+        "oshash": "f2-oshash",
+        "path": "<folder>/f2.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       },
+       "<folder>/f3.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "f3.mp4",
+        "oshash": "f3-oshash",
+        "path": "<folder>/f3.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 4,
+        "size_human": "4.0 B"
+       },
+       "<folder>/f4.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "f4.mp4",
+        "oshash": "f4-oshash",
+        "path": "<folder>/f4.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/f5.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "f5.mp4",
+        "oshash": "f5-oshash",
+        "path": "<folder>/f5.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 6,
+        "size_human": "6.0 B"
+       },
+       "<folder>/f6.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "f6.mp4",
+        "oshash": "f6-oshash",
+        "path": "<folder>/f6.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 7,
+        "size_human": "7.0 B"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 8.0,
+       "files": 7,
+       "order": "size_ascending",
+       "prefetched": 7,
+       "total_bytes": 28
+      }
+     }
+    ]
+   ],
+   "files": [
+    {
+     "name": "f0.mp4",
+     "size": 1
+    },
+    {
+     "name": "f1.mp4",
+     "size": 2
+    },
+    {
+     "name": "f2.mp4",
+     "size": 3
+    },
+    {
+     "name": "f3.mp4",
+     "size": 4
+    },
+    {
+     "name": "f4.mp4",
+     "size": 5
+    },
+    {
+     "name": "f5.mp4",
+     "size": 6
+    },
+    {
+     "name": "f6.mp4",
+     "size": 7
+    }
+   ],
+   "final_state": {
+    "file_manifest": {
+     "<folder>/f0.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "f0.mp4",
+      "oshash": "f0-oshash",
+      "path": "<folder>/f0.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 1,
+      "size_human": "1.0 B"
+     },
+     "<folder>/f1.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "f1.mp4",
+      "oshash": "f1-oshash",
+      "path": "<folder>/f1.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 2,
+      "size_human": "2.0 B"
+     },
+     "<folder>/f2.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "f2.mp4",
+      "oshash": "f2-oshash",
+      "path": "<folder>/f2.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 3,
+      "size_human": "3.0 B"
+     },
+     "<folder>/f3.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "f3.mp4",
+      "oshash": "f3-oshash",
+      "path": "<folder>/f3.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 4,
+      "size_human": "4.0 B"
+     },
+     "<folder>/f4.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "f4.mp4",
+      "oshash": "f4-oshash",
+      "path": "<folder>/f4.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/f5.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "f5.mp4",
+      "oshash": "f5-oshash",
+      "path": "<folder>/f5.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 6,
+      "size_human": "6.0 B"
+     },
+     "<folder>/f6.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "f6.mp4",
+      "oshash": "f6-oshash",
+      "path": "<folder>/f6.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 7,
+      "size_human": "7.0 B"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 8.0,
+     "files": 7,
+     "order": "size_ascending",
+     "prefetched": 7,
+     "total_bytes": 28
+    }
+   },
+   "label": "saved every third file",
+   "result": {
+    "ok": {
+     "<folder>/f0.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "f0.mp4",
+      "oshash": "f0-oshash",
+      "path": "<folder>/f0.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 1,
+      "size_human": "1.0 B"
+     },
+     "<folder>/f1.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "f1.mp4",
+      "oshash": "f1-oshash",
+      "path": "<folder>/f1.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 2,
+      "size_human": "2.0 B"
+     },
+     "<folder>/f2.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "f2.mp4",
+      "oshash": "f2-oshash",
+      "path": "<folder>/f2.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 3,
+      "size_human": "3.0 B"
+     },
+     "<folder>/f3.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "f3.mp4",
+      "oshash": "f3-oshash",
+      "path": "<folder>/f3.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 4,
+      "size_human": "4.0 B"
+     },
+     "<folder>/f4.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "f4.mp4",
+      "oshash": "f4-oshash",
+      "path": "<folder>/f4.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/f5.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "f5.mp4",
+      "oshash": "f5-oshash",
+      "path": "<folder>/f5.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 6,
+      "size_human": "6.0 B"
+     },
+     "<folder>/f6.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "f6.mp4",
+      "oshash": "f6-oshash",
+      "path": "<folder>/f6.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 7,
+      "size_human": "7.0 B"
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "oshash_file",
+     "<folder>/a.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/b.mp4"
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/a.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/b.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      2,
+      "a.mp4",
+      "Reading file details 1/2"
+     ]
+    ],
+    [
+     "report",
+     [
+      2,
+      2,
+      "b.mp4",
+      "Reading file details 2/2"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 0.001,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 2005
+      }
+     }
+    ]
+   ],
+   "final_state": {
+    "file_manifest": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 0.001,
+     "files": 2,
+     "order": "size_ascending",
+     "prefetched": 2,
+     "total_bytes": 2005
+    }
+   },
+   "label": "a slow clock",
+   "result": {
+    "ok": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    }
+   },
+   "step": 0.0004
+  },
+  {
+   "calls": [
+    [
+     "oshash_file",
+     "<folder>/k.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/l.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/m.mp4"
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/k.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/l.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/m.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      3,
+      "k.mp4",
+      "Reading file details 1/3"
+     ]
+    ],
+    [
+     "report",
+     [
+      2,
+      3,
+      "l.mp4",
+      "Reading file details 2/3"
+     ]
+    ],
+    [
+     "report",
+     [
+      3,
+      3,
+      "m.mp4",
+      "Reading file details 3/3"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/k.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "k.mp4",
+        "oshash": "k-oshash",
+        "path": "<folder>/k.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 1023,
+        "size_human": "1023.0 B"
+       },
+       "<folder>/l.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "l.mp4",
+        "oshash": "l-oshash",
+        "path": "<folder>/l.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 1024,
+        "size_human": "1.0 KB"
+       },
+       "<folder>/m.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "m.mp4",
+        "oshash": "m-oshash",
+        "path": "<folder>/m.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 1536000,
+        "size_human": "1.5 MB"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/k.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "k.mp4",
+        "oshash": "k-oshash",
+        "path": "<folder>/k.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 1023,
+        "size_human": "1023.0 B"
+       },
+       "<folder>/l.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "l.mp4",
+        "oshash": "l-oshash",
+        "path": "<folder>/l.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 1024,
+        "size_human": "1.0 KB"
+       },
+       "<folder>/m.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "m.mp4",
+        "oshash": "m-oshash",
+        "path": "<folder>/m.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 1536000,
+        "size_human": "1.5 MB"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/k.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "k.mp4",
+        "oshash": "k-oshash",
+        "path": "<folder>/k.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 1023,
+        "size_human": "1023.0 B"
+       },
+       "<folder>/l.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "l.mp4",
+        "oshash": "l-oshash",
+        "path": "<folder>/l.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 1024,
+        "size_human": "1.0 KB"
+       },
+       "<folder>/m.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "m.mp4",
+        "oshash": "m-oshash",
+        "path": "<folder>/m.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 1536000,
+        "size_human": "1.5 MB"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 4.0,
+       "files": 3,
+       "order": "size_ascending",
+       "prefetched": 3,
+       "total_bytes": 1538047
+      }
+     }
+    ]
+   ],
+   "files": [
+    {
+     "name": "k.mp4",
+     "size": 1023
+    },
+    {
+     "name": "l.mp4",
+     "size": 1024
+    },
+    {
+     "name": "m.mp4",
+     "size": 1536000
+    }
+   ],
+   "final_state": {
+    "file_manifest": {
+     "<folder>/k.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "k.mp4",
+      "oshash": "k-oshash",
+      "path": "<folder>/k.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 1023,
+      "size_human": "1023.0 B"
+     },
+     "<folder>/l.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "l.mp4",
+      "oshash": "l-oshash",
+      "path": "<folder>/l.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 1024,
+      "size_human": "1.0 KB"
+     },
+     "<folder>/m.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "m.mp4",
+      "oshash": "m-oshash",
+      "path": "<folder>/m.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 1536000,
+      "size_human": "1.5 MB"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 4.0,
+     "files": 3,
+     "order": "size_ascending",
+     "prefetched": 3,
+     "total_bytes": 1538047
+    }
+   },
+   "label": "sizes in each unit",
+   "result": {
+    "ok": {
+     "<folder>/k.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "k.mp4",
+      "oshash": "k-oshash",
+      "path": "<folder>/k.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 1023,
+      "size_human": "1023.0 B"
+     },
+     "<folder>/l.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "l.mp4",
+      "oshash": "l-oshash",
+      "path": "<folder>/l.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 1024,
+      "size_human": "1.0 KB"
+     },
+     "<folder>/m.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "m.mp4",
+      "oshash": "m-oshash",
+      "path": "<folder>/m.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 1536000,
+      "size_human": "1.5 MB"
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "oshash_file",
+     "<folder>/a.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/b.mp4"
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/a.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/b.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      10,
+      "a.mp4",
+      "Reading file details 1/10"
+     ]
+    ],
+    [
+     "report",
+     [
+      2,
+      10,
+      "b.mp4",
+      "Reading file details 2/10"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 3.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 2005
+      }
+     }
+    ]
+   ],
+   "final_state": {
+    "file_manifest": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 3.0,
+     "files": 2,
+     "order": "size_ascending",
+     "prefetched": 2,
+     "total_bytes": 2005
+    }
+   },
+   "label": "another total",
+   "result": {
+    "ok": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    }
+   },
+   "total": 10
+  },
+  {
+   "calls": [
+    [
+     "oshash_file",
+     "<folder>/g0.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/g1.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/g2.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/g3.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/g4.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/g5.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/g6.mp4"
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/g0.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/g1.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/g2.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/g3.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/g4.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/g5.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/g6.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      7,
+      "g0.mp4",
+      "Reading file details 1/7"
+     ]
+    ],
+    [
+     "report",
+     [
+      2,
+      7,
+      "g1.mp4",
+      "Reading file details 2/7"
+     ]
+    ],
+    [
+     "report",
+     [
+      3,
+      7,
+      "g2.mp4",
+      "Reading file details 3/7"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/g0.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "g0.mp4",
+        "oshash": "g0-oshash",
+        "path": "<folder>/g0.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       },
+       "<folder>/g1.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "g1.mp4",
+        "oshash": "g1-oshash",
+        "path": "<folder>/g1.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       },
+       "<folder>/g2.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "g2.mp4",
+        "oshash": "g2-oshash",
+        "path": "<folder>/g2.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       }
+      }
+     }
+    ],
+    [
+     "report",
+     [
+      4,
+      7,
+      "g3.mp4",
+      "Reading file details 4/7"
+     ]
+    ],
+    [
+     "report",
+     [
+      5,
+      7,
+      "g4.mp4",
+      "Reading file details 5/7"
+     ]
+    ],
+    [
+     "report",
+     [
+      6,
+      7,
+      "g5.mp4",
+      "Reading file details 6/7"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/g0.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "g0.mp4",
+        "oshash": "g0-oshash",
+        "path": "<folder>/g0.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       },
+       "<folder>/g1.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "g1.mp4",
+        "oshash": "g1-oshash",
+        "path": "<folder>/g1.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       },
+       "<folder>/g2.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "g2.mp4",
+        "oshash": "g2-oshash",
+        "path": "<folder>/g2.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       },
+       "<folder>/g3.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "g3.mp4",
+        "oshash": "g3-oshash",
+        "path": "<folder>/g3.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       },
+       "<folder>/g4.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "g4.mp4",
+        "oshash": "g4-oshash",
+        "path": "<folder>/g4.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       },
+       "<folder>/g5.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "g5.mp4",
+        "oshash": "g5-oshash",
+        "path": "<folder>/g5.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       }
+      }
+     }
+    ],
+    [
+     "report",
+     [
+      7,
+      7,
+      "g6.mp4",
+      "Reading file details 7/7"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/g0.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "g0.mp4",
+        "oshash": "g0-oshash",
+        "path": "<folder>/g0.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       },
+       "<folder>/g1.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "g1.mp4",
+        "oshash": "g1-oshash",
+        "path": "<folder>/g1.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       },
+       "<folder>/g2.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "g2.mp4",
+        "oshash": "g2-oshash",
+        "path": "<folder>/g2.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       },
+       "<folder>/g3.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "g3.mp4",
+        "oshash": "g3-oshash",
+        "path": "<folder>/g3.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       },
+       "<folder>/g4.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "g4.mp4",
+        "oshash": "g4-oshash",
+        "path": "<folder>/g4.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       },
+       "<folder>/g5.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "g5.mp4",
+        "oshash": "g5-oshash",
+        "path": "<folder>/g5.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       },
+       "<folder>/g6.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "g6.mp4",
+        "oshash": "g6-oshash",
+        "path": "<folder>/g6.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/g0.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "g0.mp4",
+        "oshash": "g0-oshash",
+        "path": "<folder>/g0.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       },
+       "<folder>/g1.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "g1.mp4",
+        "oshash": "g1-oshash",
+        "path": "<folder>/g1.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       },
+       "<folder>/g2.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "g2.mp4",
+        "oshash": "g2-oshash",
+        "path": "<folder>/g2.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       },
+       "<folder>/g3.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "g3.mp4",
+        "oshash": "g3-oshash",
+        "path": "<folder>/g3.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       },
+       "<folder>/g4.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "g4.mp4",
+        "oshash": "g4-oshash",
+        "path": "<folder>/g4.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       },
+       "<folder>/g5.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "g5.mp4",
+        "oshash": "g5-oshash",
+        "path": "<folder>/g5.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       },
+       "<folder>/g6.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "g6.mp4",
+        "oshash": "g6-oshash",
+        "path": "<folder>/g6.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 3,
+        "size_human": "3.0 B"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 8.0,
+       "files": 7,
+       "order": "size_ascending",
+       "prefetched": 7,
+       "total_bytes": 21
+      }
+     }
+    ]
+   ],
+   "files": [
+    {
+     "name": "g0.mp4",
+     "size": 3
+    },
+    {
+     "name": "g1.mp4",
+     "size": 3
+    },
+    {
+     "name": "g2.mp4",
+     "size": 3
+    },
+    {
+     "name": "g3.mp4",
+     "size": 3
+    },
+    {
+     "name": "g4.mp4",
+     "size": 3
+    },
+    {
+     "name": "g5.mp4",
+     "size": 3
+    },
+    {
+     "name": "g6.mp4",
+     "size": 3
+    }
+   ],
+   "final_state": {
+    "file_manifest": {
+     "<folder>/g0.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "g0.mp4",
+      "oshash": "g0-oshash",
+      "path": "<folder>/g0.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 3,
+      "size_human": "3.0 B"
+     },
+     "<folder>/g1.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "g1.mp4",
+      "oshash": "g1-oshash",
+      "path": "<folder>/g1.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 3,
+      "size_human": "3.0 B"
+     },
+     "<folder>/g2.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "g2.mp4",
+      "oshash": "g2-oshash",
+      "path": "<folder>/g2.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 3,
+      "size_human": "3.0 B"
+     },
+     "<folder>/g3.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "g3.mp4",
+      "oshash": "g3-oshash",
+      "path": "<folder>/g3.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 3,
+      "size_human": "3.0 B"
+     },
+     "<folder>/g4.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "g4.mp4",
+      "oshash": "g4-oshash",
+      "path": "<folder>/g4.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 3,
+      "size_human": "3.0 B"
+     },
+     "<folder>/g5.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "g5.mp4",
+      "oshash": "g5-oshash",
+      "path": "<folder>/g5.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 3,
+      "size_human": "3.0 B"
+     },
+     "<folder>/g6.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "g6.mp4",
+      "oshash": "g6-oshash",
+      "path": "<folder>/g6.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 3,
+      "size_human": "3.0 B"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 8.0,
+     "files": 7,
+     "order": "size_ascending",
+     "prefetched": 7,
+     "total_bytes": 21
+    }
+   },
+   "label": "seven files at once",
+   "parallel": 7,
+   "result": {
+    "ok": {
+     "<folder>/g0.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "g0.mp4",
+      "oshash": "g0-oshash",
+      "path": "<folder>/g0.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 3,
+      "size_human": "3.0 B"
+     },
+     "<folder>/g1.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "g1.mp4",
+      "oshash": "g1-oshash",
+      "path": "<folder>/g1.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 3,
+      "size_human": "3.0 B"
+     },
+     "<folder>/g2.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "g2.mp4",
+      "oshash": "g2-oshash",
+      "path": "<folder>/g2.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 3,
+      "size_human": "3.0 B"
+     },
+     "<folder>/g3.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "g3.mp4",
+      "oshash": "g3-oshash",
+      "path": "<folder>/g3.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 3,
+      "size_human": "3.0 B"
+     },
+     "<folder>/g4.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "g4.mp4",
+      "oshash": "g4-oshash",
+      "path": "<folder>/g4.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 3,
+      "size_human": "3.0 B"
+     },
+     "<folder>/g5.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "g5.mp4",
+      "oshash": "g5-oshash",
+      "path": "<folder>/g5.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 3,
+      "size_human": "3.0 B"
+     },
+     "<folder>/g6.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "g6.mp4",
+      "oshash": "g6-oshash",
+      "path": "<folder>/g6.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 3,
+      "size_human": "3.0 B"
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "oshash_file",
+     "<folder>/a.mp4"
+    ],
+    [
+     "oshash_file",
+     "<folder>/b.mp4"
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/a.mp4"
+     ]
+    ],
+    [
+     "probe",
+     [
+      "/usr/bin/ffprobe",
+      "<folder>/b.mp4"
+     ]
+    ]
+   ],
+   "events": [
+    [
+     "report",
+     [
+      1,
+      2,
+      "a.mp4",
+      "Reading file details 1/2"
+     ]
+    ],
+    [
+     "report",
+     [
+      2,
+      2,
+      "b.mp4",
+      "Reading file details 2/2"
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      }
+     }
+    ],
+    [
+     "save_state",
+     {
+      "file_manifest": {
+       "<folder>/a.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "a.mp4",
+        "oshash": "a-oshash",
+        "path": "<folder>/a.mp4",
+        "probe": {
+         "audio_codec": "aac",
+         "bitrate": null,
+         "codec": null,
+         "duration": 12.5,
+         "format_name": "mp4",
+         "height": 1080,
+         "video_codec": "h264",
+         "width": 1920
+        },
+        "size": 5,
+        "size_human": "5.0 B"
+       },
+       "<folder>/b.mp4": {
+        "caption": "",
+        "metadata_status": "READY",
+        "mtime": 1700000000.1234567,
+        "name": "b.mp4",
+        "oshash": "b-oshash",
+        "path": "<folder>/b.mp4",
+        "probe": {
+         "audio_codec": null,
+         "bitrate": null,
+         "codec": "mpeg4",
+         "duration": 3.0,
+         "format_name": null,
+         "height": 480,
+         "video_codec": null,
+         "width": 640
+        },
+        "size": 2000,
+        "size_human": "2.0 KB"
+       }
+      },
+      "manifest_summary": {
+       "elapsed_seconds": 3.0,
+       "files": 2,
+       "order": "size_ascending",
+       "prefetched": 2,
+       "total_bytes": 2005
+      }
+     }
+    ]
+   ],
+   "final_state": {
+    "file_manifest": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    },
+    "manifest_summary": {
+     "elapsed_seconds": 3.0,
+     "files": 2,
+     "order": "size_ascending",
+     "prefetched": 2,
+     "total_bytes": 2005
+    }
+   },
+   "label": "one file at a time",
+   "parallel": 1,
+   "result": {
+    "ok": {
+     "<folder>/a.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "a.mp4",
+      "oshash": "a-oshash",
+      "path": "<folder>/a.mp4",
+      "probe": {
+       "audio_codec": "aac",
+       "bitrate": null,
+       "codec": null,
+       "duration": 12.5,
+       "format_name": "mp4",
+       "height": 1080,
+       "video_codec": "h264",
+       "width": 1920
+      },
+      "size": 5,
+      "size_human": "5.0 B"
+     },
+     "<folder>/b.mp4": {
+      "caption": "",
+      "metadata_status": "READY",
+      "mtime": 1700000000.1234567,
+      "name": "b.mp4",
+      "oshash": "b-oshash",
+      "path": "<folder>/b.mp4",
+      "probe": {
+       "audio_codec": null,
+       "bitrate": null,
+       "codec": "mpeg4",
+       "duration": 3.0,
+       "format_name": null,
+       "height": 480,
+       "video_codec": null,
+       "width": 640
+      },
+      "size": 2000,
+      "size_human": "2.0 KB"
+     }
+    }
+   }
+  }
+ ]
+}

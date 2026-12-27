@@ -142,30 +142,12 @@ def register(router, *, db, require_auth, resources=None, playback_state=None, p
                 playing_delta = max(0.0, float(data.get('watch_delta') or 0))
             except Exception:
                 raise HTTPException(400, 'channel_id, message_id, position and duration are required')
-            with db.lock:
-                row = db.conn.execute('SELECT id FROM media WHERE source_channel=? AND source_message_id=?', (channel_id, message_id)).fetchone()
-                if not row:
-                    return {'ok': False, 'stored': False}
-                media_id = int(row['id'])
-                now = _iso_now()
-                existing = db.conn.execute('SELECT play_count,total_watch_seconds FROM watch_history WHERE media_id=?', (media_id,)).fetchone()
-                play_count = int(existing['play_count'] or 0) if existing else 0
-                total = float(existing['total_watch_seconds'] or 0) if existing else 0.0
-                # A small delta is supplied every few seconds; large jumps are ignored to avoid inflating watch time during seeks.
-                total += playing_delta if playing_delta <= 20 else 0
-                completed = int(bool(duration and position >= max(0.0, duration - 10)))
-                if existing is None:
-                    play_count = 1
-                elif position < 5 and playing_delta > 0:
-                    play_count += 1
-                db.conn.execute(
-                    'INSERT INTO watch_history(media_id,position,duration,play_count,total_watch_seconds,last_played_at,completed,updated_at) '
-                    'VALUES(?,?,?,?,?,?,?,?) '
-                    'ON CONFLICT(media_id) DO UPDATE SET position=excluded.position,duration=excluded.duration,play_count=excluded.play_count,total_watch_seconds=excluded.total_watch_seconds,last_played_at=excluded.last_played_at,completed=excluded.completed,updated_at=excluded.updated_at',
-                    (media_id, position, duration, play_count, total, now, completed, now)
-                )
-                db.conn.commit()
-            return {'ok': True, 'stored': True, 'completed': bool(completed)}
+            from ..core import play_writes
+            out = play_writes.write(db, {'op': 'progress', 'channel': channel_id, 'message': message_id, 'position': position,
+                                         'duration': duration, 'delta': playing_delta, 'now': _iso_now()})
+            if not out.get('stored'):
+                return {'ok': False, 'stored': False}
+            return {'ok': True, 'stored': True, 'completed': bool(out.get('completed'))}
         return await asyncio.to_thread(_work)
 
     @router.get('/api/play/history/{channel_id}/{message_id}')
@@ -221,32 +203,20 @@ def register(router, *, db, require_auth, resources=None, playback_state=None, p
             title = str(data.get('title') or '').strip()[:160]
             note = str(data.get('note') or '').strip()[:500]
             tag = str(data.get('tag') or '').strip()[:80]
-            with db.lock:
-                if not db.conn.execute('SELECT 1 FROM media WHERE id=?', (int(media_id),)).fetchone():
-                    raise HTTPException(404, 'Media not found')
-                now = _iso_now()
-                cur = db.conn.execute('INSERT INTO scene_markers(media_id,position,title,note,tag,created_at,updated_at) VALUES(?,?,?,?,?,?,?)', (int(media_id),position,title,note,tag,now,now))
-                db.conn.commit()
-                marker_id = int(cur.lastrowid)
+            from ..core import play_writes
+            now = _iso_now()
+            out = play_writes.write(db, {'op': 'marker_add', 'media_id': int(media_id), 'position': position, 'title': title, 'note': note, 'tag': tag, 'now': now})
+            if not out.get('found'):
+                raise HTTPException(404, 'Media not found')
+            marker_id = int(out['id'])
             return {'ok': True, 'marker': {'id': marker_id, 'media_id': int(media_id), 'position': position, 'title': title, 'note': note, 'tag': tag, 'created_at': now, 'updated_at': now}}
         return await asyncio.to_thread(_work)
 
     @router.delete('/api/media/{media_id}/markers/{marker_id}')
     def delete_marker(media_id: int, marker_id: int, request: Request):
         require_auth(request)
-        with db.lock:
-            marker = db.conn.execute('SELECT source FROM scene_markers WHERE id=? AND media_id=?', (int(marker_id), int(media_id))).fetchone()
-            db.conn.execute('DELETE FROM scene_markers WHERE id=? AND media_id=?', (int(marker_id), int(media_id)))
-            # Keep deliberate provider-marker deletions from being undone by the
-            # automatic empty-list repair. The user can still choose Refresh.
-            if marker and str(marker['source'] or 'local').casefold() == 'provider':
-                now = _iso_now()
-                db.conn.execute(
-                    "INSERT INTO provider_sync_state(provider,entity_type,last_sync_at,status,error,request_count,updated_at) VALUES(?,?,?,?,?,?,?) "
-                    "ON CONFLICT(provider,entity_type) DO UPDATE SET status=excluded.status,error=excluded.error,updated_at=excluded.updated_at",
-                    ('theporndb', f'scene_markers:{int(media_id)}', now, 'USER_MODIFIED', 'Provider markers were manually removed; use explicit refresh to re-import them.', 0, now),
-                )
-            db.conn.commit()
+        from ..core import play_writes
+        play_writes.write(db, {'op': 'marker_remove', 'media_id': int(media_id), 'marker_id': int(marker_id), 'now': _iso_now()})
         return {'ok': True}
 
 
@@ -301,18 +271,12 @@ def register(router, *, db, require_auth, resources=None, playback_state=None, p
     @router.post('/api/entities/{kind}/{entity_id}/favorite')
     def toggle_entity_favorite(kind: str, entity_id: int, request: Request):
         require_auth(request)
-        _entity_table(kind)
-        with db.lock:
-            exists = db.conn.execute('SELECT 1 FROM entity_favorites WHERE entity_type=? AND entity_id=?', (kind, int(entity_id))).fetchone()
-            if exists:
-                db.conn.execute('DELETE FROM entity_favorites WHERE entity_type=? AND entity_id=?', (kind, int(entity_id)))
-                fav = False
-            else:
-                if not db.conn.execute(f'SELECT 1 FROM {_entity_table(kind)} WHERE id=?', (int(entity_id),)).fetchone():
-                    raise HTTPException(404, 'Entity not found')
-                db.conn.execute('INSERT INTO entity_favorites(entity_type,entity_id,created_at) VALUES(?,?,?)', (kind, int(entity_id), _iso_now()))
-                fav = True
-            db.conn.commit()
+        table = _entity_table(kind)
+        from ..core import play_writes
+        out = play_writes.write(db, {'op': 'favorite', 'entity_type': kind, 'table': table, 'entity_id': int(entity_id), 'now': _iso_now()})
+        if not out.get('found'):
+            raise HTTPException(404, 'Entity not found')
+        fav = bool(out.get('favorite'))
         return {'ok': True, 'favorite': fav, 'entity_type': kind, 'entity_id': int(entity_id)}
 
     @router.get('/api/entities/{kind}/{entity_id}/favorite')

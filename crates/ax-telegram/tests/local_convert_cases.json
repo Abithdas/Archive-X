@@ -1,0 +1,2550 @@
+{
+ "convert": [
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "print",
+     "  Format check: container=mov | video=h264 | audio=aac | target=MP4 + (H.264/H.265) + AAC | COMPATIBLE"
+    ],
+    [
+     "find_ffmpeg"
+    ],
+    [
+     "print",
+     "  Conversion path: FFmpeg lossless remux H.264/H.265 + AAC (+faststart)."
+    ],
+    [
+     "run_ffmpeg",
+     [
+      "/bin/ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-progress",
+      "pipe:1",
+      "-nostats",
+      "-y",
+      "-i",
+      "/in/v.mkv",
+      "-map",
+      "0:v:0",
+      "-map",
+      "0:a:0",
+      "-c",
+      "copy",
+      "-movflags",
+      "+faststart",
+      "/out/v.mp4"
+     ],
+     12.5,
+     "REMUX"
+    ],
+    [
+     "probe_internal",
+     "/out/v.mp4"
+    ]
+   ],
+   "internal": [
+    {
+     "audio_codec": "AAC",
+     "duration": 12.5,
+     "format_name": " MOV ",
+     "video_codec": "H264"
+    },
+    {
+     "audio_codec": "aac",
+     "duration": 5.0,
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   ],
+   "label": "already streamable",
+   "result": {
+    "ok": {
+     "audio_codec": "aac",
+     "duration": 5.0,
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "print",
+     "  Format check: container=matroska | video=hevc | audio=opus | target=MP4 + (H.264/H.265) + AAC | NORMALIZE REQUIRED"
+    ],
+    [
+     "print",
+     "  Conversion path: INTERNAL PyAV preserve H.264/H.265; encode AAC."
+    ],
+    [
+     "transcode",
+     "/in/v.mkv",
+     "/out/v.mp4",
+     true
+    ],
+    [
+     "probe_internal",
+     "/out/v.mp4"
+    ]
+   ],
+   "internal": [
+    {
+     "audio_codec": "opus",
+     "duration": "7",
+     "format_name": "matroska",
+     "video_codec": "hevc"
+    },
+    {
+     "audio_codec": "aac",
+     "duration": 5.0,
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   ],
+   "label": "keep the video, encode the audio",
+   "result": {
+    "ok": {
+     "audio_codec": "aac",
+     "duration": 5.0,
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "print",
+     "  Format check: container=webm | video=vp9 | audio=opus | target=MP4 + (H.264/H.265) + AAC | NORMALIZE REQUIRED"
+    ],
+    [
+     "print",
+     "  Conversion path: INTERNAL PyAV transcode video to H.264 + AAC."
+    ],
+    [
+     "transcode",
+     "/in/v.mkv",
+     "/out/v.mp4",
+     false
+    ],
+    [
+     "probe_internal",
+     "/out/v.mp4"
+    ]
+   ],
+   "internal": [
+    {
+     "audio_codec": "opus",
+     "format_name": "webm",
+     "video_codec": "vp9"
+    },
+    {
+     "audio_codec": "aac",
+     "duration": 5.0,
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   ],
+   "label": "transcode everything",
+   "result": {
+    "ok": {
+     "audio_codec": "aac",
+     "duration": 5.0,
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "print",
+     "  Format check: container=avi | video=none | audio=none | target=MP4 + (H.264/H.265) + AAC | NORMALIZE REQUIRED"
+    ],
+    [
+     "print",
+     "  Conversion path: INTERNAL PyAV transcode video to H.264 + AAC."
+    ],
+    [
+     "transcode",
+     "/in/v.mkv",
+     "/out/v.mp4",
+     false
+    ],
+    [
+     "probe_internal",
+     "/out/v.mp4"
+    ]
+   ],
+   "internal": [
+    {
+     "format_name": "avi"
+    },
+    {
+     "audio_codec": "aac",
+     "duration": 5.0,
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   ],
+   "label": "no video codec",
+   "result": {
+    "ok": {
+     "audio_codec": "aac",
+     "duration": 5.0,
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "print",
+     "  Format check: container=mp4 | video=avc1 | audio=none | target=MP4 + (H.264/H.265) + AAC | NORMALIZE REQUIRED"
+    ],
+    [
+     "find_ffmpeg"
+    ],
+    [
+     "print",
+     "  Internal PyAV unavailable for this operation; using external FFmpeg fallback: internal PyAV path does not synthesize a silent AAC source"
+    ],
+    [
+     "run_ffmpeg",
+     [
+      "/bin/ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-progress",
+      "pipe:1",
+      "-nostats",
+      "-y",
+      "-i",
+      "/in/v.mkv",
+      "-f",
+      "lavfi",
+      "-i",
+      "anullsrc=r=48000:cl=stereo",
+      "-map",
+      "0:v:0",
+      "-map",
+      "1:a:0",
+      "-c:v",
+      "copy",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "128k",
+      "-shortest",
+      "-movflags",
+      "+faststart",
+      "/out/v.mp4"
+     ],
+     3.0,
+     "ADD AAC"
+    ],
+    [
+     "probe_internal",
+     "/out/v.mp4"
+    ]
+   ],
+   "internal": [
+    {
+     "duration": 3,
+     "format_name": "mp4",
+     "video_codec": "avc1"
+    },
+    {
+     "audio_codec": "aac",
+     "duration": 5.0,
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   ],
+   "label": "supported video without audio",
+   "result": {
+    "ok": {
+     "audio_codec": "aac",
+     "duration": 5.0,
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "print",
+     "  Format check: container=avi | video=mpeg4 | audio=none | target=MP4 + (H.264/H.265) + AAC | NORMALIZE REQUIRED"
+    ],
+    [
+     "print",
+     "  Conversion path: INTERNAL PyAV transcode video to H.264 + AAC."
+    ],
+    [
+     "transcode",
+     "/in/v.mkv",
+     "/out/v.mp4",
+     false
+    ],
+    [
+     "find_ffmpeg"
+    ],
+    [
+     "print",
+     "  Internal PyAV unavailable for this operation; using external FFmpeg fallback: no encoder"
+    ],
+    [
+     "run_ffmpeg",
+     [
+      "/bin/ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-progress",
+      "pipe:1",
+      "-nostats",
+      "-y",
+      "-i",
+      "/in/v.mkv",
+      "-f",
+      "lavfi",
+      "-i",
+      "anullsrc=r=48000:cl=stereo",
+      "-map",
+      "0:v:0",
+      "-map",
+      "1:a:0",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "medium",
+      "-crf",
+      "23",
+      "-pix_fmt",
+      "yuv420p",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "128k",
+      "-shortest",
+      "-movflags",
+      "+faststart",
+      "/out/v.mp4"
+     ],
+     3.0,
+     "CONVERT"
+    ],
+    [
+     "probe_internal",
+     "/out/v.mp4"
+    ]
+   ],
+   "faults": {
+    "transcode": {
+     "class": "RuntimeError",
+     "text": "no encoder"
+    }
+   },
+   "internal": [
+    {
+     "duration": 3,
+     "format_name": "avi",
+     "video_codec": "mpeg4"
+    },
+    {
+     "audio_codec": "aac",
+     "duration": 5.0,
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   ],
+   "label": "no audio and an odd video",
+   "result": {
+    "ok": {
+     "audio_codec": "aac",
+     "duration": 5.0,
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "print",
+     "  Format check: container=avi | video=mpeg4 | audio=mp3 | target=MP4 + (H.264/H.265) + AAC | NORMALIZE REQUIRED"
+    ],
+    [
+     "print",
+     "  Conversion path: INTERNAL PyAV transcode video to H.264 + AAC."
+    ],
+    [
+     "transcode",
+     "/in/v.mkv",
+     "/out/v.mp4",
+     false
+    ],
+    [
+     "find_ffmpeg"
+    ],
+    [
+     "print",
+     "  Internal PyAV unavailable for this operation; using external FFmpeg fallback: no encoder"
+    ],
+    [
+     "run_ffmpeg",
+     [
+      "/bin/ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-progress",
+      "pipe:1",
+      "-nostats",
+      "-y",
+      "-i",
+      "/in/v.mkv",
+      "-map",
+      "0:v:0",
+      "-map",
+      "0:a:0",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "medium",
+      "-crf",
+      "23",
+      "-pix_fmt",
+      "yuv420p",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "128k",
+      "-movflags",
+      "+faststart",
+      "/out/v.mp4"
+     ],
+     0.0,
+     "CONVERT"
+    ],
+    [
+     "probe_internal",
+     "/out/v.mp4"
+    ]
+   ],
+   "faults": {
+    "transcode": {
+     "class": "RuntimeError",
+     "text": "no encoder"
+    }
+   },
+   "internal": [
+    {
+     "audio_codec": "mp3",
+     "format_name": "avi",
+     "video_codec": "mpeg4"
+    },
+    {
+     "audio_codec": "aac",
+     "duration": 5.0,
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   ],
+   "label": "an odd video with audio, transcode fails",
+   "result": {
+    "ok": {
+     "audio_codec": "aac",
+     "duration": 5.0,
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "print",
+     "  Format check: container=matroska | video=h265 | audio=ac3 | target=MP4 + (H.264/H.265) + AAC | NORMALIZE REQUIRED"
+    ],
+    [
+     "print",
+     "  Conversion path: INTERNAL PyAV preserve H.264/H.265; encode AAC."
+    ],
+    [
+     "transcode",
+     "/in/v.mkv",
+     "/out/v.mp4",
+     true
+    ],
+    [
+     "find_ffmpeg"
+    ],
+    [
+     "print",
+     "  Internal PyAV unavailable for this operation; using external FFmpeg fallback: disk"
+    ],
+    [
+     "run_ffmpeg",
+     [
+      "/bin/ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-progress",
+      "pipe:1",
+      "-nostats",
+      "-y",
+      "-i",
+      "/in/v.mkv",
+      "-map",
+      "0:v:0",
+      "-map",
+      "0:a:0",
+      "-c:v",
+      "copy",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "128k",
+      "-movflags",
+      "+faststart",
+      "/out/v.mp4"
+     ],
+     0.0,
+     "AUDIO CONVERT"
+    ],
+    [
+     "probe_internal",
+     "/out/v.mp4"
+    ]
+   ],
+   "faults": {
+    "transcode": {
+     "class": "OSError",
+     "text": "disk"
+    }
+   },
+   "internal": [
+    {
+     "audio_codec": "ac3",
+     "format_name": "matroska",
+     "video_codec": "h265"
+    },
+    {
+     "audio_codec": "aac",
+     "duration": 5.0,
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   ],
+   "label": "keep the video, transcode fails",
+   "result": {
+    "ok": {
+     "audio_codec": "aac",
+     "duration": 5.0,
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "print",
+     "  Format check: container=m4v | video=h264 | audio=mp4a | target=MP4 + (H.264/H.265) + AAC | COMPATIBLE"
+    ],
+    [
+     "find_ffmpeg"
+    ],
+    [
+     "print",
+     "  Conversion path: FFmpeg lossless remux H.264/H.265 + AAC (+faststart)."
+    ],
+    [
+     "run_ffmpeg",
+     [
+      "/bin/ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-progress",
+      "pipe:1",
+      "-nostats",
+      "-y",
+      "-i",
+      "/in/v.mkv",
+      "-map",
+      "0:v:0",
+      "-map",
+      "0:a:0",
+      "-c",
+      "copy",
+      "-movflags",
+      "+faststart",
+      "/out/v.mp4"
+     ],
+     0.0,
+     "REMUX"
+    ],
+    [
+     "find_ffmpeg"
+    ],
+    [
+     "print",
+     "  Internal PyAV unavailable for this operation; using external FFmpeg fallback: remux broke"
+    ],
+    [
+     "run_ffmpeg",
+     [
+      "/bin/ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-progress",
+      "pipe:1",
+      "-nostats",
+      "-y",
+      "-i",
+      "/in/v.mkv",
+      "-map",
+      "0:v:0",
+      "-map",
+      "0:a:0",
+      "-c",
+      "copy",
+      "-movflags",
+      "+faststart",
+      "/out/v.mp4"
+     ],
+     0.0,
+     "REMUX"
+    ]
+   ],
+   "faults": {
+    "ffmpeg": {
+     "class": "RuntimeError",
+     "text": "remux broke"
+    }
+   },
+   "internal": [
+    {
+     "audio_codec": "mp4a",
+     "format_name": "m4v",
+     "video_codec": "h264"
+    },
+    {
+     "audio_codec": "aac",
+     "duration": 5.0,
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   ],
+   "label": "the remux fails, then the fallback",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "remux broke"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "print",
+     "  Format check: container=mp4 | video=h264 | audio=aac | target=MP4 + (H.264/H.265) + AAC | COMPATIBLE"
+    ],
+    [
+     "find_ffmpeg"
+    ],
+    [
+     "find_ffmpeg"
+    ]
+   ],
+   "ffmpeg": [
+    null
+   ],
+   "internal": [
+    {
+     "audio_codec": "aac",
+     "format_name": "mp4",
+     "video_codec": "h264"
+    },
+    {
+     "audio_codec": "aac",
+     "duration": 5.0,
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   ],
+   "label": "no FFmpeg to remux",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Internal PyAV media engine failed and external FFmpeg is unavailable: FFmpeg is required for lossless compatible remux"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "print",
+     "  Format check: container=mp4 | video=h264 | audio=none | target=MP4 + (H.264/H.265) + AAC | NORMALIZE REQUIRED"
+    ],
+    [
+     "find_ffmpeg"
+    ]
+   ],
+   "ffmpeg": [
+    null
+   ],
+   "internal": [
+    {
+     "format_name": "mp4",
+     "video_codec": "h264"
+    },
+    {
+     "audio_codec": "aac",
+     "duration": 5.0,
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   ],
+   "label": "no FFmpeg for the fallback",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Internal PyAV media engine failed and external FFmpeg is unavailable: internal PyAV path does not synthesize a silent AAC source"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "find_ffmpeg"
+    ],
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ],
+    [
+     "print",
+     "  Format check: container=mp4 | video=h264 | audio=aac | target=MP4 + (H.264/H.265) + AAC | COMPATIBLE"
+    ],
+    [
+     "find_ffmpeg"
+    ],
+    [
+     "print",
+     "  Conversion path: FFmpeg lossless remux H.264/H.265 + AAC (+faststart)."
+    ],
+    [
+     "run_ffmpeg",
+     [
+      "/bin/ffmpeg",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-progress",
+      "pipe:1",
+      "-nostats",
+      "-y",
+      "-i",
+      "/in/v.mkv",
+      "-map",
+      "0:v:0",
+      "-map",
+      "0:a:0",
+      "-c",
+      "copy",
+      "-movflags",
+      "+faststart",
+      "/out/v.mp4"
+     ],
+     8.0,
+     "REMUX"
+    ],
+    [
+     "probe_internal",
+     "/out/v.mp4"
+    ],
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/out/v.mp4"
+     ]
+    ]
+   ],
+   "internal": [
+    {
+     "error": {
+      "class": "ImportError",
+      "text": "no av"
+     }
+    },
+    {
+     "error": {
+      "class": "ImportError",
+      "text": "no av"
+     }
+    }
+   ],
+   "label": "the internal probe fails, ffprobe answers",
+   "probes": [
+    {
+     "out": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": 1920, \"height\": 1080, \"avg_frame_rate\": \"30000/1001\", \"pix_fmt\": \"yuv420p\", \"duration\": \"9.5\"}, {\"codec_type\": \"audio\", \"codec_name\": \"aac\"}], \"format\": {\"format_name\": \"mp4\", \"duration\": \"8\"}}"
+    },
+    {
+     "out": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": 1920, \"height\": 1080, \"avg_frame_rate\": \"30000/1001\", \"pix_fmt\": \"yuv420p\", \"duration\": \"9.5\"}, {\"codec_type\": \"audio\", \"codec_name\": \"aac\"}], \"format\": {\"format_name\": \"mov,mp4\"}}"
+    }
+   ],
+   "result": {
+    "ok": {
+     "audio_codec": "aac",
+     "bitrate": 0,
+     "duration": 9.5,
+     "format_name": "mov,mp4",
+     "fps": 29.97002997002997,
+     "has_audio": true,
+     "height": 1080,
+     "pix_fmt": "yuv420p",
+     "video_codec": "h264",
+     "width": 1920
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "find_ffmpeg"
+    ]
+   ],
+   "ffmpeg": [
+    null
+   ],
+   "internal": [
+    {
+     "error": {
+      "class": "ImportError",
+      "text": "no av"
+     }
+    }
+   ],
+   "label": "the internal probe fails without FFmpeg",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Internal PyAV media engine failed: no av"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "find_ffmpeg"
+    ],
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "internal": [
+    {
+     "error": {
+      "class": "ImportError",
+      "text": "no av"
+     }
+    }
+   ],
+   "label": "the internal probe and ffprobe fail",
+   "probes": [
+    {
+     "err": "bad file",
+     "returncode": 1
+    }
+   ],
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Local media probe failed: ffprobe bad file"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ]
+   ],
+   "internal": [
+    {
+     "error": {
+      "class": "KeyboardInterrupt",
+      "text": ""
+     }
+    }
+   ],
+   "label": "stopped while probing",
+   "result": {
+    "error": [
+     "KeyboardInterrupt",
+     ""
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "print",
+     "  Format check: container=webm | video=vp9 | audio=opus | target=MP4 + (H.264/H.265) + AAC | NORMALIZE REQUIRED"
+    ],
+    [
+     "print",
+     "  Conversion path: INTERNAL PyAV transcode video to H.264 + AAC."
+    ],
+    [
+     "transcode",
+     "/in/v.mkv",
+     "/out/v.mp4",
+     false
+    ]
+   ],
+   "faults": {
+    "transcode": {
+     "class": "KeyboardInterrupt",
+     "text": ""
+    }
+   },
+   "internal": [
+    {
+     "audio_codec": "opus",
+     "format_name": "webm",
+     "video_codec": "vp9"
+    },
+    {
+     "audio_codec": "aac",
+     "duration": 5.0,
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   ],
+   "label": "stopped while transcoding",
+   "result": {
+    "error": [
+     "KeyboardInterrupt",
+     ""
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "print",
+     "  Format check: container=webm | video=vp9 | audio=none | target=MP4 + (H.264/H.265) + AAC | NORMALIZE REQUIRED"
+    ],
+    [
+     "print",
+     "  Conversion path: INTERNAL PyAV transcode video to H.264 + AAC."
+    ],
+    [
+     "transcode",
+     "/in/v.mkv",
+     "/out/v.mp4",
+     false
+    ]
+   ],
+   "internal": [
+    {
+     "format_name": "webm",
+     "video_codec": "vp9"
+    },
+    {
+     "audio_codec": "aac",
+     "duration": 5.0,
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   ],
+   "label": "no output",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "FFmpeg produced no usable output file"
+    ]
+   },
+   "size": null
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "print",
+     "  Format check: container=webm | video=vp9 | audio=none | target=MP4 + (H.264/H.265) + AAC | NORMALIZE REQUIRED"
+    ],
+    [
+     "print",
+     "  Conversion path: INTERNAL PyAV transcode video to H.264 + AAC."
+    ],
+    [
+     "transcode",
+     "/in/v.mkv",
+     "/out/v.mp4",
+     false
+    ]
+   ],
+   "internal": [
+    {
+     "format_name": "webm",
+     "video_codec": "vp9"
+    },
+    {
+     "audio_codec": "aac",
+     "duration": 5.0,
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   ],
+   "label": "an empty output",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "FFmpeg produced no usable output file"
+    ]
+   },
+   "size": 0
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "print",
+     "  Format check: container=webm | video=vp9 | audio=none | target=MP4 + (H.264/H.265) + AAC | NORMALIZE REQUIRED"
+    ],
+    [
+     "print",
+     "  Conversion path: INTERNAL PyAV transcode video to H.264 + AAC."
+    ],
+    [
+     "transcode",
+     "/in/v.mkv",
+     "/out/v.mp4",
+     false
+    ],
+    [
+     "probe_internal",
+     "/out/v.mp4"
+    ]
+   ],
+   "internal": [
+    {
+     "format_name": "webm",
+     "video_codec": "vp9"
+    },
+    {
+     "acodec": "mp4a",
+     "format": "MP4,mov",
+     "vcodec": "HEVC"
+    }
+   ],
+   "label": "the output's other keys",
+   "result": {
+    "ok": {
+     "acodec": "mp4a",
+     "format": "MP4,mov",
+     "vcodec": "HEVC"
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "print",
+     "  Format check: container=webm | video=vp9 | audio=none | target=MP4 + (H.264/H.265) + AAC | NORMALIZE REQUIRED"
+    ],
+    [
+     "print",
+     "  Conversion path: INTERNAL PyAV transcode video to H.264 + AAC."
+    ],
+    [
+     "transcode",
+     "/in/v.mkv",
+     "/out/v.mp4",
+     false
+    ],
+    [
+     "probe_internal",
+     "/out/v.mp4"
+    ]
+   ],
+   "internal": [
+    {
+     "format_name": "webm",
+     "video_codec": "vp9"
+    },
+    {
+     "audio_codec": "aac",
+     "format_name": "mp4",
+     "video_codec": "vp9"
+    }
+   ],
+   "label": "the output's video is wrong",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "converted video codec is not H.264/H.265: vp9"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "print",
+     "  Format check: container=webm | video=vp9 | audio=none | target=MP4 + (H.264/H.265) + AAC | NORMALIZE REQUIRED"
+    ],
+    [
+     "print",
+     "  Conversion path: INTERNAL PyAV transcode video to H.264 + AAC."
+    ],
+    [
+     "transcode",
+     "/in/v.mkv",
+     "/out/v.mp4",
+     false
+    ],
+    [
+     "probe_internal",
+     "/out/v.mp4"
+    ]
+   ],
+   "internal": [
+    {
+     "format_name": "webm",
+     "video_codec": "vp9"
+    },
+    {
+     "audio_codec": "aac",
+     "format_name": "mp4"
+    }
+   ],
+   "label": "the output has no video",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "converted video codec is not H.264/H.265: none"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "print",
+     "  Format check: container=webm | video=vp9 | audio=none | target=MP4 + (H.264/H.265) + AAC | NORMALIZE REQUIRED"
+    ],
+    [
+     "print",
+     "  Conversion path: INTERNAL PyAV transcode video to H.264 + AAC."
+    ],
+    [
+     "transcode",
+     "/in/v.mkv",
+     "/out/v.mp4",
+     false
+    ],
+    [
+     "probe_internal",
+     "/out/v.mp4"
+    ]
+   ],
+   "internal": [
+    {
+     "format_name": "webm",
+     "video_codec": "vp9"
+    },
+    {
+     "audio_codec": "opus",
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   ],
+   "label": "the output's audio is wrong",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "converted audio codec is not AAC: opus"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "print",
+     "  Format check: container=webm | video=vp9 | audio=none | target=MP4 + (H.264/H.265) + AAC | NORMALIZE REQUIRED"
+    ],
+    [
+     "print",
+     "  Conversion path: INTERNAL PyAV transcode video to H.264 + AAC."
+    ],
+    [
+     "transcode",
+     "/in/v.mkv",
+     "/out/v.mp4",
+     false
+    ],
+    [
+     "probe_internal",
+     "/out/v.mp4"
+    ]
+   ],
+   "internal": [
+    {
+     "format_name": "webm",
+     "video_codec": "vp9"
+    },
+    {
+     "format_name": "mp4",
+     "video_codec": "h264"
+    }
+   ],
+   "label": "the output has no audio",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "converted audio codec is not AAC: none"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "print",
+     "  Format check: container=webm | video=vp9 | audio=none | target=MP4 + (H.264/H.265) + AAC | NORMALIZE REQUIRED"
+    ],
+    [
+     "print",
+     "  Conversion path: INTERNAL PyAV transcode video to H.264 + AAC."
+    ],
+    [
+     "transcode",
+     "/in/v.mkv",
+     "/out/v.mp4",
+     false
+    ],
+    [
+     "probe_internal",
+     "/out/v.mp4"
+    ]
+   ],
+   "internal": [
+    {
+     "format_name": "webm",
+     "video_codec": "vp9"
+    },
+    {
+     "audio_codec": "aac",
+     "format_name": "mov",
+     "video_codec": "h264"
+    }
+   ],
+   "label": "the output is not MP4",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "converted file is not MP4"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "print",
+     "  Format check: container=webm | video=vp9 | audio=none | target=MP4 + (H.264/H.265) + AAC | NORMALIZE REQUIRED"
+    ],
+    [
+     "print",
+     "  Conversion path: INTERNAL PyAV transcode video to H.264 + AAC."
+    ],
+    [
+     "transcode",
+     "/in/v.mkv",
+     "/out/v.mp4",
+     false
+    ],
+    [
+     "probe_internal",
+     "/out/v.mp4"
+    ],
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/out/v.mp4"
+     ]
+    ]
+   ],
+   "internal": [
+    {
+     "format_name": "webm",
+     "video_codec": "vp9"
+    },
+    {
+     "error": {
+      "class": "ValueError",
+      "text": "x"
+     }
+    }
+   ],
+   "label": "the output's probe fails, ffprobe answers",
+   "probes": [
+    {
+     "out": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": 1920, \"height\": 1080, \"avg_frame_rate\": \"30000/1001\", \"pix_fmt\": \"yuv420p\", \"duration\": \"9.5\"}, {\"codec_type\": \"audio\", \"codec_name\": \"aac\"}], \"format\": {\"format_name\": \"mp4\"}}"
+    }
+   ],
+   "result": {
+    "ok": {
+     "audio_codec": "aac",
+     "bitrate": 0,
+     "duration": 9.5,
+     "format_name": "mp4",
+     "fps": 29.97002997002997,
+     "has_audio": true,
+     "height": 1080,
+     "pix_fmt": "yuv420p",
+     "video_codec": "h264",
+     "width": 1920
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "probe_internal",
+     "/in/v.mkv"
+    ],
+    [
+     "print",
+     "  Format check: container=webm | video=vp9 | audio=none | target=MP4 + (H.264/H.265) + AAC | NORMALIZE REQUIRED"
+    ],
+    [
+     "print",
+     "  Conversion path: INTERNAL PyAV transcode video to H.264 + AAC."
+    ],
+    [
+     "transcode",
+     "/in/v.mkv",
+     "/out/v.mp4",
+     false
+    ],
+    [
+     "probe_internal",
+     "/out/v.mp4"
+    ]
+   ],
+   "ffprobe": null,
+   "internal": [
+    {
+     "format_name": "webm",
+     "video_codec": "vp9"
+    },
+    {
+     "error": {
+      "class": "ValueError",
+      "text": "x"
+     }
+    }
+   ],
+   "label": "the output's probe fails without ffprobe",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Local media probe failed: neither PyAV nor ffprobe is available"
+    ]
+   }
+  }
+ ],
+ "ffmpeg": [
+  {
+   "calls": [
+    [
+     "popen",
+     [
+      "ffmpeg",
+      "-i",
+      "in"
+     ]
+    ],
+    [
+     "tracked",
+     "FFmpeg · REMUX",
+     "ffmpeg"
+    ],
+    [
+     "set_progress",
+     0.1
+    ],
+    [
+     "progress",
+     0.1
+    ],
+    [
+     "set_progress",
+     0.10500000000000001
+    ],
+    [
+     "set_progress",
+     0.11000000000000001
+    ],
+    [
+     "progress",
+     0.11000000000000001
+    ],
+    [
+     "set_progress",
+     0.5
+    ],
+    [
+     "progress",
+     0.5
+    ],
+    [
+     "set_progress",
+     0.0
+    ],
+    [
+     "set_progress",
+     1.0
+    ],
+    [
+     "progress",
+     1.0
+    ],
+    [
+     "progress",
+     1.0
+    ]
+   ],
+   "duration": 10.0,
+   "label": "REMUX",
+   "result": {
+    "ok": true
+   },
+   "stdout": [
+    "frame=1",
+    "out_time_us=1000000",
+    "out_time_us=1050000",
+    "out_time_ms=1100000",
+    "out_time=00:00:05.000000",
+    "out_time=N/A",
+    "out_time_us=20000000",
+    "progress=continue",
+    "progress=end",
+    "  out_time_us = 3",
+    "bad line"
+   ]
+  },
+  {
+   "calls": [
+    [
+     "popen",
+     [
+      "ffmpeg",
+      "-i",
+      "in"
+     ]
+    ],
+    [
+     "tracked",
+     "FFmpeg · CONVERT",
+     "ffmpeg"
+    ],
+    [
+     "progress",
+     1.0
+    ]
+   ],
+   "duration": 0.0,
+   "label": "CONVERT",
+   "result": {
+    "ok": true
+   },
+   "stdout": [
+    "out_time_us=1000000",
+    "progress=end"
+   ]
+  },
+  {
+   "calls": [
+    [
+     "popen",
+     [
+      "ffmpeg",
+      "-i",
+      "in"
+     ]
+    ],
+    [
+     "tracked",
+     "FFmpeg · CONVERT",
+     "ffmpeg"
+    ]
+   ],
+   "duration": 100.0,
+   "label": "CONVERT",
+   "on_progress": false,
+   "result": {
+    "ok": true
+   },
+   "stdout": [
+    "out_time_us=1000000",
+    "progress=end"
+   ]
+  },
+  {
+   "calls": [
+    [
+     "popen",
+     [
+      "ffmpeg",
+      "-i",
+      "in"
+     ]
+    ],
+    [
+     "tracked",
+     "FFmpeg · ADD AAC",
+     "ffmpeg"
+    ],
+    [
+     "set_progress",
+     0.01
+    ],
+    [
+     "progress",
+     0.01
+    ],
+    [
+     "set_progress",
+     0.02
+    ],
+    [
+     "progress",
+     0.02
+    ],
+    [
+     "set_progress",
+     0.03
+    ],
+    [
+     "set_progress",
+     0.375
+    ],
+    [
+     "progress",
+     0.375
+    ],
+    [
+     "set_progress",
+     0.0
+    ],
+    [
+     "set_progress",
+     0.0
+    ],
+    [
+     "set_progress",
+     0.0
+    ]
+   ],
+   "duration": 4.0,
+   "label": "ADD AAC",
+   "result": {
+    "ok": true
+   },
+   "stdout": [
+    "out_time_us=40000",
+    "out_time_us=80000",
+    "out_time_us=120000",
+    "out_time=0:0:1.5",
+    "out_time=01:00",
+    "out_time_us=-5",
+    "out_time_us=abc"
+   ]
+  },
+  {
+   "calls": [
+    [
+     "popen",
+     [
+      "ffmpeg",
+      "-i",
+      "in"
+     ]
+    ],
+    [
+     "tracked",
+     "FFmpeg · AUDIO CONVERT",
+     "ffmpeg"
+    ],
+    [
+     "set_progress",
+     0.3333333333333333
+    ],
+    [
+     "progress",
+     0.3333333333333333
+    ]
+   ],
+   "duration": 3.0,
+   "label": "AUDIO CONVERT",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Local media preparation failed (AUDIO CONVERT): FFmpeg two | three | four | five | six | seven"
+    ]
+   },
+   "returncode": 1,
+   "stderr": [
+    "one",
+    "",
+    "two  ",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven"
+   ],
+   "stdout": [
+    "out_time_us=1000000"
+   ]
+  },
+  {
+   "calls": [
+    [
+     "popen",
+     [
+      "ffmpeg",
+      "-i",
+      "in"
+     ]
+    ],
+    [
+     "tracked",
+     "FFmpeg · REMUX",
+     "ffmpeg"
+    ]
+   ],
+   "duration": 3.0,
+   "label": "REMUX",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Local media preparation failed (REMUX): FFmpeg exit code 234"
+    ]
+   },
+   "returncode": 234,
+   "stderr": [],
+   "stdout": []
+  },
+  {
+   "calls": [
+    [
+     "popen",
+     [
+      "ffmpeg",
+      "-i",
+      "in"
+     ]
+    ],
+    [
+     "tracked",
+     "FFmpeg · REMUX",
+     "ffmpeg"
+    ]
+   ],
+   "duration": 3.0,
+   "label": "REMUX",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Local media preparation failed (REMUX): FFmpeg b"
+    ]
+   },
+   "returncode": 1,
+   "stderr": [
+    "a",
+    "b",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "stdout": []
+  }
+ ],
+ "probe": [
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "label": "a full probe",
+   "out": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": 1920, \"height\": 1080, \"avg_frame_rate\": \"30000/1001\", \"pix_fmt\": \"yuv420p\", \"duration\": \"9.5\"}, {\"codec_type\": \"audio\", \"codec_name\": \"aac\"}], \"format\": {\"duration\": \"12.5\", \"format_name\": \"mov,mp4,m4a\", \"bit_rate\": \"123456.9\"}}",
+   "result": {
+    "ok": {
+     "audio_codec": "aac",
+     "bitrate": 123456,
+     "duration": 12.5,
+     "format_name": "mov,mp4,m4a",
+     "fps": 29.97002997002997,
+     "has_audio": true,
+     "height": 1080,
+     "pix_fmt": "yuv420p",
+     "video_codec": "h264",
+     "width": 1920
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "label": "the stream's duration",
+   "out": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": 1920, \"height\": 1080, \"avg_frame_rate\": \"30000/1001\", \"pix_fmt\": \"yuv420p\", \"duration\": \"9.5\"}], \"format\": {\"duration\": \"0\"}}",
+   "result": {
+    "ok": {
+     "audio_codec": "",
+     "bitrate": 0,
+     "duration": 9.5,
+     "format_name": "",
+     "fps": 29.97002997002997,
+     "has_audio": false,
+     "height": 1080,
+     "pix_fmt": "yuv420p",
+     "video_codec": "h264",
+     "width": 1920
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "label": "a cover picture before the video",
+   "out": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"mjpeg\", \"disposition\": {\"attached_pic\": 1}}, {\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": 1920, \"height\": 1080, \"avg_frame_rate\": \"30000/1001\", \"pix_fmt\": \"yuv420p\", \"duration\": \"9.5\"}, {\"codec_type\": \"audio\", \"codec_name\": \"aac\"}], \"format\": {}}",
+   "result": {
+    "ok": {
+     "audio_codec": "aac",
+     "bitrate": 0,
+     "duration": 9.5,
+     "format_name": "",
+     "fps": 29.97002997002997,
+     "has_audio": true,
+     "height": 1080,
+     "pix_fmt": "yuv420p",
+     "video_codec": "h264",
+     "width": 1920
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "label": "nothing but a cover",
+   "out": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"png\", \"disposition\": {\"attached_pic\": true}}, {\"codec_type\": \"audio\"}], \"format\": {}}",
+   "result": {
+    "ok": {
+     "audio_codec": "",
+     "bitrate": 0,
+     "duration": 0.0,
+     "format_name": "",
+     "fps": 0.0,
+     "has_audio": true,
+     "height": 0,
+     "pix_fmt": "",
+     "video_codec": "",
+     "width": 0
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "label": "odd frame rates",
+   "out": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": 1920, \"height\": 1080, \"avg_frame_rate\": \"0/0\", \"pix_fmt\": \"yuv420p\", \"duration\": \"9.5\"}], \"format\": {}}",
+   "result": {
+    "ok": {
+     "audio_codec": "",
+     "bitrate": 0,
+     "duration": 9.5,
+     "format_name": "",
+     "fps": 0.0,
+     "has_audio": false,
+     "height": 1080,
+     "pix_fmt": "yuv420p",
+     "video_codec": "h264",
+     "width": 1920
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "label": "a frame rate without a slash",
+   "out": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": 1920, \"height\": 1080, \"avg_frame_rate\": \"25\", \"pix_fmt\": \"yuv420p\", \"duration\": \"9.5\"}], \"format\": {}}",
+   "result": {
+    "ok": {
+     "audio_codec": "",
+     "bitrate": 0,
+     "duration": 9.5,
+     "format_name": "",
+     "fps": 0.0,
+     "has_audio": false,
+     "height": 1080,
+     "pix_fmt": "yuv420p",
+     "video_codec": "h264",
+     "width": 1920
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "label": "a frame rate that is a number",
+   "out": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": 1920, \"height\": 1080, \"avg_frame_rate\": 25, \"pix_fmt\": \"yuv420p\", \"duration\": \"9.5\"}], \"format\": {}}",
+   "result": {
+    "ok": {
+     "audio_codec": "",
+     "bitrate": 0,
+     "duration": 9.5,
+     "format_name": "",
+     "fps": 0.0,
+     "has_audio": false,
+     "height": 1080,
+     "pix_fmt": "yuv420p",
+     "video_codec": "h264",
+     "width": 1920
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "label": "a frame rate with words",
+   "out": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": 1920, \"height\": 1080, \"avg_frame_rate\": \"x/2\", \"pix_fmt\": \"yuv420p\", \"duration\": \"9.5\"}], \"format\": {}}",
+   "result": {
+    "ok": {
+     "audio_codec": "",
+     "bitrate": 0,
+     "duration": 9.5,
+     "format_name": "",
+     "fps": 0.0,
+     "has_audio": false,
+     "height": 1080,
+     "pix_fmt": "yuv420p",
+     "video_codec": "h264",
+     "width": 1920
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "label": "sizes as text",
+   "out": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": \" 640 \", \"height\": 480.9, \"avg_frame_rate\": \"30000/1001\", \"pix_fmt\": \"yuv420p\", \"duration\": \"9.5\"}], \"format\": {}}",
+   "result": {
+    "ok": {
+     "audio_codec": "",
+     "bitrate": 0,
+     "duration": 9.5,
+     "format_name": "",
+     "fps": 29.97002997002997,
+     "has_audio": false,
+     "height": 480,
+     "pix_fmt": "yuv420p",
+     "video_codec": "h264",
+     "width": 640
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "label": "a size that is not a number",
+   "out": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": \"wide\", \"height\": 1080, \"avg_frame_rate\": \"30000/1001\", \"pix_fmt\": \"yuv420p\", \"duration\": \"9.5\"}], \"format\": {}}",
+   "result": {
+    "error": [
+     "ValueError",
+     "invalid literal for int() with base 10: 'wide'"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "label": "a size that is a list",
+   "out": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": [1], \"height\": 1080, \"avg_frame_rate\": \"30000/1001\", \"pix_fmt\": \"yuv420p\", \"duration\": \"9.5\"}], \"format\": {}}",
+   "result": {
+    "error": [
+     "TypeError",
+     "int() argument must be a string, a bytes-like object or a real number, not 'list'"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "label": "true numbers",
+   "out": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": \"\", \"height\": false, \"avg_frame_rate\": \"30000/1001\", \"pix_fmt\": \"yuv420p\", \"duration\": \"9.5\"}], \"format\": {\"bit_rate\": true, \"duration\": true}}",
+   "result": {
+    "ok": {
+     "audio_codec": "",
+     "bitrate": 1,
+     "duration": 1.0,
+     "format_name": "",
+     "fps": 29.97002997002997,
+     "has_audio": false,
+     "height": 0,
+     "pix_fmt": "yuv420p",
+     "video_codec": "h264",
+     "width": 0
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "label": "a size that is true",
+   "out": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": true, \"height\": 1080, \"avg_frame_rate\": \"30000/1001\", \"pix_fmt\": \"yuv420p\", \"duration\": \"9.5\"}], \"format\": {}}",
+   "result": {
+    "ok": {
+     "audio_codec": "",
+     "bitrate": 0,
+     "duration": 9.5,
+     "format_name": "",
+     "fps": 29.97002997002997,
+     "has_audio": false,
+     "height": 1080,
+     "pix_fmt": "yuv420p",
+     "video_codec": "h264",
+     "width": 1
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "label": "a bit rate that is not a number",
+   "out": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": 1920, \"height\": 1080, \"avg_frame_rate\": \"30000/1001\", \"pix_fmt\": \"yuv420p\", \"duration\": \"9.5\"}], \"format\": {\"bit_rate\": \"N/A\", \"duration\": \"abc\"}}",
+   "result": {
+    "ok": {
+     "audio_codec": "",
+     "bitrate": 0,
+     "duration": 9.5,
+     "format_name": "",
+     "fps": 29.97002997002997,
+     "has_audio": false,
+     "height": 1080,
+     "pix_fmt": "yuv420p",
+     "video_codec": "h264",
+     "width": 1920
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "label": "a bit rate of infinity",
+   "out": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": 1920, \"height\": 1080, \"avg_frame_rate\": \"30000/1001\", \"pix_fmt\": \"yuv420p\", \"duration\": \"9.5\"}], \"format\": {\"bit_rate\": \"inf\"}}",
+   "result": {
+    "error": [
+     "OverflowError",
+     "cannot convert float infinity to integer"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "label": "a bit rate that is NaN",
+   "out": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": 1920, \"height\": 1080, \"avg_frame_rate\": \"30000/1001\", \"pix_fmt\": \"yuv420p\", \"duration\": \"9.5\"}], \"format\": {\"bit_rate\": \"nan\"}}",
+   "result": {
+    "error": [
+     "ValueError",
+     "cannot convert float NaN to integer"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "label": "numbers in the names",
+   "out": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": 7, \"width\": 1920, \"height\": 1080, \"avg_frame_rate\": \"30000/1001\", \"pix_fmt\": null, \"duration\": \"9.5\"}], \"format\": {\"format_name\": 5}}",
+   "result": {
+    "ok": {
+     "audio_codec": "",
+     "bitrate": 0,
+     "duration": 9.5,
+     "format_name": "5",
+     "fps": 29.97002997002997,
+     "has_audio": false,
+     "height": 1080,
+     "pix_fmt": "",
+     "video_codec": "7",
+     "width": 1920
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "label": "an empty answer",
+   "out": "",
+   "result": {
+    "ok": {
+     "audio_codec": "",
+     "bitrate": 0,
+     "duration": 0.0,
+     "format_name": "",
+     "fps": 0.0,
+     "has_audio": false,
+     "height": 0,
+     "pix_fmt": "",
+     "video_codec": "",
+     "width": 0
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "label": "no streams",
+   "out": "{\"streams\": null, \"format\": null}",
+   "result": {
+    "ok": {
+     "audio_codec": "",
+     "bitrate": 0,
+     "duration": 0.0,
+     "format_name": "",
+     "fps": 0.0,
+     "has_audio": false,
+     "height": 0,
+     "pix_fmt": "",
+     "video_codec": "",
+     "width": 0
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "label": "an answer that is a list",
+   "out": "[]",
+   "result": {
+    "error": [
+     "AttributeError",
+     "'list' object has no attribute 'get'"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "label": "an answer that is not JSON",
+   "out": "{oops",
+   "result": {
+    "error": [
+     "JSONDecodeError",
+     ""
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "label": "a stream that is not an object",
+   "out": "{\"streams\": [\"x\"]}",
+   "result": {
+    "error": [
+     "AttributeError",
+     "'str' object has no attribute 'get'"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "err": "  eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\n",
+   "label": "a failed probe",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Local media probe failed: ffprobe eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    ]
+   },
+   "returncode": 1
+  },
+  {
+   "calls": [
+    [
+     "ffprobe",
+     [
+      "/bin/ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "/in/v.mkv"
+     ]
+    ]
+   ],
+   "err": " \n",
+   "label": "a failed probe without words",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Local media probe failed: ffprobe 3"
+    ]
+   },
+   "returncode": 3
+  },
+  {
+   "calls": [],
+   "ffprobe": null,
+   "label": "no ffprobe",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Local media probe failed: neither PyAV nor ffprobe is available"
+    ]
+   }
+  }
+ ]
+}

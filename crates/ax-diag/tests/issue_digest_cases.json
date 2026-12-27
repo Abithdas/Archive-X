@@ -1,0 +1,705 @@
+{
+ "cases": [
+  {
+   "digest": "{\"generated_at\": \"2027-01-15T08:00:00Z\", \"looked_at\": {\"log_events\": 49, \"errors\": 0, \"warnings\": 49}, \"ok\": false, \"issues\": [{\"id\": \"telegram-session\", \"area\": \"Telegram\", \"severity\": \"high\", \"title\": \"Telegram sign-in was lost\", \"cause\": \"The saved session was revoked or expired (logged out from another device, or the account asked for a password).\", \"check\": \"Settings, Telegram: sign in again.\", \"count\": 5, \"evidence\": [\"AuthKeyUnregistered\", \"Session revoked by the server\"], \"first_seen\": \"2027-01-15T07:02:00Z\", \"last_seen\": \"2027-01-15T07:40:00Z\", \"ago\": \"20 min ago\"}, {\"id\": \"port\", \"area\": \"System\", \"severity\": \"high\", \"title\": \"A network port is already in use\", \"cause\": \"Another copy of Archive X (or another program) holds it.\", \"check\": \"Close the other copy and start again.\", \"count\": 3, \"evidence\": [\"address already in use\", \"port 8080 is in use\"], \"first_seen\": \"2027-01-15T07:33:00Z\", \"last_seen\": \"2027-01-15T07:47:00Z\", \"ago\": \"13 min ago\"}, {\"id\": \"db-locked\", \"area\": \"Database\", \"severity\": \"high\", \"title\": \"The database was busy\", \"cause\": \"Two things wrote at once, or a backup or an antivirus scan holds the file.\", \"check\": \"Close other copies of Archive X; exclude the data folder from antivirus scans.\", \"count\": 3, \"evidence\": [\"database is locked\", \"sqlite3.OperationalError: database is busy\"], \"first_seen\": \"2027-01-15T07:10:00Z\", \"last_seen\": \"2027-01-15T07:38:00Z\", \"ago\": \"22 min ago\"}, {\"id\": \"ffmpeg\", \"area\": \"Media tools\", \"severity\": \"high\", \"title\": \"ffmpeg did not run\", \"cause\": \"ffmpeg is missing from the install, was blocked, or the file is damaged.\", \"check\": \"Settings, Overview, Dependencies: is ffmpeg found?\", \"count\": 3, \"evidence\": [\"ffmpeg not found\", \"ffprobe is missing\"], \"first_seen\": \"2027-01-15T07:15:00Z\", \"last_seen\": \"2027-01-15T07:17:00Z\", \"ago\": \"43 min ago\"}, {\"id\": \"memory\", \"area\": \"System\", \"severity\": \"high\", \"title\": \"The app ran out of memory\", \"cause\": \"A very large file or too many tasks at once.\", \"check\": \"Close other programs; lower the parallel work in Settings.\", \"count\": 2, \"evidence\": [\"MemoryError\", \"cannot allocate memory\"], \"first_seen\": \"2027-01-15T07:35:00Z\", \"last_seen\": \"2027-01-15T07:36:00Z\", \"ago\": \"24 min ago\"}, {\"id\": \"disk-full\", \"area\": \"System\", \"severity\": \"high\", \"title\": \"The disk is full\", \"cause\": \"The data or cache folder has no free space.\", \"check\": \"Settings, Storage & Backup: clear the cache; free space on the drive.\", \"count\": 2, \"evidence\": [\"No space left on device\", \"errno 28\"], \"first_seen\": \"2027-01-15T07:08:00Z\", \"last_seen\": \"2027-01-15T07:09:00Z\", \"ago\": \"51 min ago\"}, {\"id\": \"telegram-flood\", \"area\": \"Telegram\", \"severity\": \"medium\", \"title\": \"Telegram asked the app to slow down\", \"cause\": \"Too many requests in a short time; Telegram makes the app wait.\", \"check\": \"Transfers: lanes show the wait. It ends by itself; fewer parallel transfers help.\", \"count\": 5, \"evidence\": [\"FloodWait: a wait of 33 seconds is required\", \"flood wait 10\"], \"first_seen\": \"2027-01-15T07:00:00Z\", \"last_seen\": \"2027-01-15T07:46:00Z\", \"ago\": \"14 min ago\"}, {\"id\": \"provider-key\", \"area\": \"Metadata\", \"severity\": \"medium\", \"title\": \"A metadata provider refused the key\", \"cause\": \"The key is wrong, not activated (OMDb emails a link) or was revoked.\", \"check\": \"Settings, Metadata: Test the key.\", \"count\": 5, \"evidence\": [\"Invalid API key\", \"HTTP 401 from tmdb\"], \"first_seen\": \"2027-01-15T07:22:00Z\", \"last_seen\": \"2027-01-15T07:42:00Z\", \"ago\": \"18 min ago\"}, {\"id\": \"permission\", \"area\": \"System\", \"severity\": \"medium\", \"title\": \"A file could not be opened (permission)\", \"cause\": \"Another program holds the file, or the folder is protected.\", \"check\": \"Check the file named in the evidence; close the program using it.\", \"count\": 3, \"evidence\": [\"Permission denied: '/x'\", \"WinError 5 access\"], \"first_seen\": \"2027-01-15T07:12:00Z\", \"last_seen\": \"2027-01-15T07:45:00Z\", \"ago\": \"15 min ago\"}, {\"id\": \"telegram-connect\", \"area\": \"Telegram\", \"severity\": \"medium\", \"title\": \"Telegram could not be reached\", \"cause\": \"No internet, a VPN or firewall in the way, or Telegram is slow.\", \"check\": \"Check the internet; Settings, Telegram, connection.\", \"count\": 3, \"evidence\": [\"Connection reset by peer\", \"TimeoutError while talking to telegram\"], \"first_seen\": \"2027-01-15T07:05:00Z\", \"last_seen\": \"2027-01-15T07:07:00Z\", \"ago\": \"53 min ago\"}, {\"id\": \"local-scan\", \"area\": \"Local folders\", \"severity\": \"medium\", \"title\": \"A local folder scan or naming run failed\", \"cause\": \"The folder was unplugged or renamed, or a file could not be read.\", \"check\": \"Settings, Local files: is the folder there? The lane in Transfers shows the last step.\", \"count\": 2, \"evidence\": [\"Local folder scan failed\", \"folder identification failed\"], \"first_seen\": \"2027-01-15T07:30:00Z\", \"last_seen\": \"2027-01-15T07:31:00Z\", \"ago\": \"29 min ago\"}, {\"id\": \"captions-failed\", \"area\": \"Live captions\", \"severity\": \"medium\", \"title\": \"Live captions failed\", \"cause\": \"The speech model did not download or load, or ffmpeg could not read the audio.\", \"check\": \"Settings, Experience, Live caption model; the line under the player says why.\", \"count\": 2, \"evidence\": [\"Live captions failed\", \"speech model missing\"], \"first_seen\": \"2027-01-15T07:20:00Z\", \"last_seen\": \"2027-01-15T07:21:00Z\", \"ago\": \"39 min ago\"}, {\"id\": \"captions-gpu\", \"area\": \"Live captions\", \"severity\": \"medium\", \"title\": \"The graphics card could not be used for captions\", \"cause\": \"The NVIDIA libraries are missing or too old. Captions then run on the processor (slower).\", \"check\": \"Nothing to do: it falls back by itself. Settings, Experience shows the speed.\", \"count\": 2, \"evidence\": [\"cublas64_12.dll not found\", \"CUDA error: out of memory\"], \"first_seen\": \"2027-01-15T07:18:00Z\", \"last_seen\": \"2027-01-15T07:19:00Z\", \"ago\": \"41 min ago\"}, {\"id\": \"provider-down\", \"area\": \"Metadata\", \"severity\": \"low\", \"title\": \"A metadata provider did not answer\", \"cause\": \"The service is slow or down, or there is no internet.\", \"check\": \"Try later; Settings, Metadata, Test.\", \"count\": 2, \"evidence\": [\"tmdb timed out\", \"omdb http 503\"], \"first_seen\": \"2027-01-15T07:28:00Z\", \"last_seen\": \"2027-01-15T07:29:00Z\", \"ago\": \"31 min ago\"}, {\"id\": \"provider-rate\", \"area\": \"Metadata\", \"severity\": \"low\", \"title\": \"A metadata provider is limiting requests\", \"cause\": \"More requests than the free plan allows.\", \"check\": \"It retries later; scan fewer videos at once.\", \"count\": 2, \"evidence\": [\"HTTP 429\", \"rate limit reached\"], \"first_seen\": \"2027-01-15T07:26:00Z\", \"last_seen\": \"2027-01-15T07:27:00Z\", \"ago\": \"33 min ago\"}, {\"id\": \"log-http-tmdb\", \"area\": \"Log\", \"severity\": \"low\", \"title\": \"http # tmdb\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"http 5\\u0663\\u0663 tmdb\"], \"first_seen\": \"2027-01-15T07:48:00Z\", \"last_seen\": \"2027-01-15T07:48:00Z\", \"ago\": \"12 min ago\"}, {\"id\": \"log-winerror-_x\", \"area\": \"Log\", \"severity\": \"low\", \"title\": \"WinError #_x\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"WinError 5_x\"], \"first_seen\": \"2027-01-15T07:44:00Z\", \"last_seen\": \"2027-01-15T07:44:00Z\", \"ago\": \"16 min ago\"}, {\"id\": \"log-winerror-\\u00b2\", \"area\": \"Log\", \"severity\": \"low\", \"title\": \"WinError #\\u00b2\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"WinError 5\\u00b2\"], \"first_seen\": \"2027-01-15T07:43:00Z\", \"last_seen\": \"2027-01-15T07:43:00Z\", \"ago\": \"17 min ago\"}, {\"id\": \"update\", \"area\": \"App update\", \"severity\": \"low\", \"title\": \"The app update did not work\", \"cause\": \"No internet, or the release is not reachable.\", \"check\": \"Settings, Overview, App update.\", \"count\": 1, \"evidence\": [\"updates: check failed\"], \"first_seen\": \"2027-01-15T07:32:00Z\", \"last_seen\": \"2027-01-15T07:32:00Z\", \"ago\": \"28 min ago\"}, {\"id\": \"log-winerror-ok\", \"area\": \"Log\", \"severity\": \"low\", \"title\": \"WinError # ok\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"WinError 50 ok\"], \"first_seen\": \"2027-01-15T07:14:00Z\", \"last_seen\": \"2027-01-15T07:14:00Z\", \"ago\": \"46 min ago\"}]}",
+   "events": "[{\"level\": \"WARN\", \"message\": \"FloodWait: a wait of 33 seconds is required\", \"created_at\": \"2027-01-15T07:00:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"flood wait 10\", \"created_at\": \"2027-01-15T07:01:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"AuthKeyUnregistered\", \"created_at\": \"2027-01-15T07:02:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"Session revoked by the server\", \"created_at\": \"2027-01-15T07:03:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"not logged in\", \"created_at\": \"2027-01-15T07:04:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"Connection reset by peer\", \"created_at\": \"2027-01-15T07:05:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"TimeoutError while talking to telegram\", \"created_at\": \"2027-01-15T07:06:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"network is unreachable\", \"created_at\": \"2027-01-15T07:07:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"No space left on device\", \"created_at\": \"2027-01-15T07:08:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"errno 28\", \"created_at\": \"2027-01-15T07:09:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"database is locked\", \"created_at\": \"2027-01-15T07:10:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"sqlite3.OperationalError: database is busy\", \"created_at\": \"2027-01-15T07:11:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"Permission denied: '/x'\", \"created_at\": \"2027-01-15T07:12:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"WinError 5 access\", \"created_at\": \"2027-01-15T07:13:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"WinError 50 ok\", \"created_at\": \"2027-01-15T07:14:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"ffmpeg not found\", \"created_at\": \"2027-01-15T07:15:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"ffprobe is missing\", \"created_at\": \"2027-01-15T07:16:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"ffmpeg exited with code 1\", \"created_at\": \"2027-01-15T07:17:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"cublas64_12.dll not found\", \"created_at\": \"2027-01-15T07:18:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"CUDA error: out of memory\", \"created_at\": \"2027-01-15T07:19:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"Live captions failed\", \"created_at\": \"2027-01-15T07:20:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"speech model missing\", \"created_at\": \"2027-01-15T07:21:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"Invalid API key\", \"created_at\": \"2027-01-15T07:22:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"HTTP 401 from tmdb\", \"created_at\": \"2027-01-15T07:23:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"does not recognise this key\", \"created_at\": \"2027-01-15T07:24:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"unauthorized for stashdb\", \"created_at\": \"2027-01-15T07:25:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"HTTP 429\", \"created_at\": \"2027-01-15T07:26:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"rate limit reached\", \"created_at\": \"2027-01-15T07:27:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"tmdb timed out\", \"created_at\": \"2027-01-15T07:28:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"omdb http 503\", \"created_at\": \"2027-01-15T07:29:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"Local folder scan failed\", \"created_at\": \"2027-01-15T07:30:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"folder identification failed\", \"created_at\": \"2027-01-15T07:31:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"updates: check failed\", \"created_at\": \"2027-01-15T07:32:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"address already in use\", \"created_at\": \"2027-01-15T07:33:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"port 8080 is in use\", \"created_at\": \"2027-01-15T07:34:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"MemoryError\", \"created_at\": \"2027-01-15T07:35:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"cannot allocate memory\", \"created_at\": \"2027-01-15T07:36:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"FLOODWAIT\", \"created_at\": \"2027-01-15T07:37:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"Database Is Locked\", \"created_at\": \"2027-01-15T07:38:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"\\u212aelvin flood wait\", \"created_at\": \"2027-01-15T07:39:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"\\u017fession revoked\", \"created_at\": \"2027-01-15T07:40:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"\\u0130nvalid api key\", \"created_at\": \"2027-01-15T07:41:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"\\u0131nvalid api key\", \"created_at\": \"2027-01-15T07:42:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"WinError 5\\u00b2\", \"created_at\": \"2027-01-15T07:43:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"WinError 5_x\", \"created_at\": \"2027-01-15T07:44:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"WinError 5\\u0301\", \"created_at\": \"2027-01-15T07:45:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"a wait of \\u0663 seconds\", \"created_at\": \"2027-01-15T07:46:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"port \\u0663 in use\", \"created_at\": \"2027-01-15T07:47:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"http 5\\u0663\\u0663 tmdb\", \"created_at\": \"2027-01-15T07:48:00+00:00\"}]",
+   "ignored": "[]",
+   "jobs": [],
+   "limit": 100,
+   "name": "named problems, worst first",
+   "now": 1800000000.0,
+   "sfw": false,
+   "text": "Archive X issue digest, 2027-01-15T08:00:00Z. Looked at 49 log events (0 errors, 49 warnings).\n20 issue(s), worst first:\n1. [HIGH] Telegram: Telegram sign-in was lost (x5, last 20 min ago) id=telegram-session\n   usual cause: The saved session was revoked or expired (logged out from another device, or the account asked for a password).\n   check: Settings, Telegram: sign in again.\n   log: AuthKeyUnregistered\n   log: Session revoked by the server\n2. [HIGH] System: A network port is already in use (x3, last 13 min ago) id=port\n   usual cause: Another copy of Archive X (or another program) holds it.\n   check: Close the other copy and start again.\n   log: address already in use\n   log: port 8080 is in use\n3. [HIGH] Database: The database was busy (x3, last 22 min ago) id=db-locked\n   usual cause: Two things wrote at once, or a backup or an antivirus scan holds the file.\n   check: Close other copies of Archive X; exclude the data folder from antivirus scans.\n   log: database is locked\n   log: sqlite3.OperationalError: database is busy\n4. [HIGH] Media tools: ffmpeg did not run (x3, last 43 min ago) id=ffmpeg\n   usual cause: ffmpeg is missing from the install, was blocked, or the file is damaged.\n   check: Settings, Overview, Dependencies: is ffmpeg found?\n   log: ffmpeg not found\n   log: ffprobe is missing\n5. [HIGH] System: The app ran out of memory (x2, last 24 min ago) id=memory\n   usual cause: A very large file or too many tasks at once.\n   check: Close other programs; lower the parallel work in Settings.\n   log: MemoryError\n   log: cannot allocate memory\n6. [HIGH] System: The disk is full (x2, last 51 min ago) id=disk-full\n   usual cause: The data or cache folder has no free space.\n   check: Settings, Storage & Backup: clear the cache; free space on the drive.\n   log: No space left on device\n   log: errno 28\n7. [MEDIUM] Telegram: Telegram asked the app to slow down (x5, last 14 min ago) id=telegram-flood\n   usual cause: Too many requests in a short time; Telegram makes the app wait.\n   check: Transfers: lanes show the wait. It ends by itself; fewer parallel transfers help.\n   log: FloodWait: a wait of 33 seconds is required\n   log: flood wait 10\n8. [MEDIUM] Metadata: A metadata provider refused the key (x5, last 18 min ago) id=provider-key\n   usual cause: The key is wrong, not activated (OMDb emails a link) or was revoked.\n   check: Settings, Metadata: Test the key.\n   log: Invalid API key\n   log: HTTP 401 from tmdb\n9. [MEDIUM] System: A file could not be opened (permission) (x3, last 15 min ago) id=permission\n   usual cause: Another program holds the file, or the folder is protected.\n   check: Check the file named in the evidence; close the program using it.\n   log: Permission denied: '/x'\n   log: WinError 5 access\n10. [MEDIUM] Telegram: Telegram could not be reached (x3, last 53 min ago) id=telegram-connect\n   usual cause: No internet, a VPN or firewall in the way, or Telegram is slow.\n   check: Check the internet; Settings, Telegram, connection.\n   log: Connection reset by peer\n   log: TimeoutError while talking to telegram\n11. [MEDIUM] Local folders: A local folder scan or naming run failed (x2, last 29 min ago) id=local-scan\n   usual cause: The folder was unplugged or renamed, or a file could not be read.\n   check: Settings, Local files: is the folder there? The lane in Transfers shows the last step.\n   log: Local folder scan failed\n   log: folder identification failed\n12. [MEDIUM] Live captions: Live captions failed (x2, last 39 min ago) id=captions-failed\n   usual cause: The speech model did not download or load, or ffmpeg could not read the audio.\n   check: Settings, Experience, Live caption model; the line under the player says why.\n   log: Live captions failed\n   log: speech model missing\n13. [MEDIUM] Live captions: The graphics card could not be used for captions (x2, last 41 min ago) id=captions-gpu\n   usual cause: The NVIDIA libraries are missing or too old. Captions then run on the processor (slower).\n   check: Nothing to do: it falls back by itself. Settings, Experience shows the speed.\n   log: cublas64_12.dll not found\n   log: CUDA error: out of memory\n14. [LOW] Metadata: A metadata provider did not answer (x2, last 31 min ago) id=provider-down\n   usual cause: The service is slow or down, or there is no internet.\n   check: Try later; Settings, Metadata, Test.\n   log: tmdb timed out\n   log: omdb http 503\n15. [LOW] Metadata: A metadata provider is limiting requests (x2, last 33 min ago) id=provider-rate\n   usual cause: More requests than the free plan allows.\n   check: It retries later; scan fewer videos at once.\n   log: HTTP 429\n   log: rate limit reached\n16. [LOW] Log: http # tmdb (x1, last 12 min ago) id=log-http-tmdb\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: http 5٣٣ tmdb\n17. [LOW] Log: WinError #_x (x1, last 16 min ago) id=log-winerror-_x\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: WinError 5_x\n18. [LOW] Log: WinError #² (x1, last 17 min ago) id=log-winerror-²\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: WinError 5²\n19. [LOW] App update: The app update did not work (x1, last 28 min ago) id=update\n   usual cause: No internet, or the release is not reachable.\n   check: Settings, Overview, App update.\n   log: updates: check failed\n20. [LOW] Log: WinError # ok (x1, last 46 min ago) id=log-winerror-ok\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: WinError 50 ok"
+  },
+  {
+   "digest": "{\"generated_at\": \"2027-01-15T08:00:00Z\", \"looked_at\": {\"log_events\": 56, \"errors\": 28, \"warnings\": 28}, \"ok\": false, \"issues\": [{\"id\": \"log-path\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"<path>\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 6, \"evidence\": [\"/a/b\", \"/\\u00e9/\\u00fc/clip.mp4\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-could-not-read-path-at-byte\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"Could not read <path> at byte #\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 4, \"evidence\": [\"Could not read C:\\\\Users\\\\a\\\\clip1.mp4 at byte 1000\", \"Could not read /media/x/y/clip2.mp4 at byte 2000\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 4, \"evidence\": [\"   \"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-id-id-and-id-and-id\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"id <id> and <id> and <id>\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 2, \"evidence\": [\"id 0xDEADbeef and abcdef0123 and ABCDEF01\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-number-and-\\u00b2-and\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"Number # and \\u00b2 and #\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 2, \"evidence\": [\"Number \\u0663\\u0664 and \\u00b2 and 12\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-tabs-and-new-lines-here\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"Tabs and new lines here\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 2, \"evidence\": [\"Tabs\\tand new\\u001clines   here  \"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 2, \"evidence\": [\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-single\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"/single\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 2, \"evidence\": [\"/single\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-a-b\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"a/b\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 2, \"evidence\": [\"a/b\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-path-path-done\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"path <path> done\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 2, \"evidence\": [\"path /a/b-c/d.e_f/g done\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-weird-and-_-joined-a-b-c\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"Weird \\u203f and _ joined/a\\u203fb/c\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 2, \"evidence\": [\"Weird \\u203f and _ joined/a\\u203fb/c\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-\\u00fcn\\u00efcode-title-here\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"\\u00dcn\\u00efcode Title Here!\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 2, \"evidence\": [\"\\u00dcn\\u00efcode Title Here!\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-leading-and-trailing\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"--Leading and trailing--\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 2, \"evidence\": [\"--Leading and trailing--\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-emoji-line\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"\\ud83d\\ude00 emoji line\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 2, \"evidence\": [\"\\ud83d\\ude00 emoji line\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-path-with-space-f-txt\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"<path> with space\\\\f.txt\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 2, \"evidence\": [\"D:\\\\dir with space\\\\f.txt\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-id-id\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"id <id>\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 2, \"evidence\": [\"id deadbeef\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-dead-beef\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"dead beef\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 2, \"evidence\": [\"dead beef\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-x\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"#x\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 2, \"evidence\": [\"0x\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-xg\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"#xg\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 2, \"evidence\": [\"0xg\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-abc\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"abc#\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 2, \"evidence\": [\"abc1234\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-id\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"<id>\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 2, \"evidence\": [\"abcd1234\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-read-path-b-failed\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"read <path> b failed\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 2, \"evidence\": [\"read C:\\\\a\\u001cb failed\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 2, \"evidence\": [\"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyya\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 2, \"evidence\": [\"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyb\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}]}",
+   "events": "[{\"level\": \"ERROR\", \"message\": \"Could not read C:\\\\Users\\\\a\\\\clip1.mp4 at byte 1000\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"Could not read /media/x/y/clip2.mp4 at byte 2000\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"id 0xDEADbeef and abcdef0123 and ABCDEF01\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"Number \\u0663\\u0664 and \\u00b2 and 12\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"Tabs\\tand\\nnew\\u001clines   here  \", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"/single\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"a/b\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"/a/b\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"/\\u00e9/\\u00fc/clip.mp4\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"path /a/b-c/d.e_f/g done\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"Weird \\u203f and _ joined/a\\u203fb/c\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"\\u00dcn\\u00efcode Title Here!\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"--Leading and trailing--\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"   \", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"\\ud83d\\ude00 emoji line\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"c:\\\\x\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"D:\\\\dir with space\\\\f.txt\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"id deadbeef\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"dead beef\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"0x\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"0xg\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"abc1234\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"abcd1234\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"read C:\\\\a\\u001cb failed\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyya\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyb\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"Could not read C:\\\\Users\\\\a\\\\clip1.mp4 at byte 1000\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"Could not read /media/x/y/clip2.mp4 at byte 2000\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"id 0xDEADbeef and abcdef0123 and ABCDEF01\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"Number \\u0663\\u0664 and \\u00b2 and 12\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"Tabs\\tand\\nnew\\u001clines   here  \", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"/single\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"a/b\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"/a/b\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"/\\u00e9/\\u00fc/clip.mp4\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"path /a/b-c/d.e_f/g done\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"Weird \\u203f and _ joined/a\\u203fb/c\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"\\u00dcn\\u00efcode Title Here!\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"--Leading and trailing--\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"   \", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"\\ud83d\\ude00 emoji line\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"c:\\\\x\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"D:\\\\dir with space\\\\f.txt\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"id deadbeef\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"dead beef\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"0x\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"0xg\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"abc1234\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"abcd1234\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"read C:\\\\a\\u001cb failed\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyya\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyb\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}]",
+   "ignored": "[]",
+   "jobs": [],
+   "limit": 100,
+   "name": "unknown lines group by what they say",
+   "now": 1800000000.0,
+   "sfw": false,
+   "text": "Archive X issue digest, 2027-01-15T08:00:00Z. Looked at 56 log events (28 errors, 28 warnings).\n24 issue(s), worst first:\n1. [MEDIUM] Log: <path> (x6, last 1 min ago) id=log-path\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: /a/b\n   log: /é/ü/clip.mp4\n2. [MEDIUM] Log: Could not read <path> at byte # (x4, last 1 min ago) id=log-could-not-read-path-at-byte\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: Could not read C:\\Users\\a\\clip1.mp4 at byte 1000\n   log: Could not read /media/x/y/clip2.mp4 at byte 2000\n3. [MEDIUM] Log:  (x4, last 1 min ago) id=log-\n   check: Read the two lines in the evidence; they are the real log lines.\n   log:    \n4. [MEDIUM] Log: id <id> and <id> and <id> (x2, last 1 min ago) id=log-id-id-and-id-and-id\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: id 0xDEADbeef and abcdef0123 and ABCDEF01\n5. [MEDIUM] Log: Number # and ² and # (x2, last 1 min ago) id=log-number-and-²-and\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: Number ٣٤ and ² and 12\n6. [MEDIUM] Log: Tabs and new lines here (x2, last 1 min ago) id=log-tabs-and-new-lines-here\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: Tabs\tand new\u001clines   here  \n7. [MEDIUM] Log: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (x2, last 1 min ago) id=log-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n8. [MEDIUM] Log: /single (x2, last 1 min ago) id=log-single\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: /single\n9. [MEDIUM] Log: a/b (x2, last 1 min ago) id=log-a-b\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: a/b\n10. [MEDIUM] Log: path <path> done (x2, last 1 min ago) id=log-path-path-done\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: path /a/b-c/d.e_f/g done\n11. [MEDIUM] Log: Weird ‿ and _ joined/a‿b/c (x2, last 1 min ago) id=log-weird-and-_-joined-a-b-c\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: Weird ‿ and _ joined/a‿b/c\n12. [MEDIUM] Log: Ünïcode Title Here! (x2, last 1 min ago) id=log-ünïcode-title-here\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: Ünïcode Title Here!\n13. [MEDIUM] Log: --Leading and trailing-- (x2, last 1 min ago) id=log-leading-and-trailing\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: --Leading and trailing--\n14. [MEDIUM] Log: 😀 emoji line (x2, last 1 min ago) id=log-emoji-line\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: 😀 emoji line\n15. [MEDIUM] Log: <path> with space\\f.txt (x2, last 1 min ago) id=log-path-with-space-f-txt\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: D:\\dir with space\\f.txt\n16. [MEDIUM] Log: id <id> (x2, last 1 min ago) id=log-id-id\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: id deadbeef\n17. [MEDIUM] Log: dead beef (x2, last 1 min ago) id=log-dead-beef\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: dead beef\n18. [MEDIUM] Log: #x (x2, last 1 min ago) id=log-x\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: 0x\n19. [MEDIUM] Log: #xg (x2, last 1 min ago) id=log-xg\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: 0xg\n20. [MEDIUM] Log: abc# (x2, last 1 min ago) id=log-abc\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: abc1234\n21. [MEDIUM] Log: <id> (x2, last 1 min ago) id=log-id\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: abcd1234\n22. [MEDIUM] Log: read <path> b failed (x2, last 1 min ago) id=log-read-path-b-failed\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: read C:\\a\u001cb failed\n23. [MEDIUM] Log: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy (x2, last 1 min ago) id=log-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyya\n24. [MEDIUM] Log: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy (x2, last 1 min ago) id=log-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyb"
+  },
+  {
+   "digest": "{\"generated_at\": \"2027-01-15T08:00:00Z\", \"looked_at\": {\"log_events\": 13, \"errors\": 3, \"warnings\": 2}, \"ok\": false, \"issues\": [{\"id\": \"ffmpeg\", \"area\": \"Media tools\", \"severity\": \"high\", \"title\": \"ffmpeg did not run\", \"cause\": \"ffmpeg is missing from the install, was blocked, or the file is damaged.\", \"check\": \"Settings, Overview, Dependencies: is ffmpeg found?\", \"count\": 1, \"evidence\": [\"ffmpeg not found\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"db-locked\", \"area\": \"Database\", \"severity\": \"high\", \"title\": \"The database was busy\", \"cause\": \"Two things wrote at once, or a backup or an antivirus scan holds the file.\", \"check\": \"Close other copies of Archive X; exclude the data folder from antivirus scans.\", \"count\": 1, \"evidence\": [\"database is locked\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"disk-full\", \"area\": \"System\", \"severity\": \"high\", \"title\": \"The disk is full\", \"cause\": \"The data or cache folder has no free space.\", \"check\": \"Settings, Storage & Backup: clear the cache; free space on the drive.\", \"count\": 1, \"evidence\": [\"No level, no space left\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-boom\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"Boom\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"Boom\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-dead\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"Dead\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"Dead\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"#\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"12\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-slow\", \"area\": \"Log\", \"severity\": \"low\", \"title\": \"Slow\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"Slow\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-\", \"area\": \"Log\", \"severity\": \"low\", \"title\": \"\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}]}",
+   "events": "[{\"level\": \"INFO\", \"message\": \"Started\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"info\", \"message\": \"ffmpeg not found\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"DEBUG\", \"message\": \"database is locked\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"INFO\", \"message\": \"FloodWait 3\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"warning\", \"message\": \"Slow\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"Critical\", \"message\": \"Boom\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"FATAL\", \"message\": \"Dead\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"\", \"message\": \"No level, no space left\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": null, \"message\": \"x\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARNING\", \"message\": null, \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": 12, \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": 3, \"message\": \"level three\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"success\", \"message\": \"fine\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}]",
+   "ignored": "[]",
+   "jobs": [],
+   "limit": 8,
+   "name": "levels and what is skipped",
+   "now": 1800000000.0,
+   "sfw": false,
+   "text": "Archive X issue digest, 2027-01-15T08:00:00Z. Looked at 13 log events (3 errors, 2 warnings).\n8 issue(s), worst first:\n1. [HIGH] Media tools: ffmpeg did not run (x1, last 1 min ago) id=ffmpeg\n   usual cause: ffmpeg is missing from the install, was blocked, or the file is damaged.\n   check: Settings, Overview, Dependencies: is ffmpeg found?\n   log: ffmpeg not found\n2. [HIGH] Database: The database was busy (x1, last 1 min ago) id=db-locked\n   usual cause: Two things wrote at once, or a backup or an antivirus scan holds the file.\n   check: Close other copies of Archive X; exclude the data folder from antivirus scans.\n   log: database is locked\n3. [HIGH] System: The disk is full (x1, last 1 min ago) id=disk-full\n   usual cause: The data or cache folder has no free space.\n   check: Settings, Storage & Backup: clear the cache; free space on the drive.\n   log: No level, no space left\n4. [MEDIUM] Log: Boom (x1, last 1 min ago) id=log-boom\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: Boom\n5. [MEDIUM] Log: Dead (x1, last 1 min ago) id=log-dead\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: Dead\n6. [MEDIUM] Log: # (x1, last 1 min ago) id=log-\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: 12\n7. [LOW] Log: Slow (x1, last 1 min ago) id=log-slow\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: Slow\n8. [LOW] Log:  (x1, last 1 min ago) id=log-\n   check: Read the two lines in the evidence; they are the real log lines."
+  },
+  {
+   "digest": "{\"generated_at\": \"2027-01-15T08:00:00Z\", \"looked_at\": {\"log_events\": 9, \"errors\": 3, \"warnings\": 6}, \"ok\": false, \"issues\": [{\"id\": \"telegram-flood\", \"area\": \"Telegram\", \"severity\": \"medium\", \"title\": \"Telegram asked the app to slow down\", \"cause\": \"Too many requests in a short time; Telegram makes the app wait.\", \"check\": \"Transfers: lanes show the wait. It ends by itself; fewer parallel transfers help.\", \"count\": 6, \"evidence\": [\"FloodWait: a wait of 10 seconds is required\", \"FloodWait: a wait of 20 seconds is required\"], \"first_seen\": \"2027-01-15T00:00:00Z\", \"last_seen\": \"2027-01-15T06:00:00Z\", \"ago\": \"2 h ago\"}, {\"id\": \"log-same\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"same\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 3, \"evidence\": [\"same\"], \"first_seen\": \"2027-01-15T08:00:00Z\", \"last_seen\": \"2027-01-15T08:00:00Z\", \"ago\": \"just now\"}]}",
+   "events": "[{\"level\": \"WARN\", \"message\": \"FloodWait: a wait of 10 seconds is required\", \"created_at\": \"2027-01-15T02:00:00Z\"}, {\"level\": \"WARN\", \"message\": \"FloodWait: a wait of 20 seconds is required\", \"created_at\": \"2027-01-15T04:00:00Z\"}, {\"level\": \"WARN\", \"message\": \"FloodWait: a wait of 30 seconds is required\", \"created_at\": \"2027-01-15T06:00:00Z\"}, {\"level\": \"WARN\", \"message\": \"FloodWait: a wait of 40 seconds is required\", \"created_at\": \"2027-01-15T00:00:00Z\"}, {\"level\": \"WARN\", \"message\": \"FloodWait: a wait of 50 seconds is required\", \"created_at\": \"2027-01-15T02:00:00Z\"}, {\"level\": \"WARN\", \"message\": \"FloodWait: a wait of 10 seconds is required\", \"created_at\": \"2027-01-15T06:00:00\"}, {\"level\": \"ERROR\", \"message\": \"same\", \"created_at\": \"\"}, {\"level\": \"ERROR\", \"message\": \"same\", \"created_at\": \"\"}, {\"level\": \"ERROR\", \"message\": \"same\", \"created_at\": \"\"}]",
+   "ignored": "[]",
+   "jobs": [],
+   "limit": 8,
+   "name": "counts, two lines of evidence, first and last seen",
+   "now": 1800000000.0,
+   "sfw": false,
+   "text": "Archive X issue digest, 2027-01-15T08:00:00Z. Looked at 9 log events (3 errors, 6 warnings).\n2 issue(s), worst first:\n1. [MEDIUM] Telegram: Telegram asked the app to slow down (x6, last 2 h ago) id=telegram-flood\n   usual cause: Too many requests in a short time; Telegram makes the app wait.\n   check: Transfers: lanes show the wait. It ends by itself; fewer parallel transfers help.\n   log: FloodWait: a wait of 10 seconds is required\n   log: FloodWait: a wait of 20 seconds is required\n2. [MEDIUM] Log: same (x3, last just now) id=log-same\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: same"
+  },
+  {
+   "digest": "{\"generated_at\": \"2027-01-15T08:00:00Z\", \"looked_at\": {\"log_events\": 20, \"errors\": 20, \"warnings\": 0}, \"ok\": false, \"issues\": [{\"id\": \"log-kiloone\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"kiloone\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"kiloone\"], \"first_seen\": \"2027-01-15T08:30:00Z\", \"last_seen\": \"2027-01-15T08:30:00Z\", \"ago\": \"just now\"}, {\"id\": \"log-bravotwo\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"bravotwo\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"bravotwo\"], \"first_seen\": \"2027-01-15T08:00:00Z\", \"last_seen\": \"2027-01-15T08:00:00Z\", \"ago\": \"just now\"}, {\"id\": \"log-bravosix\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"bravosix\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"bravosix\"], \"first_seen\": \"2027-01-15T08:00:00Z\", \"last_seen\": \"2027-01-15T08:00:00Z\", \"ago\": \"just now\"}, {\"id\": \"log-bravoten\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"bravoten\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"bravoten\"], \"first_seen\": \"2027-01-15T08:00:00Z\", \"last_seen\": \"2027-01-15T08:00:00Z\", \"ago\": \"just now\"}, {\"id\": \"log-bravozero\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"bravozero\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"bravozero\"], \"first_seen\": \"2027-01-15T08:00:00Z\", \"last_seen\": \"2027-01-15T08:00:00Z\", \"ago\": \"just now\"}, {\"id\": \"log-deltaone\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"deltaone\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"deltaone\"], \"first_seen\": \"2027-01-15T08:00:00Z\", \"last_seen\": \"2027-01-15T08:00:00Z\", \"ago\": \"just now\"}, {\"id\": \"log-kilotwo\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"kilotwo\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"kilotwo\"], \"first_seen\": \"2027-01-15T08:00:00Z\", \"last_seen\": \"2027-01-15T08:00:00Z\", \"ago\": \"just now\"}, {\"id\": \"log-kiloten\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"kiloten\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"kiloten\"], \"first_seen\": \"2027-01-15T08:00:00Z\", \"last_seen\": \"2027-01-15T08:00:00Z\", \"ago\": \"just now\"}, {\"id\": \"log-kilozero\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"kilozero\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"kilozero\"], \"first_seen\": \"2027-01-15T08:00:00Z\", \"last_seen\": \"2027-01-15T08:00:00Z\", \"ago\": \"just now\"}, {\"id\": \"log-limaone\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"limaone\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"limaone\"], \"first_seen\": \"2027-01-15T08:00:00Z\", \"last_seen\": \"2027-01-15T08:00:00Z\", \"ago\": \"just now\"}, {\"id\": \"log-deltaten\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"deltaten\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"deltaten\"], \"first_seen\": \"2027-01-15T07:59:59Z\", \"last_seen\": \"2027-01-15T07:59:59Z\", \"ago\": \"just now\"}, {\"id\": \"log-kilosix\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"kilosix\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"kilosix\"], \"first_seen\": \"2027-01-15T07:00:00Z\", \"last_seen\": \"2027-01-15T07:00:00Z\", \"ago\": \"1 h ago\"}, {\"id\": \"log-bravoone\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"bravoone\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"bravoone\"], \"first_seen\": \"2027-01-14T08:00:00Z\", \"last_seen\": \"2027-01-14T08:00:00Z\", \"ago\": \"1 d ago\"}, {\"id\": \"log-alphasix\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"alphasix\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"alphasix\"], \"first_seen\": \"2027-01-14T08:00:00Z\", \"last_seen\": \"2027-01-14T08:00:00Z\", \"ago\": \"1 d ago\"}, {\"id\": \"log-alphatwo\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"alphatwo\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"alphatwo\"], \"first_seen\": \"2027-01-14T08:00:00Z\", \"last_seen\": \"2027-01-14T08:00:00Z\", \"ago\": \"1 d ago\"}, {\"id\": \"log-alphazero\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"alphazero\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"alphazero\"], \"first_seen\": \"2027-01-14T08:00:00Z\", \"last_seen\": \"2027-01-14T08:00:00Z\", \"ago\": \"1 d ago\"}, {\"id\": \"log-alphaten\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"alphaten\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"alphaten\"], \"first_seen\": \"2027-01-14T00:00:00Z\", \"last_seen\": \"2027-01-14T00:00:00Z\", \"ago\": \"1 d ago\"}, {\"id\": \"log-deltatwo\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"deltatwo\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"deltatwo\"], \"first_seen\": \"2027-01-10T00:00:00Z\", \"last_seen\": \"2027-01-10T00:00:00Z\", \"ago\": \"5 d ago\"}, {\"id\": \"log-deltasix\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"deltasix\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"deltasix\"], \"first_seen\": \"2027-01-09T00:00:00Z\", \"last_seen\": \"2027-01-09T00:00:00Z\", \"ago\": \"6 d ago\"}, {\"id\": \"log-deltazero\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"deltazero\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"deltazero\"], \"first_seen\": \"2025-01-15T07:59:59Z\", \"last_seen\": \"2025-01-15T07:59:59Z\", \"ago\": \"730 d ago\"}]}",
+   "events": "[{\"level\": \"ERROR\", \"message\": \"alphatwo\", \"created_at\": \"2027-01-14T08:00:00+05:00\"}, {\"level\": \"ERROR\", \"message\": \"alphasix\", \"created_at\": \"2027-01-14T08:00:00.123456\"}, {\"level\": \"ERROR\", \"message\": \"alphaten\", \"created_at\": \"2027-01-14\"}, {\"level\": \"ERROR\", \"message\": \"alphazero\", \"created_at\": \"2027-01-14 08:00\"}, {\"level\": \"ERROR\", \"message\": \"bravoone\", \"created_at\": \"2027-01-14T08:00:00.5-03:00\"}, {\"level\": \"ERROR\", \"message\": \"bravotwo\", \"created_at\": \"garbage!!\"}, {\"level\": \"ERROR\", \"message\": \"bravosix\", \"created_at\": \"2027-13-14T08:00:00\"}, {\"level\": \"ERROR\", \"message\": \"bravoten\", \"created_at\": \"2027-02-30\"}, {\"level\": \"ERROR\", \"message\": \"bravozero\", \"created_at\": null}, {\"level\": \"ERROR\", \"message\": \"deltaone\", \"created_at\": 0}, {\"level\": \"ERROR\", \"message\": \"deltatwo\", \"created_at\": \"\", \"ts\": \"2027-01-10T00:00:00Z\"}, {\"level\": \"ERROR\", \"message\": \"deltasix\", \"ts\": \"2027-01-09T00:00:00Z\"}, {\"level\": \"ERROR\", \"message\": \"deltaten\", \"created_at\": \"2027-01-15T07:59:59.999Z\"}, {\"level\": \"ERROR\", \"message\": \"deltazero\", \"created_at\": \"2025-01-15T07:59:59Z\"}, {\"level\": \"ERROR\", \"message\": \"kiloone\", \"created_at\": \"2027-01-15T08:30:00Z\"}, {\"level\": \"ERROR\", \"message\": \"kilotwo\", \"created_at\": \"1970-01-01T00:00:00Z\"}, {\"level\": \"ERROR\", \"message\": \"kilosix\", \"created_at\": \"2027-01-15T07:00:00\"}, {\"level\": \"ERROR\", \"message\": \"kiloten\", \"created_at\": \"2027-01-14T23:59:60\"}, {\"level\": \"ERROR\", \"message\": \"kilozero\", \"created_at\": \"12345\"}, {\"level\": \"ERROR\", \"message\": \"limaone\", \"created_at\": 1234567}]",
+   "ignored": "[]",
+   "jobs": [],
+   "limit": 30,
+   "name": "times",
+   "now": 1800000000.0,
+   "sfw": false,
+   "text": "Archive X issue digest, 2027-01-15T08:00:00Z. Looked at 20 log events (20 errors, 0 warnings).\n20 issue(s), worst first:\n1. [MEDIUM] Log: kiloone (x1, last just now) id=log-kiloone\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: kiloone\n2. [MEDIUM] Log: bravotwo (x1, last just now) id=log-bravotwo\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: bravotwo\n3. [MEDIUM] Log: bravosix (x1, last just now) id=log-bravosix\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: bravosix\n4. [MEDIUM] Log: bravoten (x1, last just now) id=log-bravoten\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: bravoten\n5. [MEDIUM] Log: bravozero (x1, last just now) id=log-bravozero\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: bravozero\n6. [MEDIUM] Log: deltaone (x1, last just now) id=log-deltaone\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: deltaone\n7. [MEDIUM] Log: kilotwo (x1, last just now) id=log-kilotwo\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: kilotwo\n8. [MEDIUM] Log: kiloten (x1, last just now) id=log-kiloten\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: kiloten\n9. [MEDIUM] Log: kilozero (x1, last just now) id=log-kilozero\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: kilozero\n10. [MEDIUM] Log: limaone (x1, last just now) id=log-limaone\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: limaone\n11. [MEDIUM] Log: deltaten (x1, last just now) id=log-deltaten\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: deltaten\n12. [MEDIUM] Log: kilosix (x1, last 1 h ago) id=log-kilosix\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: kilosix\n13. [MEDIUM] Log: bravoone (x1, last 1 d ago) id=log-bravoone\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: bravoone\n14. [MEDIUM] Log: alphasix (x1, last 1 d ago) id=log-alphasix\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: alphasix\n15. [MEDIUM] Log: alphatwo (x1, last 1 d ago) id=log-alphatwo\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: alphatwo\n16. [MEDIUM] Log: alphazero (x1, last 1 d ago) id=log-alphazero\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: alphazero\n17. [MEDIUM] Log: alphaten (x1, last 1 d ago) id=log-alphaten\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: alphaten\n18. [MEDIUM] Log: deltatwo (x1, last 5 d ago) id=log-deltatwo\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: deltatwo\n19. [MEDIUM] Log: deltasix (x1, last 6 d ago) id=log-deltasix\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: deltasix\n20. [MEDIUM] Log: deltazero (x1, last 730 d ago) id=log-deltazero\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: deltazero"
+  },
+  {
+   "digest": "{\"generated_at\": \"2027-01-15T08:00:00Z\", \"looked_at\": {\"log_events\": 9, \"errors\": 9, \"warnings\": 0}, \"ok\": false, \"issues\": [{\"id\": \"log-future\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"future\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"future\"], \"first_seen\": \"2027-01-16T08:00:00Z\", \"last_seen\": \"2027-01-16T08:00:00Z\", \"ago\": \"just now\"}, {\"id\": \"log-no-time\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"no time\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"no time\"], \"first_seen\": \"2027-01-15T08:00:00Z\", \"last_seen\": \"2027-01-15T08:00:00Z\", \"ago\": \"just now\"}, {\"id\": \"log-just-under-a-minute\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"just under a minute\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"just under a minute\"], \"first_seen\": \"2027-01-15T07:59:01Z\", \"last_seen\": \"2027-01-15T07:59:01Z\", \"ago\": \"just now\"}, {\"id\": \"log-a-minute\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"a minute\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"a minute\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-just-under-an-hour\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"just under an hour\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"just under an hour\"], \"first_seen\": \"2027-01-15T07:00:01Z\", \"last_seen\": \"2027-01-15T07:00:01Z\", \"ago\": \"59 min ago\"}, {\"id\": \"log-an-hour\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"an hour\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"an hour\"], \"first_seen\": \"2027-01-15T07:00:00Z\", \"last_seen\": \"2027-01-15T07:00:00Z\", \"ago\": \"1 h ago\"}, {\"id\": \"log-just-under-a-day\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"just under a day\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"just under a day\"], \"first_seen\": \"2027-01-14T08:00:01Z\", \"last_seen\": \"2027-01-14T08:00:01Z\", \"ago\": \"23 h ago\"}, {\"id\": \"log-a-day\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"a day\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"a day\"], \"first_seen\": \"2027-01-14T08:00:00Z\", \"last_seen\": \"2027-01-14T08:00:00Z\", \"ago\": \"1 d ago\"}, {\"id\": \"log-half-a-second-after\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"half a second after #\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"half a second after 1970\"], \"first_seen\": \"1970-01-01T00:00:00Z\", \"last_seen\": \"1970-01-01T00:00:00Z\", \"ago\": \"just now\"}]}",
+   "events": "[{\"level\": \"ERROR\", \"message\": \"no time\", \"created_at\": null}, {\"level\": \"ERROR\", \"message\": \"just under a minute\", \"created_at\": \"2027-01-15T07:59:01Z\"}, {\"level\": \"ERROR\", \"message\": \"a minute\", \"created_at\": \"2027-01-15T07:59:00Z\"}, {\"level\": \"ERROR\", \"message\": \"just under an hour\", \"created_at\": \"2027-01-15T07:00:01Z\"}, {\"level\": \"ERROR\", \"message\": \"an hour\", \"created_at\": \"2027-01-15T07:00:00Z\"}, {\"level\": \"ERROR\", \"message\": \"just under a day\", \"created_at\": \"2027-01-14T08:00:01Z\"}, {\"level\": \"ERROR\", \"message\": \"a day\", \"created_at\": \"2027-01-14T08:00:00Z\"}, {\"level\": \"ERROR\", \"message\": \"future\", \"created_at\": \"2027-01-16T08:00:00Z\"}, {\"level\": \"ERROR\", \"message\": \"half a second after 1970\", \"created_at\": \"1970-01-01T00:00:00.5Z\"}]",
+   "ignored": "[]",
+   "jobs": [],
+   "limit": 30,
+   "name": "ago",
+   "now": 1800000000.75,
+   "sfw": false,
+   "text": "Archive X issue digest, 2027-01-15T08:00:00Z. Looked at 9 log events (9 errors, 0 warnings).\n9 issue(s), worst first:\n1. [MEDIUM] Log: future (x1, last just now) id=log-future\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: future\n2. [MEDIUM] Log: no time (x1, last just now) id=log-no-time\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: no time\n3. [MEDIUM] Log: just under a minute (x1, last just now) id=log-just-under-a-minute\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: just under a minute\n4. [MEDIUM] Log: a minute (x1, last 1 min ago) id=log-a-minute\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: a minute\n5. [MEDIUM] Log: just under an hour (x1, last 59 min ago) id=log-just-under-an-hour\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: just under an hour\n6. [MEDIUM] Log: an hour (x1, last 1 h ago) id=log-an-hour\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: an hour\n7. [MEDIUM] Log: just under a day (x1, last 23 h ago) id=log-just-under-a-day\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: just under a day\n8. [MEDIUM] Log: a day (x1, last 1 d ago) id=log-a-day\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: a day\n9. [MEDIUM] Log: half a second after # (x1, last just now) id=log-half-a-second-after\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: half a second after 1970"
+  },
+  {
+   "digest": "{\"generated_at\": \"2027-01-15T08:00:00Z\", \"looked_at\": {\"log_events\": 0, \"errors\": 0, \"warnings\": 0}, \"ok\": false, \"issues\": [{\"id\": \"disk-full\", \"area\": \"System\", \"severity\": \"high\", \"title\": \"The disk is full\", \"cause\": \"The data or cache folder has no free space.\", \"check\": \"Settings, Storage & Backup: clear the cache; free space on the drive.\", \"count\": 1, \"evidence\": [\"UPLOAD_LOCAL: No space left on device\"], \"first_seen\": \"2027-01-15T07:00:00Z\", \"last_seen\": \"2027-01-15T07:00:00Z\", \"ago\": \"1 h ago\"}, {\"id\": \"job-metadata_sync\", \"area\": \"Jobs\", \"severity\": \"medium\", \"title\": \"METADATA_SYNC jobs failed\", \"cause\": \"\", \"check\": \"Operations: open the failed job; its error is in the evidence.\", \"count\": 3, \"evidence\": [\"METADATA_SYNC: no reason recorded\", \"METADATA_SYNC: boom two\"], \"first_seen\": \"2027-01-15T06:00:00Z\", \"last_seen\": \"2027-01-15T07:00:00Z\", \"ago\": \"1 h ago\"}, {\"id\": \"telegram-flood\", \"area\": \"Telegram\", \"severity\": \"medium\", \"title\": \"Telegram asked the app to slow down\", \"cause\": \"Too many requests in a short time; Telegram makes the app wait.\", \"check\": \"Transfers: lanes show the wait. It ends by itself; fewer parallel transfers help.\", \"count\": 1, \"evidence\": [\"TELEGRAM_TRANSFER: FloodWait 30\"], \"first_seen\": \"2027-01-15T08:00:00Z\", \"last_seen\": \"2027-01-15T08:00:00Z\", \"ago\": \"just now\"}, {\"id\": \"job-none\", \"area\": \"Jobs\", \"severity\": \"medium\", \"title\": \"None jobs failed\", \"cause\": \"\", \"check\": \"Operations: open the failed job; its error is in the evidence.\", \"count\": 1, \"evidence\": [\"None: no reason recorded\"], \"first_seen\": \"2027-01-15T07:00:00Z\", \"last_seen\": \"2027-01-15T07:00:00Z\", \"ago\": \"1 h ago\"}, {\"id\": \"job-\\u00fcn\\u00ef\", \"area\": \"Jobs\", \"severity\": \"medium\", \"title\": \"\\u00dcn\\u00ef jobs failed\", \"cause\": \"\", \"check\": \"Operations: open the failed job; its error is in the evidence.\", \"count\": 1, \"evidence\": [\"\\u00dcn\\u00ef: x y\"], \"first_seen\": \"2027-01-15T07:00:00Z\", \"last_seen\": \"2027-01-15T07:00:00Z\", \"ago\": \"1 h ago\"}]}",
+   "events": "[]",
+   "ignored": "[]",
+   "jobs": [
+    [
+     "UPLOAD_LOCAL",
+     "No space left on device",
+     "2027-01-15T07:00:00+00:00",
+     false
+    ],
+    [
+     "METADATA_SYNC",
+     null,
+     "2027-01-15T07:00:00+00:00",
+     false
+    ],
+    [
+     "METADATA_SYNC",
+     "boom two",
+     "2027-01-15T07:00:00+00:00",
+     false
+    ],
+    [
+     null,
+     "",
+     "2027-01-15T07:00:00+00:00",
+     false
+    ],
+    [
+     "Ünï",
+     "x\ny",
+     "2027-01-15T07:00:00+00:00",
+     false
+    ],
+    [
+     "METADATA_SYNC",
+     "boom one",
+     "2027-01-15T06:00:00",
+     false
+    ],
+    [
+     "TELEGRAM_TRANSFER",
+     "FloodWait 30",
+     "",
+     false
+    ]
+   ],
+   "limit": 20,
+   "name": "failed jobs",
+   "now": 1800000000.0,
+   "sfw": false,
+   "text": "Archive X issue digest, 2027-01-15T08:00:00Z. Looked at 0 log events (0 errors, 0 warnings).\n5 issue(s), worst first:\n1. [HIGH] System: The disk is full (x1, last 1 h ago) id=disk-full\n   usual cause: The data or cache folder has no free space.\n   check: Settings, Storage & Backup: clear the cache; free space on the drive.\n   log: UPLOAD_LOCAL: No space left on device\n2. [MEDIUM] Jobs: METADATA_SYNC jobs failed (x3, last 1 h ago) id=job-metadata_sync\n   check: Operations: open the failed job; its error is in the evidence.\n   log: METADATA_SYNC: no reason recorded\n   log: METADATA_SYNC: boom two\n3. [MEDIUM] Telegram: Telegram asked the app to slow down (x1, last just now) id=telegram-flood\n   usual cause: Too many requests in a short time; Telegram makes the app wait.\n   check: Transfers: lanes show the wait. It ends by itself; fewer parallel transfers help.\n   log: TELEGRAM_TRANSFER: FloodWait 30\n4. [MEDIUM] Jobs: None jobs failed (x1, last 1 h ago) id=job-none\n   check: Operations: open the failed job; its error is in the evidence.\n   log: None: no reason recorded\n5. [MEDIUM] Jobs: Ünï jobs failed (x1, last 1 h ago) id=job-ünï\n   check: Operations: open the failed job; its error is in the evidence.\n   log: Ünï: x y"
+  },
+  {
+   "digest": "{\"generated_at\": \"2027-01-15T08:00:00Z\", \"looked_at\": {\"log_events\": 0, \"errors\": 0, \"warnings\": 0}, \"ok\": false, \"issues\": [{\"id\": \"ignored-routes_media-cover\", \"area\": \"Ignored errors\", \"severity\": \"medium\", \"title\": \"KeyError in routes_media.cover\", \"cause\": \"The code catches this error and carries on, so nothing shows on screen; it keeps happening.\", \"check\": \"Look at the code named 'routes_media.cover'.\", \"count\": 30, \"evidence\": [\"KeyError: 'x'\"], \"first_seen\": \"2027-01-15T07:59:30Z\", \"last_seen\": \"2027-01-15T07:59:30Z\", \"ago\": \"just now\"}, {\"id\": \"ignored-mixed-case-where-1\", \"area\": \"Ignored errors\", \"severity\": \"medium\", \"title\": \"OSError in Mixed Case.Where-1\", \"cause\": \"The code catches this error and carries on, so nothing shows on screen; it keeps happening.\", \"check\": \"Look at the code named 'Mixed Case.Where-1'.\", \"count\": 25, \"evidence\": [\"OSError: \"], \"first_seen\": \"2027-01-15T07:59:30Z\", \"last_seen\": \"2027-01-15T07:59:30Z\", \"ago\": \"just now\"}, {\"id\": \"ignored-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"area\": \"Ignored errors\", \"severity\": \"low\", \"title\": \"E in xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"cause\": \"The code catches this error and carries on, so nothing shows on screen; it keeps happening.\", \"check\": \"Look at the code named 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'.\", \"count\": 24, \"evidence\": [\"E: mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm\"], \"first_seen\": \"2027-01-15T06:53:20Z\", \"last_seen\": \"2027-01-15T06:53:20Z\", \"ago\": \"1 h ago\"}, {\"id\": \"ignored-dup\", \"area\": \"Ignored errors\", \"severity\": \"low\", \"title\": \"E in dup\", \"cause\": \"The code catches this error and carries on, so nothing shows on screen; it keeps happening.\", \"check\": \"Look at the code named 'dup'.\", \"count\": 5, \"evidence\": [\"E: first\"], \"first_seen\": \"2027-01-15T07:59:30Z\", \"last_seen\": \"2027-01-15T07:59:30Z\", \"ago\": \"just now\"}, {\"id\": \"ignored-round-up\", \"area\": \"Ignored errors\", \"severity\": \"low\", \"title\": \"E in round.up\", \"cause\": \"The code catches this error and carries on, so nothing shows on screen; it keeps happening.\", \"check\": \"Look at the code named 'round.up'.\", \"count\": 4, \"evidence\": [\"E: m\"], \"first_seen\": \"2027-01-15T08:00:00Z\", \"last_seen\": \"2027-01-15T08:00:00Z\", \"ago\": \"just now\"}, {\"id\": \"ignored-a-b\", \"area\": \"Ignored errors\", \"severity\": \"low\", \"title\": \"ValueError in a.b\", \"cause\": \"The code catches this error and carries on, so nothing shows on screen; it keeps happening.\", \"check\": \"Look at the code named 'a.b'.\", \"count\": 3, \"evidence\": [\"ValueError: bad /media/Adult/clip.mp4\"], \"first_seen\": \"2027-01-15T07:59:30Z\", \"last_seen\": \"2027-01-15T07:59:30Z\", \"ago\": \"just now\"}]}",
+   "events": "[]",
+   "ignored": "[{\"where\": \"routes_media.cover\", \"error\": \"KeyError\", \"message\": \"'x'\", \"count\": 30, \"first\": 1799999870.0, \"last\": 1799999970.0}, {\"where\": \"Mixed Case.Where-1\", \"error\": \"OSError\", \"message\": \"\", \"count\": 25, \"first\": 1799999870.0, \"last\": 1799999970.0}, {\"where\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"error\": \"E\", \"message\": \"mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm\", \"count\": 24, \"first\": 1799995900.0, \"last\": 1799996000.0}, {\"where\": \"dup\", \"error\": \"E\", \"message\": \"first\", \"count\": 5, \"first\": 1799999870.0, \"last\": 1799999970.0}, {\"where\": \"round.up\", \"error\": \"E\", \"message\": \"m\", \"count\": 4, \"first\": 1799999899.9999995, \"last\": 1799999999.9999995}, {\"where\": \"a.b\", \"error\": \"ValueError\", \"message\": \"bad /media/Adult/clip.mp4\", \"count\": 3, \"first\": 1799999870.0, \"last\": 1799999970.0}, {\"where\": \"too.few\", \"error\": \"E\", \"message\": \"m\", \"count\": 2, \"first\": 1799999870.0, \"last\": 1799999970.0}]",
+   "jobs": [],
+   "limit": 20,
+   "name": "ignored errors",
+   "now": 1800000000.0,
+   "sfw": false,
+   "text": "Archive X issue digest, 2027-01-15T08:00:00Z. Looked at 0 log events (0 errors, 0 warnings).\n6 issue(s), worst first:\n1. [MEDIUM] Ignored errors: KeyError in routes_media.cover (x30, last just now) id=ignored-routes_media-cover\n   usual cause: The code catches this error and carries on, so nothing shows on screen; it keeps happening.\n   check: Look at the code named 'routes_media.cover'.\n   log: KeyError: 'x'\n2. [MEDIUM] Ignored errors: OSError in Mixed Case.Where-1 (x25, last just now) id=ignored-mixed-case-where-1\n   usual cause: The code catches this error and carries on, so nothing shows on screen; it keeps happening.\n   check: Look at the code named 'Mixed Case.Where-1'.\n   log: OSError: \n3. [LOW] Ignored errors: E in xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (x24, last 1 h ago) id=ignored-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n   usual cause: The code catches this error and carries on, so nothing shows on screen; it keeps happening.\n   check: Look at the code named 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'.\n   log: E: mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm\n4. [LOW] Ignored errors: E in dup (x5, last just now) id=ignored-dup\n   usual cause: The code catches this error and carries on, so nothing shows on screen; it keeps happening.\n   check: Look at the code named 'dup'.\n   log: E: first\n5. [LOW] Ignored errors: E in round.up (x4, last just now) id=ignored-round-up\n   usual cause: The code catches this error and carries on, so nothing shows on screen; it keeps happening.\n   check: Look at the code named 'round.up'.\n   log: E: m\n6. [LOW] Ignored errors: ValueError in a.b (x3, last just now) id=ignored-a-b\n   usual cause: The code catches this error and carries on, so nothing shows on screen; it keeps happening.\n   check: Look at the code named 'a.b'.\n   log: ValueError: bad /media/Adult/clip.mp4"
+  },
+  {
+   "digest": "{\"generated_at\": \"2027-01-15T08:00:00Z\", \"looked_at\": {\"log_events\": 1, \"errors\": 0, \"warnings\": 1}, \"ok\": false, \"issues\": [{\"id\": \"ignored-w\", \"area\": \"Ignored errors\", \"severity\": \"medium\", \"title\": \"E in w\", \"cause\": \"The code catches this error and carries on, so nothing shows on screen; it keeps happening.\", \"check\": \"Look at the code named 'w'.\", \"count\": 40, \"evidence\": [\"E: m\"], \"first_seen\": \"2027-01-15T07:59:30Z\", \"last_seen\": \"2027-01-15T07:59:30Z\", \"ago\": \"just now\"}, {\"id\": \"telegram-flood\", \"area\": \"Telegram\", \"severity\": \"medium\", \"title\": \"Telegram asked the app to slow down\", \"cause\": \"Too many requests in a short time; Telegram makes the app wait.\", \"check\": \"Transfers: lanes show the wait. It ends by itself; fewer parallel transfers help.\", \"count\": 1, \"evidence\": [\"FloodWait 5\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}]}",
+   "events": "[{\"level\": \"WARN\", \"message\": \"FloodWait 5\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}]",
+   "ignored": "[{\"where\": \"w\", \"error\": \"E\", \"message\": \"m\", \"count\": 40, \"first\": 1799999870.0, \"last\": 1799999970.0}]",
+   "jobs": [],
+   "limit": 8,
+   "name": "an ignored error and a log line in one issue",
+   "now": 1800000000.0,
+   "sfw": false,
+   "text": "Archive X issue digest, 2027-01-15T08:00:00Z. Looked at 1 log events (0 errors, 1 warnings).\n2 issue(s), worst first:\n1. [MEDIUM] Ignored errors: E in w (x40, last just now) id=ignored-w\n   usual cause: The code catches this error and carries on, so nothing shows on screen; it keeps happening.\n   check: Look at the code named 'w'.\n   log: E: m\n2. [MEDIUM] Telegram: Telegram asked the app to slow down (x1, last 1 min ago) id=telegram-flood\n   usual cause: Too many requests in a short time; Telegram makes the app wait.\n   check: Transfers: lanes show the wait. It ends by itself; fewer parallel transfers help.\n   log: FloodWait 5"
+  },
+  {
+   "digest": "{\"generated_at\": \"2027-01-15T08:00:00Z\", \"looked_at\": {\"log_events\": 2, \"errors\": 2, \"warnings\": 0}, \"ok\": false, \"issues\": [{\"id\": \"log-request-failed-with-token-sk-id-for\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"Request failed with token=sk-<id> for api_key=ABCDEFGH<id>\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"Request failed with token=[hidden] for api_key=[hidden]\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-bearer-abc-def-ghi-failed-second-lin\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"Bearer abc.def.ghi failed second line yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"Bearer [hidden] failed second line yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}]}",
+   "events": "[{\"level\": \"ERROR\", \"message\": \"Request failed with token=sk-abcdef1234567890abcdef1234567890 for api_key=ABCDEFGH12345678\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"Bearer abc.def.ghi failed\\nsecond line yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}]",
+   "ignored": "[]",
+   "jobs": [],
+   "limit": 8,
+   "name": "secrets are hidden in the evidence",
+   "now": 1800000000.0,
+   "sfw": false,
+   "text": "Archive X issue digest, 2027-01-15T08:00:00Z. Looked at 2 log events (2 errors, 0 warnings).\n2 issue(s), worst first:\n1. [MEDIUM] Log: Request failed with token=sk-<id> for api_key=ABCDEFGH<id> (x1, last 1 min ago) id=log-request-failed-with-token-sk-id-for\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: Request failed with token=[hidden] for api_key=[hidden]\n2. [MEDIUM] Log: Bearer abc.def.ghi failed second line yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy (x1, last 1 min ago) id=log-bearer-abc-def-ghi-failed-second-lin\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: Bearer [hidden] failed second line yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+  },
+  {
+   "digest": "{\"generated_at\": \"2027-01-15T08:00:00Z\", \"looked_at\": {\"log_events\": 12, \"errors\": 12, \"warnings\": 0}, \"ok\": false, \"issues\": [{\"id\": \"log-different-failure-a-here\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"Different failure a here\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"Different failure a here\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-different-failure-b-here\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"Different failure b here\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"Different failure b here\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-different-failure-c-here\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"Different failure c here\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"Different failure c here\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}]}",
+   "events": "[{\"level\": \"ERROR\", \"message\": \"Different failure a here\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"Different failure b here\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"Different failure c here\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"Different failure d here\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"Different failure e here\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"Different failure f here\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"Different failure g here\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"Different failure h here\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"Different failure i here\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"Different failure j here\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"Different failure k here\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"Different failure l here\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}]",
+   "ignored": "[]",
+   "jobs": [],
+   "limit": 3,
+   "name": "the limit",
+   "now": 1800000000.0,
+   "sfw": false,
+   "text": "Archive X issue digest, 2027-01-15T08:00:00Z. Looked at 12 log events (12 errors, 0 warnings).\n3 issue(s), worst first:\n1. [MEDIUM] Log: Different failure a here (x1, last 1 min ago) id=log-different-failure-a-here\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: Different failure a here\n2. [MEDIUM] Log: Different failure b here (x1, last 1 min ago) id=log-different-failure-b-here\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: Different failure b here\n3. [MEDIUM] Log: Different failure c here (x1, last 1 min ago) id=log-different-failure-c-here\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: Different failure c here"
+  },
+  {
+   "digest": "{\"generated_at\": \"2027-01-15T08:00:00Z\", \"looked_at\": {\"log_events\": 5, \"errors\": 5, \"warnings\": 0}, \"ok\": false, \"issues\": [{\"id\": \"log-different-failure-a-here\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"Different failure a here\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"Different failure a here\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-different-failure-b-here\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"Different failure b here\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"Different failure b here\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-different-failure-c-here\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"Different failure c here\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"Different failure c here\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}]}",
+   "events": "[{\"level\": \"ERROR\", \"message\": \"Different failure a here\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"Different failure b here\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"Different failure c here\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"Different failure d here\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"Different failure e here\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}]",
+   "ignored": "[]",
+   "jobs": [],
+   "limit": -2,
+   "name": "a negative limit",
+   "now": 1800000000.0,
+   "sfw": false,
+   "text": "Archive X issue digest, 2027-01-15T08:00:00Z. Looked at 5 log events (5 errors, 0 warnings).\n3 issue(s), worst first:\n1. [MEDIUM] Log: Different failure a here (x1, last 1 min ago) id=log-different-failure-a-here\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: Different failure a here\n2. [MEDIUM] Log: Different failure b here (x1, last 1 min ago) id=log-different-failure-b-here\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: Different failure b here\n3. [MEDIUM] Log: Different failure c here (x1, last 1 min ago) id=log-different-failure-c-here\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: Different failure c here"
+  },
+  {
+   "digest": "{\"generated_at\": \"2027-01-15T08:00:00Z\", \"looked_at\": {\"log_events\": 1, \"errors\": 0, \"warnings\": 0}, \"ok\": true, \"issues\": []}",
+   "events": "[{\"level\": \"INFO\", \"message\": \"Started\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}]",
+   "ignored": "[]",
+   "jobs": [],
+   "limit": 8,
+   "name": "nothing wrong",
+   "now": 1800000000.0,
+   "sfw": false,
+   "text": "Archive X issue digest, 2027-01-15T08:00:00Z. Looked at 1 log events (0 errors, 0 warnings).\nNo problems found in the recent log, failed jobs or ignored errors."
+  },
+  {
+   "digest": "{\"generated_at\": \"2027-01-15T08:00:00Z\", \"looked_at\": {\"log_events\": 4, \"errors\": 2, \"warnings\": 2, \"other_mode_failed_jobs\": 1}, \"ok\": false, \"issues\": [{\"id\": \"ffmpeg\", \"area\": \"Media tools\", \"severity\": \"high\", \"title\": \"ffmpeg did not run\", \"cause\": \"ffmpeg is missing from the install, was blocked, or the file is damaged.\", \"check\": \"Settings, Overview, Dependencies: is ffmpeg found?\", \"count\": 1, \"evidence\": [], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"disk-full\", \"area\": \"System\", \"severity\": \"high\", \"title\": \"The disk is full\", \"cause\": \"The data or cache folder has no free space.\", \"check\": \"Settings, Storage & Backup: clear the cache; free space on the drive.\", \"count\": 1, \"evidence\": [], \"first_seen\": \"2027-01-15T07:00:00Z\", \"last_seen\": \"2027-01-15T07:00:00Z\", \"ago\": \"1 h ago\"}, {\"id\": \"ignored-w-x\", \"area\": \"Ignored errors\", \"severity\": \"medium\", \"title\": \"OSError in w.x\", \"cause\": \"The code catches this error and carries on, so nothing shows on screen; it keeps happening.\", \"check\": \"Look at the code named 'w.x'.\", \"count\": 30, \"evidence\": [], \"first_seen\": \"2027-01-15T07:59:30Z\", \"last_seen\": \"2027-01-15T07:59:30Z\", \"ago\": \"just now\"}, {\"id\": \"log-errors\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"Errors in the log\", \"cause\": \"\", \"check\": \"The log lines can name adult files and channels, so they are shown in NSFW mode only: switch to NSFW to read them.\", \"count\": 1, \"evidence\": [], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"job-metadata_sync\", \"area\": \"Jobs\", \"severity\": \"medium\", \"title\": \"METADATA_SYNC jobs failed\", \"cause\": \"\", \"check\": \"The log lines can name adult files and channels, so they are shown in NSFW mode only: switch to NSFW to read them.\", \"count\": 1, \"evidence\": [], \"first_seen\": \"2027-01-15T07:00:00Z\", \"last_seen\": \"2027-01-15T07:00:00Z\", \"ago\": \"1 h ago\"}, {\"id\": \"log-warnings\", \"area\": \"Log\", \"severity\": \"low\", \"title\": \"Warnings in the log\", \"cause\": \"\", \"check\": \"The log lines can name adult files and channels, so they are shown in NSFW mode only: switch to NSFW to read them.\", \"count\": 2, \"evidence\": [], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}], \"text_hidden\": true}",
+   "events": "[{\"level\": \"WARN\", \"message\": \"Could not read /media/Adult/secret.mp4\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"Second warning about /media/Adult/other.mp4\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"ffmpeg failed on Adult/secret.mp4\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"Another secret.mp4 error\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}]",
+   "ignored": "[{\"where\": \"w.x\", \"error\": \"OSError\", \"message\": \"/media/Adult/secret.mp4\", \"count\": 30, \"first\": 1799999870.0, \"last\": 1799999970.0}]",
+   "jobs": [
+    [
+     "TELEGRAM_TRANSFER",
+     "Copy failed for Adult/secret.mp4",
+     "2027-01-15T07:00:00+00:00",
+     true
+    ],
+    [
+     "METADATA_SYNC",
+     "boom on Films/clip.mp4",
+     "2027-01-15T07:00:00+00:00",
+     false
+    ],
+    [
+     "UPLOAD_LOCAL",
+     "No space left on device",
+     "2027-01-15T07:00:00+00:00",
+     false
+    ]
+   ],
+   "limit": 8,
+   "name": "SFW",
+   "now": 1800000000.0,
+   "sfw": true,
+   "text": "Archive X issue digest, 2027-01-15T08:00:00Z. Looked at 4 log events (2 errors, 2 warnings). SFW mode: the log lines are left out.\n6 issue(s), worst first:\n1. [HIGH] Media tools: ffmpeg did not run (x1, last 1 min ago) id=ffmpeg\n   usual cause: ffmpeg is missing from the install, was blocked, or the file is damaged.\n   check: Settings, Overview, Dependencies: is ffmpeg found?\n2. [HIGH] System: The disk is full (x1, last 1 h ago) id=disk-full\n   usual cause: The data or cache folder has no free space.\n   check: Settings, Storage & Backup: clear the cache; free space on the drive.\n3. [MEDIUM] Ignored errors: OSError in w.x (x30, last just now) id=ignored-w-x\n   usual cause: The code catches this error and carries on, so nothing shows on screen; it keeps happening.\n   check: Look at the code named 'w.x'.\n4. [MEDIUM] Log: Errors in the log (x1, last 1 min ago) id=log-errors\n   check: The log lines can name adult files and channels, so they are shown in NSFW mode only: switch to NSFW to read them.\n5. [MEDIUM] Jobs: METADATA_SYNC jobs failed (x1, last 1 h ago) id=job-metadata_sync\n   check: The log lines can name adult files and channels, so they are shown in NSFW mode only: switch to NSFW to read them.\n6. [LOW] Log: Warnings in the log (x2, last 1 min ago) id=log-warnings\n   check: The log lines can name adult files and channels, so they are shown in NSFW mode only: switch to NSFW to read them."
+  },
+  {
+   "digest": "{\"generated_at\": \"2027-01-15T08:00:00Z\", \"looked_at\": {\"log_events\": 4, \"errors\": 2, \"warnings\": 2}, \"ok\": false, \"issues\": [{\"id\": \"ffmpeg\", \"area\": \"Media tools\", \"severity\": \"high\", \"title\": \"ffmpeg did not run\", \"cause\": \"ffmpeg is missing from the install, was blocked, or the file is damaged.\", \"check\": \"Settings, Overview, Dependencies: is ffmpeg found?\", \"count\": 1, \"evidence\": [\"ffmpeg failed on Adult/secret.mp4\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"disk-full\", \"area\": \"System\", \"severity\": \"high\", \"title\": \"The disk is full\", \"cause\": \"The data or cache folder has no free space.\", \"check\": \"Settings, Storage & Backup: clear the cache; free space on the drive.\", \"count\": 1, \"evidence\": [\"UPLOAD_LOCAL: No space left on device\"], \"first_seen\": \"2027-01-15T07:00:00Z\", \"last_seen\": \"2027-01-15T07:00:00Z\", \"ago\": \"1 h ago\"}, {\"id\": \"ignored-w-x\", \"area\": \"Ignored errors\", \"severity\": \"medium\", \"title\": \"OSError in w.x\", \"cause\": \"The code catches this error and carries on, so nothing shows on screen; it keeps happening.\", \"check\": \"Look at the code named 'w.x'.\", \"count\": 30, \"evidence\": [\"OSError: /media/Adult/secret.mp4\"], \"first_seen\": \"2027-01-15T07:59:30Z\", \"last_seen\": \"2027-01-15T07:59:30Z\", \"ago\": \"just now\"}, {\"id\": \"log-another-secret-mp-error\", \"area\": \"Log\", \"severity\": \"medium\", \"title\": \"Another secret.mp# error\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"Another secret.mp4 error\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"job-telegram_transfer\", \"area\": \"Jobs\", \"severity\": \"medium\", \"title\": \"TELEGRAM_TRANSFER jobs failed\", \"cause\": \"\", \"check\": \"Operations: open the failed job; its error is in the evidence.\", \"count\": 1, \"evidence\": [\"TELEGRAM_TRANSFER: Copy failed for Adult/secret.mp4\"], \"first_seen\": \"2027-01-15T07:00:00Z\", \"last_seen\": \"2027-01-15T07:00:00Z\", \"ago\": \"1 h ago\"}, {\"id\": \"job-metadata_sync\", \"area\": \"Jobs\", \"severity\": \"medium\", \"title\": \"METADATA_SYNC jobs failed\", \"cause\": \"\", \"check\": \"Operations: open the failed job; its error is in the evidence.\", \"count\": 1, \"evidence\": [\"METADATA_SYNC: boom on Films/clip.mp4\"], \"first_seen\": \"2027-01-15T07:00:00Z\", \"last_seen\": \"2027-01-15T07:00:00Z\", \"ago\": \"1 h ago\"}, {\"id\": \"log-could-not-read-path\", \"area\": \"Log\", \"severity\": \"low\", \"title\": \"Could not read <path>\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"Could not read /media/Adult/secret.mp4\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}, {\"id\": \"log-second-warning-about-path\", \"area\": \"Log\", \"severity\": \"low\", \"title\": \"Second warning about <path>\", \"cause\": \"\", \"check\": \"Read the two lines in the evidence; they are the real log lines.\", \"count\": 1, \"evidence\": [\"Second warning about /media/Adult/other.mp4\"], \"first_seen\": \"2027-01-15T07:59:00Z\", \"last_seen\": \"2027-01-15T07:59:00Z\", \"ago\": \"1 min ago\"}]}",
+   "events": "[{\"level\": \"WARN\", \"message\": \"Could not read /media/Adult/secret.mp4\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"WARN\", \"message\": \"Second warning about /media/Adult/other.mp4\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"ffmpeg failed on Adult/secret.mp4\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}, {\"level\": \"ERROR\", \"message\": \"Another secret.mp4 error\", \"created_at\": \"2027-01-15T07:59:00+00:00\"}]",
+   "ignored": "[{\"where\": \"w.x\", \"error\": \"OSError\", \"message\": \"/media/Adult/secret.mp4\", \"count\": 30, \"first\": 1799999870.0, \"last\": 1799999970.0}]",
+   "jobs": [
+    [
+     "TELEGRAM_TRANSFER",
+     "Copy failed for Adult/secret.mp4",
+     "2027-01-15T07:00:00+00:00",
+     true
+    ],
+    [
+     "METADATA_SYNC",
+     "boom on Films/clip.mp4",
+     "2027-01-15T07:00:00+00:00",
+     false
+    ],
+    [
+     "UPLOAD_LOCAL",
+     "No space left on device",
+     "2027-01-15T07:00:00+00:00",
+     false
+    ]
+   ],
+   "limit": 8,
+   "name": "the same in NSFW",
+   "now": 1800000000.0,
+   "sfw": false,
+   "text": "Archive X issue digest, 2027-01-15T08:00:00Z. Looked at 4 log events (2 errors, 2 warnings).\n8 issue(s), worst first:\n1. [HIGH] Media tools: ffmpeg did not run (x1, last 1 min ago) id=ffmpeg\n   usual cause: ffmpeg is missing from the install, was blocked, or the file is damaged.\n   check: Settings, Overview, Dependencies: is ffmpeg found?\n   log: ffmpeg failed on Adult/secret.mp4\n2. [HIGH] System: The disk is full (x1, last 1 h ago) id=disk-full\n   usual cause: The data or cache folder has no free space.\n   check: Settings, Storage & Backup: clear the cache; free space on the drive.\n   log: UPLOAD_LOCAL: No space left on device\n3. [MEDIUM] Ignored errors: OSError in w.x (x30, last just now) id=ignored-w-x\n   usual cause: The code catches this error and carries on, so nothing shows on screen; it keeps happening.\n   check: Look at the code named 'w.x'.\n   log: OSError: /media/Adult/secret.mp4\n4. [MEDIUM] Log: Another secret.mp# error (x1, last 1 min ago) id=log-another-secret-mp-error\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: Another secret.mp4 error\n5. [MEDIUM] Jobs: TELEGRAM_TRANSFER jobs failed (x1, last 1 h ago) id=job-telegram_transfer\n   check: Operations: open the failed job; its error is in the evidence.\n   log: TELEGRAM_TRANSFER: Copy failed for Adult/secret.mp4\n6. [MEDIUM] Jobs: METADATA_SYNC jobs failed (x1, last 1 h ago) id=job-metadata_sync\n   check: Operations: open the failed job; its error is in the evidence.\n   log: METADATA_SYNC: boom on Films/clip.mp4\n7. [LOW] Log: Could not read <path> (x1, last 1 min ago) id=log-could-not-read-path\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: Could not read /media/Adult/secret.mp4\n8. [LOW] Log: Second warning about <path> (x1, last 1 min ago) id=log-second-warning-about-path\n   check: Read the two lines in the evidence; they are the real log lines.\n   log: Second warning about /media/Adult/other.mp4"
+  },
+  {
+   "digest": "{\"generated_at\": \"2027-01-15T08:00:00Z\", \"looked_at\": {\"log_events\": 0, \"errors\": 0, \"warnings\": 0, \"other_mode_failed_jobs\": 0}, \"ok\": true, \"issues\": [], \"text_hidden\": true}",
+   "events": "[]",
+   "ignored": "[]",
+   "jobs": [],
+   "limit": 8,
+   "name": "SFW with nothing",
+   "now": 1800000000.0,
+   "sfw": true,
+   "text": "Archive X issue digest, 2027-01-15T08:00:00Z. Looked at 0 log events (0 errors, 0 warnings). SFW mode: the log lines are left out.\nNo problems found in the recent log, failed jobs or ignored errors."
+  }
+ ],
+ "signatures": [
+  [
+   "telegram-flood",
+   "Telegram",
+   "medium",
+   "floodwait|flood wait|a wait of \\d+ seconds",
+   "Telegram asked the app to slow down",
+   "Too many requests in a short time; Telegram makes the app wait.",
+   "Transfers: lanes show the wait. It ends by itself; fewer parallel transfers help."
+  ],
+  [
+   "telegram-session",
+   "Telegram",
+   "high",
+   "auth(?:orization)? key|session (?:revoked|expired)|sessionpassword|unauthorized|authkeyunregistered|not logged in",
+   "Telegram sign-in was lost",
+   "The saved session was revoked or expired (logged out from another device, or the account asked for a password).",
+   "Settings, Telegram: sign in again."
+  ],
+  [
+   "telegram-connect",
+   "Telegram",
+   "medium",
+   "connection (?:lost|reset|refused|timed out)|connecterror|timeout(?:error)? .*telegram|telegram.*timed out|network is unreachable",
+   "Telegram could not be reached",
+   "No internet, a VPN or firewall in the way, or Telegram is slow.",
+   "Check the internet; Settings, Telegram, connection."
+  ],
+  [
+   "disk-full",
+   "System",
+   "high",
+   "no space left|disk full|errno 28|not enough space",
+   "The disk is full",
+   "The data or cache folder has no free space.",
+   "Settings, Storage & Backup: clear the cache; free space on the drive."
+  ],
+  [
+   "db-locked",
+   "Database",
+   "high",
+   "database is locked|sqlite3?\\.operationalerror.*busy|database table is locked",
+   "The database was busy",
+   "Two things wrote at once, or a backup or an antivirus scan holds the file.",
+   "Close other copies of Archive X; exclude the data folder from antivirus scans."
+  ],
+  [
+   "permission",
+   "System",
+   "medium",
+   "permission denied|winerror 5\\b|access is denied|errno 13",
+   "A file could not be opened (permission)",
+   "Another program holds the file, or the folder is protected.",
+   "Check the file named in the evidence; close the program using it."
+  ],
+  [
+   "ffmpeg",
+   "Media tools",
+   "high",
+   "ffmpeg(?:\\.exe)? (?:not found|is missing)|ffprobe (?:not found|is missing)|no such file.*ffmpeg|ffmpeg.*(?:not found|failed|exited with)",
+   "ffmpeg did not run",
+   "ffmpeg is missing from the install, was blocked, or the file is damaged.",
+   "Settings, Overview, Dependencies: is ffmpeg found?"
+  ],
+  [
+   "captions-gpu",
+   "Live captions",
+   "medium",
+   "cublas|cudnn|cudart|nvrtc|cuda.*(?:not|fail|error)",
+   "The graphics card could not be used for captions",
+   "The NVIDIA libraries are missing or too old. Captions then run on the processor (slower).",
+   "Nothing to do: it falls back by itself. Settings, Experience shows the speed."
+  ],
+  [
+   "captions-failed",
+   "Live captions",
+   "medium",
+   "live captions failed|caption engine failed|speech model",
+   "Live captions failed",
+   "The speech model did not download or load, or ffmpeg could not read the audio.",
+   "Settings, Experience, Live caption model; the line under the player says why."
+  ],
+  [
+   "provider-key",
+   "Metadata",
+   "medium",
+   "invalid api key|api key.*(?:refused|invalid|not accepted)|http (?:401|403)|does not recognise this key|unauthorized.*(?:tmdb|omdb|opensubtitles|stashdb|theporndb)",
+   "A metadata provider refused the key",
+   "The key is wrong, not activated (OMDb emails a link) or was revoked.",
+   "Settings, Metadata: Test the key."
+  ],
+  [
+   "provider-rate",
+   "Metadata",
+   "low",
+   "http 429|rate limit|too many requests",
+   "A metadata provider is limiting requests",
+   "More requests than the free plan allows.",
+   "It retries later; scan fewer videos at once."
+  ],
+  [
+   "provider-down",
+   "Metadata",
+   "low",
+   "(?:tmdb|omdb|tvmaze|stashdb|theporndb|opensubtitles).*(?:timed out|unreachable|http 5\\d\\d|connection)",
+   "A metadata provider did not answer",
+   "The service is slow or down, or there is no internet.",
+   "Try later; Settings, Metadata, Test."
+  ],
+  [
+   "local-scan",
+   "Local folders",
+   "medium",
+   "local folder (?:scan|re-check) failed|folder identification failed|movie and show identification failed",
+   "A local folder scan or naming run failed",
+   "The folder was unplugged or renamed, or a file could not be read.",
+   "Settings, Local files: is the folder there? The lane in Transfers shows the last step."
+  ],
+  [
+   "update",
+   "App update",
+   "low",
+   "updates: (?:check failed|install failed|unavailable)",
+   "The app update did not work",
+   "No internet, or the release is not reachable.",
+   "Settings, Overview, App update."
+  ],
+  [
+   "port",
+   "System",
+   "high",
+   "address already in use|only one usage of each socket|port \\d+ .*in use",
+   "A network port is already in use",
+   "Another copy of Archive X (or another program) holds it.",
+   "Close the other copy and start again."
+  ],
+  [
+   "memory",
+   "System",
+   "high",
+   "memoryerror|out of memory|cannot allocate memory",
+   "The app ran out of memory",
+   "A very large file or too many tasks at once.",
+   "Close other programs; lower the parallel work in Settings."
+  ]
+ ],
+ "times": [
+  [
+   null,
+   0.0
+  ],
+  [
+   "",
+   0.0
+  ],
+  [
+   0,
+   0.0
+  ],
+  [
+   1,
+   0.0
+  ],
+  [
+   true,
+   0.0
+  ],
+  [
+   false,
+   0.0
+  ],
+  [
+   1234567,
+   0.0
+  ],
+  [
+   12345678,
+   0.0
+  ],
+  [
+   1.5,
+   0.0
+  ],
+  [
+   1800000000.0,
+   0.0
+  ],
+  [
+   [],
+   0.0
+  ],
+  [
+   {},
+   0.0
+  ],
+  [
+   "garbage!!",
+   0.0
+  ],
+  [
+   "12345",
+   0.0
+  ],
+  [
+   "123456",
+   0.0
+  ],
+  [
+   "2027-01",
+   0.0
+  ],
+  [
+   "2027011",
+   0.0
+  ],
+  [
+   "2027W02",
+   1799625600.0
+  ],
+  [
+   "2027-W02",
+   1799625600.0
+  ],
+  [
+   "2027-W02-3",
+   1799798400.0
+  ],
+  [
+   "2027W023",
+   1799798400.0
+  ],
+  [
+   "20270114",
+   1799884800.0
+  ],
+  [
+   "20270114T080000",
+   1799913600.0
+  ],
+  [
+   "2027-01-14",
+   1799884800.0
+  ],
+  [
+   "2027-01-14T",
+   0.0
+  ],
+  [
+   "2027-01-14T08",
+   1799913600.0
+  ],
+  [
+   "2027-01-14T08:00",
+   1799913600.0
+  ],
+  [
+   "2027-01-14 08:00",
+   1799913600.0
+  ],
+  [
+   "2027-01-14x08:00:00",
+   1799913600.0
+  ],
+  [
+   "2027-01-14T08:00:00",
+   1799913600.0
+  ],
+  [
+   "2027-01-14T08:00:00Z",
+   1799913600.0
+  ],
+  [
+   "2027-01-14T08:00:00+05:00",
+   1799913600.0
+  ],
+  [
+   "2027-01-14T08:00:00-05:30",
+   1799913600.0
+  ],
+  [
+   "2027-01-14T08:00:00+0500",
+   1799913600.0
+  ],
+  [
+   "2027-01-14T08:00:00+05",
+   1799913600.0
+  ],
+  [
+   "2027-01-14T08:00:00+05:00:30",
+   1799913600.0
+  ],
+  [
+   "2027-01-14T08:00:00.1",
+   1799913600.1
+  ],
+  [
+   "2027-01-14T08:00:00.123",
+   1799913600.123
+  ],
+  [
+   "2027-01-14T08:00:00.123456",
+   1799913600.123456
+  ],
+  [
+   "2027-01-14T08:00:00.1234567",
+   1799913600.123456
+  ],
+  [
+   "2027-01-14T08:00:00,5",
+   1799913600.5
+  ],
+  [
+   "2027-01-14T08:00:00.999999Z",
+   1799913600.999999
+  ],
+  [
+   "2027-01-14T0800",
+   1799913600.0
+  ],
+  [
+   "2027-01-14T080000",
+   1799913600.0
+  ],
+  [
+   "2027-01-14T24:00:00",
+   0.0
+  ],
+  [
+   "2027-01-14T25:00:00",
+   0.0
+  ],
+  [
+   "2027-01-14T23:60:00",
+   0.0
+  ],
+  [
+   "2027-01-14T23:59:60",
+   0.0
+  ],
+  [
+   "2027-00-14",
+   0.0
+  ],
+  [
+   "2027-13-14",
+   0.0
+  ],
+  [
+   "2027-01-00",
+   0.0
+  ],
+  [
+   "2027-01-32",
+   0.0
+  ],
+  [
+   "2027-02-29",
+   0.0
+  ],
+  [
+   "2028-02-29",
+   1835395200.0
+  ],
+  [
+   "2100-02-29",
+   0.0
+  ],
+  [
+   "2000-02-29",
+   951782400.0
+  ],
+  [
+   "0000-01-01",
+   0.0
+  ],
+  [
+   "0001-01-01",
+   -62135596800.0
+  ],
+  [
+   "1969-12-31T23:59:59",
+   -1.0
+  ],
+  [
+   "1970-01-01T00:00:00",
+   0.0
+  ],
+  [
+   "9999-12-31T23:59:59",
+   253402300799.0
+  ],
+  [
+   "２０２７-01-14",
+   0.0
+  ],
+  [
+   "2027-01-14T08:00:00 ",
+   0.0
+  ],
+  [
+   " 2027-01-14",
+   0.0
+  ],
+  [
+   "2027/01/14",
+   0.0
+  ],
+  [
+   "2027-1-14",
+   0.0
+  ],
+  [
+   "abcd-01-14",
+   0.0
+  ],
+  [
+   "2027-01-14T08:00:00ZZ",
+   0.0
+  ],
+  [
+   "2027-01-14Té08:00",
+   0.0
+  ],
+  [
+   "2027-01-14T08:00:00+24:00",
+   0.0
+  ],
+  [
+   "2027-01-14T08:00:00+23:59",
+   1799913600.0
+  ],
+  [
+   "2027-01-14T08:00:00+05:99",
+   1799913600.0
+  ],
+  [
+   "2027-01-14T08:00:00.",
+   0.0
+  ],
+  [
+   "2027-01-14T08:00:00.5+00:00",
+   1799913600.5
+  ]
+ ]
+}

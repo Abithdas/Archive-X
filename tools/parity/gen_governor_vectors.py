@@ -114,6 +114,16 @@ SCENARIOS = {
         {"op": "pr_enter", "deadline": None}, {"op": "snapshot"}, {"op": "pr_enter", "deadline": None}, {"op": "snapshot"},
         flood(10, "playback"), {"op": "pr_enter", "deadline": None}, {"op": "snapshot"}, adv(20), {"op": "pr_enter", "deadline": None}, {"op": "snapshot"},
     ],
+    "a stalled playback stream": [
+        {"op": "p_enter"}, {"op": "clear_wait"}, {"op": "stall", "probe": "stalled"}, {"op": "clear_wait"},
+        {"op": "file_take", "size": 5, "dc": 2, "allow": False}, {"op": "global_take", "size": 5, "playback": False, "allow": False}, {"op": "snapshot"},
+        {"op": "stall", "probe": "flowing"}, {"op": "clear_wait"},
+        {"op": "file_take", "size": 5, "dc": 2, "allow": False}, {"op": "global_take", "size": 5, "playback": False, "allow": False},
+        {"op": "stall", "probe": "raises"}, {"op": "clear_wait"}, {"op": "file_take", "size": 5, "dc": 3, "allow": False},
+        {"op": "stall", "probe": "stalled"}, {"op": "policy", "blocks": False}, {"op": "clear_wait"}, {"op": "policy", "blocks": True},
+        {"op": "p_exit"}, {"op": "stall", "probe": "flowing"}, {"op": "clear_wait"}, {"op": "file_take", "size": 5, "dc": 3, "allow": False},
+        {"op": "stall", "probe": "none"}, {"op": "p_enter"}, {"op": "clear_wait"}, {"op": "snapshot"},
+    ],
     "floodwait learning": [
         {"op": "snapshot"}, flood(30, "range", "GetFileRequest"), {"op": "snapshot"}, flood(30, "range", "GetFileRequest"), {"op": "snapshot"}, adv(31), flood(30, "range"), {"op": "snapshot"},
         adv(31), flood(2, "rpc", "messages.GetHistory"), {"op": "snapshot"}, flood(2, "rpc"), {"op": "snapshot"}, adv(5), flood(2, "rpc"), {"op": "snapshot"},
@@ -240,6 +250,9 @@ def run_scenario(ops):
                 g.playback_enter()
             elif name == "p_exit":
                 g.playback_exit()
+            elif name == "stall":
+                # the resource manager's playback_stalled; a probe that raises counts as not stalled
+                g.stall_probe = {"stalled": lambda: True, "flowing": lambda: False, "raises": lambda: 1 / 0, "none": None}[op["probe"]]
             elif name == "clear_wait":
                 result = "passes" if sync_ok(g.wait_for_playback_clear) else "waits"
             elif name == "limits":

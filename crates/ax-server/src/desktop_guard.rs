@@ -28,7 +28,7 @@ fn hmac_sha256(key: &[u8], msg: &[u8]) -> [u8; 32] {
 }
 
 /// What the cookie must hold: `hmac(secret, "archive-x-desktop-cookie")` in hex, so the cookie never contains the secret.
-fn cookie_value(secret: &str) -> String {
+pub fn cookie_value(secret: &str) -> String {
     hmac_sha256(secret.as_bytes(), b"archive-x-desktop-cookie").iter().map(|b| format!("{b:02x}")).collect()
 }
 

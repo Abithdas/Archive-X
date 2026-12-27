@@ -1,0 +1,214 @@
+{
+ "sfw": {
+  "/api/media/suggestions?channel_id=-501&message_id=101": [
+   200,
+   "[{\"id\":1,\"provider\":\"stashdb\",\"confidence\":\"HIGH\",\"score\":0.92,\"reason\":null,\"performer_id\":21,\"performer_name\":\"Ava Stone\",\"title\":\"Scene One\",\"studio\":\"Velvet\",\"image\":\"https://img/1.jpg\",\"candidate_title\":\"Scene One\",\"candidate_performers\":[\"Ava Stone\",\"Bo\"],\"candidate_studio\":\"Velvet\",\"provider_site\":\"Velvet\",\"provider_site_url\":\"https://velvet\",\"website_variant_conflict\":true,\"release_date\":\"2024-02-03\",\"provider_record_id\":\"abc\",\"provider_url\":null},{\"id\":2,\"provider\":\"TPDB \",\"confidence\":\"LOW\",\"score\":0.5,\"reason\":\"fixture\",\"performer_id\":null,\"performer_name\":null,\"title\":null,\"studio\":\"Here\",\"image\":\"https://t/2\",\"candidate_title\":null,\"candidate_performers\":[\"Solo\"],\"candidate_studio\":\"Here\",\"provider_site\":\"Here\",\"provider_site_url\":\"https://s\",\"website_variant_conflict\":false,\"release_date\":\"2023\",\"provider_record_id\":\"r/2\",\"provider_url\":null}]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=102": [
+   200,
+   "[{\"id\":4,\"provider\":\"tpdb\",\"confidence\":\"MEDIUM\",\"score\":0.6,\"reason\":null,\"performer_id\":null,\"performer_name\":null,\"title\":null,\"studio\":{\"name\":\"VELVET\"},\"image\":null,\"candidate_title\":null,\"candidate_performers\":[\"ava-stone\"],\"candidate_studio\":\"{'name': 'VELVET'}\",\"provider_site\":\"{'name': 'VELVET'}\",\"provider_site_url\":null,\"website_variant_conflict\":false,\"release_date\":null,\"provider_record_id\":\"r4\",\"provider_url\":null},{\"id\":6,\"provider\":\"stashdb\",\"confidence\":\"LOW\",\"score\":0.3,\"reason\":\"\",\"performer_id\":null,\"performer_name\":null,\"title\":null,\"studio\":[{\"name\":\"Elsewhere\",\"aliases\":[\"velvet\"]}],\"image\":null,\"candidate_title\":null,\"candidate_performers\":[\"Zed\"],\"candidate_studio\":\"[{'name': 'Elsewhere', 'aliases': ['velvet']}]\",\"provider_site\":\"[{'name': 'Elsewhere', 'aliases': ['velvet']}]\",\"provider_site_url\":null,\"website_variant_conflict\":false,\"release_date\":null,\"provider_record_id\":\"r6\",\"provider_url\":null}]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=103": [
+   200,
+   "[{\"id\":7,\"provider\":\"tpdb\",\"confidence\":\"HIGH\",\"score\":0.99,\"reason\":null,\"performer_id\":null,\"performer_name\":null,\"title\":null,\"studio\":null,\"image\":null,\"candidate_title\":null,\"candidate_performers\":[],\"candidate_studio\":null,\"provider_site\":null,\"provider_site_url\":null,\"website_variant_conflict\":false,\"release_date\":null,\"provider_record_id\":\"r7\",\"provider_url\":null}]"
+  ],
+  "/api/media/suggestions?channel_id=-502&message_id=104": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=105": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-503&message_id=106": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=107": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-504&message_id=108": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-502&message_id=109": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=110": [
+   200,
+   "[{\"id\":9,\"provider\":\"stashdb\",\"confidence\":\"LOW\",\"score\":1.5,\"reason\":null,\"performer_id\":null,\"performer_name\":null,\"title\":null,\"studio\":null,\"image\":null,\"candidate_title\":null,\"candidate_performers\":[\"Kimberly\"],\"candidate_studio\":null,\"provider_site\":null,\"provider_site_url\":null,\"website_variant_conflict\":false,\"release_date\":null,\"provider_record_id\":\"r9\",\"provider_url\":null},{\"id\":11,\"provider\":\"other\",\"confidence\":\"LOW\",\"score\":0.0025,\"reason\":null,\"performer_id\":null,\"performer_name\":null,\"title\":null,\"studio\":null,\"image\":null,\"candidate_title\":null,\"candidate_performers\":[\"Kimberly\"],\"candidate_studio\":null,\"provider_site\":null,\"provider_site_url\":null,\"website_variant_conflict\":false,\"release_date\":null,\"provider_record_id\":\"r11\",\"provider_url\":null}]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=111": [
+   200,
+   "[{\"id\":22,\"provider\":\"tpdb\",\"confidence\":\"LOW\",\"score\":0.31,\"reason\":null,\"performer_id\":null,\"performer_name\":null,\"title\":null,\"studio\":\"Different\",\"image\":null,\"candidate_title\":null,\"candidate_performers\":[],\"candidate_studio\":\"Different\",\"provider_site\":\"Different\",\"provider_site_url\":null,\"website_variant_conflict\":false,\"release_date\":null,\"provider_record_id\":\"r22\",\"provider_url\":null},{\"id\":25,\"provider\":\"tpdb\",\"confidence\":\"LOW\",\"score\":0.3,\"reason\":null,\"performer_id\":null,\"performer_name\":null,\"title\":null,\"studio\":\"Different\",\"image\":null,\"candidate_title\":null,\"candidate_performers\":[],\"candidate_studio\":\"Different\",\"provider_site\":\"Different\",\"provider_site_url\":null,\"website_variant_conflict\":false,\"release_date\":null,\"provider_record_id\":\"r25\",\"provider_url\":null},{\"id\":14,\"provider\":\"tpdb\",\"confidence\":\"LOW\",\"score\":null,\"reason\":null,\"performer_id\":null,\"performer_name\":null,\"title\":null,\"studio\":\"Sunny\",\"image\":null,\"candidate_title\":null,\"candidate_performers\":[],\"candidate_studio\":\"Sunny\",\"provider_site\":\"Sunny\",\"provider_site_url\":null,\"website_variant_conflict\":false,\"release_date\":null,\"provider_record_id\":\"r14\",\"provider_url\":null}]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=112": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=113": [
+   500,
+   "Internal Server Error"
+  ],
+  "/api/media/suggestions?channel_id=-505&message_id=114": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=116": [
+   200,
+   "[{\"id\":19,\"provider\":\"tpdb\",\"confidence\":\"LOW\",\"score\":0.45,\"reason\":null,\"performer_id\":null,\"performer_name\":null,\"title\":null,\"studio\":null,\"image\":null,\"candidate_title\":null,\"candidate_performers\":[\"Someone\"],\"candidate_studio\":null,\"provider_site\":null,\"provider_site_url\":null,\"website_variant_conflict\":false,\"release_date\":null,\"provider_record_id\":\"r19\",\"provider_url\":null}]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=117": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=999": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=%20-501%20&message_id=101": [
+   200,
+   "[{\"id\":1,\"provider\":\"stashdb\",\"confidence\":\"HIGH\",\"score\":0.92,\"reason\":null,\"performer_id\":21,\"performer_name\":\"Ava Stone\",\"title\":\"Scene One\",\"studio\":\"Velvet\",\"image\":\"https://img/1.jpg\",\"candidate_title\":\"Scene One\",\"candidate_performers\":[\"Ava Stone\",\"Bo\"],\"candidate_studio\":\"Velvet\",\"provider_site\":\"Velvet\",\"provider_site_url\":\"https://velvet\",\"website_variant_conflict\":true,\"release_date\":\"2024-02-03\",\"provider_record_id\":\"abc\",\"provider_url\":null},{\"id\":2,\"provider\":\"TPDB \",\"confidence\":\"LOW\",\"score\":0.5,\"reason\":\"fixture\",\"performer_id\":null,\"performer_name\":null,\"title\":null,\"studio\":\"Here\",\"image\":\"https://t/2\",\"candidate_title\":null,\"candidate_performers\":[\"Solo\"],\"candidate_studio\":\"Here\",\"provider_site\":\"Here\",\"provider_site_url\":\"https://s\",\"website_variant_conflict\":false,\"release_date\":\"2023\",\"provider_record_id\":\"r/2\",\"provider_url\":null}]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=0": [
+   400,
+   "{\"detail\":\"channel_id and message_id are required\"}"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=-0": [
+   400,
+   "{\"detail\":\"channel_id and message_id are required\"}"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=": [
+   400,
+   "{\"detail\":\"channel_id and message_id are required\"}"
+  ],
+  "/api/media/suggestions?channel_id=-501": [
+   400,
+   "{\"detail\":\"channel_id and message_id are required\"}"
+  ],
+  "/api/media/suggestions?channel_id=%20&message_id=101": [
+   400,
+   "{\"detail\":\"channel_id and message_id are required\"}"
+  ],
+  "/api/media/suggestions?message_id=101": [
+   400,
+   "{\"detail\":\"channel_id and message_id are required\"}"
+  ],
+  "/api/media/suggestions": [
+   400,
+   "{\"detail\":\"channel_id and message_id are required\"}"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=abc": [
+   400,
+   "{\"detail\":\"channel_id and message_id are required\"}"
+  ]
+ },
+ "nsfw": {
+  "/api/media/suggestions?channel_id=-501&message_id=101": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=102": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=103": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-502&message_id=104": [
+   200,
+   "[{\"id\":8,\"provider\":\"tpdb\",\"confidence\":\"HIGH\",\"score\":0.8,\"reason\":null,\"performer_id\":null,\"performer_name\":null,\"title\":\"Adult Scene\",\"studio\":null,\"image\":null,\"candidate_title\":\"Adult Scene\",\"candidate_performers\":[\"Adult Name\"],\"candidate_studio\":null,\"provider_site\":null,\"provider_site_url\":null,\"website_variant_conflict\":false,\"release_date\":null,\"provider_record_id\":\"r8\",\"provider_url\":null}]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=105": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-503&message_id=106": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=107": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-504&message_id=108": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-502&message_id=109": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=110": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=111": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=112": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=113": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-505&message_id=114": [
+   200,
+   "[{\"id\":17,\"provider\":null,\"confidence\":null,\"score\":0.45,\"reason\":\"from a folder\",\"performer_id\":null,\"performer_name\":null,\"title\":null,\"studio\":null,\"image\":null,\"candidate_title\":null,\"candidate_performers\":[],\"candidate_studio\":null,\"provider_site\":null,\"provider_site_url\":null,\"website_variant_conflict\":false,\"release_date\":null,\"provider_record_id\":null,\"provider_url\":null}]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=116": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=117": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=999": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=%20-501%20&message_id=101": [
+   200,
+   "[]"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=0": [
+   400,
+   "{\"detail\":\"channel_id and message_id are required\"}"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=-0": [
+   400,
+   "{\"detail\":\"channel_id and message_id are required\"}"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=": [
+   400,
+   "{\"detail\":\"channel_id and message_id are required\"}"
+  ],
+  "/api/media/suggestions?channel_id=-501": [
+   400,
+   "{\"detail\":\"channel_id and message_id are required\"}"
+  ],
+  "/api/media/suggestions?channel_id=%20&message_id=101": [
+   400,
+   "{\"detail\":\"channel_id and message_id are required\"}"
+  ],
+  "/api/media/suggestions?message_id=101": [
+   400,
+   "{\"detail\":\"channel_id and message_id are required\"}"
+  ],
+  "/api/media/suggestions": [
+   400,
+   "{\"detail\":\"channel_id and message_id are required\"}"
+  ],
+  "/api/media/suggestions?channel_id=-501&message_id=abc": [
+   400,
+   "{\"detail\":\"channel_id and message_id are required\"}"
+  ]
+ }
+}

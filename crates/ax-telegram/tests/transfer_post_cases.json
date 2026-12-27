@@ -1,0 +1,9360 @@
+{
+ "cases": [
+  {
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      },
+      "metadata_prefetch": {
+       "-1002:7": {
+        "caption": "  Prefetched caption  ",
+        "size": 1
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "prefetched_metadata": {
+         "caption": "  Prefetched caption  ",
+         "size": 1
+        },
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      },
+      "metadata_prefetch": {
+       "-1002:7": {
+        "caption": "  Prefetched caption  ",
+        "size": 1
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "prefetched_metadata": {
+         "caption": "  Prefetched caption  ",
+         "size": 1
+        },
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      },
+      "metadata_prefetch": {
+       "-1002:7": {
+        "caption": "  Prefetched caption  ",
+        "size": 1
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "Clip One.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "COVER",
+     "Prefetched caption",
+     null,
+     null,
+     null,
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 50,
+        "prefetched_metadata": {
+         "caption": "  Prefetched caption  ",
+         "size": 1
+        },
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      },
+      "metadata_prefetch": {
+       "-1002:7": {
+        "caption": "  Prefetched caption  ",
+        "size": 1
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  DESTINATION MEDIA COPIED: msg=50"
+    ],
+    [
+     "clock_mark",
+     "copy"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=50..."
+    ],
+    [
+     "post_picture",
+     "COVER",
+     "Clip One.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 51,
+        "destination_video_id": 50,
+        "prefetched_metadata": {
+         "caption": "  Prefetched caption  ",
+         "size": 1
+        },
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "PAIR_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      },
+      "metadata_prefetch": {
+       "-1002:7": {
+        "caption": "  Prefetched caption  ",
+        "size": 1
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "picture"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "prefetched_metadata": {
+       "caption": "  Prefetched caption  ",
+       "size": 1
+      },
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    },
+    "metadata_prefetch": {
+     "-1002:7": {
+      "caption": "  Prefetched caption  ",
+      "size": 1
+     }
+    }
+   },
+   "label": "new pair, prefetched caption",
+   "result": {
+    "ok": {
+     "caption": "Prefetched caption",
+     "created_media": true,
+     "dest_thumb_id": 51,
+     "dest_video_id": 50,
+     "destination_video_message": {
+      "id": 50
+     },
+     "entry": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "prefetched_metadata": {
+       "caption": "  Prefetched caption  ",
+       "size": 1
+      },
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:VIDEO:VIDEO",
+     "message": 7,
+     "prepared_display_name": null,
+     "prepared_local_video": null,
+     "prepared_video_meta": null,
+     "workdir": "TMP/wd1"
+    }
+   },
+   "state": {
+    "items": {},
+    "metadata_prefetch": {
+     "-1002:7": {
+      "caption": "  Prefetched caption  ",
+      "size": 1
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "Clip One.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "COVER",
+     "Catalogue caption",
+     null,
+     null,
+     null,
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  DESTINATION MEDIA COPIED: msg=50"
+    ],
+    [
+     "clock_mark",
+     "copy"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=50..."
+    ],
+    [
+     "post_picture",
+     "COVER",
+     "Clip One.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 51,
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "PAIR_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "picture"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "new pair, catalogue caption",
+   "result": {
+    "ok": {
+     "caption": "Catalogue caption",
+     "created_media": true,
+     "dest_thumb_id": 51,
+     "dest_video_id": 50,
+     "destination_video_message": {
+      "id": 50
+     },
+     "entry": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:VIDEO:VIDEO",
+     "message": 7,
+     "prepared_display_name": null,
+     "prepared_local_video": null,
+     "prepared_video_meta": null,
+     "workdir": "TMP/wd1"
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      },
+      "metadata_prefetch": {
+       "-1002:7": {
+        "caption": ""
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "prefetched_metadata": {
+         "caption": ""
+        },
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      },
+      "metadata_prefetch": {
+       "-1002:7": {
+        "caption": ""
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "prefetched_metadata": {
+         "caption": ""
+        },
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      },
+      "metadata_prefetch": {
+       "-1002:7": {
+        "caption": ""
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "Clip One.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "COVER",
+     "Catalogue caption",
+     null,
+     null,
+     null,
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 50,
+        "prefetched_metadata": {
+         "caption": ""
+        },
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      },
+      "metadata_prefetch": {
+       "-1002:7": {
+        "caption": ""
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  DESTINATION MEDIA COPIED: msg=50"
+    ],
+    [
+     "clock_mark",
+     "copy"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=50..."
+    ],
+    [
+     "post_picture",
+     "COVER",
+     "Clip One.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 51,
+        "destination_video_id": 50,
+        "prefetched_metadata": {
+         "caption": ""
+        },
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "PAIR_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      },
+      "metadata_prefetch": {
+       "-1002:7": {
+        "caption": ""
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "picture"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "prefetched_metadata": {
+       "caption": ""
+      },
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    },
+    "metadata_prefetch": {
+     "-1002:7": {
+      "caption": ""
+     }
+    }
+   },
+   "label": "prefetched caption empty",
+   "result": {
+    "ok": {
+     "caption": "Catalogue caption",
+     "created_media": true,
+     "dest_thumb_id": 51,
+     "dest_video_id": 50,
+     "destination_video_message": {
+      "id": 50
+     },
+     "entry": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "prefetched_metadata": {
+       "caption": ""
+      },
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:VIDEO:VIDEO",
+     "message": 7,
+     "prepared_display_name": null,
+     "prepared_local_video": null,
+     "prepared_video_meta": null,
+     "workdir": "TMP/wd1"
+    }
+   },
+   "state": {
+    "items": {},
+    "metadata_prefetch": {
+     "-1002:7": {
+      "caption": ""
+     }
+    }
+   }
+  },
+  {
+   "calls": [],
+   "files_left": [],
+   "final": {},
+   "label": "no items",
+   "result": {
+    "error": [
+     "KeyError",
+     "'items'"
+    ]
+   },
+   "state": {}
+  },
+  {
+   "calls": [],
+   "files_left": [],
+   "final": {
+    "items": []
+   },
+   "label": "items not an object",
+   "result": {
+    "error": [
+     "AttributeError",
+     "'list' object has no attribute 'setdefault'"
+    ]
+   },
+   "state": {
+    "items": []
+   }
+  },
+  {
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "QUEUED",
+        "x": 1
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "QUEUED",
+        "x": 1
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "QUEUED",
+        "thumbnail_kind": "playback-contact-sheet-36",
+        "x": 1
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "Clip One.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "COVER",
+     "Catalogue caption",
+     null,
+     null,
+     null,
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36",
+        "x": 1
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  DESTINATION MEDIA COPIED: msg=50"
+    ],
+    [
+     "clock_mark",
+     "copy"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=50..."
+    ],
+    [
+     "post_picture",
+     "COVER",
+     "Clip One.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 51,
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "PAIR_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36",
+        "x": 1
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "picture"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36",
+      "x": 1
+     }
+    }
+   },
+   "label": "entry status kept",
+   "result": {
+    "ok": {
+     "caption": "Catalogue caption",
+     "created_media": true,
+     "dest_thumb_id": 51,
+     "dest_video_id": 50,
+     "destination_video_message": {
+      "id": 50
+     },
+     "entry": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36",
+      "x": 1
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:VIDEO:VIDEO",
+     "message": 7,
+     "prepared_display_name": null,
+     "prepared_local_video": null,
+     "prepared_video_meta": null,
+     "workdir": "TMP/wd1"
+    }
+   },
+   "state": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "status": "QUEUED",
+      "x": 1
+     }
+    }
+   }
+  },
+  {
+   "answers": {
+    "refresh": [
+     {}
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "destination_mode": "VIDEO",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "STARTED"
+     }
+    }
+   },
+   "label": "source gone",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "source msg=7 no longer exists"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "destination_mode": "VIDEO",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "STARTED"
+     }
+    }
+   },
+   "fresh": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1080,
+      "rotation": 0,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "Clip One.mp4",
+     "size": 1000
+    },
+    "id": 7,
+    "video": true
+   },
+   "label": "no longer eligible",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "source msg=7 is no longer an eligible vertical VIDEO video"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "Clip One.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "COVER",
+     "Catalogue caption",
+     null,
+     null,
+     null,
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  DESTINATION MEDIA COPIED: msg=50"
+    ],
+    [
+     "clock_mark",
+     "copy"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=50..."
+    ],
+    [
+     "post_picture",
+     "COVER",
+     "Clip One.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 51,
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "PAIR_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "picture"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "fresh": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1080,
+      "rotation": 0,
+      "w": 1920
+     }
+    ],
+    "file": {
+     "mime": "video/mp4",
+     "name": "Clip One.mp4",
+     "size": 1000
+    },
+    "id": 7,
+    "video": true
+   },
+   "label": "no longer eligible, both",
+   "orientation": "BOTH",
+   "result": {
+    "ok": {
+     "caption": "Catalogue caption",
+     "created_media": true,
+     "dest_thumb_id": 51,
+     "dest_video_id": 50,
+     "destination_video_message": {
+      "id": 50
+     },
+     "entry": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:VIDEO:VIDEO",
+     "message": 7,
+     "prepared_display_name": null,
+     "prepared_local_video": null,
+     "prepared_video_meta": null,
+     "workdir": "TMP/wd1"
+    }
+   }
+  },
+  {
+   "answers": {
+    "refresh": [
+     {
+      "error": {
+       "class": "ConnectionError",
+       "text": "down"
+      }
+     }
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "destination_mode": "VIDEO",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "STARTED"
+     }
+    }
+   },
+   "label": "refresh fails",
+   "result": {
+    "error": [
+     "ConnectionError",
+     "down"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ]
+   ],
+   "fail_save": 1,
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "destination_mode": "VIDEO",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "STARTED"
+     }
+    }
+   },
+   "label": "first save fails",
+   "result": {
+    "error": [
+     "OSError",
+     "disk full"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Source File.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "STARTED"
+       }
+      },
+      "metadata_prefetch": {
+       "-1002:7": {
+        "caption": "Source File.mkv | 2 MB"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "  HIFI FILE -> VIDEO preparation"
+    ],
+    [
+     "print",
+     "  Step 1/3: downloading source exactly once..."
+    ],
+    [
+     "download_source",
+     7,
+     "TMP/wd1/Source File.mkv",
+     true
+    ],
+    [
+     "print",
+     "  Step 2/3: normalizing to Telegram-streamable MP4..."
+    ],
+    [
+     "convert",
+     "TMP/wd1/Source File.mkv",
+     "TMP/wd1/.streamable_7_Source File.mp4",
+     null
+    ],
+    [
+     "prepare_delivery_assets",
+     "TMP/wd1/Source File.mp4",
+     {
+      "audio_codec": "aac",
+      "duration": 9.5,
+      "height": 1920,
+      "video_codec": "h264",
+      "width": 1080
+     }
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "Source File.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "destination_mode": "VIDEO",
+        "source_filename": "Source File.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "LOCAL_STREAMABLE_READY"
+       }
+      },
+      "metadata_prefetch": {
+       "-1002:7": {
+        "caption": "Source File.mkv | 2 MB"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  HIFI READY: Source File.mp4 | 2.9 KB | 1080x1920 | h264 + aac"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "Source File.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "destination_mode": "VIDEO",
+        "prefetched_metadata": {
+         "caption": "Source File.mkv | 2 MB"
+        },
+        "source_filename": "Source File.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "LOCAL_STREAMABLE_READY"
+       }
+      },
+      "metadata_prefetch": {
+       "-1002:7": {
+        "caption": "Source File.mkv | 2 MB"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     "TMP/wd1/Source File.mp4",
+     "Source File.mp4"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "Source File.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "prefetched_metadata": {
+         "caption": "Source File.mkv | 2 MB"
+        },
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Source File.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "LOCAL_STREAMABLE_READY",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      },
+      "metadata_prefetch": {
+       "-1002:7": {
+        "caption": "Source File.mkv | 2 MB"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "Source File.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "COVER",
+     "Source File.mp4 | 2 MB",
+     "TMP/wd1/Source File.mp4",
+     {
+      "audio_codec": "aac",
+      "duration": 9.5,
+      "height": 1920,
+      "video_codec": "h264",
+      "width": 1080
+     },
+     "Source File.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "Source File.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 50,
+        "prefetched_metadata": {
+         "caption": "Source File.mkv | 2 MB"
+        },
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Source File.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      },
+      "metadata_prefetch": {
+       "-1002:7": {
+        "caption": "Source File.mkv | 2 MB"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  DESTINATION MEDIA COPIED: msg=50"
+    ],
+    [
+     "clock_mark",
+     "copy"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=50..."
+    ],
+    [
+     "post_picture",
+     "COVER",
+     "Source File.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "Source File.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 51,
+        "destination_video_id": 50,
+        "prefetched_metadata": {
+         "caption": "Source File.mkv | 2 MB"
+        },
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Source File.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "PAIR_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      },
+      "metadata_prefetch": {
+       "-1002:7": {
+        "caption": "Source File.mkv | 2 MB"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "picture"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "files_left": [
+    "wd1/Source File.mp4"
+   ],
+   "final": {
+    "items": {
+     "-1002:-1003:7:FILE:VIDEO": {
+      "converted_filename": "Source File.mp4",
+      "converted_meta": {
+       "audio_codec": "aac",
+       "duration": 9.5,
+       "format_name": null,
+       "height": 1920,
+       "video_codec": "h264",
+       "width": 1080
+      },
+      "converted_size": 3000,
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "prefetched_metadata": {
+       "caption": "Source File.mkv | 2 MB"
+      },
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Source File.mkv",
+      "source_message_id": 7,
+      "source_mode": "FILE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    },
+    "metadata_prefetch": {
+     "-1002:7": {
+      "caption": "Source File.mkv | 2 MB"
+     }
+    }
+   },
+   "label": "file to video",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 2097152
+    },
+    "id": 7,
+    "video": false
+   },
+   "result": {
+    "ok": {
+     "caption": "Source File.mp4 | 2 MB",
+     "created_media": true,
+     "dest_thumb_id": 51,
+     "dest_video_id": 50,
+     "destination_video_message": {
+      "id": 50
+     },
+     "entry": {
+      "converted_filename": "Source File.mp4",
+      "converted_meta": {
+       "audio_codec": "aac",
+       "duration": 9.5,
+       "format_name": null,
+       "height": 1920,
+       "video_codec": "h264",
+       "width": 1080
+      },
+      "converted_size": 3000,
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "prefetched_metadata": {
+       "caption": "Source File.mkv | 2 MB"
+      },
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Source File.mkv",
+      "source_message_id": 7,
+      "source_mode": "FILE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:FILE:VIDEO",
+     "message": 7,
+     "prepared_display_name": "Source File.mp4",
+     "prepared_local_video": "TMP/wd1/Source File.mp4",
+     "prepared_video_meta": {
+      "audio_codec": "aac",
+      "duration": 9.5,
+      "height": 1920,
+      "video_codec": "h264",
+      "width": 1080
+     },
+     "workdir": "TMP/wd1"
+    }
+   },
+   "source_mode": "FILE",
+   "state": {
+    "items": {},
+    "metadata_prefetch": {
+     "-1002:7": {
+      "caption": "Source File.mkv | 2 MB"
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "small.avi",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "  HIFI FILE -> VIDEO preparation"
+    ],
+    [
+     "print",
+     "  Step 1/3: downloading source exactly once..."
+    ],
+    [
+     "download_source",
+     7,
+     "TMP/wd1/small.avi",
+     false
+    ],
+    [
+     "print",
+     "  Step 2/3: normalizing to Telegram-streamable MP4..."
+    ],
+    [
+     "convert",
+     "TMP/wd1/small.avi",
+     "TMP/wd1/.streamable_7_small.mp4",
+     null
+    ],
+    [
+     "prepare_delivery_assets",
+     "TMP/wd1/small.mp4",
+     {
+      "audio_codec": "aac",
+      "duration": 9.5,
+      "height": 1920,
+      "video_codec": "h264",
+      "width": 1080
+     }
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "small.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "destination_mode": "VIDEO",
+        "source_filename": "small.avi",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "LOCAL_STREAMABLE_READY"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  HIFI READY: small.mp4 | 2.9 KB | 1080x1920 | h264 + aac"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "small.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "destination_mode": "VIDEO",
+        "source_filename": "small.avi",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "LOCAL_STREAMABLE_READY"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     "TMP/wd1/small.mp4",
+     "small.mp4"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "small.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "small.avi",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "LOCAL_STREAMABLE_READY",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "small.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "COVER",
+     "Catalogue caption",
+     "TMP/wd1/small.mp4",
+     {
+      "audio_codec": "aac",
+      "duration": 9.5,
+      "height": 1920,
+      "video_codec": "h264",
+      "width": 1080
+     },
+     "small.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "small.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "small.avi",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  DESTINATION MEDIA COPIED: msg=50"
+    ],
+    [
+     "clock_mark",
+     "copy"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=50..."
+    ],
+    [
+     "post_picture",
+     "COVER",
+     "small.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "small.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 51,
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "small.avi",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "PAIR_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "picture"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "files_left": [
+    "wd1/small.mp4"
+   ],
+   "final": {
+    "items": {
+     "-1002:-1003:7:FILE:VIDEO": {
+      "converted_filename": "small.mp4",
+      "converted_meta": {
+       "audio_codec": "aac",
+       "duration": 9.5,
+       "format_name": null,
+       "height": 1920,
+       "video_codec": "h264",
+       "width": 1080
+      },
+      "converted_size": 3000,
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "small.avi",
+      "source_message_id": 7,
+      "source_mode": "FILE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "fresh": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "small.avi",
+     "size": 500
+    },
+    "id": 7,
+    "video": false
+   },
+   "label": "small file to video",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "small.avi",
+     "size": 500
+    },
+    "id": 7,
+    "video": false
+   },
+   "result": {
+    "ok": {
+     "caption": "Catalogue caption",
+     "created_media": true,
+     "dest_thumb_id": 51,
+     "dest_video_id": 50,
+     "destination_video_message": {
+      "id": 50
+     },
+     "entry": {
+      "converted_filename": "small.mp4",
+      "converted_meta": {
+       "audio_codec": "aac",
+       "duration": 9.5,
+       "format_name": null,
+       "height": 1920,
+       "video_codec": "h264",
+       "width": 1080
+      },
+      "converted_size": 3000,
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "small.avi",
+      "source_message_id": 7,
+      "source_mode": "FILE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:FILE:VIDEO",
+     "message": 7,
+     "prepared_display_name": "small.mp4",
+     "prepared_local_video": "TMP/wd1/small.mp4",
+     "prepared_video_meta": {
+      "audio_codec": "aac",
+      "duration": 9.5,
+      "height": 1920,
+      "video_codec": "h264",
+      "width": 1080
+     },
+     "workdir": "TMP/wd1"
+    }
+   },
+   "source_mode": "FILE"
+  },
+  {
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "noext.mp4",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "  HIFI FILE -> VIDEO preparation"
+    ],
+    [
+     "print",
+     "  Step 1/3: downloading source exactly once..."
+    ],
+    [
+     "download_source",
+     7,
+     "TMP/wd1/noext.mp4",
+     false
+    ],
+    [
+     "print",
+     "  Step 2/3: normalizing to Telegram-streamable MP4..."
+    ],
+    [
+     "convert",
+     "TMP/wd1/noext.mp4",
+     "TMP/wd1/.streamable_7_noext.mp4",
+     null
+    ],
+    [
+     "prepare_delivery_assets",
+     "TMP/wd1/noext.mp4",
+     {
+      "audio_codec": "aac",
+      "duration": 9.5,
+      "height": 1920,
+      "video_codec": "h264",
+      "width": 1080
+     }
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "noext.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "destination_mode": "VIDEO",
+        "source_filename": "noext.mp4",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "LOCAL_STREAMABLE_READY"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  HIFI READY: noext.mp4 | 2.9 KB | 1080x1920 | h264 + aac"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "noext.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "destination_mode": "VIDEO",
+        "source_filename": "noext.mp4",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "LOCAL_STREAMABLE_READY"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     "TMP/wd1/noext.mp4",
+     "noext.mp4"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "noext.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "noext.mp4",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "LOCAL_STREAMABLE_READY",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "noext.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "COVER",
+     "Catalogue caption",
+     "TMP/wd1/noext.mp4",
+     {
+      "audio_codec": "aac",
+      "duration": 9.5,
+      "height": 1920,
+      "video_codec": "h264",
+      "width": 1080
+     },
+     "noext.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "noext.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "noext.mp4",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  DESTINATION MEDIA COPIED: msg=50"
+    ],
+    [
+     "clock_mark",
+     "copy"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=50..."
+    ],
+    [
+     "post_picture",
+     "COVER",
+     "noext.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "noext.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 51,
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "noext.mp4",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "PAIR_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "picture"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "files_left": [
+    "wd1/noext.mp4"
+   ],
+   "final": {
+    "items": {
+     "-1002:-1003:7:FILE:VIDEO": {
+      "converted_filename": "noext.mp4",
+      "converted_meta": {
+       "audio_codec": "aac",
+       "duration": 9.5,
+       "format_name": null,
+       "height": 1920,
+       "video_codec": "h264",
+       "width": 1080
+      },
+      "converted_size": 3000,
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "noext.mp4",
+      "source_message_id": 7,
+      "source_mode": "FILE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "file without a suffix",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "video/x-matroska",
+     "name": "noext",
+     "size": 1000
+    },
+    "id": 7,
+    "video": false
+   },
+   "result": {
+    "ok": {
+     "caption": "Catalogue caption",
+     "created_media": true,
+     "dest_thumb_id": 51,
+     "dest_video_id": 50,
+     "destination_video_message": {
+      "id": 50
+     },
+     "entry": {
+      "converted_filename": "noext.mp4",
+      "converted_meta": {
+       "audio_codec": "aac",
+       "duration": 9.5,
+       "format_name": null,
+       "height": 1920,
+       "video_codec": "h264",
+       "width": 1080
+      },
+      "converted_size": 3000,
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "noext.mp4",
+      "source_message_id": 7,
+      "source_mode": "FILE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:FILE:VIDEO",
+     "message": 7,
+     "prepared_display_name": "noext.mp4",
+     "prepared_local_video": "TMP/wd1/noext.mp4",
+     "prepared_video_meta": {
+      "audio_codec": "aac",
+      "duration": 9.5,
+      "height": 1920,
+      "video_codec": "h264",
+      "width": 1080
+     },
+     "workdir": "TMP/wd1"
+    }
+   },
+   "source_mode": "FILE"
+  },
+  {
+   "answers": {
+    "download": [
+     {
+      "returns": "TMP/wd1/other.bin"
+     }
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "same.mp4",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "  HIFI FILE -> VIDEO preparation"
+    ],
+    [
+     "print",
+     "  Step 1/3: downloading source exactly once..."
+    ],
+    [
+     "download_source",
+     7,
+     "TMP/wd1/same.mp4",
+     false
+    ],
+    [
+     "print",
+     "  Step 2/3: normalizing to Telegram-streamable MP4..."
+    ],
+    [
+     "convert",
+     "TMP/wd1/other.bin",
+     "TMP/wd1/.streamable_7_same.mp4",
+     null
+    ],
+    [
+     "prepare_delivery_assets",
+     "TMP/wd1/same.mp4",
+     {
+      "audio_codec": "aac",
+      "duration": 9.5,
+      "height": 1920,
+      "video_codec": "h264",
+      "width": 1080
+     }
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "same.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "destination_mode": "VIDEO",
+        "source_filename": "same.mp4",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "LOCAL_STREAMABLE_READY"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  HIFI READY: same.mp4 | 2.9 KB | 1080x1920 | h264 + aac"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "same.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "destination_mode": "VIDEO",
+        "source_filename": "same.mp4",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "LOCAL_STREAMABLE_READY"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     "TMP/wd1/same.mp4",
+     "same.mp4"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "same.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "same.mp4",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "LOCAL_STREAMABLE_READY",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "same.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "COVER",
+     "Catalogue caption",
+     "TMP/wd1/same.mp4",
+     {
+      "audio_codec": "aac",
+      "duration": 9.5,
+      "height": 1920,
+      "video_codec": "h264",
+      "width": 1080
+     },
+     "same.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "same.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "same.mp4",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  DESTINATION MEDIA COPIED: msg=50"
+    ],
+    [
+     "clock_mark",
+     "copy"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=50..."
+    ],
+    [
+     "post_picture",
+     "COVER",
+     "same.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "same.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 51,
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "same.mp4",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "PAIR_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "picture"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "files_left": [
+    "wd1/same.mp4"
+   ],
+   "final": {
+    "items": {
+     "-1002:-1003:7:FILE:VIDEO": {
+      "converted_filename": "same.mp4",
+      "converted_meta": {
+       "audio_codec": "aac",
+       "duration": 9.5,
+       "format_name": null,
+       "height": 1920,
+       "video_codec": "h264",
+       "width": 1080
+      },
+      "converted_size": 3000,
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "same.mp4",
+      "source_message_id": 7,
+      "source_mode": "FILE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "file, download elsewhere, output already there",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "same.mp4",
+     "size": 1000
+    },
+    "id": 7,
+    "video": false
+   },
+   "result": {
+    "ok": {
+     "caption": "Catalogue caption",
+     "created_media": true,
+     "dest_thumb_id": 51,
+     "dest_video_id": 50,
+     "destination_video_message": {
+      "id": 50
+     },
+     "entry": {
+      "converted_filename": "same.mp4",
+      "converted_meta": {
+       "audio_codec": "aac",
+       "duration": 9.5,
+       "format_name": null,
+       "height": 1920,
+       "video_codec": "h264",
+       "width": 1080
+      },
+      "converted_size": 3000,
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "same.mp4",
+      "source_message_id": 7,
+      "source_mode": "FILE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:FILE:VIDEO",
+     "message": 7,
+     "prepared_display_name": "same.mp4",
+     "prepared_local_video": "TMP/wd1/same.mp4",
+     "prepared_video_meta": {
+      "audio_codec": "aac",
+      "duration": 9.5,
+      "height": 1920,
+      "video_codec": "h264",
+      "width": 1080
+     },
+     "workdir": "TMP/wd1"
+    }
+   },
+   "source_mode": "FILE"
+  },
+  {
+   "answers": {
+    "convert": [
+     {
+      "meta": {},
+      "writes": 0
+     }
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Source File.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "  HIFI FILE -> VIDEO preparation"
+    ],
+    [
+     "print",
+     "  Step 1/3: downloading source exactly once..."
+    ],
+    [
+     "download_source",
+     7,
+     "TMP/wd1/Source File.mkv",
+     true
+    ],
+    [
+     "print",
+     "  Step 2/3: normalizing to Telegram-streamable MP4..."
+    ],
+    [
+     "convert",
+     "TMP/wd1/Source File.mkv",
+     "TMP/wd1/.streamable_7_Source File.mp4",
+     null
+    ],
+    [
+     "cleanup_workdir",
+     "TMP/wd1"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:FILE:VIDEO": {
+      "destination_mode": "VIDEO",
+      "source_filename": "Source File.mkv",
+      "source_message_id": 7,
+      "source_mode": "FILE",
+      "status": "STARTED"
+     }
+    }
+   },
+   "fresh": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 2097152
+    },
+    "id": 7,
+    "video": false
+   },
+   "label": "file, conversion writes nothing",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 2097152
+    },
+    "id": 7,
+    "video": false
+   },
+   "result": {
+    "error": [
+     "RuntimeError",
+     "HIFI FILE->VIDEO conversion produced no usable MP4"
+    ]
+   },
+   "source_mode": "FILE"
+  },
+  {
+   "answers": {
+    "convert": [
+     {
+      "empty": true,
+      "meta": {},
+      "writes": 0
+     }
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Source File.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "  HIFI FILE -> VIDEO preparation"
+    ],
+    [
+     "print",
+     "  Step 1/3: downloading source exactly once..."
+    ],
+    [
+     "download_source",
+     7,
+     "TMP/wd1/Source File.mkv",
+     true
+    ],
+    [
+     "print",
+     "  Step 2/3: normalizing to Telegram-streamable MP4..."
+    ],
+    [
+     "convert",
+     "TMP/wd1/Source File.mkv",
+     "TMP/wd1/.streamable_7_Source File.mp4",
+     null
+    ],
+    [
+     "cleanup_workdir",
+     "TMP/wd1"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:FILE:VIDEO": {
+      "destination_mode": "VIDEO",
+      "source_filename": "Source File.mkv",
+      "source_message_id": 7,
+      "source_mode": "FILE",
+      "status": "STARTED"
+     }
+    }
+   },
+   "fresh": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 2097152
+    },
+    "id": 7,
+    "video": false
+   },
+   "label": "file, conversion writes an empty file",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 2097152
+    },
+    "id": 7,
+    "video": false
+   },
+   "result": {
+    "error": [
+     "RuntimeError",
+     "HIFI FILE->VIDEO conversion produced no usable MP4"
+    ]
+   },
+   "source_mode": "FILE"
+  },
+  {
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "mib.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "  HIFI FILE -> VIDEO preparation"
+    ],
+    [
+     "print",
+     "  Step 1/3: downloading source exactly once..."
+    ],
+    [
+     "download_source",
+     7,
+     "TMP/wd1/mib.mkv",
+     true
+    ],
+    [
+     "print",
+     "  Step 2/3: normalizing to Telegram-streamable MP4..."
+    ],
+    [
+     "convert",
+     "TMP/wd1/mib.mkv",
+     "TMP/wd1/.streamable_7_mib.mp4",
+     null
+    ],
+    [
+     "prepare_delivery_assets",
+     "TMP/wd1/mib.mp4",
+     {
+      "audio_codec": "aac",
+      "duration": 9.5,
+      "height": 1920,
+      "video_codec": "h264",
+      "width": 1080
+     }
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "mib.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "destination_mode": "VIDEO",
+        "source_filename": "mib.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "LOCAL_STREAMABLE_READY"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  HIFI READY: mib.mp4 | 2.9 KB | 1080x1920 | h264 + aac"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "mib.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "destination_mode": "VIDEO",
+        "source_filename": "mib.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "LOCAL_STREAMABLE_READY"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     "TMP/wd1/mib.mp4",
+     "mib.mp4"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "mib.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "mib.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "LOCAL_STREAMABLE_READY",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "mib.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "COVER",
+     "Catalogue caption",
+     "TMP/wd1/mib.mp4",
+     {
+      "audio_codec": "aac",
+      "duration": 9.5,
+      "height": 1920,
+      "video_codec": "h264",
+      "width": 1080
+     },
+     "mib.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "mib.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "mib.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  DESTINATION MEDIA COPIED: msg=50"
+    ],
+    [
+     "clock_mark",
+     "copy"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=50..."
+    ],
+    [
+     "post_picture",
+     "COVER",
+     "mib.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "mib.mp4",
+        "converted_meta": {
+         "audio_codec": "aac",
+         "duration": 9.5,
+         "format_name": null,
+         "height": 1920,
+         "video_codec": "h264",
+         "width": 1080
+        },
+        "converted_size": 3000,
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 51,
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "mib.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "PAIR_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "picture"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "files_left": [
+    "wd1/mib.mp4"
+   ],
+   "final": {
+    "items": {
+     "-1002:-1003:7:FILE:VIDEO": {
+      "converted_filename": "mib.mp4",
+      "converted_meta": {
+       "audio_codec": "aac",
+       "duration": 9.5,
+       "format_name": null,
+       "height": 1920,
+       "video_codec": "h264",
+       "width": 1080
+      },
+      "converted_size": 3000,
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "mib.mkv",
+      "source_message_id": 7,
+      "source_mode": "FILE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "file of exactly 1 MiB",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "mib.mkv",
+     "size": 1048576
+    },
+    "id": 7,
+    "video": false
+   },
+   "result": {
+    "ok": {
+     "caption": "Catalogue caption",
+     "created_media": true,
+     "dest_thumb_id": 51,
+     "dest_video_id": 50,
+     "destination_video_message": {
+      "id": 50
+     },
+     "entry": {
+      "converted_filename": "mib.mp4",
+      "converted_meta": {
+       "audio_codec": "aac",
+       "duration": 9.5,
+       "format_name": null,
+       "height": 1920,
+       "video_codec": "h264",
+       "width": 1080
+      },
+      "converted_size": 3000,
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "mib.mkv",
+      "source_message_id": 7,
+      "source_mode": "FILE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:FILE:VIDEO",
+     "message": 7,
+     "prepared_display_name": "mib.mp4",
+     "prepared_local_video": "TMP/wd1/mib.mp4",
+     "prepared_video_meta": {
+      "audio_codec": "aac",
+      "duration": 9.5,
+      "height": 1920,
+      "video_codec": "h264",
+      "width": 1080
+     },
+     "workdir": "TMP/wd1"
+    }
+   },
+   "source_mode": "FILE"
+  },
+  {
+   "answers": {
+    "convert": [
+     {
+      "error": {
+       "class": "TimeoutError",
+       "text": ""
+      }
+     }
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Source File.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "  HIFI FILE -> VIDEO preparation"
+    ],
+    [
+     "print",
+     "  Step 1/3: downloading source exactly once..."
+    ],
+    [
+     "download_source",
+     7,
+     "TMP/wd1/Source File.mkv",
+     true
+    ],
+    [
+     "print",
+     "  Step 2/3: normalizing to Telegram-streamable MP4..."
+    ],
+    [
+     "convert",
+     "TMP/wd1/Source File.mkv",
+     "TMP/wd1/.streamable_7_Source File.mp4",
+     null
+    ],
+    [
+     "cleanup_workdir",
+     "TMP/wd1"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:FILE:VIDEO": {
+      "destination_mode": "VIDEO",
+      "source_filename": "Source File.mkv",
+      "source_message_id": 7,
+      "source_mode": "FILE",
+      "status": "STARTED"
+     }
+    }
+   },
+   "fresh": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 2097152
+    },
+    "id": 7,
+    "video": false
+   },
+   "label": "file, conversion fails",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 2097152
+    },
+    "id": 7,
+    "video": false
+   },
+   "result": {
+    "error": [
+     "TimeoutError",
+     ""
+    ]
+   },
+   "source_mode": "FILE"
+  },
+  {
+   "answers": {
+    "assets": [
+     {
+      "error": {
+       "class": "OSError",
+       "text": "no ffmpeg"
+      }
+     }
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Source File.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "  HIFI FILE -> VIDEO preparation"
+    ],
+    [
+     "print",
+     "  Step 1/3: downloading source exactly once..."
+    ],
+    [
+     "download_source",
+     7,
+     "TMP/wd1/Source File.mkv",
+     true
+    ],
+    [
+     "print",
+     "  Step 2/3: normalizing to Telegram-streamable MP4..."
+    ],
+    [
+     "convert",
+     "TMP/wd1/Source File.mkv",
+     "TMP/wd1/.streamable_7_Source File.mp4",
+     null
+    ],
+    [
+     "prepare_delivery_assets",
+     "TMP/wd1/Source File.mp4",
+     {
+      "audio_codec": "aac",
+      "duration": 9.5,
+      "height": 1920,
+      "video_codec": "h264",
+      "width": 1080
+     }
+    ],
+    [
+     "cleanup_workdir",
+     "TMP/wd1"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:FILE:VIDEO": {
+      "destination_mode": "VIDEO",
+      "source_filename": "Source File.mkv",
+      "source_message_id": 7,
+      "source_mode": "FILE",
+      "status": "STARTED"
+     }
+    }
+   },
+   "fresh": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 2097152
+    },
+    "id": 7,
+    "video": false
+   },
+   "label": "file, assets fail",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 2097152
+    },
+    "id": 7,
+    "video": false
+   },
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Prepared local conversion could not build its delivery assets: OSError: no ffmpeg"
+    ]
+   },
+   "source_mode": "FILE"
+  },
+  {
+   "answers": {
+    "convert": [
+     {
+      "meta": null,
+      "writes": 10
+     }
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Source File.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "  HIFI FILE -> VIDEO preparation"
+    ],
+    [
+     "print",
+     "  Step 1/3: downloading source exactly once..."
+    ],
+    [
+     "download_source",
+     7,
+     "TMP/wd1/Source File.mkv",
+     true
+    ],
+    [
+     "print",
+     "  Step 2/3: normalizing to Telegram-streamable MP4..."
+    ],
+    [
+     "convert",
+     "TMP/wd1/Source File.mkv",
+     "TMP/wd1/.streamable_7_Source File.mp4",
+     null
+    ],
+    [
+     "prepare_delivery_assets",
+     "TMP/wd1/Source File.mp4",
+     {}
+    ],
+    [
+     "cleanup_workdir",
+     "TMP/wd1"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:FILE:VIDEO": {
+      "converted_filename": "Source File.mp4",
+      "converted_size": 10,
+      "destination_mode": "VIDEO",
+      "source_filename": "Source File.mkv",
+      "source_message_id": 7,
+      "source_mode": "FILE",
+      "status": "STARTED"
+     }
+    }
+   },
+   "fresh": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 2097152
+    },
+    "id": 7,
+    "video": false
+   },
+   "label": "file, no meta",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 2097152
+    },
+    "id": 7,
+    "video": false
+   },
+   "result": {
+    "error": [
+     "AttributeError",
+     "'NoneType' object has no attribute 'get'"
+    ]
+   },
+   "source_mode": "FILE"
+  },
+  {
+   "answers": {
+    "convert": [
+     {
+      "meta": {
+       "extra": 1,
+       "video_codec": null,
+       "width": 1920.0
+      },
+      "writes": 10
+     }
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Source File.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "  HIFI FILE -> VIDEO preparation"
+    ],
+    [
+     "print",
+     "  Step 1/3: downloading source exactly once..."
+    ],
+    [
+     "download_source",
+     7,
+     "TMP/wd1/Source File.mkv",
+     true
+    ],
+    [
+     "print",
+     "  Step 2/3: normalizing to Telegram-streamable MP4..."
+    ],
+    [
+     "convert",
+     "TMP/wd1/Source File.mkv",
+     "TMP/wd1/.streamable_7_Source File.mp4",
+     null
+    ],
+    [
+     "prepare_delivery_assets",
+     "TMP/wd1/Source File.mp4",
+     {
+      "extra": 1,
+      "video_codec": null,
+      "width": 1920.0
+     }
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "Source File.mp4",
+        "converted_meta": {
+         "audio_codec": null,
+         "duration": null,
+         "format_name": null,
+         "height": null,
+         "video_codec": null,
+         "width": 1920.0
+        },
+        "converted_size": 10,
+        "destination_mode": "VIDEO",
+        "source_filename": "Source File.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "LOCAL_STREAMABLE_READY"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  HIFI READY: Source File.mp4 | 10.0 B | 1920.0xNone | None + None"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "Source File.mp4",
+        "converted_meta": {
+         "audio_codec": null,
+         "duration": null,
+         "format_name": null,
+         "height": null,
+         "video_codec": null,
+         "width": 1920.0
+        },
+        "converted_size": 10,
+        "destination_mode": "VIDEO",
+        "source_filename": "Source File.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "LOCAL_STREAMABLE_READY"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     "TMP/wd1/Source File.mp4",
+     "Source File.mp4"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "Source File.mp4",
+        "converted_meta": {
+         "audio_codec": null,
+         "duration": null,
+         "format_name": null,
+         "height": null,
+         "video_codec": null,
+         "width": 1920.0
+        },
+        "converted_size": 10,
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Source File.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "LOCAL_STREAMABLE_READY",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "Source File.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "COVER",
+     "Catalogue caption",
+     "TMP/wd1/Source File.mp4",
+     {
+      "extra": 1,
+      "video_codec": null,
+      "width": 1920.0
+     },
+     "Source File.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "Source File.mp4",
+        "converted_meta": {
+         "audio_codec": null,
+         "duration": null,
+         "format_name": null,
+         "height": null,
+         "video_codec": null,
+         "width": 1920.0
+        },
+        "converted_size": 10,
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Source File.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  DESTINATION MEDIA COPIED: msg=50"
+    ],
+    [
+     "clock_mark",
+     "copy"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=50..."
+    ],
+    [
+     "post_picture",
+     "COVER",
+     "Source File.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:VIDEO": {
+        "converted_filename": "Source File.mp4",
+        "converted_meta": {
+         "audio_codec": null,
+         "duration": null,
+         "format_name": null,
+         "height": null,
+         "video_codec": null,
+         "width": 1920.0
+        },
+        "converted_size": 10,
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 51,
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Source File.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "PAIR_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "picture"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "files_left": [
+    "wd1/Source File.mp4"
+   ],
+   "final": {
+    "items": {
+     "-1002:-1003:7:FILE:VIDEO": {
+      "converted_filename": "Source File.mp4",
+      "converted_meta": {
+       "audio_codec": null,
+       "duration": null,
+       "format_name": null,
+       "height": null,
+       "video_codec": null,
+       "width": 1920.0
+      },
+      "converted_size": 10,
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Source File.mkv",
+      "source_message_id": 7,
+      "source_mode": "FILE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "fresh": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 2097152
+    },
+    "id": 7,
+    "video": false
+   },
+   "label": "file, meta with odd values",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 2097152
+    },
+    "id": 7,
+    "video": false
+   },
+   "result": {
+    "ok": {
+     "caption": "Catalogue caption",
+     "created_media": true,
+     "dest_thumb_id": 51,
+     "dest_video_id": 50,
+     "destination_video_message": {
+      "id": 50
+     },
+     "entry": {
+      "converted_filename": "Source File.mp4",
+      "converted_meta": {
+       "audio_codec": null,
+       "duration": null,
+       "format_name": null,
+       "height": null,
+       "video_codec": null,
+       "width": 1920.0
+      },
+      "converted_size": 10,
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Source File.mkv",
+      "source_message_id": 7,
+      "source_mode": "FILE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:FILE:VIDEO",
+     "message": 7,
+     "prepared_display_name": "Source File.mp4",
+     "prepared_local_video": "TMP/wd1/Source File.mp4",
+     "prepared_video_meta": {
+      "extra": 1,
+      "video_codec": null,
+      "width": 1920.0
+     },
+     "workdir": "TMP/wd1"
+    }
+   },
+   "source_mode": "FILE"
+  },
+  {
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:FILE": {
+        "destination_mode": "FILE",
+        "source_filename": "Source File.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:FILE": {
+        "destination_mode": "FILE",
+        "source_filename": "Source File.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:FILE": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "FILE",
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Source File.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as FILE..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "FILE",
+     "TMP/wd1",
+     "COVER",
+     "Catalogue caption",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:FILE": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "FILE",
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Source File.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  DESTINATION MEDIA COPIED: msg=50"
+    ],
+    [
+     "clock_mark",
+     "copy"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=50..."
+    ],
+    [
+     "post_picture",
+     "COVER",
+     "Source File.mkv",
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:FILE:FILE": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "FILE",
+        "destination_thumbnail_id": 51,
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Source File.mkv",
+        "source_message_id": 7,
+        "source_mode": "FILE",
+        "status": "PAIR_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "picture"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "destination_mode": "FILE",
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:FILE:FILE": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "FILE",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Source File.mkv",
+      "source_message_id": 7,
+      "source_mode": "FILE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "fresh": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 2097152
+    },
+    "id": 7,
+    "video": false
+   },
+   "label": "file to file",
+   "message": {
+    "document": [
+     {
+      "class": "DocumentAttributeVideo",
+      "h": 1920,
+      "rotation": 0,
+      "w": 1080
+     }
+    ],
+    "file": {
+     "mime": "application/octet-stream",
+     "name": "Source File.mkv",
+     "size": 2097152
+    },
+    "id": 7,
+    "video": false
+   },
+   "result": {
+    "ok": {
+     "caption": "Catalogue caption",
+     "created_media": true,
+     "dest_thumb_id": 51,
+     "dest_video_id": 50,
+     "destination_video_message": {
+      "id": 50
+     },
+     "entry": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "FILE",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Source File.mkv",
+      "source_message_id": 7,
+      "source_mode": "FILE",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:FILE:FILE",
+     "message": 7,
+     "prepared_display_name": null,
+     "prepared_local_video": null,
+     "prepared_video_meta": null,
+     "workdir": "TMP/wd1"
+    }
+   },
+   "source_mode": "FILE"
+  },
+  {
+   "answers": {
+    "thumbnail": [
+     {
+      "cover": "",
+      "kind": null
+     }
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "cleanup_workdir",
+     "TMP/wd1"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "destination_mode": "VIDEO",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "STARTED"
+     }
+    }
+   },
+   "label": "no cover",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "No usable thumbnail was available or generated"
+    ]
+   }
+  },
+  {
+   "answers": {
+    "thumbnail": [
+     {
+      "cover": null,
+      "kind": null
+     }
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "cleanup_workdir",
+     "TMP/wd1"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "destination_mode": "VIDEO",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "STARTED"
+     }
+    }
+   },
+   "label": "no cover at all",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "No usable thumbnail was available or generated"
+    ]
+   }
+  },
+  {
+   "answers": {
+    "thumbnail": [
+     {
+      "error": {
+       "class": "RuntimeError",
+       "text": "watchdog"
+      }
+     }
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "cleanup_workdir",
+     "TMP/wd1"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "destination_mode": "VIDEO",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "STARTED"
+     }
+    }
+   },
+   "label": "thumbnail fails",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "watchdog"
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     false,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "EXISTING",
+        "destination_mode": "VIDEO",
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "Clip One.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "COVER",
+     "Catalogue caption",
+     null,
+     null,
+     null,
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "EXISTING",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  DESTINATION MEDIA COPIED: msg=50"
+    ],
+    [
+     "clock_mark",
+     "copy"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=50..."
+    ],
+    [
+     "post_picture",
+     "COVER",
+     "Clip One.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "EXISTING",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 51,
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "PAIR_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "picture"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "EXISTING",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "existing cover policy",
+   "policy": "existing",
+   "result": {
+    "ok": {
+     "caption": "Catalogue caption",
+     "created_media": true,
+     "dest_thumb_id": 51,
+     "dest_video_id": 50,
+     "destination_video_message": {
+      "id": 50
+     },
+     "entry": {
+      "cover_policy": "EXISTING",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:VIDEO:VIDEO",
+     "message": 7,
+     "prepared_display_name": null,
+     "prepared_local_video": null,
+     "prepared_video_meta": null,
+     "workdir": "TMP/wd1"
+    }
+   }
+  },
+  {
+   "answers": {
+    "thumbnail": [
+     {
+      "cover": "C2",
+      "generated": null,
+      "kind": "telegram-thumb"
+     }
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "representative_snapshot_path": null,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "telegram-thumb"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "C2",
+     "Clip One.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "C2",
+     "Catalogue caption",
+     null,
+     null,
+     null,
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 50,
+        "representative_snapshot_path": null,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "telegram-thumb"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  DESTINATION MEDIA COPIED: msg=50"
+    ],
+    [
+     "clock_mark",
+     "copy"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=50..."
+    ],
+    [
+     "post_picture",
+     "C2",
+     "Clip One.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 51,
+        "destination_video_id": 50,
+        "representative_snapshot_path": null,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "PAIR_COPIED",
+        "thumbnail_kind": "telegram-thumb"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "picture"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": null,
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "telegram-thumb"
+     }
+    }
+   },
+   "label": "odd cover policy",
+   "policy": "weird",
+   "result": {
+    "ok": {
+     "caption": "Catalogue caption",
+     "created_media": true,
+     "dest_thumb_id": 51,
+     "dest_video_id": 50,
+     "destination_video_message": {
+      "id": 50
+     },
+     "entry": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": null,
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "telegram-thumb"
+     },
+     "generated": null,
+     "key": "-1002:-1003:7:VIDEO:VIDEO",
+     "message": 7,
+     "prepared_display_name": null,
+     "prepared_local_video": null,
+     "prepared_video_meta": null,
+     "workdir": "TMP/wd1"
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "Clip One.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "COVER",
+     "Catalogue caption",
+     null,
+     null,
+     null,
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  DESTINATION MEDIA COPIED: msg=50"
+    ],
+    [
+     "clock_mark",
+     "copy"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=50..."
+    ],
+    [
+     "post_picture",
+     "COVER",
+     "Clip One.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 51,
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "PAIR_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "picture"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "no cover policy",
+   "policy": null,
+   "result": {
+    "ok": {
+     "caption": "Catalogue caption",
+     "created_media": true,
+     "dest_thumb_id": 51,
+     "dest_video_id": 50,
+     "destination_video_message": {
+      "id": 50
+     },
+     "entry": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:VIDEO:VIDEO",
+     "message": 7,
+     "prepared_display_name": null,
+     "prepared_local_video": null,
+     "prepared_video_meta": null,
+     "workdir": "TMP/wd1"
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 41,
+        "destination_video_id": 40,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 41,
+        "destination_video_id": 40,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 41,
+        "destination_video_id": 40,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "destination_caption",
+     40
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "print",
+     "  Destination MEDIA already exists: msg=40"
+    ],
+    [
+     "print",
+     "  Destination THUMBNAIL already exists: msg=41"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "destination": {
+    "message": " Catalogue caption "
+   },
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 41,
+      "destination_video_id": 40,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "STARTED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "resumed pair, same caption",
+   "result": {
+    "ok": {
+     "caption": "Catalogue caption",
+     "created_media": false,
+     "dest_thumb_id": 41,
+     "dest_video_id": 40,
+     "destination_video_message": null,
+     "entry": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 41,
+      "destination_video_id": 40,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "STARTED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:VIDEO:VIDEO",
+     "message": 7,
+     "prepared_display_name": null,
+     "prepared_local_video": null,
+     "prepared_video_meta": null,
+     "workdir": "TMP/wd1"
+    }
+   },
+   "state": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "destination_thumbnail_id": 41,
+      "destination_video_id": 40
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 41,
+        "destination_video_id": 40,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 41,
+        "destination_video_id": 40,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 41,
+        "destination_video_id": 40,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "destination_caption",
+     40
+    ],
+    [
+     "print",
+     "  Existing destination VIDEO uses a different caption; rebuilding destination pair..."
+    ],
+    [
+     "delete_messages",
+     [
+      40,
+      41
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "REBUILD_WITH_METADATA",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "Clip One.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "COVER",
+     "Catalogue caption",
+     null,
+     null,
+     null,
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  DESTINATION MEDIA COPIED: msg=50"
+    ],
+    [
+     "clock_mark",
+     "copy"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=50..."
+    ],
+    [
+     "post_picture",
+     "COVER",
+     "Clip One.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 51,
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "PAIR_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "picture"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "destination": {
+    "message": "Old"
+   },
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "resumed pair, other caption",
+   "result": {
+    "ok": {
+     "caption": "Catalogue caption",
+     "created_media": true,
+     "dest_thumb_id": 51,
+     "dest_video_id": 50,
+     "destination_video_message": {
+      "id": 50
+     },
+     "entry": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:VIDEO:VIDEO",
+     "message": 7,
+     "prepared_display_name": null,
+     "prepared_local_video": null,
+     "prepared_video_meta": null,
+     "workdir": "TMP/wd1"
+    }
+   },
+   "state": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "destination_thumbnail_id": 41,
+      "destination_video_id": 40
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "destination_video_id": "40",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "destination_video_id": "40",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": "40",
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "destination_caption",
+     40
+    ],
+    [
+     "print",
+     "  Existing destination VIDEO uses a different caption; rebuilding destination pair..."
+    ],
+    [
+     "delete_messages",
+     [
+      40
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "REBUILD_WITH_METADATA",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "Clip One.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "COVER",
+     "Catalogue caption",
+     null,
+     null,
+     null,
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  DESTINATION MEDIA COPIED: msg=50"
+    ],
+    [
+     "clock_mark",
+     "copy"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=50..."
+    ],
+    [
+     "post_picture",
+     "COVER",
+     "Clip One.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 51,
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "PAIR_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "picture"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "destination": {
+    "message": null
+   },
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "resumed video, other caption",
+   "result": {
+    "ok": {
+     "caption": "Catalogue caption",
+     "created_media": true,
+     "dest_thumb_id": 51,
+     "dest_video_id": 50,
+     "destination_video_message": {
+      "id": 50
+     },
+     "entry": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:VIDEO:VIDEO",
+     "message": 7,
+     "prepared_display_name": null,
+     "prepared_local_video": null,
+     "prepared_video_meta": null,
+     "workdir": "TMP/wd1"
+    }
+   },
+   "state": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "destination_video_id": "40"
+     }
+    }
+   }
+  },
+  {
+   "answers": {
+    "caption": [
+     {
+      "text": "  Catalogue caption "
+     }
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 41,
+        "destination_video_id": 40,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 41,
+        "destination_video_id": 40,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 41,
+        "destination_video_id": 40,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "destination_caption",
+     40
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "print",
+     "  Destination MEDIA already exists: msg=40"
+    ],
+    [
+     "print",
+     "  Destination THUMBNAIL already exists: msg=41"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "destination": {
+    "message": "Catalogue caption"
+   },
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 41,
+      "destination_video_id": 40,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "STARTED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "resumed pair, caption with spaces",
+   "result": {
+    "ok": {
+     "caption": "  Catalogue caption ",
+     "created_media": false,
+     "dest_thumb_id": 41,
+     "dest_video_id": 40,
+     "destination_video_message": null,
+     "entry": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 41,
+      "destination_video_id": 40,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "STARTED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:VIDEO:VIDEO",
+     "message": 7,
+     "prepared_display_name": null,
+     "prepared_local_video": null,
+     "prepared_video_meta": null,
+     "workdir": "TMP/wd1"
+    }
+   },
+   "state": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "destination_thumbnail_id": 41,
+      "destination_video_id": 40
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 41,
+        "destination_video_id": 40,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 41,
+        "destination_video_id": 40,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 41,
+        "destination_video_id": 40,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "destination_caption",
+     40
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "print",
+     "  Destination MEDIA already exists: msg=40"
+    ],
+    [
+     "print",
+     "  Destination THUMBNAIL already exists: msg=41"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 41,
+      "destination_video_id": 40,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "STARTED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "resumed video, destination gone",
+   "result": {
+    "ok": {
+     "caption": "Catalogue caption",
+     "created_media": false,
+     "dest_thumb_id": 41,
+     "dest_video_id": 40,
+     "destination_video_message": null,
+     "entry": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 41,
+      "destination_video_id": 40,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "STARTED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:VIDEO:VIDEO",
+     "message": 7,
+     "prepared_display_name": null,
+     "prepared_local_video": null,
+     "prepared_video_meta": null,
+     "workdir": "TMP/wd1"
+    }
+   },
+   "state": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "destination_thumbnail_id": 41,
+      "destination_video_id": 40
+     }
+    }
+   }
+  },
+  {
+   "answers": {
+    "destination": [
+     {
+      "error": {
+       "class": "ValueError",
+       "text": "x"
+      }
+     }
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "destination_video_id": 40,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "destination_video_id": 40,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 40,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "destination_caption",
+     40
+    ],
+    [
+     "cleanup_workdir",
+     "TMP/wd1"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_video_id": 40,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "STARTED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "resumed video, look-up fails",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Could not inspect existing destination video msg=40: ValueError: x"
+    ]
+   },
+   "state": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "destination_video_id": 40
+     }
+    }
+   }
+  },
+  {
+   "answers": {
+    "delete": [
+     {
+      "error": {
+       "class": "RuntimeError",
+       "text": "no rights"
+      }
+     }
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "destination_video_id": 40,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "destination_video_id": 40,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 40,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "destination_caption",
+     40
+    ],
+    [
+     "print",
+     "  Existing destination VIDEO uses a different caption; rebuilding destination pair..."
+    ],
+    [
+     "delete_messages",
+     [
+      40
+     ]
+    ],
+    [
+     "cleanup_workdir",
+     "TMP/wd1"
+    ]
+   ],
+   "destination": {
+    "message": "Old"
+   },
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_video_id": 40,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "STARTED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "resumed video, delete fails",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Could not inspect existing destination video msg=40: RuntimeError: no rights"
+    ]
+   },
+   "state": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "destination_video_id": 40
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "destination_video_id": "abc",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "destination_video_id": "abc",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": "abc",
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "cleanup_workdir",
+     "TMP/wd1"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_video_id": "abc",
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "STARTED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "resumed video id not a number",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Could not inspect existing destination video msg=abc: ValueError: invalid literal for int() with base 10: 'abc'"
+    ]
+   },
+   "state": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "destination_video_id": "abc"
+     }
+    }
+   }
+  },
+  {
+   "answers": {
+    "thumbnail": [
+     {
+      "cover": "C",
+      "kind": "telegram-thumb"
+     }
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 41,
+        "destination_video_id": 40,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 41,
+        "destination_video_id": 40,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 41,
+        "destination_video_id": 40,
+        "representative_snapshot_path": null,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "telegram-thumb"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "destination_caption",
+     40
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "C",
+     "Clip One.jpg"
+    ],
+    [
+     "print",
+     "  Destination MEDIA already exists: msg=40"
+    ],
+    [
+     "print",
+     "  Replacing legacy destination thumbnail msg=41 with the 36-frame contact sheet..."
+    ],
+    [
+     "delete_messages",
+     [
+      41
+     ]
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 40,
+        "representative_snapshot_path": null,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "telegram-thumb"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=40..."
+    ],
+    [
+     "post_picture",
+     "C",
+     "Clip One.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 51,
+        "destination_video_id": 40,
+        "representative_snapshot_path": null,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "PAIR_COPIED",
+        "thumbnail_kind": "telegram-thumb"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "picture"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "destination": {
+    "message": "Catalogue caption"
+   },
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 40,
+      "representative_snapshot_path": null,
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "telegram-thumb"
+     }
+    }
+   },
+   "label": "resumed pair, legacy picture",
+   "result": {
+    "ok": {
+     "caption": "Catalogue caption",
+     "created_media": false,
+     "dest_thumb_id": 51,
+     "dest_video_id": 40,
+     "destination_video_message": null,
+     "entry": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 40,
+      "representative_snapshot_path": null,
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "telegram-thumb"
+     },
+     "generated": null,
+     "key": "-1002:-1003:7:VIDEO:VIDEO",
+     "message": 7,
+     "prepared_display_name": null,
+     "prepared_local_video": null,
+     "prepared_video_meta": null,
+     "workdir": "TMP/wd1"
+    }
+   },
+   "state": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "destination_thumbnail_id": 41,
+      "destination_video_id": 40
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "destination_video_id": 40,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "destination_video_id": 40,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 40,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "destination_caption",
+     40
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "Clip One.jpg"
+    ],
+    [
+     "print",
+     "  Destination MEDIA already exists: msg=40"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=40..."
+    ],
+    [
+     "post_picture",
+     "COVER",
+     "Clip One.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 51,
+        "destination_video_id": 40,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "PAIR_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "picture"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "destination": {
+    "message": "Catalogue caption"
+   },
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 40,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "resumed video only",
+   "result": {
+    "ok": {
+     "caption": "Catalogue caption",
+     "created_media": false,
+     "dest_thumb_id": 51,
+     "dest_video_id": 40,
+     "destination_video_message": null,
+     "entry": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 40,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:VIDEO:VIDEO",
+     "message": 7,
+     "prepared_display_name": null,
+     "prepared_local_video": null,
+     "prepared_video_meta": null,
+     "workdir": "TMP/wd1"
+    }
+   },
+   "state": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "destination_video_id": 40
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:FILE": {
+        "destination_mode": "FILE",
+        "destination_thumbnail_id": 41,
+        "destination_video_id": 40,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:FILE": {
+        "destination_mode": "FILE",
+        "destination_thumbnail_id": 41,
+        "destination_video_id": 40,
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:FILE": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "FILE",
+        "destination_thumbnail_id": 41,
+        "destination_video_id": 40,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "print",
+     "  Destination MEDIA already exists: msg=40"
+    ],
+    [
+     "print",
+     "  Destination THUMBNAIL already exists: msg=41"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "destination_mode": "FILE",
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:FILE": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "FILE",
+      "destination_thumbnail_id": 41,
+      "destination_video_id": 40,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "STARTED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "file destination, resumed pair",
+   "result": {
+    "ok": {
+     "caption": "Catalogue caption",
+     "created_media": false,
+     "dest_thumb_id": 41,
+     "dest_video_id": 40,
+     "destination_video_message": null,
+     "entry": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "FILE",
+      "destination_thumbnail_id": 41,
+      "destination_video_id": 40,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "STARTED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:VIDEO:FILE",
+     "message": 7,
+     "prepared_display_name": null,
+     "prepared_local_video": null,
+     "prepared_video_meta": null,
+     "workdir": "TMP/wd1"
+    }
+   },
+   "state": {
+    "items": {
+     "-1002:-1003:7:VIDEO:FILE": {
+      "destination_thumbnail_id": 41,
+      "destination_video_id": 40
+     }
+    }
+   }
+  },
+  {
+   "answers": {
+    "copy": [
+     60
+    ],
+    "picture": [
+     61
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "Clip One.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "COVER",
+     "Catalogue caption",
+     null,
+     null,
+     null,
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 60,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  DESTINATION MEDIA COPIED: msg=60"
+    ],
+    [
+     "clock_mark",
+     "copy"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=60..."
+    ],
+    [
+     "post_picture",
+     "COVER",
+     "Clip One.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 61,
+        "destination_video_id": 60,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "PAIR_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "picture"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 61,
+      "destination_video_id": 60,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "copy gives an id",
+   "result": {
+    "ok": {
+     "caption": "Catalogue caption",
+     "created_media": true,
+     "dest_thumb_id": 61,
+     "dest_video_id": 60,
+     "destination_video_message": null,
+     "entry": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 61,
+      "destination_video_id": 60,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:VIDEO:VIDEO",
+     "message": 7,
+     "prepared_display_name": null,
+     "prepared_local_video": null,
+     "prepared_video_meta": null,
+     "workdir": "TMP/wd1"
+    }
+   }
+  },
+  {
+   "answers": {
+    "copy": [
+     {
+      "id": 0
+     }
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "Clip One.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "COVER",
+     "Catalogue caption",
+     null,
+     null,
+     null,
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 0,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  DESTINATION MEDIA COPIED: msg=0"
+    ],
+    [
+     "clock_mark",
+     "copy"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=0..."
+    ],
+    [
+     "post_picture",
+     "COVER",
+     "Clip One.mp4",
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 51,
+        "destination_video_id": 0,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "PAIR_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "picture"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 0,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "copy gives id zero message",
+   "result": {
+    "ok": {
+     "caption": "Catalogue caption",
+     "created_media": true,
+     "dest_thumb_id": 51,
+     "dest_video_id": 0,
+     "destination_video_message": null,
+     "entry": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 0,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:VIDEO:VIDEO",
+     "message": 7,
+     "prepared_display_name": null,
+     "prepared_local_video": null,
+     "prepared_video_meta": null,
+     "workdir": "TMP/wd1"
+    }
+   }
+  },
+  {
+   "answers": {
+    "copy": [
+     {
+      "error": {
+       "class": "FloodWaitError",
+       "text": "f"
+      }
+     }
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "Clip One.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "COVER",
+     "Catalogue caption",
+     null,
+     null,
+     null,
+     "U1"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "cleanup_workdir",
+     "TMP/wd1"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "STARTED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "copy fails",
+   "result": {
+    "error": [
+     "FloodWaitError",
+     "f"
+    ]
+   }
+  },
+  {
+   "answers": {
+    "copy": [
+     {
+      "id": 50
+     }
+    ],
+    "picture": [
+     {
+      "id": 49
+     }
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "Clip One.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "COVER",
+     "Catalogue caption",
+     null,
+     null,
+     null,
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  DESTINATION MEDIA COPIED: msg=50"
+    ],
+    [
+     "clock_mark",
+     "copy"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=50..."
+    ],
+    [
+     "post_picture",
+     "COVER",
+     "Clip One.mp4",
+     "U1"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "cleanup_workdir",
+     "TMP/wd1"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "MEDIA_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "picture before the video",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Thumbnail was not posted after media: media=50, thumbnail=49"
+    ]
+   }
+  },
+  {
+   "answers": {
+    "picture": [
+     0
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "Clip One.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "COVER",
+     "Catalogue caption",
+     null,
+     null,
+     null,
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  DESTINATION MEDIA COPIED: msg=50"
+    ],
+    [
+     "clock_mark",
+     "copy"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=50..."
+    ],
+    [
+     "post_picture",
+     "COVER",
+     "Clip One.mp4",
+     "U1"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "cleanup_workdir",
+     "TMP/wd1"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "MEDIA_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "picture gives nothing",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Thumbnail was not posted after media: media=50, thumbnail=0"
+    ]
+   }
+  },
+  {
+   "answers": {
+    "copy": [
+     {
+      "id": 0
+     }
+    ],
+    "picture": [
+     0
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "Clip One.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "COVER",
+     "Catalogue caption",
+     null,
+     null,
+     null,
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 0,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  DESTINATION MEDIA COPIED: msg=0"
+    ],
+    [
+     "clock_mark",
+     "copy"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=0..."
+    ],
+    [
+     "post_picture",
+     "COVER",
+     "Clip One.mp4",
+     "U1"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "cleanup_workdir",
+     "TMP/wd1"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_video_id": 0,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "MEDIA_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "video id zero and picture zero",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Thumbnail was not posted after media: media=0, thumbnail=0"
+    ]
+   }
+  },
+  {
+   "answers": {
+    "preupload": [
+     {
+      "error": {
+       "class": "OSError",
+       "text": "x"
+      }
+     }
+    ]
+   },
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "Clip One.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "COVER",
+     "Catalogue caption",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "print",
+     "  DESTINATION MEDIA COPIED: msg=50"
+    ],
+    [
+     "clock_mark",
+     "copy"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after MEDIA msg=50..."
+    ],
+    [
+     "post_picture",
+     "COVER",
+     "Clip One.mp4",
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_thumbnail_id": 51,
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "PAIR_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "picture"
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "clock_pause"
+    ]
+   ],
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "pre-upload fails",
+   "result": {
+    "ok": {
+     "caption": "Catalogue caption",
+     "created_media": true,
+     "dest_thumb_id": 51,
+     "dest_video_id": 50,
+     "destination_video_message": {
+      "id": 50
+     },
+     "entry": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     },
+     "generated": "TMP/snap.jpg",
+     "key": "-1002:-1003:7:VIDEO:VIDEO",
+     "message": 7,
+     "prepared_display_name": null,
+     "prepared_local_video": null,
+     "prepared_video_meta": null,
+     "workdir": "TMP/wd1"
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "refresh",
+     7
+    ],
+    [
+     "clock_mark",
+     "refresh"
+    ],
+    [
+     "make_workdir",
+     "TMP/wd1"
+    ],
+    [
+     "print",
+     "  Metadata/API check + caption preparation..."
+    ],
+    [
+     "catalogue_caption",
+     7
+    ],
+    [
+     "clock_mark",
+     "prepare"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "destination_mode": "VIDEO",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED"
+       }
+      }
+     }
+    ],
+    [
+     "select_thumbnail",
+     7,
+     "TMP/wd1",
+     true,
+     null,
+     null
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "STARTED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "clock_mark",
+     "cover"
+    ],
+    [
+     "lock_destination"
+    ],
+    [
+     "preupload_cover",
+     "COVER",
+     "Clip One.jpg"
+    ],
+    [
+     "print",
+     "  Uploading/copying source msg=7 -> destination as VIDEO..."
+    ],
+    [
+     "copy_to_destination",
+     7,
+     "VIDEO",
+     "TMP/wd1",
+     "COVER",
+     "Catalogue caption",
+     null,
+     null,
+     null,
+     "U1"
+    ],
+    [
+     "save_state",
+     {
+      "items": {
+       "-1002:-1003:7:VIDEO:VIDEO": {
+        "cover_policy": "AUTOMATIC",
+        "destination_mode": "VIDEO",
+        "destination_video_id": 50,
+        "representative_snapshot_path": "TMP/snap.jpg",
+        "source_filename": "Clip One.mp4",
+        "source_message_id": 7,
+        "source_mode": "VIDEO",
+        "status": "MEDIA_COPIED",
+        "thumbnail_kind": "playback-contact-sheet-36"
+       }
+      }
+     }
+    ],
+    [
+     "unlock_destination"
+    ],
+    [
+     "cleanup_workdir",
+     "TMP/wd1"
+    ]
+   ],
+   "fail_save": 4,
+   "files_left": [],
+   "final": {
+    "items": {
+     "-1002:-1003:7:VIDEO:VIDEO": {
+      "cover_policy": "AUTOMATIC",
+      "destination_mode": "VIDEO",
+      "destination_video_id": 50,
+      "representative_snapshot_path": "TMP/snap.jpg",
+      "source_filename": "Clip One.mp4",
+      "source_message_id": 7,
+      "source_mode": "VIDEO",
+      "status": "MEDIA_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    }
+   },
+   "label": "save after copy fails",
+   "result": {
+    "error": [
+     "OSError",
+     "disk full"
+    ]
+   }
+  }
+ ],
+ "default_message": {
+  "document": [
+   {
+    "class": "DocumentAttributeVideo",
+    "h": 1920,
+    "rotation": 0,
+    "w": 1080
+   }
+  ],
+  "file": {
+   "mime": "video/mp4",
+   "name": "Clip One.mp4",
+   "size": 1000
+  },
+  "id": 7,
+  "video": true
+ }
+}

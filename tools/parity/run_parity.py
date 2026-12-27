@@ -37,16 +37,27 @@ PROXY_KEY = "proxy-" + "fedcba9876543210" * 2
 READY = "ARCHIVE_X_READY "
 # Routes whose answer is the app's own activity log or a report built from it: two servers never have the same log.
 SKIP = ("/api/exit,/openapi.json,/api/diagnostics/metrics,/api/diagnostics/metrics/export,/api/diagnostics/report,/api/diagnostics/summary,"
-        "/api/log/download,/api/diagnostics/logs,/api/diagnostics/report/html,"
+        "/api/log/download,/api/diagnostics/logs,/api/diagnostics/logs.zip,/api/diagnostics/report/html,/api/ai/digest,"
         # Python keeps this answer for 30 s and shares it between SFW and NSFW, so only the ?refresh=1 form in queries.txt is compared
-        "/api/tag-taxonomy")
+        "/api/tag-taxonomy,"
+        # opening these pages starts the background naming of SFW videos (routes_screen.wake_identify): the two servers then run it at
+        # their own pace, and the transfer lanes, database size and provider cache answered after them differ by a few items
+        "/api/screen/home,/api/screen/movies,/api/screen/series")
 # Values that differ between two healthy copies of the same fixture: memory and disk figures, per-launch ids, change counters, byte totals.
-VOLATILE = "available_bytes,available_gb,free_bytes,launch_id,data_versions,bytes,first,last,recent_degraded,playback_log_tail,recent_playback_events,free_gb,events,free,used"
+VOLATILE = ("available_bytes,available_gb,free_bytes,launch_id,data_versions,bytes,first,last,recent_degraded,playback_log_tail,recent_playback_events,free_gb,events,free,used,"
+            # when each server saw an issue or ran a pass: seconds apart between the two
+            "first_seen,last_seen,started,finished,"
+            # the database file's size on disk
+            "wal_bytes,file_bytes,compact_needs_bytes,disk_free_bytes")
 
 
-def start_python_backend(data_dir: Path, log_path: Path) -> tuple[subprocess.Popen, int]:
+def start_python_backend(data_dir: Path, log_path: Path, tool: Path | None = None) -> tuple[subprocess.Popen, int]:
     env = dict(os.environ, ARCHIVE_X_DESKTOP="1", ARCHIVE_X_LAUNCH_SECRET=SECRET, ARCHIVE_X_DATA_DIR=str(data_dir),
                ARCHIVE_X_DESKTOP_PORT="0", ARCHIVE_X_PARENT_PID=str(os.getpid()), PYTHONUNBUFFERED="1", ARCHIVE_X_AUTO_OPEN_BROWSER="0", ARCHIVE_X_PROXY_KEY=PROXY_KEY)
+    env.pop("ARCHIVE_X_RUST_TOOL", None)
+    if tool is not None:
+        # as the desktop launcher arranges it: the backend behind the front door hands its one-shot work (and its session writes) to it
+        env["ARCHIVE_X_RUST_TOOL"] = str(tool)
     log = open(log_path, "w")
     proc = subprocess.Popen([sys.executable, "-m", "telegram_archive"], cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     deadline = time.time() + 90
@@ -107,7 +118,8 @@ def main() -> None:
         for name in ("a", "b"):
             data = scratch / name
             data.mkdir()
-            proc, port = start_python_backend(data, scratch / f"{name}.log")
+            tool = Path(args.ax_server).resolve() if name == "b" and not args.self_check and args.ax_server else None
+            proc, port = start_python_backend(data, scratch / f"{name}.log", tool)
             procs.append(proc)
             code = run([sys.executable, str(HERE / "seed_fixture.py"), "--data-dir", str(data)])
             if code:

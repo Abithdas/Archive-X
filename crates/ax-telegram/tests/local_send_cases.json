@@ -1,0 +1,4288 @@
+{
+ "caption": "<b>Clip</b> &amp; more",
+ "clip_size": 1200000,
+ "existing": [
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1,
+    "send_file": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "kept": 0,
+   "label": "sent again with its cover",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 7150,
+     "id": 6,
+     "mime": "video/mp4",
+     "name": "movie.mp4",
+     "size": 9000000,
+     "text": "Again",
+     "video": [
+      640,
+      360,
+      9.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [],
+   "sleeps": [],
+   "statuses": [],
+   "told": []
+  },
+  {
+   "calls": {
+    "delete_messages": 1,
+    "get_entity": 1,
+    "get_messages": 1,
+    "send_file": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "uncovered",
+     "method": "send_file"
+    }
+   ],
+   "kept": 0,
+   "label": "Telegram drops the cover",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "RuntimeError",
+    "message_id": null,
+    "text": "Telegram accepted the video but did not attach the custom video cover"
+   },
+   "reuse": true,
+   "sent": [],
+   "sleeps": [],
+   "statuses": [],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1
+   },
+   "kept": 0,
+   "label": "a message without a video",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "RuntimeError",
+    "message_id": null,
+    "text": "Source message has no Telegram document"
+   },
+   "reuse": true,
+   "sent": [],
+   "sleeps": [],
+   "source": 51,
+   "statuses": [],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1,
+    "send_file": 1,
+    "upload_file": 1,
+    "upload_media": 2
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "file_parts_invalid",
+     "method": "upload_media"
+    }
+   ],
+   "kept": 0,
+   "label": "a shared sheet refused",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 7150,
+     "id": 6,
+     "mime": "video/mp4",
+     "name": "movie.mp4",
+     "size": 9000000,
+     "text": "Again",
+     "video": [
+      640,
+      360,
+      9.0
+     ]
+    }
+   },
+   "reuse": false,
+   "sent": [],
+   "shared": true,
+   "sleeps": [],
+   "statuses": [],
+   "told": [
+    [
+     "reuse",
+     false
+    ]
+   ]
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1,
+    "send_file": 1,
+    "upload_media": 1
+   },
+   "kept": 0,
+   "label": "a shared sheet used",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 7150,
+     "id": 6,
+     "mime": "video/mp4",
+     "name": "movie.mp4",
+     "size": 9000000,
+     "text": "Again",
+     "video": [
+      640,
+      360,
+      9.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [],
+   "shared": true,
+   "sleeps": [],
+   "statuses": [],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "send_file": 3,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "connection",
+     "method": "send_file"
+    },
+    {
+     "call": 2,
+     "error": "connection",
+     "method": "send_file"
+    },
+    {
+     "call": 3,
+     "error": "connection",
+     "method": "send_file"
+    }
+   ],
+   "kept": 0,
+   "label": "the send failing",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "ConnectionError",
+    "message_id": null,
+    "text": "Connection to Telegram failed"
+   },
+   "reuse": true,
+   "sent": [],
+   "sleeps": [
+    1.0,
+    2.0
+   ],
+   "statuses": [],
+   "told": []
+  },
+  {
+   "calls": {
+    "delete_messages": 1,
+    "get_entity": 1,
+    "get_messages": 1,
+    "send_file": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 2,
+     "error": "connection",
+     "method": "get_messages"
+    }
+   ],
+   "kept": 0,
+   "label": "the check failing",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "ConnectionError",
+    "message_id": null,
+    "text": "Connection to Telegram failed"
+   },
+   "reuse": true,
+   "sent": [],
+   "sleeps": [],
+   "statuses": [],
+   "told": []
+  }
+ ],
+ "meta": {
+  "audio_codec": "aac",
+  "duration": 12.5,
+  "height": 720,
+  "width": 1280
+ },
+ "thumb": [
+  {
+   "baseline": 3,
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1,
+    "save_file_part": 1,
+    "send_media": 1
+   },
+   "kept": 0,
+   "label": "a sheet sent",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     307200,
+     307200
+    ],
+    "steps": [
+     0,
+     307200
+    ],
+    "totals": [
+     307200,
+     307200
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": null,
+     "document": 90000,
+     "id": 6,
+     "mime": "image/jpeg",
+     "name": "sheet.jpg",
+     "size": 307200,
+     "text": "",
+     "video": null
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "image/jpeg",
+     "name": "sheet.jpg",
+     "parts": 1,
+     "random_id": 777,
+     "text": "",
+     "video": null
+    }
+   ],
+   "sleeps": [],
+   "statuses": [],
+   "told": []
+  },
+  {
+   "baseline": null,
+   "calls": {
+    "get_entity": 1,
+    "get_history": 1,
+    "get_messages": 1,
+    "save_file_part": 1,
+    "send_media": 1
+   },
+   "kept": 0,
+   "label": "the watermark asked",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     307200,
+     307200
+    ],
+    "steps": [
+     0,
+     307200
+    ],
+    "totals": [
+     307200,
+     307200
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": null,
+     "document": 90000,
+     "id": 6,
+     "mime": "image/jpeg",
+     "name": "sheet.jpg",
+     "size": 307200,
+     "text": "",
+     "video": null
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "image/jpeg",
+     "name": "sheet.jpg",
+     "parts": 1,
+     "random_id": 777,
+     "text": "",
+     "video": null
+    }
+   ],
+   "sleeps": [],
+   "statuses": [],
+   "told": []
+  },
+  {
+   "baseline": 3,
+   "calls": {
+    "get_entity": 1
+   },
+   "kept": 0,
+   "label": "no request id",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "random_id": 0,
+   "result": {
+    "error": "ValueError",
+    "message_id": null,
+    "text": "A safe thumbnail filename and positive 63-bit Telegram request ID are required"
+   },
+   "reuse": true,
+   "sent": [],
+   "sleeps": [],
+   "statuses": [],
+   "told": []
+  },
+  {
+   "baseline": 3,
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1,
+    "save_file_part": 1,
+    "send_media": 1
+   },
+   "file_name": "",
+   "kept": 0,
+   "label": "the name from the path",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     307200,
+     307200
+    ],
+    "steps": [
+     0,
+     307200
+    ],
+    "totals": [
+     307200,
+     307200
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": null,
+     "document": 90000,
+     "id": 6,
+     "mime": "image/jpeg",
+     "name": "sheet.jpg",
+     "size": 307200,
+     "text": "",
+     "video": null
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "image/jpeg",
+     "name": "sheet.jpg",
+     "parts": 1,
+     "random_id": 777,
+     "text": "",
+     "video": null
+    }
+   ],
+   "sleeps": [],
+   "statuses": [],
+   "told": []
+  },
+  {
+   "baseline": 3,
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1,
+    "save_file_part": 1,
+    "send_media": 1
+   },
+   "file_name": "dir/other.jpg",
+   "kept": 0,
+   "label": "a name with a folder",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     307200,
+     307200
+    ],
+    "steps": [
+     0,
+     307200
+    ],
+    "totals": [
+     307200,
+     307200
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": null,
+     "document": 90000,
+     "id": 6,
+     "mime": "image/jpeg",
+     "name": "other.jpg",
+     "size": 307200,
+     "text": "",
+     "video": null
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "image/jpeg",
+     "name": "other.jpg",
+     "parts": 1,
+     "random_id": 777,
+     "text": "",
+     "video": null
+    }
+   ],
+   "sleeps": [],
+   "statuses": [],
+   "told": []
+  },
+  {
+   "baseline": 3,
+   "calls": {
+    "get_entity": 1,
+    "get_history": 1,
+    "save_file_part": 1,
+    "send_media": 3
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "lost",
+     "method": "send_media"
+    }
+   ],
+   "kept": 0,
+   "label": "the answer lost",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     307200,
+     307200
+    ],
+    "steps": [
+     0,
+     307200
+    ],
+    "totals": [
+     307200,
+     307200
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": null,
+     "document": 90000,
+     "id": 6,
+     "mime": "image/jpeg",
+     "name": "sheet.jpg",
+     "size": 307200,
+     "text": "",
+     "video": null
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "image/jpeg",
+     "name": "sheet.jpg",
+     "parts": 1,
+     "random_id": 777,
+     "text": "",
+     "video": null
+    }
+   ],
+   "sleeps": [
+    1.0,
+    2.0
+   ],
+   "statuses": [],
+   "told": []
+  },
+  {
+   "baseline": 3,
+   "calls": {
+    "get_entity": 1,
+    "get_history": 1,
+    "save_file_part": 1,
+    "send_media": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "no_id",
+     "method": "send_media"
+    }
+   ],
+   "kept": 0,
+   "label": "no id answered",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     307200,
+     307200
+    ],
+    "steps": [
+     0,
+     307200
+    ],
+    "totals": [
+     307200,
+     307200
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": null,
+     "document": 90000,
+     "id": 6,
+     "mime": "image/jpeg",
+     "name": "sheet.jpg",
+     "size": 307200,
+     "text": "",
+     "video": null
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "image/jpeg",
+     "name": "sheet.jpg",
+     "parts": 1,
+     "random_id": 777,
+     "text": "",
+     "video": null
+    }
+   ],
+   "sleeps": [],
+   "statuses": [],
+   "told": []
+  },
+  {
+   "baseline": 3,
+   "calls": {
+    "get_entity": 1,
+    "get_history": 1,
+    "save_file_part": 1,
+    "send_media": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "phantom",
+     "method": "send_media"
+    }
+   ],
+   "kept": 0,
+   "label": "nothing posted, no id",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "progress": {
+    "last": [
+     307200,
+     307200
+    ],
+    "steps": [
+     0,
+     307200
+    ],
+    "totals": [
+     307200,
+     307200
+    ]
+   },
+   "result": {
+    "error": "RuntimeError",
+    "message_id": null,
+    "text": "Companion-image upload completed but Telegram message could not be resolved: sheet.jpg"
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "image/jpeg",
+     "name": "sheet.jpg",
+     "parts": 1,
+     "random_id": 777,
+     "text": "",
+     "video": null
+    }
+   ],
+   "sleeps": [],
+   "statuses": [],
+   "told": []
+  },
+  {
+   "baseline": 3,
+   "calls": {
+    "get_entity": 1,
+    "get_history": 1,
+    "save_file_part": 1,
+    "send_media": 3
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "connection",
+     "method": "send_media"
+    },
+    {
+     "call": 2,
+     "error": "connection",
+     "method": "send_media"
+    },
+    {
+     "call": 3,
+     "error": "connection",
+     "method": "send_media"
+    }
+   ],
+   "kept": 0,
+   "label": "the send failing",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "progress": {
+    "last": [
+     307200,
+     307200
+    ],
+    "steps": [
+     0,
+     307200
+    ],
+    "totals": [
+     307200,
+     307200
+    ]
+   },
+   "result": {
+    "error": "RuntimeError",
+    "message_id": null,
+    "text": "Companion-image upload failed or is still unconfirmed for sheet.jpg: ConnectionError: Connection to Telegram failed"
+   },
+   "reuse": true,
+   "sent": [],
+   "sleeps": [
+    1.0,
+    2.0
+   ],
+   "statuses": [],
+   "told": []
+  },
+  {
+   "baseline": 3,
+   "calls": {
+    "get_entity": 1,
+    "get_history": 1,
+    "save_file_part": 1,
+    "send_media": 3
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "connection",
+     "method": "send_media"
+    },
+    {
+     "call": 2,
+     "error": "connection",
+     "method": "send_media"
+    },
+    {
+     "call": 3,
+     "error": "connection",
+     "method": "send_media"
+    },
+    {
+     "call": 1,
+     "error": "connection",
+     "method": "get_history"
+    }
+   ],
+   "kept": 0,
+   "label": "the reconciliation failing",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "progress": {
+    "last": [
+     307200,
+     307200
+    ],
+    "steps": [
+     0,
+     307200
+    ],
+    "totals": [
+     307200,
+     307200
+    ]
+   },
+   "result": {
+    "error": "RuntimeError",
+    "message_id": null,
+    "text": "Companion-image upload status is uncertain for sheet.jpg: ConnectionError: Connection to Telegram failed; reconciliation failed: ConnectionError: Connection to Telegram failed"
+   },
+   "reuse": true,
+   "sent": [],
+   "sleeps": [
+    1.0,
+    2.0
+   ],
+   "statuses": [],
+   "told": []
+  },
+  {
+   "baseline": 3,
+   "calls": {
+    "get_entity": 1,
+    "get_history": 1
+   },
+   "file": "absent.jpg",
+   "kept": 0,
+   "label": "a missing file",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "RuntimeError",
+    "message_id": null,
+    "text": "Companion-image upload failed or is still unconfirmed for sheet.jpg: FileNotFoundError: Telegram upload source file does not exist: <folder>/absent.jpg"
+   },
+   "reuse": true,
+   "sent": [],
+   "sleeps": [],
+   "statuses": [],
+   "told": []
+  },
+  {
+   "baseline": 3,
+   "calls": {
+    "get_entity": 1
+   },
+   "kept": 0,
+   "label": "an unknown channel",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "peer": -1009999999999,
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "ValueError",
+    "message_id": null,
+    "text": "Could not find the input entity for PeerChannel(channel_id=9999999999)"
+   },
+   "reuse": true,
+   "sent": [],
+   "sleeps": [],
+   "statuses": [],
+   "told": []
+  },
+  {
+   "baseline": 3,
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1,
+    "save_file_part": 1,
+    "send_media": 2
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "flood_wait",
+     "method": "send_media",
+     "seconds": 4
+    }
+   ],
+   "kept": 0,
+   "label": "a FloodWait",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     307200,
+     307200
+    ],
+    "steps": [
+     0,
+     307200
+    ],
+    "totals": [
+     307200,
+     307200
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": null,
+     "document": 90000,
+     "id": 6,
+     "mime": "image/jpeg",
+     "name": "sheet.jpg",
+     "size": 307200,
+     "text": "",
+     "video": null
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "image/jpeg",
+     "name": "sheet.jpg",
+     "parts": 1,
+     "random_id": 777,
+     "text": "",
+     "video": null
+    }
+   ],
+   "sleeps": [
+    5.0
+   ],
+   "statuses": [],
+   "told": [
+    [
+     "flood",
+     4
+    ]
+   ]
+  }
+ ],
+ "thumb_size": 307200,
+ "verify": [
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1
+   },
+   "cover": true,
+   "kept": 0,
+   "label": "with a cover",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    20
+   ],
+   "message": 20,
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "ok": {
+     "cover": 800999,
+     "document": 7102,
+     "id": 20,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "size": 1200000,
+     "text": "",
+     "video": [
+      640,
+      360,
+      9.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [],
+   "sleeps": [],
+   "statuses": [],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1
+   },
+   "cover": false,
+   "kept": 0,
+   "label": "without",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    20
+   ],
+   "message": 20,
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "RuntimeError",
+    "message_id": null,
+    "text": "Telegram video exists but the custom video cover was not persisted"
+   },
+   "reuse": true,
+   "sent": [],
+   "sleeps": [],
+   "statuses": [],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 1
+   },
+   "cover": false,
+   "kept": 0,
+   "label": "not there",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    20
+   ],
+   "message": 99,
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "RuntimeError",
+    "message_id": null,
+    "text": "Telegram video exists but the custom video cover was not persisted"
+   },
+   "reuse": true,
+   "sent": [],
+   "sleeps": [],
+   "statuses": [],
+   "told": []
+  }
+ ],
+ "video": [
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_me": 1,
+    "get_messages": 2,
+    "save_file_part": 3,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "kept": 0,
+   "label": "a video sent",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 90000,
+     "id": 6,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "size": 1200000,
+     "text": "Clip & more",
+     "video": [
+      1280,
+      720,
+      12.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "parts": 3,
+     "random_id": 4242,
+     "text": "Clip & more",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "calls": {
+    "edit_media": 1,
+    "get_entity": 1,
+    "get_me": 1,
+    "get_messages": 3,
+    "save_file_part": 3,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "uncovered",
+     "method": "send_media"
+    }
+   ],
+   "kept": 0,
+   "label": "Telegram drops the cover",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 90000,
+     "id": 6,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "size": 1200000,
+     "text": "Clip & more",
+     "video": [
+      1280,
+      720,
+      12.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "parts": 3,
+     "random_id": 4242,
+     "text": "Clip & more",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ],
+    [
+     "Repairing the Telegram video cover",
+     0
+    ],
+    [
+     "Verifying the repaired Telegram video cover",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "calls": {
+    "edit_media": 1,
+    "get_entity": 1,
+    "get_me": 1,
+    "get_messages": 3,
+    "save_file_part": 3,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "uncovered",
+     "method": "send_media"
+    },
+    {
+     "call": 1,
+     "error": "unpersisted",
+     "method": "edit_media"
+    }
+   ],
+   "kept": 0,
+   "label": "the repaired cover not kept",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "error": "LocalVideoCoverError",
+    "message_id": 6,
+    "text": "Cover verification failed for Telegram video 6: RuntimeError: Telegram did not persist the repaired custom cover"
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "parts": 3,
+     "random_id": 4242,
+     "text": "Clip & more",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ],
+    [
+     "Repairing the Telegram video cover",
+     0
+    ],
+    [
+     "Verifying the repaired Telegram video cover",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_me": 1,
+    "get_messages": 2,
+    "save_file_part": 6,
+    "send_media": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "file_part_missing",
+     "method": "send_media"
+    }
+   ],
+   "kept": 0,
+   "label": "an expired upload",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     0,
+     151424,
+     151424,
+     524288,
+     524288,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000,
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 90000,
+     "id": 6,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "size": 1200000,
+     "text": "Clip & more",
+     "video": [
+      1280,
+      720,
+      12.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1002,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "parts": 3,
+     "random_id": 4242,
+     "text": "Clip & more",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Telegram expired upload parts; re-uploading missing file with a fresh file id",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_history": 1,
+    "get_me": 1,
+    "save_file_part": 6,
+    "send_media": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "file_part_missing",
+     "method": "send_media"
+    },
+    {
+     "call": 2,
+     "error": "file_part_missing",
+     "method": "send_media"
+    }
+   ],
+   "kept": 0,
+   "label": "expired twice",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     0,
+     151424,
+     151424,
+     524288,
+     524288,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000,
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "error": "FilePartMissingError",
+    "message_id": null,
+    "text": "Part 0 of the file is missing from storage (caused by NoneType)"
+   },
+   "reuse": true,
+   "sent": [],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Telegram expired upload parts; re-uploading missing file with a fresh file id",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_history": 1,
+    "get_me": 1,
+    "get_messages": 1,
+    "save_file_part": 3,
+    "send_media": 3,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "lost",
+     "method": "send_media"
+    }
+   ],
+   "kept": 0,
+   "label": "the answer lost",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 90000,
+     "id": 6,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "size": 1200000,
+     "text": "Clip & more",
+     "video": [
+      1280,
+      720,
+      12.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "parts": 3,
+     "random_id": 4242,
+     "text": "Clip & more",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [
+    1.0,
+    2.0
+   ],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_history": 1,
+    "get_me": 1,
+    "get_messages": 1,
+    "save_file_part": 3,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "no_id",
+     "method": "send_media"
+    }
+   ],
+   "kept": 0,
+   "label": "no id answered",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 90000,
+     "id": 6,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "size": 1200000,
+     "text": "Clip & more",
+     "video": [
+      1280,
+      720,
+      12.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "parts": 3,
+     "random_id": 4242,
+     "text": "Clip & more",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Locating the uploaded Telegram video",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_history": 2,
+    "get_me": 1,
+    "save_file_part": 3,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "phantom",
+     "method": "send_media"
+    }
+   ],
+   "kept": 0,
+   "label": "nothing posted, no id",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "error": "RuntimeError",
+    "message_id": null,
+    "text": "Telegram accepted the upload but the created video message could not be resolved (expected name 'clip.mp4', size 1200000, after message 3; newest messages: #5 '' ?; #4 '' ?; #3 'clip.mp4' 1200000; #2 '' ?)"
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "parts": 3,
+     "random_id": 4242,
+     "text": "Clip & more",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Locating the uploaded Telegram video",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_history": 1,
+    "get_me": 1,
+    "save_file_part": 3,
+    "send_media": 3,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "connection",
+     "method": "send_media"
+    },
+    {
+     "call": 2,
+     "error": "connection",
+     "method": "send_media"
+    },
+    {
+     "call": 3,
+     "error": "connection",
+     "method": "send_media"
+    }
+   ],
+   "kept": 0,
+   "label": "the send failing",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "error": "ConnectionError",
+    "message_id": null,
+    "text": "Connection to Telegram failed"
+   },
+   "reuse": true,
+   "sent": [],
+   "sleeps": [
+    1.0,
+    2.0
+   ],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "calls": {},
+   "kept": 0,
+   "label": "no cover bytes",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "RuntimeError",
+    "message_id": null,
+    "text": "A custom video cover is required but no thumbnail bytes were supplied"
+   },
+   "reuse": true,
+   "sent": [],
+   "sleeps": [],
+   "statuses": [],
+   "thumb": false,
+   "told": []
+  },
+  {
+   "calls": {
+    "get_me": 1
+   },
+   "file": "absent.mp4",
+   "kept": 0,
+   "label": "a missing file",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "RuntimeError",
+    "message_id": null,
+    "text": "Upload source does not exist: <folder>/absent.mp4"
+   },
+   "reuse": true,
+   "sent": [],
+   "sleeps": [],
+   "statuses": [],
+   "told": []
+  },
+  {
+   "baseline": null,
+   "calls": {
+    "get_entity": 1,
+    "get_history": 1,
+    "get_me": 1,
+    "get_messages": 2,
+    "save_file_part": 3,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "kept": 0,
+   "label": "the watermark asked",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 90000,
+     "id": 6,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "size": 1200000,
+     "text": "Clip & more",
+     "video": [
+      1280,
+      720,
+      12.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "parts": 3,
+     "random_id": 4242,
+     "text": "Clip & more",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "baseline": null,
+   "calls": {
+    "get_entity": 1,
+    "get_history": 1,
+    "get_me": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "connection",
+     "method": "get_history"
+    }
+   ],
+   "kept": 0,
+   "label": "the watermark unknown",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "RuntimeError",
+    "message_id": null,
+    "text": "Could not establish a Telegram message checkpoint before uploading clip.mp4: ConnectionError: Connection to Telegram failed"
+   },
+   "reuse": true,
+   "sent": [],
+   "sleeps": [],
+   "statuses": [],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_me": 1,
+    "get_messages": 2,
+    "save_file_part": 3,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "kept": 0,
+   "label": "a length probed",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "meta": {
+    "height": 720,
+    "width": 1280
+   },
+   "probe": {
+    "audio_codec": "",
+    "duration": 7.5
+   },
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 90000,
+     "id": 6,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "size": 1200000,
+     "text": "Clip & more",
+     "video": [
+      1280,
+      720,
+      8.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "parts": 3,
+     "random_id": 4242,
+     "text": "Clip & more",
+     "video": {
+      "duration": 8,
+      "h": 720,
+      "nosound": true,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_me": 1,
+    "get_messages": 2,
+    "save_file_part": 3,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "kept": 0,
+   "label": "a zero width given",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "meta": {
+    "duration": 3.5,
+    "height": 720,
+    "width": 0
+   },
+   "probe": {
+    "duration": 99.0,
+    "width": 1920
+   },
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 90000,
+     "id": 6,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "size": 1200000,
+     "text": "Clip & more",
+     "video": [
+      1,
+      720,
+      4.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "parts": 3,
+     "random_id": 4242,
+     "text": "Clip & more",
+     "video": {
+      "duration": 4,
+      "h": 720,
+      "nosound": true,
+      "supports_streaming": true,
+      "w": 1
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_me": 1
+   },
+   "kept": 0,
+   "label": "the probe failing",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "meta": {},
+   "probe": "ffprobe is missing",
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "RuntimeError",
+    "message_id": null,
+    "text": "Could not determine video metadata before Telegram upload: ffprobe is missing"
+   },
+   "reuse": true,
+   "sent": [],
+   "sleeps": [],
+   "statuses": [],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_me": 1,
+    "save_file_part": 3,
+    "upload_file": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "connection",
+     "method": "upload_file"
+    }
+   ],
+   "kept": 0,
+   "label": "the cover upload failing",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "error": "RuntimeError",
+    "message_id": null,
+    "text": "Native video cover upload failed for clip.mp4: ConnectionError: Connection to Telegram failed"
+   },
+   "reuse": true,
+   "sent": [],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_me": 1,
+    "get_messages": 2,
+    "save_file_part": 3,
+    "send_media": 2,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "flood_wait",
+     "method": "send_media",
+     "seconds": 5
+    }
+   ],
+   "kept": 0,
+   "label": "a FloodWait",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 90000,
+     "id": 6,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "size": 1200000,
+     "text": "Clip & more",
+     "video": [
+      1280,
+      720,
+      12.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "parts": 3,
+     "random_id": 4242,
+     "text": "Clip & more",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [
+    6.0
+   ],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told": [
+    [
+     "flood",
+     5
+    ]
+   ]
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_me": 1,
+    "get_messages": 2,
+    "save_file_part": 3,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "kept": 0,
+   "label": "a new request id",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "random_id": null,
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 90000,
+     "id": 6,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "size": 1200000,
+     "text": "Clip & more",
+     "video": [
+      1280,
+      720,
+      12.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "parts": 3,
+     "random_id": 1002,
+     "text": "Clip & more",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_me": 1,
+    "save_file_part": 3,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "kept": 0,
+   "label": "a negative request id",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "random_id": -5,
+   "result": {
+    "error": "ValueError",
+    "message_id": null,
+    "text": "A positive 63-bit Telegram message request ID is required"
+   },
+   "reuse": true,
+   "sent": [],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_me": 1,
+    "get_messages": 2,
+    "save_file_part": 3,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "kept": 0,
+   "label": "a name given",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "override": "  Renamed.mkv  ",
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 90000,
+     "id": 6,
+     "mime": "video/mp4",
+     "name": "Renamed.mkv",
+     "size": 1200000,
+     "text": "Clip & more",
+     "video": [
+      1280,
+      720,
+      12.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "Renamed.mkv",
+     "parts": 3,
+     "random_id": 4242,
+     "text": "Clip & more",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_me": 1,
+    "get_messages": 2,
+    "save_file_part": 3,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "kept": 0,
+   "label": "a blank name given",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "override": "   ",
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 90000,
+     "id": 6,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "size": 1200000,
+     "text": "Clip & more",
+     "video": [
+      1280,
+      720,
+      12.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "parts": 3,
+     "random_id": 4242,
+     "text": "Clip & more",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "baseline": 0,
+   "calls": {
+    "get_entity": 1,
+    "get_history": 1,
+    "get_me": 1,
+    "save_file_part": 3,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "no_id",
+     "method": "send_media"
+    }
+   ],
+   "kept": 0,
+   "label": "an older twin, no id",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "error": "RuntimeError",
+    "message_id": null,
+    "text": "Multiple Telegram messages match 'clip.mp4' after checkpoint 0; delivery remains ambiguous."
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "parts": 3,
+     "random_id": 4242,
+     "text": "Clip & more",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Locating the uploaded Telegram video",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_me": 1,
+    "get_messages": 2,
+    "save_file_part": 3,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "file": "film.avi",
+   "kept": 0,
+   "label": "an avi",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 90000,
+     "id": 6,
+     "mime": "video/x-msvideo",
+     "name": "film.avi",
+     "size": 1200000,
+     "text": "Clip & more",
+     "video": [
+      1280,
+      720,
+      12.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/x-msvideo",
+     "name": "film.avi",
+     "parts": 3,
+     "random_id": 4242,
+     "text": "Clip & more",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_me": 1,
+    "get_messages": 2,
+    "save_file_part": 3,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "caption": "plain",
+   "kept": 0,
+   "label": "plain caption",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 90000,
+     "id": 6,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "size": 1200000,
+     "text": "plain",
+     "video": [
+      1280,
+      720,
+      12.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "parts": 3,
+     "random_id": 4242,
+     "text": "plain",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_me": 1,
+    "get_messages": 2,
+    "save_file_part": 3,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "kept": 0,
+   "label": "a width probed",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "meta": {
+    "duration": 3.5,
+    "height": 720
+   },
+   "probe": {
+    "width": 1920
+   },
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 90000,
+     "id": 6,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "size": 1200000,
+     "text": "Clip & more",
+     "video": [
+      1920,
+      720,
+      4.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "parts": 3,
+     "random_id": 4242,
+     "text": "Clip & more",
+     "video": {
+      "duration": 4,
+      "h": 720,
+      "nosound": true,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_me": 1,
+    "get_messages": 2,
+    "save_file_part": 3,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "kept": 0,
+   "label": "no sound, no streaming",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "meta": {
+    "audio_codec": "",
+    "duration": 2.5,
+    "height": 2,
+    "width": 2
+   },
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 90000,
+     "id": 6,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "size": 1200000,
+     "text": "Clip & more",
+     "video": [
+      2,
+      2,
+      2.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "parts": 3,
+     "random_id": 4242,
+     "text": "Clip & more",
+     "video": {
+      "duration": 2,
+      "h": 2,
+      "nosound": true,
+      "supports_streaming": false,
+      "w": 2
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "streaming": false,
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_me": 1,
+    "get_messages": 2,
+    "save_file_part": 3,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "file": "clip.3gp",
+   "kept": 0,
+   "label": "a type that is not video",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 90000,
+     "id": 6,
+     "mime": "video/mp4",
+     "name": "clip.3gp",
+     "size": 1200000,
+     "text": "Clip & more",
+     "video": [
+      1280,
+      720,
+      12.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "clip.3gp",
+     "parts": 3,
+     "random_id": 4242,
+     "text": "Clip & more",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_me": 1,
+    "get_messages": 2,
+    "save_file_part": 3,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "kept": 0,
+   "label": "a name given with another type",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "override": "other.avi",
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 90000,
+     "id": 6,
+     "mime": "video/mp4",
+     "name": "other.avi",
+     "size": 1200000,
+     "text": "Clip & more",
+     "video": [
+      1280,
+      720,
+      12.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "other.avi",
+     "parts": 3,
+     "random_id": 4242,
+     "text": "Clip & more",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_me": 1,
+    "get_messages": 2,
+    "save_file_part": 4,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "flood_wait",
+     "method": "save_file_part",
+     "part": 1,
+     "seconds": 3
+    }
+   ],
+   "kept": 0,
+   "label": "a FloodWait on a part",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 90000,
+     "id": 6,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "size": 1200000,
+     "text": "Clip & more",
+     "video": [
+      1280,
+      720,
+      12.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "parts": 3,
+     "random_id": 4242,
+     "text": "Clip & more",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [
+    3.0
+   ],
+   "statuses": [
+    [
+     "Telegram asked to slow down — resuming in 3s",
+     3
+    ],
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "bits": [
+    5000,
+    0
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_me": 1,
+    "get_messages": 2,
+    "save_file_part": 3,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "kept": 0,
+   "label": "a request id drawn as 0",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "random_id": null,
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 90000,
+     "id": 6,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "size": 1200000,
+     "text": "Clip & more",
+     "video": [
+      1280,
+      720,
+      12.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 5000,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "parts": 3,
+     "random_id": 1,
+     "text": "Clip & more",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "baseline": 10,
+   "calls": {
+    "get_entity": 1,
+    "get_history": 2,
+    "get_me": 1,
+    "save_file_part": 3,
+    "send_media": 1,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "kept": 0,
+   "label": "a watermark ahead",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "error": "RuntimeError",
+    "message_id": null,
+    "text": "Telegram accepted the upload but the created video message could not be resolved (expected name 'clip.mp4', size 1200000, after message 10; newest messages: #6 'clip.mp4' 1200000; #5 '' ?; #4 '' ?; #3 'clip.mp4' 1200000)"
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "parts": 3,
+     "random_id": 4242,
+     "text": "Clip & more",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Locating the uploaded Telegram video",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_history": 1,
+    "get_me": 1,
+    "save_file_part": 3,
+    "send_media": 3,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "timeout",
+     "method": "send_media"
+    },
+    {
+     "call": 2,
+     "error": "timeout",
+     "method": "send_media"
+    },
+    {
+     "call": 3,
+     "error": "timeout",
+     "method": "send_media"
+    },
+    {
+     "call": 1,
+     "error": "connection",
+     "method": "get_history"
+    }
+   ],
+   "kept": 0,
+   "label": "the send timing out, the lookup failing",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "error": "TimeoutError",
+    "message_id": null,
+    "text": ""
+   },
+   "reuse": true,
+   "sent": [],
+   "sleeps": [
+    1.0,
+    2.0
+   ],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ]
+   ],
+   "told": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_history": 1,
+    "get_me": 1,
+    "get_messages": 1,
+    "save_file_part": 3,
+    "send_media": 3,
+    "upload_file": 1,
+    "upload_media": 1
+   },
+   "caption": "<i>new</i>",
+   "faults": [
+    {
+     "call": 1,
+     "error": "lost",
+     "method": "send_media"
+    }
+   ],
+   "kept": 0,
+   "label": "a lost answer and a new caption",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "progress": {
+    "last": [
+     1200000,
+     1200000
+    ],
+    "steps": [
+     0,
+     151424,
+     524288,
+     524288
+    ],
+    "totals": [
+     1200000,
+     1200000,
+     1200000,
+     1200000
+    ]
+   },
+   "result": {
+    "ok": {
+     "cover": 800000,
+     "document": 90000,
+     "id": 6,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "size": 1200000,
+     "text": "new",
+     "video": [
+      1280,
+      720,
+      12.0
+     ]
+    }
+   },
+   "reuse": true,
+   "sent": [
+    {
+     "cover": 800000,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "clip.mp4",
+     "parts": 3,
+     "random_id": 4242,
+     "text": "new",
+     "video": {
+      "duration": 12,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1280
+     }
+    }
+   ],
+   "sleeps": [
+    1.0,
+    2.0
+   ],
+   "statuses": [
+    [
+     "Uploading Telegram video cover",
+     0
+    ],
+    [
+     "Registering Telegram video cover",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Waiting for Telegram to create the video message",
+     0
+    ],
+    [
+     "Verifying the Telegram video and its cover",
+     0
+    ]
+   ],
+   "told": []
+  }
+ ],
+ "world": {
+  "channels": [
+   {
+    "id": -1001000000005,
+    "messages": [
+     {
+      "document": {
+       "id": 7101,
+       "mime": "video/mp4",
+       "name": "old.mp4",
+       "size": 5000,
+       "video": {
+        "duration": 9.0,
+        "h": 360,
+        "w": 640
+       }
+      },
+      "id": 1,
+      "text": ""
+     },
+     {
+      "id": 2,
+      "text": "note"
+     },
+     {
+      "document": {
+       "id": 7102,
+       "mime": "video/mp4",
+       "name": "clip.mp4",
+       "size": 1200000,
+       "video": {
+        "duration": 9.0,
+        "h": 360,
+        "w": 640
+       }
+      },
+      "id": 3,
+      "text": ""
+     },
+     {
+      "id": 4,
+      "text": "later"
+     },
+     {
+      "id": 5,
+      "text": "later still"
+     }
+    ],
+    "title": "Uploads"
+   },
+   {
+    "id": -1001000000006,
+    "messages": [
+     {
+      "document": {
+       "id": 7150,
+       "mime": "video/mp4",
+       "name": "movie.mp4",
+       "size": 9000000,
+       "video": {
+        "duration": 9.0,
+        "h": 360,
+        "w": 640
+       }
+      },
+      "id": 50,
+      "text": "src"
+     },
+     {
+      "id": 51,
+      "text": "text only"
+     }
+    ],
+    "title": "Source"
+   }
+  ]
+ }
+}

@@ -1,0 +1,506 @@
+{
+ "copies": {
+  "image_derivatives/cc/cc60f86151b951882267385cb45ce9d379acb232.w240.jpg": "6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d63",
+  "image_derivatives/cc/cc60f86151b951882267385cb45ce9d379acb232.w320.jpg": "6a70672d3332302d636f70793a6a70672d3332302d636f70793a6a70672d3332302d636f70793a6a70672d3332302d636f70793a6a70672d3332302d636f7079",
+  "image_derivatives/cc/cc60f86151b951882267385cb45ce9d379acb232.w320.png": "706e672d3332302d636f70793a706e672d3332302d636f70793a706e672d3332302d636f70793a706e672d3332302d636f70793a706e672d3332302d636f70793a706e672d3332302d636f70793a706e",
+  "image_derivatives/cc/cc60f86151b951882267385cb45ce9d379acb232.w480.png": "706e672d3438302d636f70793a706e672d3438302d636f70793a706e672d",
+  "image_derivatives/cc/cc60f86151b951882267385cb45ce9d379acb232.w640.jpg": "6a70672d3634302d636f70793a6a70672d3634302d636f70793a6a70672d3634302d636f70793a6a70672d3634302d636f70793a6a70672d3634302d636f70793a6a70672d36",
+  "image_derivatives/cc/cc60f86151b951882267385cb45ce9d379acb232.w640.png": "706e672d3634302d636f70793a706e672d3634302d636f70793a706e672d3634302d636f70793a706e672d3634302d636f70793a706e672d3634302d636f70793a706e672d3634302d636f70793a706e672d3634302d636f7079",
+  "image_derivatives/79/797d8fdc6235548f498dafb6581e04516bc7506f.w240.jpg": "6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f7079"
+ },
+ "requests": [
+  {
+   "request": "/api/performers/1/image",
+   "sfw": {
+    "rust": true,
+    "status": 200,
+    "type": "image/png",
+    "cache": "public,max-age=86400",
+    "body": "89504e470d0a1a0a6f6e65"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/performers/1/image?w=96",
+   "sfw": {
+    "rust": true,
+    "status": 200,
+    "type": "image/png",
+    "cache": "public,max-age=86400",
+    "body": "89504e470d0a1a0a6f6e65"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/performers/1/image?w=abc",
+   "sfw": {
+    "rust": false,
+    "status": 200,
+    "type": "image/png",
+    "cache": "public,max-age=86400",
+    "body": "89504e470d0a1a0a6f6e65"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/performers/1/image?w=240&w=320",
+   "sfw": {
+    "rust": false,
+    "status": 200,
+    "type": "image/png",
+    "cache": "public,max-age=86400",
+    "body": "89504e470d0a1a0a6f6e65"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/performers/2/image",
+   "sfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   },
+   "nsfw": {
+    "rust": true,
+    "status": 200,
+    "type": "image/jpeg",
+    "cache": "public,max-age=86400",
+    "body": "ffd8ffe074776f"
+   }
+  },
+  {
+   "request": "/api/performers/3/image",
+   "sfw": {
+    "rust": true,
+    "status": 200,
+    "type": "image/webp",
+    "cache": "public,max-age=86400",
+    "body": "52494646746872656521"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/performers/4/image",
+   "sfw": {
+    "rust": true,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a22506572666f726d657220696d616765206973206e6f7420636163686564206c6f63616c6c79227d"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/performers/5/image",
+   "sfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a22506572666f726d657220696d616765206973206e6f7420636163686564206c6f63616c6c79227d"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/performers/6/image",
+   "sfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a22506572666f726d657220696d616765206973206e6f7420636163686564206c6f63616c6c79227d"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/performers/7/image",
+   "sfw": {
+    "rust": true,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a22506572666f726d657220696d616765206973206e6f7420636163686564206c6f63616c6c79227d"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/performers/8/image",
+   "sfw": {
+    "rust": false,
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "cache": "public,max-age=86400",
+    "body": "68656c6c6f"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/performers/9/image",
+   "sfw": {
+    "rust": false,
+    "status": 500,
+    "type": "text/plain; charset=utf-8",
+    "cache": null,
+    "body": "496e7465726e616c20536572766572204572726f72"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/performers/10/image",
+   "sfw": {
+    "rust": true,
+    "status": 200,
+    "type": "image/jpeg",
+    "cache": "public,max-age=86400",
+    "body": "ffd8ff31302d6d6173746572"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/performers/10/image?w=240",
+   "sfw": {
+    "rust": true,
+    "status": 200,
+    "type": "image/jpeg",
+    "cache": "public,max-age=86400",
+    "body": "6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d63"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/performers/10/image?v=x&w=0240",
+   "sfw": {
+    "rust": true,
+    "status": 200,
+    "type": "image/jpeg",
+    "cache": "public,max-age=86400",
+    "body": "6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d63"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/performers/10/image?w=320",
+   "sfw": {
+    "rust": true,
+    "status": 200,
+    "type": "image/png",
+    "cache": "public,max-age=86400",
+    "body": "706e672d3332302d636f70793a706e672d3332302d636f70793a706e672d3332302d636f70793a706e672d3332302d636f70793a706e672d3332302d636f70793a706e672d3332302d636f70793a706e"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/performers/10/image?w=480",
+   "sfw": {
+    "rust": false,
+    "status": 200,
+    "type": "image/jpeg",
+    "cache": "public,max-age=86400",
+    "body": "ffd8ff31302d6d6173746572"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/performers/10/image?w=640",
+   "sfw": {
+    "rust": true,
+    "status": 200,
+    "type": "image/jpeg",
+    "cache": "public,max-age=86400",
+    "body": "6a70672d3634302d636f70793a6a70672d3634302d636f70793a6a70672d3634302d636f70793a6a70672d3634302d636f70793a6a70672d3634302d636f70793a6a70672d36"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/performers/10/image?w=",
+   "sfw": {
+    "rust": true,
+    "status": 200,
+    "type": "image/jpeg",
+    "cache": "public,max-age=86400",
+    "body": "ffd8ff31302d6d6173746572"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/performers/11/image",
+   "sfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   },
+   "nsfw": {
+    "rust": true,
+    "status": 200,
+    "type": "image/gif",
+    "cache": "public,max-age=86400",
+    "body": "474946383961"
+   }
+  },
+  {
+   "request": "/api/performers/12/image?w=240",
+   "sfw": {
+    "rust": false,
+    "status": 200,
+    "type": "image/jpeg",
+    "cache": "public,max-age=86400",
+    "body": "ffd8ff31322d6d6173746572"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/performers/13/image",
+   "sfw": {
+    "rust": true,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a22506572666f726d657220696d616765206973206e6f7420636163686564206c6f63616c6c79227d"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/performers/999/image",
+   "sfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a22506572666f726d6572206e6f7420666f756e64227d"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a22506572666f726d6572206e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/studios/1/image",
+   "sfw": {
+    "rust": true,
+    "status": 200,
+    "type": "image/png",
+    "cache": "private,no-cache,must-revalidate",
+    "body": "89504e47733161636d65"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/studios/1/image?w=240",
+   "sfw": {
+    "rust": true,
+    "status": 200,
+    "type": "image/jpeg",
+    "cache": "private,no-cache,must-revalidate",
+    "body": "6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f70793a6a70672d3234302d636f7079"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/studios/2/image",
+   "sfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   },
+   "nsfw": {
+    "rust": true,
+    "status": 200,
+    "type": "image/svg+xml",
+    "cache": "private,no-cache,must-revalidate",
+    "body": "3c7376672f3e"
+   }
+  },
+  {
+   "request": "/api/studios/3/image",
+   "sfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a2253747564696f20696d616765206973206e6f7420636163686564206c6f63616c6c79227d"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/studios/4/image",
+   "sfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a2253747564696f20696d616765206973206e6f7420636163686564206c6f63616c6c79227d"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  },
+  {
+   "request": "/api/studios/5/image",
+   "sfw": {
+    "rust": true,
+    "status": 200,
+    "type": "image/png",
+    "cache": "private,no-cache,must-revalidate",
+    "body": "89504e477335656368f0"
+   },
+   "nsfw": {
+    "rust": false,
+    "status": 404,
+    "type": "application/json",
+    "cache": null,
+    "body": "7b2264657461696c223a224e6f7420666f756e64227d"
+   }
+  }
+ ]
+}

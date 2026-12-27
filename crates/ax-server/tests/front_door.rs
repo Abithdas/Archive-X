@@ -123,6 +123,7 @@ async fn start_door_with(upstream: SocketAddr, limits: Limits) -> Door {
         native_routes: vec![],
         launch_secret: None,
         session_touch_interval: Duration::from_secs(300),
+        rust_jobs: false,
     });
     tokio::spawn(async move {
         let _ = server::serve(l, cfg, std::future::pending()).await;
@@ -403,6 +404,7 @@ async fn shutdown_lets_a_request_in_flight_finish() {
         native_routes: vec![],
         launch_secret: None,
         session_touch_interval: Duration::from_secs(300),
+        rust_jobs: false,
     });
     let (stop, stopped) = tokio::sync::oneshot::channel::<()>();
     let handle = tokio::spawn(async move {
@@ -450,6 +452,7 @@ async fn https_negotiates_http2_and_reaches_the_backend() {
         native_routes: vec![],
         launch_secret: None,
         session_touch_interval: Duration::from_secs(300),
+        rust_jobs: false,
     });
     tokio::spawn(async move {
         let _ = server::serve(l, cfg, std::future::pending()).await;

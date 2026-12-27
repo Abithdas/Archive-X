@@ -692,7 +692,8 @@ def register_playback_routes(
         """GET /api/play/status: Play status."""
         require_auth(request)
         eng = ps.get("engine")
-        out = eng.status() if eng else {"running": False}
+        from ..core import content_mode as _cm_play
+        out = _cm_play.engine_status_for_mode(db, eng.status()) if eng else {"running": False}
         vals = sorted(play_telemetry["startup_ms"])
         frame_vals = sorted(play_telemetry["first_frame_ms"])
         def _percentile(sorted_values, p):

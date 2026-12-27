@@ -1,0 +1,282 @@
+{
+ "cases": [
+  {
+   "events": [
+    {
+     "event": "slots_taken",
+     "isolated": false,
+     "seq": 1
+    },
+    {
+     "event": "outcome",
+     "kind": "returned",
+     "seq": 2
+    },
+    {
+     "drained": true,
+     "event": "drained",
+     "seq": 3
+    },
+    {
+     "event": "done",
+     "seq": 4
+    }
+   ],
+   "name": "an engine that returns",
+   "steps": [
+    "go",
+    "settled"
+   ]
+  },
+  {
+   "events": [
+    {
+     "event": "slots_taken",
+     "isolated": false,
+     "seq": 1
+    },
+    {
+     "event": "outcome",
+     "failure": {
+      "is_input_error": true,
+      "is_os_error": false,
+      "is_timeout": false,
+      "message": "'missing channel'",
+      "traceback": "<traceback>",
+      "type": "KeyError"
+     },
+     "kind": "raised",
+     "pipeline": "<pipeline>",
+     "seq": 2
+    },
+    {
+     "drained": true,
+     "event": "drained",
+     "seq": 3
+    },
+    {
+     "event": "done",
+     "seq": 4
+    }
+   ],
+   "name": "an engine that raises",
+   "steps": [
+    "go",
+    "settled"
+   ]
+  },
+  {
+   "events": [
+    {
+     "event": "slots_taken",
+     "isolated": false,
+     "seq": 1
+    },
+    {
+     "event": "outcome",
+     "failure": {
+      "is_input_error": false,
+      "is_os_error": true,
+      "is_timeout": true,
+      "message": "Telegram did not answer",
+      "traceback": "<traceback>",
+      "type": "TimeoutError"
+     },
+     "kind": "raised",
+     "pipeline": "<pipeline>",
+     "seq": 2
+    },
+    {
+     "drained": true,
+     "event": "drained",
+     "seq": 3
+    },
+    {
+     "event": "done",
+     "seq": 4
+    }
+   ],
+   "name": "an engine that times out",
+   "steps": [
+    "go",
+    "settled"
+   ]
+  },
+  {
+   "events": [
+    {
+     "event": "slots_taken",
+     "isolated": false,
+     "seq": 1
+    },
+    {
+     "event": "outcome",
+     "kind": "cancelled",
+     "seq": 2
+    },
+    {
+     "drained": true,
+     "event": "drained",
+     "seq": 3
+    },
+    {
+     "event": "done",
+     "seq": 4
+    }
+   ],
+   "name": "a stop while it runs",
+   "steps": [
+    "go",
+    "settled"
+   ]
+  },
+  {
+   "events": [
+    {
+     "event": "slots_taken",
+     "isolated": false,
+     "seq": 1
+    },
+    {
+     "event": "skip_cleared",
+     "seq": 2
+    },
+    {
+     "event": "outcome",
+     "kind": "skipped",
+     "seq": 3
+    },
+    {
+     "drained": true,
+     "event": "drained",
+     "seq": 4
+    },
+    {
+     "event": "done",
+     "seq": 5
+    }
+   ],
+   "name": "a skip while it runs",
+   "steps": [
+    "go",
+    "settled"
+   ]
+  },
+  {
+   "events": [
+    {
+     "event": "slots_taken",
+     "isolated": false,
+     "seq": 1
+    },
+    {
+     "event": "outcome",
+     "kind": "shutdown",
+     "seq": 2
+    },
+    {
+     "drained": true,
+     "event": "drained",
+     "seq": 3
+    },
+    {
+     "event": "done",
+     "seq": 4
+    }
+   ],
+   "name": "the backend shutting down",
+   "steps": [
+    "go"
+   ]
+  },
+  {
+   "events": [
+    {
+     "event": "outcome",
+     "kind": "no_engine",
+     "seq": 1
+    },
+    {
+     "event": "done",
+     "seq": 2
+    }
+   ],
+   "name": "no engine for the job",
+   "steps": []
+  },
+  {
+   "events": [
+    {
+     "event": "slots_taken",
+     "isolated": true,
+     "seq": 1
+    },
+    {
+     "event": "isolated_started",
+     "pid": 4242,
+     "seq": 2
+    },
+    {
+     "event": "outcome",
+     "exitcode": 0,
+     "kind": "isolated",
+     "pid": 4242,
+     "result": {
+      "ok": true
+     },
+     "seq": 3
+    },
+    {
+     "drained": true,
+     "event": "drained",
+     "seq": 4
+    },
+    {
+     "event": "done",
+     "seq": 5
+    }
+   ],
+   "name": "an isolated engine that worked",
+   "steps": [
+    "go",
+    "settled"
+   ]
+  },
+  {
+   "events": [
+    {
+     "event": "slots_taken",
+     "isolated": true,
+     "seq": 1
+    },
+    {
+     "event": "isolated_started",
+     "pid": 4242,
+     "seq": 2
+    },
+    {
+     "event": "outcome",
+     "exitcode": -9,
+     "kind": "isolated",
+     "pid": 4242,
+     "result": null,
+     "seq": 3
+    },
+    {
+     "drained": true,
+     "event": "drained",
+     "seq": 4
+    },
+    {
+     "event": "done",
+     "seq": 5
+    }
+   ],
+   "name": "an isolated engine that died",
+   "steps": [
+    "go",
+    "settled"
+   ]
+  }
+ ]
+}

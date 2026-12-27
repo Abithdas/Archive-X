@@ -126,7 +126,9 @@ def test_a_400_that_never_clears_says_why_in_plain_words_and_is_logged(ai):
     Fake.refuse = lambda p: "request (9000 tokens) exceeds the available context size (8192 tokens)"
     events = list(ai.chat_events("hi", "ctx"))
     err = events[-1]
-    assert err["t"] == "error" and "longer than the model's window" in err["detail"] and "exceeds the available context size" in err["detail"]
+    assert err["t"] == "error" and "longer than the model's window" in err["detail"]
+    assert "exceeds the available context size" not in err["detail"]            # what the server said goes to the log, not to the page
+    assert any("exceeds the available context size" in str(e.get("message", "")) for e in ai.db.recent_events(50) if str(e.get("message", "")).startswith("AI chat stopped"))
     assert len(Fake.seen) == 3
     rows = [e for e in ai.db.recent_events(50) if str(e.get("message", "")).startswith("Local AI answered HTTP 400")]
     assert len(rows) == 3

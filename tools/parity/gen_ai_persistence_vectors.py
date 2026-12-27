@@ -20,7 +20,7 @@ OUT = ROOT / "crates" / "ax-ai" / "tests" / "persistence_cases.json"
 from gen_ai_notebook_vectors import FakeDb  # noqa: E402
 from telegram_archive.ai import ai_persistence as P  # noqa: E402
 
-TABLES = (("ai_investigations", "id,title,status,stage,local_session_id,summary,created_at,updated_at"), ("ai_chat_messages", "id,investigation_id,conversation_id,role,content,response_id,created_at"),
+TABLES = (("ai_investigations", "id,title,status,stage,local_session_id,summary,content_mode,created_at,updated_at"), ("ai_chat_messages", "id,investigation_id,conversation_id,role,content,response_id,created_at"),
           ("ai_observations", "id,investigation_id,kind,content,created_at"),
           ("ai_evidence_history", "id,evidence_id,investigation_id,kind,reason,scope,source_page,source,status,sha256,summary_json,created_at,updated_at"), ("settings", "key,value"))
 
@@ -105,6 +105,21 @@ def cases():
                                                     op("record_evidence_history", **{**ev, "evidence_id": "ev4", "investigation_id": 2}, summary={"floats": [0.1, 1e16, 1e-5, 123456789.123, -0.0, 1.5e300, 100.0, 2.5e-7, 12345678901234567890], "text": "quote\" backslash\\ tab\t nl\n \u0001  "}),
                                                     op("list_evidence_history"), op("list_evidence_history", investigation_id=2), op("list_evidence_history", investigation_id=1, limit=1), op("list_evidence_history", limit=0),
                                                     op("list_evidence_history", limit=500), op("raw", sql="UPDATE ai_evidence_history SET summary_json='not json' WHERE evidence_id='ev1'"), op("list_evidence_history")]})
+    out.append({"name": "each content mode has its own investigations", "ops": [
+        op("raw", sql="INSERT INTO ai_chat_messages(conversation_id,role,content,created_at) VALUES('c','user','orphan from before','t')"),
+        op("setting", key="content_mode", value="nsfw"), op("active_investigation"), op("create_investigation", title="Adult look"),
+        op("add_chat_message", conversation_id="c", role="user", content="about an adult file", investigation_id=2),
+        op("add_observation", kind="note", content="adult observation", investigation_id=2),
+        op("record_evidence_history", evidence_id="evn", investigation_id=2, kind="DIAG", reason="r", scope="s", source_page="/p", source="user", status="STAGED", sha256="", summary={"a": 1}),
+        op("set_active_investigation", investigation_id=2), op("list_investigations"),
+        op("setting", key="content_mode", value="sfw"), op("list_investigations"), op("active_investigation"), op("list_investigations"),
+        op("get_investigation", investigation_id=2), op("set_active_investigation", investigation_id=2), op("update_investigation", investigation_id=2, title="x"),
+        op("list_chat_messages", limit=10, investigation_id=2), op("list_observations", limit=10, investigation_id=2), op("list_evidence_history", investigation_id=2),
+        op("clear_chat_messages", investigation_id=2), op("list_chat_messages", limit=10), op("create_investigation", title="Films"), op("set_active_investigation", investigation_id=4),
+        op("setting", key="content_mode", value=" NSFW "), op("active_investigation"), op("list_chat_messages", limit=10), op("list_investigations"),
+        op("setting", key="content_mode", value="junk"), op("active_investigation"), op("setting", key="content_mode", value=None), op("active_investigation"),
+        op("setting", key="content_mode", value=1), op("list_investigations"),
+    ]})
     return out
 
 

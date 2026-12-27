@@ -66,7 +66,8 @@ def modes_of(db, jobs: Iterable[dict]) -> dict[str, str]:
             out[job_id] = ""
             continue
         marks_of = {ratings.get(i, "nsfw") for i in ids}      # a channel the library does not know counts as NSFW
-        out[job_id] = "nsfw" if "nsfw" in marks_of else "sfw"
+        # SFW only when every channel is rated sfw: a rating that is neither counts as NSFW, as the content filter never shows it in SFW
+        out[job_id] = "sfw" if marks_of == {"sfw"} else "nsfw"
     return out
 
 
@@ -84,3 +85,21 @@ def other_summary(other: list[dict]) -> dict:
     """What the other mode has going, without saying what: how many tasks, and how many of them are running now."""
     running = sum(1 for j in other if str(j.get("status") or "").upper() in {"RUNNING", "PAUSING", "RECOVERING"})
     return {"count": len(other), "running": running}
+
+
+def watchdogs_for_mode(snapshot, other: list[dict], sfw: bool):
+    """The watchdog snapshot as the open mode may show it: the rows of the other mode's tasks go, and in SFW the operations a task's
+    children report (their text can name an adult file) are not listed."""
+    if not isinstance(snapshot, dict) or not isinstance(snapshot.get("jobs"), list):
+        return snapshot
+    hidden = {str(j.get("id")) for j in other}
+    rows = []
+    for row in snapshot["jobs"]:
+        if isinstance(row, dict):
+            if str(row.get("name")) in hidden:
+                continue
+            meta = row.get("metadata")
+            if sfw and isinstance(meta, dict) and "active_child_operations" in meta:
+                row = {**row, "metadata": {**meta, "active_child_operations": []}}
+        rows.append(row)
+    return {**snapshot, "jobs": rows}

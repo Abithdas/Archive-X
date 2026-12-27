@@ -190,3 +190,36 @@ fn regex_job_ids(s: &str) -> String {
     }
     out
 }
+
+/// The journal's numbers stay one per entry when two connections write a job's journal at once (the front door's job manager and
+/// its routes, or the manager and the backend's engines): each insert takes its number while it holds the write lock.
+#[test]
+fn two_connections_never_take_the_same_journal_number() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("archive.db");
+    {
+        let c = ax_db::rusqlite::Connection::open(&path).unwrap();
+        c.pragma_update(None, "journal_mode", "WAL").unwrap();
+        ax_db::schema::create_fresh(&c).unwrap();
+    }
+    let writers: Vec<_> = (0..2)
+        .map(|w| {
+            let path = path.clone();
+            std::thread::spawn(move || {
+                let c = ax_db::rusqlite::Connection::open(&path).unwrap();
+                c.busy_timeout(std::time::Duration::from_secs(10)).unwrap();
+                for i in 0..200 {
+                    let e = ax_db::jobs::JournalEntry { detail: Some(format!("{w}-{i}")), ..Default::default() };
+                    ax_db::jobs::append_job_journal(&c, "shared", "CHECKPOINT", &e).unwrap();
+                }
+            })
+        })
+        .collect();
+    for w in writers {
+        w.join().unwrap();
+    }
+    let c = ax_db::rusqlite::Connection::open(&path).unwrap();
+    let mut st = c.prepare("SELECT sequence FROM job_journal WHERE job_id='shared' ORDER BY sequence").unwrap();
+    let seqs: Vec<i64> = st.query_map([], |r| r.get(0)).unwrap().map(Result::unwrap).collect();
+    assert_eq!(seqs, (1..=400).collect::<Vec<i64>>());
+}

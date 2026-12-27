@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from ..ai.ai_safety import redact_text
-from . import swallowed
+from . import content_mode as _content_mode, job_mode as _job_mode, swallowed
 
 # (id, area, severity, pattern, title, usual cause, where to look)
 SIGNATURES: list[tuple[str, str, str, str, str, str, str]] = [
@@ -35,6 +35,7 @@ SIGNATURES: list[tuple[str, str, str, str, str, str, str]] = [
 ]
 _SEV = {"high": 0, "medium": 1, "low": 2}
 _COMPILED = [(i, a, s, re.compile(p, re.I), t, c, w) for i, a, s, p, t, c, w in SIGNATURES]
+_SFW_CHECK = "The log lines can name adult files and channels, so they are shown in NSFW mode only: switch to NSFW to read them."
 _LEVELS_BAD = {"ERROR", "CRITICAL", "FATAL", "WARN", "WARNING"}
 
 
@@ -57,9 +58,17 @@ def _evidence(line: str) -> str:
     return redact_text(line).replace("\n", " ")[:170]
 
 
-def build(db, *, limit: int = 8, now: float | None = None, events: list[dict] | None = None) -> dict[str, Any]:
-    """The digest. `events` can be given (tests); otherwise the newest 2,000 log events and the failed jobs are read."""
+def build(db, *, limit: int = 8, now: float | None = None, events: list[dict] | None = None, sfw: bool | None = None) -> dict[str, Any]:
+    """The digest. `events` can be given (tests); otherwise the newest 2,000 log events and the failed jobs are read.
+
+    In SFW (`sfw`, else the mode that is open) no text from the log, a job or an ignored error is shown: it can name adult files and
+    channels, which is why logs are exported from NSFW only. The problems are still named by the rules above and counted; a log line no
+    rule knows counts towards one "errors in the log" or "warnings in the log" issue; the other mode's failed jobs are only counted.
+    """
     now = now or time.time()
+    if sfw is None:
+        sfw = db is not None and _content_mode.is_sfw(db)
+    other_mode_failed_jobs = 0
     rows = events if events is not None else db.recent_events(2000)
     groups: dict[str, dict[str, Any]] = {}
 
@@ -71,7 +80,7 @@ def build(db, *, limit: int = 8, now: float | None = None, events: list[dict] | 
         if when:
             g["first"] = min(g["first"], when)
             g["last"] = max(g["last"], when)
-        ev = _evidence(line)
+        ev = "" if sfw else _evidence(line)
         if ev and ev not in g["evidence"] and len(g["evidence"]) < 2:
             g["evidence"].append(ev)
 
@@ -87,6 +96,9 @@ def build(db, *, limit: int = 8, now: float | None = None, events: list[dict] | 
         hit = next((s for s in _COMPILED if s[3].search(msg)), None)
         if hit:
             add(hit[0], {"id": hit[0], "area": hit[1], "severity": hit[2], "title": hit[4], "cause": hit[5], "check": hit[6]}, msg, when)
+        elif sfw:
+            bad = level in {"ERROR", "CRITICAL", "FATAL"}
+            add("log:sfw:" + ("errors" if bad else "warnings"), {"id": "log-errors" if bad else "log-warnings", "area": "Log", "severity": "medium" if bad else "low", "title": "Errors in the log" if bad else "Warnings in the log", "cause": "", "check": _SFW_CHECK}, msg, when)
         else:
             key = "log:" + _norm(msg)
             add(key, {"id": "log-" + re.sub(r"\W+", "-", _norm(msg).lower())[:36].strip("-"), "area": "Log", "severity": "medium" if level in {"ERROR", "CRITICAL", "FATAL"} else "low", "title": _norm(msg)[:90], "cause": "", "check": "Read the two lines in the evidence; they are the real log lines."}, msg, when)
@@ -94,11 +106,14 @@ def build(db, *, limit: int = 8, now: float | None = None, events: list[dict] | 
     try:   # jobs that failed: the reason the job itself recorded
         if events is None:
             with db.reading() as conn:
-                failed = conn.execute("SELECT job_type, error, updated_at FROM jobs WHERE status='FAILED' ORDER BY updated_at DESC LIMIT 40").fetchall()
+                failed = [dict(r) for r in conn.execute("SELECT id, job_type, error, updated_at, source_channel, destination_channel, detail FROM jobs WHERE status='FAILED' ORDER BY updated_at DESC LIMIT 40").fetchall()]
+            if sfw:
+                failed, other = _job_mode.split_by_mode(db, failed, "sfw")
+                other_mode_failed_jobs = len(other)
             for j in failed:
                 text = str(j["error"] or "no reason recorded")
                 hit = next((s for s in _COMPILED if s[3].search(text)), None)
-                base = {"id": hit[0], "area": hit[1], "severity": hit[2], "title": hit[4], "cause": hit[5], "check": hit[6]} if hit else {"id": "job-" + str(j["job_type"]).lower(), "area": "Jobs", "severity": "medium", "title": f"{j['job_type']} jobs failed", "cause": "", "check": "Operations: open the failed job; its error is in the evidence."}
+                base = {"id": hit[0], "area": hit[1], "severity": hit[2], "title": hit[4], "cause": hit[5], "check": hit[6]} if hit else {"id": "job-" + str(j["job_type"]).lower(), "area": "Jobs", "severity": "medium", "title": f"{j['job_type']} jobs failed", "cause": "", "check": _SFW_CHECK if sfw else "Operations: open the failed job; its error is in the evidence."}
                 add(base["id"] if hit else "jobfail:" + str(j["job_type"]), base, f"{j['job_type']}: {text}", _ts(j["updated_at"]))
     except Exception:
         swallowed.note("issue_digest.failed_jobs")
@@ -115,7 +130,11 @@ def build(db, *, limit: int = 8, now: float | None = None, events: list[dict] | 
         g["first_seen"] = _iso(g.pop("first"))
         g["last_seen"] = _iso(g.pop("last"))
         g["ago"] = _ago(now - (_ts(g["last_seen"]) or now))
-    return {"generated_at": _iso(now), "looked_at": {"log_events": len(rows), "errors": errors, "warnings": warnings}, "ok": not issues, "issues": issues}
+    out = {"generated_at": _iso(now), "looked_at": {"log_events": len(rows), "errors": errors, "warnings": warnings}, "ok": not issues, "issues": issues}
+    if sfw:
+        out["looked_at"]["other_mode_failed_jobs"] = other_mode_failed_jobs
+        out["text_hidden"] = True
+    return out
 
 
 def _iso(t: float) -> str:
@@ -131,6 +150,8 @@ def as_text(digest: dict[str, Any]) -> str:
     """The digest as plain text of a few hundred words: what a small model can read whole, and a person can paste anywhere. Secrets are already hidden."""
     seen = digest["looked_at"]
     head = f"Archive X issue digest, {digest['generated_at']}. Looked at {seen['log_events']} log events ({seen['errors']} errors, {seen['warnings']} warnings)."
+    if digest.get("text_hidden"):
+        head += " SFW mode: the log lines are left out."
     if not digest["issues"]:
         return head + "\nNo problems found in the recent log, failed jobs or ignored errors."
     out = [head, f"{len(digest['issues'])} issue(s), worst first:"]

@@ -134,6 +134,7 @@ async fn door(extra: impl FnOnce(&Connection)) -> Door {
         native_routes: vec!["library_list".into(), "tags_list".into(), "studio_metadata".into(), "photos_list".into()],
         launch_secret: None,
         session_touch_interval: Duration::from_secs(300),
+        rust_jobs: false,
     });
     tokio::spawn(async move {
         let _ = server::serve(l, cfg, std::future::pending()).await;
@@ -227,16 +228,16 @@ async fn paging_sorting_and_filters() {
 }
 
 #[tokio::test]
-async fn searches_and_odd_numbers_go_to_python() {
+async fn odd_numbers_go_to_python() {
     let d = door(|_| {}).await;
-    for q in ["q=alpha", "per=abc", "page=1.5", "studio=%C3%A9"] {
+    for q in ["q=a&q=b", "per=abc", "page=1.5", "studio=%C3%A9"] {
         let r = get(d.addr, &format!("/api/library?{q}"), "").await;
         assert_eq!(json(&r)["from"], "python", "{q}");
     }
 }
 
 #[tokio::test]
-async fn tags_are_listed_by_use_and_a_search_goes_to_python() {
+async fn tags_are_listed_by_use_and_searched() {
     let d = door(|_| {}).await;
     let r = get(d.addr, "/api/tags", "").await;
     assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"));
@@ -246,7 +247,11 @@ async fn tags_are_listed_by_use_and_a_search_goes_to_python() {
     assert_eq!((v[0]["video_count"].as_i64(), v[1]["video_count"].as_i64()), (Some(4), Some(1)));
     let brief = json(&get(d.addr, "/api/tags?brief=1&limit=320", "").await);
     assert_eq!(keys(&brief[0]), ["id", "name", "video_count"]);
-    assert_eq!(json(&get(d.addr, "/api/tags?q=tag", "").await)["from"], "python");
+    // no full-text tables here, so LIKE (the searches themselves are compared with Python in native_route.rs)
+    let r = get(d.addr, "/api/tags?q=-b", "").await;
+    assert_eq!(r.headers["x-served-by"], "rust");
+    let names: Vec<String> = json(&r).as_array().unwrap().iter().map(|t| t["name"].as_str().unwrap().to_string()).collect();
+    assert_eq!(names, ["tag-b"]);
 }
 
 #[tokio::test]
@@ -271,7 +276,7 @@ async fn a_studios_metadata_has_the_row_and_its_providers() {
 }
 
 #[tokio::test]
-async fn photos_are_listed_with_their_urls_and_filters_go_to_python() {
+async fn photos_are_listed_with_their_urls_and_odd_numbers_go_to_python() {
     let d = door(|c| {
         c.execute("INSERT INTO photo_library_items(id,channel_id,message_id,filename,size,message_date,updated_at,created_at) VALUES (1,'-1001',5,'b.jpg',10,'2025-01-01','2025-02-02T10:11:12','x'),(2,'-1001',6,'a.jpg',30,'2025-03-01',NULL,'x'),(3,'-1009',7,'c.jpg',20,'','','2025-02-01')", []).unwrap();
     })
@@ -288,7 +293,8 @@ async fn photos_are_listed_with_their_urls_and_filters_go_to_python() {
     let by_size = json(&get(d.addr, "/api/photos?sort=size_desc&channels=-1001,-1001", "").await);
     let ids: Vec<i64> = by_size["items"].as_array().unwrap().iter().map(|x| x["id"].as_i64().unwrap()).collect();
     assert_eq!((by_size["total"].as_i64(), ids), (Some(2), vec![2, 1]));
-    for q in ["q=a", "favorites=1", "face_group_id=3", "per=x", "content_tags=x"] {
+    // the filters are answered here too (native_route.rs checks them against Python); what int() reads its own way is Python's
+    for q in ["per=x", "face_group_id=%2B3", "face_group_ids=1,1_0", "favorites=1&favorite_ids=%D9%A3", "other=1", "q=a&q=b"] {
         assert_eq!(json(&get(d.addr, &format!("/api/photos?{q}"), "").await)["from"], "python", "{q}");
     }
 }

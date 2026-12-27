@@ -1,0 +1,9574 @@
+{
+ "default_videos": [
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "h": 1920,
+     "w": 1080
+    }
+   ],
+   "file": {
+    "mime": "video/mp4",
+    "name": "One.mp4",
+    "size": 5242880
+   },
+   "id": 1,
+   "video": true
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "h": 1080,
+     "w": 1920
+    }
+   ],
+   "file": {
+    "mime": "video/mp4",
+    "name": "Two.mkv",
+    "size": 1536
+   },
+   "id": 2,
+   "video": true
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "h": 0,
+     "w": 0
+    }
+   ],
+   "file": {
+    "mime": "video/mp4",
+    "name": null,
+    "size": 0
+   },
+   "id": 3,
+   "video": true
+  },
+  {
+   "document": [
+    {
+     "class": "DocumentAttributeVideo",
+     "h": 1920,
+     "w": 1080
+    }
+   ],
+   "file": {
+    "mime": "video/mp4",
+    "name": "Four.avi",
+    "size": 5242880
+   },
+   "id": 4,
+   "video": true
+  }
+ ],
+ "key": "-1002",
+ "prefetches": [
+  {
+   "calls": [
+    [
+     "checkpoint"
+    ],
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " PREFETCH — TELEGRAM METADATA",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Upload/copy starts only after this transfer metadata pass completes.",
+     "\n"
+    ],
+    [
+     "print",
+     "Captured/reused: filename, Telegram byte size, dimensions, persisted OSHASH/provider metadata/caption.",
+     "\n"
+    ],
+    [
+     "print",
+     "Policy: Transfer Manager consumes persisted Archive X metadata; it does not rerun Metadata & Assets/provider matching.",
+     "\n"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     1
+    ],
+    [
+     "snapshot",
+     -1002,
+     1
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     2
+    ],
+    [
+     "snapshot",
+     -1002,
+     2
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     3
+    ],
+    [
+     "snapshot",
+     -1002,
+     3
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     4
+    ],
+    [
+     "snapshot",
+     -1002,
+     4
+    ],
+    [
+     "print",
+     "\r[PREFETCH] 4/4 | metadata ready: 4",
+     ""
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "Caption 1",
+        "filename": "One.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "Two.mkv",
+        "height": 1080,
+        "orientation": "HORIZONTAL",
+        "playback_snapshot_ready": true,
+        "rotation": 0,
+        "size": 1536,
+        "size_human": "1.5 KB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": "playback-snapshot",
+        "width": 1920
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "telegram_3.mp4",
+        "height": 0,
+        "orientation": "UNKNOWN",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 0,
+        "size_human": "0.0 B",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 0
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "Four.avi",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": true,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": "playback-snapshot",
+        "width": 1080
+       }
+      }
+     }
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "Caption 1",
+        "filename": "One.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "Two.mkv",
+        "height": 1080,
+        "orientation": "HORIZONTAL",
+        "playback_snapshot_ready": true,
+        "rotation": 0,
+        "size": 1536,
+        "size_human": "1.5 KB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": "playback-snapshot",
+        "width": 1920
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "telegram_3.mp4",
+        "height": 0,
+        "orientation": "UNKNOWN",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 0,
+        "size_human": "0.0 B",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 0
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "Four.avi",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": true,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": "playback-snapshot",
+        "width": 1080
+       }
+      },
+      "metadata_prefetch_summary": {
+       "captured_before_upload": true,
+       "elapsed_seconds": 0.25,
+       "items": 4,
+       "ready": 4
+      }
+     }
+    ],
+    [
+     "print",
+     "\n[PREFETCH COMPLETE] 4 item(s) | metadata ready: 4 | elapsed: 0.2s",
+     "\n"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "metadata_prefetch": {
+     "-1002:1": {
+      "caption": "Caption 1",
+      "filename": "One.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 1,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:2": {
+      "caption": "Caption 2",
+      "filename": "Two.mkv",
+      "height": 1080,
+      "orientation": "HORIZONTAL",
+      "playback_snapshot_ready": true,
+      "rotation": 0,
+      "size": 1536,
+      "size_human": "1.5 KB",
+      "source_message_id": 2,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": "playback-snapshot",
+      "width": 1920
+     },
+     "-1002:3": {
+      "caption": "Caption 3",
+      "filename": "telegram_3.mp4",
+      "height": 0,
+      "orientation": "UNKNOWN",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 0,
+      "size_human": "0.0 B",
+      "source_message_id": 3,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 0
+     },
+     "-1002:4": {
+      "caption": "Caption 4",
+      "filename": "Four.avi",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": true,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 4,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": "playback-snapshot",
+      "width": 1080
+     }
+    },
+    "metadata_prefetch_summary": {
+     "captured_before_upload": true,
+     "elapsed_seconds": 0.25,
+     "items": 4,
+     "ready": 4
+    }
+   },
+   "label": "four videos",
+   "snapshots": {
+    "2": true,
+    "4": "yes"
+   },
+   "source_key": "-1002"
+  },
+  {
+   "calls": [
+    [
+     "checkpoint"
+    ],
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " PREFETCH — TELEGRAM METADATA",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Upload/copy starts only after this transfer metadata pass completes.",
+     "\n"
+    ],
+    [
+     "print",
+     "Captured/reused: filename, Telegram byte size, dimensions, persisted OSHASH/provider metadata/caption.",
+     "\n"
+    ],
+    [
+     "print",
+     "Policy: Transfer Manager consumes persisted Archive X metadata; it does not rerun Metadata & Assets/provider matching.",
+     "\n"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     1
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     2
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     3
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     4
+    ],
+    [
+     "print",
+     "\r[PREFETCH] 4/4 | metadata ready: 4",
+     ""
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "Caption 1",
+        "filename": "One.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "Two.mkv",
+        "height": 1080,
+        "orientation": "HORIZONTAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 1536,
+        "size_human": "1.5 KB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1920
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "telegram_3.mp4",
+        "height": 0,
+        "orientation": "UNKNOWN",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 0,
+        "size_human": "0.0 B",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 0
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "Four.avi",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      }
+     }
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "Caption 1",
+        "filename": "One.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "Two.mkv",
+        "height": 1080,
+        "orientation": "HORIZONTAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 1536,
+        "size_human": "1.5 KB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1920
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "telegram_3.mp4",
+        "height": 0,
+        "orientation": "UNKNOWN",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 0,
+        "size_human": "0.0 B",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 0
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "Four.avi",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      },
+      "metadata_prefetch_summary": {
+       "captured_before_upload": true,
+       "elapsed_seconds": 0.1,
+       "items": 4,
+       "ready": 4
+      }
+     }
+    ],
+    [
+     "print",
+     "\n[PREFETCH COMPLETE] 4 item(s) | metadata ready: 4 | elapsed: 0.1s",
+     "\n"
+    ]
+   ],
+   "db": false,
+   "error": null,
+   "final": {
+    "metadata_prefetch": {
+     "-1002:1": {
+      "caption": "Caption 1",
+      "filename": "One.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 1,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:2": {
+      "caption": "Caption 2",
+      "filename": "Two.mkv",
+      "height": 1080,
+      "orientation": "HORIZONTAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 1536,
+      "size_human": "1.5 KB",
+      "source_message_id": 2,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1920
+     },
+     "-1002:3": {
+      "caption": "Caption 3",
+      "filename": "telegram_3.mp4",
+      "height": 0,
+      "orientation": "UNKNOWN",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 0,
+      "size_human": "0.0 B",
+      "source_message_id": 3,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 0
+     },
+     "-1002:4": {
+      "caption": "Caption 4",
+      "filename": "Four.avi",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 4,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     }
+    },
+    "metadata_prefetch_summary": {
+     "captured_before_upload": true,
+     "elapsed_seconds": 0.1,
+     "items": 4,
+     "ready": 4
+    }
+   },
+   "label": "no database",
+   "source_key": "-1002",
+   "step": 0.1
+  },
+  {
+   "calls": [],
+   "error": null,
+   "final": {},
+   "label": "nothing to prepare",
+   "source_key": "-1002",
+   "videos": []
+  },
+  {
+   "calls": [
+    [
+     "checkpoint"
+    ],
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " PREFETCH — TELEGRAM METADATA",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Upload/copy starts only after this transfer metadata pass completes.",
+     "\n"
+    ],
+    [
+     "print",
+     "Captured/reused: filename, Telegram byte size, dimensions, persisted OSHASH/provider metadata/caption.",
+     "\n"
+    ],
+    [
+     "print",
+     "Policy: Transfer Manager consumes persisted Archive X metadata; it does not rerun Metadata & Assets/provider matching.",
+     "\n"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     1
+    ],
+    [
+     "snapshot",
+     -1002,
+     1
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     2
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     3
+    ],
+    [
+     "snapshot",
+     -1002,
+     3
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     4
+    ],
+    [
+     "snapshot",
+     -1002,
+     4
+    ],
+    [
+     "print",
+     "\r[PREFETCH] 3/4 | metadata ready: 3",
+     ""
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "Caption 1",
+        "filename": "One.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "error": "RuntimeError: no metadata",
+        "filename": "Two.mkv",
+        "height": 1080,
+        "orientation": "HORIZONTAL",
+        "rotation": 0,
+        "size": 1536,
+        "size_human": "1.5 KB",
+        "source_message_id": 2,
+        "status": "PARTIAL",
+        "width": 1920
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "telegram_3.mp4",
+        "height": 0,
+        "orientation": "UNKNOWN",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 0,
+        "size_human": "0.0 B",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 0
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "Four.avi",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      }
+     }
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "Caption 1",
+        "filename": "One.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "error": "RuntimeError: no metadata",
+        "filename": "Two.mkv",
+        "height": 1080,
+        "orientation": "HORIZONTAL",
+        "rotation": 0,
+        "size": 1536,
+        "size_human": "1.5 KB",
+        "source_message_id": 2,
+        "status": "PARTIAL",
+        "width": 1920
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "telegram_3.mp4",
+        "height": 0,
+        "orientation": "UNKNOWN",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 0,
+        "size_human": "0.0 B",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 0
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "Four.avi",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      },
+      "metadata_prefetch_summary": {
+       "captured_before_upload": true,
+       "elapsed_seconds": 0.25,
+       "items": 4,
+       "ready": 3
+      }
+     }
+    ],
+    [
+     "print",
+     "\n[PREFETCH COMPLETE] 4 item(s) | metadata ready: 3 | elapsed: 0.2s",
+     "\n"
+    ]
+   ],
+   "captions": {
+    "2": "error:RuntimeError:no metadata"
+   },
+   "error": null,
+   "final": {
+    "metadata_prefetch": {
+     "-1002:1": {
+      "caption": "Caption 1",
+      "filename": "One.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 1,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:2": {
+      "error": "RuntimeError: no metadata",
+      "filename": "Two.mkv",
+      "height": 1080,
+      "orientation": "HORIZONTAL",
+      "rotation": 0,
+      "size": 1536,
+      "size_human": "1.5 KB",
+      "source_message_id": 2,
+      "status": "PARTIAL",
+      "width": 1920
+     },
+     "-1002:3": {
+      "caption": "Caption 3",
+      "filename": "telegram_3.mp4",
+      "height": 0,
+      "orientation": "UNKNOWN",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 0,
+      "size_human": "0.0 B",
+      "source_message_id": 3,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 0
+     },
+     "-1002:4": {
+      "caption": "Caption 4",
+      "filename": "Four.avi",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 4,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     }
+    },
+    "metadata_prefetch_summary": {
+     "captured_before_upload": true,
+     "elapsed_seconds": 0.25,
+     "items": 4,
+     "ready": 3
+    }
+   },
+   "label": "caption fails",
+   "source_key": "-1002"
+  },
+  {
+   "calls": [
+    [
+     "checkpoint"
+    ],
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " PREFETCH — TELEGRAM METADATA",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Upload/copy starts only after this transfer metadata pass completes.",
+     "\n"
+    ],
+    [
+     "print",
+     "Captured/reused: filename, Telegram byte size, dimensions, persisted OSHASH/provider metadata/caption.",
+     "\n"
+    ],
+    [
+     "print",
+     "Policy: Transfer Manager consumes persisted Archive X metadata; it does not rerun Metadata & Assets/provider matching.",
+     "\n"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     1
+    ],
+    [
+     "snapshot",
+     -1002,
+     1
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     2
+    ],
+    [
+     "snapshot",
+     -1002,
+     2
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     3
+    ],
+    [
+     "snapshot",
+     -1002,
+     3
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     4
+    ],
+    [
+     "snapshot",
+     -1002,
+     4
+    ],
+    [
+     "print",
+     "\r[PREFETCH] 3/4 | metadata ready: 3",
+     ""
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "Caption 1",
+        "filename": "One.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "Two.mkv",
+        "height": 1080,
+        "orientation": "HORIZONTAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 1536,
+        "size_human": "1.5 KB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1920
+       },
+       "-1002:3": {
+        "error": "OSError: locked",
+        "filename": "telegram_3.mp4",
+        "height": 0,
+        "orientation": "UNKNOWN",
+        "rotation": 0,
+        "size": 0,
+        "size_human": "0.0 B",
+        "source_message_id": 3,
+        "status": "PARTIAL",
+        "width": 0
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "Four.avi",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      }
+     }
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "Caption 1",
+        "filename": "One.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "Two.mkv",
+        "height": 1080,
+        "orientation": "HORIZONTAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 1536,
+        "size_human": "1.5 KB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1920
+       },
+       "-1002:3": {
+        "error": "OSError: locked",
+        "filename": "telegram_3.mp4",
+        "height": 0,
+        "orientation": "UNKNOWN",
+        "rotation": 0,
+        "size": 0,
+        "size_human": "0.0 B",
+        "source_message_id": 3,
+        "status": "PARTIAL",
+        "width": 0
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "Four.avi",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      },
+      "metadata_prefetch_summary": {
+       "captured_before_upload": true,
+       "elapsed_seconds": 0.25,
+       "items": 4,
+       "ready": 3
+      }
+     }
+    ],
+    [
+     "print",
+     "\n[PREFETCH COMPLETE] 4 item(s) | metadata ready: 3 | elapsed: 0.2s",
+     "\n"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "metadata_prefetch": {
+     "-1002:1": {
+      "caption": "Caption 1",
+      "filename": "One.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 1,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:2": {
+      "caption": "Caption 2",
+      "filename": "Two.mkv",
+      "height": 1080,
+      "orientation": "HORIZONTAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 1536,
+      "size_human": "1.5 KB",
+      "source_message_id": 2,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1920
+     },
+     "-1002:3": {
+      "error": "OSError: locked",
+      "filename": "telegram_3.mp4",
+      "height": 0,
+      "orientation": "UNKNOWN",
+      "rotation": 0,
+      "size": 0,
+      "size_human": "0.0 B",
+      "source_message_id": 3,
+      "status": "PARTIAL",
+      "width": 0
+     },
+     "-1002:4": {
+      "caption": "Caption 4",
+      "filename": "Four.avi",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 4,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     }
+    },
+    "metadata_prefetch_summary": {
+     "captured_before_upload": true,
+     "elapsed_seconds": 0.25,
+     "items": 4,
+     "ready": 3
+    }
+   },
+   "label": "snapshot read fails",
+   "snapshots": {
+    "3": "error:OSError:locked"
+   },
+   "source_key": "-1002"
+  },
+  {
+   "calls": [
+    [
+     "checkpoint"
+    ],
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " PREFETCH — TELEGRAM METADATA",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Upload/copy starts only after this transfer metadata pass completes.",
+     "\n"
+    ],
+    [
+     "print",
+     "Captured/reused: filename, Telegram byte size, dimensions, persisted OSHASH/provider metadata/caption.",
+     "\n"
+    ],
+    [
+     "print",
+     "Policy: Transfer Manager consumes persisted Archive X metadata; it does not rerun Metadata & Assets/provider matching.",
+     "\n"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     1
+    ],
+    [
+     "snapshot",
+     -1002,
+     1
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     2
+    ],
+    [
+     "snapshot",
+     -1002,
+     2
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     3
+    ],
+    [
+     "snapshot",
+     -1002,
+     3
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     4
+    ],
+    [
+     "snapshot",
+     -1002,
+     4
+    ],
+    [
+     "print",
+     "\r[PREFETCH] 4/4 | metadata ready: 4",
+     ""
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "",
+        "filename": "One.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "Two.mkv",
+        "height": 1080,
+        "orientation": "HORIZONTAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 1536,
+        "size_human": "1.5 KB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1920
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "telegram_3.mp4",
+        "height": 0,
+        "orientation": "UNKNOWN",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 0,
+        "size_human": "0.0 B",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 0
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "Four.avi",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      }
+     }
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "",
+        "filename": "One.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "Two.mkv",
+        "height": 1080,
+        "orientation": "HORIZONTAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 1536,
+        "size_human": "1.5 KB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1920
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "telegram_3.mp4",
+        "height": 0,
+        "orientation": "UNKNOWN",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 0,
+        "size_human": "0.0 B",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 0
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "Four.avi",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      },
+      "metadata_prefetch_summary": {
+       "captured_before_upload": true,
+       "elapsed_seconds": 0.25,
+       "items": 4,
+       "ready": 4
+      }
+     }
+    ],
+    [
+     "print",
+     "\n[PREFETCH COMPLETE] 4 item(s) | metadata ready: 4 | elapsed: 0.2s",
+     "\n"
+    ]
+   ],
+   "captions": {
+    "1": ""
+   },
+   "error": null,
+   "final": {
+    "metadata_prefetch": {
+     "-1002:1": {
+      "caption": "",
+      "filename": "One.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 1,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:2": {
+      "caption": "Caption 2",
+      "filename": "Two.mkv",
+      "height": 1080,
+      "orientation": "HORIZONTAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 1536,
+      "size_human": "1.5 KB",
+      "source_message_id": 2,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1920
+     },
+     "-1002:3": {
+      "caption": "Caption 3",
+      "filename": "telegram_3.mp4",
+      "height": 0,
+      "orientation": "UNKNOWN",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 0,
+      "size_human": "0.0 B",
+      "source_message_id": 3,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 0
+     },
+     "-1002:4": {
+      "caption": "Caption 4",
+      "filename": "Four.avi",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 4,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     }
+    },
+    "metadata_prefetch_summary": {
+     "captured_before_upload": true,
+     "elapsed_seconds": 0.25,
+     "items": 4,
+     "ready": 4
+    }
+   },
+   "label": "empty caption",
+   "source_key": "-1002"
+  },
+  {
+   "calls": [
+    [
+     "checkpoint"
+    ],
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " PREFETCH — TELEGRAM METADATA",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Upload/copy starts only after this transfer metadata pass completes.",
+     "\n"
+    ],
+    [
+     "print",
+     "Captured/reused: filename, Telegram byte size, dimensions, persisted OSHASH/provider metadata/caption.",
+     "\n"
+    ],
+    [
+     "print",
+     "Policy: Transfer Manager consumes persisted Archive X metadata; it does not rerun Metadata & Assets/provider matching.",
+     "\n"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     1
+    ],
+    [
+     "snapshot",
+     -1002,
+     1
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     2
+    ],
+    [
+     "snapshot",
+     -1002,
+     2
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     3
+    ],
+    [
+     "snapshot",
+     -1002,
+     3
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     4
+    ],
+    [
+     "snapshot",
+     -1002,
+     4
+    ],
+    [
+     "print",
+     "\r[PREFETCH] 4/4 | metadata ready: 4",
+     ""
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": {
+         "a": 1
+        },
+        "filename": "One.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "Two.mkv",
+        "height": 1080,
+        "orientation": "HORIZONTAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 1536,
+        "size_human": "1.5 KB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1920
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "telegram_3.mp4",
+        "height": 0,
+        "orientation": "UNKNOWN",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 0,
+        "size_human": "0.0 B",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 0
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "Four.avi",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      }
+     }
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": {
+         "a": 1
+        },
+        "filename": "One.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "Two.mkv",
+        "height": 1080,
+        "orientation": "HORIZONTAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 1536,
+        "size_human": "1.5 KB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1920
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "telegram_3.mp4",
+        "height": 0,
+        "orientation": "UNKNOWN",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 0,
+        "size_human": "0.0 B",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 0
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "Four.avi",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      },
+      "metadata_prefetch_summary": {
+       "captured_before_upload": true,
+       "elapsed_seconds": 0.25,
+       "items": 4,
+       "ready": 4
+      }
+     }
+    ],
+    [
+     "print",
+     "\n[PREFETCH COMPLETE] 4 item(s) | metadata ready: 4 | elapsed: 0.2s",
+     "\n"
+    ]
+   ],
+   "captions": {
+    "1": {
+     "a": 1
+    }
+   },
+   "error": null,
+   "final": {
+    "metadata_prefetch": {
+     "-1002:1": {
+      "caption": {
+       "a": 1
+      },
+      "filename": "One.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 1,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:2": {
+      "caption": "Caption 2",
+      "filename": "Two.mkv",
+      "height": 1080,
+      "orientation": "HORIZONTAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 1536,
+      "size_human": "1.5 KB",
+      "source_message_id": 2,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1920
+     },
+     "-1002:3": {
+      "caption": "Caption 3",
+      "filename": "telegram_3.mp4",
+      "height": 0,
+      "orientation": "UNKNOWN",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 0,
+      "size_human": "0.0 B",
+      "source_message_id": 3,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 0
+     },
+     "-1002:4": {
+      "caption": "Caption 4",
+      "filename": "Four.avi",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 4,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     }
+    },
+    "metadata_prefetch_summary": {
+     "captured_before_upload": true,
+     "elapsed_seconds": 0.25,
+     "items": 4,
+     "ready": 4
+    }
+   },
+   "label": "caption not text",
+   "source_key": "-1002"
+  },
+  {
+   "calls": [
+    [
+     "checkpoint"
+    ],
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " PREFETCH — TELEGRAM METADATA",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Upload/copy starts only after this transfer metadata pass completes.",
+     "\n"
+    ],
+    [
+     "print",
+     "Captured/reused: filename, Telegram byte size, dimensions, persisted OSHASH/provider metadata/caption.",
+     "\n"
+    ],
+    [
+     "print",
+     "Policy: Transfer Manager consumes persisted Archive X metadata; it does not rerun Metadata & Assets/provider matching.",
+     "\n"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     2
+    ],
+    [
+     "snapshot",
+     -1002,
+     2
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     3
+    ],
+    [
+     "snapshot",
+     -1002,
+     3
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     4
+    ],
+    [
+     "snapshot",
+     -1002,
+     4
+    ],
+    [
+     "print",
+     "\r[PREFETCH] 4/4 | metadata ready: 4",
+     ""
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "kept",
+        "status": "READY",
+        "x": 1
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "Two.mkv",
+        "height": 1080,
+        "orientation": "HORIZONTAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 1536,
+        "size_human": "1.5 KB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1920
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "error": "old",
+        "filename": "telegram_3.mp4",
+        "height": 0,
+        "orientation": "UNKNOWN",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 0,
+        "size_human": "0.0 B",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 0
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "Four.avi",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      }
+     }
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "kept",
+        "status": "READY",
+        "x": 1
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "Two.mkv",
+        "height": 1080,
+        "orientation": "HORIZONTAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 1536,
+        "size_human": "1.5 KB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1920
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "error": "old",
+        "filename": "telegram_3.mp4",
+        "height": 0,
+        "orientation": "UNKNOWN",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 0,
+        "size_human": "0.0 B",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 0
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "Four.avi",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      },
+      "metadata_prefetch_summary": {
+       "captured_before_upload": true,
+       "elapsed_seconds": 0.25,
+       "items": 4,
+       "ready": 4
+      }
+     }
+    ],
+    [
+     "print",
+     "\n[PREFETCH COMPLETE] 4 item(s) | metadata ready: 4 | elapsed: 0.2s",
+     "\n"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "metadata_prefetch": {
+     "-1002:1": {
+      "caption": "kept",
+      "status": "READY",
+      "x": 1
+     },
+     "-1002:2": {
+      "caption": "Caption 2",
+      "filename": "Two.mkv",
+      "height": 1080,
+      "orientation": "HORIZONTAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 1536,
+      "size_human": "1.5 KB",
+      "source_message_id": 2,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1920
+     },
+     "-1002:3": {
+      "caption": "Caption 3",
+      "error": "old",
+      "filename": "telegram_3.mp4",
+      "height": 0,
+      "orientation": "UNKNOWN",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 0,
+      "size_human": "0.0 B",
+      "source_message_id": 3,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 0
+     },
+     "-1002:4": {
+      "caption": "Caption 4",
+      "filename": "Four.avi",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 4,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     }
+    },
+    "metadata_prefetch_summary": {
+     "captured_before_upload": true,
+     "elapsed_seconds": 0.25,
+     "items": 4,
+     "ready": 4
+    }
+   },
+   "label": "reuses ready entries",
+   "source_key": "-1002",
+   "state": {
+    "metadata_prefetch": {
+     "-1002:1": {
+      "caption": "kept",
+      "status": "READY",
+      "x": 1
+     },
+     "-1002:2": {
+      "caption": "",
+      "status": "READY"
+     },
+     "-1002:3": {
+      "caption": "c",
+      "error": "old",
+      "status": "PARTIAL"
+     }
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "checkpoint"
+    ],
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " PREFETCH — TELEGRAM METADATA",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Upload/copy starts only after this transfer metadata pass completes.",
+     "\n"
+    ],
+    [
+     "print",
+     "Captured/reused: filename, Telegram byte size, dimensions, persisted OSHASH/provider metadata/caption.",
+     "\n"
+    ],
+    [
+     "print",
+     "Policy: Transfer Manager consumes persisted Archive X metadata; it does not rerun Metadata & Assets/provider matching.",
+     "\n"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     1
+    ],
+    [
+     "snapshot",
+     -1002,
+     1
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     2
+    ],
+    [
+     "snapshot",
+     -1002,
+     2
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     3
+    ],
+    [
+     "snapshot",
+     -1002,
+     3
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     4
+    ],
+    [
+     "snapshot",
+     -1002,
+     4
+    ],
+    [
+     "print",
+     "\r[PREFETCH] 4/9 | metadata ready: 4",
+     ""
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "Caption 1",
+        "filename": "One.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "Two.mkv",
+        "height": 1080,
+        "orientation": "HORIZONTAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 1536,
+        "size_human": "1.5 KB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1920
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "telegram_3.mp4",
+        "height": 0,
+        "orientation": "UNKNOWN",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 0,
+        "size_human": "0.0 B",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 0
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "Four.avi",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      },
+      "scan_manifest": {
+       "-1002": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "-1009": [
+        {
+         "a": 1
+        }
+       ],
+       "x": "ab"
+      }
+     }
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "Caption 1",
+        "filename": "One.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "Two.mkv",
+        "height": 1080,
+        "orientation": "HORIZONTAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 1536,
+        "size_human": "1.5 KB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1920
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "telegram_3.mp4",
+        "height": 0,
+        "orientation": "UNKNOWN",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 0,
+        "size_human": "0.0 B",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 0
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "Four.avi",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      },
+      "metadata_prefetch_summary": {
+       "captured_before_upload": true,
+       "elapsed_seconds": 0.25,
+       "items": 4,
+       "ready": 4
+      },
+      "scan_manifest": {
+       "-1002": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "-1009": [
+        {
+         "a": 1
+        }
+       ],
+       "x": "ab"
+      }
+     }
+    ],
+    [
+     "print",
+     "\n[PREFETCH COMPLETE] 4 item(s) | metadata ready: 4 | elapsed: 0.2s",
+     "\n"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "metadata_prefetch": {
+     "-1002:1": {
+      "caption": "Caption 1",
+      "filename": "One.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 1,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:2": {
+      "caption": "Caption 2",
+      "filename": "Two.mkv",
+      "height": 1080,
+      "orientation": "HORIZONTAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 1536,
+      "size_human": "1.5 KB",
+      "source_message_id": 2,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1920
+     },
+     "-1002:3": {
+      "caption": "Caption 3",
+      "filename": "telegram_3.mp4",
+      "height": 0,
+      "orientation": "UNKNOWN",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 0,
+      "size_human": "0.0 B",
+      "source_message_id": 3,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 0
+     },
+     "-1002:4": {
+      "caption": "Caption 4",
+      "filename": "Four.avi",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 4,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     }
+    },
+    "metadata_prefetch_summary": {
+     "captured_before_upload": true,
+     "elapsed_seconds": 0.25,
+     "items": 4,
+     "ready": 4
+    },
+    "scan_manifest": {
+     "-1002": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "-1009": [
+      {
+       "a": 1
+      }
+     ],
+     "x": "ab"
+    }
+   },
+   "label": "manifest counts",
+   "source_key": "-1002",
+   "state": {
+    "scan_manifest": {
+     "-1002": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "-1009": [
+      {
+       "a": 1
+      }
+     ],
+     "x": "ab"
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "checkpoint"
+    ],
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " PREFETCH — TELEGRAM METADATA",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Upload/copy starts only after this transfer metadata pass completes.",
+     "\n"
+    ],
+    [
+     "print",
+     "Captured/reused: filename, Telegram byte size, dimensions, persisted OSHASH/provider metadata/caption.",
+     "\n"
+    ],
+    [
+     "print",
+     "Policy: Transfer Manager consumes persisted Archive X metadata; it does not rerun Metadata & Assets/provider matching.",
+     "\n"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     1
+    ],
+    [
+     "snapshot",
+     -1002,
+     1
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     2
+    ],
+    [
+     "snapshot",
+     -1002,
+     2
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     3
+    ],
+    [
+     "snapshot",
+     -1002,
+     3
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     4
+    ],
+    [
+     "snapshot",
+     -1002,
+     4
+    ],
+    [
+     "print",
+     "\r[PREFETCH] 4/4 | metadata ready: 4",
+     ""
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "Caption 1",
+        "filename": "One.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "Two.mkv",
+        "height": 1080,
+        "orientation": "HORIZONTAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 1536,
+        "size_human": "1.5 KB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1920
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "telegram_3.mp4",
+        "height": 0,
+        "orientation": "UNKNOWN",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 0,
+        "size_human": "0.0 B",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 0
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "Four.avi",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      },
+      "scan_manifest": {}
+     }
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "Caption 1",
+        "filename": "One.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "Two.mkv",
+        "height": 1080,
+        "orientation": "HORIZONTAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 1536,
+        "size_human": "1.5 KB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1920
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "telegram_3.mp4",
+        "height": 0,
+        "orientation": "UNKNOWN",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 0,
+        "size_human": "0.0 B",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 0
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "Four.avi",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      },
+      "metadata_prefetch_summary": {
+       "captured_before_upload": true,
+       "elapsed_seconds": 0.25,
+       "items": 4,
+       "ready": 4
+      },
+      "scan_manifest": {}
+     }
+    ],
+    [
+     "print",
+     "\n[PREFETCH COMPLETE] 4 item(s) | metadata ready: 4 | elapsed: 0.2s",
+     "\n"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "metadata_prefetch": {
+     "-1002:1": {
+      "caption": "Caption 1",
+      "filename": "One.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 1,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:2": {
+      "caption": "Caption 2",
+      "filename": "Two.mkv",
+      "height": 1080,
+      "orientation": "HORIZONTAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 1536,
+      "size_human": "1.5 KB",
+      "source_message_id": 2,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1920
+     },
+     "-1002:3": {
+      "caption": "Caption 3",
+      "filename": "telegram_3.mp4",
+      "height": 0,
+      "orientation": "UNKNOWN",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 0,
+      "size_human": "0.0 B",
+      "source_message_id": 3,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 0
+     },
+     "-1002:4": {
+      "caption": "Caption 4",
+      "filename": "Four.avi",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 4,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     }
+    },
+    "metadata_prefetch_summary": {
+     "captured_before_upload": true,
+     "elapsed_seconds": 0.25,
+     "items": 4,
+     "ready": 4
+    },
+    "scan_manifest": {}
+   },
+   "label": "empty manifest",
+   "source_key": "-1002",
+   "state": {
+    "scan_manifest": {}
+   }
+  },
+  {
+   "calls": [
+    [
+     "checkpoint"
+    ],
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " PREFETCH — TELEGRAM METADATA",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Upload/copy starts only after this transfer metadata pass completes.",
+     "\n"
+    ],
+    [
+     "print",
+     "Captured/reused: filename, Telegram byte size, dimensions, persisted OSHASH/provider metadata/caption.",
+     "\n"
+    ],
+    [
+     "print",
+     "Policy: Transfer Manager consumes persisted Archive X metadata; it does not rerun Metadata & Assets/provider matching.",
+     "\n"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     1
+    ],
+    [
+     "snapshot",
+     -1002,
+     1
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     2
+    ],
+    [
+     "snapshot",
+     -1002,
+     2
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     3
+    ],
+    [
+     "snapshot",
+     -1002,
+     3
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     4
+    ],
+    [
+     "snapshot",
+     -1002,
+     4
+    ],
+    [
+     "print",
+     "\r[PREFETCH] 4/4 | metadata ready: 4",
+     ""
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "Caption 1",
+        "filename": "One.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "Two.mkv",
+        "height": 1080,
+        "orientation": "HORIZONTAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 1536,
+        "size_human": "1.5 KB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1920
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "telegram_3.mp4",
+        "height": 0,
+        "orientation": "UNKNOWN",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 0,
+        "size_human": "0.0 B",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 0
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "Four.avi",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      },
+      "scan_manifest": {
+       "a": []
+      }
+     }
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "Caption 1",
+        "filename": "One.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "Two.mkv",
+        "height": 1080,
+        "orientation": "HORIZONTAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 1536,
+        "size_human": "1.5 KB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1920
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "telegram_3.mp4",
+        "height": 0,
+        "orientation": "UNKNOWN",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 0,
+        "size_human": "0.0 B",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 0
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "Four.avi",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      },
+      "metadata_prefetch_summary": {
+       "captured_before_upload": true,
+       "elapsed_seconds": 0.25,
+       "items": 4,
+       "ready": 4
+      },
+      "scan_manifest": {
+       "a": []
+      }
+     }
+    ],
+    [
+     "print",
+     "\n[PREFETCH COMPLETE] 4 item(s) | metadata ready: 4 | elapsed: 0.2s",
+     "\n"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "metadata_prefetch": {
+     "-1002:1": {
+      "caption": "Caption 1",
+      "filename": "One.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 1,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:2": {
+      "caption": "Caption 2",
+      "filename": "Two.mkv",
+      "height": 1080,
+      "orientation": "HORIZONTAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 1536,
+      "size_human": "1.5 KB",
+      "source_message_id": 2,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1920
+     },
+     "-1002:3": {
+      "caption": "Caption 3",
+      "filename": "telegram_3.mp4",
+      "height": 0,
+      "orientation": "UNKNOWN",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 0,
+      "size_human": "0.0 B",
+      "source_message_id": 3,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 0
+     },
+     "-1002:4": {
+      "caption": "Caption 4",
+      "filename": "Four.avi",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 4,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     }
+    },
+    "metadata_prefetch_summary": {
+     "captured_before_upload": true,
+     "elapsed_seconds": 0.25,
+     "items": 4,
+     "ready": 4
+    },
+    "scan_manifest": {
+     "a": []
+    }
+   },
+   "label": "manifest of empties",
+   "source_key": "-1002",
+   "state": {
+    "scan_manifest": {
+     "a": []
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "checkpoint"
+    ],
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " PREFETCH — TELEGRAM METADATA",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Upload/copy starts only after this transfer metadata pass completes.",
+     "\n"
+    ],
+    [
+     "print",
+     "Captured/reused: filename, Telegram byte size, dimensions, persisted OSHASH/provider metadata/caption.",
+     "\n"
+    ],
+    [
+     "print",
+     "Policy: Transfer Manager consumes persisted Archive X metadata; it does not rerun Metadata & Assets/provider matching.",
+     "\n"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     1
+    ],
+    [
+     "snapshot",
+     -1002,
+     1
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     2
+    ],
+    [
+     "snapshot",
+     -1002,
+     2
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     3
+    ],
+    [
+     "snapshot",
+     -1002,
+     3
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     4
+    ],
+    [
+     "snapshot",
+     -1002,
+     4
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     5
+    ],
+    [
+     "snapshot",
+     -1002,
+     5
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     6
+    ],
+    [
+     "snapshot",
+     -1002,
+     6
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     7
+    ],
+    [
+     "snapshot",
+     -1002,
+     7
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     8
+    ],
+    [
+     "snapshot",
+     -1002,
+     8
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     9
+    ],
+    [
+     "snapshot",
+     -1002,
+     9
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     10
+    ],
+    [
+     "snapshot",
+     -1002,
+     10
+    ],
+    [
+     "print",
+     "\r[PREFETCH] 10/12 | metadata ready: 10",
+     ""
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     11
+    ],
+    [
+     "snapshot",
+     -1002,
+     11
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     12
+    ],
+    [
+     "snapshot",
+     -1002,
+     12
+    ],
+    [
+     "print",
+     "\r[PREFETCH] 12/12 | metadata ready: 12",
+     ""
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "Caption 1",
+        "filename": "v1.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:10": {
+        "caption": "Caption 10",
+        "filename": "v10.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 10,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:11": {
+        "caption": "Caption 11",
+        "filename": "v11.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 11,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:12": {
+        "caption": "Caption 12",
+        "filename": "v12.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 12,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "v2.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "v3.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "v4.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:5": {
+        "caption": "Caption 5",
+        "filename": "v5.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 5,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:6": {
+        "caption": "Caption 6",
+        "filename": "v6.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 6,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:7": {
+        "caption": "Caption 7",
+        "filename": "v7.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 7,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:8": {
+        "caption": "Caption 8",
+        "filename": "v8.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 8,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:9": {
+        "caption": "Caption 9",
+        "filename": "v9.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 9,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      }
+     }
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "Caption 1",
+        "filename": "v1.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:10": {
+        "caption": "Caption 10",
+        "filename": "v10.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 10,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:11": {
+        "caption": "Caption 11",
+        "filename": "v11.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 11,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:12": {
+        "caption": "Caption 12",
+        "filename": "v12.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 12,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "v2.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "v3.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "v4.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:5": {
+        "caption": "Caption 5",
+        "filename": "v5.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 5,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:6": {
+        "caption": "Caption 6",
+        "filename": "v6.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 6,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:7": {
+        "caption": "Caption 7",
+        "filename": "v7.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 7,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:8": {
+        "caption": "Caption 8",
+        "filename": "v8.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 8,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:9": {
+        "caption": "Caption 9",
+        "filename": "v9.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 9,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      },
+      "metadata_prefetch_summary": {
+       "captured_before_upload": true,
+       "elapsed_seconds": 0.25,
+       "items": 12,
+       "ready": 12
+      }
+     }
+    ],
+    [
+     "print",
+     "\n[PREFETCH COMPLETE] 12 item(s) | metadata ready: 12 | elapsed: 0.2s",
+     "\n"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "metadata_prefetch": {
+     "-1002:1": {
+      "caption": "Caption 1",
+      "filename": "v1.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 1,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:10": {
+      "caption": "Caption 10",
+      "filename": "v10.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 10,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:11": {
+      "caption": "Caption 11",
+      "filename": "v11.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 11,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:12": {
+      "caption": "Caption 12",
+      "filename": "v12.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 12,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:2": {
+      "caption": "Caption 2",
+      "filename": "v2.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 2,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:3": {
+      "caption": "Caption 3",
+      "filename": "v3.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 3,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:4": {
+      "caption": "Caption 4",
+      "filename": "v4.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 4,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:5": {
+      "caption": "Caption 5",
+      "filename": "v5.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 5,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:6": {
+      "caption": "Caption 6",
+      "filename": "v6.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 6,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:7": {
+      "caption": "Caption 7",
+      "filename": "v7.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 7,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:8": {
+      "caption": "Caption 8",
+      "filename": "v8.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 8,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:9": {
+      "caption": "Caption 9",
+      "filename": "v9.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 9,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     }
+    },
+    "metadata_prefetch_summary": {
+     "captured_before_upload": true,
+     "elapsed_seconds": 0.25,
+     "items": 12,
+     "ready": 12
+    }
+   },
+   "label": "twelve videos",
+   "source_key": "-1002",
+   "videos": [
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v1.mp4",
+      "size": 5242880
+     },
+     "id": 1,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v2.mp4",
+      "size": 5242880
+     },
+     "id": 2,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v3.mp4",
+      "size": 5242880
+     },
+     "id": 3,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v4.mp4",
+      "size": 5242880
+     },
+     "id": 4,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v5.mp4",
+      "size": 5242880
+     },
+     "id": 5,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v6.mp4",
+      "size": 5242880
+     },
+     "id": 6,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v7.mp4",
+      "size": 5242880
+     },
+     "id": 7,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v8.mp4",
+      "size": 5242880
+     },
+     "id": 8,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v9.mp4",
+      "size": 5242880
+     },
+     "id": 9,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v10.mp4",
+      "size": 5242880
+     },
+     "id": 10,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v11.mp4",
+      "size": 5242880
+     },
+     "id": 11,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "v12.mp4",
+      "size": 5242880
+     },
+     "id": 12,
+     "video": true
+    }
+   ]
+  },
+  {
+   "calls": [
+    [
+     "checkpoint"
+    ],
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " PREFETCH — TELEGRAM METADATA",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Upload/copy starts only after this transfer metadata pass completes.",
+     "\n"
+    ],
+    [
+     "print",
+     "Captured/reused: filename, Telegram byte size, dimensions, persisted OSHASH/provider metadata/caption.",
+     "\n"
+    ],
+    [
+     "print",
+     "Policy: Transfer Manager consumes persisted Archive X metadata; it does not rerun Metadata & Assets/provider matching.",
+     "\n"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     1
+    ],
+    [
+     "snapshot",
+     -1002,
+     1
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     2
+    ],
+    [
+     "snapshot",
+     -1002,
+     2
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     3
+    ],
+    [
+     "snapshot",
+     -1002,
+     3
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     4
+    ],
+    [
+     "snapshot",
+     -1002,
+     4
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     5
+    ],
+    [
+     "snapshot",
+     -1002,
+     5
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     6
+    ],
+    [
+     "snapshot",
+     -1002,
+     6
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     7
+    ],
+    [
+     "snapshot",
+     -1002,
+     7
+    ],
+    [
+     "print",
+     "\r[PREFETCH] 7/7 | metadata ready: 7",
+     ""
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "Caption 1",
+        "filename": "telegram_1.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "telegram_2.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "telegram_3.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "telegram_4.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:5": {
+        "caption": "Caption 5",
+        "filename": "telegram_5.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 5,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:6": {
+        "caption": "Caption 6",
+        "filename": "telegram_6.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 6,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:7": {
+        "caption": "Caption 7",
+        "filename": "telegram_7.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 7,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      }
+     }
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "Caption 1",
+        "filename": "telegram_1.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "telegram_2.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "telegram_3.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "telegram_4.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:5": {
+        "caption": "Caption 5",
+        "filename": "telegram_5.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 5,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:6": {
+        "caption": "Caption 6",
+        "filename": "telegram_6.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 6,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:7": {
+        "caption": "Caption 7",
+        "filename": "telegram_7.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 7,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      },
+      "metadata_prefetch_summary": {
+       "captured_before_upload": true,
+       "elapsed_seconds": 2.0,
+       "items": 7,
+       "ready": 7
+      }
+     }
+    ],
+    [
+     "print",
+     "\n[PREFETCH COMPLETE] 7 item(s) | metadata ready: 7 | elapsed: 2.0s",
+     "\n"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "metadata_prefetch": {
+     "-1002:1": {
+      "caption": "Caption 1",
+      "filename": "telegram_1.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 1,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:2": {
+      "caption": "Caption 2",
+      "filename": "telegram_2.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 2,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:3": {
+      "caption": "Caption 3",
+      "filename": "telegram_3.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 3,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:4": {
+      "caption": "Caption 4",
+      "filename": "telegram_4.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 4,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:5": {
+      "caption": "Caption 5",
+      "filename": "telegram_5.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 5,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:6": {
+      "caption": "Caption 6",
+      "filename": "telegram_6.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 6,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:7": {
+      "caption": "Caption 7",
+      "filename": "telegram_7.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 7,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     }
+    },
+    "metadata_prefetch_summary": {
+     "captured_before_upload": true,
+     "elapsed_seconds": 2.0,
+     "items": 7,
+     "ready": 7
+    }
+   },
+   "label": "slow clock saves",
+   "source_key": "-1002",
+   "step": 2.0,
+   "videos": [
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 1,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 2,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 3,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 4,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 5,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 6,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 7,
+     "video": true
+    }
+   ]
+  },
+  {
+   "calls": [
+    [
+     "checkpoint"
+    ],
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " PREFETCH — TELEGRAM METADATA",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Upload/copy starts only after this transfer metadata pass completes.",
+     "\n"
+    ],
+    [
+     "print",
+     "Captured/reused: filename, Telegram byte size, dimensions, persisted OSHASH/provider metadata/caption.",
+     "\n"
+    ],
+    [
+     "print",
+     "Policy: Transfer Manager consumes persisted Archive X metadata; it does not rerun Metadata & Assets/provider matching.",
+     "\n"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     1
+    ],
+    [
+     "snapshot",
+     -1002,
+     1
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     2
+    ],
+    [
+     "snapshot",
+     -1002,
+     2
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     3
+    ],
+    [
+     "snapshot",
+     -1002,
+     3
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     4
+    ],
+    [
+     "snapshot",
+     -1002,
+     4
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     5
+    ],
+    [
+     "snapshot",
+     -1002,
+     5
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     6
+    ],
+    [
+     "snapshot",
+     -1002,
+     6
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     7
+    ],
+    [
+     "snapshot",
+     -1002,
+     7
+    ],
+    [
+     "print",
+     "\r[PREFETCH] 7/7 | metadata ready: 7",
+     ""
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "Caption 1",
+        "filename": "telegram_1.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "telegram_2.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "telegram_3.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "telegram_4.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:5": {
+        "caption": "Caption 5",
+        "filename": "telegram_5.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 5,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:6": {
+        "caption": "Caption 6",
+        "filename": "telegram_6.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 6,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:7": {
+        "caption": "Caption 7",
+        "filename": "telegram_7.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 7,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      }
+     }
+    ]
+   ],
+   "error": [
+    "OSError",
+    "disk full"
+   ],
+   "fail_save": 1,
+   "final": {
+    "metadata_prefetch": {
+     "-1002:1": {
+      "caption": "Caption 1",
+      "filename": "telegram_1.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 1,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:2": {
+      "caption": "Caption 2",
+      "filename": "telegram_2.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 2,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:3": {
+      "caption": "Caption 3",
+      "filename": "telegram_3.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 3,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:4": {
+      "caption": "Caption 4",
+      "filename": "telegram_4.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 4,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:5": {
+      "caption": "Caption 5",
+      "filename": "telegram_5.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 5,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:6": {
+      "caption": "Caption 6",
+      "filename": "telegram_6.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 6,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:7": {
+      "caption": "Caption 7",
+      "filename": "telegram_7.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 7,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     }
+    }
+   },
+   "label": "save fails",
+   "source_key": "-1002",
+   "step": 2.0,
+   "videos": [
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 1,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 2,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 3,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 4,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 5,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 6,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 7,
+     "video": true
+    }
+   ]
+  },
+  {
+   "calls": [
+    [
+     "checkpoint"
+    ],
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " PREFETCH — TELEGRAM METADATA",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Upload/copy starts only after this transfer metadata pass completes.",
+     "\n"
+    ],
+    [
+     "print",
+     "Captured/reused: filename, Telegram byte size, dimensions, persisted OSHASH/provider metadata/caption.",
+     "\n"
+    ],
+    [
+     "print",
+     "Policy: Transfer Manager consumes persisted Archive X metadata; it does not rerun Metadata & Assets/provider matching.",
+     "\n"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     1
+    ],
+    [
+     "snapshot",
+     -1002,
+     1
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     2
+    ],
+    [
+     "snapshot",
+     -1002,
+     2
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     3
+    ],
+    [
+     "snapshot",
+     -1002,
+     3
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     4
+    ],
+    [
+     "snapshot",
+     -1002,
+     4
+    ],
+    [
+     "print",
+     "\r[PREFETCH] 4/4 | metadata ready: 4",
+     ""
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "Caption 1",
+        "filename": "One.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "Two.mkv",
+        "height": 1080,
+        "orientation": "HORIZONTAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 1536,
+        "size_human": "1.5 KB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1920
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "telegram_3.mp4",
+        "height": 0,
+        "orientation": "UNKNOWN",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 0,
+        "size_human": "0.0 B",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 0
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "Four.avi",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      }
+     }
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "Caption 1",
+        "filename": "One.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "Two.mkv",
+        "height": 1080,
+        "orientation": "HORIZONTAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 1536,
+        "size_human": "1.5 KB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1920
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "telegram_3.mp4",
+        "height": 0,
+        "orientation": "UNKNOWN",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 0,
+        "size_human": "0.0 B",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 0
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "Four.avi",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      },
+      "metadata_prefetch_summary": {
+       "captured_before_upload": true,
+       "elapsed_seconds": 10.0,
+       "items": 4,
+       "ready": 4
+      }
+     }
+    ]
+   ],
+   "error": [
+    "OSError",
+    "disk full"
+   ],
+   "fail_save": 2,
+   "final": {
+    "metadata_prefetch": {
+     "-1002:1": {
+      "caption": "Caption 1",
+      "filename": "One.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 1,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:2": {
+      "caption": "Caption 2",
+      "filename": "Two.mkv",
+      "height": 1080,
+      "orientation": "HORIZONTAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 1536,
+      "size_human": "1.5 KB",
+      "source_message_id": 2,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1920
+     },
+     "-1002:3": {
+      "caption": "Caption 3",
+      "filename": "telegram_3.mp4",
+      "height": 0,
+      "orientation": "UNKNOWN",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 0,
+      "size_human": "0.0 B",
+      "source_message_id": 3,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 0
+     },
+     "-1002:4": {
+      "caption": "Caption 4",
+      "filename": "Four.avi",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 4,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     }
+    },
+    "metadata_prefetch_summary": {
+     "captured_before_upload": true,
+     "elapsed_seconds": 10.0,
+     "items": 4,
+     "ready": 4
+    }
+   },
+   "label": "final save fails",
+   "source_key": "-1002",
+   "step": 10.0
+  },
+  {
+   "calls": [
+    [
+     "checkpoint"
+    ],
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " PREFETCH — TELEGRAM METADATA",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Upload/copy starts only after this transfer metadata pass completes.",
+     "\n"
+    ],
+    [
+     "print",
+     "Captured/reused: filename, Telegram byte size, dimensions, persisted OSHASH/provider metadata/caption.",
+     "\n"
+    ],
+    [
+     "print",
+     "Policy: Transfer Manager consumes persisted Archive X metadata; it does not rerun Metadata & Assets/provider matching.",
+     "\n"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     1
+    ],
+    [
+     "snapshot",
+     -1002,
+     1
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     2
+    ],
+    [
+     "snapshot",
+     -1002,
+     2
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     3
+    ],
+    [
+     "snapshot",
+     -1002,
+     3
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     4
+    ],
+    [
+     "snapshot",
+     -1002,
+     4
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     6
+    ],
+    [
+     "snapshot",
+     -1002,
+     6
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     7
+    ],
+    [
+     "snapshot",
+     -1002,
+     7
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     8
+    ],
+    [
+     "snapshot",
+     -1002,
+     8
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     9
+    ],
+    [
+     "snapshot",
+     -1002,
+     9
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     10
+    ],
+    [
+     "snapshot",
+     -1002,
+     10
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     11
+    ],
+    [
+     "snapshot",
+     -1002,
+     11
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     12
+    ],
+    [
+     "snapshot",
+     -1002,
+     12
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "Caption 1",
+        "filename": "telegram_1.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:10": {
+        "caption": "Caption 10",
+        "filename": "telegram_10.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 10,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:11": {
+        "caption": "Caption 11",
+        "filename": "telegram_11.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 11,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:12": {
+        "caption": "Caption 12",
+        "filename": "telegram_12.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 12,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "telegram_2.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "telegram_3.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "telegram_4.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:5": "x",
+       "-1002:6": {
+        "caption": "Caption 6",
+        "filename": "telegram_6.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 6,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:7": {
+        "caption": "Caption 7",
+        "filename": "telegram_7.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 7,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:8": {
+        "caption": "Caption 8",
+        "filename": "telegram_8.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 8,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:9": {
+        "caption": "Caption 9",
+        "filename": "telegram_9.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 9,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       }
+      }
+     }
+    ]
+   ],
+   "error": [
+    "ValueError",
+    "dictionary update sequence element #0 has length 1; 2 is required"
+   ],
+   "final": {
+    "metadata_prefetch": {
+     "-1002:1": {
+      "caption": "Caption 1",
+      "filename": "telegram_1.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 1,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:10": {
+      "caption": "Caption 10",
+      "filename": "telegram_10.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 10,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:11": {
+      "caption": "Caption 11",
+      "filename": "telegram_11.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 11,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:12": {
+      "caption": "Caption 12",
+      "filename": "telegram_12.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 12,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:2": {
+      "caption": "Caption 2",
+      "filename": "telegram_2.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 2,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:3": {
+      "caption": "Caption 3",
+      "filename": "telegram_3.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 3,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:4": {
+      "caption": "Caption 4",
+      "filename": "telegram_4.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 4,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:5": "x",
+     "-1002:6": {
+      "caption": "Caption 6",
+      "filename": "telegram_6.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 6,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:7": {
+      "caption": "Caption 7",
+      "filename": "telegram_7.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 7,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:8": {
+      "caption": "Caption 8",
+      "filename": "telegram_8.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 8,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:9": {
+      "caption": "Caption 9",
+      "filename": "telegram_9.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 9,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     }
+    }
+   },
+   "label": "two different failures",
+   "source_key": "-1002",
+   "state": {
+    "metadata_prefetch": {
+     "-1002:5": "x"
+    }
+   },
+   "step": 0.1,
+   "videos": [
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 1,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 2,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 3,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 4,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 5,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 6,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 7,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 8,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 9,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 10,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 11,
+     "video": true
+    },
+    {
+     "document": [
+      {
+       "class": "DocumentAttributeVideo",
+       "h": 1920,
+       "w": 1080
+      }
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": null,
+      "size": 5242880
+     },
+     "id": 12,
+     "video": true
+    }
+   ]
+  },
+  {
+   "calls": [
+    [
+     "checkpoint"
+    ],
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " PREFETCH — TELEGRAM METADATA",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Upload/copy starts only after this transfer metadata pass completes.",
+     "\n"
+    ],
+    [
+     "print",
+     "Captured/reused: filename, Telegram byte size, dimensions, persisted OSHASH/provider metadata/caption.",
+     "\n"
+    ],
+    [
+     "print",
+     "Policy: Transfer Manager consumes persisted Archive X metadata; it does not rerun Metadata & Assets/provider matching.",
+     "\n"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     1
+    ],
+    [
+     "snapshot",
+     -1002,
+     1
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     2
+    ],
+    [
+     "snapshot",
+     -1002,
+     2
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     3
+    ],
+    [
+     "snapshot",
+     -1002,
+     3
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "caption",
+     4
+    ],
+    [
+     "snapshot",
+     -1002,
+     4
+    ],
+    [
+     "save",
+     {
+      "metadata_prefetch": {
+       "-1002:1": {
+        "caption": "Caption 1",
+        "filename": "One.mp4",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 1,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:2": {
+        "caption": "Caption 2",
+        "filename": "Two.mkv",
+        "height": 1080,
+        "orientation": "HORIZONTAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 1536,
+        "size_human": "1.5 KB",
+        "source_message_id": 2,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1920
+       },
+       "-1002:3": {
+        "caption": "Caption 3",
+        "filename": "telegram_3.mp4",
+        "height": 0,
+        "orientation": "UNKNOWN",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 0,
+        "size_human": "0.0 B",
+        "source_message_id": 3,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 0
+       },
+       "-1002:4": {
+        "caption": "Caption 4",
+        "filename": "Four.avi",
+        "height": 1920,
+        "orientation": "VERTICAL",
+        "playback_snapshot_ready": false,
+        "rotation": 0,
+        "size": 5242880,
+        "size_human": "5.0 MB",
+        "source_message_id": 4,
+        "status": "READY",
+        "thumbnail_id": null,
+        "thumbnail_type": null,
+        "width": 1080
+       },
+       "-1002:9": [
+        "x"
+       ]
+      }
+     }
+    ]
+   ],
+   "error": [
+    "AttributeError",
+    "'list' object has no attribute 'get'"
+   ],
+   "final": {
+    "metadata_prefetch": {
+     "-1002:1": {
+      "caption": "Caption 1",
+      "filename": "One.mp4",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 1,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:2": {
+      "caption": "Caption 2",
+      "filename": "Two.mkv",
+      "height": 1080,
+      "orientation": "HORIZONTAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 1536,
+      "size_human": "1.5 KB",
+      "source_message_id": 2,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1920
+     },
+     "-1002:3": {
+      "caption": "Caption 3",
+      "filename": "telegram_3.mp4",
+      "height": 0,
+      "orientation": "UNKNOWN",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 0,
+      "size_human": "0.0 B",
+      "source_message_id": 3,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 0
+     },
+     "-1002:4": {
+      "caption": "Caption 4",
+      "filename": "Four.avi",
+      "height": 1920,
+      "orientation": "VERTICAL",
+      "playback_snapshot_ready": false,
+      "rotation": 0,
+      "size": 5242880,
+      "size_human": "5.0 MB",
+      "source_message_id": 4,
+      "status": "READY",
+      "thumbnail_id": null,
+      "thumbnail_type": null,
+      "width": 1080
+     },
+     "-1002:9": [
+      "x"
+     ]
+    }
+   },
+   "label": "an entry not an object",
+   "source_key": "-1002",
+   "state": {
+    "metadata_prefetch": {
+     "-1002:9": [
+      "x"
+     ]
+    }
+   }
+  },
+  {
+   "calls": [
+    [
+     "checkpoint"
+    ],
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " PREFETCH — TELEGRAM METADATA",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Upload/copy starts only after this transfer metadata pass completes.",
+     "\n"
+    ],
+    [
+     "print",
+     "Captured/reused: filename, Telegram byte size, dimensions, persisted OSHASH/provider metadata/caption.",
+     "\n"
+    ],
+    [
+     "print",
+     "Policy: Transfer Manager consumes persisted Archive X metadata; it does not rerun Metadata & Assets/provider matching.",
+     "\n"
+    ]
+   ],
+   "error": [
+    "AttributeError",
+    "'list' object has no attribute 'get'"
+   ],
+   "final": {
+    "metadata_prefetch": []
+   },
+   "label": "prefetch not an object",
+   "source_key": "-1002",
+   "state": {
+    "metadata_prefetch": []
+   }
+  },
+  {
+   "calls": [
+    [
+     "checkpoint"
+    ],
+    [
+     "print",
+     "\n==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     " PREFETCH — TELEGRAM METADATA",
+     "\n"
+    ],
+    [
+     "print",
+     "==========================================================================================",
+     "\n"
+    ],
+    [
+     "print",
+     "Upload/copy starts only after this transfer metadata pass completes.",
+     "\n"
+    ],
+    [
+     "print",
+     "Captured/reused: filename, Telegram byte size, dimensions, persisted OSHASH/provider metadata/caption.",
+     "\n"
+    ],
+    [
+     "print",
+     "Policy: Transfer Manager consumes persisted Archive X metadata; it does not rerun Metadata & Assets/provider matching.",
+     "\n"
+    ]
+   ],
+   "error": [
+    "AttributeError",
+    "'list' object has no attribute 'setdefault'"
+   ],
+   "final": [],
+   "label": "state not an object",
+   "source_key": "-1002",
+   "state": []
+  }
+ ],
+ "prefilters": [
+  {
+   "ids": [],
+   "max": 10.0,
+   "ok": [
+    [],
+    0
+   ]
+  },
+  {
+   "ids": [
+    1,
+    2,
+    3
+   ],
+   "max": null,
+   "ok": [
+    [
+     1,
+     2,
+     3
+    ],
+    0
+   ],
+   "orient": "BOTH",
+   "res": "ANY"
+  },
+  {
+   "ids": [
+    1,
+    2,
+    3
+   ],
+   "max": null,
+   "ok": [
+    [
+     1,
+     2,
+     3
+    ],
+    0
+   ],
+   "orient": null,
+   "res": null
+  },
+  {
+   "ids": [
+    1,
+    2,
+    3
+   ],
+   "max": null,
+   "ok": [
+    [
+     1,
+     2,
+     3
+    ],
+    0
+   ],
+   "orient": "both",
+   "res": ""
+  },
+  {
+   "ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "max": 10.0,
+   "ok": [
+    [
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     11,
+     12,
+     13
+    ],
+    4
+   ]
+  },
+  {
+   "ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "max": 1.0,
+   "ok": [
+    [
+     3,
+     4,
+     5,
+     7,
+     9,
+     11,
+     12,
+     13
+    ],
+    5
+   ]
+  },
+  {
+   "ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "max": null,
+   "ok": [
+    [
+     2,
+     3,
+     4,
+     7,
+     9,
+     11,
+     13
+    ],
+    6
+   ],
+   "orient": "vertical"
+  },
+  {
+   "ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "max": null,
+   "ok": [
+    [
+     1,
+     3,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     13
+    ],
+    3
+   ],
+   "orient": "HORIZONTAL"
+  },
+  {
+   "ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "max": null,
+   "ok": [
+    [
+     3,
+     7,
+     9,
+     13
+    ],
+    9
+   ],
+   "res": "4K"
+  },
+  {
+   "ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "max": null,
+   "ok": [
+    [
+     1,
+     2,
+     3,
+     7,
+     8,
+     9,
+     11,
+     13
+    ],
+    5
+   ],
+   "res": "1080P"
+  },
+  {
+   "ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "max": 50.0,
+   "ok": [
+    [
+     3,
+     4,
+     7,
+     9,
+     13
+    ],
+    8
+   ],
+   "orient": "VERTICAL",
+   "res": "720P"
+  },
+  {
+   "ids": [
+    9,
+    99
+   ],
+   "max": 0.1,
+   "ok": [
+    [
+     9,
+     99
+    ],
+    0
+   ]
+  },
+  {
+   "ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269,
+    270,
+    271,
+    272,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279,
+    280,
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
+    293,
+    294,
+    295,
+    296,
+    297,
+    298,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    333,
+    334,
+    335,
+    336,
+    337,
+    338,
+    339,
+    340,
+    341,
+    342,
+    343,
+    344,
+    345,
+    346,
+    347,
+    348,
+    349,
+    350,
+    351,
+    352,
+    353,
+    354,
+    355,
+    356,
+    357,
+    358,
+    359,
+    360,
+    361,
+    362,
+    363,
+    364,
+    365,
+    366,
+    367,
+    368,
+    369,
+    370,
+    371,
+    372,
+    373,
+    374,
+    375,
+    376,
+    377,
+    378,
+    379,
+    380,
+    381,
+    382,
+    383,
+    384,
+    385,
+    386,
+    387,
+    388,
+    389,
+    390,
+    391,
+    392,
+    393,
+    394,
+    395,
+    396,
+    397,
+    398,
+    399,
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416,
+    417,
+    418,
+    419,
+    420,
+    421,
+    422,
+    423,
+    424,
+    425,
+    426,
+    427,
+    428,
+    429,
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439,
+    440,
+    441,
+    442,
+    443,
+    444,
+    445,
+    446,
+    447,
+    448,
+    449,
+    450,
+    451,
+    452,
+    453,
+    454,
+    455,
+    456,
+    457,
+    458,
+    459,
+    460,
+    461,
+    462,
+    463,
+    464,
+    465,
+    466,
+    467,
+    468,
+    469,
+    470,
+    471,
+    472,
+    473,
+    474,
+    475,
+    476,
+    477,
+    478,
+    479,
+    480,
+    481,
+    482,
+    483,
+    484,
+    485,
+    486,
+    487,
+    488,
+    489,
+    490,
+    491,
+    492,
+    493,
+    494,
+    495,
+    496,
+    497,
+    498,
+    499,
+    500,
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519,
+    520,
+    521,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    528,
+    529,
+    530,
+    531,
+    532,
+    533,
+    534,
+    535,
+    536,
+    537,
+    538,
+    539,
+    540,
+    541,
+    542,
+    543,
+    544,
+    545,
+    546,
+    547,
+    548,
+    549,
+    550,
+    551,
+    552,
+    553,
+    554,
+    555,
+    556,
+    557,
+    558,
+    559,
+    560,
+    561,
+    562,
+    563,
+    564,
+    565,
+    566,
+    567,
+    568,
+    569,
+    570,
+    571,
+    572,
+    573,
+    574,
+    575,
+    576,
+    577,
+    578,
+    579,
+    580,
+    581,
+    582,
+    583,
+    584,
+    585,
+    586,
+    587,
+    588,
+    589,
+    590,
+    591,
+    592,
+    593,
+    594,
+    595,
+    596,
+    597,
+    598,
+    599,
+    600,
+    601,
+    602,
+    603,
+    604,
+    605,
+    606,
+    607,
+    608,
+    609,
+    610,
+    611,
+    612,
+    613,
+    614,
+    615,
+    616,
+    617,
+    618,
+    619,
+    620,
+    621,
+    622,
+    623,
+    624,
+    625,
+    626,
+    627,
+    628,
+    629,
+    630,
+    631,
+    632,
+    633,
+    634,
+    635,
+    636,
+    637,
+    638,
+    639,
+    640,
+    641,
+    642,
+    643,
+    644,
+    645,
+    646,
+    647,
+    648,
+    649,
+    650,
+    651,
+    652,
+    653,
+    654,
+    655,
+    656,
+    657,
+    658,
+    659,
+    660,
+    661,
+    662,
+    663,
+    664,
+    665,
+    666,
+    667,
+    668,
+    669,
+    670,
+    671,
+    672,
+    673,
+    674,
+    675,
+    676,
+    677,
+    678,
+    679,
+    680,
+    681,
+    682,
+    683,
+    684,
+    685,
+    686,
+    687,
+    688,
+    689,
+    690,
+    691,
+    692,
+    693,
+    694,
+    695,
+    696,
+    697,
+    698,
+    699,
+    700,
+    701,
+    702,
+    703,
+    704,
+    705,
+    706,
+    707,
+    708,
+    709,
+    710,
+    711,
+    712,
+    713,
+    714,
+    715,
+    716,
+    717,
+    718,
+    719,
+    720,
+    721,
+    722,
+    723,
+    724,
+    725,
+    726,
+    727,
+    728,
+    729,
+    730,
+    731,
+    732,
+    733,
+    734,
+    735,
+    736,
+    737,
+    738,
+    739,
+    740,
+    741,
+    742,
+    743,
+    744,
+    745,
+    746,
+    747,
+    748,
+    749,
+    750,
+    751,
+    752,
+    753,
+    754,
+    755,
+    756,
+    757,
+    758,
+    759,
+    760,
+    761,
+    762,
+    763,
+    764,
+    765,
+    766,
+    767,
+    768,
+    769,
+    770,
+    771,
+    772,
+    773,
+    774,
+    775,
+    776,
+    777,
+    778,
+    779,
+    780,
+    781,
+    782,
+    783,
+    784,
+    785,
+    786,
+    787,
+    788,
+    789,
+    790,
+    791,
+    792,
+    793,
+    794,
+    795,
+    796,
+    797,
+    798,
+    799,
+    800,
+    801,
+    802,
+    803,
+    804,
+    805,
+    806,
+    807,
+    808,
+    809,
+    810,
+    811,
+    812,
+    813,
+    814,
+    815,
+    816,
+    817,
+    818,
+    819,
+    820,
+    821,
+    822,
+    823,
+    824,
+    825,
+    826,
+    827,
+    828,
+    829,
+    830,
+    831,
+    832,
+    833,
+    834,
+    835,
+    836,
+    837,
+    838,
+    839,
+    840,
+    841,
+    842,
+    843,
+    844,
+    845,
+    846,
+    847,
+    848,
+    849,
+    850,
+    851,
+    852,
+    853,
+    854,
+    855,
+    856,
+    857,
+    858,
+    859,
+    860,
+    861,
+    862,
+    863,
+    864,
+    865,
+    866,
+    867,
+    868,
+    869,
+    870,
+    871,
+    872,
+    873,
+    874,
+    875,
+    876,
+    877,
+    878,
+    879,
+    880,
+    881,
+    882,
+    883,
+    884,
+    885,
+    886,
+    887,
+    888,
+    889,
+    890,
+    891,
+    892,
+    893,
+    894,
+    895,
+    896,
+    897,
+    898,
+    899,
+    900,
+    901,
+    902,
+    903,
+    904,
+    905,
+    906,
+    907,
+    908,
+    909,
+    910,
+    911,
+    912,
+    913,
+    914,
+    915,
+    916,
+    917,
+    918,
+    919,
+    920,
+    921,
+    922,
+    923,
+    924,
+    925,
+    926,
+    927,
+    928,
+    929,
+    930,
+    931,
+    932,
+    933,
+    934,
+    935,
+    936,
+    937,
+    938,
+    939,
+    940,
+    941,
+    942,
+    943,
+    944,
+    945,
+    946,
+    947,
+    948,
+    949,
+    950,
+    951,
+    952,
+    953,
+    954,
+    955,
+    956,
+    957,
+    958,
+    959,
+    960,
+    961,
+    962,
+    963,
+    964,
+    965,
+    966,
+    967,
+    968,
+    969,
+    970,
+    971,
+    972,
+    973,
+    974,
+    975,
+    976,
+    977,
+    978,
+    979,
+    980,
+    981,
+    982,
+    983,
+    984,
+    985,
+    986,
+    987,
+    988,
+    989,
+    990,
+    991,
+    992,
+    993,
+    994,
+    995,
+    996,
+    997,
+    998,
+    999,
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020,
+    1021,
+    1022,
+    1023,
+    1024,
+    1025,
+    1026,
+    1027,
+    1028,
+    1029,
+    1030,
+    1031,
+    1032,
+    1033,
+    1034,
+    1035,
+    1036,
+    1037,
+    1038,
+    1039,
+    1040,
+    1041,
+    1042,
+    1043,
+    1044,
+    1045,
+    1046,
+    1047,
+    1048,
+    1049,
+    1050,
+    1051,
+    1052,
+    1053,
+    1054,
+    1055,
+    1056,
+    1057,
+    1058,
+    1059,
+    1060,
+    1061,
+    1062,
+    1063,
+    1064,
+    1065,
+    1066,
+    1067,
+    1068,
+    1069,
+    1070,
+    1071,
+    1072,
+    1073,
+    1074,
+    1075,
+    1076,
+    1077,
+    1078,
+    1079,
+    1080,
+    1081,
+    1082,
+    1083,
+    1084,
+    1085,
+    1086,
+    1087,
+    1088,
+    1089,
+    1090,
+    1091,
+    1092,
+    1093,
+    1094,
+    1095,
+    1096,
+    1097,
+    1098,
+    1099,
+    1100,
+    1101,
+    1102,
+    1103,
+    1104,
+    1105,
+    1106,
+    1107,
+    1108,
+    1109,
+    1110,
+    1111,
+    1112,
+    1113,
+    1114,
+    1115,
+    1116,
+    1117,
+    1118,
+    1119,
+    1120,
+    1121,
+    1122,
+    1123,
+    1124,
+    1125,
+    1126,
+    1127,
+    1128,
+    1129,
+    1130,
+    1131,
+    1132,
+    1133,
+    1134,
+    1135,
+    1136,
+    1137,
+    1138,
+    1139,
+    1140,
+    1141,
+    1142,
+    1143,
+    1144,
+    1145,
+    1146,
+    1147,
+    1148,
+    1149,
+    1150,
+    1151,
+    1152,
+    1153,
+    1154,
+    1155,
+    1156,
+    1157,
+    1158,
+    1159,
+    1160,
+    1161,
+    1162,
+    1163,
+    1164,
+    1165,
+    1166,
+    1167,
+    1168,
+    1169,
+    1170,
+    1171,
+    1172,
+    1173,
+    1174,
+    1175,
+    1176,
+    1177,
+    1178,
+    1179,
+    1180,
+    1181,
+    1182,
+    1183,
+    1184,
+    1185,
+    1186,
+    1187,
+    1188,
+    1189,
+    1190,
+    1191,
+    1192,
+    1193,
+    1194,
+    1195,
+    1196,
+    1197,
+    1198,
+    1199,
+    1200,
+    1201,
+    1202
+   ],
+   "max": 5.0,
+   "ok": [
+    [
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70,
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87,
+     88,
+     89,
+     90,
+     91,
+     92,
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99,
+     100,
+     101,
+     102,
+     103,
+     104,
+     105,
+     106,
+     107,
+     108,
+     109,
+     110,
+     111,
+     112,
+     113,
+     114,
+     115,
+     116,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143,
+     144,
+     145,
+     146,
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159,
+     160,
+     161,
+     162,
+     163,
+     164,
+     165,
+     166,
+     167,
+     168,
+     169,
+     170,
+     171,
+     172,
+     173,
+     174,
+     175,
+     176,
+     177,
+     178,
+     179,
+     180,
+     181,
+     182,
+     183,
+     184,
+     185,
+     186,
+     187,
+     188,
+     189,
+     190,
+     191,
+     192,
+     193,
+     194,
+     195,
+     196,
+     197,
+     198,
+     199,
+     200,
+     201,
+     202,
+     203,
+     204,
+     205,
+     206,
+     207,
+     208,
+     209,
+     210,
+     211,
+     212,
+     213,
+     214,
+     215,
+     216,
+     217,
+     218,
+     219,
+     220,
+     221,
+     222,
+     223,
+     224,
+     225,
+     226,
+     227,
+     228,
+     229,
+     230,
+     231,
+     232,
+     233,
+     234,
+     235,
+     236,
+     237,
+     238,
+     239,
+     240,
+     241,
+     242,
+     243,
+     244,
+     245,
+     246,
+     247,
+     248,
+     249,
+     250,
+     251,
+     252,
+     253,
+     254,
+     255,
+     256,
+     257,
+     258,
+     259,
+     260,
+     261,
+     262,
+     263,
+     264,
+     265,
+     266,
+     267,
+     268,
+     269,
+     270,
+     271,
+     272,
+     273,
+     274,
+     275,
+     276,
+     277,
+     278,
+     279,
+     280,
+     281,
+     282,
+     283,
+     284,
+     285,
+     286,
+     287,
+     288,
+     289,
+     290,
+     291,
+     292,
+     293,
+     294,
+     295,
+     296,
+     297,
+     298,
+     299,
+     300,
+     301,
+     302,
+     303,
+     304,
+     305,
+     306,
+     307,
+     308,
+     309,
+     310,
+     311,
+     312,
+     313,
+     314,
+     315,
+     316,
+     317,
+     318,
+     319,
+     320,
+     321,
+     322,
+     323,
+     324,
+     325,
+     326,
+     327,
+     328,
+     329,
+     330,
+     331,
+     332,
+     333,
+     334,
+     335,
+     336,
+     337,
+     338,
+     339,
+     340,
+     341,
+     342,
+     343,
+     344,
+     345,
+     346,
+     347,
+     348,
+     349,
+     350,
+     351,
+     352,
+     353,
+     354,
+     355,
+     356,
+     357,
+     358,
+     359,
+     360,
+     361,
+     362,
+     363,
+     364,
+     365,
+     366,
+     367,
+     368,
+     369,
+     370,
+     371,
+     372,
+     373,
+     374,
+     375,
+     376,
+     377,
+     378,
+     379,
+     380,
+     381,
+     382,
+     383,
+     384,
+     385,
+     386,
+     387,
+     388,
+     389,
+     390,
+     391,
+     392,
+     393,
+     394,
+     395,
+     396,
+     397,
+     398,
+     399,
+     400,
+     401,
+     402,
+     403,
+     404,
+     405,
+     406,
+     407,
+     408,
+     409,
+     410,
+     411,
+     412,
+     413,
+     414,
+     415,
+     416,
+     417,
+     418,
+     419,
+     420,
+     421,
+     422,
+     423,
+     424,
+     425,
+     426,
+     427,
+     428,
+     429,
+     430,
+     431,
+     432,
+     433,
+     434,
+     435,
+     436,
+     437,
+     438,
+     439,
+     440,
+     441,
+     442,
+     443,
+     444,
+     445,
+     446,
+     447,
+     448,
+     449,
+     450,
+     451,
+     452,
+     453,
+     454,
+     455,
+     456,
+     457,
+     458,
+     459,
+     460,
+     461,
+     462,
+     463,
+     464,
+     465,
+     466,
+     467,
+     468,
+     469,
+     470,
+     471,
+     472,
+     473,
+     474,
+     475,
+     476,
+     477,
+     478,
+     479,
+     480,
+     481,
+     482,
+     483,
+     484,
+     485,
+     486,
+     487,
+     488,
+     489,
+     490,
+     491,
+     492,
+     493,
+     494,
+     495,
+     496,
+     497,
+     498,
+     499,
+     500,
+     501,
+     502,
+     503,
+     504,
+     505,
+     506,
+     507,
+     508,
+     509,
+     510,
+     511,
+     512,
+     513,
+     514,
+     515,
+     516,
+     517,
+     518,
+     519,
+     520,
+     521,
+     522,
+     523,
+     524,
+     525,
+     526,
+     527,
+     528,
+     529,
+     530,
+     531,
+     532,
+     533,
+     534,
+     535,
+     536,
+     537,
+     538,
+     539,
+     540,
+     541,
+     542,
+     543,
+     544,
+     545,
+     546,
+     547,
+     548,
+     549,
+     550,
+     551,
+     552,
+     553,
+     554,
+     555,
+     556,
+     557,
+     558,
+     559,
+     560,
+     561,
+     562,
+     563,
+     564,
+     565,
+     566,
+     567,
+     568,
+     569,
+     570,
+     571,
+     572,
+     573,
+     574,
+     575,
+     576,
+     577,
+     578,
+     579,
+     580,
+     581,
+     582,
+     583,
+     584,
+     585,
+     586,
+     587,
+     588,
+     589,
+     590,
+     591,
+     592,
+     593,
+     594,
+     595,
+     596,
+     597,
+     598,
+     599,
+     600,
+     601,
+     602,
+     603,
+     604,
+     605,
+     606,
+     607,
+     608,
+     609,
+     610,
+     611,
+     612,
+     613,
+     614,
+     615,
+     616,
+     617,
+     618,
+     619,
+     620,
+     621,
+     622,
+     623,
+     624,
+     625,
+     626,
+     627,
+     628,
+     629,
+     630,
+     631,
+     632,
+     633,
+     634,
+     635,
+     636,
+     637,
+     638,
+     639,
+     640,
+     641,
+     642,
+     643,
+     644,
+     645,
+     646,
+     647,
+     648,
+     649,
+     650,
+     651,
+     652,
+     653,
+     654,
+     655,
+     656,
+     657,
+     658,
+     659,
+     660,
+     661,
+     662,
+     663,
+     664,
+     665,
+     666,
+     667,
+     668,
+     669,
+     670,
+     671,
+     672,
+     673,
+     674,
+     675,
+     676,
+     677,
+     678,
+     679,
+     680,
+     681,
+     682,
+     683,
+     684,
+     685,
+     686,
+     687,
+     688,
+     689,
+     690,
+     691,
+     692,
+     693,
+     694,
+     695,
+     696,
+     697,
+     698,
+     699,
+     700,
+     701,
+     702,
+     703,
+     704,
+     705,
+     706,
+     707,
+     708,
+     709,
+     710,
+     711,
+     712,
+     713,
+     714,
+     715,
+     716,
+     717,
+     718,
+     719,
+     720,
+     721,
+     722,
+     723,
+     724,
+     725,
+     726,
+     727,
+     728,
+     729,
+     730,
+     731,
+     732,
+     733,
+     734,
+     735,
+     736,
+     737,
+     738,
+     739,
+     740,
+     741,
+     742,
+     743,
+     744,
+     745,
+     746,
+     747,
+     748,
+     749,
+     750,
+     751,
+     752,
+     753,
+     754,
+     755,
+     756,
+     757,
+     758,
+     759,
+     760,
+     761,
+     762,
+     763,
+     764,
+     765,
+     766,
+     767,
+     768,
+     769,
+     770,
+     771,
+     772,
+     773,
+     774,
+     775,
+     776,
+     777,
+     778,
+     779,
+     780,
+     781,
+     782,
+     783,
+     784,
+     785,
+     786,
+     787,
+     788,
+     789,
+     790,
+     791,
+     792,
+     793,
+     794,
+     795,
+     796,
+     797,
+     798,
+     799,
+     800,
+     801,
+     802,
+     803,
+     804,
+     805,
+     806,
+     807,
+     808,
+     809,
+     810,
+     811,
+     812,
+     813,
+     814,
+     815,
+     816,
+     817,
+     818,
+     819,
+     820,
+     821,
+     822,
+     823,
+     824,
+     825,
+     826,
+     827,
+     828,
+     829,
+     830,
+     831,
+     832,
+     833,
+     834,
+     835,
+     836,
+     837,
+     838,
+     839,
+     840,
+     841,
+     842,
+     843,
+     844,
+     845,
+     846,
+     847,
+     848,
+     849,
+     850,
+     851,
+     852,
+     853,
+     854,
+     855,
+     856,
+     857,
+     858,
+     859,
+     860,
+     861,
+     862,
+     863,
+     864,
+     865,
+     866,
+     867,
+     868,
+     869,
+     870,
+     871,
+     872,
+     873,
+     874,
+     875,
+     876,
+     877,
+     878,
+     879,
+     880,
+     881,
+     882,
+     883,
+     884,
+     885,
+     886,
+     887,
+     888,
+     889,
+     890,
+     891,
+     892,
+     893,
+     894,
+     895,
+     896,
+     897,
+     898,
+     899,
+     900,
+     901,
+     902,
+     903,
+     904,
+     905,
+     906,
+     907,
+     908,
+     909,
+     910,
+     911,
+     912,
+     913,
+     914,
+     915,
+     916,
+     917,
+     918,
+     919,
+     920,
+     921,
+     922,
+     923,
+     924,
+     925,
+     926,
+     927,
+     928,
+     929,
+     930,
+     931,
+     932,
+     933,
+     934,
+     935,
+     936,
+     937,
+     938,
+     939,
+     940,
+     941,
+     942,
+     943,
+     944,
+     945,
+     946,
+     947,
+     948,
+     949,
+     950,
+     951,
+     952,
+     953,
+     954,
+     955,
+     956,
+     957,
+     958,
+     959,
+     960,
+     961,
+     962,
+     963,
+     964,
+     965,
+     966,
+     967,
+     968,
+     969,
+     970,
+     971,
+     972,
+     973,
+     974,
+     975,
+     976,
+     977,
+     978,
+     979,
+     980,
+     981,
+     982,
+     983,
+     984,
+     985,
+     986,
+     987,
+     988,
+     989,
+     990,
+     991,
+     992,
+     993,
+     994,
+     995,
+     996,
+     997,
+     998,
+     999,
+     1000,
+     1001,
+     1002,
+     1003,
+     1004,
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010,
+     1011,
+     1012,
+     1013,
+     1014,
+     1015,
+     1016,
+     1017,
+     1018,
+     1019,
+     1020,
+     1021,
+     1022,
+     1023,
+     1024,
+     1025,
+     1026,
+     1027,
+     1028,
+     1029,
+     1030,
+     1031,
+     1032,
+     1033,
+     1034,
+     1035,
+     1036,
+     1037,
+     1038,
+     1039,
+     1040,
+     1041,
+     1042,
+     1043,
+     1044,
+     1045,
+     1046,
+     1047,
+     1048,
+     1049,
+     1050,
+     1051,
+     1052,
+     1053,
+     1054,
+     1055,
+     1056,
+     1057,
+     1058,
+     1059,
+     1060,
+     1061,
+     1062,
+     1063,
+     1064,
+     1065,
+     1066,
+     1067,
+     1068,
+     1069,
+     1070,
+     1071,
+     1072,
+     1073,
+     1074,
+     1075,
+     1076,
+     1077,
+     1078,
+     1079,
+     1080,
+     1081,
+     1082,
+     1083,
+     1084,
+     1085,
+     1086,
+     1087,
+     1088,
+     1089,
+     1090,
+     1091,
+     1092,
+     1093,
+     1094,
+     1095,
+     1096,
+     1097,
+     1098,
+     1099,
+     1100,
+     1101,
+     1102,
+     1103,
+     1104,
+     1105,
+     1106,
+     1107,
+     1108,
+     1109,
+     1110,
+     1111,
+     1112,
+     1113,
+     1114,
+     1115,
+     1116,
+     1117,
+     1118,
+     1119,
+     1120,
+     1121,
+     1122,
+     1123,
+     1124,
+     1125,
+     1126,
+     1127,
+     1128,
+     1129,
+     1130,
+     1131,
+     1132,
+     1133,
+     1134,
+     1135,
+     1136,
+     1137,
+     1138,
+     1139,
+     1140,
+     1141,
+     1142,
+     1143,
+     1144,
+     1145,
+     1146,
+     1147,
+     1148,
+     1149,
+     1150,
+     1151,
+     1152,
+     1153,
+     1154,
+     1155,
+     1156,
+     1157,
+     1158,
+     1159,
+     1160,
+     1161,
+     1162,
+     1163,
+     1164,
+     1165,
+     1166,
+     1167,
+     1168,
+     1169,
+     1170,
+     1171,
+     1172,
+     1173,
+     1174,
+     1175,
+     1176,
+     1177,
+     1178,
+     1179,
+     1180,
+     1181,
+     1182,
+     1183,
+     1184,
+     1185,
+     1186,
+     1187,
+     1188,
+     1189,
+     1190,
+     1191,
+     1192,
+     1193,
+     1194,
+     1195,
+     1196,
+     1197,
+     1198,
+     1199,
+     1200,
+     1201,
+     1202
+    ],
+    4
+   ]
+  },
+  {
+   "bad_width": true,
+   "error": [
+    "ValueError",
+    "invalid literal for int() with base 10: 'wide'"
+   ],
+   "ids": [
+    1
+   ],
+   "max": 1.0,
+   "orient": "VERTICAL"
+  },
+  {
+   "bad_width": true,
+   "error": [
+    "ValueError",
+    "invalid literal for int() with base 10: 'wide'"
+   ],
+   "ids": [
+    1
+   ],
+   "max": 1.0,
+   "orient": "BOTH"
+  },
+  {
+   "bad_width": true,
+   "ids": [
+    1
+   ],
+   "max": null,
+   "ok": [
+    [
+     1
+    ],
+    0
+   ],
+   "orient": "BOTH"
+  }
+ ],
+ "rows": [
+  "INSERT INTO media(source_channel,source_message_id,filename,duration,width,height) VALUES('-1002',1,'v1.mp4',600,1920,1080)",
+  "INSERT INTO media(source_channel,source_message_id,filename,duration,width,height) VALUES('-1002',2,'v2.mp4',3000,1080,1920)",
+  "INSERT INTO media(source_channel,source_message_id,filename,duration,width,height) VALUES('-1002',3,'v3.mp4',0,0,0)",
+  "INSERT INTO media(source_channel,source_message_id,filename,duration,width,height) VALUES('-1002',4,'v4.mp4','abc',720,1280)",
+  "INSERT INTO media(source_channel,source_message_id,filename,duration,width,height) VALUES('-1002',5,'v5.mp4',59.9,3840,2160)",
+  "INSERT INTO media(source_channel,source_message_id,filename,duration,width,height) VALUES('-1002',6,'v6.mp4',120,640,360)",
+  "INSERT INTO media(source_channel,source_message_id,filename,duration,width,height) VALUES('-1002',7,'v7.mp4',NULL,NULL,NULL)",
+  "INSERT INTO media(source_channel,source_message_id,filename,duration,width,height) VALUES('-1002',8,'v8.mp4',7200,1280,1280)",
+  "INSERT INTO media(source_channel,source_message_id,filename,duration,width,height) VALUES('-1009',9,'v9.mp4',30,1080,1920)",
+  "INSERT INTO media(source_channel,source_message_id,filename,duration,width,height) VALUES('-1002',10,'v10.mp4','1e400',100,50)",
+  "INSERT INTO media(source_channel,source_message_id,filename,duration,width,height) VALUES('-1002',11,'v11.mp4',30,'1080','1920.0')",
+  "INSERT INTO media(source_channel,source_message_id,filename,duration,width,height) VALUES('-1002',12,'v12.mp4',10,1,1)"
+ ],
+ "savers": [
+  {
+   "every_items": 3,
+   "every_seconds": 100.0,
+   "log": [
+    [
+     "item",
+     0
+    ],
+    [
+     "item",
+     0
+    ],
+    [
+     "save",
+     0.0
+    ],
+    [
+     "item",
+     1
+    ],
+    [
+     "item",
+     1
+    ],
+    [
+     "item",
+     1
+    ],
+    [
+     "save",
+     0.0
+    ],
+    [
+     "item",
+     2
+    ],
+    [
+     "item",
+     2
+    ],
+    [
+     "save",
+     0.0
+    ],
+    [
+     "flush",
+     3
+    ],
+    [
+     "flush",
+     3
+    ]
+   ],
+   "ticks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "every_items": 200,
+   "every_seconds": 5.0,
+   "log": [
+    [
+     "item",
+     0
+    ],
+    [
+     "save",
+     6.0
+    ],
+    [
+     "item",
+     1
+    ],
+    [
+     "save",
+     20.0
+    ],
+    [
+     "item",
+     2
+    ],
+    [
+     "item",
+     2
+    ],
+    [
+     "item",
+     2
+    ],
+    [
+     "item",
+     2
+    ],
+    [
+     "save",
+     31.0
+    ],
+    [
+     "flush",
+     3
+    ],
+    [
+     "flush",
+     3
+    ]
+   ],
+   "ticks": [
+    1,
+    2,
+    3,
+    4,
+    10,
+    11
+   ]
+  },
+  {
+   "every_items": 1,
+   "every_seconds": 0.0,
+   "log": [
+    [
+     "save",
+     0.0
+    ],
+    [
+     "item",
+     1
+    ],
+    [
+     "save",
+     0.0
+    ],
+    [
+     "item",
+     2
+    ],
+    [
+     "flush",
+     2
+    ],
+    [
+     "flush",
+     2
+    ]
+   ],
+   "ticks": [
+    0,
+    0
+   ]
+  },
+  {
+   "every_items": 5,
+   "every_seconds": 2.0,
+   "log": [
+    [
+     "item",
+     0
+    ],
+    [
+     "item",
+     0
+    ],
+    [
+     "item",
+     0
+    ],
+    [
+     "save",
+     5.4
+    ],
+    [
+     "item",
+     1
+    ],
+    [
+     "item",
+     1
+    ],
+    [
+     "save",
+     5.4
+    ],
+    [
+     "flush",
+     2
+    ],
+    [
+     "flush",
+     2
+    ]
+   ],
+   "ticks": [
+    0.5,
+    0.5,
+    1.0,
+    0.4,
+    3.0
+   ]
+  }
+ ],
+ "schema": [
+  "CREATE TABLE media (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                source_channel TEXT,\n                source_message_id INTEGER,\n                filename TEXT,\n                title TEXT,\n                size INTEGER,\n                duration REAL,\n                width INTEGER,\n                height INTEGER,\n                fps REAL,\n                bitrate INTEGER,\n                codec TEXT,\n                audio_codec TEXT,\n                orientation TEXT,\n                resolution_category TEXT,\n                streamable INTEGER,\n                thumbnail_message_id INTEGER,\n                thumbnail_status TEXT,\n                caption TEXT,\n                identity_key TEXT,\n                oshash TEXT,\n                upload_date TEXT,\n                release_date TEXT,\n                favorite INTEGER DEFAULT 0,\n                status TEXT,\n                created_at TEXT,\n                updated_at TEXT, metadata_source TEXT, provider_scene_id TEXT, provider_updated_at TEXT, metadata_synced_at TEXT, scene_type TEXT, site_name TEXT, site_url TEXT, provider_url TEXT, provider_payload TEXT, identification_state TEXT, video_phash TEXT, uploaded_oshash TEXT, uploaded_probe_json TEXT,\n                UNIQUE(source_channel, source_message_id)\n            )",
+  "CREATE INDEX idx_media_channel_msg ON media(source_channel, source_message_id)",
+  "CREATE INDEX idx_media_duration_id ON media(duration DESC, id DESC)",
+  "CREATE INDEX idx_media_effective_date_id ON media(COALESCE(NULLIF(upload_date,''),created_at) DESC, id DESC)",
+  "CREATE INDEX idx_media_favorite_upload_date_id ON media(favorite, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_filename_nocase ON media(filename COLLATE NOCASE, id)",
+  "CREATE INDEX idx_media_height_upload_date_id ON media(height, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_identification_state ON media(identification_state)",
+  "CREATE INDEX idx_media_identity ON media(identity_key)",
+  "CREATE INDEX idx_media_metadata_source ON media(metadata_source)",
+  "CREATE INDEX idx_media_resolution ON media(resolution_category)",
+  "CREATE INDEX idx_media_resolution_upload_date_id ON media(resolution_category, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_size_id ON media(size DESC, id DESC)",
+  "CREATE INDEX idx_media_source_channel_date ON media(source_channel, upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_source_effective_date_id ON media(source_channel, COALESCE(NULLIF(upload_date,''),created_at) DESC, id DESC)",
+  "CREATE INDEX idx_media_thumbnail_status_id ON media(thumbnail_status, id)",
+  "CREATE INDEX idx_media_thumbnail_updated ON media(thumbnail_status, updated_at)",
+  "CREATE INDEX idx_media_upload ON media(upload_date)",
+  "CREATE INDEX idx_media_upload_date_id ON media(upload_date DESC, id DESC)",
+  "CREATE INDEX idx_media_video_phash ON media(video_phash)"
+ ]
+}

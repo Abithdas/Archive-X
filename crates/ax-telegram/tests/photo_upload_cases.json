@@ -1,0 +1,2584 @@
+{
+ "documents": [
+  {
+   "attributes": [],
+   "file_name": "a/b/c.jpg",
+   "name": "c.jpg"
+  },
+  {
+   "attributes": [
+    "ignored.png"
+   ],
+   "file_name": "C:\\x\\y.png",
+   "name": "y.png"
+  },
+  {
+   "attributes": [
+    null,
+    "",
+    "from_attribute.jpg",
+    "second.jpg"
+   ],
+   "file_name": null,
+   "name": "from_attribute.jpg"
+  },
+  {
+   "attributes": [
+    "x\\y\\z.webp"
+   ],
+   "file_name": "",
+   "name": "z.webp"
+  },
+  {
+   "attributes": [],
+   "file_name": null,
+   "name": ""
+  },
+  {
+   "attributes": [
+    null
+   ],
+   "file_name": null,
+   "name": ""
+  },
+  {
+   "attributes": [],
+   "file_name": "trailing/",
+   "name": ""
+  },
+  {
+   "attributes": null,
+   "file_name": null,
+   "name": ""
+  }
+ ],
+ "extensions": [
+  ".3fr",
+  ".ari",
+  ".arw",
+  ".avif",
+  ".bay",
+  ".bmp",
+  ".cap",
+  ".cr2",
+  ".cr3",
+  ".dcr",
+  ".dcs",
+  ".dib",
+  ".dng",
+  ".drf",
+  ".eip",
+  ".erf",
+  ".fff",
+  ".gif",
+  ".gpr",
+  ".heic",
+  ".heif",
+  ".ico",
+  ".iiq",
+  ".j2k",
+  ".jfi",
+  ".jfif",
+  ".jif",
+  ".jp2",
+  ".jpe",
+  ".jpeg",
+  ".jpf",
+  ".jpg",
+  ".jpm",
+  ".jpx",
+  ".jxl",
+  ".k25",
+  ".kdc",
+  ".mdc",
+  ".mef",
+  ".mj2",
+  ".mos",
+  ".mrw",
+  ".nef",
+  ".nrw",
+  ".orf",
+  ".pef",
+  ".png",
+  ".raf",
+  ".raw",
+  ".rw2",
+  ".rwl",
+  ".rwz",
+  ".srw",
+  ".tif",
+  ".tiff",
+  ".webp",
+  ".x3f"
+ ],
+ "fingerprints": [
+  {
+   "fingerprint": {
+    "mtime_ns": 1700000000123456700,
+    "path": "<folder>/tree/a/deep/photo.jpg",
+    "sha256": "7d471e4af16db5a30ce10aebbc29f5178b2edbad6c7dc2e8ff8ee6e4848a726f",
+    "size": 1280000
+   },
+   "key": "<folder>/tree/a/deep/photo.jpg|1280000|1700000000123456700|7d471e4af16db5a30ce10aebbc29f5178b2edbad6c7dc2e8ff8ee6e4848a726f",
+   "name": "photo.jpg"
+  },
+  {
+   "error": "File is empty",
+   "name": "empty.jpg"
+  },
+  {
+   "error": "File is no longer available",
+   "name": "missing.jpg"
+  },
+  {
+   "error": "File is no longer available",
+   "name": "."
+  }
+ ],
+ "folders": [
+  {
+   "found": {
+    "False": [
+     "<folder>/B.JPG",
+     "<folder>/a-c.png",
+     "<folder>/a.jpg",
+     "<folder>/photo.Heic",
+     "<folder>/raw.CR2"
+    ],
+    "True": [
+     "<folder>/B.JPG",
+     "<folder>/Z/z.JPEG",
+     "<folder>/a/b.jpg",
+     "<folder>/a/c.webp",
+     "<folder>/a/deep/d.tiff",
+     "<folder>/a-c.png",
+     "<folder>/a.jpg",
+     "<folder>/photo.Heic",
+     "<folder>/raw.CR2"
+    ]
+   },
+   "label": "the tree",
+   "scan": {
+    "direct_count": 5,
+    "direct_extensions": {
+     "(no extension)": 1,
+     ".cr2": 1,
+     ".gz": 1,
+     ".heic": 1,
+     ".jpg": 2,
+     ".png": 1,
+     ".txt": 2
+    },
+    "direct_file_count": 9,
+    "direct_samples": [
+     "B.JPG",
+     "a-c.png",
+     "a.jpg",
+     "photo.Heic",
+     "raw.CR2"
+    ],
+    "folder": "<folder>/tree",
+    "nested_count": 4,
+    "nested_samples": [
+     "Z/z.JPEG",
+     "a/b.jpg",
+     "a/c.webp",
+     "a/deep/d.tiff"
+    ],
+    "recursive_count": 9,
+    "recursive_extensions": {
+     "(no extension)": 2,
+     ".bak": 1,
+     ".cr2": 1,
+     ".gz": 1,
+     ".heic": 1,
+     ".jpeg": 1,
+     ".jpg": 3,
+     ".png": 1,
+     ".tiff": 1,
+     ".txt": 2,
+     ".webp": 1
+    },
+    "recursive_file_count": 15,
+    "supported_extensions": [
+     ".3fr",
+     ".ari",
+     ".arw",
+     ".avif",
+     ".bay",
+     ".bmp",
+     ".cap",
+     ".cr2",
+     ".cr3",
+     ".dcr",
+     ".dcs",
+     ".dib",
+     ".dng",
+     ".drf",
+     ".eip",
+     ".erf",
+     ".fff",
+     ".gif",
+     ".gpr",
+     ".heic",
+     ".heif",
+     ".ico",
+     ".iiq",
+     ".j2k",
+     ".jfi",
+     ".jfif",
+     ".jif",
+     ".jp2",
+     ".jpe",
+     ".jpeg",
+     ".jpf",
+     ".jpg",
+     ".jpm",
+     ".jpx",
+     ".jxl",
+     ".k25",
+     ".kdc",
+     ".mdc",
+     ".mef",
+     ".mj2",
+     ".mos",
+     ".mrw",
+     ".nef",
+     ".nrw",
+     ".orf",
+     ".pef",
+     ".png",
+     ".raf",
+     ".raw",
+     ".rw2",
+     ".rwl",
+     ".rwz",
+     ".srw",
+     ".tif",
+     ".tiff",
+     ".webp",
+     ".x3f"
+    ]
+   }
+  },
+  {
+   "found": {
+    "False": [
+     "<folder>/b.jpg",
+     "<folder>/c.webp"
+    ],
+    "True": [
+     "<folder>/b.jpg",
+     "<folder>/c.webp",
+     "<folder>/deep/d.tiff"
+    ]
+   },
+   "label": "a nested folder",
+   "scan": {
+    "direct_count": 2,
+    "direct_extensions": {
+     ".bak": 1,
+     ".jpg": 1,
+     ".webp": 1
+    },
+    "direct_file_count": 3,
+    "direct_samples": [
+     "b.jpg",
+     "c.webp"
+    ],
+    "folder": "<folder>/tree/a",
+    "nested_count": 1,
+    "nested_samples": [
+     "deep/d.tiff"
+    ],
+    "recursive_count": 3,
+    "recursive_extensions": {
+     "(no extension)": 1,
+     ".bak": 1,
+     ".jpg": 1,
+     ".tiff": 1,
+     ".webp": 1
+    },
+    "recursive_file_count": 5,
+    "supported_extensions": [
+     ".3fr",
+     ".ari",
+     ".arw",
+     ".avif",
+     ".bay",
+     ".bmp",
+     ".cap",
+     ".cr2",
+     ".cr3",
+     ".dcr",
+     ".dcs",
+     ".dib",
+     ".dng",
+     ".drf",
+     ".eip",
+     ".erf",
+     ".fff",
+     ".gif",
+     ".gpr",
+     ".heic",
+     ".heif",
+     ".ico",
+     ".iiq",
+     ".j2k",
+     ".jfi",
+     ".jfif",
+     ".jif",
+     ".jp2",
+     ".jpe",
+     ".jpeg",
+     ".jpf",
+     ".jpg",
+     ".jpm",
+     ".jpx",
+     ".jxl",
+     ".k25",
+     ".kdc",
+     ".mdc",
+     ".mef",
+     ".mj2",
+     ".mos",
+     ".mrw",
+     ".nef",
+     ".nrw",
+     ".orf",
+     ".pef",
+     ".png",
+     ".raf",
+     ".raw",
+     ".rw2",
+     ".rwl",
+     ".rwz",
+     ".srw",
+     ".tif",
+     ".tiff",
+     ".webp",
+     ".x3f"
+    ]
+   }
+  },
+  {
+   "found": {
+    "False": {
+     "error": "FileNotFoundError"
+    },
+    "True": []
+   },
+   "label": "a folder that is not there",
+   "scan": {
+    "direct_count": 0,
+    "direct_extensions": {},
+    "direct_file_count": 0,
+    "direct_samples": [],
+    "folder": "<folder>/missing",
+    "nested_count": 0,
+    "nested_samples": [],
+    "recursive_count": 0,
+    "recursive_extensions": {},
+    "recursive_file_count": 0,
+    "scan_error": "FileNotFoundError: [Errno 2] No such file or directory: '<folder>'",
+    "supported_extensions": [
+     ".3fr",
+     ".ari",
+     ".arw",
+     ".avif",
+     ".bay",
+     ".bmp",
+     ".cap",
+     ".cr2",
+     ".cr3",
+     ".dcr",
+     ".dcs",
+     ".dib",
+     ".dng",
+     ".drf",
+     ".eip",
+     ".erf",
+     ".fff",
+     ".gif",
+     ".gpr",
+     ".heic",
+     ".heif",
+     ".ico",
+     ".iiq",
+     ".j2k",
+     ".jfi",
+     ".jfif",
+     ".jif",
+     ".jp2",
+     ".jpe",
+     ".jpeg",
+     ".jpf",
+     ".jpg",
+     ".jpm",
+     ".jpx",
+     ".jxl",
+     ".k25",
+     ".kdc",
+     ".mdc",
+     ".mef",
+     ".mj2",
+     ".mos",
+     ".mrw",
+     ".nef",
+     ".nrw",
+     ".orf",
+     ".pef",
+     ".png",
+     ".raf",
+     ".raw",
+     ".rw2",
+     ".rwl",
+     ".rwz",
+     ".srw",
+     ".tif",
+     ".tiff",
+     ".webp",
+     ".x3f"
+    ]
+   }
+  },
+  {
+   "found": {
+    "False": {
+     "error": "NotADirectoryError"
+    },
+    "True": []
+   },
+   "label": "a file",
+   "scan": {
+    "direct_count": 0,
+    "direct_extensions": {},
+    "direct_file_count": 0,
+    "direct_samples": [],
+    "folder": "<folder>/tree/a.jpg",
+    "nested_count": 0,
+    "nested_samples": [],
+    "recursive_count": 0,
+    "recursive_extensions": {},
+    "recursive_file_count": 0,
+    "scan_error": "NotADirectoryError: [Errno 20] Not a directory: '<folder>'",
+    "supported_extensions": [
+     ".3fr",
+     ".ari",
+     ".arw",
+     ".avif",
+     ".bay",
+     ".bmp",
+     ".cap",
+     ".cr2",
+     ".cr3",
+     ".dcr",
+     ".dcs",
+     ".dib",
+     ".dng",
+     ".drf",
+     ".eip",
+     ".erf",
+     ".fff",
+     ".gif",
+     ".gpr",
+     ".heic",
+     ".heif",
+     ".ico",
+     ".iiq",
+     ".j2k",
+     ".jfi",
+     ".jfif",
+     ".jif",
+     ".jp2",
+     ".jpe",
+     ".jpeg",
+     ".jpf",
+     ".jpg",
+     ".jpm",
+     ".jpx",
+     ".jxl",
+     ".k25",
+     ".kdc",
+     ".mdc",
+     ".mef",
+     ".mj2",
+     ".mos",
+     ".mrw",
+     ".nef",
+     ".nrw",
+     ".orf",
+     ".pef",
+     ".png",
+     ".raf",
+     ".raw",
+     ".rw2",
+     ".rwl",
+     ".rwz",
+     ".srw",
+     ".tif",
+     ".tiff",
+     ".webp",
+     ".x3f"
+    ]
+   }
+  }
+ ],
+ "names": [
+  {
+   "name": "",
+   "normal": "",
+   "signature": [
+    "",
+    ""
+   ]
+  },
+  {
+   "name": " ",
+   "normal": "",
+   "signature": [
+    "",
+    ""
+   ]
+  },
+  {
+   "name": "a",
+   "normal": "a",
+   "signature": [
+    "",
+    "a"
+   ]
+  },
+  {
+   "name": "photo.jpg",
+   "normal": "photo.jpg",
+   "signature": [
+    ".jpg",
+    "photo"
+   ]
+  },
+  {
+   "name": "Photo.JPG",
+   "normal": "Photo.JPG",
+   "signature": [
+    ".jpg",
+    "photo"
+   ]
+  },
+  {
+   "name": " spaced name .png ",
+   "normal": "spaced name .png",
+   "signature": [
+    ".png",
+    "spacedname"
+   ]
+  },
+  {
+   "name": "IMG_20240101_123456.jpg",
+   "normal": "IMG_20240101_123456.jpg",
+   "signature": [
+    ".jpg",
+    "img20240101123456"
+   ]
+  },
+  {
+   "name": "IMG_20240101_123456 (1).jpg",
+   "normal": "IMG_20240101_123456 (1).jpg",
+   "signature": [
+    ".jpg",
+    "img202401011234561"
+   ]
+  },
+  {
+   "name": "img-20240101-123456.JPG",
+   "normal": "img-20240101-123456.JPG",
+   "signature": [
+    ".jpg",
+    "img20240101123456"
+   ]
+  },
+  {
+   "name": "IMG_20240101_123457.jpg",
+   "normal": "IMG_20240101_123457.jpg",
+   "signature": [
+    ".jpg",
+    "img20240101123457"
+   ]
+  },
+  {
+   "name": "img_20240101_123456.jpeg",
+   "normal": "img_20240101_123456.jpeg",
+   "signature": [
+    ".jpeg",
+    "img20240101123456"
+   ]
+  },
+  {
+   "name": "folder/IMG_20240101_123456.jpg",
+   "normal": "folder/IMG_20240101_123456.jpg",
+   "signature": [
+    ".jpg",
+    "img20240101123456"
+   ]
+  },
+  {
+   "name": "C:\\Users\\x\\IMG_20240101_123456.jpg",
+   "normal": "C:\\Users\\x\\IMG_20240101_123456.jpg",
+   "signature": [
+    ".jpg",
+    "img20240101123456"
+   ]
+  },
+  {
+   "name": "Straße_Sommerurlaub.png",
+   "normal": "Straße_Sommerurlaub.png",
+   "signature": [
+    ".png",
+    "strassesommerurlaub"
+   ]
+  },
+  {
+   "name": "STRASSE_SOMMERURLAUB.png",
+   "normal": "STRASSE_SOMMERURLAUB.png",
+   "signature": [
+    ".png",
+    "strassesommerurlaub"
+   ]
+  },
+  {
+   "name": "ﬁle_name_long_enough.gif",
+   "normal": "ﬁle_name_long_enough.gif",
+   "signature": [
+    ".gif",
+    "filenamelongenough"
+   ]
+  },
+  {
+   "name": "file_name_long_enough.gif",
+   "normal": "file_name_long_enough.gif",
+   "signature": [
+    ".gif",
+    "filenamelongenough"
+   ]
+  },
+  {
+   "name": "Ｆｕｌｌｗｉｄｔｈ１２３４５.jpg",
+   "normal": "Ｆｕｌｌｗｉｄｔｈ１２３４５.jpg",
+   "signature": [
+    ".jpg",
+    "fullwidth12345"
+   ]
+  },
+  {
+   "name": "Fullwidth12345.jpg",
+   "normal": "Fullwidth12345.jpg",
+   "signature": [
+    ".jpg",
+    "fullwidth12345"
+   ]
+  },
+  {
+   "name": "café_photo_2024.jpg",
+   "normal": "café_photo_2024.jpg",
+   "signature": [
+    ".jpg",
+    "caféphoto2024"
+   ]
+  },
+  {
+   "name": "café_photo_2024.jpg",
+   "normal": "café_photo_2024.jpg",
+   "signature": [
+    ".jpg",
+    "caféphoto2024"
+   ]
+  },
+  {
+   "name": "①②③④⑤⑥⑦⑧⑨⑩.png",
+   "normal": "①②③④⑤⑥⑦⑧⑨⑩.png",
+   "signature": [
+    ".png",
+    "12345678910"
+   ]
+  },
+  {
+   "name": "12345678910.png",
+   "normal": "12345678910.png",
+   "signature": [
+    ".png",
+    "12345678910"
+   ]
+  },
+  {
+   "name": "ΣΊΣΥΦΟΣ_ΦΩΤΟ.jpg",
+   "normal": "ΣΊΣΥΦΟΣ_ΦΩΤΟ.jpg",
+   "signature": [
+    ".jpg",
+    "σίσυφοσφωτο"
+   ]
+  },
+  {
+   "name": "σίσυφος_φωτο.jpg",
+   "normal": "σίσυφος_φωτο.jpg",
+   "signature": [
+    ".jpg",
+    "σίσυφοσφωτο"
+   ]
+  },
+  {
+   "name": "İstanbul_photo_1.jpg",
+   "normal": "İstanbul_photo_1.jpg",
+   "signature": [
+    ".jpg",
+    "istanbulphoto1"
+   ]
+  },
+  {
+   "name": "i̇stanbul_photo_1.jpg",
+   "normal": "i̇stanbul_photo_1.jpg",
+   "signature": [
+    ".jpg",
+    "istanbulphoto1"
+   ]
+  },
+  {
+   "name": "日本語の写真ファイル名です.jpg",
+   "normal": "日本語の写真ファイル名です.jpg",
+   "signature": [
+    ".jpg",
+    "日本語の写真ファイル名です"
+   ]
+  },
+  {
+   "name": "日本語の写真ファイル名だよ.jpg",
+   "normal": "日本語の写真ファイル名だよ.jpg",
+   "signature": [
+    ".jpg",
+    "日本語の写真ファイル名だよ"
+   ]
+  },
+  {
+   "name": "name.",
+   "normal": "name.",
+   "signature": [
+    "",
+    "name"
+   ]
+  },
+  {
+   "name": ".hidden",
+   "normal": ".hidden",
+   "signature": [
+    "",
+    "hidden"
+   ]
+  },
+  {
+   "name": "..",
+   "normal": "..",
+   "signature": [
+    "",
+    ""
+   ]
+  },
+  {
+   "name": ".",
+   "normal": ".",
+   "signature": [
+    "",
+    ""
+   ]
+  },
+  {
+   "name": "a.tar.gz",
+   "normal": "a.tar.gz",
+   "signature": [
+    ".gz",
+    "atar"
+   ]
+  },
+  {
+   "name": "x.ß",
+   "normal": "x.ß",
+   "signature": [
+    ".ss",
+    ""
+   ]
+  },
+  {
+   "name": "abcdefghij.ẞ",
+   "normal": "abcdefghij.ẞ",
+   "signature": [
+    ".ss",
+    "abcdefghi"
+   ]
+  },
+  {
+   "name": "abcdefghij.SS",
+   "normal": "abcdefghij.SS",
+   "signature": [
+    ".ss",
+    "abcdefghij"
+   ]
+  },
+  {
+   "name": "a..b",
+   "normal": "a..b",
+   "signature": [
+    ".b",
+    "a"
+   ]
+  },
+  {
+   "name": "...",
+   "normal": "...",
+   "signature": [
+    "",
+    ""
+   ]
+  },
+  {
+   "name": "short.jpg",
+   "normal": "short.jpg",
+   "signature": [
+    ".jpg",
+    "short"
+   ]
+  },
+  {
+   "name": "shorter.jpg",
+   "normal": "shorter.jpg",
+   "signature": [
+    ".jpg",
+    "shorter"
+   ]
+  },
+  {
+   "name": "0123456789",
+   "normal": "0123456789",
+   "signature": [
+    "",
+    "0123456789"
+   ]
+  },
+  {
+   "name": "0123456789.png",
+   "normal": "0123456789.png",
+   "signature": [
+    ".png",
+    "0123456789"
+   ]
+  },
+  {
+   "name": "0123456789.PNG",
+   "normal": "0123456789.PNG",
+   "signature": [
+    ".png",
+    "0123456789"
+   ]
+  },
+  {
+   "name": "0123456789.jpg",
+   "normal": "0123456789.jpg",
+   "signature": [
+    ".jpg",
+    "0123456789"
+   ]
+  },
+  {
+   "name": " padded photo name .jpg",
+   "normal": "padded photo name .jpg",
+   "signature": [
+    ".jpg",
+    "paddedphotoname"
+   ]
+  },
+  {
+   "name": "tab\tname\tlong enough.jpg",
+   "normal": "tab\tname\tlong enough.jpg",
+   "signature": [
+    ".jpg",
+    "tabnamelongenough"
+   ]
+  },
+  {
+   "name": "emoji😀photo_name_x.jpg",
+   "normal": "emoji😀photo_name_x.jpg",
+   "signature": [
+    ".jpg",
+    "emojiphotonamex"
+   ]
+  },
+  {
+   "name": "emoji😃photo_name_x.jpg",
+   "normal": "emoji😃photo_name_x.jpg",
+   "signature": [
+    ".jpg",
+    "emojiphotonamex"
+   ]
+  },
+  {
+   "name": "under_score_only____.jpg",
+   "normal": "under_score_only____.jpg",
+   "signature": [
+    ".jpg",
+    "underscoreonly"
+   ]
+  },
+  {
+   "name": "arabic_٠١٢٣٤٥٦٧٨٩.jpg",
+   "normal": "arabic_٠١٢٣٤٥٦٧٨٩.jpg",
+   "signature": [
+    ".jpg",
+    "arabic٠١٢٣٤٥٦٧٨٩"
+   ]
+  },
+  {
+   "name": "arabic_0123456789.jpg",
+   "normal": "arabic_0123456789.jpg",
+   "signature": [
+    ".jpg",
+    "arabic0123456789"
+   ]
+  },
+  {
+   "name": "Ⅻ_roman_numeral_photo.jpg",
+   "normal": "Ⅻ_roman_numeral_photo.jpg",
+   "signature": [
+    ".jpg",
+    "xiiromannumeralphoto"
+   ]
+  },
+  {
+   "name": "xii_roman_numeral_photo.jpg",
+   "normal": "xii_roman_numeral_photo.jpg",
+   "signature": [
+    ".jpg",
+    "xiiromannumeralphoto"
+   ]
+  },
+  {
+   "name": "हिन्दी_फ़ोटो_नाम_एक.jpg",
+   "normal": "हिन्दी_फ़ोटो_नाम_एक.jpg",
+   "signature": [
+    ".jpg",
+    "हनदफटनमएक"
+   ]
+  },
+  {
+   "name": "हन्द_फ़ट_नम_एक_दो.jpg",
+   "normal": "हन्द_फ़ट_नम_एक_दो.jpg",
+   "signature": [
+    ".jpg",
+    "हनदफटनमएकद"
+   ]
+  }
+ ],
+ "pairs": [
+  {
+   "left": "",
+   "right": "",
+   "similarity": 0.0
+  },
+  {
+   "left": "",
+   "right": " ",
+   "similarity": 0.0
+  },
+  {
+   "left": "",
+   "right": "a",
+   "similarity": 0.0
+  },
+  {
+   "left": "",
+   "right": "photo.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "",
+   "right": "Photo.JPG",
+   "similarity": 0.0
+  },
+  {
+   "left": "",
+   "right": " spaced name .png ",
+   "similarity": 0.0
+  },
+  {
+   "left": " ",
+   "right": " ",
+   "similarity": 0.0
+  },
+  {
+   "left": " ",
+   "right": "a",
+   "similarity": 0.0
+  },
+  {
+   "left": " ",
+   "right": "photo.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": " ",
+   "right": "Photo.JPG",
+   "similarity": 0.0
+  },
+  {
+   "left": " ",
+   "right": " spaced name .png ",
+   "similarity": 0.0
+  },
+  {
+   "left": " ",
+   "right": "IMG_20240101_123456.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "a",
+   "right": "a",
+   "similarity": 0.0
+  },
+  {
+   "left": "a",
+   "right": "photo.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "a",
+   "right": "Photo.JPG",
+   "similarity": 0.0
+  },
+  {
+   "left": "a",
+   "right": " spaced name .png ",
+   "similarity": 0.0
+  },
+  {
+   "left": "a",
+   "right": "IMG_20240101_123456.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "a",
+   "right": "IMG_20240101_123456 (1).jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "photo.jpg",
+   "right": "photo.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "photo.jpg",
+   "right": "Photo.JPG",
+   "similarity": 0.0
+  },
+  {
+   "left": "photo.jpg",
+   "right": " spaced name .png ",
+   "similarity": 0.0
+  },
+  {
+   "left": "photo.jpg",
+   "right": "IMG_20240101_123456.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "photo.jpg",
+   "right": "IMG_20240101_123456 (1).jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "photo.jpg",
+   "right": "img-20240101-123456.JPG",
+   "similarity": 0.0
+  },
+  {
+   "left": "Photo.JPG",
+   "right": "Photo.JPG",
+   "similarity": 0.0
+  },
+  {
+   "left": "Photo.JPG",
+   "right": " spaced name .png ",
+   "similarity": 0.0
+  },
+  {
+   "left": "Photo.JPG",
+   "right": "IMG_20240101_123456.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "Photo.JPG",
+   "right": "IMG_20240101_123456 (1).jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "Photo.JPG",
+   "right": "img-20240101-123456.JPG",
+   "similarity": 0.0
+  },
+  {
+   "left": "Photo.JPG",
+   "right": "IMG_20240101_123457.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": " spaced name .png ",
+   "right": " spaced name .png ",
+   "similarity": 1.0
+  },
+  {
+   "left": " spaced name .png ",
+   "right": "IMG_20240101_123456.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": " spaced name .png ",
+   "right": "IMG_20240101_123456 (1).jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": " spaced name .png ",
+   "right": "img-20240101-123456.JPG",
+   "similarity": 0.0
+  },
+  {
+   "left": " spaced name .png ",
+   "right": "IMG_20240101_123457.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": " spaced name .png ",
+   "right": "img_20240101_123456.jpeg",
+   "similarity": 0.0
+  },
+  {
+   "left": "IMG_20240101_123456.jpg",
+   "right": "IMG_20240101_123456.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "IMG_20240101_123456.jpg",
+   "right": "IMG_20240101_123456 (1).jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "IMG_20240101_123456.jpg",
+   "right": "img-20240101-123456.JPG",
+   "similarity": 1.0
+  },
+  {
+   "left": "IMG_20240101_123456.jpg",
+   "right": "IMG_20240101_123457.jpg",
+   "similarity": 0.9411764705882353
+  },
+  {
+   "left": "IMG_20240101_123456.jpg",
+   "right": "img_20240101_123456.jpeg",
+   "similarity": 0.0
+  },
+  {
+   "left": "IMG_20240101_123456.jpg",
+   "right": "folder/IMG_20240101_123456.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "IMG_20240101_123456 (1).jpg",
+   "right": "IMG_20240101_123456 (1).jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "IMG_20240101_123456 (1).jpg",
+   "right": "img-20240101-123456.JPG",
+   "similarity": 1.0
+  },
+  {
+   "left": "IMG_20240101_123456 (1).jpg",
+   "right": "IMG_20240101_123457.jpg",
+   "similarity": 0.9411764705882353
+  },
+  {
+   "left": "IMG_20240101_123456 (1).jpg",
+   "right": "img_20240101_123456.jpeg",
+   "similarity": 0.0
+  },
+  {
+   "left": "IMG_20240101_123456 (1).jpg",
+   "right": "folder/IMG_20240101_123456.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "IMG_20240101_123456 (1).jpg",
+   "right": "C:\\Users\\x\\IMG_20240101_123456.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "img-20240101-123456.JPG",
+   "right": "img-20240101-123456.JPG",
+   "similarity": 1.0
+  },
+  {
+   "left": "img-20240101-123456.JPG",
+   "right": "IMG_20240101_123457.jpg",
+   "similarity": 0.9411764705882353
+  },
+  {
+   "left": "img-20240101-123456.JPG",
+   "right": "img_20240101_123456.jpeg",
+   "similarity": 0.0
+  },
+  {
+   "left": "img-20240101-123456.JPG",
+   "right": "folder/IMG_20240101_123456.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "img-20240101-123456.JPG",
+   "right": "C:\\Users\\x\\IMG_20240101_123456.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "img-20240101-123456.JPG",
+   "right": "Straße_Sommerurlaub.png",
+   "similarity": 0.0
+  },
+  {
+   "left": "IMG_20240101_123457.jpg",
+   "right": "IMG_20240101_123457.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "IMG_20240101_123457.jpg",
+   "right": "img_20240101_123456.jpeg",
+   "similarity": 0.0
+  },
+  {
+   "left": "IMG_20240101_123457.jpg",
+   "right": "folder/IMG_20240101_123456.jpg",
+   "similarity": 0.9411764705882353
+  },
+  {
+   "left": "IMG_20240101_123457.jpg",
+   "right": "C:\\Users\\x\\IMG_20240101_123456.jpg",
+   "similarity": 0.9411764705882353
+  },
+  {
+   "left": "IMG_20240101_123457.jpg",
+   "right": "Straße_Sommerurlaub.png",
+   "similarity": 0.0
+  },
+  {
+   "left": "IMG_20240101_123457.jpg",
+   "right": "STRASSE_SOMMERURLAUB.png",
+   "similarity": 0.0
+  },
+  {
+   "left": "img_20240101_123456.jpeg",
+   "right": "img_20240101_123456.jpeg",
+   "similarity": 1.0
+  },
+  {
+   "left": "img_20240101_123456.jpeg",
+   "right": "folder/IMG_20240101_123456.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "img_20240101_123456.jpeg",
+   "right": "C:\\Users\\x\\IMG_20240101_123456.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "img_20240101_123456.jpeg",
+   "right": "Straße_Sommerurlaub.png",
+   "similarity": 0.0
+  },
+  {
+   "left": "img_20240101_123456.jpeg",
+   "right": "STRASSE_SOMMERURLAUB.png",
+   "similarity": 0.0
+  },
+  {
+   "left": "img_20240101_123456.jpeg",
+   "right": "ﬁle_name_long_enough.gif",
+   "similarity": 0.0
+  },
+  {
+   "left": "folder/IMG_20240101_123456.jpg",
+   "right": "folder/IMG_20240101_123456.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "folder/IMG_20240101_123456.jpg",
+   "right": "C:\\Users\\x\\IMG_20240101_123456.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "folder/IMG_20240101_123456.jpg",
+   "right": "Straße_Sommerurlaub.png",
+   "similarity": 0.0
+  },
+  {
+   "left": "folder/IMG_20240101_123456.jpg",
+   "right": "STRASSE_SOMMERURLAUB.png",
+   "similarity": 0.0
+  },
+  {
+   "left": "folder/IMG_20240101_123456.jpg",
+   "right": "ﬁle_name_long_enough.gif",
+   "similarity": 0.0
+  },
+  {
+   "left": "folder/IMG_20240101_123456.jpg",
+   "right": "file_name_long_enough.gif",
+   "similarity": 0.0
+  },
+  {
+   "left": "C:\\Users\\x\\IMG_20240101_123456.jpg",
+   "right": "C:\\Users\\x\\IMG_20240101_123456.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "C:\\Users\\x\\IMG_20240101_123456.jpg",
+   "right": "Straße_Sommerurlaub.png",
+   "similarity": 0.0
+  },
+  {
+   "left": "C:\\Users\\x\\IMG_20240101_123456.jpg",
+   "right": "STRASSE_SOMMERURLAUB.png",
+   "similarity": 0.0
+  },
+  {
+   "left": "C:\\Users\\x\\IMG_20240101_123456.jpg",
+   "right": "ﬁle_name_long_enough.gif",
+   "similarity": 0.0
+  },
+  {
+   "left": "C:\\Users\\x\\IMG_20240101_123456.jpg",
+   "right": "file_name_long_enough.gif",
+   "similarity": 0.0
+  },
+  {
+   "left": "C:\\Users\\x\\IMG_20240101_123456.jpg",
+   "right": "Ｆｕｌｌｗｉｄｔｈ１２３４５.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "Straße_Sommerurlaub.png",
+   "right": "Straße_Sommerurlaub.png",
+   "similarity": 1.0
+  },
+  {
+   "left": "Straße_Sommerurlaub.png",
+   "right": "STRASSE_SOMMERURLAUB.png",
+   "similarity": 1.0
+  },
+  {
+   "left": "Straße_Sommerurlaub.png",
+   "right": "ﬁle_name_long_enough.gif",
+   "similarity": 0.0
+  },
+  {
+   "left": "Straße_Sommerurlaub.png",
+   "right": "file_name_long_enough.gif",
+   "similarity": 0.0
+  },
+  {
+   "left": "Straße_Sommerurlaub.png",
+   "right": "Ｆｕｌｌｗｉｄｔｈ１２３４５.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "Straße_Sommerurlaub.png",
+   "right": "Fullwidth12345.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "STRASSE_SOMMERURLAUB.png",
+   "right": "STRASSE_SOMMERURLAUB.png",
+   "similarity": 1.0
+  },
+  {
+   "left": "STRASSE_SOMMERURLAUB.png",
+   "right": "ﬁle_name_long_enough.gif",
+   "similarity": 0.0
+  },
+  {
+   "left": "STRASSE_SOMMERURLAUB.png",
+   "right": "file_name_long_enough.gif",
+   "similarity": 0.0
+  },
+  {
+   "left": "STRASSE_SOMMERURLAUB.png",
+   "right": "Ｆｕｌｌｗｉｄｔｈ１２３４５.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "STRASSE_SOMMERURLAUB.png",
+   "right": "Fullwidth12345.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "STRASSE_SOMMERURLAUB.png",
+   "right": "café_photo_2024.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "ﬁle_name_long_enough.gif",
+   "right": "ﬁle_name_long_enough.gif",
+   "similarity": 1.0
+  },
+  {
+   "left": "ﬁle_name_long_enough.gif",
+   "right": "file_name_long_enough.gif",
+   "similarity": 1.0
+  },
+  {
+   "left": "ﬁle_name_long_enough.gif",
+   "right": "Ｆｕｌｌｗｉｄｔｈ１２３４５.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "ﬁle_name_long_enough.gif",
+   "right": "Fullwidth12345.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "ﬁle_name_long_enough.gif",
+   "right": "café_photo_2024.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "ﬁle_name_long_enough.gif",
+   "right": "café_photo_2024.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "file_name_long_enough.gif",
+   "right": "file_name_long_enough.gif",
+   "similarity": 1.0
+  },
+  {
+   "left": "file_name_long_enough.gif",
+   "right": "Ｆｕｌｌｗｉｄｔｈ１２３４５.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "file_name_long_enough.gif",
+   "right": "Fullwidth12345.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "file_name_long_enough.gif",
+   "right": "café_photo_2024.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "file_name_long_enough.gif",
+   "right": "café_photo_2024.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "file_name_long_enough.gif",
+   "right": "①②③④⑤⑥⑦⑧⑨⑩.png",
+   "similarity": 0.0
+  },
+  {
+   "left": "Ｆｕｌｌｗｉｄｔｈ１２３４５.jpg",
+   "right": "Ｆｕｌｌｗｉｄｔｈ１２３４５.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "Ｆｕｌｌｗｉｄｔｈ１２３４５.jpg",
+   "right": "Fullwidth12345.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "Ｆｕｌｌｗｉｄｔｈ１２３４５.jpg",
+   "right": "café_photo_2024.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "Ｆｕｌｌｗｉｄｔｈ１２３４５.jpg",
+   "right": "café_photo_2024.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "Ｆｕｌｌｗｉｄｔｈ１２３４５.jpg",
+   "right": "①②③④⑤⑥⑦⑧⑨⑩.png",
+   "similarity": 0.0
+  },
+  {
+   "left": "Ｆｕｌｌｗｉｄｔｈ１２３４５.jpg",
+   "right": "12345678910.png",
+   "similarity": 0.0
+  },
+  {
+   "left": "Fullwidth12345.jpg",
+   "right": "Fullwidth12345.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "Fullwidth12345.jpg",
+   "right": "café_photo_2024.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "Fullwidth12345.jpg",
+   "right": "café_photo_2024.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "Fullwidth12345.jpg",
+   "right": "①②③④⑤⑥⑦⑧⑨⑩.png",
+   "similarity": 0.0
+  },
+  {
+   "left": "Fullwidth12345.jpg",
+   "right": "12345678910.png",
+   "similarity": 0.0
+  },
+  {
+   "left": "Fullwidth12345.jpg",
+   "right": "ΣΊΣΥΦΟΣ_ΦΩΤΟ.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "café_photo_2024.jpg",
+   "right": "café_photo_2024.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "café_photo_2024.jpg",
+   "right": "café_photo_2024.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "café_photo_2024.jpg",
+   "right": "①②③④⑤⑥⑦⑧⑨⑩.png",
+   "similarity": 0.0
+  },
+  {
+   "left": "café_photo_2024.jpg",
+   "right": "12345678910.png",
+   "similarity": 0.0
+  },
+  {
+   "left": "café_photo_2024.jpg",
+   "right": "ΣΊΣΥΦΟΣ_ΦΩΤΟ.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "café_photo_2024.jpg",
+   "right": "σίσυφος_φωτο.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "café_photo_2024.jpg",
+   "right": "café_photo_2024.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "café_photo_2024.jpg",
+   "right": "①②③④⑤⑥⑦⑧⑨⑩.png",
+   "similarity": 0.0
+  },
+  {
+   "left": "café_photo_2024.jpg",
+   "right": "12345678910.png",
+   "similarity": 0.0
+  },
+  {
+   "left": "café_photo_2024.jpg",
+   "right": "ΣΊΣΥΦΟΣ_ΦΩΤΟ.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "café_photo_2024.jpg",
+   "right": "σίσυφος_φωτο.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "café_photo_2024.jpg",
+   "right": "İstanbul_photo_1.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "①②③④⑤⑥⑦⑧⑨⑩.png",
+   "right": "①②③④⑤⑥⑦⑧⑨⑩.png",
+   "similarity": 1.0
+  },
+  {
+   "left": "①②③④⑤⑥⑦⑧⑨⑩.png",
+   "right": "12345678910.png",
+   "similarity": 1.0
+  },
+  {
+   "left": "①②③④⑤⑥⑦⑧⑨⑩.png",
+   "right": "ΣΊΣΥΦΟΣ_ΦΩΤΟ.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "①②③④⑤⑥⑦⑧⑨⑩.png",
+   "right": "σίσυφος_φωτο.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "①②③④⑤⑥⑦⑧⑨⑩.png",
+   "right": "İstanbul_photo_1.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "①②③④⑤⑥⑦⑧⑨⑩.png",
+   "right": "i̇stanbul_photo_1.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "12345678910.png",
+   "right": "12345678910.png",
+   "similarity": 1.0
+  },
+  {
+   "left": "12345678910.png",
+   "right": "ΣΊΣΥΦΟΣ_ΦΩΤΟ.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "12345678910.png",
+   "right": "σίσυφος_φωτο.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "12345678910.png",
+   "right": "İstanbul_photo_1.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "12345678910.png",
+   "right": "i̇stanbul_photo_1.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "12345678910.png",
+   "right": "日本語の写真ファイル名です.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "ΣΊΣΥΦΟΣ_ΦΩΤΟ.jpg",
+   "right": "ΣΊΣΥΦΟΣ_ΦΩΤΟ.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "ΣΊΣΥΦΟΣ_ΦΩΤΟ.jpg",
+   "right": "σίσυφος_φωτο.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "ΣΊΣΥΦΟΣ_ΦΩΤΟ.jpg",
+   "right": "İstanbul_photo_1.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "ΣΊΣΥΦΟΣ_ΦΩΤΟ.jpg",
+   "right": "i̇stanbul_photo_1.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "ΣΊΣΥΦΟΣ_ΦΩΤΟ.jpg",
+   "right": "日本語の写真ファイル名です.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "ΣΊΣΥΦΟΣ_ΦΩΤΟ.jpg",
+   "right": "日本語の写真ファイル名だよ.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "σίσυφος_φωτο.jpg",
+   "right": "σίσυφος_φωτο.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "σίσυφος_φωτο.jpg",
+   "right": "İstanbul_photo_1.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "σίσυφος_φωτο.jpg",
+   "right": "i̇stanbul_photo_1.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "σίσυφος_φωτο.jpg",
+   "right": "日本語の写真ファイル名です.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "σίσυφος_φωτο.jpg",
+   "right": "日本語の写真ファイル名だよ.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "σίσυφος_φωτο.jpg",
+   "right": "name.",
+   "similarity": 0.0
+  },
+  {
+   "left": "İstanbul_photo_1.jpg",
+   "right": "İstanbul_photo_1.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "İstanbul_photo_1.jpg",
+   "right": "i̇stanbul_photo_1.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "İstanbul_photo_1.jpg",
+   "right": "日本語の写真ファイル名です.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "İstanbul_photo_1.jpg",
+   "right": "日本語の写真ファイル名だよ.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "İstanbul_photo_1.jpg",
+   "right": "name.",
+   "similarity": 0.0
+  },
+  {
+   "left": "İstanbul_photo_1.jpg",
+   "right": ".hidden",
+   "similarity": 0.0
+  },
+  {
+   "left": "i̇stanbul_photo_1.jpg",
+   "right": "i̇stanbul_photo_1.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "i̇stanbul_photo_1.jpg",
+   "right": "日本語の写真ファイル名です.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "i̇stanbul_photo_1.jpg",
+   "right": "日本語の写真ファイル名だよ.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "i̇stanbul_photo_1.jpg",
+   "right": "name.",
+   "similarity": 0.0
+  },
+  {
+   "left": "i̇stanbul_photo_1.jpg",
+   "right": ".hidden",
+   "similarity": 0.0
+  },
+  {
+   "left": "i̇stanbul_photo_1.jpg",
+   "right": "..",
+   "similarity": 0.0
+  },
+  {
+   "left": "日本語の写真ファイル名です.jpg",
+   "right": "日本語の写真ファイル名です.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "日本語の写真ファイル名です.jpg",
+   "right": "日本語の写真ファイル名だよ.jpg",
+   "similarity": 0.8461538461538461
+  },
+  {
+   "left": "日本語の写真ファイル名です.jpg",
+   "right": "name.",
+   "similarity": 0.0
+  },
+  {
+   "left": "日本語の写真ファイル名です.jpg",
+   "right": ".hidden",
+   "similarity": 0.0
+  },
+  {
+   "left": "日本語の写真ファイル名です.jpg",
+   "right": "..",
+   "similarity": 0.0
+  },
+  {
+   "left": "日本語の写真ファイル名です.jpg",
+   "right": ".",
+   "similarity": 0.0
+  },
+  {
+   "left": "日本語の写真ファイル名だよ.jpg",
+   "right": "日本語の写真ファイル名だよ.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "日本語の写真ファイル名だよ.jpg",
+   "right": "name.",
+   "similarity": 0.0
+  },
+  {
+   "left": "日本語の写真ファイル名だよ.jpg",
+   "right": ".hidden",
+   "similarity": 0.0
+  },
+  {
+   "left": "日本語の写真ファイル名だよ.jpg",
+   "right": "..",
+   "similarity": 0.0
+  },
+  {
+   "left": "日本語の写真ファイル名だよ.jpg",
+   "right": ".",
+   "similarity": 0.0
+  },
+  {
+   "left": "日本語の写真ファイル名だよ.jpg",
+   "right": "a.tar.gz",
+   "similarity": 0.0
+  },
+  {
+   "left": "name.",
+   "right": "name.",
+   "similarity": 0.0
+  },
+  {
+   "left": "name.",
+   "right": ".hidden",
+   "similarity": 0.0
+  },
+  {
+   "left": "name.",
+   "right": "..",
+   "similarity": 0.0
+  },
+  {
+   "left": "name.",
+   "right": ".",
+   "similarity": 0.0
+  },
+  {
+   "left": "name.",
+   "right": "a.tar.gz",
+   "similarity": 0.0
+  },
+  {
+   "left": "name.",
+   "right": "x.ß",
+   "similarity": 0.0
+  },
+  {
+   "left": ".hidden",
+   "right": ".hidden",
+   "similarity": 0.0
+  },
+  {
+   "left": ".hidden",
+   "right": "..",
+   "similarity": 0.0
+  },
+  {
+   "left": ".hidden",
+   "right": ".",
+   "similarity": 0.0
+  },
+  {
+   "left": ".hidden",
+   "right": "a.tar.gz",
+   "similarity": 0.0
+  },
+  {
+   "left": ".hidden",
+   "right": "x.ß",
+   "similarity": 0.0
+  },
+  {
+   "left": ".hidden",
+   "right": "abcdefghij.ẞ",
+   "similarity": 0.0
+  },
+  {
+   "left": "..",
+   "right": "..",
+   "similarity": 0.0
+  },
+  {
+   "left": "..",
+   "right": ".",
+   "similarity": 0.0
+  },
+  {
+   "left": "..",
+   "right": "a.tar.gz",
+   "similarity": 0.0
+  },
+  {
+   "left": "..",
+   "right": "x.ß",
+   "similarity": 0.0
+  },
+  {
+   "left": "..",
+   "right": "abcdefghij.ẞ",
+   "similarity": 0.0
+  },
+  {
+   "left": "..",
+   "right": "abcdefghij.SS",
+   "similarity": 0.0
+  },
+  {
+   "left": ".",
+   "right": ".",
+   "similarity": 0.0
+  },
+  {
+   "left": ".",
+   "right": "a.tar.gz",
+   "similarity": 0.0
+  },
+  {
+   "left": ".",
+   "right": "x.ß",
+   "similarity": 0.0
+  },
+  {
+   "left": ".",
+   "right": "abcdefghij.ẞ",
+   "similarity": 0.0
+  },
+  {
+   "left": ".",
+   "right": "abcdefghij.SS",
+   "similarity": 0.0
+  },
+  {
+   "left": ".",
+   "right": "a..b",
+   "similarity": 0.0
+  },
+  {
+   "left": "a.tar.gz",
+   "right": "a.tar.gz",
+   "similarity": 0.0
+  },
+  {
+   "left": "a.tar.gz",
+   "right": "x.ß",
+   "similarity": 0.0
+  },
+  {
+   "left": "a.tar.gz",
+   "right": "abcdefghij.ẞ",
+   "similarity": 0.0
+  },
+  {
+   "left": "a.tar.gz",
+   "right": "abcdefghij.SS",
+   "similarity": 0.0
+  },
+  {
+   "left": "a.tar.gz",
+   "right": "a..b",
+   "similarity": 0.0
+  },
+  {
+   "left": "a.tar.gz",
+   "right": "...",
+   "similarity": 0.0
+  },
+  {
+   "left": "x.ß",
+   "right": "x.ß",
+   "similarity": 0.0
+  },
+  {
+   "left": "x.ß",
+   "right": "abcdefghij.ẞ",
+   "similarity": 0.0
+  },
+  {
+   "left": "x.ß",
+   "right": "abcdefghij.SS",
+   "similarity": 0.0
+  },
+  {
+   "left": "x.ß",
+   "right": "a..b",
+   "similarity": 0.0
+  },
+  {
+   "left": "x.ß",
+   "right": "...",
+   "similarity": 0.0
+  },
+  {
+   "left": "x.ß",
+   "right": "short.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "abcdefghij.ẞ",
+   "right": "abcdefghij.ẞ",
+   "similarity": 0.0
+  },
+  {
+   "left": "abcdefghij.ẞ",
+   "right": "abcdefghij.SS",
+   "similarity": 0.0
+  },
+  {
+   "left": "abcdefghij.ẞ",
+   "right": "a..b",
+   "similarity": 0.0
+  },
+  {
+   "left": "abcdefghij.ẞ",
+   "right": "...",
+   "similarity": 0.0
+  },
+  {
+   "left": "abcdefghij.ẞ",
+   "right": "short.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "abcdefghij.ẞ",
+   "right": "shorter.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "abcdefghij.SS",
+   "right": "abcdefghij.SS",
+   "similarity": 1.0
+  },
+  {
+   "left": "abcdefghij.SS",
+   "right": "a..b",
+   "similarity": 0.0
+  },
+  {
+   "left": "abcdefghij.SS",
+   "right": "...",
+   "similarity": 0.0
+  },
+  {
+   "left": "abcdefghij.SS",
+   "right": "short.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "abcdefghij.SS",
+   "right": "shorter.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "abcdefghij.SS",
+   "right": "0123456789",
+   "similarity": 0.0
+  },
+  {
+   "left": "a..b",
+   "right": "a..b",
+   "similarity": 0.0
+  },
+  {
+   "left": "a..b",
+   "right": "...",
+   "similarity": 0.0
+  },
+  {
+   "left": "a..b",
+   "right": "short.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "a..b",
+   "right": "shorter.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "a..b",
+   "right": "0123456789",
+   "similarity": 0.0
+  },
+  {
+   "left": "a..b",
+   "right": "0123456789.png",
+   "similarity": 0.0
+  },
+  {
+   "left": "...",
+   "right": "...",
+   "similarity": 0.0
+  },
+  {
+   "left": "...",
+   "right": "short.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "...",
+   "right": "shorter.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "...",
+   "right": "0123456789",
+   "similarity": 0.0
+  },
+  {
+   "left": "...",
+   "right": "0123456789.png",
+   "similarity": 0.0
+  },
+  {
+   "left": "...",
+   "right": "0123456789.PNG",
+   "similarity": 0.0
+  },
+  {
+   "left": "short.jpg",
+   "right": "short.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "short.jpg",
+   "right": "shorter.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "short.jpg",
+   "right": "0123456789",
+   "similarity": 0.0
+  },
+  {
+   "left": "short.jpg",
+   "right": "0123456789.png",
+   "similarity": 0.0
+  },
+  {
+   "left": "short.jpg",
+   "right": "0123456789.PNG",
+   "similarity": 0.0
+  },
+  {
+   "left": "short.jpg",
+   "right": "0123456789.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "shorter.jpg",
+   "right": "shorter.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "shorter.jpg",
+   "right": "0123456789",
+   "similarity": 0.0
+  },
+  {
+   "left": "shorter.jpg",
+   "right": "0123456789.png",
+   "similarity": 0.0
+  },
+  {
+   "left": "shorter.jpg",
+   "right": "0123456789.PNG",
+   "similarity": 0.0
+  },
+  {
+   "left": "shorter.jpg",
+   "right": "0123456789.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "shorter.jpg",
+   "right": " padded photo name .jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "0123456789",
+   "right": "0123456789",
+   "similarity": 1.0
+  },
+  {
+   "left": "0123456789",
+   "right": "0123456789.png",
+   "similarity": 0.0
+  },
+  {
+   "left": "0123456789",
+   "right": "0123456789.PNG",
+   "similarity": 0.0
+  },
+  {
+   "left": "0123456789",
+   "right": "0123456789.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "0123456789",
+   "right": " padded photo name .jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "0123456789",
+   "right": "tab\tname\tlong enough.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "0123456789.png",
+   "right": "0123456789.png",
+   "similarity": 1.0
+  },
+  {
+   "left": "0123456789.png",
+   "right": "0123456789.PNG",
+   "similarity": 1.0
+  },
+  {
+   "left": "0123456789.png",
+   "right": "0123456789.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "0123456789.png",
+   "right": " padded photo name .jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "0123456789.png",
+   "right": "tab\tname\tlong enough.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "0123456789.png",
+   "right": "emoji😀photo_name_x.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "0123456789.PNG",
+   "right": "0123456789.PNG",
+   "similarity": 1.0
+  },
+  {
+   "left": "0123456789.PNG",
+   "right": "0123456789.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "0123456789.PNG",
+   "right": " padded photo name .jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "0123456789.PNG",
+   "right": "tab\tname\tlong enough.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "0123456789.PNG",
+   "right": "emoji😀photo_name_x.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "0123456789.PNG",
+   "right": "emoji😃photo_name_x.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "0123456789.jpg",
+   "right": "0123456789.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "0123456789.jpg",
+   "right": " padded photo name .jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "0123456789.jpg",
+   "right": "tab\tname\tlong enough.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "0123456789.jpg",
+   "right": "emoji😀photo_name_x.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "0123456789.jpg",
+   "right": "emoji😃photo_name_x.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "0123456789.jpg",
+   "right": "under_score_only____.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": " padded photo name .jpg",
+   "right": " padded photo name .jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": " padded photo name .jpg",
+   "right": "tab\tname\tlong enough.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": " padded photo name .jpg",
+   "right": "emoji😀photo_name_x.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": " padded photo name .jpg",
+   "right": "emoji😃photo_name_x.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": " padded photo name .jpg",
+   "right": "under_score_only____.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": " padded photo name .jpg",
+   "right": "arabic_٠١٢٣٤٥٦٧٨٩.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "tab\tname\tlong enough.jpg",
+   "right": "tab\tname\tlong enough.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "tab\tname\tlong enough.jpg",
+   "right": "emoji😀photo_name_x.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "tab\tname\tlong enough.jpg",
+   "right": "emoji😃photo_name_x.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "tab\tname\tlong enough.jpg",
+   "right": "under_score_only____.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "tab\tname\tlong enough.jpg",
+   "right": "arabic_٠١٢٣٤٥٦٧٨٩.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "tab\tname\tlong enough.jpg",
+   "right": "arabic_0123456789.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "emoji😀photo_name_x.jpg",
+   "right": "emoji😀photo_name_x.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "emoji😀photo_name_x.jpg",
+   "right": "emoji😃photo_name_x.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "emoji😀photo_name_x.jpg",
+   "right": "under_score_only____.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "emoji😀photo_name_x.jpg",
+   "right": "arabic_٠١٢٣٤٥٦٧٨٩.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "emoji😀photo_name_x.jpg",
+   "right": "arabic_0123456789.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "emoji😀photo_name_x.jpg",
+   "right": "Ⅻ_roman_numeral_photo.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "emoji😃photo_name_x.jpg",
+   "right": "emoji😃photo_name_x.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "emoji😃photo_name_x.jpg",
+   "right": "under_score_only____.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "emoji😃photo_name_x.jpg",
+   "right": "arabic_٠١٢٣٤٥٦٧٨٩.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "emoji😃photo_name_x.jpg",
+   "right": "arabic_0123456789.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "emoji😃photo_name_x.jpg",
+   "right": "Ⅻ_roman_numeral_photo.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "emoji😃photo_name_x.jpg",
+   "right": "xii_roman_numeral_photo.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "under_score_only____.jpg",
+   "right": "under_score_only____.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "under_score_only____.jpg",
+   "right": "arabic_٠١٢٣٤٥٦٧٨٩.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "under_score_only____.jpg",
+   "right": "arabic_0123456789.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "under_score_only____.jpg",
+   "right": "Ⅻ_roman_numeral_photo.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "under_score_only____.jpg",
+   "right": "xii_roman_numeral_photo.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "under_score_only____.jpg",
+   "right": "हिन्दी_फ़ोटो_नाम_एक.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "arabic_٠١٢٣٤٥٦٧٨٩.jpg",
+   "right": "arabic_٠١٢٣٤٥٦٧٨٩.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "arabic_٠١٢٣٤٥٦٧٨٩.jpg",
+   "right": "arabic_0123456789.jpg",
+   "similarity": 0.375
+  },
+  {
+   "left": "arabic_٠١٢٣٤٥٦٧٨٩.jpg",
+   "right": "Ⅻ_roman_numeral_photo.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "arabic_٠١٢٣٤٥٦٧٨٩.jpg",
+   "right": "xii_roman_numeral_photo.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "arabic_٠١٢٣٤٥٦٧٨٩.jpg",
+   "right": "हिन्दी_फ़ोटो_नाम_एक.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "arabic_٠١٢٣٤٥٦٧٨٩.jpg",
+   "right": "हन्द_फ़ट_नम_एक_दो.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "arabic_0123456789.jpg",
+   "right": "arabic_0123456789.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "arabic_0123456789.jpg",
+   "right": "Ⅻ_roman_numeral_photo.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "arabic_0123456789.jpg",
+   "right": "xii_roman_numeral_photo.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "arabic_0123456789.jpg",
+   "right": "हिन्दी_फ़ोटो_नाम_एक.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "arabic_0123456789.jpg",
+   "right": "हन्द_फ़ट_नम_एक_दो.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "Ⅻ_roman_numeral_photo.jpg",
+   "right": "Ⅻ_roman_numeral_photo.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "Ⅻ_roman_numeral_photo.jpg",
+   "right": "xii_roman_numeral_photo.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "Ⅻ_roman_numeral_photo.jpg",
+   "right": "हिन्दी_फ़ोटो_नाम_एक.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "Ⅻ_roman_numeral_photo.jpg",
+   "right": "हन्द_फ़ट_नम_एक_दो.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "xii_roman_numeral_photo.jpg",
+   "right": "xii_roman_numeral_photo.jpg",
+   "similarity": 1.0
+  },
+  {
+   "left": "xii_roman_numeral_photo.jpg",
+   "right": "हिन्दी_फ़ोटो_नाम_एक.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "xii_roman_numeral_photo.jpg",
+   "right": "हन्द_फ़ट_नम_एक_दो.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "हिन्दी_फ़ोटो_नाम_एक.jpg",
+   "right": "हिन्दी_फ़ोटो_नाम_एक.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "हिन्दी_फ़ोटो_नाम_एक.jpg",
+   "right": "हन्द_फ़ट_नम_एक_दो.jpg",
+   "similarity": 0.0
+  },
+  {
+   "left": "हन्द_फ़ट_नम_एक_दो.jpg",
+   "right": "हन्द_फ़ट_नम_एक_दो.jpg",
+   "similarity": 1.0
+  }
+ ]
+}

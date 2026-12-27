@@ -1,6 +1,8 @@
 //! The assistant's investigations, chat history, observations and evidence history (`ai/ai_persistence.py`, `AIPersistence`).
 //!
-//! The functions take the connection and a clock, like the other database ports; each call is one step. Not ported: `ensure_schema` and
+//! The functions take the connection and a clock, like the other database ports; each call is one step. Each content mode has its own
+//! investigations, with their messages, observations and evidence (the mode that is open is read from the settings): what was asked and
+//! found in NSFW names adult files and channels, so SFW never lists or opens it, and the other way round. Not ported: `ensure_schema` and
 //! `migrate_legacy_schema` (the fresh schema has these tables; upgrading an old database waits for the migrations, Phase 6).
 
 use crate::pytext::{dumps, head};
@@ -41,6 +43,12 @@ fn rows(conn: &Connection, query: &str, args: impl ax_db::rusqlite::Params) -> R
 }
 
 const INVESTIGATION: &str = "SELECT id,title,status,stage,local_session_id,summary,created_at,updated_at FROM ai_investigations";
+/// Of an investigation made in the content mode that is open.
+const OF_MODE: &str = "investigation_id IN (SELECT id FROM ai_investigations WHERE content_mode=?)";
+
+fn mode(conn: &Connection) -> &'static str {
+    settings::content_mode(conn)
+}
 
 /// `str(value or default)`.
 fn or_default(v: Option<&str>, default: &str) -> String {
@@ -59,8 +67,8 @@ pub fn create_investigation(conn: &Connection, now: &dyn Fn() -> String, title: 
     let stripped = head(py_strip(&or_default(title, "New investigation")), 160);
     let clean_title = if stripped.is_empty() { "New investigation".to_string() } else { stripped };
     conn.execute(
-        "INSERT INTO ai_investigations(title,status,stage,created_at,updated_at) VALUES(?,?,?,?,?)",
-        params![clean_title, upper(&or_default(status, "ACTIVE"), 32), upper(&or_default(stage, "OBSERVE"), 32), stamp, stamp],
+        "INSERT INTO ai_investigations(title,status,stage,content_mode,created_at,updated_at) VALUES(?,?,?,?,?,?)",
+        params![clean_title, upper(&or_default(status, "ACTIVE"), 32), upper(&or_default(stage, "OBSERVE"), 32), mode(conn), stamp, stamp],
     )
     .map_err(sql)?;
     Ok(conn.last_insert_rowid())
@@ -68,13 +76,16 @@ pub fn create_investigation(conn: &Connection, now: &dyn Fn() -> String, title: 
 
 pub fn list_investigations(conn: &Connection, limit: i64) -> Result<Vec<Value>> {
     let n = (if limit == 0 { 50 } else { limit }).clamp(1, 100);
-    Ok(rows(conn, &format!("{INVESTIGATION} ORDER BY updated_at DESC, id DESC LIMIT ?"), [n])?.into_iter().map(Value::Object).collect())
+    Ok(rows(conn, &format!("{INVESTIGATION} WHERE content_mode=? ORDER BY updated_at DESC, id DESC LIMIT ?"), params![mode(conn), n])?
+        .into_iter()
+        .map(Value::Object)
+        .collect())
 }
 
-/// Nothing for an id of zero or none.
+/// Nothing for an id of zero or none, or of the other mode's investigation.
 pub fn get_investigation(conn: &Connection, investigation_id: Option<i64>) -> Result<Option<Map<String, Value>>> {
     let Some(id) = investigation_id.filter(|i| *i != 0) else { return Ok(None) };
-    Ok(rows(conn, &format!("{INVESTIGATION} WHERE id=?"), [id])?.into_iter().next())
+    Ok(rows(conn, &format!("{INVESTIGATION} WHERE id=? AND content_mode=?"), params![id, mode(conn)])?.into_iter().next())
 }
 
 /// `int(value)` of a stored setting.
@@ -92,7 +103,8 @@ fn setting_int(v: &Value) -> Result<i64> {
 
 /// The active investigation, creating or repairing the selection if needed.
 pub fn active_investigation(conn: &Connection, now: &dyn Fn() -> String) -> Result<Map<String, Value>> {
-    let raw = settings::get(conn, "ai_active_investigation_id").map_err(sql)?;
+    let open = mode(conn);
+    let raw = settings::get(conn, settings::active_investigation_key(open)).map_err(sql)?;
     let chosen = match raw.as_ref().filter(|v| py_truthy(v)) {
         Some(v) => get_investigation(conn, Some(setting_int(v)?))?,
         None => None,
@@ -100,23 +112,26 @@ pub fn active_investigation(conn: &Connection, now: &dyn Fn() -> String) -> Resu
     if let Some(found) = chosen {
         return Ok(found);
     }
-    let first: Option<i64> = conn.query_row("SELECT id FROM ai_investigations ORDER BY id LIMIT 1", [], |r| r.get(0)).optional().map_err(sql)?;
+    let first: Option<i64> = conn.query_row("SELECT id FROM ai_investigations WHERE content_mode=? ORDER BY id LIMIT 1", [open], |r| r.get(0)).optional().map_err(sql)?;
     let investigation_id = match first {
         Some(id) => id,
         None => {
             let stamp = now();
             conn.execute(
-                "INSERT INTO ai_investigations(title,status,stage,created_at,updated_at) VALUES(?,?,?,?,?)",
-                params!["General", "ACTIVE", "OBSERVE", stamp, stamp],
+                "INSERT INTO ai_investigations(title,status,stage,content_mode,created_at,updated_at) VALUES(?,?,?,?,?,?)",
+                params!["General", "ACTIVE", "OBSERVE", open, stamp, stamp],
             )
             .map_err(sql)?;
             let id = conn.last_insert_rowid();
-            conn.execute("UPDATE ai_chat_messages SET investigation_id=? WHERE investigation_id IS NULL", [id]).map_err(sql)?;
-            conn.execute("UPDATE ai_observations SET investigation_id=? WHERE investigation_id IS NULL", [id]).map_err(sql)?;
+            if open == "nsfw" {
+                // messages from before investigations existed: written before modes were kept apart
+                conn.execute("UPDATE ai_chat_messages SET investigation_id=? WHERE investigation_id IS NULL", [id]).map_err(sql)?;
+                conn.execute("UPDATE ai_observations SET investigation_id=? WHERE investigation_id IS NULL", [id]).map_err(sql)?;
+            }
             id
         }
     };
-    settings::set(conn, "ai_active_investigation_id", &json!(investigation_id)).map_err(sql)?;
+    settings::set(conn, settings::active_investigation_key(open), &json!(investigation_id)).map_err(sql)?;
     match get_investigation(conn, Some(investigation_id))? {
         Some(found) => Ok(found),
         None => {
@@ -131,7 +146,7 @@ pub fn active_investigation(conn: &Connection, now: &dyn Fn() -> String) -> Resu
 
 pub fn set_active_investigation(conn: &Connection, investigation_id: i64) -> Result<Map<String, Value>> {
     let Some(found) = get_investigation(conn, Some(investigation_id))? else { return Err(ConfigError::value("Investigation not found")) };
-    settings::set(conn, "ai_active_investigation_id", &json!(investigation_id)).map_err(sql)?;
+    settings::set(conn, settings::active_investigation_key(mode(conn)), &json!(investigation_id)).map_err(sql)?;
     Ok(found)
 }
 
@@ -192,8 +207,10 @@ pub fn list_chat_messages(conn: &Connection, now: &dyn Fn() -> String, limit: i6
     let investigation = investigation_or_active(conn, now, investigation_id)?;
     let mut found = rows(
         conn,
-        "SELECT id,investigation_id,conversation_id,role,content,response_id,created_at FROM ai_chat_messages WHERE investigation_id=? ORDER BY id DESC LIMIT ?",
-        params![investigation, n],
+        &format!(
+            "SELECT id,investigation_id,conversation_id,role,content,response_id,created_at FROM ai_chat_messages WHERE investigation_id=? AND {OF_MODE} ORDER BY id DESC LIMIT ?"
+        ),
+        params![investigation, mode(conn), n],
     )?;
     found.reverse();
     Ok(found.into_iter().map(Value::Object).collect())
@@ -201,7 +218,8 @@ pub fn list_chat_messages(conn: &Connection, now: &dyn Fn() -> String, limit: i6
 
 pub fn clear_chat_messages(conn: &Connection, now: &dyn Fn() -> String, investigation_id: Option<i64>) -> Result<()> {
     let investigation = investigation_or_active(conn, now, investigation_id)?;
-    conn.execute("DELETE FROM ai_chat_messages WHERE investigation_id=?", [investigation]).map_err(sql)?;
+    conn.execute(&format!("DELETE FROM ai_chat_messages WHERE investigation_id=? AND {OF_MODE}"), params![investigation, mode(conn)])
+        .map_err(sql)?;
     Ok(())
 }
 
@@ -220,8 +238,8 @@ pub fn list_observations(conn: &Connection, now: &dyn Fn() -> String, limit: i64
     let investigation = investigation_or_active(conn, now, investigation_id)?;
     let mut found = rows(
         conn,
-        "SELECT id,investigation_id,kind,content,created_at FROM ai_observations WHERE investigation_id=? ORDER BY id DESC LIMIT ?",
-        params![investigation, n],
+        &format!("SELECT id,investigation_id,kind,content,created_at FROM ai_observations WHERE investigation_id=? AND {OF_MODE} ORDER BY id DESC LIMIT ?"),
+        params![investigation, mode(conn), n],
     )?;
     found.reverse();
     Ok(found.into_iter().map(Value::Object).collect())
@@ -275,8 +293,10 @@ pub fn list_evidence_history(conn: &Connection, now: &dyn Fn() -> String, invest
     let investigation = investigation_or_active(conn, now, investigation_id)?;
     let found = rows(
         conn,
-        "SELECT evidence_id,investigation_id,kind,reason,scope,source_page,source,status,sha256,summary_json,created_at,updated_at FROM ai_evidence_history WHERE investigation_id=? ORDER BY id DESC LIMIT ?",
-        params![investigation, n],
+        &format!(
+            "SELECT evidence_id,investigation_id,kind,reason,scope,source_page,source,status,sha256,summary_json,created_at,updated_at FROM ai_evidence_history WHERE investigation_id=? AND {OF_MODE} ORDER BY id DESC LIMIT ?"
+        ),
+        params![investigation, mode(conn), n],
     )?;
     Ok(found
         .into_iter()

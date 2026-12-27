@@ -1,0 +1,1242 @@
+{
+ "bundle_name": "archive-x-logs-2027-01-15_08-12-45.zip",
+ "bundles": [
+  {
+   "entries": [
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "system/system.txt",
+     "text": "app version : 1.2.3\npassword=<REDACTED>\n"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "diagnostics/ignored-errors.json",
+     "text": "[\n  {\n    \"where\": \"a.b\",\n    \"count\": 3,\n    \"message\": \"token=<REDACTED>,\n    \"ratio\": 0.5,\n    \"big\": 9007199254740993\n  }\n]"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "diagnostics/playback-and-events.json",
+     "text": "{\n  \"browser\": {},\n  \"recent_events\": [],\n  \"name\": \"café 😀\",\n  \"nested\": {\n    \"password\": \"<REDACTED>\",\n    \"list\": [\n      1,\n      2.0,\n      null,\n      true\n    ]\n  }\n}"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "diagnostics/empty.json",
+     "text": "{}"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "diagnostics/empty-list.json",
+     "text": "[]"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "diagnostics/text-number.json",
+     "text": "12"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "diagnostics/report.txt",
+     "text": "Bearer <REDACTED> rest\ncookie=<REDACTED>\nAuthorization= <REDACTED>,ok\n"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "logs/app.log",
+     "text": "started\nGET /video/5?c=-100&t=<REDACTED>&x=1 200\npassword=<REDACTED>\n"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "logs/playback.log",
+     "text": "line 0 ok\r\nline 1 ok\r\nline 2 ok\r\nline 3 ok\r\nline 4 ok\r\nline 5 ok\r\nline 6 ok\r\nline 7 ok\r\nline 8 ok\r\nline 9 ok\r\nline 10 ok\r\nline 11 ok\r\nline 12 ok\r\nline 13 ok\r\nline 14 ok\r\nline 15 ok\r\nline 16 ok\r\nline 17 ok\r\nline 18 ok\r\nline 19 ok\r\nline 20 ok\r\nline 21 ok\r\nline 22 ok\r\nline 23 ok\r\nline 24 ok\r\nline 25 ok\r\nline 26 ok\r\nline 27 ok\r\nline 28 ok\r\nline 29 ok\r\nline 30 ok\r\nline 31 ok\r\nline 32 ok\r\nline 33 ok\r\nline 34 ok\r\nline 35 ok\r\nline 36 ok\r\nline 37 ok\r\nline 38 ok\r\nline 39 ok\r\nline 40 ok\r\nline 41 ok\r\nline 42 ok\r\nline 43 ok\r\nline 44 ok\r\nline 45 ok\r\nline 46 ok\r\nline 47 ok\r\nline 48 ok\r\nline 49 ok\r\nline 50 ok\r\nline 51 ok\r\nline 52 ok\r\nline 53 ok\r\nline 54 ok\r\nline 55 ok\r\nline 56 ok\r\nline 57 ok\r\nline 58 ok\r\nline 59 ok\r\n"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "logs/Upper.LOG",
+     "text": "café   line\nset-cookie: <REDACTED>\n"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "logs/sub/a.jsonl",
+     "text": "{\"api_hash\": \"<REDACTED>\", \"token\" : \"<REDACTED>\", \"ok\": \"y\"}\n"
+    },
+    {
+     "date_time": null,
+     "deflated": true,
+     "name": "README.txt",
+     "text": "Archive X logs and diagnostics\n==============================\n\nMade on 2027-01-15 08:12:45  (Archive X 1.2.3)\n\nSend this file when you report a problem. It stays on your PC until you send it; Archive X does not upload it.\n\nWhat is inside\n  logs/          the application's log files (up to the last 8 MB of each)\n  activity/      the \"Recent activity\" list\n  diagnostics/   the diagnostic report, playback snapshot, database sizes and the errors the app ignored\n  system/        versions, operating system, tools and free disk space\n  manifest.json  every file with its size, whether it was cut, and everything left out\n\nWhat was blanked or left out\n  Passwords, API keys, tokens, cookies, phone numbers and the signed parts of stream addresses are replaced by <REDACTED>.\n  Telegram sessions, certificates, keys, databases and cookie files are never included.\n  File and folder names, channel names and video titles are NOT removed: they are often what shows the problem.\n"
+    },
+    {
+     "date_time": null,
+     "deflated": true,
+     "name": "manifest.json",
+     "text": "{\n  \"created\": \"2027-01-15T08:12:45+05:30\",\n  \"app_version\": \"1.2.3\",\n  \"redacted\": true,\n  \"files\": [\n    {\n      \"name\": \"system/system.txt\",\n      \"bytes\": 40,\n      \"original_bytes\": 40,\n      \"cut\": false\n    },\n    {\n      \"name\": \"diagnostics/ignored-errors.json\",\n      \"bytes\": 127,\n      \"original_bytes\": 127,\n      \"cut\": false\n    },\n    {\n      \"name\": \"diagnostics/playback-and-events.json\",\n      \"bytes\": 178,\n      \"original_bytes\": 178,\n      \"cut\": false\n    },\n    {\n      \"name\": \"diagnostics/empty.json\",\n      \"bytes\": 2,\n      \"original_bytes\": 2,\n      \"cut\": false\n    },\n    {\n      \"name\": \"diagnostics/empty-list.json\",\n      \"bytes\": 2,\n      \"original_bytes\": 2,\n      \"cut\": false\n    },\n    {\n      \"name\": \"diagnostics/text-number.json\",\n      \"bytes\": 2,\n      \"original_bytes\": 2,\n      \"cut\": false\n    },\n    {\n      \"name\": \"diagnostics/report.txt\",\n      \"bytes\": 70,\n      \"original_bytes\": 70,\n      \"cut\": false\n    },\n    {\n      \"name\": \"logs/app.log\",\n      \"bytes\": 69,\n      \"original_bytes\": 65,\n      \"cut\": false\n    },\n    {\n      \"name\": \"logs/playback.log\",\n      \"bytes\": 710,\n      \"original_bytes\": 710,\n      \"cut\": false\n    },\n    {\n      \"name\": \"logs/Upper.LOG\",\n      \"bytes\": 38,\n      \"original_bytes\": 36,\n      \"cut\": false\n    },\n    {\n      \"name\": \"logs/sub/a.jsonl\",\n      \"bytes\": 62,\n      \"original_bytes\": 52,\n      \"cut\": false\n    }\n  ],\n  \"skipped\": [\n    {\n      \"name\": \"session.txt\",\n      \"reason\": \"may hold credentials\"\n    },\n    {\n      \"name\": \"sub/image.png\",\n      \"reason\": \"not a text log\"\n    },\n    {\n      \"name\": \"sub/secret-things/b.out\",\n      \"reason\": \"may hold credentials\"\n    },\n    {\n      \"name\": \"sub/secret-things/deeper/c.err\",\n      \"reason\": \"may hold credentials\"\n    }\n  ],\n  \"total_bytes\": 1300\n}"
+    }
+   ],
+   "extras": "[[\"system/system.txt\", \"app version : 1.2.3\\npassword=abc\\n\"], [\"diagnostics/ignored-errors.json\", [{\"where\": \"a.b\", \"count\": 3, \"message\": \"token=abc\", \"ratio\": 0.5, \"big\": 9007199254740993}]], [\"diagnostics/playback-and-events.json\", {\"browser\": {}, \"recent_events\": [], \"name\": \"caf\\u00e9 \\ud83d\\ude00\", \"nested\": {\"password\": \"p\", \"list\": [1, 2.0, null, true]}}], [\"diagnostics/empty.json\", {}], [\"diagnostics/empty-list.json\", []], [\"diagnostics/text-number.json\", 12], [\"diagnostics/report.txt\", \"Bearer abcdefghijklmnopqrstuvwxyz rest\\ncookie=abc; d=e\\nAuthorization= xyz,ok\\n\"]]",
+   "manifest": "{\"created\": \"2027-01-15T08:12:45+05:30\", \"app_version\": \"1.2.3\", \"redacted\": true, \"files\": [{\"name\": \"system/system.txt\", \"bytes\": 40, \"original_bytes\": 40, \"cut\": false}, {\"name\": \"diagnostics/ignored-errors.json\", \"bytes\": 127, \"original_bytes\": 127, \"cut\": false}, {\"name\": \"diagnostics/playback-and-events.json\", \"bytes\": 178, \"original_bytes\": 178, \"cut\": false}, {\"name\": \"diagnostics/empty.json\", \"bytes\": 2, \"original_bytes\": 2, \"cut\": false}, {\"name\": \"diagnostics/empty-list.json\", \"bytes\": 2, \"original_bytes\": 2, \"cut\": false}, {\"name\": \"diagnostics/text-number.json\", \"bytes\": 2, \"original_bytes\": 2, \"cut\": false}, {\"name\": \"diagnostics/report.txt\", \"bytes\": 70, \"original_bytes\": 70, \"cut\": false}, {\"name\": \"logs/app.log\", \"bytes\": 69, \"original_bytes\": 65, \"cut\": false}, {\"name\": \"logs/playback.log\", \"bytes\": 710, \"original_bytes\": 710, \"cut\": false}, {\"name\": \"logs/Upper.LOG\", \"bytes\": 38, \"original_bytes\": 36, \"cut\": false}, {\"name\": \"logs/sub/a.jsonl\", \"bytes\": 62, \"original_bytes\": 52, \"cut\": false}], \"skipped\": [{\"name\": \"session.txt\", \"reason\": \"may hold credentials\"}, {\"name\": \"sub/image.png\", \"reason\": \"not a text log\"}, {\"name\": \"sub/secret-things/b.out\", \"reason\": \"may hold credentials\"}, {\"name\": \"sub/secret-things/deeper/c.err\", \"reason\": \"may hold credentials\"}], \"total_bytes\": 1300}",
+   "max_file_bytes": 8388608,
+   "max_total_bytes": 83886080,
+   "name": "everything",
+   "tree": "TREE",
+   "version": "1.2.3"
+  },
+  {
+   "entries": [
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "logs/app.log",
+     "text": "started\nGET /video/5?c=-100&t=<REDACTED>&x=1 200\npassword=<REDACTED>\n"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "logs/playback.log",
+     "text": "[... earlier 510 bytes of this log are left out ...]\nline 44 ok\r\nline 45 ok\r\nline 46 ok\r\nline 47 ok\r\nline 48 ok\r\nline 49 ok\r\nline 50 ok\r\nline 51 ok\r\nline 52 ok\r\nline 53 ok\r\nline 54 ok\r\nline 55 ok\r\nline 56 ok\r\nline 57 ok\r\nline 58 ok\r\nline 59 ok\r\n"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "logs/Upper.LOG",
+     "text": "café   line\nset-cookie: <REDACTED>\n"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "logs/sub/a.jsonl",
+     "text": "{\"api_hash\": \"<REDACTED>\", \"token\" : \"<REDACTED>\", \"ok\": \"y\"}\n"
+    },
+    {
+     "date_time": null,
+     "deflated": true,
+     "name": "README.txt",
+     "text": "Archive X logs and diagnostics\n==============================\n\nMade on 2027-01-15 08:12:45  (Archive X ?)\n\nSend this file when you report a problem. It stays on your PC until you send it; Archive X does not upload it.\n\nWhat is inside\n  logs/          the application's log files (up to the last 0 MB of each)\n  activity/      the \"Recent activity\" list\n  diagnostics/   the diagnostic report, playback snapshot, database sizes and the errors the app ignored\n  system/        versions, operating system, tools and free disk space\n  manifest.json  every file with its size, whether it was cut, and everything left out\n\nWhat was blanked or left out\n  Passwords, API keys, tokens, cookies, phone numbers and the signed parts of stream addresses are replaced by <REDACTED>.\n  Telegram sessions, certificates, keys, databases and cookie files are never included.\n  File and folder names, channel names and video titles are NOT removed: they are often what shows the problem.\n"
+    },
+    {
+     "date_time": null,
+     "deflated": true,
+     "name": "manifest.json",
+     "text": "{\n  \"created\": \"2027-01-15T08:12:45+05:30\",\n  \"app_version\": \"\",\n  \"redacted\": true,\n  \"files\": [\n    {\n      \"name\": \"logs/app.log\",\n      \"bytes\": 69,\n      \"original_bytes\": 65,\n      \"cut\": false\n    },\n    {\n      \"name\": \"logs/playback.log\",\n      \"bytes\": 245,\n      \"original_bytes\": 710,\n      \"cut\": true\n    },\n    {\n      \"name\": \"logs/Upper.LOG\",\n      \"bytes\": 38,\n      \"original_bytes\": 36,\n      \"cut\": false\n    },\n    {\n      \"name\": \"logs/sub/a.jsonl\",\n      \"bytes\": 62,\n      \"original_bytes\": 52,\n      \"cut\": false\n    }\n  ],\n  \"skipped\": [\n    {\n      \"name\": \"session.txt\",\n      \"reason\": \"may hold credentials\"\n    },\n    {\n      \"name\": \"sub/image.png\",\n      \"reason\": \"not a text log\"\n    },\n    {\n      \"name\": \"sub/secret-things/b.out\",\n      \"reason\": \"may hold credentials\"\n    },\n    {\n      \"name\": \"sub/secret-things/deeper/c.err\",\n      \"reason\": \"may hold credentials\"\n    }\n  ],\n  \"total_bytes\": 414\n}"
+    }
+   ],
+   "extras": "[]",
+   "manifest": "{\"created\": \"2027-01-15T08:12:45+05:30\", \"app_version\": \"\", \"redacted\": true, \"files\": [{\"name\": \"logs/app.log\", \"bytes\": 69, \"original_bytes\": 65, \"cut\": false}, {\"name\": \"logs/playback.log\", \"bytes\": 245, \"original_bytes\": 710, \"cut\": true}, {\"name\": \"logs/Upper.LOG\", \"bytes\": 38, \"original_bytes\": 36, \"cut\": false}, {\"name\": \"logs/sub/a.jsonl\", \"bytes\": 62, \"original_bytes\": 52, \"cut\": false}], \"skipped\": [{\"name\": \"session.txt\", \"reason\": \"may hold credentials\"}, {\"name\": \"sub/image.png\", \"reason\": \"not a text log\"}, {\"name\": \"sub/secret-things/b.out\", \"reason\": \"may hold credentials\"}, {\"name\": \"sub/secret-things/deeper/c.err\", \"reason\": \"may hold credentials\"}], \"total_bytes\": 414}",
+   "max_file_bytes": 200,
+   "max_total_bytes": 83886080,
+   "name": "logs cut to their last part",
+   "tree": "TREE",
+   "version": ""
+  },
+  {
+   "entries": [
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "system/system.txt",
+     "text": "app version : 1.2.3\npassword=<REDACTED>\n"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "diagnostics/ignored-errors.json",
+     "text": "[\n  {\n    \"where\": \"a.b\",\n    \"count\": 3,\n    \"message\": \"token=<REDACTED>,\n    \"ratio\": 0.5,\n    \"big\": 9007199254740993\n  }\n]"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "diagnostics/playback-and-events.json",
+     "text": "{\n  \"browser\": {},\n  \"recent_events\": [],\n  \"name\": \"café 😀\",\n  \"nested\": {\n    \"password\": \"<REDACTED>\",\n    \"list\": [\n      1,\n      2.0,\n      null,\n      true\n    ]\n  }\n}"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "diagnostics/empty.json",
+     "text": "{}"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "diagnostics/empty-list.json",
+     "text": "[]"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "diagnostics/text-number.json",
+     "text": "12"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "diagnostics/report.txt",
+     "text": "Bearer <REDACTED> rest\ncookie=<REDACTED>\nAuthorization= <REDACTED>,ok\n"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "logs/app.log",
+     "text": "started\nGET /video/5?c=-100&t=<REDACTED>&x=1 200\npassword=<REDACTED>\n"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "logs/Upper.LOG",
+     "text": "café   line\nset-cookie: <REDACTED>\n"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "logs/sub/a.jsonl",
+     "text": "{\"api_hash\": \"<REDACTED>\", \"token\" : \"<REDACTED>\", \"ok\": \"y\"}\n"
+    },
+    {
+     "date_time": null,
+     "deflated": true,
+     "name": "README.txt",
+     "text": "Archive X logs and diagnostics\n==============================\n\nMade on 2027-01-15 08:12:45  (Archive X 1.2.3)\n\nSend this file when you report a problem. It stays on your PC until you send it; Archive X does not upload it.\n\nWhat is inside\n  logs/          the application's log files (up to the last 8 MB of each)\n  activity/      the \"Recent activity\" list\n  diagnostics/   the diagnostic report, playback snapshot, database sizes and the errors the app ignored\n  system/        versions, operating system, tools and free disk space\n  manifest.json  every file with its size, whether it was cut, and everything left out\n\nWhat was blanked or left out\n  Passwords, API keys, tokens, cookies, phone numbers and the signed parts of stream addresses are replaced by <REDACTED>.\n  Telegram sessions, certificates, keys, databases and cookie files are never included.\n  File and folder names, channel names and video titles are NOT removed: they are often what shows the problem.\n"
+    },
+    {
+     "date_time": null,
+     "deflated": true,
+     "name": "manifest.json",
+     "text": "{\n  \"created\": \"2027-01-15T08:12:45+05:30\",\n  \"app_version\": \"1.2.3\",\n  \"redacted\": true,\n  \"files\": [\n    {\n      \"name\": \"system/system.txt\",\n      \"bytes\": 40,\n      \"original_bytes\": 40,\n      \"cut\": false\n    },\n    {\n      \"name\": \"diagnostics/ignored-errors.json\",\n      \"bytes\": 127,\n      \"original_bytes\": 127,\n      \"cut\": false\n    },\n    {\n      \"name\": \"diagnostics/playback-and-events.json\",\n      \"bytes\": 178,\n      \"original_bytes\": 178,\n      \"cut\": false\n    },\n    {\n      \"name\": \"diagnostics/empty.json\",\n      \"bytes\": 2,\n      \"original_bytes\": 2,\n      \"cut\": false\n    },\n    {\n      \"name\": \"diagnostics/empty-list.json\",\n      \"bytes\": 2,\n      \"original_bytes\": 2,\n      \"cut\": false\n    },\n    {\n      \"name\": \"diagnostics/text-number.json\",\n      \"bytes\": 2,\n      \"original_bytes\": 2,\n      \"cut\": false\n    },\n    {\n      \"name\": \"diagnostics/report.txt\",\n      \"bytes\": 70,\n      \"original_bytes\": 70,\n      \"cut\": false\n    },\n    {\n      \"name\": \"logs/app.log\",\n      \"bytes\": 69,\n      \"original_bytes\": 65,\n      \"cut\": false\n    },\n    {\n      \"name\": \"logs/Upper.LOG\",\n      \"bytes\": 38,\n      \"original_bytes\": 36,\n      \"cut\": false\n    },\n    {\n      \"name\": \"logs/sub/a.jsonl\",\n      \"bytes\": 62,\n      \"original_bytes\": 52,\n      \"cut\": false\n    }\n  ],\n  \"skipped\": [\n    {\n      \"name\": \"session.txt\",\n      \"reason\": \"may hold credentials\"\n    },\n    {\n      \"name\": \"sub/image.png\",\n      \"reason\": \"not a text log\"\n    },\n    {\n      \"name\": \"sub/secret-things/b.out\",\n      \"reason\": \"may hold credentials\"\n    },\n    {\n      \"name\": \"sub/secret-things/deeper/c.err\",\n      \"reason\": \"may hold credentials\"\n    },\n    {\n      \"name\": \"logs/playback.log\",\n      \"reason\": \"bundle size limit reached\"\n    }\n  ],\n  \"total_bytes\": 590\n}"
+    }
+   ],
+   "extras": "[[\"system/system.txt\", \"app version : 1.2.3\\npassword=abc\\n\"], [\"diagnostics/ignored-errors.json\", [{\"where\": \"a.b\", \"count\": 3, \"message\": \"token=abc\", \"ratio\": 0.5, \"big\": 9007199254740993}]], [\"diagnostics/playback-and-events.json\", {\"browser\": {}, \"recent_events\": [], \"name\": \"caf\\u00e9 \\ud83d\\ude00\", \"nested\": {\"password\": \"p\", \"list\": [1, 2.0, null, true]}}], [\"diagnostics/empty.json\", {}], [\"diagnostics/empty-list.json\", []], [\"diagnostics/text-number.json\", 12], [\"diagnostics/report.txt\", \"Bearer abcdefghijklmnopqrstuvwxyz rest\\ncookie=abc; d=e\\nAuthorization= xyz,ok\\n\"]]",
+   "manifest": "{\"created\": \"2027-01-15T08:12:45+05:30\", \"app_version\": \"1.2.3\", \"redacted\": true, \"files\": [{\"name\": \"system/system.txt\", \"bytes\": 40, \"original_bytes\": 40, \"cut\": false}, {\"name\": \"diagnostics/ignored-errors.json\", \"bytes\": 127, \"original_bytes\": 127, \"cut\": false}, {\"name\": \"diagnostics/playback-and-events.json\", \"bytes\": 178, \"original_bytes\": 178, \"cut\": false}, {\"name\": \"diagnostics/empty.json\", \"bytes\": 2, \"original_bytes\": 2, \"cut\": false}, {\"name\": \"diagnostics/empty-list.json\", \"bytes\": 2, \"original_bytes\": 2, \"cut\": false}, {\"name\": \"diagnostics/text-number.json\", \"bytes\": 2, \"original_bytes\": 2, \"cut\": false}, {\"name\": \"diagnostics/report.txt\", \"bytes\": 70, \"original_bytes\": 70, \"cut\": false}, {\"name\": \"logs/app.log\", \"bytes\": 69, \"original_bytes\": 65, \"cut\": false}, {\"name\": \"logs/Upper.LOG\", \"bytes\": 38, \"original_bytes\": 36, \"cut\": false}, {\"name\": \"logs/sub/a.jsonl\", \"bytes\": 62, \"original_bytes\": 52, \"cut\": false}], \"skipped\": [{\"name\": \"session.txt\", \"reason\": \"may hold credentials\"}, {\"name\": \"sub/image.png\", \"reason\": \"not a text log\"}, {\"name\": \"sub/secret-things/b.out\", \"reason\": \"may hold credentials\"}, {\"name\": \"sub/secret-things/deeper/c.err\", \"reason\": \"may hold credentials\"}, {\"name\": \"logs/playback.log\", \"reason\": \"bundle size limit reached\"}], \"total_bytes\": 590}",
+   "max_file_bytes": 8388608,
+   "max_total_bytes": 700,
+   "name": "the size limit",
+   "tree": "TREE",
+   "version": "1.2.3"
+  },
+  {
+   "entries": [
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "a.txt",
+     "text": "x"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "logs/app.log",
+     "text": "started\nGET /video/5?c=-100&t=<REDACTED>&x=1 200\npassword=<REDACTED>\n"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "logs/playback.log",
+     "text": "line 0 ok\r\nline 1 ok\r\nline 2 ok\r\nline 3 ok\r\nline 4 ok\r\nline 5 ok\r\nline 6 ok\r\nline 7 ok\r\nline 8 ok\r\nline 9 ok\r\nline 10 ok\r\nline 11 ok\r\nline 12 ok\r\nline 13 ok\r\nline 14 ok\r\nline 15 ok\r\nline 16 ok\r\nline 17 ok\r\nline 18 ok\r\nline 19 ok\r\nline 20 ok\r\nline 21 ok\r\nline 22 ok\r\nline 23 ok\r\nline 24 ok\r\nline 25 ok\r\nline 26 ok\r\nline 27 ok\r\nline 28 ok\r\nline 29 ok\r\nline 30 ok\r\nline 31 ok\r\nline 32 ok\r\nline 33 ok\r\nline 34 ok\r\nline 35 ok\r\nline 36 ok\r\nline 37 ok\r\nline 38 ok\r\nline 39 ok\r\nline 40 ok\r\nline 41 ok\r\nline 42 ok\r\nline 43 ok\r\nline 44 ok\r\nline 45 ok\r\nline 46 ok\r\nline 47 ok\r\nline 48 ok\r\nline 49 ok\r\nline 50 ok\r\nline 51 ok\r\nline 52 ok\r\nline 53 ok\r\nline 54 ok\r\nline 55 ok\r\nline 56 ok\r\nline 57 ok\r\nline 58 ok\r\nline 59 ok\r\n"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "logs/Upper.LOG",
+     "text": "café   line\nset-cookie: <REDACTED>\n"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "logs/sub/a.jsonl",
+     "text": "{\"api_hash\": \"<REDACTED>\", \"token\" : \"<REDACTED>\", \"ok\": \"y\"}\n"
+    },
+    {
+     "date_time": null,
+     "deflated": true,
+     "name": "README.txt",
+     "text": "Archive X logs and diagnostics\n==============================\n\nMade on 2027-01-15 08:12:45  (Archive X 1.2.3)\n\nSend this file when you report a problem. It stays on your PC until you send it; Archive X does not upload it.\n\nWhat is inside\n  logs/          the application's log files (up to the last 3 MB of each)\n  activity/      the \"Recent activity\" list\n  diagnostics/   the diagnostic report, playback snapshot, database sizes and the errors the app ignored\n  system/        versions, operating system, tools and free disk space\n  manifest.json  every file with its size, whether it was cut, and everything left out\n\nWhat was blanked or left out\n  Passwords, API keys, tokens, cookies, phone numbers and the signed parts of stream addresses are replaced by <REDACTED>.\n  Telegram sessions, certificates, keys, databases and cookie files are never included.\n  File and folder names, channel names and video titles are NOT removed: they are often what shows the problem.\n"
+    },
+    {
+     "date_time": null,
+     "deflated": true,
+     "name": "manifest.json",
+     "text": "{\n  \"created\": \"2027-01-15T08:12:45+05:30\",\n  \"app_version\": \"1.2.3\",\n  \"redacted\": true,\n  \"files\": [\n    {\n      \"name\": \"a.txt\",\n      \"bytes\": 1,\n      \"original_bytes\": 1,\n      \"cut\": false\n    },\n    {\n      \"name\": \"logs/app.log\",\n      \"bytes\": 69,\n      \"original_bytes\": 65,\n      \"cut\": false\n    },\n    {\n      \"name\": \"logs/playback.log\",\n      \"bytes\": 710,\n      \"original_bytes\": 710,\n      \"cut\": false\n    },\n    {\n      \"name\": \"logs/Upper.LOG\",\n      \"bytes\": 38,\n      \"original_bytes\": 36,\n      \"cut\": false\n    },\n    {\n      \"name\": \"logs/sub/a.jsonl\",\n      \"bytes\": 62,\n      \"original_bytes\": 52,\n      \"cut\": false\n    }\n  ],\n  \"skipped\": [\n    {\n      \"name\": \"session.txt\",\n      \"reason\": \"may hold credentials\"\n    },\n    {\n      \"name\": \"sub/image.png\",\n      \"reason\": \"not a text log\"\n    },\n    {\n      \"name\": \"sub/secret-things/b.out\",\n      \"reason\": \"may hold credentials\"\n    },\n    {\n      \"name\": \"sub/secret-things/deeper/c.err\",\n      \"reason\": \"may hold credentials\"\n    }\n  ],\n  \"total_bytes\": 880\n}"
+    }
+   ],
+   "extras": "[[\"a.txt\", \"x\"]]",
+   "manifest": "{\"created\": \"2027-01-15T08:12:45+05:30\", \"app_version\": \"1.2.3\", \"redacted\": true, \"files\": [{\"name\": \"a.txt\", \"bytes\": 1, \"original_bytes\": 1, \"cut\": false}, {\"name\": \"logs/app.log\", \"bytes\": 69, \"original_bytes\": 65, \"cut\": false}, {\"name\": \"logs/playback.log\", \"bytes\": 710, \"original_bytes\": 710, \"cut\": false}, {\"name\": \"logs/Upper.LOG\", \"bytes\": 38, \"original_bytes\": 36, \"cut\": false}, {\"name\": \"logs/sub/a.jsonl\", \"bytes\": 62, \"original_bytes\": 52, \"cut\": false}], \"skipped\": [{\"name\": \"session.txt\", \"reason\": \"may hold credentials\"}, {\"name\": \"sub/image.png\", \"reason\": \"not a text log\"}, {\"name\": \"sub/secret-things/b.out\", \"reason\": \"may hold credentials\"}, {\"name\": \"sub/secret-things/deeper/c.err\", \"reason\": \"may hold credentials\"}], \"total_bytes\": 880}",
+   "max_file_bytes": 3145733,
+   "max_total_bytes": 83886080,
+   "name": "a limit of 3 MB a log",
+   "tree": "TREE",
+   "version": "1.2.3"
+  },
+  {
+   "entries": [
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "logs/app.log",
+     "text": "started\nGET /video/5?c=-100&t=<REDACTED>&x=1 200\npassword=<REDACTED>\n"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "logs/playback.log",
+     "text": "line 0 ok\r\nline 1 ok\r\nline 2 ok\r\nline 3 ok\r\nline 4 ok\r\nline 5 ok\r\nline 6 ok\r\nline 7 ok\r\nline 8 ok\r\nline 9 ok\r\nline 10 ok\r\nline 11 ok\r\nline 12 ok\r\nline 13 ok\r\nline 14 ok\r\nline 15 ok\r\nline 16 ok\r\nline 17 ok\r\nline 18 ok\r\nline 19 ok\r\nline 20 ok\r\nline 21 ok\r\nline 22 ok\r\nline 23 ok\r\nline 24 ok\r\nline 25 ok\r\nline 26 ok\r\nline 27 ok\r\nline 28 ok\r\nline 29 ok\r\nline 30 ok\r\nline 31 ok\r\nline 32 ok\r\nline 33 ok\r\nline 34 ok\r\nline 35 ok\r\nline 36 ok\r\nline 37 ok\r\nline 38 ok\r\nline 39 ok\r\nline 40 ok\r\nline 41 ok\r\nline 42 ok\r\nline 43 ok\r\nline 44 ok\r\nline 45 ok\r\nline 46 ok\r\nline 47 ok\r\nline 48 ok\r\nline 49 ok\r\nline 50 ok\r\nline 51 ok\r\nline 52 ok\r\nline 53 ok\r\nline 54 ok\r\nline 55 ok\r\nline 56 ok\r\nline 57 ok\r\nline 58 ok\r\nline 59 ok\r\n"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "logs/Upper.LOG",
+     "text": "café   line\nset-cookie: <REDACTED>\n"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "logs/sub/a.jsonl",
+     "text": "{\"api_hash\": \"<REDACTED>\", \"token\" : \"<REDACTED>\", \"ok\": \"y\"}\n"
+    },
+    {
+     "date_time": null,
+     "deflated": true,
+     "name": "README.txt",
+     "text": "Archive X logs and diagnostics\n==============================\n\nMade on 2027-01-15 08:12:45  (Archive X 1.2.3)\n\nSend this file when you report a problem. It stays on your PC until you send it; Archive X does not upload it.\n\nWhat is inside\n  logs/          the application's log files (up to the last 2 MB of each)\n  activity/      the \"Recent activity\" list\n  diagnostics/   the diagnostic report, playback snapshot, database sizes and the errors the app ignored\n  system/        versions, operating system, tools and free disk space\n  manifest.json  every file with its size, whether it was cut, and everything left out\n\nWhat was blanked or left out\n  Passwords, API keys, tokens, cookies, phone numbers and the signed parts of stream addresses are replaced by <REDACTED>.\n  Telegram sessions, certificates, keys, databases and cookie files are never included.\n  File and folder names, channel names and video titles are NOT removed: they are often what shows the problem.\n"
+    },
+    {
+     "date_time": null,
+     "deflated": true,
+     "name": "manifest.json",
+     "text": "{\n  \"created\": \"2027-01-15T08:12:45+05:30\",\n  \"app_version\": \"1.2.3\",\n  \"redacted\": true,\n  \"files\": [\n    {\n      \"name\": \"logs/app.log\",\n      \"bytes\": 69,\n      \"original_bytes\": 65,\n      \"cut\": false\n    },\n    {\n      \"name\": \"logs/playback.log\",\n      \"bytes\": 710,\n      \"original_bytes\": 710,\n      \"cut\": false\n    },\n    {\n      \"name\": \"logs/Upper.LOG\",\n      \"bytes\": 38,\n      \"original_bytes\": 36,\n      \"cut\": false\n    },\n    {\n      \"name\": \"logs/sub/a.jsonl\",\n      \"bytes\": 62,\n      \"original_bytes\": 52,\n      \"cut\": false\n    }\n  ],\n  \"skipped\": [\n    {\n      \"name\": \"session.txt\",\n      \"reason\": \"may hold credentials\"\n    },\n    {\n      \"name\": \"sub/image.png\",\n      \"reason\": \"not a text log\"\n    },\n    {\n      \"name\": \"sub/secret-things/b.out\",\n      \"reason\": \"may hold credentials\"\n    },\n    {\n      \"name\": \"sub/secret-things/deeper/c.err\",\n      \"reason\": \"may hold credentials\"\n    }\n  ],\n  \"total_bytes\": 879\n}"
+    }
+   ],
+   "extras": "[]",
+   "manifest": "{\"created\": \"2027-01-15T08:12:45+05:30\", \"app_version\": \"1.2.3\", \"redacted\": true, \"files\": [{\"name\": \"logs/app.log\", \"bytes\": 69, \"original_bytes\": 65, \"cut\": false}, {\"name\": \"logs/playback.log\", \"bytes\": 710, \"original_bytes\": 710, \"cut\": false}, {\"name\": \"logs/Upper.LOG\", \"bytes\": 38, \"original_bytes\": 36, \"cut\": false}, {\"name\": \"logs/sub/a.jsonl\", \"bytes\": 62, \"original_bytes\": 52, \"cut\": false}], \"skipped\": [{\"name\": \"session.txt\", \"reason\": \"may hold credentials\"}, {\"name\": \"sub/image.png\", \"reason\": \"not a text log\"}, {\"name\": \"sub/secret-things/b.out\", \"reason\": \"may hold credentials\"}, {\"name\": \"sub/secret-things/deeper/c.err\", \"reason\": \"may hold credentials\"}], \"total_bytes\": 879}",
+   "max_file_bytes": 3000000,
+   "max_total_bytes": 83886080,
+   "name": "a limit of three million bytes a log",
+   "tree": "TREE",
+   "version": "1.2.3"
+  },
+  {
+   "entries": [
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "logs/ok.log",
+     "text": "[... earlier 4,800 bytes of this log are left out ...]\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "logs/sub/b.txt",
+     "text": "b"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "logs/sub/sub2/notes.txt.bak",
+     "text": "n"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "logs/sub/sub2/sub3/z.log",
+     "text": "z"
+    },
+    {
+     "date_time": null,
+     "deflated": true,
+     "name": "README.txt",
+     "text": "Archive X logs and diagnostics\n==============================\n\nMade on 2027-01-15 08:12:45  (Archive X 1.2.3)\n\nSend this file when you report a problem. It stays on your PC until you send it; Archive X does not upload it.\n\nWhat is inside\n  logs/          the application's log files (up to the last 0 MB of each)\n  activity/      the \"Recent activity\" list\n  diagnostics/   the diagnostic report, playback snapshot, database sizes and the errors the app ignored\n  system/        versions, operating system, tools and free disk space\n  manifest.json  every file with its size, whether it was cut, and everything left out\n\nWhat was blanked or left out\n  Passwords, API keys, tokens, cookies, phone numbers and the signed parts of stream addresses are replaced by <REDACTED>.\n  Telegram sessions, certificates, keys, databases and cookie files are never included.\n  File and folder names, channel names and video titles are NOT removed: they are often what shows the problem.\n"
+    },
+    {
+     "date_time": null,
+     "deflated": true,
+     "name": "manifest.json",
+     "text": "{\n  \"created\": \"2027-01-15T08:12:45+05:30\",\n  \"app_version\": \"1.2.3\",\n  \"redacted\": true,\n  \"files\": [\n    {\n      \"name\": \"logs/ok.log\",\n      \"bytes\": 255,\n      \"original_bytes\": 5000,\n      \"cut\": true\n    },\n    {\n      \"name\": \"logs/sub/b.txt\",\n      \"bytes\": 1,\n      \"original_bytes\": 1,\n      \"cut\": false\n    },\n    {\n      \"name\": \"logs/sub/sub2/notes.txt.bak\",\n      \"bytes\": 1,\n      \"original_bytes\": 1,\n      \"cut\": false\n    },\n    {\n      \"name\": \"logs/sub/sub2/sub3/z.log\",\n      \"bytes\": 1,\n      \"original_bytes\": 1,\n      \"cut\": false\n    }\n  ],\n  \"skipped\": [\n    {\n      \"name\": \"private-notes.log\",\n      \"reason\": \"may hold credentials\"\n    },\n    {\n      \"name\": \"sub/a.Key\",\n      \"reason\": \"may hold credentials\"\n    },\n    {\n      \"name\": \"sub/sub2/x.DB-WAL\",\n      \"reason\": \"may hold credentials\"\n    },\n    {\n      \"name\": \"sub/sub2/sub3/y.sqlite\",\n      \"reason\": \"may hold credentials\"\n    }\n  ],\n  \"total_bytes\": 258\n}"
+    }
+   ],
+   "extras": "[]",
+   "manifest": "{\"created\": \"2027-01-15T08:12:45+05:30\", \"app_version\": \"1.2.3\", \"redacted\": true, \"files\": [{\"name\": \"logs/ok.log\", \"bytes\": 255, \"original_bytes\": 5000, \"cut\": true}, {\"name\": \"logs/sub/b.txt\", \"bytes\": 1, \"original_bytes\": 1, \"cut\": false}, {\"name\": \"logs/sub/sub2/notes.txt.bak\", \"bytes\": 1, \"original_bytes\": 1, \"cut\": false}, {\"name\": \"logs/sub/sub2/sub3/z.log\", \"bytes\": 1, \"original_bytes\": 1, \"cut\": false}], \"skipped\": [{\"name\": \"private-notes.log\", \"reason\": \"may hold credentials\"}, {\"name\": \"sub/a.Key\", \"reason\": \"may hold credentials\"}, {\"name\": \"sub/sub2/x.DB-WAL\", \"reason\": \"may hold credentials\"}, {\"name\": \"sub/sub2/sub3/y.sqlite\", \"reason\": \"may hold credentials\"}], \"total_bytes\": 258}",
+   "max_file_bytes": 200,
+   "max_total_bytes": 83886080,
+   "name": "a long log cut",
+   "tree": "TREE2",
+   "version": "1.2.3"
+  },
+  {
+   "entries": [
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "system/system.txt",
+     "text": "app version : 1.2.3\npassword=<REDACTED>\n"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "diagnostics/ignored-errors.json",
+     "text": "[\n  {\n    \"where\": \"a.b\",\n    \"count\": 3,\n    \"message\": \"token=<REDACTED>,\n    \"ratio\": 0.5,\n    \"big\": 9007199254740993\n  }\n]"
+    },
+    {
+     "date_time": [
+      2027,
+      1,
+      15,
+      8,
+      12,
+      44
+     ],
+     "deflated": true,
+     "name": "diagnostics/playback-and-events.json",
+     "text": "{\n  \"browser\": {},\n  \"recent_events\": [],\n  \"name\": \"café 😀\",\n  \"nested\": {\n    \"password\": \"<REDACTED>\",\n    \"list\": [\n      1,\n      2.0,\n      null,\n      true\n    ]\n  }\n}"
+    },
+    {
+     "date_time": null,
+     "deflated": true,
+     "name": "README.txt",
+     "text": "Archive X logs and diagnostics\n==============================\n\nMade on 2027-01-15 08:12:45  (Archive X 1.2.3)\n\nSend this file when you report a problem. It stays on your PC until you send it; Archive X does not upload it.\n\nWhat is inside\n  logs/          the application's log files (up to the last 8 MB of each)\n  activity/      the \"Recent activity\" list\n  diagnostics/   the diagnostic report, playback snapshot, database sizes and the errors the app ignored\n  system/        versions, operating system, tools and free disk space\n  manifest.json  every file with its size, whether it was cut, and everything left out\n\nWhat was blanked or left out\n  Passwords, API keys, tokens, cookies, phone numbers and the signed parts of stream addresses are replaced by <REDACTED>.\n  Telegram sessions, certificates, keys, databases and cookie files are never included.\n  File and folder names, channel names and video titles are NOT removed: they are often what shows the problem.\n"
+    },
+    {
+     "date_time": null,
+     "deflated": true,
+     "name": "manifest.json",
+     "text": "{\n  \"created\": \"2027-01-15T08:12:45+05:30\",\n  \"app_version\": \"1.2.3\",\n  \"redacted\": true,\n  \"files\": [\n    {\n      \"name\": \"system/system.txt\",\n      \"bytes\": 40,\n      \"original_bytes\": 40,\n      \"cut\": false\n    },\n    {\n      \"name\": \"diagnostics/ignored-errors.json\",\n      \"bytes\": 127,\n      \"original_bytes\": 127,\n      \"cut\": false\n    },\n    {\n      \"name\": \"diagnostics/playback-and-events.json\",\n      \"bytes\": 178,\n      \"original_bytes\": 178,\n      \"cut\": false\n    }\n  ],\n  \"skipped\": [\n    {\n      \"name\": \"diagnostics/empty.json\",\n      \"reason\": \"bundle size limit reached\"\n    },\n    {\n      \"name\": \"diagnostics/empty-list.json\",\n      \"reason\": \"bundle size limit reached\"\n    },\n    {\n      \"name\": \"diagnostics/text-number.json\",\n      \"reason\": \"bundle size limit reached\"\n    },\n    {\n      \"name\": \"diagnostics/report.txt\",\n      \"reason\": \"bundle size limit reached\"\n    },\n    {\n      \"name\": \"session.txt\",\n      \"reason\": \"may hold credentials\"\n    },\n    {\n      \"name\": \"sub/image.png\",\n      \"reason\": \"not a text log\"\n    },\n    {\n      \"name\": \"sub/secret-things/b.out\",\n      \"reason\": \"may hold credentials\"\n    },\n    {\n      \"name\": \"sub/secret-things/deeper/c.err\",\n      \"reason\": \"may hold credentials\"\n    },\n    {\n      \"name\": \"logs/app.log\",\n      \"reason\": \"bundle size limit reached\"\n    },\n    {\n      \"name\": \"logs/playback.log\",\n      \"reason\": \"bundle size limit reached\"\n    },\n    {\n      \"name\": \"logs/Upper.LOG\",\n      \"reason\": \"bundle size limit reached\"\n    },\n    {\n      \"name\": \"logs/sub/a.jsonl\",\n      \"reason\": \"bundle size limit reached\"\n    }\n  ],\n  \"total_bytes\": 345\n}"
+    }
+   ],
+   "extras": "[[\"system/system.txt\", \"app version : 1.2.3\\npassword=abc\\n\"], [\"diagnostics/ignored-errors.json\", [{\"where\": \"a.b\", \"count\": 3, \"message\": \"token=abc\", \"ratio\": 0.5, \"big\": 9007199254740993}]], [\"diagnostics/playback-and-events.json\", {\"browser\": {}, \"recent_events\": [], \"name\": \"caf\\u00e9 \\ud83d\\ude00\", \"nested\": {\"password\": \"p\", \"list\": [1, 2.0, null, true]}}], [\"diagnostics/empty.json\", {}], [\"diagnostics/empty-list.json\", []], [\"diagnostics/text-number.json\", 12], [\"diagnostics/report.txt\", \"Bearer abcdefghijklmnopqrstuvwxyz rest\\ncookie=abc; d=e\\nAuthorization= xyz,ok\\n\"]]",
+   "manifest": "{\"created\": \"2027-01-15T08:12:45+05:30\", \"app_version\": \"1.2.3\", \"redacted\": true, \"files\": [{\"name\": \"system/system.txt\", \"bytes\": 40, \"original_bytes\": 40, \"cut\": false}, {\"name\": \"diagnostics/ignored-errors.json\", \"bytes\": 127, \"original_bytes\": 127, \"cut\": false}, {\"name\": \"diagnostics/playback-and-events.json\", \"bytes\": 178, \"original_bytes\": 178, \"cut\": false}], \"skipped\": [{\"name\": \"diagnostics/empty.json\", \"reason\": \"bundle size limit reached\"}, {\"name\": \"diagnostics/empty-list.json\", \"reason\": \"bundle size limit reached\"}, {\"name\": \"diagnostics/text-number.json\", \"reason\": \"bundle size limit reached\"}, {\"name\": \"diagnostics/report.txt\", \"reason\": \"bundle size limit reached\"}, {\"name\": \"session.txt\", \"reason\": \"may hold credentials\"}, {\"name\": \"sub/image.png\", \"reason\": \"not a text log\"}, {\"name\": \"sub/secret-things/b.out\", \"reason\": \"may hold credentials\"}, {\"name\": \"sub/secret-things/deeper/c.err\", \"reason\": \"may hold credentials\"}, {\"name\": \"logs/app.log\", \"reason\": \"bundle size limit reached\"}, {\"name\": \"logs/playback.log\", \"reason\": \"bundle size limit reached\"}, {\"name\": \"logs/Upper.LOG\", \"reason\": \"bundle size limit reached\"}, {\"name\": \"logs/sub/a.jsonl\", \"reason\": \"bundle size limit reached\"}], \"total_bytes\": 345}",
+   "max_file_bytes": 8388608,
+   "max_total_bytes": 345,
+   "name": "a size limit filled to the byte",
+   "tree": "TREE",
+   "version": "1.2.3"
+  }
+ ],
+ "environ": [
+  [
+   "{}",
+   "\n"
+  ],
+  [
+   "{\"ARCHIVE_X_PORT\": \"8000\", \"archive_x_debug\": \"1\", \"ARCHIVE_X_PROXY_KEY\": \"k\", \"TELEGRAM_ARCHIVE_SESSION\": \"s\", \"PATH\": \"/bin\", \"OS\": \"Windows_NT\", \"OSX\": \"no\", \"COMPUTERNAME\": \"PC\", \"COMPUTERNAME2\": \"x\", \"PROCESSOR_ARCHITECTURE\": \"AMD64\", \"NUMBER_OF_PROCESSORS\": \"8\", \"NUMBER_OF_PROCESSORS_X\": \"9\", \"ARCHIVE_X_API_HASH\": \"h\", \"ARCHIVE_X_COOKIEJAR\": \"c\", \"ARCHIVE_X_\\u212aEY\": \"kelvin\", \"TELEGRAM_ARCHIVE_TOKEN_FILE\": \"t\", \"Os\": \"lower\", \"OS\\n\": \"newline\", \"ARCHIVE_X_\\u00e9\": \"\\u00e9\", \"B\": \"b\", \"A\": \"a\"}",
+   "ARCHIVE_X_API_HASH=<REDACTED>\nARCHIVE_X_COOKIEJAR=<REDACTED>\nARCHIVE_X_PORT=8000\nARCHIVE_X_PROXY_KEY=<REDACTED>\nARCHIVE_X_é=é\nARCHIVE_X_KEY=<REDACTED>\nCOMPUTERNAME=PC\nNUMBER_OF_PROCESSORS=8\nNUMBER_OF_PROCESSORS_X=9\nOS=Windows_NT\nOS\n=newline\nOs=lower\nPROCESSOR_ARCHITECTURE=AMD64\nTELEGRAM_ARCHIVE_SESSION=<REDACTED>\nTELEGRAM_ARCHIVE_TOKEN_FILE=<REDACTED>\narchive_x_debug=1\n"
+  ]
+ ],
+ "isoformats": [
+  [
+   0,
+   "2027-01-15T08:12:45+00:00"
+  ],
+  [
+   19800,
+   "2027-01-15T08:12:45+05:30"
+  ],
+  [
+   -12600,
+   "2027-01-15T08:12:45-03:30"
+  ],
+  [
+   3661,
+   "2027-01-15T08:12:45+01:01:01"
+  ],
+  [
+   -1,
+   "2027-01-15T08:12:45-00:00:01"
+  ],
+  [
+   -86399,
+   "2027-01-15T08:12:45-23:59:59"
+  ]
+ ],
+ "listings": [
+  {
+   "found": [
+    "app.log",
+    "playback.log",
+    "Upper.LOG",
+    "sub/a.jsonl"
+   ],
+   "limit": 200,
+   "skipped": [
+    {
+     "name": "session.txt",
+     "reason": "may hold credentials"
+    },
+    {
+     "name": "sub/image.png",
+     "reason": "not a text log"
+    },
+    {
+     "name": "sub/secret-things/b.out",
+     "reason": "may hold credentials"
+    },
+    {
+     "name": "sub/secret-things/deeper/c.err",
+     "reason": "may hold credentials"
+    }
+   ],
+   "tree": "TREE"
+  },
+  {
+   "found": [
+    "app.log",
+    "playback.log",
+    "Upper.LOG"
+   ],
+   "limit": 3,
+   "skipped": [
+    {
+     "name": "session.txt",
+     "reason": "may hold credentials"
+    },
+    {
+     "name": "sub/image.png",
+     "reason": "not a text log"
+    },
+    {
+     "name": "sub/secret-things/b.out",
+     "reason": "may hold credentials"
+    },
+    {
+     "name": "sub/secret-things/deeper/c.err",
+     "reason": "may hold credentials"
+    },
+    {
+     "name": "sub/a.jsonl",
+     "reason": "more than 3 log files (older ones left out)"
+    }
+   ],
+   "tree": "TREE"
+  },
+  {
+   "found": [],
+   "limit": 0,
+   "skipped": [
+    {
+     "name": "session.txt",
+     "reason": "may hold credentials"
+    },
+    {
+     "name": "sub/image.png",
+     "reason": "not a text log"
+    },
+    {
+     "name": "sub/secret-things/b.out",
+     "reason": "may hold credentials"
+    },
+    {
+     "name": "sub/secret-things/deeper/c.err",
+     "reason": "may hold credentials"
+    },
+    {
+     "name": "app.log",
+     "reason": "more than 0 log files (older ones left out)"
+    },
+    {
+     "name": "playback.log",
+     "reason": "more than 0 log files (older ones left out)"
+    },
+    {
+     "name": "Upper.LOG",
+     "reason": "more than 0 log files (older ones left out)"
+    },
+    {
+     "name": "sub/a.jsonl",
+     "reason": "more than 0 log files (older ones left out)"
+    }
+   ],
+   "tree": "TREE"
+  },
+  {
+   "found": [
+    "ok.log",
+    "sub/b.txt",
+    "sub/sub2/notes.txt.bak",
+    "sub/sub2/sub3/z.log"
+   ],
+   "limit": 200,
+   "skipped": [
+    {
+     "name": "private-notes.log",
+     "reason": "may hold credentials"
+    },
+    {
+     "name": "sub/a.Key",
+     "reason": "may hold credentials"
+    },
+    {
+     "name": "sub/sub2/x.DB-WAL",
+     "reason": "may hold credentials"
+    },
+    {
+     "name": "sub/sub2/sub3/y.sqlite",
+     "reason": "may hold credentials"
+    }
+   ],
+   "tree": "TREE2"
+  },
+  {
+   "found": [
+    "ok.log",
+    "sub/b.txt",
+    "sub/sub2/notes.txt.bak"
+   ],
+   "limit": 3,
+   "skipped": [
+    {
+     "name": "private-notes.log",
+     "reason": "may hold credentials"
+    },
+    {
+     "name": "sub/a.Key",
+     "reason": "may hold credentials"
+    },
+    {
+     "name": "sub/sub2/x.DB-WAL",
+     "reason": "may hold credentials"
+    },
+    {
+     "name": "sub/sub2/sub3/y.sqlite",
+     "reason": "may hold credentials"
+    },
+    {
+     "name": "sub/sub2/sub3/z.log",
+     "reason": "more than 3 log files (older ones left out)"
+    }
+   ],
+   "tree": "TREE2"
+  },
+  {
+   "found": [],
+   "limit": 0,
+   "skipped": [
+    {
+     "name": "private-notes.log",
+     "reason": "may hold credentials"
+    },
+    {
+     "name": "sub/a.Key",
+     "reason": "may hold credentials"
+    },
+    {
+     "name": "sub/sub2/x.DB-WAL",
+     "reason": "may hold credentials"
+    },
+    {
+     "name": "sub/sub2/sub3/y.sqlite",
+     "reason": "may hold credentials"
+    },
+    {
+     "name": "ok.log",
+     "reason": "more than 0 log files (older ones left out)"
+    },
+    {
+     "name": "sub/b.txt",
+     "reason": "more than 0 log files (older ones left out)"
+    },
+    {
+     "name": "sub/sub2/notes.txt.bak",
+     "reason": "more than 0 log files (older ones left out)"
+    },
+    {
+     "name": "sub/sub2/sub3/z.log",
+     "reason": "more than 0 log files (older ones left out)"
+    }
+   ],
+   "tree": "TREE2"
+  }
+ ],
+ "max_file_bytes": 8388608,
+ "max_log_files": 200,
+ "max_total_bytes": 83886080,
+ "now": "2027-01-15T08:12:45+05:30",
+ "redact": [
+  [
+   "",
+   ""
+  ],
+  [
+   "plain",
+   "plain"
+  ],
+  [
+   "GET /video/5?c=-100&t=abc123&x=1",
+   "GET /video/5?c=-100&t=<REDACTED>&x=1"
+  ],
+  [
+   "?token=a&key=b&sig=c&signature=d&secret=e&hash=f&auth=g&other=h",
+   "?token=<REDACTED>"
+  ],
+  [
+   "&T=ABC",
+   "&T=<REDACTED>"
+  ],
+  [
+   "?t=",
+   "?t="
+  ],
+  [
+   "?t=a\u001cb",
+   "?t=<REDACTED>\u001cb"
+  ],
+  [
+   "?t=a b",
+   "?t=<REDACTED> b"
+  ],
+  [
+   "Set-Cookie: a=b; c\nnext",
+   "Set-Cookie: <REDACTED>\nnext"
+  ],
+  [
+   "set-cookie:x",
+   "set-cookie:<REDACTED>"
+  ],
+  [
+   "X-Archive-X-Launch-Secret = s1 , r",
+   "X-Archive-X-Launch-Secret = <REDACTED> , r"
+  ],
+  [
+   "x-archive-x-proxy-key:k",
+   "x-archive-x-proxy-key:<REDACTED>"
+  ],
+  [
+   "ARCHIVE_X_PROXY_KEY = k v",
+   "ARCHIVE_X_PROXY_KEY = <REDACTED> v"
+  ],
+  [
+   "archive_x_launch_secret=x\u001cy",
+   "archive_x_launch_secret=<REDACTED>\u001cy"
+  ],
+  [
+   "\"api_hash\": \"x\"",
+   "\"api_hash\": \"<REDACTED>\""
+  ],
+  [
+   "\"API_ID_HASH\" : \"x\" , \"string_session\":\"\"",
+   "\"API_ID_HASH\" : \"<REDACTED>\" , \"string_session\":\"<REDACTED>\""
+  ],
+  [
+   "\"auth_key\":\"a\\\"b\"",
+   "\"auth_key\":\"<REDACTED>\"b\""
+  ],
+  [
+   "\"password\": 5",
+   "\"password\": 5"
+  ],
+  [
+   "bearer abcdefghijklmnop",
+   "bearer <REDACTED>"
+  ],
+  [
+   "bearer ıııııııııııııııı",
+   "bearer <REDACTED>"
+  ],
+  [
+   "bearer İİİİİİİİabcdefgh",
+   "bearer <REDACTED>"
+  ],
+  [
+   "bearer abcdefghijklmno",
+   "bearer abcdefghijklmno"
+  ],
+  [
+   "Bearer   abcd.efgh~ijkl+mnop/=-",
+   "Bearer   <REDACTED>"
+  ],
+  [
+   "Cookie: a=1; b=2",
+   "Cookie: <REDACTED>"
+  ],
+  [
+   "cookie=x\ny",
+   "cookie=<REDACTED>\ny"
+  ],
+  [
+   "authorization=abc,def",
+   "authorization=<REDACTED>,def"
+  ],
+  [
+   "authorization=a\u001cb",
+   "authorization=<REDACTED>\u001cb"
+  ],
+  [
+   "x-archive-x-proxy-key: a\u001cb",
+   "x-archive-x-proxy-key: <REDACTED>\u001cb"
+  ],
+  [
+   "Authorization: Bearer x",
+   "Authorization: <REDACTED> <REDACTED>"
+  ],
+  [
+   "api_key=1 token=2",
+   "api_key=<REDACTED> token=<REDACTED>"
+  ],
+  [
+   "phone=+1 555",
+   "phone=<REDACTED>"
+  ],
+  [
+   "?Key=x",
+   "?Key=<REDACTED>"
+  ],
+  [
+   "?ſecret=x",
+   "?ſecret=<REDACTED>"
+  ],
+  [
+   "?İ=x",
+   "?İ=x"
+  ],
+  [
+   "?t=a&t=b",
+   "?t=<REDACTED>&t=<REDACTED>"
+  ]
+ ],
+ "tails": [
+  {
+   "cut": true,
+   "data": "6c696e652030206f6b0d0a6c696e652031206f6b0d0a6c696e652032206f6b0d0a6c696e652033206f6b0d0a6c696e652034206f6b0d0a6c696e652035206f6b0d0a6c696e652036206f6b0d0a6c696e652037206f6b0d0a6c696e652038206f6b0d0a6c696e652039206f6b0d0a6c696e65203130206f6b0d0a6c696e65203131206f6b0d0a6c696e65203132206f6b0d0a6c696e65203133206f6b0d0a6c696e65203134206f6b0d0a6c696e65203135206f6b0d0a6c696e65203136206f6b0d0a6c696e65203137206f6b0d0a6c696e65203138206f6b0d0a6c696e65203139206f6b0d0a6c696e65203230206f6b0d0a6c696e65203231206f6b0d0a6c696e65203232206f6b0d0a6c696e65203233206f6b0d0a6c696e65203234206f6b0d0a6c696e65203235206f6b0d0a6c696e65203236206f6b0d0a6c696e65203237206f6b0d0a6c696e65203238206f6b0d0a6c696e65203239206f6b0d0a6c696e65203330206f6b0d0a6c696e65203331206f6b0d0a6c696e65203332206f6b0d0a6c696e65203333206f6b0d0a6c696e65203334206f6b0d0a6c696e65203335206f6b0d0a6c696e65203336206f6b0d0a6c696e65203337206f6b0d0a6c696e65203338206f6b0d0a6c696e65203339206f6b0d0a6c696e65203430206f6b0d0a6c696e65203431206f6b0d0a6c696e65203432206f6b0d0a6c696e65203433206f6b0d0a6c696e65203434206f6b0d0a6c696e65203435206f6b0d0a6c696e65203436206f6b0d0a6c696e65203437206f6b0d0a6c696e65203438206f6b0d0a6c696e65203439206f6b0d0a6c696e65203530206f6b0d0a6c696e65203531206f6b0d0a6c696e65203532206f6b0d0a6c696e65203533206f6b0d0a6c696e65203534206f6b0d0a6c696e65203535206f6b0d0a6c696e65203536206f6b0d0a6c696e65203537206f6b0d0a6c696e65203538206f6b0d0a6c696e65203539206f6b0d0a",
+   "max_bytes": 100,
+   "name": "crlf",
+   "size": 710,
+   "text": "line 52 ok\r\nline 53 ok\r\nline 54 ok\r\nline 55 ok\r\nline 56 ok\r\nline 57 ok\r\nline 58 ok\r\nline 59 ok\r\n"
+  },
+  {
+   "cut": true,
+   "data": "787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+   "max_bytes": 100,
+   "name": "no newline in the tail",
+   "size": 300,
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+   "cut": true,
+   "data": "c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9",
+   "max_bytes": 101,
+   "name": "a character cut",
+   "size": 240,
+   "text": "�éééééééééééééééééééééééééééééééééééééééééééééééééé"
+  },
+  {
+   "cut": false,
+   "data": "73686f72740a",
+   "max_bytes": 100,
+   "name": "small",
+   "size": 6,
+   "text": "short\n"
+  },
+  {
+   "cut": false,
+   "data": "6161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161610a",
+   "max_bytes": 100,
+   "name": "exactly the limit",
+   "size": 100,
+   "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"
+  },
+  {
+   "cut": true,
+   "data": "616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161610a",
+   "max_bytes": 100,
+   "name": "one over",
+   "size": 101,
+   "text": ""
+  },
+  {
+   "cut": false,
+   "data": "",
+   "max_bytes": 100,
+   "name": "empty",
+   "size": 0,
+   "text": ""
+  },
+  {
+   "cut": true,
+   "data": "303132333435363738390a303132333435363738390a303132333435363738390a303132333435363738390a303132333435363738390a303132333435363738390a303132333435363738390a303132333435363738390a303132333435363738390a303132333435363738390a303132333435363738390a303132333435363738390a303132333435363738390a303132333435363738390a303132333435363738390a303132333435363738390a303132333435363738390a303132333435363738390a303132333435363738390a303132333435363738390a",
+   "max_bytes": 110,
+   "name": "cut on a newline",
+   "size": 220,
+   "text": "0123456789\n0123456789\n0123456789\n0123456789\n0123456789\n0123456789\n0123456789\n0123456789\n0123456789\n"
+  }
+ ],
+ "trees": {
+  "TREE": [
+   [
+    "app.log",
+    "737461727465640a474554202f766964656f2f353f633d2d31303026743d61626331323364656626783d31203230300a70617373776f72643d68756e746572320a",
+    1800000900
+   ],
+   [
+    "playback.log",
+    "6c696e652030206f6b0d0a6c696e652031206f6b0d0a6c696e652032206f6b0d0a6c696e652033206f6b0d0a6c696e652034206f6b0d0a6c696e652035206f6b0d0a6c696e652036206f6b0d0a6c696e652037206f6b0d0a6c696e652038206f6b0d0a6c696e652039206f6b0d0a6c696e65203130206f6b0d0a6c696e65203131206f6b0d0a6c696e65203132206f6b0d0a6c696e65203133206f6b0d0a6c696e65203134206f6b0d0a6c696e65203135206f6b0d0a6c696e65203136206f6b0d0a6c696e65203137206f6b0d0a6c696e65203138206f6b0d0a6c696e65203139206f6b0d0a6c696e65203230206f6b0d0a6c696e65203231206f6b0d0a6c696e65203232206f6b0d0a6c696e65203233206f6b0d0a6c696e65203234206f6b0d0a6c696e65203235206f6b0d0a6c696e65203236206f6b0d0a6c696e65203237206f6b0d0a6c696e65203238206f6b0d0a6c696e65203239206f6b0d0a6c696e65203330206f6b0d0a6c696e65203331206f6b0d0a6c696e65203332206f6b0d0a6c696e65203333206f6b0d0a6c696e65203334206f6b0d0a6c696e65203335206f6b0d0a6c696e65203336206f6b0d0a6c696e65203337206f6b0d0a6c696e65203338206f6b0d0a6c696e65203339206f6b0d0a6c696e65203430206f6b0d0a6c696e65203431206f6b0d0a6c696e65203432206f6b0d0a6c696e65203433206f6b0d0a6c696e65203434206f6b0d0a6c696e65203435206f6b0d0a6c696e65203436206f6b0d0a6c696e65203437206f6b0d0a6c696e65203438206f6b0d0a6c696e65203439206f6b0d0a6c696e65203530206f6b0d0a6c696e65203531206f6b0d0a6c696e65203532206f6b0d0a6c696e65203533206f6b0d0a6c696e65203534206f6b0d0a6c696e65203535206f6b0d0a6c696e65203536206f6b0d0a6c696e65203537206f6b0d0a6c696e65203538206f6b0d0a6c696e65203539206f6b0d0a",
+    1800000800
+   ],
+   [
+    "session.txt",
+    "6e657665722072656164",
+    1800000700
+   ],
+   [
+    "Upper.LOG",
+    "636166c3a920e280a8206c696e650a7365742d636f6f6b69653a20613d623b20633d640a",
+    1800000600
+   ],
+   [
+    "sub/a.jsonl",
+    "7b226170695f68617368223a20226465616462656566222c2022746f6b656e22203a20227431222c20226f6b223a202279227d0a",
+    1800000500
+   ],
+   [
+    "sub/image.png",
+    "89504e47",
+    1800000400
+   ],
+   [
+    "sub/secret-things/b.out",
+    "6c656674206f75742062792069747320666f6c646572",
+    1800000300
+   ],
+   [
+    "sub/secret-things/deeper/c.err",
+    "782d617263686976652d782d70726f78792d6b65793a206b312c20726573740a415243484956455f585f4c41554e43485f5345435245543d733363723374206d6f72650ac3a9fffe",
+    1800000200
+   ],
+   [
+    "sub/secret-things/deeper/deepest/d.log",
+    "746f6f2064656570",
+    1800000100
+   ]
+  ],
+  "TREE2": [
+   [
+    "private-notes.log",
+    "70",
+    1800000900
+   ],
+   [
+    "ok.log",
+    "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+    1800000800
+   ],
+   [
+    "sub/a.Key",
+    "6b",
+    1800000700
+   ],
+   [
+    "sub/b.txt",
+    "62",
+    1800000600
+   ],
+   [
+    "sub/sub2/x.DB-WAL",
+    "77",
+    1800000500
+   ],
+   [
+    "sub/sub2/notes.txt.bak",
+    "6e",
+    1800000400
+   ],
+   [
+    "sub/sub2/sub3/y.sqlite",
+    "79",
+    1800000300
+   ],
+   [
+    "sub/sub2/sub3/z.log",
+    "7a",
+    1800000200
+   ],
+   [
+    "sub/sub2/sub3/sub4/deep.log",
+    "746f6f2064656570",
+    1800000100
+   ]
+  ]
+ },
+ "unique": "archive-x-logs-2027-01-15_08-12-45-3.zip"
+}

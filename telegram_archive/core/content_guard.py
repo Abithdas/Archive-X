@@ -53,7 +53,16 @@ def hidden(db, path: str) -> bool:
     found = target(path)
     if not found:
         return False
-    sql, args = found
+    return _hidden(db, *found)
+
+
+def media_hidden(db, media_id: int) -> bool:
+    """True when the video exists but is not shown in the current mode: for a route that names it by its catalogue id in its query,
+    which no address pattern above can see."""
+    return _hidden(db, "SELECT 1 FROM media WHERE id=? LIMIT 1", (int(media_id),))
+
+
+def _hidden(db, sql: str, args: tuple) -> bool:
     key = (get_mode(db), sql, args)
     now = time.monotonic()
     with _lock:

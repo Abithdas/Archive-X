@@ -1,0 +1,643 @@
+{
+ "accounts": [
+  {
+   "me": {
+    "id": 1,
+    "premium": false
+   },
+   "name": "free account, asked once in five minutes",
+   "profile": null,
+   "steps": [
+    {
+     "asked": 1,
+     "at": 0.0,
+     "policy": {
+      "account": "Free",
+      "label": "Free account · Telegram limit 2.00 GB · app safe limit 1.90 GB (100 MB safety margin)",
+      "premium": false,
+      "safe_limit_bytes": 1900000000,
+      "safe_limit_gb": 1.9,
+      "safety_margin_bytes": 100000000,
+      "telegram_limit_bytes": 2000000000,
+      "telegram_limit_gb": 2.0
+     }
+    },
+    {
+     "asked": 0,
+     "at": 10.0,
+     "policy": {
+      "account": "Free",
+      "label": "Free account · Telegram limit 2.00 GB · app safe limit 1.90 GB (100 MB safety margin)",
+      "premium": false,
+      "safe_limit_bytes": 1900000000,
+      "safe_limit_gb": 1.9,
+      "safety_margin_bytes": 100000000,
+      "telegram_limit_bytes": 2000000000,
+      "telegram_limit_gb": 2.0
+     }
+    },
+    {
+     "asked": 0,
+     "at": 299.9,
+     "policy": {
+      "account": "Free",
+      "label": "Free account · Telegram limit 2.00 GB · app safe limit 1.90 GB (100 MB safety margin)",
+      "premium": false,
+      "safe_limit_bytes": 1900000000,
+      "safe_limit_gb": 1.9,
+      "safety_margin_bytes": 100000000,
+      "telegram_limit_bytes": 2000000000,
+      "telegram_limit_gb": 2.0
+     }
+    },
+    {
+     "asked": 1,
+     "at": 300.0,
+     "policy": {
+      "account": "Free",
+      "label": "Free account · Telegram limit 2.00 GB · app safe limit 1.90 GB (100 MB safety margin)",
+      "premium": false,
+      "safe_limit_bytes": 1900000000,
+      "safe_limit_gb": 1.9,
+      "safety_margin_bytes": 100000000,
+      "telegram_limit_bytes": 2000000000,
+      "telegram_limit_gb": 2.0
+     }
+    },
+    {
+     "asked": 0,
+     "at": 301.0,
+     "policy": {
+      "account": "Free",
+      "label": "Free account · Telegram limit 2.00 GB · app safe limit 1.90 GB (100 MB safety margin)",
+      "premium": false,
+      "safe_limit_bytes": 1900000000,
+      "safe_limit_gb": 1.9,
+      "safety_margin_bytes": 100000000,
+      "telegram_limit_bytes": 2000000000,
+      "telegram_limit_gb": 2.0
+     }
+    },
+    {
+     "asked": 1,
+     "at": 1000.0,
+     "policy": {
+      "account": "Free",
+      "label": "Free account · Telegram limit 2.00 GB · app safe limit 1.90 GB (100 MB safety margin)",
+      "premium": false,
+      "safe_limit_bytes": 1900000000,
+      "safe_limit_gb": 1.9,
+      "safety_margin_bytes": 100000000,
+      "telegram_limit_bytes": 2000000000,
+      "telegram_limit_gb": 2.0
+     }
+    }
+   ]
+  },
+  {
+   "me": {
+    "id": 2,
+    "premium": true
+   },
+   "name": "premium account",
+   "profile": null,
+   "steps": [
+    {
+     "asked": 1,
+     "at": 5.0,
+     "policy": {
+      "account": "Premium",
+      "label": "Premium account · Telegram limit 4.00 GB · app safe limit 3.90 GB (100 MB safety margin)",
+      "premium": true,
+      "safe_limit_bytes": 3900000000,
+      "safe_limit_gb": 3.9,
+      "safety_margin_bytes": 100000000,
+      "telegram_limit_bytes": 4000000000,
+      "telegram_limit_gb": 4.0
+     }
+    },
+    {
+     "asked": 0,
+     "at": 6.0,
+     "policy": {
+      "account": "Premium",
+      "label": "Premium account · Telegram limit 4.00 GB · app safe limit 3.90 GB (100 MB safety margin)",
+      "premium": true,
+      "safe_limit_bytes": 3900000000,
+      "safe_limit_gb": 3.9,
+      "safety_margin_bytes": 100000000,
+      "telegram_limit_bytes": 4000000000,
+      "telegram_limit_gb": 4.0
+     }
+    },
+    {
+     "asked": 1,
+     "at": 400.0,
+     "policy": {
+      "account": "Premium",
+      "label": "Premium account · Telegram limit 4.00 GB · app safe limit 3.90 GB (100 MB safety margin)",
+      "premium": true,
+      "safe_limit_bytes": 3900000000,
+      "safe_limit_gb": 3.9,
+      "safety_margin_bytes": 100000000,
+      "telegram_limit_bytes": 4000000000,
+      "telegram_limit_gb": 4.0
+     }
+    }
+   ]
+  },
+  {
+   "me": {
+    "authorized": false,
+    "id": 3,
+    "premium": true
+   },
+   "name": "signed out is the free tier",
+   "profile": null,
+   "steps": [
+    {
+     "asked": 1,
+     "at": 0.0,
+     "policy": {
+      "account": "Free",
+      "label": "Free account · Telegram limit 2.00 GB · app safe limit 1.90 GB (100 MB safety margin)",
+      "premium": false,
+      "safe_limit_bytes": 1900000000,
+      "safe_limit_gb": 1.9,
+      "safety_margin_bytes": 100000000,
+      "telegram_limit_bytes": 2000000000,
+      "telegram_limit_gb": 2.0
+     }
+    },
+    {
+     "asked": 0,
+     "at": 100.0,
+     "policy": {
+      "account": "Free",
+      "label": "Free account · Telegram limit 2.00 GB · app safe limit 1.90 GB (100 MB safety margin)",
+      "premium": false,
+      "safe_limit_bytes": 1900000000,
+      "safe_limit_gb": 1.9,
+      "safety_margin_bytes": 100000000,
+      "telegram_limit_bytes": 2000000000,
+      "telegram_limit_gb": 2.0
+     }
+    },
+    {
+     "asked": 1,
+     "at": 301.0,
+     "policy": {
+      "account": "Free",
+      "label": "Free account · Telegram limit 2.00 GB · app safe limit 1.90 GB (100 MB safety margin)",
+      "premium": false,
+      "safe_limit_bytes": 1900000000,
+      "safe_limit_gb": 1.9,
+      "safety_margin_bytes": 100000000,
+      "telegram_limit_bytes": 2000000000,
+      "telegram_limit_gb": 2.0
+     }
+    }
+   ]
+  },
+  {
+   "me": {
+    "id": 4,
+    "premium": false
+   },
+   "name": "a known profile is not asked",
+   "profile": true,
+   "steps": [
+    {
+     "asked": 0,
+     "at": 0.0,
+     "policy": {
+      "account": "Premium",
+      "label": "Premium account · Telegram limit 4.00 GB · app safe limit 3.90 GB (100 MB safety margin)",
+      "premium": true,
+      "safe_limit_bytes": 3900000000,
+      "safe_limit_gb": 3.9,
+      "safety_margin_bytes": 100000000,
+      "telegram_limit_bytes": 4000000000,
+      "telegram_limit_gb": 4.0
+     }
+    },
+    {
+     "asked": 0,
+     "at": 1.0,
+     "policy": {
+      "account": "Premium",
+      "label": "Premium account · Telegram limit 4.00 GB · app safe limit 3.90 GB (100 MB safety margin)",
+      "premium": true,
+      "safe_limit_bytes": 3900000000,
+      "safe_limit_gb": 3.9,
+      "safety_margin_bytes": 100000000,
+      "telegram_limit_bytes": 4000000000,
+      "telegram_limit_gb": 4.0
+     }
+    },
+    {
+     "asked": 0,
+     "at": 500.0,
+     "policy": {
+      "account": "Premium",
+      "label": "Premium account · Telegram limit 4.00 GB · app safe limit 3.90 GB (100 MB safety margin)",
+      "premium": true,
+      "safe_limit_bytes": 3900000000,
+      "safe_limit_gb": 3.9,
+      "safety_margin_bytes": 100000000,
+      "telegram_limit_bytes": 4000000000,
+      "telegram_limit_gb": 4.0
+     }
+    }
+   ]
+  },
+  {
+   "me": {
+    "id": 5,
+    "premium": true
+   },
+   "name": "a known free profile wins over a premium account",
+   "profile": false,
+   "steps": [
+    {
+     "asked": 0,
+     "at": 0.0,
+     "policy": {
+      "account": "Free",
+      "label": "Free account · Telegram limit 2.00 GB · app safe limit 1.90 GB (100 MB safety margin)",
+      "premium": false,
+      "safe_limit_bytes": 1900000000,
+      "safe_limit_gb": 1.9,
+      "safety_margin_bytes": 100000000,
+      "telegram_limit_bytes": 2000000000,
+      "telegram_limit_gb": 2.0
+     }
+    }
+   ]
+  }
+ ],
+ "files": [
+  {
+   "allowed": {
+    "account": "Free",
+    "label": "Free account · Telegram limit 2.00 GB · app safe limit 1.90 GB (100 MB safety margin)",
+    "premium": false,
+    "safe_limit_bytes": 1900000000,
+    "safe_limit_gb": 1.9,
+    "safety_margin_bytes": 100000000,
+    "telegram_limit_bytes": 2000000000,
+    "telegram_limit_gb": 2.0
+   },
+   "premium": false,
+   "size": 1
+  },
+  {
+   "allowed": {
+    "account": "Free",
+    "label": "Free account · Telegram limit 2.00 GB · app safe limit 1.90 GB (100 MB safety margin)",
+    "premium": false,
+    "safe_limit_bytes": 1900000000,
+    "safe_limit_gb": 1.9,
+    "safety_margin_bytes": 100000000,
+    "telegram_limit_bytes": 2000000000,
+    "telegram_limit_gb": 2.0
+   },
+   "premium": false,
+   "size": 1899999999
+  },
+  {
+   "allowed": {
+    "account": "Free",
+    "label": "Free account · Telegram limit 2.00 GB · app safe limit 1.90 GB (100 MB safety margin)",
+    "premium": false,
+    "safe_limit_bytes": 1900000000,
+    "safe_limit_gb": 1.9,
+    "safety_margin_bytes": 100000000,
+    "telegram_limit_bytes": 2000000000,
+    "telegram_limit_gb": 2.0
+   },
+   "premium": false,
+   "size": 1900000000
+  },
+  {
+   "premium": false,
+   "refused": "Upload skipped: clip 1900000001.mp4 is 1.9 GB, above the 1.9 GB application upload cap for a Free account (2.0 GB Telegram limit minus 100 MB).",
+   "size": 1900000001
+  },
+  {
+   "premium": false,
+   "refused": "Upload skipped: clip 3900000000.mp4 is 3.9 GB, above the 1.9 GB application upload cap for a Free account (2.0 GB Telegram limit minus 100 MB).",
+   "size": 3900000000
+  },
+  {
+   "premium": false,
+   "refused": "Upload skipped: clip 3900000001.mp4 is 3.9 GB, above the 1.9 GB application upload cap for a Free account (2.0 GB Telegram limit minus 100 MB).",
+   "size": 3900000001
+  },
+  {
+   "missing": "Upload source does not exist: <dir>/clip None.mp4",
+   "premium": false,
+   "size": null
+  },
+  {
+   "allowed": {
+    "account": "Premium",
+    "label": "Premium account · Telegram limit 4.00 GB · app safe limit 3.90 GB (100 MB safety margin)",
+    "premium": true,
+    "safe_limit_bytes": 3900000000,
+    "safe_limit_gb": 3.9,
+    "safety_margin_bytes": 100000000,
+    "telegram_limit_bytes": 4000000000,
+    "telegram_limit_gb": 4.0
+   },
+   "premium": true,
+   "size": 1
+  },
+  {
+   "allowed": {
+    "account": "Premium",
+    "label": "Premium account · Telegram limit 4.00 GB · app safe limit 3.90 GB (100 MB safety margin)",
+    "premium": true,
+    "safe_limit_bytes": 3900000000,
+    "safe_limit_gb": 3.9,
+    "safety_margin_bytes": 100000000,
+    "telegram_limit_bytes": 4000000000,
+    "telegram_limit_gb": 4.0
+   },
+   "premium": true,
+   "size": 1899999999
+  },
+  {
+   "allowed": {
+    "account": "Premium",
+    "label": "Premium account · Telegram limit 4.00 GB · app safe limit 3.90 GB (100 MB safety margin)",
+    "premium": true,
+    "safe_limit_bytes": 3900000000,
+    "safe_limit_gb": 3.9,
+    "safety_margin_bytes": 100000000,
+    "telegram_limit_bytes": 4000000000,
+    "telegram_limit_gb": 4.0
+   },
+   "premium": true,
+   "size": 1900000000
+  },
+  {
+   "allowed": {
+    "account": "Premium",
+    "label": "Premium account · Telegram limit 4.00 GB · app safe limit 3.90 GB (100 MB safety margin)",
+    "premium": true,
+    "safe_limit_bytes": 3900000000,
+    "safe_limit_gb": 3.9,
+    "safety_margin_bytes": 100000000,
+    "telegram_limit_bytes": 4000000000,
+    "telegram_limit_gb": 4.0
+   },
+   "premium": true,
+   "size": 1900000001
+  },
+  {
+   "allowed": {
+    "account": "Premium",
+    "label": "Premium account · Telegram limit 4.00 GB · app safe limit 3.90 GB (100 MB safety margin)",
+    "premium": true,
+    "safe_limit_bytes": 3900000000,
+    "safe_limit_gb": 3.9,
+    "safety_margin_bytes": 100000000,
+    "telegram_limit_bytes": 4000000000,
+    "telegram_limit_gb": 4.0
+   },
+   "premium": true,
+   "size": 3900000000
+  },
+  {
+   "premium": true,
+   "refused": "Upload skipped: clip 3900000001.mp4 is 3.9 GB, above the 3.9 GB application upload cap for a Premium account (4.0 GB Telegram limit minus 100 MB).",
+   "size": 3900000001
+  },
+  {
+   "missing": "Upload source does not exist: <dir>/clip None.mp4",
+   "premium": true,
+   "size": null
+  }
+ ],
+ "policies": [
+  {
+   "answer": "optimize",
+   "value": null
+  },
+  {
+   "answer": "optimize",
+   "value": ""
+  },
+  {
+   "answer": "optimize",
+   "value": "  "
+  },
+  {
+   "answer": "split",
+   "legacy": true,
+   "value": null
+  },
+  {
+   "answer": "split",
+   "legacy": true,
+   "value": ""
+  },
+  {
+   "answer": "skip",
+   "value": "SKIP"
+  },
+  {
+   "answer": "split",
+   "value": " Split "
+  },
+  {
+   "answer": "optimize",
+   "legacy": true,
+   "value": "optimize"
+  },
+  {
+   "error": "Oversized file handling must be one of: skip, optimize, split",
+   "value": "move"
+  },
+  {
+   "answer": "optimize",
+   "value": 0
+  },
+  {
+   "answer": "skip",
+   "default": "skip",
+   "value": null
+  },
+  {
+   "answer": "optimize",
+   "default": "",
+   "value": null
+  },
+  {
+   "default": "bogus",
+   "error": "Oversized file handling must be one of: skip, optimize, split",
+   "value": null
+  },
+  {
+   "error": "Oversized file handling must be one of: skip, optimize, split",
+   "value": "OPTİMİZE"
+  },
+  {
+   "answer": "skip",
+   "value": "ſkip"
+  }
+ ],
+ "profiles": {
+  "free": {
+   "account": "Free",
+   "checked_at": "2026-01-01T00:00:00+00:00",
+   "max_upload_bytes": 2000000000,
+   "playback_initial_fetch": 4,
+   "playback_initial_transfer_sessions": 4,
+   "playback_max_fetch": 8,
+   "playback_max_transfer_sessions": 6,
+   "playback_min_fetch": 2,
+   "playback_min_transfer_sessions": 4,
+   "premium": false,
+   "profile": "free",
+   "source": "telegram.get_me"
+  },
+  "premium": {
+   "account": "Premium",
+   "checked_at": "2026-01-01T00:00:00+00:00",
+   "max_upload_bytes": 4000000000,
+   "playback_initial_fetch": 8,
+   "playback_initial_transfer_sessions": 8,
+   "playback_max_fetch": 16,
+   "playback_max_transfer_sessions": 16,
+   "playback_min_fetch": 4,
+   "playback_min_transfer_sessions": 4,
+   "premium": true,
+   "profile": "premium",
+   "source": "telegram.get_me"
+  }
+ },
+ "refused": [
+  {
+   "name": "Movie (2024).mkv",
+   "premium": false,
+   "size": 1950000000,
+   "text": "Upload skipped: Movie (2024).mkv is 1.9 GB, above the 1.9 GB application upload cap for a Free account (2.0 GB Telegram limit minus 100 MB)."
+  },
+  {
+   "name": "big.mp4",
+   "premium": true,
+   "size": 3900000001,
+   "text": "Upload skipped: big.mp4 is 3.9 GB, above the 3.9 GB application upload cap for a Premium account (4.0 GB Telegram limit minus 100 MB)."
+  }
+ ],
+ "sizes": [
+  [
+   0,
+   "0 B"
+  ],
+  [
+   -5,
+   "0 B"
+  ],
+  [
+   1,
+   "1 B"
+  ],
+  [
+   999,
+   "999 B"
+  ],
+  [
+   1000,
+   "1.0 KB"
+  ],
+  [
+   1049,
+   "1.0 KB"
+  ],
+  [
+   1050,
+   "1.1 KB"
+  ],
+  [
+   1051,
+   "1.1 KB"
+  ],
+  [
+   999949,
+   "999.9 KB"
+  ],
+  [
+   999950,
+   "1000.0 KB"
+  ],
+  [
+   999999,
+   "1000.0 KB"
+  ],
+  [
+   1000000,
+   "1.0 MB"
+  ],
+  [
+   25000000,
+   "25.0 MB"
+  ],
+  [
+   1899999999,
+   "1.9 GB"
+  ],
+  [
+   1900000000,
+   "1.9 GB"
+  ],
+  [
+   1950000000,
+   "1.9 GB"
+  ],
+  [
+   3900000000,
+   "3.9 GB"
+  ],
+  [
+   999950000000,
+   "1000.0 GB"
+  ],
+  [
+   1000000000000,
+   "1.0 TB"
+  ],
+  [
+   5250000000000,
+   "5.2 TB"
+  ],
+  [
+   10000000000000000,
+   "10000.0 TB"
+  ]
+ ],
+ "tiers": {
+  "free": {
+   "account": "Free",
+   "label": "Free account · Telegram limit 2.00 GB · app safe limit 1.90 GB (100 MB safety margin)",
+   "premium": false,
+   "safe_limit_bytes": 1900000000,
+   "safe_limit_gb": 1.9,
+   "safety_margin_bytes": 100000000,
+   "telegram_limit_bytes": 2000000000,
+   "telegram_limit_gb": 2.0
+  },
+  "premium": {
+   "account": "Premium",
+   "label": "Premium account · Telegram limit 4.00 GB · app safe limit 3.90 GB (100 MB safety margin)",
+   "premium": true,
+   "safe_limit_bytes": 3900000000,
+   "safe_limit_gb": 3.9,
+   "safety_margin_bytes": 100000000,
+   "telegram_limit_bytes": 4000000000,
+   "telegram_limit_gb": 4.0
+  }
+ }
+}

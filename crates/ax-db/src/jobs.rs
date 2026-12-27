@@ -181,14 +181,30 @@ pub struct JournalEntry {
     pub created_at: Option<String>,
 }
 
-/// `append_job_journal`: one semantic event in the durable journal, numbered per job.
+/// `append_job_journal`: one semantic event in the durable journal, numbered per job. The number is taken in the insert itself: a
+/// write statement holds the write lock while it reads, so two connections (the front door's job manager and routes, the backend's
+/// engines) never take the same one, where a read and then an insert could.
 pub fn append_job_journal(c: &Connection, job_id: &str, event_type: &str, e: &JournalEntry) -> Result<(), JobError> {
     let ts = e.created_at.clone().unwrap_or_else(now_iso);
-    let n: i64 = c.query_row("SELECT COALESCE(MAX(sequence),0)+1 AS n FROM job_journal WHERE job_id=?", [job_id], |r| r.get(0))?;
     let encode = |v: &Option<Value>| v.as_ref().map(compact_json);
     c.execute(
-        "INSERT INTO job_journal (event_id,job_id,sequence,event_type,from_status,status,checkpoint,operation,detail,payload,error_type,retry_count,launch_id,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-        params![uuid4_hex(), job_id, n, event_type, e.from_status, e.status, encode(&e.checkpoint), e.operation, e.detail, encode(&e.payload), e.error_type, e.retry_count, e.launch_id, ts],
+        "INSERT INTO job_journal (event_id,job_id,sequence,event_type,from_status,status,checkpoint,operation,detail,payload,error_type,retry_count,launch_id,created_at) \
+         VALUES(?1,?2,(SELECT COALESCE(MAX(sequence),0)+1 FROM job_journal WHERE job_id=?2),?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13)",
+        params![
+            uuid4_hex(),
+            job_id,
+            event_type,
+            e.from_status,
+            e.status,
+            encode(&e.checkpoint),
+            e.operation,
+            e.detail,
+            encode(&e.payload),
+            e.error_type,
+            e.retry_count,
+            e.launch_id,
+            ts
+        ],
     )?;
     Ok(())
 }

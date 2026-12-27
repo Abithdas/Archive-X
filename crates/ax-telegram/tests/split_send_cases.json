@@ -1,0 +1,4139 @@
+{
+ "cases": [
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "save_file_part": 6,
+    "send_media": 3
+   },
+   "kept": 0,
+   "label": "three parts",
+   "left": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "progress": {
+    "last": [
+     2600000,
+     2600000
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     75712,
+     475712,
+     475712,
+     524288,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "ok": {
+     "group_id": "group-1",
+     "logical_filename": "movie.mp4",
+     "mime_type": "video/mp4",
+     "parts": [
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 2,
+       "part_index": 1,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part01.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 3,
+       "part_index": 2,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part02.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 4,
+       "part_index": 3,
+       "size_bytes": 600000,
+       "telegram_filename": "movie.part03.mp4"
+      }
+     ],
+     "primary": 2,
+     "total_size": 2600000
+    }
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "movie.part02.mp4",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1005,
+     "mime": "video/mp4",
+     "name": "movie.part03.mp4",
+     "parts": 2,
+     "random_id": 1006,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: movie.part01.mp4",
+     0
+    ],
+    [
+     "Uploading part 2/3: movie.part02.mp4",
+     0
+    ],
+    [
+     "Uploading part 3/3: movie.part03.mp4",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": [
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part01.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 3,
+     "part_index": 2,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part02.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 4,
+     "part_index": 3,
+     "size_bytes": 600000,
+     "telegram_filename": "movie.part03.mp4"
+    }
+   ]
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 5,
+    "save_file_part": 7,
+    "send_media": 4
+   },
+   "kept": 0,
+   "label": "smaller parts asked",
+   "left": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "max_part": 700000,
+   "progress": {
+    "last": [
+     2600000,
+     2600000
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     0,
+     175712,
+     175712,
+     175712,
+     500000,
+     524288,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "ok": {
+     "group_id": "group-1",
+     "logical_filename": "movie.mp4",
+     "mime_type": "video/mp4",
+     "parts": [
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 2,
+       "part_index": 1,
+       "size_bytes": 700000,
+       "telegram_filename": "movie.part01.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 3,
+       "part_index": 2,
+       "size_bytes": 700000,
+       "telegram_filename": "movie.part02.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 4,
+       "part_index": 3,
+       "size_bytes": 700000,
+       "telegram_filename": "movie.part03.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 5,
+       "part_index": 4,
+       "size_bytes": 500000,
+       "telegram_filename": "movie.part04.mp4"
+      }
+     ],
+     "primary": 2,
+     "total_size": 2600000
+    }
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "movie.part02.mp4",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1005,
+     "mime": "video/mp4",
+     "name": "movie.part03.mp4",
+     "parts": 2,
+     "random_id": 1006,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1007,
+     "mime": "video/mp4",
+     "name": "movie.part04.mp4",
+     "parts": 1,
+     "random_id": 1008,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/4: movie.part01.mp4",
+     0
+    ],
+    [
+     "Uploading part 2/4: movie.part02.mp4",
+     0
+    ],
+    [
+     "Uploading part 3/4: movie.part03.mp4",
+     0
+    ],
+    [
+     "Uploading part 4/4: movie.part04.mp4",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": [
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 700000,
+     "telegram_filename": "movie.part01.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 3,
+     "part_index": 2,
+     "size_bytes": 700000,
+     "telegram_filename": "movie.part02.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 4,
+     "part_index": 3,
+     "size_bytes": 700000,
+     "telegram_filename": "movie.part03.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 5,
+     "part_index": 4,
+     "size_bytes": 500000,
+     "telegram_filename": "movie.part04.mp4"
+    }
+   ]
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "save_file_part": 6,
+    "send_media": 3
+   },
+   "kept": 0,
+   "label": "parts larger than the limit asked",
+   "left": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "max_part": 5000000,
+   "progress": {
+    "last": [
+     2600000,
+     2600000
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     75712,
+     475712,
+     475712,
+     524288,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "ok": {
+     "group_id": "group-1",
+     "logical_filename": "movie.mp4",
+     "mime_type": "video/mp4",
+     "parts": [
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 2,
+       "part_index": 1,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part01.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 3,
+       "part_index": 2,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part02.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 4,
+       "part_index": 3,
+       "size_bytes": 600000,
+       "telegram_filename": "movie.part03.mp4"
+      }
+     ],
+     "primary": 2,
+     "total_size": 2600000
+    }
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "movie.part02.mp4",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1005,
+     "mime": "video/mp4",
+     "name": "movie.part03.mp4",
+     "parts": 2,
+     "random_id": 1006,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: movie.part01.mp4",
+     0
+    ],
+    [
+     "Uploading part 2/3: movie.part02.mp4",
+     0
+    ],
+    [
+     "Uploading part 3/3: movie.part03.mp4",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": [
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part01.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 3,
+     "part_index": 2,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part02.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 4,
+     "part_index": 3,
+     "size_bytes": 600000,
+     "telegram_filename": "movie.part03.mp4"
+    }
+   ]
+  },
+  {
+   "calls": {},
+   "kept": 0,
+   "label": "not too large",
+   "left": [
+    1
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "RuntimeError",
+    "text": "Split upload is only used when the source exceeds the configured Telegram safe upload limit"
+   },
+   "sent": [],
+   "size": 900000,
+   "sleeps": [],
+   "statuses": [],
+   "told": [],
+   "told_parts": []
+  },
+  {
+   "calls": {},
+   "file": null,
+   "kept": 0,
+   "label": "no source",
+   "left": [
+    1
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "RuntimeError",
+    "text": "Split-upload source is missing or empty: <folder>/absent.mp4"
+   },
+   "sent": [],
+   "sleeps": [],
+   "statuses": [],
+   "told": [],
+   "told_parts": []
+  },
+  {
+   "calls": {},
+   "kept": 0,
+   "label": "an empty source",
+   "left": [
+    1
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "RuntimeError",
+    "text": "Split-upload source is missing or empty: <folder>/movie.mp4"
+   },
+   "sent": [],
+   "size": 0,
+   "sleeps": [],
+   "statuses": [],
+   "told": [],
+   "told_parts": []
+  },
+  {
+   "calls": {},
+   "kept": 0,
+   "label": "a negative part size",
+   "left": [
+    1
+   ],
+   "max_part": -1,
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "RuntimeError",
+    "text": "Telegram upload policy has no positive per-volume size limit"
+   },
+   "sent": [],
+   "sleeps": [],
+   "statuses": [],
+   "told": [],
+   "told_parts": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "save_file_part": 6,
+    "send_media": 3
+   },
+   "file_name": "",
+   "kept": 0,
+   "label": "the name from the path",
+   "left": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "progress": {
+    "last": [
+     2600000,
+     2600000
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     75712,
+     475712,
+     475712,
+     524288,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "ok": {
+     "group_id": "group-1",
+     "logical_filename": "movie.mp4",
+     "mime_type": "video/mp4",
+     "parts": [
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 2,
+       "part_index": 1,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part01.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 3,
+       "part_index": 2,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part02.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 4,
+       "part_index": 3,
+       "size_bytes": 600000,
+       "telegram_filename": "movie.part03.mp4"
+      }
+     ],
+     "primary": 2,
+     "total_size": 2600000
+    }
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "movie.part02.mp4",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1005,
+     "mime": "video/mp4",
+     "name": "movie.part03.mp4",
+     "parts": 2,
+     "random_id": 1006,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: movie.part01.mp4",
+     0
+    ],
+    [
+     "Uploading part 2/3: movie.part02.mp4",
+     0
+    ],
+    [
+     "Uploading part 3/3: movie.part03.mp4",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": [
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part01.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 3,
+     "part_index": 2,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part02.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 4,
+     "part_index": 3,
+     "size_bytes": 600000,
+     "telegram_filename": "movie.part03.mp4"
+    }
+   ]
+  },
+  {
+   "calls": {},
+   "file_name": "dir/..",
+   "kept": 0,
+   "label": "an unsafe name",
+   "left": [
+    1
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "RuntimeError",
+    "text": "A safe original filename is required for split upload"
+   },
+   "sent": [],
+   "sleeps": [],
+   "statuses": [],
+   "told": [],
+   "told_parts": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "save_file_part": 6,
+    "send_media": 3
+   },
+   "file_name": "folder/Holiday.MOV",
+   "kept": 0,
+   "label": "a name with a folder",
+   "left": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "progress": {
+    "last": [
+     2600000,
+     2600000
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     75712,
+     475712,
+     475712,
+     524288,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "ok": {
+     "group_id": "group-1",
+     "logical_filename": "Holiday.MOV",
+     "mime_type": "video/mp4",
+     "parts": [
+      {
+       "logical_filename": "Holiday.MOV",
+       "message_id": 2,
+       "part_index": 1,
+       "size_bytes": 1000000,
+       "telegram_filename": "Holiday.part01.mp4"
+      },
+      {
+       "logical_filename": "Holiday.MOV",
+       "message_id": 3,
+       "part_index": 2,
+       "size_bytes": 1000000,
+       "telegram_filename": "Holiday.part02.mp4"
+      },
+      {
+       "logical_filename": "Holiday.MOV",
+       "message_id": 4,
+       "part_index": 3,
+       "size_bytes": 600000,
+       "telegram_filename": "Holiday.part03.mp4"
+      }
+     ],
+     "primary": 2,
+     "total_size": 2600000
+    }
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "Holiday.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "Holiday.part02.mp4",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1005,
+     "mime": "video/mp4",
+     "name": "Holiday.part03.mp4",
+     "parts": 2,
+     "random_id": 1006,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: Holiday.part01.mp4",
+     0
+    ],
+    [
+     "Uploading part 2/3: Holiday.part02.mp4",
+     0
+    ],
+    [
+     "Uploading part 3/3: Holiday.part03.mp4",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": [
+    {
+     "logical_filename": "Holiday.MOV",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 1000000,
+     "telegram_filename": "Holiday.part01.mp4"
+    },
+    {
+     "logical_filename": "Holiday.MOV",
+     "message_id": 3,
+     "part_index": 2,
+     "size_bytes": 1000000,
+     "telegram_filename": "Holiday.part02.mp4"
+    },
+    {
+     "logical_filename": "Holiday.MOV",
+     "message_id": 4,
+     "part_index": 3,
+     "size_bytes": 600000,
+     "telegram_filename": "Holiday.part03.mp4"
+    }
+   ]
+  },
+  {
+   "calls": {
+    "get_entity": 1
+   },
+   "kept": 0,
+   "label": "an unknown channel",
+   "left": [
+    1
+   ],
+   "peer": -1009999999999,
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "ValueError",
+    "text": "Could not find the input entity for PeerChannel(channel_id=9999999999)"
+   },
+   "sent": [],
+   "sleeps": [],
+   "statuses": [],
+   "told": [],
+   "told_parts": []
+  },
+  {
+   "calls": {
+    "get_entity": 1
+   },
+   "kept": 0,
+   "label": "the split failing",
+   "left": [
+    1
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "SplitFileError",
+    "text": "FFmpeg could not cut the video"
+   },
+   "sent": [],
+   "sleeps": [],
+   "split": "FFmpeg could not cut the video",
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "save_file_part": 6,
+    "send_media": 3
+   },
+   "kept": 0,
+   "label": "the probe failing",
+   "left": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "probe": null,
+   "progress": {
+    "last": [
+     2600000,
+     2600000
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     75712,
+     475712,
+     475712,
+     524288,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "ok": {
+     "group_id": "group-1",
+     "logical_filename": "movie.mp4",
+     "mime_type": "video/mp4",
+     "parts": [
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 2,
+       "part_index": 1,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part01.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 3,
+       "part_index": 2,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part02.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 4,
+       "part_index": 3,
+       "size_bytes": 600000,
+       "telegram_filename": "movie.part03.mp4"
+      }
+     ],
+     "primary": 2,
+     "total_size": 2600000
+    }
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 0,
+      "h": 1,
+      "nosound": true,
+      "supports_streaming": true,
+      "w": 1
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "movie.part02.mp4",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 0,
+      "h": 1,
+      "nosound": true,
+      "supports_streaming": true,
+      "w": 1
+     }
+    },
+    {
+     "cover": null,
+     "file": 1005,
+     "mime": "video/mp4",
+     "name": "movie.part03.mp4",
+     "parts": 2,
+     "random_id": 1006,
+     "text": "",
+     "video": {
+      "duration": 0,
+      "h": 1,
+      "nosound": true,
+      "supports_streaming": true,
+      "w": 1
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: movie.part01.mp4",
+     0
+    ],
+    [
+     "Uploading part 2/3: movie.part02.mp4",
+     0
+    ],
+    [
+     "Uploading part 3/3: movie.part03.mp4",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": [
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part01.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 3,
+     "part_index": 2,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part02.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 4,
+     "part_index": 3,
+     "size_bytes": 600000,
+     "telegram_filename": "movie.part03.mp4"
+    }
+   ]
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "save_file_part": 6,
+    "send_media": 3
+   },
+   "kept": 0,
+   "label": "a probe without sound",
+   "left": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "probe": {
+    "duration": 2.5,
+    "height": 0,
+    "width": 640
+   },
+   "progress": {
+    "last": [
+     2600000,
+     2600000
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     75712,
+     475712,
+     475712,
+     524288,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "ok": {
+     "group_id": "group-1",
+     "logical_filename": "movie.mp4",
+     "mime_type": "video/mp4",
+     "parts": [
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 2,
+       "part_index": 1,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part01.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 3,
+       "part_index": 2,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part02.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 4,
+       "part_index": 3,
+       "size_bytes": 600000,
+       "telegram_filename": "movie.part03.mp4"
+      }
+     ],
+     "primary": 2,
+     "total_size": 2600000
+    }
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 2,
+      "h": 1,
+      "nosound": true,
+      "supports_streaming": true,
+      "w": 640
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "movie.part02.mp4",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 2,
+      "h": 1,
+      "nosound": true,
+      "supports_streaming": true,
+      "w": 640
+     }
+    },
+    {
+     "cover": null,
+     "file": 1005,
+     "mime": "video/mp4",
+     "name": "movie.part03.mp4",
+     "parts": 2,
+     "random_id": 1006,
+     "text": "",
+     "video": {
+      "duration": 2,
+      "h": 1,
+      "nosound": true,
+      "supports_streaming": true,
+      "w": 640
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: movie.part01.mp4",
+     0
+    ],
+    [
+     "Uploading part 2/3: movie.part02.mp4",
+     0
+    ],
+    [
+     "Uploading part 3/3: movie.part03.mp4",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": [
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part01.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 3,
+     "part_index": 2,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part02.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 4,
+     "part_index": 3,
+     "size_bytes": 600000,
+     "telegram_filename": "movie.part03.mp4"
+    }
+   ]
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_history": 1,
+    "get_messages": 4,
+    "save_file_part": 6,
+    "send_media": 3
+   },
+   "faults": [
+    {
+     "call": 2,
+     "error": "no_id",
+     "method": "send_media"
+    }
+   ],
+   "kept": 0,
+   "label": "no id for part 2",
+   "left": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "progress": {
+    "last": [
+     2600000,
+     2600000
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     75712,
+     475712,
+     475712,
+     524288,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "ok": {
+     "group_id": "group-1",
+     "logical_filename": "movie.mp4",
+     "mime_type": "video/mp4",
+     "parts": [
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 2,
+       "part_index": 1,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part01.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 3,
+       "part_index": 2,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part02.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 4,
+       "part_index": 3,
+       "size_bytes": 600000,
+       "telegram_filename": "movie.part03.mp4"
+      }
+     ],
+     "primary": 2,
+     "total_size": 2600000
+    }
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "movie.part02.mp4",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1005,
+     "mime": "video/mp4",
+     "name": "movie.part03.mp4",
+     "parts": 2,
+     "random_id": 1006,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: movie.part01.mp4",
+     0
+    ],
+    [
+     "Uploading part 2/3: movie.part02.mp4",
+     0
+    ],
+    [
+     "Uploading part 3/3: movie.part03.mp4",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": [
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part01.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 3,
+     "part_index": 2,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part02.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 4,
+     "part_index": 3,
+     "size_bytes": 600000,
+     "telegram_filename": "movie.part03.mp4"
+    }
+   ]
+  },
+  {
+   "calls": {
+    "delete_messages": 1,
+    "get_entity": 1,
+    "get_history": 1,
+    "get_messages": 1,
+    "save_file_part": 4,
+    "send_media": 2
+   },
+   "faults": [
+    {
+     "call": 2,
+     "error": "phantom",
+     "method": "send_media"
+    }
+   ],
+   "kept": 0,
+   "label": "part 2 never posted",
+   "left": [
+    1
+   ],
+   "progress": {
+    "last": [
+     2000000,
+     2600000
+    ],
+    "steps": [
+     0,
+     0,
+     475712,
+     475712,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "error": "RuntimeError",
+    "text": "Telegram accepted movie.part02.mp4, but its message ID could not be resolved"
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "movie.part02.mp4",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: movie.part01.mp4",
+     0
+    ],
+    [
+     "Uploading part 2/3: movie.part02.mp4",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": [
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part01.mp4"
+    }
+   ]
+  },
+  {
+   "calls": {
+    "delete_messages": 1,
+    "get_entity": 1,
+    "get_messages": 2,
+    "save_file_part": 6,
+    "send_media": 5
+   },
+   "faults": [
+    {
+     "call": 3,
+     "error": "connection",
+     "method": "send_media"
+    },
+    {
+     "call": 4,
+     "error": "connection",
+     "method": "send_media"
+    },
+    {
+     "call": 5,
+     "error": "connection",
+     "method": "send_media"
+    }
+   ],
+   "kept": 0,
+   "label": "part 3 failing",
+   "left": [
+    1
+   ],
+   "progress": {
+    "last": [
+     2600000,
+     2600000
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     75712,
+     475712,
+     475712,
+     524288,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "error": "ConnectionError",
+    "text": "Connection to Telegram failed"
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "movie.part02.mp4",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "sleeps": [
+    1.0,
+    2.0
+   ],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: movie.part01.mp4",
+     0
+    ],
+    [
+     "Uploading part 2/3: movie.part02.mp4",
+     0
+    ],
+    [
+     "Uploading part 3/3: movie.part03.mp4",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": [
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part01.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 3,
+     "part_index": 2,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part02.mp4"
+    }
+   ]
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "save_file_part": 2,
+    "send_media": 3
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "lost",
+     "method": "send_media"
+    }
+   ],
+   "kept": 0,
+   "label": "the answer to part 1 lost",
+   "left": [
+    1,
+    2
+   ],
+   "progress": {
+    "last": [
+     1000000,
+     2600000
+    ],
+    "steps": [
+     0,
+     475712,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "error": "RandomIdDuplicateError",
+    "text": "You provided a random ID that was already used (caused by NoneType)"
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "sleeps": [
+    1.0,
+    2.0
+   ],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: movie.part01.mp4",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "save_file_part": 6,
+    "send_media": 4
+   },
+   "faults": [
+    {
+     "call": 1,
+     "error": "flood_wait",
+     "method": "send_media",
+     "seconds": 7
+    }
+   ],
+   "kept": 0,
+   "label": "a FloodWait on part 1",
+   "left": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "progress": {
+    "last": [
+     2600000,
+     2600000
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     75712,
+     475712,
+     475712,
+     524288,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "ok": {
+     "group_id": "group-1",
+     "logical_filename": "movie.mp4",
+     "mime_type": "video/mp4",
+     "parts": [
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 2,
+       "part_index": 1,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part01.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 3,
+       "part_index": 2,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part02.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 4,
+       "part_index": 3,
+       "size_bytes": 600000,
+       "telegram_filename": "movie.part03.mp4"
+      }
+     ],
+     "primary": 2,
+     "total_size": 2600000
+    }
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "movie.part02.mp4",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1005,
+     "mime": "video/mp4",
+     "name": "movie.part03.mp4",
+     "parts": 2,
+     "random_id": 1006,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "sleeps": [
+    8.0
+   ],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: movie.part01.mp4",
+     0
+    ],
+    [
+     "Uploading part 2/3: movie.part02.mp4",
+     0
+    ],
+    [
+     "Uploading part 3/3: movie.part03.mp4",
+     0
+    ]
+   ],
+   "told": [
+    [
+     "flood",
+     7
+    ]
+   ],
+   "told_parts": [
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part01.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 3,
+     "part_index": 2,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part02.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 4,
+     "part_index": 3,
+     "size_bytes": 600000,
+     "telegram_filename": "movie.part03.mp4"
+    }
+   ]
+  },
+  {
+   "callback_fails": 2,
+   "calls": {
+    "delete_messages": 1,
+    "get_entity": 1,
+    "get_messages": 2,
+    "save_file_part": 4,
+    "send_media": 2
+   },
+   "kept": 0,
+   "label": "the callback failing on part 2",
+   "left": [
+    1
+   ],
+   "progress": {
+    "last": [
+     2000000,
+     2600000
+    ],
+    "steps": [
+     0,
+     0,
+     475712,
+     475712,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "error": "RuntimeError",
+    "text": "the delivery could not be saved"
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "movie.part02.mp4",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: movie.part01.mp4",
+     0
+    ],
+    [
+     "Uploading part 2/3: movie.part02.mp4",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": [
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part01.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 3,
+     "part_index": 2,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part02.mp4"
+    }
+   ]
+  },
+  {
+   "calls": {
+    "delete_messages": 1,
+    "get_entity": 1,
+    "get_messages": 2,
+    "save_file_part": 4,
+    "send_media": 2
+   },
+   "kept": 0,
+   "label": "a part's size misreported",
+   "left": [
+    1
+   ],
+   "misreport_part": 2,
+   "progress": {
+    "last": [
+     2000000,
+     2600000
+    ],
+    "steps": [
+     0,
+     0,
+     475712,
+     475712,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "error": "RuntimeError",
+    "text": "Telegram volume verification failed for movie.part02.mp4: name='movie.part02.mp4', size=1000000, expected_size=1000001"
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "movie.part02.mp4",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: movie.part01.mp4",
+     0
+    ],
+    [
+     "Uploading part 2/3: movie.part02.mp4",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": [
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part01.mp4"
+    }
+   ]
+  },
+  {
+   "calls": {
+    "delete_messages": 1,
+    "get_entity": 1,
+    "get_messages": 3,
+    "save_file_part": 6,
+    "send_media": 3
+   },
+   "kept": 0,
+   "label": "the total misreported",
+   "left": [
+    1
+   ],
+   "misreport_total": true,
+   "progress": {
+    "last": [
+     2600000,
+     2600001
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     75712,
+     475712,
+     475712,
+     524288,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600001,
+     2600001,
+     2600001,
+     2600001,
+     2600001,
+     2600001,
+     2600001,
+     2600001,
+     2600001
+    ]
+   },
+   "result": {
+    "error": "RuntimeError",
+    "text": "Split upload completed with an inconsistent part count or byte total"
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "movie.part02.mp4",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1005,
+     "mime": "video/mp4",
+     "name": "movie.part03.mp4",
+     "parts": 2,
+     "random_id": 1006,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: movie.part01.mp4",
+     0
+    ],
+    [
+     "Uploading part 2/3: movie.part02.mp4",
+     0
+    ],
+    [
+     "Uploading part 3/3: movie.part03.mp4",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": [
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part01.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 3,
+     "part_index": 2,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part02.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 4,
+     "part_index": 3,
+     "size_bytes": 600000,
+     "telegram_filename": "movie.part03.mp4"
+    }
+   ]
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "save_file_part": 6,
+    "send_media": 3
+   },
+   "file": "film.avi",
+   "kept": 0,
+   "label": "an avi",
+   "left": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "progress": {
+    "last": [
+     2600000,
+     2600000
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     75712,
+     475712,
+     475712,
+     524288,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "ok": {
+     "group_id": "group-1",
+     "logical_filename": "film.avi",
+     "mime_type": "video/x-msvideo",
+     "parts": [
+      {
+       "logical_filename": "film.avi",
+       "message_id": 2,
+       "part_index": 1,
+       "size_bytes": 1000000,
+       "telegram_filename": "film.part01.mkv"
+      },
+      {
+       "logical_filename": "film.avi",
+       "message_id": 3,
+       "part_index": 2,
+       "size_bytes": 1000000,
+       "telegram_filename": "film.part02.mkv"
+      },
+      {
+       "logical_filename": "film.avi",
+       "message_id": 4,
+       "part_index": 3,
+       "size_bytes": 600000,
+       "telegram_filename": "film.part03.mkv"
+      }
+     ],
+     "primary": 2,
+     "total_size": 2600000
+    }
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "film.part01.mkv",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "film.part02.mkv",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1005,
+     "mime": "video/mp4",
+     "name": "film.part03.mkv",
+     "parts": 2,
+     "random_id": 1006,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: film.part01.mkv",
+     0
+    ],
+    [
+     "Uploading part 2/3: film.part02.mkv",
+     0
+    ],
+    [
+     "Uploading part 3/3: film.part03.mkv",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": [
+    {
+     "logical_filename": "film.avi",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 1000000,
+     "telegram_filename": "film.part01.mkv"
+    },
+    {
+     "logical_filename": "film.avi",
+     "message_id": 3,
+     "part_index": 2,
+     "size_bytes": 1000000,
+     "telegram_filename": "film.part02.mkv"
+    },
+    {
+     "logical_filename": "film.avi",
+     "message_id": 4,
+     "part_index": 3,
+     "size_bytes": 600000,
+     "telegram_filename": "film.part03.mkv"
+    }
+   ]
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "save_file_part": 6,
+    "send_media": 3
+   },
+   "caption": "<b>Big</b> one &amp; only",
+   "kept": 0,
+   "label": "a caption with markup",
+   "left": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "progress": {
+    "last": [
+     2600000,
+     2600000
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     75712,
+     475712,
+     475712,
+     524288,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "ok": {
+     "group_id": "group-1",
+     "logical_filename": "movie.mp4",
+     "mime_type": "video/mp4",
+     "parts": [
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 2,
+       "part_index": 1,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part01.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 3,
+       "part_index": 2,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part02.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 4,
+       "part_index": 3,
+       "size_bytes": 600000,
+       "telegram_filename": "movie.part03.mp4"
+      }
+     ],
+     "primary": 2,
+     "total_size": 2600000
+    }
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Big one & only",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "movie.part02.mp4",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1005,
+     "mime": "video/mp4",
+     "name": "movie.part03.mp4",
+     "parts": 2,
+     "random_id": 1006,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: movie.part01.mp4",
+     0
+    ],
+    [
+     "Uploading part 2/3: movie.part02.mp4",
+     0
+    ],
+    [
+     "Uploading part 3/3: movie.part03.mp4",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": [
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part01.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 3,
+     "part_index": 2,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part02.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 4,
+     "part_index": 3,
+     "size_bytes": 600000,
+     "telegram_filename": "movie.part03.mp4"
+    }
+   ]
+  },
+  {
+   "bits": [
+    5000,
+    0,
+    5001,
+    9,
+    5002,
+    10
+   ],
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "save_file_part": 6,
+    "send_media": 3
+   },
+   "kept": 0,
+   "label": "a request id drawn as 0",
+   "left": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "progress": {
+    "last": [
+     2600000,
+     2600000
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     75712,
+     475712,
+     475712,
+     524288,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "ok": {
+     "group_id": "group-1",
+     "logical_filename": "movie.mp4",
+     "mime_type": "video/mp4",
+     "parts": [
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 2,
+       "part_index": 1,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part01.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 3,
+       "part_index": 2,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part02.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 4,
+       "part_index": 3,
+       "size_bytes": 600000,
+       "telegram_filename": "movie.part03.mp4"
+      }
+     ],
+     "primary": 2,
+     "total_size": 2600000
+    }
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 5000,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1,
+     "text": "Movie",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 5001,
+     "mime": "video/mp4",
+     "name": "movie.part02.mp4",
+     "parts": 2,
+     "random_id": 9,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 5002,
+     "mime": "video/mp4",
+     "name": "movie.part03.mp4",
+     "parts": 2,
+     "random_id": 10,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: movie.part01.mp4",
+     0
+    ],
+    [
+     "Uploading part 2/3: movie.part02.mp4",
+     0
+    ],
+    [
+     "Uploading part 3/3: movie.part03.mp4",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": [
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part01.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 3,
+     "part_index": 2,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part02.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 4,
+     "part_index": 3,
+     "size_bytes": 600000,
+     "telegram_filename": "movie.part03.mp4"
+    }
+   ]
+  },
+  {
+   "calls": {
+    "delete_messages": 1,
+    "get_entity": 1,
+    "get_messages": 2,
+    "save_file_part": 4,
+    "send_media": 2
+   },
+   "faults": [
+    {
+     "call": 2,
+     "error": "connection",
+     "method": "get_messages"
+    }
+   ],
+   "kept": 0,
+   "label": "the check failing on part 2",
+   "left": [
+    1
+   ],
+   "progress": {
+    "last": [
+     2000000,
+     2600000
+    ],
+    "steps": [
+     0,
+     0,
+     475712,
+     475712,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "error": "ConnectionError",
+    "text": "Connection to Telegram failed"
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "movie.part02.mp4",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: movie.part01.mp4",
+     0
+    ],
+    [
+     "Uploading part 2/3: movie.part02.mp4",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": [
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part01.mp4"
+    }
+   ]
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "save_file_part": 6,
+    "send_media": 3
+   },
+   "group": null,
+   "kept": 0,
+   "label": "a new group id",
+   "left": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "progress": {
+    "last": [
+     2600000,
+     2600000
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     75712,
+     475712,
+     475712,
+     524288,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "ok": {
+     "group_id": {
+      "hex": true,
+      "length": 32
+     },
+     "logical_filename": "movie.mp4",
+     "mime_type": "video/mp4",
+     "parts": [
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 2,
+       "part_index": 1,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part01.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 3,
+       "part_index": 2,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part02.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 4,
+       "part_index": 3,
+       "size_bytes": 600000,
+       "telegram_filename": "movie.part03.mp4"
+      }
+     ],
+     "primary": 2,
+     "total_size": 2600000
+    }
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "movie.part02.mp4",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1005,
+     "mime": "video/mp4",
+     "name": "movie.part03.mp4",
+     "parts": 2,
+     "random_id": 1006,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: movie.part01.mp4",
+     0
+    ],
+    [
+     "Uploading part 2/3: movie.part02.mp4",
+     0
+    ],
+    [
+     "Uploading part 3/3: movie.part03.mp4",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": [
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part01.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 3,
+     "part_index": 2,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part02.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 4,
+     "part_index": 3,
+     "size_bytes": 600000,
+     "telegram_filename": "movie.part03.mp4"
+    }
+   ]
+  },
+  {
+   "calls": {},
+   "kept": 0,
+   "label": "exactly the safe limit",
+   "left": [
+    1
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "RuntimeError",
+    "text": "Split upload is only used when the source exceeds the configured Telegram safe upload limit"
+   },
+   "sent": [],
+   "size": 1000000,
+   "sleeps": [],
+   "statuses": [],
+   "told": [],
+   "told_parts": []
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "save_file_part": 6,
+    "send_media": 3
+   },
+   "kept": 0,
+   "label": "no part size asked",
+   "left": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "max_part": 0,
+   "progress": {
+    "last": [
+     2600000,
+     2600000
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     75712,
+     475712,
+     475712,
+     524288,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "ok": {
+     "group_id": "group-1",
+     "logical_filename": "movie.mp4",
+     "mime_type": "video/mp4",
+     "parts": [
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 2,
+       "part_index": 1,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part01.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 3,
+       "part_index": 2,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part02.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 4,
+       "part_index": 3,
+       "size_bytes": 600000,
+       "telegram_filename": "movie.part03.mp4"
+      }
+     ],
+     "primary": 2,
+     "total_size": 2600000
+    }
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "movie.part02.mp4",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1005,
+     "mime": "video/mp4",
+     "name": "movie.part03.mp4",
+     "parts": 2,
+     "random_id": 1006,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: movie.part01.mp4",
+     0
+    ],
+    [
+     "Uploading part 2/3: movie.part02.mp4",
+     0
+    ],
+    [
+     "Uploading part 3/3: movie.part03.mp4",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": [
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part01.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 3,
+     "part_index": 2,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part02.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 4,
+     "part_index": 3,
+     "size_bytes": 600000,
+     "telegram_filename": "movie.part03.mp4"
+    }
+   ]
+  },
+  {
+   "calls": {},
+   "kept": 0,
+   "label": "an account with no safe limit",
+   "left": [
+    1
+   ],
+   "progress": {
+    "last": null,
+    "steps": [],
+    "totals": []
+   },
+   "result": {
+    "error": "RuntimeError",
+    "text": "Telegram upload policy has no positive per-volume size limit"
+   },
+   "safe": 0,
+   "sent": [],
+   "sleeps": [],
+   "statuses": [],
+   "told": [],
+   "told_parts": []
+  },
+  {
+   "calls": {
+    "delete_messages": 1,
+    "get_entity": 1,
+    "get_messages": 4,
+    "save_file_part": 6,
+    "send_media": 3
+   },
+   "faults": [
+    {
+     "call": 4,
+     "error": "connection",
+     "method": "get_messages"
+    }
+   ],
+   "kept": 0,
+   "label": "the first part gone at the end",
+   "left": [
+    1
+   ],
+   "progress": {
+    "last": [
+     2600000,
+     2600000
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     75712,
+     475712,
+     475712,
+     524288,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "error": "ConnectionError",
+    "text": "Connection to Telegram failed"
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "movie.part02.mp4",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1005,
+     "mime": "video/mp4",
+     "name": "movie.part03.mp4",
+     "parts": 2,
+     "random_id": 1006,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: movie.part01.mp4",
+     0
+    ],
+    [
+     "Uploading part 2/3: movie.part02.mp4",
+     0
+    ],
+    [
+     "Uploading part 3/3: movie.part03.mp4",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": [
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part01.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 3,
+     "part_index": 2,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part02.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 4,
+     "part_index": 3,
+     "size_bytes": 600000,
+     "telegram_filename": "movie.part03.mp4"
+    }
+   ]
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "save_file_part": 6,
+    "send_media": 3
+   },
+   "kept": 0,
+   "label": "a probe without width",
+   "left": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "probe": {
+    "audio_codec": "opus",
+    "duration": 9.5,
+    "height": 720,
+    "width": 0
+   },
+   "progress": {
+    "last": [
+     2600000,
+     2600000
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     75712,
+     475712,
+     475712,
+     524288,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "ok": {
+     "group_id": "group-1",
+     "logical_filename": "movie.mp4",
+     "mime_type": "video/mp4",
+     "parts": [
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 2,
+       "part_index": 1,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part01.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 3,
+       "part_index": 2,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part02.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 4,
+       "part_index": 3,
+       "size_bytes": 600000,
+       "telegram_filename": "movie.part03.mp4"
+      }
+     ],
+     "primary": 2,
+     "total_size": 2600000
+    }
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 10,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "movie.part02.mp4",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 10,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1
+     }
+    },
+    {
+     "cover": null,
+     "file": 1005,
+     "mime": "video/mp4",
+     "name": "movie.part03.mp4",
+     "parts": 2,
+     "random_id": 1006,
+     "text": "",
+     "video": {
+      "duration": 10,
+      "h": 720,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: movie.part01.mp4",
+     0
+    ],
+    [
+     "Uploading part 2/3: movie.part02.mp4",
+     0
+    ],
+    [
+     "Uploading part 3/3: movie.part03.mp4",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": [
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part01.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 3,
+     "part_index": 2,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part02.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 4,
+     "part_index": 3,
+     "size_bytes": 600000,
+     "telegram_filename": "movie.part03.mp4"
+    }
+   ]
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "save_file_part": 7,
+    "send_media": 3
+   },
+   "faults": [
+    {
+     "call": 2,
+     "error": "flood_wait",
+     "method": "save_file_part",
+     "seconds": 5
+    }
+   ],
+   "kept": 0,
+   "label": "a FloodWait on an upload part",
+   "left": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "progress": {
+    "last": [
+     2600000,
+     2600000
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     75712,
+     475712,
+     475712,
+     524288,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "ok": {
+     "group_id": "group-1",
+     "logical_filename": "movie.mp4",
+     "mime_type": "video/mp4",
+     "parts": [
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 2,
+       "part_index": 1,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part01.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 3,
+       "part_index": 2,
+       "size_bytes": 1000000,
+       "telegram_filename": "movie.part02.mp4"
+      },
+      {
+       "logical_filename": "movie.mp4",
+       "message_id": 4,
+       "part_index": 3,
+       "size_bytes": 600000,
+       "telegram_filename": "movie.part03.mp4"
+      }
+     ],
+     "primary": 2,
+     "total_size": 2600000
+    }
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "movie.part01.mp4",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "movie.part02.mp4",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1005,
+     "mime": "video/mp4",
+     "name": "movie.part03.mp4",
+     "parts": 2,
+     "random_id": 1006,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "sleeps": [
+    5.0
+   ],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: movie.part01.mp4",
+     0
+    ],
+    [
+     "Telegram asked to slow down — resuming in 5s",
+     5
+    ],
+    [
+     "Uploading part 2/3: movie.part02.mp4",
+     0
+    ],
+    [
+     "Uploading part 3/3: movie.part03.mp4",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": [
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part01.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 3,
+     "part_index": 2,
+     "size_bytes": 1000000,
+     "telegram_filename": "movie.part02.mp4"
+    },
+    {
+     "logical_filename": "movie.mp4",
+     "message_id": 4,
+     "part_index": 3,
+     "size_bytes": 600000,
+     "telegram_filename": "movie.part03.mp4"
+    }
+   ]
+  },
+  {
+   "calls": {
+    "get_entity": 1,
+    "get_messages": 4,
+    "save_file_part": 6,
+    "send_media": 3
+   },
+   "file": "raw.txt",
+   "kept": 0,
+   "label": "a source that is not a video",
+   "left": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "progress": {
+    "last": [
+     2600000,
+     2600000
+    ],
+    "steps": [
+     0,
+     0,
+     0,
+     75712,
+     475712,
+     475712,
+     524288,
+     524288,
+     524288
+    ],
+    "totals": [
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000,
+     2600000
+    ]
+   },
+   "result": {
+    "ok": {
+     "group_id": "group-1",
+     "logical_filename": "raw.txt",
+     "mime_type": "video/mp4",
+     "parts": [
+      {
+       "logical_filename": "raw.txt",
+       "message_id": 2,
+       "part_index": 1,
+       "size_bytes": 1000000,
+       "telegram_filename": "raw.part01.mkv"
+      },
+      {
+       "logical_filename": "raw.txt",
+       "message_id": 3,
+       "part_index": 2,
+       "size_bytes": 1000000,
+       "telegram_filename": "raw.part02.mkv"
+      },
+      {
+       "logical_filename": "raw.txt",
+       "message_id": 4,
+       "part_index": 3,
+       "size_bytes": 600000,
+       "telegram_filename": "raw.part03.mkv"
+      }
+     ],
+     "primary": 2,
+     "total_size": 2600000
+    }
+   },
+   "sent": [
+    {
+     "cover": null,
+     "file": 1001,
+     "mime": "video/mp4",
+     "name": "raw.part01.mkv",
+     "parts": 2,
+     "random_id": 1002,
+     "text": "Movie",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1003,
+     "mime": "video/mp4",
+     "name": "raw.part02.mkv",
+     "parts": 2,
+     "random_id": 1004,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    },
+    {
+     "cover": null,
+     "file": 1005,
+     "mime": "video/mp4",
+     "name": "raw.part03.mkv",
+     "parts": 2,
+     "random_id": 1006,
+     "text": "",
+     "video": {
+      "duration": 600,
+      "h": 1080,
+      "nosound": false,
+      "supports_streaming": true,
+      "w": 1920
+     }
+    }
+   ],
+   "sleeps": [],
+   "statuses": [
+    [
+     "Splitting video into playable parts (FFmpeg lossless copy)…",
+     0
+    ],
+    [
+     "Uploading part 1/3: raw.part01.mkv",
+     0
+    ],
+    [
+     "Uploading part 2/3: raw.part02.mkv",
+     0
+    ],
+    [
+     "Uploading part 3/3: raw.part03.mkv",
+     0
+    ]
+   ],
+   "told": [],
+   "told_parts": [
+    {
+     "logical_filename": "raw.txt",
+     "message_id": 2,
+     "part_index": 1,
+     "size_bytes": 1000000,
+     "telegram_filename": "raw.part01.mkv"
+    },
+    {
+     "logical_filename": "raw.txt",
+     "message_id": 3,
+     "part_index": 2,
+     "size_bytes": 1000000,
+     "telegram_filename": "raw.part02.mkv"
+    },
+    {
+     "logical_filename": "raw.txt",
+     "message_id": 4,
+     "part_index": 3,
+     "size_bytes": 600000,
+     "telegram_filename": "raw.part03.mkv"
+    }
+   ]
+  }
+ ],
+ "probe": {
+  "audio_codec": "aac",
+  "duration": 600.4,
+  "height": 1080,
+  "width": 1920
+ },
+ "safe": 1000000,
+ "size": 2600000,
+ "world": {
+  "channels": [
+   {
+    "id": -1001000000007,
+    "messages": [
+     {
+      "id": 1,
+      "text": "first"
+     }
+    ],
+    "title": "Big"
+   }
+  ]
+ }
+}

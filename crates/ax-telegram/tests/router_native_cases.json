@@ -1,0 +1,5445 @@
+{
+ "cases": [
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     6,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Associated SOURCE thumbnail found: msg=6"
+    ],
+    [
+     "store",
+     -200,
+     50,
+     51,
+     -100,
+     5,
+     "Clip_contact-sheet.jpg"
+    ],
+    [
+     "cleanup",
+     -100,
+     5
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5,
+      6
+     ]
+    ],
+    [
+     "mark",
+     -100,
+     6
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_channel_id": -200,
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_deleted": true,
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER VERIFICATION: [5, 6]"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "caption": "CAP",
+    "destination_channel_id": -200,
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "source_deleted": true,
+    "source_thumbnail_message_id_to_delete": 6,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "fresh",
+   "record": {
+    "message_id": 5,
+    "thumbnail_id": 6
+   },
+   "resolve": 6
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ]
+   ],
+   "error": [
+    "RuntimeError",
+    "source video message no longer exists"
+   ],
+   "final": {},
+   "get": null,
+   "label": "source gone"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ]
+   ],
+   "error": [
+    "ConnectionError",
+    "reset"
+   ],
+   "final": {},
+   "get": "error:ConnectionError:reset",
+   "label": "source read fails"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "store",
+     -200,
+     50,
+     51,
+     -100,
+     5,
+     "Clip_contact-sheet.jpg"
+    ],
+    [
+     "cleanup",
+     -100,
+     5
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_channel_id": -200,
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER VERIFICATION: [5]"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "caption": "CAP",
+    "destination_channel_id": -200,
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "id as text",
+   "record": {
+    "message_id": "5"
+   }
+  },
+  {
+   "calls": [],
+   "error": [
+    "ValueError",
+    "invalid literal for int() with base 10: 'five'"
+   ],
+   "final": {},
+   "label": "id not a number",
+   "record": {
+    "message_id": "five"
+   }
+  },
+  {
+   "calls": [],
+   "error": [
+    "KeyError",
+    "'message_id'"
+   ],
+   "final": {},
+   "label": "no id",
+   "record": {}
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "telegram_5.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "telegram_5.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "telegram_5.mp4",
+     "VIDEO",
+     5,
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "store",
+     -200,
+     50,
+     51,
+     -100,
+     5,
+     "Clip_contact-sheet.jpg"
+    ],
+    [
+     "cleanup",
+     -100,
+     5
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_channel_id": -200,
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER VERIFICATION: [5]"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "caption": "CAP",
+    "destination_channel_id": -200,
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "get": {
+    "id": 5,
+    "name": null
+   },
+   "label": "nameless video"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ]
+   ],
+   "caption": "error:ValueError:bad",
+   "error": [
+    "ValueError",
+    "bad"
+   ],
+   "final": {},
+   "label": "caption fails"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ]
+   ],
+   "error": [
+    "ContactSheetUnavailable",
+    "Needs snapshots"
+   ],
+   "final": {},
+   "label": "sheet unavailable",
+   "sheet": "error:ContactSheetUnavailable:Needs snapshots"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ]
+   ],
+   "error": [
+    "RuntimeError",
+    "No usable thumbnail was available or generated"
+   ],
+   "final": {},
+   "label": "sheet empty",
+   "sheet": {
+    "data": "",
+    "kind": "playback-contact-sheet-36",
+    "path": null
+   }
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "store",
+     -200,
+     50,
+     51,
+     -100,
+     5,
+     null
+    ],
+    [
+     "cleanup",
+     -100,
+     5
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_channel_id": -200,
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER VERIFICATION: [5]"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "caption": "CAP",
+    "destination_channel_id": -200,
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "sheet with no path",
+   "sheet": {
+    "data": "GRID",
+    "kind": "playback-contact-sheet-36",
+    "path": null
+   }
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Destination VIDEO already exists: msg=50"
+    ],
+    [
+     "print",
+     "  Destination THUMBNAIL already exists: msg=51"
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     false
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "store",
+     -200,
+     50,
+     51,
+     -100,
+     5,
+     "Clip_contact-sheet.jpg"
+    ],
+    [
+     "cleanup",
+     -100,
+     5
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "destination_channel_id": -200,
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER VERIFICATION: [5]"
+    ]
+   ],
+   "entry": {
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "error": "old",
+    "status": "PAIR_COPIED",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "error": null,
+   "final": {
+    "destination_channel_id": -200,
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "already there"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Destination VIDEO already exists: msg=50"
+    ],
+    [
+     "print",
+     "  Replacing legacy destination thumbnail msg=49 with the 36-frame contact sheet..."
+    ],
+    [
+     "delete_dest",
+     -200,
+     [
+      49
+     ]
+    ],
+    [
+     "save",
+     {
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "photo"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "destination_thumbnail_id": 52,
+      "destination_video_id": 50,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     52,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     false
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=52 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "store",
+     -200,
+     50,
+     52,
+     -100,
+     5,
+     "Clip_contact-sheet.jpg"
+    ],
+    [
+     "cleanup",
+     -100,
+     5
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "destination_channel_id": -200,
+      "destination_thumbnail_id": 52,
+      "destination_video_id": 50,
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER VERIFICATION: [5]"
+    ]
+   ],
+   "entry": {
+    "destination_thumbnail_id": 49,
+    "destination_video_id": 50,
+    "status": "PAIR_COPIED",
+    "thumbnail_kind": "photo"
+   },
+   "error": null,
+   "final": {
+    "destination_channel_id": -200,
+    "destination_thumbnail_id": 52,
+    "destination_video_id": 50,
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "legacy thumbnail",
+   "upload": 52
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Destination VIDEO already exists: msg=50"
+    ],
+    [
+     "print",
+     "  Replacing legacy destination thumbnail msg=49 with the 36-frame contact sheet..."
+    ],
+    [
+     "delete_dest",
+     -200,
+     [
+      49
+     ]
+    ],
+    [
+     "save",
+     {
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "destination_thumbnail_id": 52,
+      "destination_video_id": 50,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     52,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     false
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=52 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "store",
+     -200,
+     50,
+     52,
+     -100,
+     5,
+     "Clip_contact-sheet.jpg"
+    ],
+    [
+     "cleanup",
+     -100,
+     5
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "destination_channel_id": -200,
+      "destination_thumbnail_id": 52,
+      "destination_video_id": 50,
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER VERIFICATION: [5]"
+    ]
+   ],
+   "entry": {
+    "destination_thumbnail_id": 49,
+    "destination_video_id": 50
+   },
+   "error": null,
+   "final": {
+    "destination_channel_id": -200,
+    "destination_thumbnail_id": 52,
+    "destination_video_id": 50,
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "legacy, no kind",
+   "upload": 52
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Destination VIDEO already exists: msg=50"
+    ],
+    [
+     "print",
+     "  Replacing legacy destination thumbnail msg=49 with the 36-frame contact sheet..."
+    ],
+    [
+     "delete_dest",
+     -200,
+     [
+      49
+     ]
+    ],
+    [
+     "unlock",
+     -200
+    ]
+   ],
+   "delete_dest": "error:RuntimeError:not allowed",
+   "entry": {
+    "destination_thumbnail_id": 49,
+    "destination_video_id": 50,
+    "status": "PAIR_COPIED",
+    "thumbnail_kind": "photo"
+   },
+   "error": [
+    "RuntimeError",
+    "not allowed"
+   ],
+   "final": {
+    "destination_thumbnail_id": 49,
+    "destination_video_id": 50,
+    "status": "PAIR_COPIED",
+    "thumbnail_kind": "photo"
+   },
+   "label": "legacy delete fails"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Destination VIDEO already exists: msg=50"
+    ],
+    [
+     "print",
+     "  Replacing legacy destination thumbnail msg=49 with the 36-frame contact sheet..."
+    ],
+    [
+     "delete_dest",
+     -200,
+     [
+      49
+     ]
+    ],
+    [
+     "save",
+     {
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "photo"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "destination_thumbnail_id": 52,
+      "destination_video_id": 50,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     52,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     false
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=52 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "store",
+     -200,
+     50,
+     52,
+     -100,
+     5,
+     "Clip_contact-sheet.jpg"
+    ],
+    [
+     "cleanup",
+     -100,
+     5
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "destination_channel_id": -200,
+      "destination_thumbnail_id": 52,
+      "destination_video_id": 50,
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER VERIFICATION: [5]"
+    ]
+   ],
+   "entry": {
+    "destination_thumbnail_id": "49",
+    "destination_video_id": 50,
+    "status": "PAIR_COPIED",
+    "thumbnail_kind": "photo"
+   },
+   "error": null,
+   "final": {
+    "destination_channel_id": -200,
+    "destination_thumbnail_id": 52,
+    "destination_video_id": 50,
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "legacy id as text",
+   "upload": 52
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Destination VIDEO already exists: msg=50"
+    ],
+    [
+     "print",
+     "  Replacing legacy destination thumbnail msg=x with the 36-frame contact sheet..."
+    ],
+    [
+     "unlock",
+     -200
+    ]
+   ],
+   "entry": {
+    "destination_thumbnail_id": "x",
+    "destination_video_id": 50,
+    "status": "PAIR_COPIED",
+    "thumbnail_kind": "photo"
+   },
+   "error": [
+    "ValueError",
+    "invalid literal for int() with base 10: 'x'"
+   ],
+   "final": {
+    "destination_thumbnail_id": "x",
+    "destination_video_id": 50,
+    "status": "PAIR_COPIED",
+    "thumbnail_kind": "photo"
+   },
+   "label": "legacy id not a number"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Destination VIDEO already exists: msg=50"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     false
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "store",
+     -200,
+     50,
+     51,
+     -100,
+     5,
+     "Clip_contact-sheet.jpg"
+    ],
+    [
+     "cleanup",
+     -100,
+     5
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "destination_channel_id": -200,
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER VERIFICATION: [5]"
+    ]
+   ],
+   "entry": {
+    "destination_video_id": 50,
+    "status": "VIDEO_COPIED"
+   },
+   "error": null,
+   "final": {
+    "destination_channel_id": -200,
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "video only"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Destination VIDEO already exists: msg=50"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "destination_thumbnail_id": 51,
+      "destination_video_id": "50",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     "50",
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     false
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "store",
+     -200,
+     "50",
+     51,
+     -100,
+     5,
+     "Clip_contact-sheet.jpg"
+    ],
+    [
+     "cleanup",
+     -100,
+     5
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "destination_channel_id": -200,
+      "destination_thumbnail_id": 51,
+      "destination_video_id": "50",
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER VERIFICATION: [5]"
+    ]
+   ],
+   "entry": {
+    "destination_video_id": "50"
+   },
+   "error": null,
+   "final": {
+    "destination_channel_id": -200,
+    "destination_thumbnail_id": 51,
+    "destination_video_id": "50",
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "video id as text",
+   "upload": 51
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Destination VIDEO already exists: msg=fifty"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=fifty..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "unlock",
+     -200
+    ]
+   ],
+   "entry": {
+    "destination_video_id": "fifty"
+   },
+   "error": [
+    "ValueError",
+    "invalid literal for int() with base 10: 'fifty'"
+   ],
+   "final": {
+    "destination_video_id": "fifty"
+   },
+   "label": "video id not a number"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "store",
+     -200,
+     50,
+     51,
+     -100,
+     5,
+     "Clip_contact-sheet.jpg"
+    ],
+    [
+     "cleanup",
+     -100,
+     5
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_channel_id": -200,
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER VERIFICATION: [5]"
+    ]
+   ],
+   "entry": {
+    "destination_video_id": 0
+   },
+   "error": null,
+   "final": {
+    "caption": "CAP",
+    "destination_channel_id": -200,
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "video id zero"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Destination VIDEO already exists: msg=60"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=60..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "unlock",
+     -200
+    ]
+   ],
+   "entry": {
+    "destination_video_id": 60
+   },
+   "error": [
+    "RuntimeError",
+    "Thumbnail was not posted after video: video=60, thumbnail=59"
+   ],
+   "final": {
+    "destination_video_id": 60
+   },
+   "label": "thumbnail before video",
+   "upload": 59
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "unlock",
+     -200
+    ]
+   ],
+   "error": [
+    "RuntimeError",
+    "Thumbnail was not posted after video: video=50, thumbnail=50"
+   ],
+   "final": {
+    "caption": "CAP",
+    "destination_video_id": 50,
+    "status": "VIDEO_COPIED",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "thumbnail same as video",
+   "upload": 50
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "unlock",
+     -200
+    ]
+   ],
+   "error": [
+    "RuntimeError",
+    "Thumbnail was not posted after video: video=50, thumbnail=0"
+   ],
+   "final": {
+    "caption": "CAP",
+    "destination_video_id": 50,
+    "status": "VIDEO_COPIED",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "no thumbnail message",
+   "upload": null
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Destination VIDEO already exists: msg=-5"
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=-5..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "unlock",
+     -200
+    ]
+   ],
+   "entry": {
+    "destination_video_id": -5
+   },
+   "error": [
+    "RuntimeError",
+    "Thumbnail was not posted after video: video=-5, thumbnail=0"
+   ],
+   "final": {
+    "destination_video_id": -5
+   },
+   "label": "no thumbnail message, negative video id",
+   "upload": null
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "unlock",
+     -200
+    ]
+   ],
+   "error": [
+    "ConnectionError",
+    "reset"
+   ],
+   "final": {},
+   "label": "send fails",
+   "send": "error:ConnectionError:reset"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "unlock",
+     -200
+    ]
+   ],
+   "error": [
+    "TimeoutError",
+    "slow"
+   ],
+   "final": {
+    "caption": "CAP",
+    "destination_video_id": 50,
+    "status": "VIDEO_COPIED",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "upload fails",
+   "upload": "error:TimeoutError:slow"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     true
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "error": "thumbnail filename mismatch",
+      "status": "DESTINATION_VERIFY_FAILED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ]
+   ],
+   "error": [
+    "RuntimeError",
+    "destination verification failed: thumbnail filename mismatch"
+   ],
+   "final": {
+    "caption": "CAP",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "error": "thumbnail filename mismatch",
+    "status": "DESTINATION_VERIFY_FAILED",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "verify fails",
+   "verify": [
+    false,
+    "thumbnail filename mismatch"
+   ]
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     true
+    ]
+   ],
+   "error": [
+    "RuntimeError",
+    "boom"
+   ],
+   "final": {
+    "caption": "CAP",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "status": "PAIR_COPIED",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "verify raises",
+   "verify": "error:RuntimeError:boom"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     6
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "store",
+     -200,
+     50,
+     51,
+     -100,
+     5,
+     "Clip_contact-sheet.jpg"
+    ],
+    [
+     "cleanup",
+     -100,
+     5
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5,
+      6
+     ]
+    ],
+    [
+     "mark",
+     -100,
+     6
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_channel_id": -200,
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_deleted": true,
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER VERIFICATION: [5, 6]"
+    ]
+   ],
+   "entry": {
+    "source_thumbnail_message_id_to_delete": 6
+   },
+   "error": null,
+   "final": {
+    "caption": "CAP",
+    "destination_channel_id": -200,
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "source_deleted": true,
+    "source_thumbnail_message_id_to_delete": 6,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "known source thumbnail",
+   "resolve": 6
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     6
+    ],
+    [
+     "store",
+     -200,
+     50,
+     51,
+     -100,
+     5,
+     "Clip_contact-sheet.jpg"
+    ],
+    [
+     "cleanup",
+     -100,
+     5
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_channel_id": -200,
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER VERIFICATION: [5]"
+    ]
+   ],
+   "entry": {
+    "source_thumbnail_message_id_to_delete": 6
+   },
+   "error": null,
+   "final": {
+    "caption": "CAP",
+    "destination_channel_id": -200,
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "known one gone",
+   "resolve": null
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     6
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_thumbnail_message_id_to_delete": 7,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "store",
+     -200,
+     50,
+     51,
+     -100,
+     5,
+     "Clip_contact-sheet.jpg"
+    ],
+    [
+     "cleanup",
+     -100,
+     5
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5,
+      7
+     ]
+    ],
+    [
+     "mark",
+     -100,
+     7
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_channel_id": -200,
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_deleted": true,
+      "source_thumbnail_message_id_to_delete": 7,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER VERIFICATION: [5, 7]"
+    ]
+   ],
+   "entry": {
+    "source_thumbnail_message_id_to_delete": 6
+   },
+   "error": null,
+   "final": {
+    "caption": "CAP",
+    "destination_channel_id": -200,
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "source_deleted": true,
+    "source_thumbnail_message_id_to_delete": 7,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "known one replaced",
+   "resolve": 7
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "source_thumbnail_message_id_to_delete": "6",
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_thumbnail_message_id_to_delete": "6",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     6
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "store",
+     -200,
+     50,
+     51,
+     -100,
+     5,
+     "Clip_contact-sheet.jpg"
+    ],
+    [
+     "cleanup",
+     -100,
+     5
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5,
+      6
+     ]
+    ],
+    [
+     "mark",
+     -100,
+     6
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_channel_id": -200,
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_deleted": true,
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER VERIFICATION: [5, 6]"
+    ]
+   ],
+   "entry": {
+    "source_thumbnail_message_id_to_delete": "6"
+   },
+   "error": null,
+   "final": {
+    "caption": "CAP",
+    "destination_channel_id": -200,
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "source_deleted": true,
+    "source_thumbnail_message_id_to_delete": 6,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "known as text",
+   "resolve": "6"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "source_thumbnail_message_id_to_delete": "x",
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_thumbnail_message_id_to_delete": "x",
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ]
+   ],
+   "entry": {
+    "source_thumbnail_message_id_to_delete": "x"
+   },
+   "error": [
+    "ValueError",
+    "invalid literal for int() with base 10: 'x'"
+   ],
+   "final": {
+    "caption": "CAP",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "source_thumbnail_message_id_to_delete": "x",
+    "status": "PAIR_COPIED",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "known not a number"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_thumbnail_message_id_to_delete": 5,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Associated SOURCE thumbnail found: msg=5"
+    ],
+    [
+     "store",
+     -200,
+     50,
+     51,
+     -100,
+     5,
+     "Clip_contact-sheet.jpg"
+    ],
+    [
+     "cleanup",
+     -100,
+     5
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_channel_id": -200,
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_deleted": true,
+      "source_thumbnail_message_id_to_delete": 5,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER VERIFICATION: [5]"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "caption": "CAP",
+    "destination_channel_id": -200,
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "source_deleted": true,
+    "source_thumbnail_message_id_to_delete": 5,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "thumbnail is the video",
+   "resolve": 5
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "store",
+     -200,
+     50,
+     51,
+     -100,
+     5,
+     "Clip_contact-sheet.jpg"
+    ],
+    [
+     "cleanup",
+     -100,
+     5
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_channel_id": -200,
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER VERIFICATION: [5]"
+    ]
+   ],
+   "error": null,
+   "final": {
+    "caption": "CAP",
+    "destination_channel_id": -200,
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "resolved zero",
+   "resolve": 0
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ]
+   ],
+   "error": [
+    "KeyError",
+    "'x'"
+   ],
+   "final": {
+    "caption": "CAP",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "status": "PAIR_COPIED",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "resolve fails",
+   "resolve": "error:KeyError:x"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Associated SOURCE thumbnail found: msg=6"
+    ],
+    [
+     "store",
+     -200,
+     50,
+     51,
+     -100,
+     5,
+     "Clip_contact-sheet.jpg"
+    ]
+   ],
+   "error": [
+    "RuntimeError",
+    "db"
+   ],
+   "final": {
+    "caption": "CAP",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "source_thumbnail_message_id_to_delete": 6,
+    "status": "PAIR_COPIED",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "store fails",
+   "resolve": 6,
+   "store": "error:RuntimeError:db"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Associated SOURCE thumbnail found: msg=6"
+    ],
+    [
+     "store",
+     -200,
+     50,
+     51,
+     -100,
+     5,
+     "Clip_contact-sheet.jpg"
+    ],
+    [
+     "cleanup",
+     -100,
+     5
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5,
+      6
+     ]
+    ]
+   ],
+   "delete_source": "error:RuntimeError:still there",
+   "error": [
+    "RuntimeError",
+    "still there"
+   ],
+   "final": {
+    "caption": "CAP",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "source_thumbnail_message_id_to_delete": 6,
+    "status": "PAIR_COPIED",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "delete fails",
+   "resolve": 6
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_thumbnail_message_id_to_delete": 6,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Associated SOURCE thumbnail found: msg=6"
+    ],
+    [
+     "store",
+     -200,
+     50,
+     51,
+     -100,
+     5,
+     "Clip_contact-sheet.jpg"
+    ],
+    [
+     "cleanup",
+     -100,
+     5
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5,
+      6
+     ]
+    ],
+    [
+     "mark",
+     -100,
+     6
+    ]
+   ],
+   "error": [
+    "ValueError",
+    "no"
+   ],
+   "final": {
+    "caption": "CAP",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "source_thumbnail_message_id_to_delete": 6,
+    "status": "PAIR_COPIED",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "mark fails",
+   "mark": "error:ValueError:no",
+   "resolve": 6
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ]
+   ],
+   "error": [
+    "OSError",
+    "disk full"
+   ],
+   "fail_save": 1,
+   "final": {
+    "caption": "CAP",
+    "destination_video_id": 50,
+    "status": "VIDEO_COPIED",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "first save fails"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: Main | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "store",
+     -200,
+     50,
+     51,
+     -100,
+     5,
+     "Clip_contact-sheet.jpg"
+    ],
+    [
+     "cleanup",
+     -100,
+     5
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_channel_id": -200,
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ]
+   ],
+   "error": [
+    "OSError",
+    "disk full"
+   ],
+   "fail_save": 3,
+   "final": {
+    "caption": "CAP",
+    "destination_channel_id": -200,
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "last save fails"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -200
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> Main with custom cover..."
+    ],
+    [
+     "send",
+     -200,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -200,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -200
+    ],
+    [
+     "verify",
+     -200,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     true
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "error": "x",
+      "status": "DESTINATION_VERIFY_FAILED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ]
+   ],
+   "error": [
+    "OSError",
+    "disk full"
+   ],
+   "fail_save": 3,
+   "final": {
+    "caption": "CAP",
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "error": "x",
+    "status": "DESTINATION_VERIFY_FAILED",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "verify-failed save fails",
+   "verify": [
+    false,
+    "x"
+   ]
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -300
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> vids with custom cover..."
+    ],
+    [
+     "send",
+     -300,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -300,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -300
+    ],
+    [
+     "verify",
+     -300,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: vids | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "store",
+     -300,
+     50,
+     51,
+     -100,
+     5,
+     "Clip_contact-sheet.jpg"
+    ],
+    [
+     "cleanup",
+     -100,
+     5
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_channel_id": -300,
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER VERIFICATION: [5]"
+    ]
+   ],
+   "dest": {
+    "id": -300,
+    "title": null,
+    "username": "vids"
+   },
+   "error": null,
+   "final": {
+    "caption": "CAP",
+    "destination_channel_id": -300,
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "username destination"
+  },
+  {
+   "calls": [
+    [
+     "get",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Metadata: reuse persisted Archive X catalogue; no Metadata & Assets rerun..."
+    ],
+    [
+     "caption",
+     -100,
+     5
+    ],
+    [
+     "print",
+     "  Thumbnail policy: Archive X 36-frame contact sheet only"
+    ],
+    [
+     "print",
+     "  Contact-sheet watchdog threshold: 3 minutes (two attempts)"
+    ],
+    [
+     "watchdog",
+     180,
+     "Clip.mp4"
+    ],
+    [
+     "sheet",
+     -100,
+     5,
+     null,
+     true,
+     false,
+     true
+    ],
+    [
+     "print",
+     "  Using thumbnail: playback-contact-sheet-36"
+    ],
+    [
+     "lock",
+     -400
+    ],
+    [
+     "print",
+     "  Copying source VIDEO msg 5 -> -400 with custom cover..."
+    ],
+    [
+     "send",
+     -400,
+     5,
+     "GRID",
+     "CAP"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_video_id": 50,
+      "status": "VIDEO_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  Posting 36-frame contact-sheet DOCUMENT after VIDEO msg=50..."
+    ],
+    [
+     "upload",
+     -400,
+     "GRID",
+     "Clip.mp4"
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "status": "PAIR_COPIED",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "unlock",
+     -400
+    ],
+    [
+     "verify",
+     -400,
+     50,
+     51,
+     "Clip.mp4",
+     "VIDEO",
+     5,
+     true
+    ],
+    [
+     "print",
+     "  DESTINATION VERIFIED: -400 | video=50 | thumbnail=51 | native cover=playback-contact-sheet-36"
+    ],
+    [
+     "resolve",
+     -100,
+     5,
+     null
+    ],
+    [
+     "store",
+     -400,
+     50,
+     51,
+     -100,
+     5,
+     "Clip_contact-sheet.jpg"
+    ],
+    [
+     "cleanup",
+     -100,
+     5
+    ],
+    [
+     "delete_source",
+     -100,
+     [
+      5
+     ]
+    ],
+    [
+     "save",
+     {
+      "caption": "CAP",
+      "destination_channel_id": -400,
+      "destination_thumbnail_id": 51,
+      "destination_video_id": 50,
+      "source_deleted": true,
+      "status": "COMPLETE",
+      "thumbnail_kind": "playback-contact-sheet-36"
+     }
+    ],
+    [
+     "print",
+     "  SOURCE DELETED AFTER VERIFICATION: [5]"
+    ]
+   ],
+   "dest": {
+    "id": -400,
+    "title": null,
+    "username": null
+   },
+   "error": null,
+   "final": {
+    "caption": "CAP",
+    "destination_channel_id": -400,
+    "destination_thumbnail_id": 51,
+    "destination_video_id": 50,
+    "source_deleted": true,
+    "status": "COMPLETE",
+    "thumbnail_kind": "playback-contact-sheet-36"
+   },
+   "label": "bare destination"
+  }
+ ],
+ "destination": {
+  "id": -200,
+  "title": "Main",
+  "username": null
+ },
+ "source": {
+  "id": -100,
+  "title": "Source",
+  "username": null
+ }
+}

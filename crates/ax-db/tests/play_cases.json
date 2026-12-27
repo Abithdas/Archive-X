@@ -1,0 +1,6121 @@
+{
+ "a first play, then steady progress": {
+  "setup": {
+   "media": [
+    {
+     "id": 11,
+     "source_channel": "-1001",
+     "source_message_id": 5
+    },
+    {
+     "id": 12,
+     "source_channel": "-1001",
+     "source_message_id": 6
+    },
+    {
+     "id": 13,
+     "source_channel": "777",
+     "source_message_id": 5
+    }
+   ],
+   "performers": [
+    {
+     "id": 1,
+     "name": "A"
+    },
+    {
+     "id": 2,
+     "name": "B"
+    }
+   ],
+   "studios": [
+    {
+     "id": 1,
+     "name": "S"
+    },
+    {
+     "id": 9,
+     "name": "T"
+    }
+   ]
+  },
+  "state": {
+   "watch_history": [],
+   "entity_favorites": [],
+   "scene_markers": [],
+   "provider_sync_state": [],
+   "media": [
+    {
+     "id": 11,
+     "favorite": 0,
+     "updated_at": null
+    },
+    {
+     "id": 12,
+     "favorite": 0,
+     "updated_at": null
+    },
+    {
+     "id": 13,
+     "favorite": 0,
+     "updated_at": null
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": {
+     "op": "progress",
+     "channel": "-1001",
+     "message": 5,
+     "position": 0.0,
+     "duration": 600.0,
+     "delta": 0.0,
+     "now": "2026-01-01T00:00:00+00:00"
+    },
+    "result": {
+     "stored": true,
+     "completed": false
+    },
+    "state": {
+     "watch_history": [
+      {
+       "media_id": 11,
+       "position": 0.0,
+       "duration": 600.0,
+       "play_count": 1,
+       "total_watch_seconds": 0.0,
+       "last_played_at": "2026-01-01T00:00:00+00:00",
+       "completed": 0,
+       "updated_at": "2026-01-01T00:00:00+00:00"
+      }
+     ],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "progress",
+     "channel": "-1001",
+     "message": 5,
+     "position": 4.0,
+     "duration": 600.0,
+     "delta": 4.0,
+     "now": "2026-01-01T00:00:04+00:00"
+    },
+    "result": {
+     "stored": true,
+     "completed": false
+    },
+    "state": {
+     "watch_history": [
+      {
+       "media_id": 11,
+       "position": 4.0,
+       "duration": 600.0,
+       "play_count": 2,
+       "total_watch_seconds": 4.0,
+       "last_played_at": "2026-01-01T00:00:04+00:00",
+       "completed": 0,
+       "updated_at": "2026-01-01T00:00:04+00:00"
+      }
+     ],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "progress",
+     "channel": "-1001",
+     "message": 5,
+     "position": 9.5,
+     "duration": 600.0,
+     "delta": 5.5,
+     "now": "2026-01-01T00:00:09+00:00"
+    },
+    "result": {
+     "stored": true,
+     "completed": false
+    },
+    "state": {
+     "watch_history": [
+      {
+       "media_id": 11,
+       "position": 9.5,
+       "duration": 600.0,
+       "play_count": 2,
+       "total_watch_seconds": 9.5,
+       "last_played_at": "2026-01-01T00:00:09+00:00",
+       "completed": 0,
+       "updated_at": "2026-01-01T00:00:09+00:00"
+      }
+     ],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "progress",
+     "channel": "-1001",
+     "message": 5,
+     "position": 300.25,
+     "duration": 600.0,
+     "delta": 20.0,
+     "now": "2026-01-01T00:00:00+00:00"
+    },
+    "result": {
+     "stored": true,
+     "completed": false
+    },
+    "state": {
+     "watch_history": [
+      {
+       "media_id": 11,
+       "position": 300.25,
+       "duration": 600.0,
+       "play_count": 2,
+       "total_watch_seconds": 29.5,
+       "last_played_at": "2026-01-01T00:00:00+00:00",
+       "completed": 0,
+       "updated_at": "2026-01-01T00:00:00+00:00"
+      }
+     ],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "progress",
+     "channel": "-1001",
+     "message": 5,
+     "position": 320.0,
+     "duration": 600.0,
+     "delta": 20.000001,
+     "now": "2026-01-01T00:00:00+00:00"
+    },
+    "result": {
+     "stored": true,
+     "completed": false
+    },
+    "state": {
+     "watch_history": [
+      {
+       "media_id": 11,
+       "position": 320.0,
+       "duration": 600.0,
+       "play_count": 2,
+       "total_watch_seconds": 29.5,
+       "last_played_at": "2026-01-01T00:00:00+00:00",
+       "completed": 0,
+       "updated_at": "2026-01-01T00:00:00+00:00"
+      }
+     ],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "progress",
+     "channel": "-1001",
+     "message": 5,
+     "position": 589.99,
+     "duration": 600.0,
+     "delta": 3.0,
+     "now": "2026-01-01T00:00:00+00:00"
+    },
+    "result": {
+     "stored": true,
+     "completed": false
+    },
+    "state": {
+     "watch_history": [
+      {
+       "media_id": 11,
+       "position": 589.99,
+       "duration": 600.0,
+       "play_count": 2,
+       "total_watch_seconds": 32.5,
+       "last_played_at": "2026-01-01T00:00:00+00:00",
+       "completed": 0,
+       "updated_at": "2026-01-01T00:00:00+00:00"
+      }
+     ],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "progress",
+     "channel": "-1001",
+     "message": 5,
+     "position": 590.0,
+     "duration": 600.0,
+     "delta": 3.0,
+     "now": "2026-01-01T00:00:00+00:00"
+    },
+    "result": {
+     "stored": true,
+     "completed": true
+    },
+    "state": {
+     "watch_history": [
+      {
+       "media_id": 11,
+       "position": 590.0,
+       "duration": 600.0,
+       "play_count": 2,
+       "total_watch_seconds": 35.5,
+       "last_played_at": "2026-01-01T00:00:00+00:00",
+       "completed": 1,
+       "updated_at": "2026-01-01T00:00:00+00:00"
+      }
+     ],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "progress",
+     "channel": "-1001",
+     "message": 5,
+     "position": 700.0,
+     "duration": 600.0,
+     "delta": 0.5,
+     "now": "2026-01-01T00:00:00+00:00"
+    },
+    "result": {
+     "stored": true,
+     "completed": true
+    },
+    "state": {
+     "watch_history": [
+      {
+       "media_id": 11,
+       "position": 700.0,
+       "duration": 600.0,
+       "play_count": 2,
+       "total_watch_seconds": 36.0,
+       "last_played_at": "2026-01-01T00:00:00+00:00",
+       "completed": 1,
+       "updated_at": "2026-01-01T00:00:00+00:00"
+      }
+     ],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "a restart counts as a new play": {
+  "setup": {
+   "media": [
+    {
+     "id": 11,
+     "source_channel": "-1001",
+     "source_message_id": 5
+    },
+    {
+     "id": 12,
+     "source_channel": "-1001",
+     "source_message_id": 6
+    },
+    {
+     "id": 13,
+     "source_channel": "777",
+     "source_message_id": 5
+    }
+   ],
+   "performers": [
+    {
+     "id": 1,
+     "name": "A"
+    },
+    {
+     "id": 2,
+     "name": "B"
+    }
+   ],
+   "studios": [
+    {
+     "id": 1,
+     "name": "S"
+    },
+    {
+     "id": 9,
+     "name": "T"
+    }
+   ],
+   "watch_history": [
+    {
+     "media_id": 12,
+     "position": 500.0,
+     "duration": 510.0,
+     "play_count": 3,
+     "total_watch_seconds": 1200.5,
+     "last_played_at": "2025-01-01T00:00:00+00:00",
+     "completed": 1,
+     "updated_at": "2025-01-01T00:00:00+00:00"
+    }
+   ]
+  },
+  "state": {
+   "watch_history": [
+    {
+     "media_id": 12,
+     "position": 500.0,
+     "duration": 510.0,
+     "play_count": 3,
+     "total_watch_seconds": 1200.5,
+     "last_played_at": "2025-01-01T00:00:00+00:00",
+     "completed": 1,
+     "updated_at": "2025-01-01T00:00:00+00:00"
+    }
+   ],
+   "entity_favorites": [],
+   "scene_markers": [],
+   "provider_sync_state": [],
+   "media": [
+    {
+     "id": 11,
+     "favorite": 0,
+     "updated_at": null
+    },
+    {
+     "id": 12,
+     "favorite": 0,
+     "updated_at": null
+    },
+    {
+     "id": 13,
+     "favorite": 0,
+     "updated_at": null
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": {
+     "op": "progress",
+     "channel": "-1001",
+     "message": 6,
+     "position": 2.0,
+     "duration": 510.0,
+     "delta": 2.0,
+     "now": "2026-01-01T00:00:00+00:00"
+    },
+    "result": {
+     "stored": true,
+     "completed": false
+    },
+    "state": {
+     "watch_history": [
+      {
+       "media_id": 12,
+       "position": 2.0,
+       "duration": 510.0,
+       "play_count": 4,
+       "total_watch_seconds": 1202.5,
+       "last_played_at": "2026-01-01T00:00:00+00:00",
+       "completed": 0,
+       "updated_at": "2026-01-01T00:00:00+00:00"
+      }
+     ],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "progress",
+     "channel": "-1001",
+     "message": 6,
+     "position": 3.0,
+     "duration": 510.0,
+     "delta": 0.0,
+     "now": "2026-01-01T00:00:00+00:00"
+    },
+    "result": {
+     "stored": true,
+     "completed": false
+    },
+    "state": {
+     "watch_history": [
+      {
+       "media_id": 12,
+       "position": 3.0,
+       "duration": 510.0,
+       "play_count": 4,
+       "total_watch_seconds": 1202.5,
+       "last_played_at": "2026-01-01T00:00:00+00:00",
+       "completed": 0,
+       "updated_at": "2026-01-01T00:00:00+00:00"
+      }
+     ],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "progress",
+     "channel": "-1001",
+     "message": 6,
+     "position": 4.999,
+     "duration": 510.0,
+     "delta": 1.0,
+     "now": "2026-01-01T00:00:00+00:00"
+    },
+    "result": {
+     "stored": true,
+     "completed": false
+    },
+    "state": {
+     "watch_history": [
+      {
+       "media_id": 12,
+       "position": 4.999,
+       "duration": 510.0,
+       "play_count": 5,
+       "total_watch_seconds": 1203.5,
+       "last_played_at": "2026-01-01T00:00:00+00:00",
+       "completed": 0,
+       "updated_at": "2026-01-01T00:00:00+00:00"
+      }
+     ],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "progress",
+     "channel": "-1001",
+     "message": 6,
+     "position": 5.0,
+     "duration": 510.0,
+     "delta": 1.0,
+     "now": "2026-01-01T00:00:00+00:00"
+    },
+    "result": {
+     "stored": true,
+     "completed": false
+    },
+    "state": {
+     "watch_history": [
+      {
+       "media_id": 12,
+       "position": 5.0,
+       "duration": 510.0,
+       "play_count": 5,
+       "total_watch_seconds": 1204.5,
+       "last_played_at": "2026-01-01T00:00:00+00:00",
+       "completed": 0,
+       "updated_at": "2026-01-01T00:00:00+00:00"
+      }
+     ],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "progress",
+     "channel": "-1001",
+     "message": 6,
+     "position": 1.0,
+     "duration": 510.0,
+     "delta": 50.0,
+     "now": "2026-01-01T00:00:00+00:00"
+    },
+    "result": {
+     "stored": true,
+     "completed": false
+    },
+    "state": {
+     "watch_history": [
+      {
+       "media_id": 12,
+       "position": 1.0,
+       "duration": 510.0,
+       "play_count": 6,
+       "total_watch_seconds": 1204.5,
+       "last_played_at": "2026-01-01T00:00:00+00:00",
+       "completed": 0,
+       "updated_at": "2026-01-01T00:00:00+00:00"
+      }
+     ],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "empty counters in an old row": {
+  "setup": {
+   "media": [
+    {
+     "id": 11,
+     "source_channel": "-1001",
+     "source_message_id": 5
+    },
+    {
+     "id": 12,
+     "source_channel": "-1001",
+     "source_message_id": 6
+    },
+    {
+     "id": 13,
+     "source_channel": "777",
+     "source_message_id": 5
+    }
+   ],
+   "performers": [
+    {
+     "id": 1,
+     "name": "A"
+    },
+    {
+     "id": 2,
+     "name": "B"
+    }
+   ],
+   "studios": [
+    {
+     "id": 1,
+     "name": "S"
+    },
+    {
+     "id": 9,
+     "name": "T"
+    }
+   ],
+   "watch_history": [
+    {
+     "media_id": 13,
+     "position": 1.0,
+     "duration": 0.0,
+     "play_count": 0,
+     "total_watch_seconds": 0.0,
+     "last_played_at": null,
+     "completed": 0,
+     "updated_at": "2025-01-01T00:00:00+00:00"
+    }
+   ]
+  },
+  "state": {
+   "watch_history": [
+    {
+     "media_id": 13,
+     "position": 1.0,
+     "duration": 0.0,
+     "play_count": 0,
+     "total_watch_seconds": 0.0,
+     "last_played_at": null,
+     "completed": 0,
+     "updated_at": "2025-01-01T00:00:00+00:00"
+    }
+   ],
+   "entity_favorites": [],
+   "scene_markers": [],
+   "provider_sync_state": [],
+   "media": [
+    {
+     "id": 11,
+     "favorite": 0,
+     "updated_at": null
+    },
+    {
+     "id": 12,
+     "favorite": 0,
+     "updated_at": null
+    },
+    {
+     "id": 13,
+     "favorite": 0,
+     "updated_at": null
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": {
+     "op": "progress",
+     "channel": "777",
+     "message": 5,
+     "position": 0.0,
+     "duration": 0.0,
+     "delta": 1.0,
+     "now": "2026-01-01T00:00:00+00:00"
+    },
+    "result": {
+     "stored": true,
+     "completed": false
+    },
+    "state": {
+     "watch_history": [
+      {
+       "media_id": 13,
+       "position": 0.0,
+       "duration": 0.0,
+       "play_count": 1,
+       "total_watch_seconds": 1.0,
+       "last_played_at": "2026-01-01T00:00:00+00:00",
+       "completed": 0,
+       "updated_at": "2026-01-01T00:00:00+00:00"
+      }
+     ],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "progress",
+     "channel": "777",
+     "message": 5,
+     "position": 8.0,
+     "duration": 9.0,
+     "delta": 2.0,
+     "now": "2026-01-01T00:00:00+00:00"
+    },
+    "result": {
+     "stored": true,
+     "completed": true
+    },
+    "state": {
+     "watch_history": [
+      {
+       "media_id": 13,
+       "position": 8.0,
+       "duration": 9.0,
+       "play_count": 1,
+       "total_watch_seconds": 3.0,
+       "last_played_at": "2026-01-01T00:00:00+00:00",
+       "completed": 1,
+       "updated_at": "2026-01-01T00:00:00+00:00"
+      }
+     ],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "progress",
+     "channel": "777",
+     "message": 5,
+     "position": 0.0,
+     "duration": 0.0,
+     "delta": 0.0,
+     "now": "2026-01-01T00:00:00+00:00"
+    },
+    "result": {
+     "stored": true,
+     "completed": false
+    },
+    "state": {
+     "watch_history": [
+      {
+       "media_id": 13,
+       "position": 0.0,
+       "duration": 0.0,
+       "play_count": 1,
+       "total_watch_seconds": 3.0,
+       "last_played_at": "2026-01-01T00:00:00+00:00",
+       "completed": 0,
+       "updated_at": "2026-01-01T00:00:00+00:00"
+      }
+     ],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "progress",
+     "channel": "777",
+     "message": 5,
+     "position": 1e-09,
+     "duration": 1e+300,
+     "delta": 1e-09,
+     "now": "2026-01-01T00:00:00+00:00"
+    },
+    "result": {
+     "stored": true,
+     "completed": false
+    },
+    "state": {
+     "watch_history": [
+      {
+       "media_id": 13,
+       "position": 1e-09,
+       "duration": 1e+300,
+       "play_count": 2,
+       "total_watch_seconds": 3.000000001,
+       "last_played_at": "2026-01-01T00:00:00+00:00",
+       "completed": 0,
+       "updated_at": "2026-01-01T00:00:00+00:00"
+      }
+     ],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "no such video": {
+  "setup": {
+   "media": [
+    {
+     "id": 11,
+     "source_channel": "-1001",
+     "source_message_id": 5
+    },
+    {
+     "id": 12,
+     "source_channel": "-1001",
+     "source_message_id": 6
+    },
+    {
+     "id": 13,
+     "source_channel": "777",
+     "source_message_id": 5
+    }
+   ],
+   "performers": [
+    {
+     "id": 1,
+     "name": "A"
+    },
+    {
+     "id": 2,
+     "name": "B"
+    }
+   ],
+   "studios": [
+    {
+     "id": 1,
+     "name": "S"
+    },
+    {
+     "id": 9,
+     "name": "T"
+    }
+   ]
+  },
+  "state": {
+   "watch_history": [],
+   "entity_favorites": [],
+   "scene_markers": [],
+   "provider_sync_state": [],
+   "media": [
+    {
+     "id": 11,
+     "favorite": 0,
+     "updated_at": null
+    },
+    {
+     "id": 12,
+     "favorite": 0,
+     "updated_at": null
+    },
+    {
+     "id": 13,
+     "favorite": 0,
+     "updated_at": null
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": {
+     "op": "progress",
+     "channel": "-1001",
+     "message": 99,
+     "position": 1.0,
+     "duration": 10.0,
+     "delta": 1.0,
+     "now": "2026-01-01T00:00:00+00:00"
+    },
+    "result": {
+     "stored": false
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "progress",
+     "channel": "1001",
+     "message": 5,
+     "position": 1.0,
+     "duration": 10.0,
+     "delta": 1.0,
+     "now": "2026-01-01T00:00:00+00:00"
+    },
+    "result": {
+     "stored": false
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "progress",
+     "channel": "",
+     "message": 5,
+     "position": 1.0,
+     "duration": 10.0,
+     "delta": 1.0,
+     "now": "2026-01-01T00:00:00+00:00"
+    },
+    "result": {
+     "stored": false
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "progress",
+     "channel": "-1001",
+     "message": 5,
+     "position": 0.0,
+     "duration": 0.0,
+     "delta": 0.0,
+     "now": "2026-01-01T00:00:00+00:00"
+    },
+    "result": {
+     "stored": true,
+     "completed": false
+    },
+    "state": {
+     "watch_history": [
+      {
+       "media_id": 11,
+       "position": 0.0,
+       "duration": 0.0,
+       "play_count": 1,
+       "total_watch_seconds": 0.0,
+       "last_played_at": "2026-01-01T00:00:00+00:00",
+       "completed": 0,
+       "updated_at": "2026-01-01T00:00:00+00:00"
+      }
+     ],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "favourites": {
+  "setup": {
+   "media": [
+    {
+     "id": 11,
+     "source_channel": "-1001",
+     "source_message_id": 5
+    },
+    {
+     "id": 12,
+     "source_channel": "-1001",
+     "source_message_id": 6
+    },
+    {
+     "id": 13,
+     "source_channel": "777",
+     "source_message_id": 5
+    }
+   ],
+   "performers": [
+    {
+     "id": 1,
+     "name": "A"
+    },
+    {
+     "id": 2,
+     "name": "B"
+    }
+   ],
+   "studios": [
+    {
+     "id": 1,
+     "name": "S"
+    },
+    {
+     "id": 9,
+     "name": "T"
+    }
+   ],
+   "entity_favorites": [
+    {
+     "entity_type": "studio",
+     "entity_id": 9,
+     "created_at": "2024-05-05T00:00:00+00:00"
+    }
+   ]
+  },
+  "state": {
+   "watch_history": [],
+   "entity_favorites": [
+    {
+     "entity_type": "studio",
+     "entity_id": 9,
+     "created_at": "2024-05-05T00:00:00+00:00"
+    }
+   ],
+   "scene_markers": [],
+   "provider_sync_state": [],
+   "media": [
+    {
+     "id": 11,
+     "favorite": 0,
+     "updated_at": null
+    },
+    {
+     "id": 12,
+     "favorite": 0,
+     "updated_at": null
+    },
+    {
+     "id": 13,
+     "favorite": 0,
+     "updated_at": null
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": {
+     "op": "favorite",
+     "entity_type": "performer",
+     "table": "performers",
+     "entity_id": 1,
+     "now": "2026-01-02T00:00:00+00:00"
+    },
+    "result": {
+     "found": true,
+     "favorite": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [
+      {
+       "entity_type": "performer",
+       "entity_id": 1,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      },
+      {
+       "entity_type": "studio",
+       "entity_id": 9,
+       "created_at": "2024-05-05T00:00:00+00:00"
+      }
+     ],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "favorite",
+     "entity_type": "performer",
+     "table": "performers",
+     "entity_id": 2,
+     "now": "2026-01-02T00:00:00+00:00"
+    },
+    "result": {
+     "found": true,
+     "favorite": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [
+      {
+       "entity_type": "performer",
+       "entity_id": 1,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      },
+      {
+       "entity_type": "performer",
+       "entity_id": 2,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      },
+      {
+       "entity_type": "studio",
+       "entity_id": 9,
+       "created_at": "2024-05-05T00:00:00+00:00"
+      }
+     ],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "favorite",
+     "entity_type": "performer",
+     "table": "performers",
+     "entity_id": 1,
+     "now": "2026-01-03T00:00:00+00:00"
+    },
+    "result": {
+     "found": true,
+     "favorite": false
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [
+      {
+       "entity_type": "performer",
+       "entity_id": 2,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      },
+      {
+       "entity_type": "studio",
+       "entity_id": 9,
+       "created_at": "2024-05-05T00:00:00+00:00"
+      }
+     ],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "favorite",
+     "entity_type": "performer",
+     "table": "performers",
+     "entity_id": 1,
+     "now": "2026-01-04T00:00:00+00:00"
+    },
+    "result": {
+     "found": true,
+     "favorite": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [
+      {
+       "entity_type": "performer",
+       "entity_id": 1,
+       "created_at": "2026-01-04T00:00:00+00:00"
+      },
+      {
+       "entity_type": "performer",
+       "entity_id": 2,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      },
+      {
+       "entity_type": "studio",
+       "entity_id": 9,
+       "created_at": "2024-05-05T00:00:00+00:00"
+      }
+     ],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "favorite",
+     "entity_type": "studio",
+     "table": "studios",
+     "entity_id": 9,
+     "now": "2026-01-02T00:00:00+00:00"
+    },
+    "result": {
+     "found": true,
+     "favorite": false
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [
+      {
+       "entity_type": "performer",
+       "entity_id": 1,
+       "created_at": "2026-01-04T00:00:00+00:00"
+      },
+      {
+       "entity_type": "performer",
+       "entity_id": 2,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      }
+     ],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "favorite",
+     "entity_type": "studio",
+     "table": "studios",
+     "entity_id": 9,
+     "now": "2026-01-02T00:00:00+00:00"
+    },
+    "result": {
+     "found": true,
+     "favorite": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [
+      {
+       "entity_type": "performer",
+       "entity_id": 1,
+       "created_at": "2026-01-04T00:00:00+00:00"
+      },
+      {
+       "entity_type": "performer",
+       "entity_id": 2,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      },
+      {
+       "entity_type": "studio",
+       "entity_id": 9,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      }
+     ],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "favorite",
+     "entity_type": "studio",
+     "table": "studios",
+     "entity_id": 1,
+     "now": "2026-01-02T00:00:00+00:00"
+    },
+    "result": {
+     "found": true,
+     "favorite": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [
+      {
+       "entity_type": "performer",
+       "entity_id": 1,
+       "created_at": "2026-01-04T00:00:00+00:00"
+      },
+      {
+       "entity_type": "performer",
+       "entity_id": 2,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      },
+      {
+       "entity_type": "studio",
+       "entity_id": 1,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      },
+      {
+       "entity_type": "studio",
+       "entity_id": 9,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      }
+     ],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "favorite",
+     "entity_type": "performer",
+     "table": "performers",
+     "entity_id": 3,
+     "now": "2026-01-02T00:00:00+00:00"
+    },
+    "result": {
+     "found": false
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [
+      {
+       "entity_type": "performer",
+       "entity_id": 1,
+       "created_at": "2026-01-04T00:00:00+00:00"
+      },
+      {
+       "entity_type": "performer",
+       "entity_id": 2,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      },
+      {
+       "entity_type": "studio",
+       "entity_id": 1,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      },
+      {
+       "entity_type": "studio",
+       "entity_id": 9,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      }
+     ],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "favorite",
+     "entity_type": "studio",
+     "table": "studios",
+     "entity_id": 2,
+     "now": "2026-01-02T00:00:00+00:00"
+    },
+    "result": {
+     "found": false
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [
+      {
+       "entity_type": "performer",
+       "entity_id": 1,
+       "created_at": "2026-01-04T00:00:00+00:00"
+      },
+      {
+       "entity_type": "performer",
+       "entity_id": 2,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      },
+      {
+       "entity_type": "studio",
+       "entity_id": 1,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      },
+      {
+       "entity_type": "studio",
+       "entity_id": 9,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      }
+     ],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "favorite",
+     "entity_type": "Performer",
+     "table": "performers",
+     "entity_id": 2,
+     "now": "2026-01-02T00:00:00+00:00"
+    },
+    "result": {
+     "found": true,
+     "favorite": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [
+      {
+       "entity_type": "Performer",
+       "entity_id": 2,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      },
+      {
+       "entity_type": "performer",
+       "entity_id": 1,
+       "created_at": "2026-01-04T00:00:00+00:00"
+      },
+      {
+       "entity_type": "performer",
+       "entity_id": 2,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      },
+      {
+       "entity_type": "studio",
+       "entity_id": 1,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      },
+      {
+       "entity_type": "studio",
+       "entity_id": 9,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      }
+     ],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "favorite",
+     "entity_type": " STUDIO ",
+     "table": "studios",
+     "entity_id": 1,
+     "now": "2026-01-02T00:00:00+00:00"
+    },
+    "result": {
+     "found": true,
+     "favorite": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [
+      {
+       "entity_type": " STUDIO ",
+       "entity_id": 1,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      },
+      {
+       "entity_type": "Performer",
+       "entity_id": 2,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      },
+      {
+       "entity_type": "performer",
+       "entity_id": 1,
+       "created_at": "2026-01-04T00:00:00+00:00"
+      },
+      {
+       "entity_type": "performer",
+       "entity_id": 2,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      },
+      {
+       "entity_type": "studio",
+       "entity_id": 1,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      },
+      {
+       "entity_type": "studio",
+       "entity_id": 9,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      }
+     ],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "favorite",
+     "entity_type": "performer",
+     "table": "performers",
+     "entity_id": -1,
+     "now": "2026-01-02T00:00:00+00:00"
+    },
+    "result": {
+     "found": false
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [
+      {
+       "entity_type": " STUDIO ",
+       "entity_id": 1,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      },
+      {
+       "entity_type": "Performer",
+       "entity_id": 2,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      },
+      {
+       "entity_type": "performer",
+       "entity_id": 1,
+       "created_at": "2026-01-04T00:00:00+00:00"
+      },
+      {
+       "entity_type": "performer",
+       "entity_id": 2,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      },
+      {
+       "entity_type": "studio",
+       "entity_id": 1,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      },
+      {
+       "entity_type": "studio",
+       "entity_id": 9,
+       "created_at": "2026-01-02T00:00:00+00:00"
+      }
+     ],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "a favourite left behind by a removed performer": {
+  "setup": {
+   "media": [
+    {
+     "id": 11,
+     "source_channel": "-1001",
+     "source_message_id": 5
+    },
+    {
+     "id": 12,
+     "source_channel": "-1001",
+     "source_message_id": 6
+    },
+    {
+     "id": 13,
+     "source_channel": "777",
+     "source_message_id": 5
+    }
+   ],
+   "performers": [
+    {
+     "id": 1,
+     "name": "A"
+    },
+    {
+     "id": 2,
+     "name": "B"
+    }
+   ],
+   "studios": [
+    {
+     "id": 1,
+     "name": "S"
+    },
+    {
+     "id": 9,
+     "name": "T"
+    }
+   ],
+   "entity_favorites": [
+    {
+     "entity_type": "performer",
+     "entity_id": 40,
+     "created_at": "2024-05-05T00:00:00+00:00"
+    }
+   ]
+  },
+  "state": {
+   "watch_history": [],
+   "entity_favorites": [
+    {
+     "entity_type": "performer",
+     "entity_id": 40,
+     "created_at": "2024-05-05T00:00:00+00:00"
+    }
+   ],
+   "scene_markers": [],
+   "provider_sync_state": [],
+   "media": [
+    {
+     "id": 11,
+     "favorite": 0,
+     "updated_at": null
+    },
+    {
+     "id": 12,
+     "favorite": 0,
+     "updated_at": null
+    },
+    {
+     "id": 13,
+     "favorite": 0,
+     "updated_at": null
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": {
+     "op": "favorite",
+     "entity_type": "performer",
+     "table": "performers",
+     "entity_id": 40,
+     "now": "2026-01-02T00:00:00+00:00"
+    },
+    "result": {
+     "found": true,
+     "favorite": false
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "favorite",
+     "entity_type": "performer",
+     "table": "performers",
+     "entity_id": 40,
+     "now": "2026-01-02T00:00:00+00:00"
+    },
+    "result": {
+     "found": false
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "video hearts": {
+  "setup": {
+   "media": [
+    {
+     "id": 11,
+     "source_channel": "-1001",
+     "source_message_id": 5
+    },
+    {
+     "id": 12,
+     "source_channel": "-1001",
+     "source_message_id": 6
+    },
+    {
+     "id": 13,
+     "source_channel": "777",
+     "source_message_id": 5
+    },
+    {
+     "id": 20,
+     "source_channel": "-1002",
+     "source_message_id": 1,
+     "favorite": 1,
+     "updated_at": "2024-01-01T00:00:00+00:00"
+    },
+    {
+     "id": 21,
+     "source_channel": "-1002",
+     "source_message_id": 2,
+     "favorite": null,
+     "updated_at": null
+    },
+    {
+     "id": 22,
+     "source_channel": "-1002",
+     "source_message_id": 3,
+     "favorite": 5
+    }
+   ],
+   "performers": [
+    {
+     "id": 1,
+     "name": "A"
+    },
+    {
+     "id": 2,
+     "name": "B"
+    }
+   ],
+   "studios": [
+    {
+     "id": 1,
+     "name": "S"
+    },
+    {
+     "id": 9,
+     "name": "T"
+    }
+   ]
+  },
+  "state": {
+   "watch_history": [],
+   "entity_favorites": [],
+   "scene_markers": [],
+   "provider_sync_state": [],
+   "media": [
+    {
+     "id": 11,
+     "favorite": 0,
+     "updated_at": null
+    },
+    {
+     "id": 12,
+     "favorite": 0,
+     "updated_at": null
+    },
+    {
+     "id": 13,
+     "favorite": 0,
+     "updated_at": null
+    },
+    {
+     "id": 20,
+     "favorite": 1,
+     "updated_at": "2024-01-01T00:00:00+00:00"
+    },
+    {
+     "id": 21,
+     "favorite": null,
+     "updated_at": null
+    },
+    {
+     "id": 22,
+     "favorite": 5,
+     "updated_at": null
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": {
+     "op": "video_favorite",
+     "media_id": 11
+    },
+    "result": {
+     "found": true,
+     "favorite": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 1,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 20,
+       "favorite": 1,
+       "updated_at": "2024-01-01T00:00:00+00:00"
+      },
+      {
+       "id": 21,
+       "favorite": null,
+       "updated_at": null
+      },
+      {
+       "id": 22,
+       "favorite": 5,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "video_favorite",
+     "media_id": 11
+    },
+    "result": {
+     "found": true,
+     "favorite": false
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 20,
+       "favorite": 1,
+       "updated_at": "2024-01-01T00:00:00+00:00"
+      },
+      {
+       "id": 21,
+       "favorite": null,
+       "updated_at": null
+      },
+      {
+       "id": 22,
+       "favorite": 5,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "video_favorite",
+     "media_id": 20
+    },
+    "result": {
+     "found": true,
+     "favorite": false
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 20,
+       "favorite": 0,
+       "updated_at": "2024-01-01T00:00:00+00:00"
+      },
+      {
+       "id": 21,
+       "favorite": null,
+       "updated_at": null
+      },
+      {
+       "id": 22,
+       "favorite": 5,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "video_favorite",
+     "media_id": 21
+    },
+    "result": {
+     "found": true,
+     "favorite": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 20,
+       "favorite": 0,
+       "updated_at": "2024-01-01T00:00:00+00:00"
+      },
+      {
+       "id": 21,
+       "favorite": 1,
+       "updated_at": null
+      },
+      {
+       "id": 22,
+       "favorite": 5,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "video_favorite",
+     "media_id": 22
+    },
+    "result": {
+     "found": true,
+     "favorite": false
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 20,
+       "favorite": 0,
+       "updated_at": "2024-01-01T00:00:00+00:00"
+      },
+      {
+       "id": 21,
+       "favorite": 1,
+       "updated_at": null
+      },
+      {
+       "id": 22,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "video_favorite",
+     "media_id": 999
+    },
+    "result": {
+     "found": false
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 20,
+       "favorite": 0,
+       "updated_at": "2024-01-01T00:00:00+00:00"
+      },
+      {
+       "id": 21,
+       "favorite": 1,
+       "updated_at": null
+      },
+      {
+       "id": 22,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "video_favorites",
+     "media_ids": [
+      22,
+      11,
+      999,
+      12
+     ],
+     "favorite": true,
+     "now": "2026-01-09T00:00:00+00:00"
+    },
+    "result": {
+     "media_ids": [
+      11,
+      12,
+      22
+     ]
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 1,
+       "updated_at": "2026-01-09T00:00:00+00:00"
+      },
+      {
+       "id": 12,
+       "favorite": 1,
+       "updated_at": "2026-01-09T00:00:00+00:00"
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 20,
+       "favorite": 0,
+       "updated_at": "2024-01-01T00:00:00+00:00"
+      },
+      {
+       "id": 21,
+       "favorite": 1,
+       "updated_at": null
+      },
+      {
+       "id": 22,
+       "favorite": 1,
+       "updated_at": "2026-01-09T00:00:00+00:00"
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "video_favorites",
+     "media_ids": [
+      21,
+      20
+     ],
+     "favorite": false,
+     "now": "2026-01-09T00:00:01+00:00"
+    },
+    "result": {
+     "media_ids": [
+      20,
+      21
+     ]
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 1,
+       "updated_at": "2026-01-09T00:00:00+00:00"
+      },
+      {
+       "id": 12,
+       "favorite": 1,
+       "updated_at": "2026-01-09T00:00:00+00:00"
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 20,
+       "favorite": 0,
+       "updated_at": "2026-01-09T00:00:01+00:00"
+      },
+      {
+       "id": 21,
+       "favorite": 0,
+       "updated_at": "2026-01-09T00:00:01+00:00"
+      },
+      {
+       "id": 22,
+       "favorite": 1,
+       "updated_at": "2026-01-09T00:00:00+00:00"
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "video_favorites",
+     "media_ids": [
+      998,
+      997
+     ],
+     "favorite": true,
+     "now": "2026-01-09T00:00:00+00:00"
+    },
+    "result": {
+     "media_ids": []
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 1,
+       "updated_at": "2026-01-09T00:00:00+00:00"
+      },
+      {
+       "id": 12,
+       "favorite": 1,
+       "updated_at": "2026-01-09T00:00:00+00:00"
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 20,
+       "favorite": 0,
+       "updated_at": "2026-01-09T00:00:01+00:00"
+      },
+      {
+       "id": 21,
+       "favorite": 0,
+       "updated_at": "2026-01-09T00:00:01+00:00"
+      },
+      {
+       "id": 22,
+       "favorite": 1,
+       "updated_at": "2026-01-09T00:00:00+00:00"
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "video_favorites",
+     "media_ids": [
+      13
+     ],
+     "favorite": true,
+     "now": "2026-01-09T00:00:02+00:00"
+    },
+    "result": {
+     "media_ids": [
+      13
+     ]
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 1,
+       "updated_at": "2026-01-09T00:00:00+00:00"
+      },
+      {
+       "id": 12,
+       "favorite": 1,
+       "updated_at": "2026-01-09T00:00:00+00:00"
+      },
+      {
+       "id": 13,
+       "favorite": 1,
+       "updated_at": "2026-01-09T00:00:02+00:00"
+      },
+      {
+       "id": 20,
+       "favorite": 0,
+       "updated_at": "2026-01-09T00:00:01+00:00"
+      },
+      {
+       "id": 21,
+       "favorite": 0,
+       "updated_at": "2026-01-09T00:00:01+00:00"
+      },
+      {
+       "id": 22,
+       "favorite": 1,
+       "updated_at": "2026-01-09T00:00:00+00:00"
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "video_favorites",
+     "media_ids": [
+      13
+     ],
+     "favorite": true,
+     "now": "2026-01-09T00:00:03+00:00"
+    },
+    "result": {
+     "media_ids": [
+      13
+     ]
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 1,
+       "updated_at": "2026-01-09T00:00:00+00:00"
+      },
+      {
+       "id": 12,
+       "favorite": 1,
+       "updated_at": "2026-01-09T00:00:00+00:00"
+      },
+      {
+       "id": 13,
+       "favorite": 1,
+       "updated_at": "2026-01-09T00:00:03+00:00"
+      },
+      {
+       "id": 20,
+       "favorite": 0,
+       "updated_at": "2026-01-09T00:00:01+00:00"
+      },
+      {
+       "id": 21,
+       "favorite": 0,
+       "updated_at": "2026-01-09T00:00:01+00:00"
+      },
+      {
+       "id": 22,
+       "favorite": 1,
+       "updated_at": "2026-01-09T00:00:00+00:00"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "markers the user adds and removes": {
+  "setup": {
+   "media": [
+    {
+     "id": 11,
+     "source_channel": "-1001",
+     "source_message_id": 5
+    },
+    {
+     "id": 12,
+     "source_channel": "-1001",
+     "source_message_id": 6
+    },
+    {
+     "id": 13,
+     "source_channel": "777",
+     "source_message_id": 5
+    }
+   ],
+   "performers": [
+    {
+     "id": 1,
+     "name": "A"
+    },
+    {
+     "id": 2,
+     "name": "B"
+    }
+   ],
+   "studios": [
+    {
+     "id": 1,
+     "name": "S"
+    },
+    {
+     "id": 9,
+     "name": "T"
+    }
+   ],
+   "scene_markers": [
+    {
+     "id": 50,
+     "media_id": 12,
+     "position": 3.0,
+     "title": "old",
+     "note": "",
+     "tag": "",
+     "source": "local",
+     "created_at": "2024-01-01T00:00:00+00:00",
+     "updated_at": "2024-01-01T00:00:00+00:00"
+    },
+    {
+     "id": 51,
+     "media_id": 12,
+     "position": 9.0,
+     "title": "imported",
+     "note": "n",
+     "tag": "t",
+     "source": "Provider",
+     "provider": "tpdb",
+     "provider_marker_id": "7",
+     "created_at": "2024-01-01T00:00:00+00:00",
+     "updated_at": "2024-01-01T00:00:00+00:00"
+    },
+    {
+     "id": 52,
+     "media_id": 12,
+     "position": 10.0,
+     "title": "no source",
+     "note": "",
+     "tag": "",
+     "source": "",
+     "created_at": "2024-01-01T00:00:00+00:00",
+     "updated_at": "2024-01-01T00:00:00+00:00"
+    }
+   ]
+  },
+  "state": {
+   "watch_history": [],
+   "entity_favorites": [],
+   "scene_markers": [
+    {
+     "id": 50,
+     "media_id": 12,
+     "position": 3.0,
+     "title": "old",
+     "note": "",
+     "tag": "",
+     "created_at": "2024-01-01T00:00:00+00:00",
+     "updated_at": "2024-01-01T00:00:00+00:00",
+     "source": "local",
+     "provider": null,
+     "provider_marker_id": null
+    },
+    {
+     "id": 51,
+     "media_id": 12,
+     "position": 9.0,
+     "title": "imported",
+     "note": "n",
+     "tag": "t",
+     "created_at": "2024-01-01T00:00:00+00:00",
+     "updated_at": "2024-01-01T00:00:00+00:00",
+     "source": "Provider",
+     "provider": "tpdb",
+     "provider_marker_id": "7"
+    },
+    {
+     "id": 52,
+     "media_id": 12,
+     "position": 10.0,
+     "title": "no source",
+     "note": "",
+     "tag": "",
+     "created_at": "2024-01-01T00:00:00+00:00",
+     "updated_at": "2024-01-01T00:00:00+00:00",
+     "source": "",
+     "provider": null,
+     "provider_marker_id": null
+    }
+   ],
+   "provider_sync_state": [],
+   "media": [
+    {
+     "id": 11,
+     "favorite": 0,
+     "updated_at": null
+    },
+    {
+     "id": 12,
+     "favorite": 0,
+     "updated_at": null
+    },
+    {
+     "id": 13,
+     "favorite": 0,
+     "updated_at": null
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": {
+     "op": "marker_add",
+     "media_id": 11,
+     "position": 12.5,
+     "title": "Intro",
+     "note": "a note",
+     "tag": "tag",
+     "now": "2026-01-03T00:00:00+00:00"
+    },
+    "result": {
+     "found": true,
+     "id": 53
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [
+      {
+       "id": 50,
+       "media_id": 12,
+       "position": 3.0,
+       "title": "old",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 51,
+       "media_id": 12,
+       "position": 9.0,
+       "title": "imported",
+       "note": "n",
+       "tag": "t",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "Provider",
+       "provider": "tpdb",
+       "provider_marker_id": "7"
+      },
+      {
+       "id": 52,
+       "media_id": 12,
+       "position": 10.0,
+       "title": "no source",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 53,
+       "media_id": 11,
+       "position": 12.5,
+       "title": "Intro",
+       "note": "a note",
+       "tag": "tag",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      }
+     ],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "marker_add",
+     "media_id": 11,
+     "position": 0.0,
+     "title": "",
+     "note": "",
+     "tag": "",
+     "now": "2026-01-03T00:00:00+00:00"
+    },
+    "result": {
+     "found": true,
+     "id": 54
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [
+      {
+       "id": 50,
+       "media_id": 12,
+       "position": 3.0,
+       "title": "old",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 51,
+       "media_id": 12,
+       "position": 9.0,
+       "title": "imported",
+       "note": "n",
+       "tag": "t",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "Provider",
+       "provider": "tpdb",
+       "provider_marker_id": "7"
+      },
+      {
+       "id": 52,
+       "media_id": 12,
+       "position": 10.0,
+       "title": "no source",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 53,
+       "media_id": 11,
+       "position": 12.5,
+       "title": "Intro",
+       "note": "a note",
+       "tag": "tag",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 54,
+       "media_id": 11,
+       "position": 0.0,
+       "title": "",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      }
+     ],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "marker_add",
+     "media_id": 11,
+     "position": 12.5,
+     "title": "Same place",
+     "note": "",
+     "tag": "",
+     "now": "2026-01-03T00:00:01+00:00"
+    },
+    "result": {
+     "found": true,
+     "id": 55
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [
+      {
+       "id": 50,
+       "media_id": 12,
+       "position": 3.0,
+       "title": "old",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 51,
+       "media_id": 12,
+       "position": 9.0,
+       "title": "imported",
+       "note": "n",
+       "tag": "t",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "Provider",
+       "provider": "tpdb",
+       "provider_marker_id": "7"
+      },
+      {
+       "id": 52,
+       "media_id": 12,
+       "position": 10.0,
+       "title": "no source",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 53,
+       "media_id": 11,
+       "position": 12.5,
+       "title": "Intro",
+       "note": "a note",
+       "tag": "tag",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 54,
+       "media_id": 11,
+       "position": 0.0,
+       "title": "",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 55,
+       "media_id": 11,
+       "position": 12.5,
+       "title": "Same place",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-03T00:00:01+00:00",
+       "updated_at": "2026-01-03T00:00:01+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      }
+     ],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "marker_add",
+     "media_id": 99,
+     "position": 1.0,
+     "title": "no video",
+     "note": "",
+     "tag": "",
+     "now": "2026-01-03T00:00:00+00:00"
+    },
+    "result": {
+     "found": false
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [
+      {
+       "id": 50,
+       "media_id": 12,
+       "position": 3.0,
+       "title": "old",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 51,
+       "media_id": 12,
+       "position": 9.0,
+       "title": "imported",
+       "note": "n",
+       "tag": "t",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "Provider",
+       "provider": "tpdb",
+       "provider_marker_id": "7"
+      },
+      {
+       "id": 52,
+       "media_id": 12,
+       "position": 10.0,
+       "title": "no source",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 53,
+       "media_id": 11,
+       "position": 12.5,
+       "title": "Intro",
+       "note": "a note",
+       "tag": "tag",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 54,
+       "media_id": 11,
+       "position": 0.0,
+       "title": "",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 55,
+       "media_id": 11,
+       "position": 12.5,
+       "title": "Same place",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-03T00:00:01+00:00",
+       "updated_at": "2026-01-03T00:00:01+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      }
+     ],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "marker_add",
+     "media_id": 12,
+     "position": 1e-06,
+     "title": "日本 😀",
+     "note": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "tag": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+     "now": "2026-01-03T00:00:00+00:00"
+    },
+    "result": {
+     "found": true,
+     "id": 56
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [
+      {
+       "id": 50,
+       "media_id": 12,
+       "position": 3.0,
+       "title": "old",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 51,
+       "media_id": 12,
+       "position": 9.0,
+       "title": "imported",
+       "note": "n",
+       "tag": "t",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "Provider",
+       "provider": "tpdb",
+       "provider_marker_id": "7"
+      },
+      {
+       "id": 52,
+       "media_id": 12,
+       "position": 10.0,
+       "title": "no source",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 53,
+       "media_id": 11,
+       "position": 12.5,
+       "title": "Intro",
+       "note": "a note",
+       "tag": "tag",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 54,
+       "media_id": 11,
+       "position": 0.0,
+       "title": "",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 55,
+       "media_id": 11,
+       "position": 12.5,
+       "title": "Same place",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-03T00:00:01+00:00",
+       "updated_at": "2026-01-03T00:00:01+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 56,
+       "media_id": 12,
+       "position": 1e-06,
+       "title": "日本 😀",
+       "note": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "tag": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      }
+     ],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "marker_remove",
+     "media_id": 12,
+     "marker_id": 50,
+     "now": "2026-01-04T00:00:00+00:00"
+    },
+    "result": {
+     "done": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [
+      {
+       "id": 51,
+       "media_id": 12,
+       "position": 9.0,
+       "title": "imported",
+       "note": "n",
+       "tag": "t",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "Provider",
+       "provider": "tpdb",
+       "provider_marker_id": "7"
+      },
+      {
+       "id": 52,
+       "media_id": 12,
+       "position": 10.0,
+       "title": "no source",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 53,
+       "media_id": 11,
+       "position": 12.5,
+       "title": "Intro",
+       "note": "a note",
+       "tag": "tag",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 54,
+       "media_id": 11,
+       "position": 0.0,
+       "title": "",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 55,
+       "media_id": 11,
+       "position": 12.5,
+       "title": "Same place",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-03T00:00:01+00:00",
+       "updated_at": "2026-01-03T00:00:01+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 56,
+       "media_id": 12,
+       "position": 1e-06,
+       "title": "日本 😀",
+       "note": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "tag": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      }
+     ],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "marker_remove",
+     "media_id": 11,
+     "marker_id": 51,
+     "now": "2026-01-04T00:00:00+00:00"
+    },
+    "result": {
+     "done": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [
+      {
+       "id": 51,
+       "media_id": 12,
+       "position": 9.0,
+       "title": "imported",
+       "note": "n",
+       "tag": "t",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "Provider",
+       "provider": "tpdb",
+       "provider_marker_id": "7"
+      },
+      {
+       "id": 52,
+       "media_id": 12,
+       "position": 10.0,
+       "title": "no source",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 53,
+       "media_id": 11,
+       "position": 12.5,
+       "title": "Intro",
+       "note": "a note",
+       "tag": "tag",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 54,
+       "media_id": 11,
+       "position": 0.0,
+       "title": "",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 55,
+       "media_id": 11,
+       "position": 12.5,
+       "title": "Same place",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-03T00:00:01+00:00",
+       "updated_at": "2026-01-03T00:00:01+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 56,
+       "media_id": 12,
+       "position": 1e-06,
+       "title": "日本 😀",
+       "note": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "tag": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      }
+     ],
+     "provider_sync_state": [],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "marker_remove",
+     "media_id": 12,
+     "marker_id": 51,
+     "now": "2026-01-04T00:00:00+00:00"
+    },
+    "result": {
+     "done": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [
+      {
+       "id": 52,
+       "media_id": 12,
+       "position": 10.0,
+       "title": "no source",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 53,
+       "media_id": 11,
+       "position": 12.5,
+       "title": "Intro",
+       "note": "a note",
+       "tag": "tag",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 54,
+       "media_id": 11,
+       "position": 0.0,
+       "title": "",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 55,
+       "media_id": 11,
+       "position": 12.5,
+       "title": "Same place",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-03T00:00:01+00:00",
+       "updated_at": "2026-01-03T00:00:01+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 56,
+       "media_id": 12,
+       "position": 1e-06,
+       "title": "日本 😀",
+       "note": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "tag": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      }
+     ],
+     "provider_sync_state": [
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:12",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-04T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "USER_MODIFIED",
+       "error": "Provider markers were manually removed; use explicit refresh to re-import them.",
+       "request_count": 0,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-04T00:00:00+00:00"
+      }
+     ],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "marker_remove",
+     "media_id": 12,
+     "marker_id": 52,
+     "now": "2026-01-04T00:00:00+00:00"
+    },
+    "result": {
+     "done": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [
+      {
+       "id": 53,
+       "media_id": 11,
+       "position": 12.5,
+       "title": "Intro",
+       "note": "a note",
+       "tag": "tag",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 54,
+       "media_id": 11,
+       "position": 0.0,
+       "title": "",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 55,
+       "media_id": 11,
+       "position": 12.5,
+       "title": "Same place",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-03T00:00:01+00:00",
+       "updated_at": "2026-01-03T00:00:01+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 56,
+       "media_id": 12,
+       "position": 1e-06,
+       "title": "日本 😀",
+       "note": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "tag": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      }
+     ],
+     "provider_sync_state": [
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:12",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-04T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "USER_MODIFIED",
+       "error": "Provider markers were manually removed; use explicit refresh to re-import them.",
+       "request_count": 0,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-04T00:00:00+00:00"
+      }
+     ],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "marker_remove",
+     "media_id": 12,
+     "marker_id": 9999,
+     "now": "2026-01-04T00:00:00+00:00"
+    },
+    "result": {
+     "done": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [
+      {
+       "id": 53,
+       "media_id": 11,
+       "position": 12.5,
+       "title": "Intro",
+       "note": "a note",
+       "tag": "tag",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 54,
+       "media_id": 11,
+       "position": 0.0,
+       "title": "",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 55,
+       "media_id": 11,
+       "position": 12.5,
+       "title": "Same place",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-03T00:00:01+00:00",
+       "updated_at": "2026-01-03T00:00:01+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 56,
+       "media_id": 12,
+       "position": 1e-06,
+       "title": "日本 😀",
+       "note": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "tag": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      }
+     ],
+     "provider_sync_state": [
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:12",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-04T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "USER_MODIFIED",
+       "error": "Provider markers were manually removed; use explicit refresh to re-import them.",
+       "request_count": 0,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-04T00:00:00+00:00"
+      }
+     ],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "marker_add",
+     "media_id": 12,
+     "position": 4.0,
+     "title": "after removing",
+     "note": "",
+     "tag": "",
+     "now": "2026-01-03T00:00:00+00:00"
+    },
+    "result": {
+     "found": true,
+     "id": 57
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [
+      {
+       "id": 53,
+       "media_id": 11,
+       "position": 12.5,
+       "title": "Intro",
+       "note": "a note",
+       "tag": "tag",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 54,
+       "media_id": 11,
+       "position": 0.0,
+       "title": "",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 55,
+       "media_id": 11,
+       "position": 12.5,
+       "title": "Same place",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-03T00:00:01+00:00",
+       "updated_at": "2026-01-03T00:00:01+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 56,
+       "media_id": 12,
+       "position": 1e-06,
+       "title": "日本 😀",
+       "note": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+       "tag": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 57,
+       "media_id": 12,
+       "position": 4.0,
+       "title": "after removing",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-03T00:00:00+00:00",
+       "updated_at": "2026-01-03T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      }
+     ],
+     "provider_sync_state": [
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:12",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-04T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "USER_MODIFIED",
+       "error": "Provider markers were manually removed; use explicit refresh to re-import them.",
+       "request_count": 0,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-04T00:00:00+00:00"
+      }
+     ],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "provider markers": {
+  "setup": {
+   "media": [
+    {
+     "id": 11,
+     "source_channel": "-1001",
+     "source_message_id": 5
+    },
+    {
+     "id": 12,
+     "source_channel": "-1001",
+     "source_message_id": 6
+    },
+    {
+     "id": 13,
+     "source_channel": "777",
+     "source_message_id": 5
+    }
+   ],
+   "performers": [
+    {
+     "id": 1,
+     "name": "A"
+    },
+    {
+     "id": 2,
+     "name": "B"
+    }
+   ],
+   "studios": [
+    {
+     "id": 1,
+     "name": "S"
+    },
+    {
+     "id": 9,
+     "name": "T"
+    }
+   ],
+   "scene_markers": [
+    {
+     "id": 60,
+     "media_id": 11,
+     "position": 1.0,
+     "title": "mine",
+     "note": "",
+     "tag": "",
+     "source": "local",
+     "created_at": "2024-01-01T00:00:00+00:00",
+     "updated_at": "2024-01-01T00:00:00+00:00"
+    },
+    {
+     "id": 61,
+     "media_id": 11,
+     "position": 30.0,
+     "title": "earlier import",
+     "note": "",
+     "tag": "",
+     "source": "provider",
+     "provider": "tpdb",
+     "provider_marker_id": "b",
+     "created_at": "2024-01-01T00:00:00+00:00",
+     "updated_at": "2024-01-01T00:00:00+00:00"
+    }
+   ],
+   "provider_sync_state": [
+    {
+     "provider": "theporndb",
+     "entity_type": "scene_markers:11",
+     "last_sync_at": "2024-01-01T00:00:00+00:00",
+     "status": "USER_MODIFIED",
+     "error": "removed",
+     "request_count": 4,
+     "updated_at": "2024-01-01T00:00:00+00:00"
+    },
+    {
+     "provider": "tpdb",
+     "entity_type": "scene",
+     "last_sync_at": "2024-01-01T00:00:00+00:00",
+     "status": "OK",
+     "error": "",
+     "request_count": 9,
+     "updated_at": "2024-01-01T00:00:00+00:00"
+    }
+   ]
+  },
+  "state": {
+   "watch_history": [],
+   "entity_favorites": [],
+   "scene_markers": [
+    {
+     "id": 60,
+     "media_id": 11,
+     "position": 1.0,
+     "title": "mine",
+     "note": "",
+     "tag": "",
+     "created_at": "2024-01-01T00:00:00+00:00",
+     "updated_at": "2024-01-01T00:00:00+00:00",
+     "source": "local",
+     "provider": null,
+     "provider_marker_id": null
+    },
+    {
+     "id": 61,
+     "media_id": 11,
+     "position": 30.0,
+     "title": "earlier import",
+     "note": "",
+     "tag": "",
+     "created_at": "2024-01-01T00:00:00+00:00",
+     "updated_at": "2024-01-01T00:00:00+00:00",
+     "source": "provider",
+     "provider": "tpdb",
+     "provider_marker_id": "b"
+    }
+   ],
+   "provider_sync_state": [
+    {
+     "provider": "theporndb",
+     "entity_type": "scene_markers:11",
+     "cursor": "",
+     "etag": "",
+     "last_sync_at": "2024-01-01T00:00:00+00:00",
+     "next_sync_at": null,
+     "status": "USER_MODIFIED",
+     "error": "removed",
+     "request_count": 4,
+     "last_latency_ms": null,
+     "rate_remaining": null,
+     "rate_reset_at": null,
+     "updated_at": "2024-01-01T00:00:00+00:00"
+    },
+    {
+     "provider": "tpdb",
+     "entity_type": "scene",
+     "cursor": "",
+     "etag": "",
+     "last_sync_at": "2024-01-01T00:00:00+00:00",
+     "next_sync_at": null,
+     "status": "OK",
+     "error": "",
+     "request_count": 9,
+     "last_latency_ms": null,
+     "rate_remaining": null,
+     "rate_reset_at": null,
+     "updated_at": "2024-01-01T00:00:00+00:00"
+    }
+   ],
+   "media": [
+    {
+     "id": 11,
+     "favorite": 0,
+     "updated_at": null
+    },
+    {
+     "id": 12,
+     "favorite": 0,
+     "updated_at": null
+    },
+    {
+     "id": 13,
+     "favorite": 0,
+     "updated_at": null
+    }
+   ]
+  },
+  "steps": [
+   {
+    "op": {
+     "op": "provider_markers",
+     "media_id": 11,
+     "provider": "tpdb",
+     "markers": [
+      {
+       "position": 1.0,
+       "title": "Marker",
+       "note": "",
+       "tag": "",
+       "provider_marker_id": "a"
+      },
+      {
+       "position": 30.0,
+       "title": "renamed",
+       "note": "note",
+       "tag": "tag",
+       "provider_marker_id": "b"
+      },
+      {
+       "position": 45.5,
+       "title": "Late",
+       "note": "",
+       "tag": "",
+       "provider_marker_id": "c"
+      }
+     ],
+     "now": "2026-01-05T00:00:00+00:00"
+    },
+    "result": {
+     "done": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [
+      {
+       "id": 60,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "mine",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 61,
+       "media_id": 11,
+       "position": 30.0,
+       "title": "earlier import",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "b"
+      },
+      {
+       "id": 62,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "Marker",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "a"
+      },
+      {
+       "id": 64,
+       "media_id": 11,
+       "position": 45.5,
+       "title": "Late",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "c"
+      }
+     ],
+     "provider_sync_state": [
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:11",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-05T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "SYNCED",
+       "error": "",
+       "request_count": 5,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-05T00:00:00+00:00"
+      },
+      {
+       "provider": "tpdb",
+       "entity_type": "scene",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2024-01-01T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "OK",
+       "error": "",
+       "request_count": 9,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2024-01-01T00:00:00+00:00"
+      }
+     ],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "provider_markers",
+     "media_id": 11,
+     "provider": "tpdb",
+     "markers": [
+      {
+       "position": 1.0,
+       "title": "Marker",
+       "note": "",
+       "tag": "",
+       "provider_marker_id": "a"
+      },
+      {
+       "position": 2.0,
+       "title": "New",
+       "note": "",
+       "tag": "",
+       "provider_marker_id": "d"
+      }
+     ],
+     "now": "2026-01-05T00:00:01+00:00"
+    },
+    "result": {
+     "done": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [
+      {
+       "id": 60,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "mine",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 61,
+       "media_id": 11,
+       "position": 30.0,
+       "title": "earlier import",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "b"
+      },
+      {
+       "id": 62,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "Marker",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "a"
+      },
+      {
+       "id": 64,
+       "media_id": 11,
+       "position": 45.5,
+       "title": "Late",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "c"
+      },
+      {
+       "id": 66,
+       "media_id": 11,
+       "position": 2.0,
+       "title": "New",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:01+00:00",
+       "updated_at": "2026-01-05T00:00:01+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "d"
+      }
+     ],
+     "provider_sync_state": [
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:11",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-05T00:00:01+00:00",
+       "next_sync_at": null,
+       "status": "SYNCED",
+       "error": "",
+       "request_count": 6,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-05T00:00:01+00:00"
+      },
+      {
+       "provider": "tpdb",
+       "entity_type": "scene",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2024-01-01T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "OK",
+       "error": "",
+       "request_count": 9,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2024-01-01T00:00:00+00:00"
+      }
+     ],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "provider_markers",
+     "media_id": 11,
+     "provider": "stashdb",
+     "markers": [
+      {
+       "position": 1.0,
+       "title": "Marker",
+       "note": "",
+       "tag": "",
+       "provider_marker_id": "a"
+      }
+     ],
+     "now": "2026-01-05T00:00:00+00:00"
+    },
+    "result": {
+     "done": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [
+      {
+       "id": 60,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "mine",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 61,
+       "media_id": 11,
+       "position": 30.0,
+       "title": "earlier import",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "b"
+      },
+      {
+       "id": 62,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "Marker",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "a"
+      },
+      {
+       "id": 64,
+       "media_id": 11,
+       "position": 45.5,
+       "title": "Late",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "c"
+      },
+      {
+       "id": 66,
+       "media_id": 11,
+       "position": 2.0,
+       "title": "New",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:01+00:00",
+       "updated_at": "2026-01-05T00:00:01+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "d"
+      },
+      {
+       "id": 67,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "Marker",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "stashdb",
+       "provider_marker_id": "a"
+      }
+     ],
+     "provider_sync_state": [
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:11",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-05T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "SYNCED",
+       "error": "",
+       "request_count": 7,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-05T00:00:00+00:00"
+      },
+      {
+       "provider": "tpdb",
+       "entity_type": "scene",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2024-01-01T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "OK",
+       "error": "",
+       "request_count": 9,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2024-01-01T00:00:00+00:00"
+      }
+     ],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "provider_markers",
+     "media_id": 12,
+     "provider": "tpdb",
+     "markers": [],
+     "now": "2026-01-05T00:00:00+00:00"
+    },
+    "result": {
+     "done": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [
+      {
+       "id": 60,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "mine",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 61,
+       "media_id": 11,
+       "position": 30.0,
+       "title": "earlier import",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "b"
+      },
+      {
+       "id": 62,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "Marker",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "a"
+      },
+      {
+       "id": 64,
+       "media_id": 11,
+       "position": 45.5,
+       "title": "Late",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "c"
+      },
+      {
+       "id": 66,
+       "media_id": 11,
+       "position": 2.0,
+       "title": "New",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:01+00:00",
+       "updated_at": "2026-01-05T00:00:01+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "d"
+      },
+      {
+       "id": 67,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "Marker",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "stashdb",
+       "provider_marker_id": "a"
+      }
+     ],
+     "provider_sync_state": [
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:11",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-05T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "SYNCED",
+       "error": "",
+       "request_count": 7,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-05T00:00:00+00:00"
+      },
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:12",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-05T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "SYNCED",
+       "error": "",
+       "request_count": 1,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-05T00:00:00+00:00"
+      },
+      {
+       "provider": "tpdb",
+       "entity_type": "scene",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2024-01-01T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "OK",
+       "error": "",
+       "request_count": 9,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2024-01-01T00:00:00+00:00"
+      }
+     ],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "provider_markers",
+     "media_id": 13,
+     "provider": "tpdb",
+     "markers": [
+      {
+       "position": 0.0,
+       "title": "Zero",
+       "note": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+       "tag": "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+       "provider_marker_id": "0"
+      }
+     ],
+     "now": "2026-01-05T00:00:00+00:00"
+    },
+    "result": {
+     "done": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [
+      {
+       "id": 60,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "mine",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 61,
+       "media_id": 11,
+       "position": 30.0,
+       "title": "earlier import",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "b"
+      },
+      {
+       "id": 62,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "Marker",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "a"
+      },
+      {
+       "id": 64,
+       "media_id": 11,
+       "position": 45.5,
+       "title": "Late",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "c"
+      },
+      {
+       "id": 66,
+       "media_id": 11,
+       "position": 2.0,
+       "title": "New",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:01+00:00",
+       "updated_at": "2026-01-05T00:00:01+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "d"
+      },
+      {
+       "id": 67,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "Marker",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "stashdb",
+       "provider_marker_id": "a"
+      },
+      {
+       "id": 68,
+       "media_id": 13,
+       "position": 0.0,
+       "title": "Zero",
+       "note": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+       "tag": "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "0"
+      }
+     ],
+     "provider_sync_state": [
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:11",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-05T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "SYNCED",
+       "error": "",
+       "request_count": 7,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-05T00:00:00+00:00"
+      },
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:12",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-05T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "SYNCED",
+       "error": "",
+       "request_count": 1,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-05T00:00:00+00:00"
+      },
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:13",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-05T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "SYNCED",
+       "error": "",
+       "request_count": 1,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-05T00:00:00+00:00"
+      },
+      {
+       "provider": "tpdb",
+       "entity_type": "scene",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2024-01-01T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "OK",
+       "error": "",
+       "request_count": 9,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2024-01-01T00:00:00+00:00"
+      }
+     ],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "provider_markers_none",
+     "media_id": 12,
+     "status": "NO_MARKERS",
+     "now": "2026-01-06T00:00:00+00:00"
+    },
+    "result": {
+     "done": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [
+      {
+       "id": 60,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "mine",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 61,
+       "media_id": 11,
+       "position": 30.0,
+       "title": "earlier import",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "b"
+      },
+      {
+       "id": 62,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "Marker",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "a"
+      },
+      {
+       "id": 64,
+       "media_id": 11,
+       "position": 45.5,
+       "title": "Late",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "c"
+      },
+      {
+       "id": 66,
+       "media_id": 11,
+       "position": 2.0,
+       "title": "New",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:01+00:00",
+       "updated_at": "2026-01-05T00:00:01+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "d"
+      },
+      {
+       "id": 67,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "Marker",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "stashdb",
+       "provider_marker_id": "a"
+      },
+      {
+       "id": 68,
+       "media_id": 13,
+       "position": 0.0,
+       "title": "Zero",
+       "note": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+       "tag": "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "0"
+      }
+     ],
+     "provider_sync_state": [
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:11",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-05T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "SYNCED",
+       "error": "",
+       "request_count": 7,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-05T00:00:00+00:00"
+      },
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:12",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-06T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "NO_MARKERS",
+       "error": "",
+       "request_count": 2,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-06T00:00:00+00:00"
+      },
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:13",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-05T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "SYNCED",
+       "error": "",
+       "request_count": 1,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-05T00:00:00+00:00"
+      },
+      {
+       "provider": "tpdb",
+       "entity_type": "scene",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2024-01-01T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "OK",
+       "error": "",
+       "request_count": 9,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2024-01-01T00:00:00+00:00"
+      }
+     ],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "provider_markers_none",
+     "media_id": 12,
+     "status": "NO_TPDB_SCENE",
+     "now": "2026-01-06T00:00:01+00:00"
+    },
+    "result": {
+     "done": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [
+      {
+       "id": 60,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "mine",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 61,
+       "media_id": 11,
+       "position": 30.0,
+       "title": "earlier import",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "b"
+      },
+      {
+       "id": 62,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "Marker",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "a"
+      },
+      {
+       "id": 64,
+       "media_id": 11,
+       "position": 45.5,
+       "title": "Late",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "c"
+      },
+      {
+       "id": 66,
+       "media_id": 11,
+       "position": 2.0,
+       "title": "New",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:01+00:00",
+       "updated_at": "2026-01-05T00:00:01+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "d"
+      },
+      {
+       "id": 67,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "Marker",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "stashdb",
+       "provider_marker_id": "a"
+      },
+      {
+       "id": 68,
+       "media_id": 13,
+       "position": 0.0,
+       "title": "Zero",
+       "note": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+       "tag": "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "0"
+      }
+     ],
+     "provider_sync_state": [
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:11",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-05T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "SYNCED",
+       "error": "",
+       "request_count": 7,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-05T00:00:00+00:00"
+      },
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:12",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-06T00:00:01+00:00",
+       "next_sync_at": null,
+       "status": "NO_TPDB_SCENE",
+       "error": "",
+       "request_count": 3,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-06T00:00:01+00:00"
+      },
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:13",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-05T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "SYNCED",
+       "error": "",
+       "request_count": 1,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-05T00:00:00+00:00"
+      },
+      {
+       "provider": "tpdb",
+       "entity_type": "scene",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2024-01-01T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "OK",
+       "error": "",
+       "request_count": 9,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2024-01-01T00:00:00+00:00"
+      }
+     ],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "provider_markers_none",
+     "media_id": 13,
+     "status": "NO_MARKERS",
+     "now": "2026-01-06T00:00:00+00:00"
+    },
+    "result": {
+     "done": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [
+      {
+       "id": 60,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "mine",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 61,
+       "media_id": 11,
+       "position": 30.0,
+       "title": "earlier import",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "b"
+      },
+      {
+       "id": 62,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "Marker",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "a"
+      },
+      {
+       "id": 64,
+       "media_id": 11,
+       "position": 45.5,
+       "title": "Late",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "c"
+      },
+      {
+       "id": 66,
+       "media_id": 11,
+       "position": 2.0,
+       "title": "New",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:01+00:00",
+       "updated_at": "2026-01-05T00:00:01+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "d"
+      },
+      {
+       "id": 67,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "Marker",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "stashdb",
+       "provider_marker_id": "a"
+      },
+      {
+       "id": 68,
+       "media_id": 13,
+       "position": 0.0,
+       "title": "Zero",
+       "note": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+       "tag": "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "0"
+      }
+     ],
+     "provider_sync_state": [
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:11",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-05T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "SYNCED",
+       "error": "",
+       "request_count": 7,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-05T00:00:00+00:00"
+      },
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:12",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-06T00:00:01+00:00",
+       "next_sync_at": null,
+       "status": "NO_TPDB_SCENE",
+       "error": "",
+       "request_count": 3,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-06T00:00:01+00:00"
+      },
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:13",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-06T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "NO_MARKERS",
+       "error": "",
+       "request_count": 2,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-06T00:00:00+00:00"
+      },
+      {
+       "provider": "tpdb",
+       "entity_type": "scene",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2024-01-01T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "OK",
+       "error": "",
+       "request_count": 9,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2024-01-01T00:00:00+00:00"
+      }
+     ],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "marker_remove",
+     "media_id": 11,
+     "marker_id": 61,
+     "now": "2026-01-07T00:00:00+00:00"
+    },
+    "result": {
+     "done": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [
+      {
+       "id": 60,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "mine",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 62,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "Marker",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "a"
+      },
+      {
+       "id": 64,
+       "media_id": 11,
+       "position": 45.5,
+       "title": "Late",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "c"
+      },
+      {
+       "id": 66,
+       "media_id": 11,
+       "position": 2.0,
+       "title": "New",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:01+00:00",
+       "updated_at": "2026-01-05T00:00:01+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "d"
+      },
+      {
+       "id": 67,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "Marker",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "stashdb",
+       "provider_marker_id": "a"
+      },
+      {
+       "id": 68,
+       "media_id": 13,
+       "position": 0.0,
+       "title": "Zero",
+       "note": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+       "tag": "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "0"
+      }
+     ],
+     "provider_sync_state": [
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:11",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-05T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "USER_MODIFIED",
+       "error": "Provider markers were manually removed; use explicit refresh to re-import them.",
+       "request_count": 7,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-07T00:00:00+00:00"
+      },
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:12",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-06T00:00:01+00:00",
+       "next_sync_at": null,
+       "status": "NO_TPDB_SCENE",
+       "error": "",
+       "request_count": 3,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-06T00:00:01+00:00"
+      },
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:13",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-06T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "NO_MARKERS",
+       "error": "",
+       "request_count": 2,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-06T00:00:00+00:00"
+      },
+      {
+       "provider": "tpdb",
+       "entity_type": "scene",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2024-01-01T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "OK",
+       "error": "",
+       "request_count": 9,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2024-01-01T00:00:00+00:00"
+      }
+     ],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   },
+   {
+    "op": {
+     "op": "provider_markers",
+     "media_id": 11,
+     "provider": "tpdb",
+     "markers": [
+      {
+       "position": 30.0,
+       "title": "back",
+       "note": "",
+       "tag": "",
+       "provider_marker_id": "b"
+      }
+     ],
+     "now": "2026-01-08T00:00:00+00:00"
+    },
+    "result": {
+     "done": true
+    },
+    "state": {
+     "watch_history": [],
+     "entity_favorites": [],
+     "scene_markers": [
+      {
+       "id": 60,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "mine",
+       "note": "",
+       "tag": "",
+       "created_at": "2024-01-01T00:00:00+00:00",
+       "updated_at": "2024-01-01T00:00:00+00:00",
+       "source": "local",
+       "provider": null,
+       "provider_marker_id": null
+      },
+      {
+       "id": 62,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "Marker",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "a"
+      },
+      {
+       "id": 64,
+       "media_id": 11,
+       "position": 45.5,
+       "title": "Late",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "c"
+      },
+      {
+       "id": 66,
+       "media_id": 11,
+       "position": 2.0,
+       "title": "New",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:01+00:00",
+       "updated_at": "2026-01-05T00:00:01+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "d"
+      },
+      {
+       "id": 67,
+       "media_id": 11,
+       "position": 1.0,
+       "title": "Marker",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "stashdb",
+       "provider_marker_id": "a"
+      },
+      {
+       "id": 68,
+       "media_id": 13,
+       "position": 0.0,
+       "title": "Zero",
+       "note": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+       "tag": "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+       "created_at": "2026-01-05T00:00:00+00:00",
+       "updated_at": "2026-01-05T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "0"
+      },
+      {
+       "id": 69,
+       "media_id": 11,
+       "position": 30.0,
+       "title": "back",
+       "note": "",
+       "tag": "",
+       "created_at": "2026-01-08T00:00:00+00:00",
+       "updated_at": "2026-01-08T00:00:00+00:00",
+       "source": "provider",
+       "provider": "tpdb",
+       "provider_marker_id": "b"
+      }
+     ],
+     "provider_sync_state": [
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:11",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-08T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "SYNCED",
+       "error": "",
+       "request_count": 8,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-08T00:00:00+00:00"
+      },
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:12",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-06T00:00:01+00:00",
+       "next_sync_at": null,
+       "status": "NO_TPDB_SCENE",
+       "error": "",
+       "request_count": 3,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-06T00:00:01+00:00"
+      },
+      {
+       "provider": "theporndb",
+       "entity_type": "scene_markers:13",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2026-01-06T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "NO_MARKERS",
+       "error": "",
+       "request_count": 2,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2026-01-06T00:00:00+00:00"
+      },
+      {
+       "provider": "tpdb",
+       "entity_type": "scene",
+       "cursor": "",
+       "etag": "",
+       "last_sync_at": "2024-01-01T00:00:00+00:00",
+       "next_sync_at": null,
+       "status": "OK",
+       "error": "",
+       "request_count": 9,
+       "last_latency_ms": null,
+       "rate_remaining": null,
+       "rate_reset_at": null,
+       "updated_at": "2024-01-01T00:00:00+00:00"
+      }
+     ],
+     "media": [
+      {
+       "id": 11,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 12,
+       "favorite": 0,
+       "updated_at": null
+      },
+      {
+       "id": 13,
+       "favorite": 0,
+       "updated_at": null
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

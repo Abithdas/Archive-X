@@ -5,6 +5,15 @@ use ax_config::instance_lock::{acquire, LockError};
 use std::io::{BufRead, BufReader, Write};
 use std::path::Path;
 use std::process::{Command, Stdio};
+use std::sync::Mutex;
+
+/// The tests run one at a time: a process another test spawns holds a copy of every open descriptor between its fork and its exec,
+/// and with it a lock that the holder has already let go.
+static ONE_AT_A_TIME: Mutex<()> = Mutex::new(());
+
+fn serial() -> std::sync::MutexGuard<'static, ()> {
+    ONE_AT_A_TIME.lock().unwrap_or_else(|e| e.into_inner())
+}
 
 fn repo_root() -> &'static Path {
     Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap().parent().unwrap()
@@ -16,6 +25,7 @@ fn python() -> Option<&'static str> {
 
 #[test]
 fn second_holder_is_refused_and_release_frees_it() {
+    let _serial = serial();
     let dir = tempfile::tempdir().unwrap();
     let data = dir.path().join("made-on-demand");
     let first = acquire(&data).unwrap();
@@ -30,6 +40,7 @@ fn second_holder_is_refused_and_release_frees_it() {
 
 #[test]
 fn different_folders_do_not_interfere() {
+    let _serial = serial();
     let (a, b) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap());
     let _x = acquire(a.path()).unwrap();
     let _y = acquire(b.path()).unwrap();
@@ -51,6 +62,7 @@ sys.stdin.readline()   # hold until told to go
 
 #[test]
 fn python_and_rust_exclude_each_other() {
+    let _serial = serial();
     let Some(py) = python() else {
         eprintln!("no python on this machine: skipping");
         return;

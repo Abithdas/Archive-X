@@ -1,0 +1,3005 @@
+{
+ "captures": [
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "12.346",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=960:540:flags=lanczos,format=yuvj420p",
+      "-q:v",
+      "3",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "fast": false,
+   "ok": null,
+   "target": 12.3456,
+   "th": 540,
+   "tw": 960
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-hwaccel",
+      "auto",
+      "-ss",
+      "7.346",
+      "-skip_frame",
+      "nokey",
+      "-probesize",
+      "1M",
+      "-analyzeduration",
+      "500000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=960:540:flags=lanczos",
+      "-q:v",
+      "3",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "fast": true,
+   "ok": "<output>",
+   "target": 12.3456,
+   "th": 540,
+   "tw": 960
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "0.000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=320:180:flags=lanczos,format=yuvj420p",
+      "-q:v",
+      "2",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "fast": false,
+   "ok": null,
+   "quality": 94,
+   "target": -3,
+   "th": 180,
+   "tw": 320
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-hwaccel",
+      "auto",
+      "-ss",
+      "0.000",
+      "-skip_frame",
+      "nokey",
+      "-probesize",
+      "1M",
+      "-analyzeduration",
+      "500000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=320:180:flags=lanczos",
+      "-q:v",
+      "2",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "fast": true,
+   "ok": "<output>",
+   "quality": 94,
+   "target": -3,
+   "th": 180,
+   "tw": 320
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "4.000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=1:1:flags=lanczos,format=yuvj420p",
+      "-q:v",
+      "5",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "fast": false,
+   "ok": null,
+   "quality": 89,
+   "target": 3.9999,
+   "th": 1,
+   "tw": 1
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-hwaccel",
+      "auto",
+      "-ss",
+      "0.000",
+      "-skip_frame",
+      "nokey",
+      "-probesize",
+      "1M",
+      "-analyzeduration",
+      "500000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=1:1:flags=lanczos",
+      "-q:v",
+      "5",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "fast": true,
+   "ok": "<output>",
+   "quality": 89,
+   "target": 3.9999,
+   "th": 1,
+   "tw": 1
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "100.000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:flags=lanczos,format=yuvj420p",
+      "-q:v",
+      "7",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "fast": false,
+   "ok": null,
+   "qscale": "7",
+   "target": 100,
+   "th": 360,
+   "tw": 640
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-hwaccel",
+      "auto",
+      "-ss",
+      "95.000",
+      "-skip_frame",
+      "nokey",
+      "-probesize",
+      "1M",
+      "-analyzeduration",
+      "500000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:flags=lanczos",
+      "-q:v",
+      "7",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "fast": true,
+   "ok": "<output>",
+   "qscale": "7",
+   "target": 100,
+   "th": 360,
+   "tw": 640
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-seek_timestamp",
+      "1",
+      "-ss",
+      "0.001",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=10:20:flags=lanczos,format=yuvj420p",
+      "-q:v",
+      "3",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "fast": false,
+   "ok": null,
+   "quality": 90,
+   "seek_timestamp": true,
+   "target": 0.0005,
+   "th": 20,
+   "tw": 10
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-hwaccel",
+      "auto",
+      "-ss",
+      "0.000",
+      "-skip_frame",
+      "nokey",
+      "-probesize",
+      "1M",
+      "-analyzeduration",
+      "500000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=10:20:flags=lanczos",
+      "-q:v",
+      "3",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "fast": true,
+   "ok": "<output>",
+   "quality": 90,
+   "seek_timestamp": true,
+   "target": 0.0005,
+   "th": 20,
+   "tw": 10
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-f",
+      "mpegts",
+      "-ss",
+      "7.000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=10:20:flags=lanczos,format=yuvj420p",
+      "-q:v",
+      "3",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "fast": false,
+   "input_format": "mpegts",
+   "ok": null,
+   "target": 7,
+   "th": 20,
+   "tw": 10
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-hwaccel",
+      "auto",
+      "-ss",
+      "2.000",
+      "-skip_frame",
+      "nokey",
+      "-probesize",
+      "1M",
+      "-analyzeduration",
+      "500000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=10:20:flags=lanczos",
+      "-q:v",
+      "3",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "fast": true,
+   "input_format": "mpegts",
+   "ok": "<output>",
+   "target": 7,
+   "th": 20,
+   "tw": 10
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-seek_timestamp",
+      "1",
+      "-ss",
+      "7.000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=10:20:flags=lanczos,format=yuvj420p",
+      "-q:v",
+      "3",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "fast": false,
+   "input_format": "",
+   "ok": null,
+   "seek_timestamp": true,
+   "target": 7,
+   "th": 20,
+   "tw": 10
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-hwaccel",
+      "auto",
+      "-ss",
+      "2.000",
+      "-skip_frame",
+      "nokey",
+      "-probesize",
+      "1M",
+      "-analyzeduration",
+      "500000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=10:20:flags=lanczos",
+      "-q:v",
+      "3",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "fast": true,
+   "input_format": "",
+   "ok": "<output>",
+   "seek_timestamp": true,
+   "target": 7,
+   "th": 20,
+   "tw": 10
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "7.000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=10:20:flags=lanczos,format=yuvj420p",
+      "-q:v",
+      "3",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "code": 1,
+   "error": "RuntimeError",
+   "fast": false,
+   "stderr": "6465636f6465206572726f720a",
+   "target": 7,
+   "text": "decode error",
+   "th": 20,
+   "tw": 10
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-hwaccel",
+      "auto",
+      "-ss",
+      "2.000",
+      "-skip_frame",
+      "nokey",
+      "-probesize",
+      "1M",
+      "-analyzeduration",
+      "500000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=10:20:flags=lanczos",
+      "-q:v",
+      "3",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "code": 1,
+   "error": "RuntimeError",
+   "fast": true,
+   "stderr": "6465636f6465206572726f720a",
+   "target": 7,
+   "text": "decode error",
+   "th": 20,
+   "tw": 10
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "7.000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=10:20:flags=lanczos,format=yuvj420p",
+      "-q:v",
+      "3",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "code": 3,
+   "error": "RuntimeError",
+   "fast": false,
+   "stderr": "",
+   "target": 7,
+   "text": "FFmpeg exited with code 3",
+   "th": 20,
+   "tw": 10
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-hwaccel",
+      "auto",
+      "-ss",
+      "2.000",
+      "-skip_frame",
+      "nokey",
+      "-probesize",
+      "1M",
+      "-analyzeduration",
+      "500000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=10:20:flags=lanczos",
+      "-q:v",
+      "3",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "code": 3,
+   "error": "RuntimeError",
+   "fast": true,
+   "stderr": "",
+   "target": 7,
+   "text": "FFmpeg exited with code 3",
+   "th": 20,
+   "tw": 10
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "7.000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=10:20:flags=lanczos,format=yuvj420p",
+      "-q:v",
+      "3",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "error": "TimeoutExpired",
+   "fast": false,
+   "target": 7,
+   "text": "Command '['ffmpeg-bin', '-hide_banner', '-loglevel', 'error', '-nostdin', '-ss', '7.000', '-i', 'http://127.0.0.1:5555/video', '-an', '-sn', '-frames:v', '1', '-vf', 'scale=10:20:flags=lanczos,format=yuvj420p', '-q:v', '3', '-y', '<output>']' timed out after 45 seconds",
+   "th": 20,
+   "timeout": true,
+   "tw": 10
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-hwaccel",
+      "auto",
+      "-ss",
+      "2.000",
+      "-skip_frame",
+      "nokey",
+      "-probesize",
+      "1M",
+      "-analyzeduration",
+      "500000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=10:20:flags=lanczos",
+      "-q:v",
+      "3",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "error": "RuntimeError",
+   "fast": true,
+   "target": 7,
+   "text": "FFmpeg timeout at 7.00s",
+   "th": 20,
+   "timeout": true,
+   "tw": 10
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "7.000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=10:20:flags=lanczos,format=yuvj420p",
+      "-q:v",
+      "3",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "fast": false,
+   "nofile": true,
+   "ok": null,
+   "target": 7,
+   "th": 20,
+   "tw": 10
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-hwaccel",
+      "auto",
+      "-ss",
+      "2.000",
+      "-skip_frame",
+      "nokey",
+      "-probesize",
+      "1M",
+      "-analyzeduration",
+      "500000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=10:20:flags=lanczos",
+      "-q:v",
+      "3",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "error": "RuntimeError",
+   "fast": true,
+   "nofile": true,
+   "target": 7,
+   "text": "FFmpeg exited with code 0",
+   "th": 20,
+   "tw": 10
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "4.500",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=10:20:flags=lanczos,format=yuvj420p",
+      "-q:v",
+      "3",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "empty": true,
+   "fast": false,
+   "ok": null,
+   "target": 4.5,
+   "th": 20,
+   "tw": 10
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-hwaccel",
+      "auto",
+      "-ss",
+      "0.000",
+      "-skip_frame",
+      "nokey",
+      "-probesize",
+      "1M",
+      "-analyzeduration",
+      "500000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=10:20:flags=lanczos",
+      "-q:v",
+      "3",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "empty": true,
+   "error": "RuntimeError",
+   "fast": true,
+   "target": 4.5,
+   "text": "FFmpeg exited with code 0",
+   "th": 20,
+   "tw": 10
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "1000000.000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=3840:2160:flags=lanczos,format=yuvj420p",
+      "-q:v",
+      "2",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "fast": false,
+   "ok": null,
+   "quality": 100,
+   "target": 1000000.0,
+   "th": 2160,
+   "tw": 3840
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-hwaccel",
+      "auto",
+      "-ss",
+      "999995.000",
+      "-skip_frame",
+      "nokey",
+      "-probesize",
+      "1M",
+      "-analyzeduration",
+      "500000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=3840:2160:flags=lanczos",
+      "-q:v",
+      "2",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "fast": true,
+   "ok": "<output>",
+   "quality": 100,
+   "target": 1000000.0,
+   "th": 2160,
+   "tw": 3840
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "5.000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=2:2:flags=lanczos,format=yuvj420p",
+      "-q:v",
+      "3",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "fast": false,
+   "ok": null,
+   "qscale": "",
+   "target": 5.0,
+   "th": 2,
+   "tw": 2
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-hwaccel",
+      "auto",
+      "-ss",
+      "0.000",
+      "-skip_frame",
+      "nokey",
+      "-probesize",
+      "1M",
+      "-analyzeduration",
+      "500000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=2:2:flags=lanczos",
+      "-q:v",
+      "3",
+      "-y",
+      "<output>"
+     ],
+     45
+    ]
+   ],
+   "fast": true,
+   "ok": "<output>",
+   "qscale": "",
+   "target": 5.0,
+   "th": 2,
+   "tw": 2
+  }
+ ],
+ "deletes": [
+  {
+   "events": [
+    [
+     "delete",
+     [
+      5,
+      6
+     ]
+    ]
+   ],
+   "faults": [],
+   "ok": null
+  },
+  {
+   "events": [
+    [
+     "delete",
+     [
+      5,
+      6
+     ]
+    ],
+    [
+     "print",
+     "Telegram flood wait detected: 5s. Waiting 7s..."
+    ],
+    [
+     "sleep",
+     7
+    ],
+    [
+     "delete",
+     [
+      5,
+      6
+     ]
+    ]
+   ],
+   "faults": [
+    "seconds:5"
+   ],
+   "ok": null
+  },
+  {
+   "events": [
+    [
+     "delete",
+     [
+      5,
+      6
+     ]
+    ],
+    [
+     "print",
+     "Telegram flood wait detected: 5s. Waiting 7s..."
+    ],
+    [
+     "sleep",
+     7
+    ],
+    [
+     "delete",
+     [
+      5,
+      6
+     ]
+    ],
+    [
+     "print",
+     "Telegram flood wait detected: 7s. Waiting 9s..."
+    ],
+    [
+     "sleep",
+     9
+    ],
+    [
+     "delete",
+     [
+      5,
+      6
+     ]
+    ]
+   ],
+   "faults": [
+    "seconds:5",
+    "text:FLOOD_WAIT_7"
+   ],
+   "ok": null
+  },
+  {
+   "events": [
+    [
+     "delete",
+     [
+      5,
+      6
+     ]
+    ],
+    [
+     "print",
+     "Telegram flood wait detected: 3s. Waiting 5s..."
+    ],
+    [
+     "sleep",
+     5
+    ],
+    [
+     "delete",
+     [
+      5,
+      6
+     ]
+    ]
+   ],
+   "faults": [
+    "text:A wait of 3 seconds is required"
+   ],
+   "ok": null
+  },
+  {
+   "events": [
+    [
+     "delete",
+     [
+      5,
+      6
+     ]
+    ],
+    [
+     "print",
+     "Telegram flood wait detected: 9s. Waiting 11s..."
+    ],
+    [
+     "sleep",
+     11
+    ],
+    [
+     "delete",
+     [
+      5,
+      6
+     ]
+    ]
+   ],
+   "faults": [
+    "text:flood_premium_wait 9"
+   ],
+   "ok": null
+  },
+  {
+   "error": "Fault",
+   "events": [
+    [
+     "delete",
+     [
+      5,
+      6
+     ]
+    ]
+   ],
+   "faults": [
+    "text:nothing here"
+   ],
+   "text": "nothing here"
+  },
+  {
+   "error": "Fault",
+   "events": [
+    [
+     "delete",
+     [
+      5,
+      6
+     ]
+    ],
+    [
+     "print",
+     "Telegram flood wait detected: 1s. Waiting 3s..."
+    ],
+    [
+     "sleep",
+     3
+    ],
+    [
+     "delete",
+     [
+      5,
+      6
+     ]
+    ]
+   ],
+   "faults": [
+    "seconds:1",
+    "text:boom"
+   ],
+   "text": "boom"
+  },
+  {
+   "error": "Fault",
+   "events": [
+    [
+     "delete",
+     [
+      5,
+      6
+     ]
+    ]
+   ],
+   "faults": [
+    "text:FLOOD_WAIT_0"
+   ],
+   "text": "FLOOD_WAIT_0"
+  },
+  {
+   "error": "Fault",
+   "events": [
+    [
+     "delete",
+     [
+      5,
+      6
+     ]
+    ]
+   ],
+   "faults": [
+    "seconds:0"
+   ],
+   "text": "A wait is required"
+  }
+ ],
+ "probes": [
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "h264",
+    "duration": 61.5,
+    "format_name": "mov,mp4,m4a",
+    "fps": 29.97002997002997,
+    "height": 1080,
+    "start_time": 0.033,
+    "width": 1920
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d2c2022666f726d6174223a207b22666f726d61745f6e616d65223a2022204d4f562c4d50342c4d344120222c20226475726174696f6e223a202236322e30222c202273746172745f74696d65223a2022312e35227d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 1,
+   "error": "RuntimeError",
+   "stderr": "202062616420696e70757420200a",
+   "stdout": "",
+   "text": "bad input"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 2,
+   "error": "RuntimeError",
+   "stderr": "",
+   "stdout": "",
+   "text": "ffprobe exited with code 2"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 1,
+   "error": "RuntimeError",
+   "stderr": "c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9",
+   "stdout": "",
+   "text": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 1,
+   "error": "RuntimeError",
+   "stderr": "fffe2062726f6b656e",
+   "stdout": "",
+   "text": "�� broken"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 1,
+   "error": "RuntimeError",
+   "stderr": "616263c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9",
+   "stdout": "",
+   "text": "cééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "h264",
+    "duration": 61.5,
+    "format_name": "",
+    "fps": 29.97002997002997,
+    "height": 1080,
+    "start_time": 0.033,
+    "width": 1
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20747275652c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "error": "RuntimeError",
+   "stderr": "",
+   "stdout": "",
+   "text": "ffprobe did not return usable video dimensions/duration"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "error": "RuntimeError",
+   "stderr": "",
+   "stdout": "6e6f74206a736f6e",
+   "text": "ffprobe returned invalid JSON"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "error": "AttributeError",
+   "stderr": "",
+   "stdout": "5b315d",
+   "text": "'list' object has no attribute 'get'"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "error": "AttributeError",
+   "stderr": "",
+   "stdout": "6e756c6c",
+   "text": "'NoneType' object has no attribute 'get'"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "error": "AttributeError",
+   "stderr": "",
+   "stdout": "35",
+   "text": "'int' object has no attribute 'get'"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "h264",
+    "duration": 61.5,
+    "format_name": "",
+    "fps": 29.97002997002997,
+    "height": 1080,
+    "start_time": 0.033,
+    "width": 1920
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022617564696f227d2c207b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "h264",
+    "duration": 61.5,
+    "format_name": "",
+    "fps": 29.97002997002997,
+    "height": 1080,
+    "start_time": 0.033,
+    "width": 1920
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d2c207b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20312c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "h264",
+    "duration": 62.0,
+    "format_name": "mov,mp4,m4a",
+    "fps": 29.97002997002997,
+    "height": 1080,
+    "start_time": 0.033,
+    "width": 1920
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a206e756c6c2c202273746172745f74696d65223a2022302e303333227d5d2c2022666f726d6174223a207b22666f726d61745f6e616d65223a2022204d4f562c4d50342c4d344120222c20226475726174696f6e223a202236322e30222c202273746172745f74696d65223a2022312e35227d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "error": "RuntimeError",
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a202278222c202273746172745f74696d65223a2022302e303333227d5d2c2022666f726d6174223a207b22666f726d61745f6e616d65223a2022204d4f562c4d50342c4d344120222c20226475726174696f6e223a202236322e30222c202273746172745f74696d65223a2022312e35227d7d",
+   "text": "ffprobe did not return usable video dimensions/duration"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "error": "RuntimeError",
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a206e756c6c2c202273746172745f74696d65223a2022302e303333227d5d7d",
+   "text": "ffprobe did not return usable video dimensions/duration"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "error": "RuntimeError",
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a206e756c6c2c202273746172745f74696d65223a2022302e303333227d5d2c2022666f726d6174223a202274657874227d",
+   "text": "ffprobe did not return usable video dimensions/duration"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "error": "AttributeError",
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d2c2022666f726d6174223a202274657874227d",
+   "text": "'str' object has no attribute 'get'"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "h264",
+    "duration": 61.5,
+    "format_name": "",
+    "fps": 29.97002997002997,
+    "height": 1080,
+    "start_time": 0.033,
+    "width": 1920
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d2c2022666f726d6174223a205b5d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "h264",
+    "duration": 61.5,
+    "format_name": "",
+    "fps": 29.97002997002997,
+    "height": 1080,
+    "start_time": 0.033,
+    "width": 1920
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d2c2022666f726d6174223a206e756c6c7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "error": "RuntimeError",
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d7d",
+   "text": "ffprobe did not return usable video dimensions/duration"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "error": "RuntimeError",
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a202d352c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d7d",
+   "text": "ffprobe did not return usable video dimensions/duration"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "error": "ValueError",
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a202277696465222c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d7d",
+   "text": "invalid literal for int() with base 10: 'wide'"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "error": "TypeError",
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a205b315d2c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d7d",
+   "text": "int() argument must be a string, a bytes-like object or a real number, not 'list'"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "h264",
+    "duration": 61.5,
+    "format_name": "",
+    "fps": 29.97002997002997,
+    "height": 720,
+    "start_time": 0.033,
+    "width": 1280
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a202231323830222c2022686569676874223a203732302e392c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "h264",
+    "duration": 61.5,
+    "format_name": "",
+    "fps": 25.0,
+    "height": 1080,
+    "start_time": 0.033,
+    "width": 1920
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a206e756c6c2c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333222c2022725f6672616d655f72617465223a202232352f31227d5d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "h264",
+    "duration": 61.5,
+    "format_name": "",
+    "fps": 0.0,
+    "height": 1080,
+    "start_time": 0.033,
+    "width": 1920
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a2022302f30222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "h264",
+    "duration": 61.5,
+    "format_name": "",
+    "fps": 24.0,
+    "height": 1080,
+    "start_time": 0.033,
+    "width": 1920
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a20223234222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "h264",
+    "duration": 61.5,
+    "format_name": "",
+    "fps": 0.0,
+    "height": 1080,
+    "start_time": 0.033,
+    "width": 1920
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a2022612f62222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "h264",
+    "duration": 61.5,
+    "format_name": "",
+    "fps": 0.0,
+    "height": 1080,
+    "start_time": 0.033,
+    "width": 1920
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233302f222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "h264",
+    "duration": 61.5,
+    "format_name": "",
+    "fps": 0.0,
+    "height": 1080,
+    "start_time": 0.033,
+    "width": 1920
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a20222f32222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "h264",
+    "duration": 61.5,
+    "format_name": "",
+    "fps": 0.0,
+    "height": 1080,
+    "start_time": 0.033,
+    "width": 1920
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a2022312f322f33222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "h264",
+    "duration": 61.5,
+    "format_name": "",
+    "fps": 30.0,
+    "height": 1080,
+    "start_time": 0.033,
+    "width": 1920
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a2033302c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "h264",
+    "duration": 61.5,
+    "format_name": "",
+    "fps": 0.0,
+    "height": 1080,
+    "start_time": 0.033,
+    "width": 1920
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202278222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "unknown",
+    "duration": 61.5,
+    "format_name": "",
+    "fps": 29.97002997002997,
+    "height": 1080,
+    "start_time": 0.033,
+    "width": 1920
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a206e756c6c2c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "7",
+    "duration": 61.5,
+    "format_name": "",
+    "fps": 29.97002997002997,
+    "height": 1080,
+    "start_time": 0.033,
+    "width": 1920
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a20372c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "h264",
+    "duration": 61.5,
+    "format_name": "",
+    "fps": 29.97002997002997,
+    "height": 1080,
+    "start_time": 0.0,
+    "width": 1920
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a202279227d5d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "h264",
+    "duration": 61.5,
+    "format_name": "",
+    "fps": 29.97002997002997,
+    "height": 1080,
+    "start_time": 2.0,
+    "width": 1920
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a206e756c6c7d5d2c2022666f726d6174223a207b2273746172745f74696d65223a202232227d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "h264",
+    "duration": 61.5,
+    "format_name": "5",
+    "fps": 29.97002997002997,
+    "height": 1080,
+    "start_time": 0.033,
+    "width": 1920
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d2c2022666f726d6174223a207b22666f726d61745f6e616d65223a20357d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "h264",
+    "duration": 61.5,
+    "format_name": "i̇",
+    "fps": 29.97002997002997,
+    "height": 1080,
+    "start_time": 0.033,
+    "width": 1920
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d2c2022666f726d6174223a207b22666f726d61745f6e616d65223a20225c7530313330227d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "error": "AttributeError",
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a2022616263227d",
+   "text": "'str' object has no attribute 'get'"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "error": "AttributeError",
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a207b2261223a20317d7d",
+   "text": "'str' object has no attribute 'get'"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "error": "TypeError",
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a20357d",
+   "text": "'int' object is not iterable"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "error": "AttributeError",
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b352c207b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a202236312e35222c202273746172745f74696d65223a2022302e303333227d5d7d",
+   "text": "'int' object has no attribute 'get'"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "error": "RuntimeError",
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a206e756c6c7d",
+   "text": "ffprobe did not return usable video dimensions/duration"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "error": "RuntimeError",
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f227d5d7d",
+   "text": "ffprobe did not return usable video dimensions/duration"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "h264",
+    "duration": "nan",
+    "format_name": "",
+    "fps": 29.97002997002997,
+    "height": 1080,
+    "start_time": 0.033,
+    "width": 1920
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a20226e616e222c202273746172745f74696d65223a2022302e303333227d5d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "ok": {
+    "codec": "h264",
+    "duration": "inf",
+    "format_name": "",
+    "fps": 29.97002997002997,
+    "height": 1080,
+    "start_time": 0.033,
+    "width": 1920
+   },
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a2022696e66222c202273746172745f74696d65223a2022302e303333227d5d7d"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "error": "RuntimeError",
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a20222d31222c202273746172745f74696d65223a2022302e303333227d5d7d",
+   "text": "ffprobe did not return usable video dimensions/duration"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffprobe-bin",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_streams",
+      "-show_format",
+      "http://127.0.0.1:5555/video"
+     ],
+     20
+    ]
+   ],
+   "code": 0,
+   "error": "RuntimeError",
+   "stderr": "",
+   "stdout": "7b2273747265616d73223a205b7b22636f6465635f74797065223a2022766964656f222c2022636f6465635f6e616d65223a202268323634222c20227769647468223a20313932302c2022686569676874223a20313038302c20226176675f6672616d655f72617465223a202233303030302f31303031222c20226475726174696f6e223a205b315d2c202273746172745f74696d65223a2022302e303333227d5d2c2022666f726d6174223a207b22666f726d61745f6e616d65223a2022204d4f562c4d50342c4d344120222c20226475726174696f6e223a202236322e30222c202273746172745f74696d65223a2022312e35227d7d",
+   "text": "ffprobe did not return usable video dimensions/duration"
+  }
+ ],
+ "stills": [
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "35.000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<output>"
+     ],
+     60
+    ]
+   ],
+   "duration": 100,
+   "ok": "<output>",
+   "target": null
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "1.000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<output>"
+     ],
+     60
+    ]
+   ],
+   "duration": 0,
+   "ok": "<output>",
+   "target": null
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "12.500",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<output>"
+     ],
+     60
+    ]
+   ],
+   "duration": 100,
+   "ok": "<output>",
+   "target": 12.5
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "0.000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<output>"
+     ],
+     60
+    ]
+   ],
+   "duration": 10,
+   "ok": "<output>",
+   "target": -4
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "1.000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<output>"
+     ],
+     60
+    ]
+   ],
+   "duration": -5,
+   "ok": "<output>",
+   "target": null
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "0.000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<output>"
+     ],
+     60
+    ]
+   ],
+   "duration": 0,
+   "ok": "<output>",
+   "target": 0
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "0.000",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<output>"
+     ],
+     60
+    ]
+   ],
+   "duration": 0.001,
+   "ok": "<output>",
+   "target": null
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "17.500",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<output>"
+     ],
+     60
+    ]
+   ],
+   "code": 1,
+   "duration": 50,
+   "error": "RuntimeError",
+   "stderr": "6e6f206672616d650a",
+   "target": null,
+   "text": "no frame"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "17.500",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<output>"
+     ],
+     60
+    ]
+   ],
+   "code": 1,
+   "duration": 50,
+   "error": "RuntimeError",
+   "stderr": "",
+   "target": null,
+   "text": "FFmpeg produced no representative frame"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "17.500",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<output>"
+     ],
+     60
+    ]
+   ],
+   "duration": 50,
+   "error": "RuntimeError",
+   "small": true,
+   "target": null,
+   "text": "FFmpeg produced no representative frame"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "17.500",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<output>"
+     ],
+     60
+    ]
+   ],
+   "duration": 50,
+   "error": "RuntimeError",
+   "size": 255,
+   "target": null,
+   "text": "FFmpeg produced no representative frame"
+  },
+  {
+   "calls": [
+    [
+     [
+      "ffmpeg-bin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-nostdin",
+      "-ss",
+      "17.500",
+      "-i",
+      "http://127.0.0.1:5555/video",
+      "-an",
+      "-sn",
+      "-frames:v",
+      "1",
+      "-vf",
+      "scale=640:360:force_original_aspect_ratio=decrease",
+      "-q:v",
+      "5",
+      "-y",
+      "<output>"
+     ],
+     60
+    ]
+   ],
+   "duration": 50,
+   "error": "TimeoutExpired",
+   "target": null,
+   "text": "Command '['ffmpeg-bin', '-hide_banner', '-loglevel', 'error', '-nostdin', '-ss', '17.500', '-i', 'http://127.0.0.1:5555/video', '-an', '-sn', '-frames:v', '1', '-vf', 'scale=640:360:force_original_aspect_ratio=decrease', '-q:v', '5', '-y', '<output>']' timed out after 60 seconds",
+   "timeout": true
+  }
+ ],
+ "url": "http://127.0.0.1:5555/video"
+}

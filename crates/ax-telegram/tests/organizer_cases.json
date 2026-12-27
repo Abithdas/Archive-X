@@ -1,0 +1,7401 @@
+{
+ "keys": [
+  [
+   "",
+   ""
+  ],
+  [
+   "  ",
+   ""
+  ],
+  [
+   "Clip.mp4",
+   "clip"
+  ],
+  [
+   "Clip.mp4.jpg",
+   "clip"
+  ],
+  [
+   "Clip_mp4.jpg",
+   "clip"
+  ],
+  [
+   "clip.jpg",
+   "clip"
+  ],
+  [
+   "Clip - Thumbnail.JPEG",
+   "clip"
+  ],
+  [
+   "clip_thumb.png",
+   "clip"
+  ],
+  [
+   "clip.mkv.poster.jpg",
+   "clip"
+  ],
+  [
+   "a/b/Clip.mp4",
+   "clip"
+  ],
+  [
+   "Clip.preview",
+   "clip"
+  ],
+  [
+   "x.verylong",
+   "x_verylong"
+  ],
+  [
+   "x.ab",
+   "x"
+  ],
+  [
+   "Ünïcode Name.mp4",
+   "n_code_name"
+  ],
+  [
+   "clip.mpeg2",
+   "clip"
+  ],
+  [
+   "clip mpeg2.jpg",
+   "clip"
+  ],
+  [
+   "...",
+   ""
+  ],
+  [
+   "__a__b__",
+   "a_b"
+  ],
+  [
+   "clip\n.jpg",
+   "clip"
+  ],
+  [
+   "clip thumb\n.jpg",
+   "clip"
+  ],
+  [
+   "clip.ts.jpg",
+   "clip"
+  ],
+  [
+   "clip.mp4 .jpg",
+   "clip_mp4"
+  ],
+  [
+   "x.abcde",
+   "x"
+  ],
+  [
+   "x.abcdef",
+   "x_abcdef"
+  ]
+ ],
+ "matches": [
+  [
+   "Clip.mp4",
+   "Clip.mp4.jpg",
+   true,
+   true
+  ],
+  [
+   "Clip.mp4",
+   "clip.jpg",
+   true,
+   true
+  ],
+  [
+   "Clip.mp4",
+   "Clip_mp4.jpg",
+   true,
+   true
+  ],
+  [
+   "Clip.mp4",
+   "clip mp4.jpg",
+   true,
+   true
+  ],
+  [
+   "Clip.mp4",
+   "Clip",
+   true,
+   true
+  ],
+  [
+   "Clip.mp4",
+   "Other.jpg",
+   false,
+   false
+  ],
+  [
+   "Clip.mp4",
+   "",
+   false,
+   false
+  ],
+  [
+   "Clip.mp4",
+   "Clip - thumbnail.png",
+   false,
+   true
+  ],
+  [
+   "My Video.mkv",
+   "my_video.jpg",
+   true,
+   true
+  ],
+  [
+   "My Video.mkv",
+   "My-Video_mkv.jpg",
+   true,
+   true
+  ],
+  [
+   "a/b/c.mp4",
+   "c.jpg",
+   true,
+   true
+  ],
+  [
+   "x.mp4",
+   "x.mp4.png",
+   false,
+   true
+  ],
+  [
+   "telegram_5.mp4",
+   "telegram_5.jpg",
+   true,
+   true
+  ],
+  [
+   "clip.mpeg2",
+   "clip.mpeg2.jpg",
+   true,
+   true
+  ],
+  [
+   "clip.mpeg2",
+   "clip_mpeg.jpg",
+   false,
+   true
+  ],
+  [
+   "Clip.mp4",
+   "   ",
+   false,
+   false
+  ],
+  [
+   "",
+   "a.jpg",
+   false,
+   false
+  ],
+  [
+   "clip.MP4",
+   "clip_MP4.jpg",
+   true,
+   true
+  ],
+  [
+   "....mp4",
+   "...",
+   false,
+   false
+  ]
+ ],
+ "messages": [
+  {
+   "document": [
+    "DocumentAttributeVideo"
+   ],
+   "file": {
+    "mime": "video/mp4",
+    "name": "Clip.mp4"
+   },
+   "id": 1,
+   "image_filename": "Clip.mp4",
+   "mime": "video/mp4",
+   "safe_video_name": "Clip.mp4",
+   "thumbnail_candidate": false,
+   "thumbnail_document": false,
+   "video": true,
+   "video_candidate": true
+  },
+  {
+   "document": [
+    "DocumentAttributeFilename"
+   ],
+   "file": {
+    "mime": "image/jpeg",
+    "name": " Clip.jpg "
+   },
+   "id": 2,
+   "image_filename": "Clip.jpg",
+   "mime": "image/jpeg",
+   "safe_video_name": " Clip.jpg .mp4",
+   "thumbnail_candidate": true,
+   "thumbnail_document": true,
+   "video_candidate": false
+  },
+  {
+   "file": {
+    "mime": "image/jpeg",
+    "name": null
+   },
+   "id": 3,
+   "image_filename": "",
+   "mime": "image/jpeg",
+   "photo": true,
+   "safe_video_name": "telegram_3.mp4",
+   "thumbnail_candidate": true,
+   "thumbnail_document": false,
+   "video_candidate": false
+  },
+  {
+   "document": [],
+   "file": {
+    "mime": "image/jpeg",
+    "name": "p.jpg"
+   },
+   "id": 4,
+   "image_filename": "p.jpg",
+   "mime": "image/jpeg",
+   "photo": true,
+   "safe_video_name": "p.jpg.mp4",
+   "thumbnail_candidate": true,
+   "thumbnail_document": false,
+   "video_candidate": false
+  },
+  {
+   "document": [],
+   "file": {
+    "mime": "Video/X-Matroska",
+    "name": "a.BIN"
+   },
+   "id": 5,
+   "image_filename": "a.BIN",
+   "mime": "video/x-matroska",
+   "safe_video_name": "a.BIN.mp4",
+   "thumbnail_candidate": false,
+   "thumbnail_document": false,
+   "video_candidate": true
+  },
+  {
+   "document": [
+    "DocumentAttributeVideo"
+   ],
+   "file": {
+    "mime": "application/octet-stream",
+    "name": "a.bin"
+   },
+   "id": 6,
+   "image_filename": "a.bin",
+   "mime": "application/octet-stream",
+   "safe_video_name": "a.bin.mp4",
+   "thumbnail_candidate": false,
+   "thumbnail_document": false,
+   "video_candidate": true
+  },
+  {
+   "document": [],
+   "file": {
+    "mime": "application/octet-stream",
+    "name": "Movie.MKV"
+   },
+   "id": 7,
+   "image_filename": "Movie.MKV",
+   "mime": "application/octet-stream",
+   "safe_video_name": "Movie.MKV",
+   "thumbnail_candidate": false,
+   "thumbnail_document": false,
+   "video_candidate": true
+  },
+  {
+   "document": [],
+   "file": {
+    "mime": "",
+    "name": "pic.GIF"
+   },
+   "id": 8,
+   "image_filename": "pic.GIF",
+   "mime": "",
+   "safe_video_name": "pic.GIF.mp4",
+   "thumbnail_candidate": true,
+   "thumbnail_document": true,
+   "video_candidate": false
+  },
+  {
+   "document": [],
+   "file": {
+    "mime": "image/png",
+    "name": ""
+   },
+   "id": 9,
+   "image_filename": "",
+   "mime": "image/png",
+   "safe_video_name": "telegram_9.mp4",
+   "thumbnail_candidate": false,
+   "thumbnail_document": true,
+   "video_candidate": false
+  },
+  {
+   "document": [],
+   "file": {
+    "mime": "text/plain",
+    "name": "notes.txt"
+   },
+   "id": 10,
+   "image_filename": "notes.txt",
+   "mime": "text/plain",
+   "safe_video_name": "notes.txt.mp4",
+   "thumbnail_candidate": false,
+   "thumbnail_document": false,
+   "video_candidate": false
+  },
+  {
+   "document": [],
+   "file": null,
+   "id": 11,
+   "image_filename": "",
+   "mime": "",
+   "safe_video_name": "telegram_11.mp4",
+   "thumbnail_candidate": false,
+   "thumbnail_document": false,
+   "video_candidate": false
+  },
+  {
+   "file": {
+    "mime": "video/mp4",
+    "name": "x.mp4"
+   },
+   "id": 12,
+   "image_filename": "x.mp4",
+   "mime": "video/mp4",
+   "safe_video_name": "x.mp4",
+   "thumbnail_candidate": false,
+   "thumbnail_document": false,
+   "video_candidate": false
+  },
+  {
+   "document": [],
+   "file": {
+    "mime": null,
+    "name": null
+   },
+   "id": 13,
+   "image_filename": "",
+   "mime": "",
+   "safe_video_name": "telegram_13.mp4",
+   "thumbnail_candidate": false,
+   "thumbnail_document": false,
+   "video_candidate": false
+  },
+  {
+   "document": [
+    "DocumentAttributeImageSize"
+   ],
+   "file": {
+    "mime": "application/octet-stream",
+    "name": "shot.tiff"
+   },
+   "id": 14,
+   "image_filename": "shot.tiff",
+   "mime": "application/octet-stream",
+   "safe_video_name": "shot.tiff.mp4",
+   "thumbnail_candidate": false,
+   "thumbnail_document": false,
+   "video_candidate": false
+  },
+  {
+   "file": null,
+   "id": 15,
+   "image_filename": "",
+   "mime": "",
+   "safe_video_name": "telegram_15.mp4",
+   "thumbnail_candidate": false,
+   "thumbnail_document": false,
+   "video": true,
+   "video_candidate": true
+  },
+  {
+   "document": [],
+   "file": {
+    "mime": null,
+    "name": "dir/x.webp"
+   },
+   "id": 16,
+   "image_filename": "dir/x.webp",
+   "mime": "",
+   "safe_video_name": "dir/x.webp.mp4",
+   "thumbnail_candidate": true,
+   "thumbnail_document": true,
+   "video_candidate": false
+  }
+ ],
+ "normalized": [
+  [
+   "",
+   ""
+  ],
+  [
+   " A.JPG ",
+   "a"
+  ],
+  [
+   "a.jpg.jpg",
+   "a_jpg"
+  ],
+  [
+   "a b-c.jpg",
+   "a_b_c"
+  ],
+  [
+   "a.png",
+   "a_png"
+  ],
+  [
+   "__x__",
+   "x"
+  ],
+  [
+   "Ü.jpg",
+   ""
+  ]
+ ],
+ "scans": [
+  {
+   "images": [],
+   "label": "empty",
+   "lines": [
+    [
+     "\n====================================================================================================",
+     "\n"
+    ],
+    [
+     " TELEGRAM CHANNEL ORGANIZER — FULL CHANNEL AUDIT",
+     "\n"
+    ],
+    [
+     "====================================================================================================",
+     "\n"
+    ],
+    [
+     "Scanning: OLDEST -> NEWEST",
+     "\n"
+    ],
+    [
+     "Relevant messages are retained in memory; unrelated channel history is streamed and discarded.",
+     "\n"
+    ],
+    [
+     "Thumbnail matching uses indexed canonical names plus an immediate-next-message fallback.",
+     "\n"
+    ],
+    [
+     "",
+     "\n"
+    ],
+    [
+     "\nSCAN COMPLETE",
+     "\n"
+    ],
+    [
+     "  Messages scanned             : 0",
+     "\n"
+    ],
+    [
+     "  Video/video-document found  : 0",
+     "\n"
+    ],
+    [
+     "  Videos with thumbnail       : 0",
+     "\n"
+    ],
+    [
+     "  Videos without thumbnail    : 0",
+     "\n"
+    ],
+    [
+     "  Orphan named image documents: 0",
+     "\n"
+    ],
+    [
+     "  Orphan Telegram photos      : 0",
+     "\n"
+    ],
+    [
+     "  Scan time                   : 0.5s",
+     "\n"
+    ]
+   ],
+   "matches": [],
+   "messages": [],
+   "missing": [],
+   "orphan_images": [],
+   "orphan_named_docs": [],
+   "orphan_photos": [],
+   "stats": {
+    "elapsed_seconds": 0.5,
+    "matched": 0,
+    "messages_scanned": 0,
+    "missing": 0,
+    "orphan_images": 0,
+    "orphan_named_docs": 0,
+    "orphan_photos": 0,
+    "videos": 0
+   },
+   "videos": []
+  },
+  {
+   "images": [
+    2,
+    4,
+    7,
+    20,
+    21
+   ],
+   "label": "named and next",
+   "lines": [
+    [
+     "\n====================================================================================================",
+     "\n"
+    ],
+    [
+     " TELEGRAM CHANNEL ORGANIZER — FULL CHANNEL AUDIT",
+     "\n"
+    ],
+    [
+     "====================================================================================================",
+     "\n"
+    ],
+    [
+     "Scanning: OLDEST -> NEWEST",
+     "\n"
+    ],
+    [
+     "Relevant messages are retained in memory; unrelated channel history is streamed and discarded.",
+     "\n"
+    ],
+    [
+     "Thumbnail matching uses indexed canonical names plus an immediate-next-message fallback.",
+     "\n"
+    ],
+    [
+     "\rScanned: 4 | Videos: 2 | Images/photos: 2",
+     ""
+    ],
+    [
+     "\rScanned: 8 | Videos: 4 | Images/photos: 3",
+     ""
+    ],
+    [
+     "",
+     "\n"
+    ],
+    [
+     "\nSCAN COMPLETE",
+     "\n"
+    ],
+    [
+     "  Messages scanned             : 12",
+     "\n"
+    ],
+    [
+     "  Video/video-document found  : 5",
+     "\n"
+    ],
+    [
+     "  Videos with thumbnail       : 3",
+     "\n"
+    ],
+    [
+     "  Videos without thumbnail    : 2",
+     "\n"
+    ],
+    [
+     "  Orphan named image documents: 1",
+     "\n"
+    ],
+    [
+     "  Orphan Telegram photos      : 1",
+     "\n"
+    ],
+    [
+     "  Scan time                   : 6.0s",
+     "\n"
+    ]
+   ],
+   "matches": [
+    [
+     1,
+     2
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "messages": [
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "A.mp4"
+     },
+     "id": 1,
+     "image_filename": "A.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "A.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "A.jpg"
+     },
+     "id": 2,
+     "image_filename": "A.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "A.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "B.mp4"
+     },
+     "id": 3,
+     "image_filename": "B.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "B.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 4,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_4.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "C.mp4"
+     },
+     "id": 5,
+     "image_filename": "C.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "C.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": null,
+     "id": 6,
+     "image_filename": "",
+     "mime": "",
+     "safe_video_name": "telegram_6.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "C.mp4.jpg"
+     },
+     "id": 7,
+     "image_filename": "C.mp4.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "C.mp4.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "D.mp4"
+     },
+     "id": 9,
+     "image_filename": "D.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "D.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "orphan.jpg"
+     },
+     "id": 20,
+     "image_filename": "orphan.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "orphan.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 21,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_21.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    null,
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "E.mp4"
+     },
+     "id": 30,
+     "image_filename": "E.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "E.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    }
+   ],
+   "missing": [
+    9,
+    30
+   ],
+   "orphan_images": [
+    20,
+    21
+   ],
+   "orphan_named_docs": [
+    20
+   ],
+   "orphan_photos": [
+    21
+   ],
+   "stats": {
+    "elapsed_seconds": 6.0,
+    "matched": 3,
+    "messages_scanned": 12,
+    "missing": 2,
+    "orphan_images": 2,
+    "orphan_named_docs": 1,
+    "orphan_photos": 1,
+    "videos": 5
+   },
+   "videos": [
+    1,
+    3,
+    5,
+    9,
+    30
+   ]
+  },
+  {
+   "images": [
+    1,
+    12,
+    50
+   ],
+   "label": "the nearest of several",
+   "lines": [
+    [
+     "\n====================================================================================================",
+     "\n"
+    ],
+    [
+     " TELEGRAM CHANNEL ORGANIZER — FULL CHANNEL AUDIT",
+     "\n"
+    ],
+    [
+     "====================================================================================================",
+     "\n"
+    ],
+    [
+     "Scanning: OLDEST -> NEWEST",
+     "\n"
+    ],
+    [
+     "Relevant messages are retained in memory; unrelated channel history is streamed and discarded.",
+     "\n"
+    ],
+    [
+     "Thumbnail matching uses indexed canonical names plus an immediate-next-message fallback.",
+     "\n"
+    ],
+    [
+     "\rScanned: 4 | Videos: 2 | Images/photos: 2",
+     ""
+    ],
+    [
+     "",
+     "\n"
+    ],
+    [
+     "\nSCAN COMPLETE",
+     "\n"
+    ],
+    [
+     "  Messages scanned             : 5",
+     "\n"
+    ],
+    [
+     "  Video/video-document found  : 2",
+     "\n"
+    ],
+    [
+     "  Videos with thumbnail       : 2",
+     "\n"
+    ],
+    [
+     "  Videos without thumbnail    : 0",
+     "\n"
+    ],
+    [
+     "  Orphan named image documents: 1",
+     "\n"
+    ],
+    [
+     "  Orphan Telegram photos      : 0",
+     "\n"
+    ],
+    [
+     "  Scan time                   : 3.0s",
+     "\n"
+    ]
+   ],
+   "matches": [
+    [
+     10,
+     12
+    ],
+    [
+     30,
+     50
+    ]
+   ],
+   "messages": [
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "F.jpg"
+     },
+     "id": 1,
+     "image_filename": "F.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "F.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "F.mp4"
+     },
+     "id": 10,
+     "image_filename": "F.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "F.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "F_mp4.jpg"
+     },
+     "id": 12,
+     "image_filename": "F_mp4.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "F_mp4.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "F.mp4"
+     },
+     "id": 30,
+     "image_filename": "F.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "F.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "F.mp4.jpg"
+     },
+     "id": 50,
+     "image_filename": "F.mp4.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "F.mp4.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    }
+   ],
+   "missing": [],
+   "orphan_images": [
+    1
+   ],
+   "orphan_named_docs": [
+    1
+   ],
+   "orphan_photos": [],
+   "stats": {
+    "elapsed_seconds": 3.0,
+    "matched": 2,
+    "messages_scanned": 5,
+    "missing": 0,
+    "orphan_images": 1,
+    "orphan_named_docs": 1,
+    "orphan_photos": 0,
+    "videos": 2
+   },
+   "videos": [
+    10,
+    30
+   ]
+  },
+  {
+   "images": [
+    3
+   ],
+   "label": "a taken picture is not reused",
+   "lines": [
+    [
+     "\n====================================================================================================",
+     "\n"
+    ],
+    [
+     " TELEGRAM CHANNEL ORGANIZER — FULL CHANNEL AUDIT",
+     "\n"
+    ],
+    [
+     "====================================================================================================",
+     "\n"
+    ],
+    [
+     "Scanning: OLDEST -> NEWEST",
+     "\n"
+    ],
+    [
+     "Relevant messages are retained in memory; unrelated channel history is streamed and discarded.",
+     "\n"
+    ],
+    [
+     "Thumbnail matching uses indexed canonical names plus an immediate-next-message fallback.",
+     "\n"
+    ],
+    [
+     "",
+     "\n"
+    ],
+    [
+     "\nSCAN COMPLETE",
+     "\n"
+    ],
+    [
+     "  Messages scanned             : 3",
+     "\n"
+    ],
+    [
+     "  Video/video-document found  : 2",
+     "\n"
+    ],
+    [
+     "  Videos with thumbnail       : 1",
+     "\n"
+    ],
+    [
+     "  Videos without thumbnail    : 1",
+     "\n"
+    ],
+    [
+     "  Orphan named image documents: 0",
+     "\n"
+    ],
+    [
+     "  Orphan Telegram photos      : 0",
+     "\n"
+    ],
+    [
+     "  Scan time                   : 2.0s",
+     "\n"
+    ]
+   ],
+   "matches": [
+    [
+     1,
+     3
+    ]
+   ],
+   "messages": [
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "G.mp4"
+     },
+     "id": 1,
+     "image_filename": "G.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "G.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "G.mp4"
+     },
+     "id": 2,
+     "image_filename": "G.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "G.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "G.jpg"
+     },
+     "id": 3,
+     "image_filename": "G.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "G.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    }
+   ],
+   "missing": [
+    2
+   ],
+   "orphan_images": [],
+   "orphan_named_docs": [],
+   "orphan_photos": [],
+   "stats": {
+    "elapsed_seconds": 2.0,
+    "matched": 1,
+    "messages_scanned": 3,
+    "missing": 1,
+    "orphan_images": 0,
+    "orphan_named_docs": 0,
+    "orphan_photos": 0,
+    "videos": 2
+   },
+   "videos": [
+    1,
+    2
+   ]
+  },
+  {
+   "images": [
+    2,
+    9
+   ],
+   "label": "an image without a name pairs only as the next message",
+   "lines": [
+    [
+     "\n====================================================================================================",
+     "\n"
+    ],
+    [
+     " TELEGRAM CHANNEL ORGANIZER — FULL CHANNEL AUDIT",
+     "\n"
+    ],
+    [
+     "====================================================================================================",
+     "\n"
+    ],
+    [
+     "Scanning: OLDEST -> NEWEST",
+     "\n"
+    ],
+    [
+     "Relevant messages are retained in memory; unrelated channel history is streamed and discarded.",
+     "\n"
+    ],
+    [
+     "Thumbnail matching uses indexed canonical names plus an immediate-next-message fallback.",
+     "\n"
+    ],
+    [
+     "\rScanned: 4 | Videos: 2 | Images/photos: 2",
+     ""
+    ],
+    [
+     "",
+     "\n"
+    ],
+    [
+     "\nSCAN COMPLETE",
+     "\n"
+    ],
+    [
+     "  Messages scanned             : 4",
+     "\n"
+    ],
+    [
+     "  Video/video-document found  : 2",
+     "\n"
+    ],
+    [
+     "  Videos with thumbnail       : 1",
+     "\n"
+    ],
+    [
+     "  Videos without thumbnail    : 1",
+     "\n"
+    ],
+    [
+     "  Orphan named image documents: 0",
+     "\n"
+    ],
+    [
+     "  Orphan Telegram photos      : 0",
+     "\n"
+    ],
+    [
+     "  Scan time                   : 2.5s",
+     "\n"
+    ]
+   ],
+   "matches": [
+    [
+     1,
+     2
+    ]
+   ],
+   "messages": [
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "H.mp4"
+     },
+     "id": 1,
+     "image_filename": "H.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "H.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [],
+     "file": {
+      "mime": "image/png",
+      "name": ""
+     },
+     "id": 2,
+     "image_filename": "",
+     "mime": "image/png",
+     "safe_video_name": "telegram_2.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "I.mp4"
+     },
+     "id": 5,
+     "image_filename": "I.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "I.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [],
+     "file": {
+      "mime": "image/png",
+      "name": ""
+     },
+     "id": 9,
+     "image_filename": "",
+     "mime": "image/png",
+     "safe_video_name": "telegram_9.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": true,
+     "video_candidate": false
+    }
+   ],
+   "missing": [
+    5
+   ],
+   "orphan_images": [],
+   "orphan_named_docs": [],
+   "orphan_photos": [],
+   "stats": {
+    "elapsed_seconds": 2.5,
+    "matched": 1,
+    "messages_scanned": 4,
+    "missing": 1,
+    "orphan_images": 0,
+    "orphan_named_docs": 0,
+    "orphan_photos": 0,
+    "videos": 2
+   },
+   "videos": [
+    1,
+    5
+   ]
+  },
+  {
+   "images": [
+    9,
+    40
+   ],
+   "label": "plain names",
+   "lines": [
+    [
+     "\n====================================================================================================",
+     "\n"
+    ],
+    [
+     " TELEGRAM CHANNEL ORGANIZER — FULL CHANNEL AUDIT",
+     "\n"
+    ],
+    [
+     "====================================================================================================",
+     "\n"
+    ],
+    [
+     "Scanning: OLDEST -> NEWEST",
+     "\n"
+    ],
+    [
+     "Relevant messages are retained in memory; unrelated channel history is streamed and discarded.",
+     "\n"
+    ],
+    [
+     "Thumbnail matching uses indexed canonical names plus an immediate-next-message fallback.",
+     "\n"
+    ],
+    [
+     "\rScanned: 4 | Videos: 2 | Images/photos: 2",
+     ""
+    ],
+    [
+     "",
+     "\n"
+    ],
+    [
+     "\nSCAN COMPLETE",
+     "\n"
+    ],
+    [
+     "  Messages scanned             : 4",
+     "\n"
+    ],
+    [
+     "  Video/video-document found  : 2",
+     "\n"
+    ],
+    [
+     "  Videos with thumbnail       : 2",
+     "\n"
+    ],
+    [
+     "  Videos without thumbnail    : 0",
+     "\n"
+    ],
+    [
+     "  Orphan named image documents: 0",
+     "\n"
+    ],
+    [
+     "  Orphan Telegram photos      : 0",
+     "\n"
+    ],
+    [
+     "  Scan time                   : 2.5s",
+     "\n"
+    ]
+   ],
+   "matches": [
+    [
+     1,
+     9
+    ],
+    [
+     10,
+     40
+    ]
+   ],
+   "messages": [
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "My Movie (2020).mkv"
+     },
+     "id": 1,
+     "image_filename": "My Movie (2020).mkv",
+     "mime": "video/mp4",
+     "safe_video_name": "My Movie (2020).mkv",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "my_movie_2020_thumbnail.jpg"
+     },
+     "id": 9,
+     "image_filename": "my_movie_2020_thumbnail.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "my_movie_2020_thumbnail.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Other.mp4"
+     },
+     "id": 10,
+     "image_filename": "Other.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "Other.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Other - Poster.png"
+     },
+     "id": 40,
+     "image_filename": "Other - Poster.png",
+     "mime": "image/jpeg",
+     "safe_video_name": "Other - Poster.png.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    }
+   ],
+   "missing": [],
+   "orphan_images": [],
+   "orphan_named_docs": [],
+   "orphan_photos": [],
+   "stats": {
+    "elapsed_seconds": 2.5,
+    "matched": 2,
+    "messages_scanned": 4,
+    "missing": 0,
+    "orphan_images": 0,
+    "orphan_named_docs": 0,
+    "orphan_photos": 0,
+    "videos": 2
+   },
+   "videos": [
+    1,
+    10
+   ]
+  },
+  {
+   "images": [
+    2,
+    4
+   ],
+   "label": "videos sent as files",
+   "lines": [
+    [
+     "\n====================================================================================================",
+     "\n"
+    ],
+    [
+     " TELEGRAM CHANNEL ORGANIZER — FULL CHANNEL AUDIT",
+     "\n"
+    ],
+    [
+     "====================================================================================================",
+     "\n"
+    ],
+    [
+     "Scanning: OLDEST -> NEWEST",
+     "\n"
+    ],
+    [
+     "Relevant messages are retained in memory; unrelated channel history is streamed and discarded.",
+     "\n"
+    ],
+    [
+     "Thumbnail matching uses indexed canonical names plus an immediate-next-message fallback.",
+     "\n"
+    ],
+    [
+     "\rScanned: 4 | Videos: 2 | Images/photos: 2",
+     ""
+    ],
+    [
+     "",
+     "\n"
+    ],
+    [
+     "\nSCAN COMPLETE",
+     "\n"
+    ],
+    [
+     "  Messages scanned             : 4",
+     "\n"
+    ],
+    [
+     "  Video/video-document found  : 2",
+     "\n"
+    ],
+    [
+     "  Videos with thumbnail       : 2",
+     "\n"
+    ],
+    [
+     "  Videos without thumbnail    : 0",
+     "\n"
+    ],
+    [
+     "  Orphan named image documents: 0",
+     "\n"
+    ],
+    [
+     "  Orphan Telegram photos      : 0",
+     "\n"
+    ],
+    [
+     "  Scan time                   : 2.5s",
+     "\n"
+    ]
+   ],
+   "matches": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "messages": [
+    {
+     "document": [],
+     "file": {
+      "mime": "application/octet-stream",
+      "name": "K.mkv"
+     },
+     "id": 1,
+     "image_filename": "K.mkv",
+     "mime": "application/octet-stream",
+     "safe_video_name": "K.mkv",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "K.jpg"
+     },
+     "id": 2,
+     "image_filename": "K.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "K.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "application/octet-stream",
+      "name": "L.bin"
+     },
+     "id": 3,
+     "image_filename": "L.bin",
+     "mime": "application/octet-stream",
+     "safe_video_name": "L.bin.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "L.bin.jpg"
+     },
+     "id": 4,
+     "image_filename": "L.bin.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "L.bin.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    }
+   ],
+   "missing": [],
+   "orphan_images": [],
+   "orphan_named_docs": [],
+   "orphan_photos": [],
+   "stats": {
+    "elapsed_seconds": 2.5,
+    "matched": 2,
+    "messages_scanned": 4,
+    "missing": 0,
+    "orphan_images": 0,
+    "orphan_named_docs": 0,
+    "orphan_photos": 0,
+    "videos": 2
+   },
+   "videos": [
+    1,
+    3
+   ]
+  },
+  {
+   "images": [
+    1,
+    4,
+    5,
+    7,
+    20,
+    22,
+    23,
+    26,
+    32,
+    36,
+    39,
+    47,
+    51,
+    53,
+    57,
+    58,
+    64,
+    65,
+    66,
+    68,
+    74,
+    76,
+    80,
+    84,
+    85
+   ],
+   "label": "random 1",
+   "lines": [
+    [
+     "\n====================================================================================================",
+     "\n"
+    ],
+    [
+     " TELEGRAM CHANNEL ORGANIZER — FULL CHANNEL AUDIT",
+     "\n"
+    ],
+    [
+     "====================================================================================================",
+     "\n"
+    ],
+    [
+     "Scanning: OLDEST -> NEWEST",
+     "\n"
+    ],
+    [
+     "Relevant messages are retained in memory; unrelated channel history is streamed and discarded.",
+     "\n"
+    ],
+    [
+     "Thumbnail matching uses indexed canonical names plus an immediate-next-message fallback.",
+     "\n"
+    ],
+    [
+     "\rScanned: 4 | Videos: 1 | Images/photos: 3",
+     ""
+    ],
+    [
+     "\rScanned: 9 | Videos: 4 | Images/photos: 4",
+     ""
+    ],
+    [
+     "\rScanned: 13 | Videos: 4 | Images/photos: 7",
+     ""
+    ],
+    [
+     "\rScanned: 19 | Videos: 5 | Images/photos: 10",
+     ""
+    ],
+    [
+     "\rScanned: 23 | Videos: 8 | Images/photos: 11",
+     ""
+    ],
+    [
+     "\rScanned: 27 | Videos: 9 | Images/photos: 14",
+     ""
+    ],
+    [
+     "\rScanned: 31 | Videos: 10 | Images/photos: 17",
+     ""
+    ],
+    [
+     "\rScanned: 36 | Videos: 10 | Images/photos: 21",
+     ""
+    ],
+    [
+     "\rScanned: 40 | Videos: 10 | Images/photos: 25",
+     ""
+    ],
+    [
+     "",
+     "\n"
+    ],
+    [
+     "\nSCAN COMPLETE",
+     "\n"
+    ],
+    [
+     "  Messages scanned             : 40",
+     "\n"
+    ],
+    [
+     "  Video/video-document found  : 10",
+     "\n"
+    ],
+    [
+     "  Videos with thumbnail       : 8",
+     "\n"
+    ],
+    [
+     "  Videos without thumbnail    : 2",
+     "\n"
+    ],
+    [
+     "  Orphan named image documents: 7",
+     "\n"
+    ],
+    [
+     "  Orphan Telegram photos      : 8",
+     "\n"
+    ],
+    [
+     "  Scan time                   : 18.5s",
+     "\n"
+    ]
+   ],
+   "matches": [
+    [
+     2,
+     22
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     14,
+     7
+    ],
+    [
+     18,
+     47
+    ],
+    [
+     43,
+     58
+    ],
+    [
+     45,
+     68
+    ],
+    [
+     31,
+     32
+    ],
+    [
+     52,
+     53
+    ]
+   ],
+   "messages": [
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.mp4.jpg"
+     },
+     "id": 1,
+     "image_filename": "Alpha.mp4.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.mp4.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 2,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "beta.jpg"
+     },
+     "id": 4,
+     "image_filename": "beta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "beta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "other.jpg"
+     },
+     "id": 5,
+     "image_filename": "other.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "other.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.jpg"
+     },
+     "id": 7,
+     "image_filename": "Alpha.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Beta.mkv"
+     },
+     "id": 9,
+     "image_filename": "Beta.mkv",
+     "mime": "video/mp4",
+     "safe_video_name": "Beta.mkv",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    null,
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Alpha.mp4"
+     },
+     "id": 14,
+     "image_filename": "Alpha.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "Alpha.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 18,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": null,
+     "id": 19,
+     "image_filename": "",
+     "mime": "",
+     "safe_video_name": "telegram_19.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": ""
+     },
+     "id": 20,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "safe_video_name": "telegram_20.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Delta.jpg"
+     },
+     "id": 22,
+     "image_filename": "Delta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Delta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": ""
+     },
+     "id": 23,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "safe_video_name": "telegram_23.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    null,
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 26,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_26.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    null,
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "gamma.mp4"
+     },
+     "id": 31,
+     "image_filename": "gamma.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "gamma.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "other.jpg"
+     },
+     "id": 32,
+     "image_filename": "other.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "other.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 36,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_36.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "video/mp4",
+      "name": null
+     },
+     "id": 37,
+     "image_filename": "",
+     "mime": "video/mp4",
+     "safe_video_name": "telegram_37.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 39,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_39.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Alpha.mp4"
+     },
+     "id": 43,
+     "image_filename": "Alpha.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "Alpha.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 45,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Delta.jpg"
+     },
+     "id": 47,
+     "image_filename": "Delta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Delta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 51,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_51.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "video/mp4",
+      "name": null
+     },
+     "id": 52,
+     "image_filename": "",
+     "mime": "video/mp4",
+     "safe_video_name": "telegram_52.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 53,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_53.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 57,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_57.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.jpg"
+     },
+     "id": 58,
+     "image_filename": "Alpha.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "video/mp4",
+      "name": null
+     },
+     "id": 60,
+     "image_filename": "",
+     "mime": "video/mp4",
+     "safe_video_name": "telegram_60.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Beta_mkv.jpg"
+     },
+     "id": 64,
+     "image_filename": "Beta_mkv.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Beta_mkv.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.jpg"
+     },
+     "id": 65,
+     "image_filename": "Alpha.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "beta.jpg"
+     },
+     "id": 66,
+     "image_filename": "beta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "beta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Delta.jpg"
+     },
+     "id": 68,
+     "image_filename": "Delta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Delta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    null,
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.jpg"
+     },
+     "id": 74,
+     "image_filename": "Alpha.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 76,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_76.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 80,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_80.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 84,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_84.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.jpg"
+     },
+     "id": 85,
+     "image_filename": "Alpha.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    }
+   ],
+   "missing": [
+    37,
+    60
+   ],
+   "orphan_images": [
+    1,
+    5,
+    64,
+    65,
+    66,
+    74,
+    85,
+    26,
+    36,
+    39,
+    51,
+    57,
+    76,
+    80,
+    84
+   ],
+   "orphan_named_docs": [
+    1,
+    5,
+    64,
+    65,
+    66,
+    74,
+    85
+   ],
+   "orphan_photos": [
+    26,
+    36,
+    39,
+    51,
+    57,
+    76,
+    80,
+    84
+   ],
+   "stats": {
+    "elapsed_seconds": 18.5,
+    "matched": 8,
+    "messages_scanned": 40,
+    "missing": 2,
+    "orphan_images": 15,
+    "orphan_named_docs": 7,
+    "orphan_photos": 8,
+    "videos": 10
+   },
+   "videos": [
+    2,
+    9,
+    14,
+    18,
+    31,
+    37,
+    43,
+    45,
+    52,
+    60
+   ]
+  },
+  {
+   "images": [
+    2,
+    3,
+    7,
+    9,
+    24,
+    30,
+    34,
+    36,
+    41,
+    45,
+    51,
+    53,
+    57,
+    58,
+    59,
+    68,
+    69,
+    74,
+    75,
+    77,
+    82,
+    83,
+    85,
+    89,
+    91,
+    99,
+    101,
+    102,
+    103,
+    108,
+    110,
+    113,
+    116,
+    119,
+    120,
+    124,
+    128,
+    131,
+    132,
+    134,
+    138,
+    142,
+    145,
+    148,
+    149,
+    157,
+    160
+   ],
+   "label": "random 2",
+   "lines": [
+    [
+     "\n====================================================================================================",
+     "\n"
+    ],
+    [
+     " TELEGRAM CHANNEL ORGANIZER — FULL CHANNEL AUDIT",
+     "\n"
+    ],
+    [
+     "====================================================================================================",
+     "\n"
+    ],
+    [
+     "Scanning: OLDEST -> NEWEST",
+     "\n"
+    ],
+    [
+     "Relevant messages are retained in memory; unrelated channel history is streamed and discarded.",
+     "\n"
+    ],
+    [
+     "Thumbnail matching uses indexed canonical names plus an immediate-next-message fallback.",
+     "\n"
+    ],
+    [
+     "\rScanned: 4 | Videos: 1 | Images/photos: 3",
+     ""
+    ],
+    [
+     "\rScanned: 10 | Videos: 3 | Images/photos: 5",
+     ""
+    ],
+    [
+     "\rScanned: 14 | Videos: 5 | Images/photos: 7",
+     ""
+    ],
+    [
+     "\rScanned: 19 | Videos: 6 | Images/photos: 9",
+     ""
+    ],
+    [
+     "\rScanned: 23 | Videos: 7 | Images/photos: 12",
+     ""
+    ],
+    [
+     "\rScanned: 27 | Videos: 8 | Images/photos: 15",
+     ""
+    ],
+    [
+     "\rScanned: 31 | Videos: 10 | Images/photos: 17",
+     ""
+    ],
+    [
+     "\rScanned: 35 | Videos: 12 | Images/photos: 19",
+     ""
+    ],
+    [
+     "\rScanned: 39 | Videos: 13 | Images/photos: 22",
+     ""
+    ],
+    [
+     "\rScanned: 43 | Videos: 15 | Images/photos: 23",
+     ""
+    ],
+    [
+     "\rScanned: 47 | Videos: 16 | Images/photos: 25",
+     ""
+    ],
+    [
+     "\rScanned: 51 | Videos: 19 | Images/photos: 26",
+     ""
+    ],
+    [
+     "\rScanned: 55 | Videos: 20 | Images/photos: 29",
+     ""
+    ],
+    [
+     "\rScanned: 59 | Videos: 21 | Images/photos: 32",
+     ""
+    ],
+    [
+     "\rScanned: 63 | Videos: 24 | Images/photos: 33",
+     ""
+    ],
+    [
+     "\rScanned: 67 | Videos: 25 | Images/photos: 36",
+     ""
+    ],
+    [
+     "\rScanned: 71 | Videos: 28 | Images/photos: 37",
+     ""
+    ],
+    [
+     "\rScanned: 75 | Videos: 29 | Images/photos: 40",
+     ""
+    ],
+    [
+     "\rScanned: 79 | Videos: 30 | Images/photos: 43",
+     ""
+    ],
+    [
+     "\rScanned: 83 | Videos: 32 | Images/photos: 45",
+     ""
+    ],
+    [
+     "\rScanned: 87 | Videos: 35 | Images/photos: 46",
+     ""
+    ],
+    [
+     "",
+     "\n"
+    ],
+    [
+     "\nSCAN COMPLETE",
+     "\n"
+    ],
+    [
+     "  Messages scanned             : 90",
+     "\n"
+    ],
+    [
+     "  Video/video-document found  : 37",
+     "\n"
+    ],
+    [
+     "  Videos with thumbnail       : 23",
+     "\n"
+    ],
+    [
+     "  Videos without thumbnail    : 14",
+     "\n"
+    ],
+    [
+     "  Orphan named image documents: 9",
+     "\n"
+    ],
+    [
+     "  Orphan Telegram photos      : 12",
+     "\n"
+    ],
+    [
+     "  Scan time                   : 44.0s",
+     "\n"
+    ]
+   ],
+   "matches": [
+    [
+     1,
+     2
+    ],
+    [
+     21,
+     3
+    ],
+    [
+     22,
+     99
+    ],
+    [
+     28,
+     24
+    ],
+    [
+     29,
+     34
+    ],
+    [
+     42,
+     51
+    ],
+    [
+     49,
+     120
+    ],
+    [
+     63,
+     30
+    ],
+    [
+     76,
+     77
+    ],
+    [
+     81,
+     145
+    ],
+    [
+     84,
+     91
+    ],
+    [
+     87,
+     85
+    ],
+    [
+     88,
+     75
+    ],
+    [
+     94,
+     103
+    ],
+    [
+     104,
+     102
+    ],
+    [
+     114,
+     113
+    ],
+    [
+     115,
+     119
+    ],
+    [
+     126,
+     134
+    ],
+    [
+     127,
+     116
+    ],
+    [
+     147,
+     160
+    ],
+    [
+     156,
+     142
+    ],
+    [
+     161,
+     89
+    ],
+    [
+     73,
+     74
+    ]
+   ],
+   "messages": [
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "gamma.mp4"
+     },
+     "id": 1,
+     "image_filename": "gamma.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "gamma.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "gamma thumb.png"
+     },
+     "id": 2,
+     "image_filename": "gamma thumb.png",
+     "mime": "image/jpeg",
+     "safe_video_name": "gamma thumb.png.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.jpg"
+     },
+     "id": 3,
+     "image_filename": "Alpha.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "other.jpg"
+     },
+     "id": 7,
+     "image_filename": "other.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "other.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 9,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_9.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    null,
+    null,
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Alpha.mp4"
+     },
+     "id": 21,
+     "image_filename": "Alpha.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "Alpha.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "gamma.mp4"
+     },
+     "id": 22,
+     "image_filename": "gamma.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "gamma.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Beta_mkv.jpg"
+     },
+     "id": 24,
+     "image_filename": "Beta_mkv.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Beta_mkv.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Beta.mkv"
+     },
+     "id": 28,
+     "image_filename": "Beta.mkv",
+     "mime": "video/mp4",
+     "safe_video_name": "Beta.mkv",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Beta.mkv"
+     },
+     "id": 29,
+     "image_filename": "Beta.mkv",
+     "mime": "video/mp4",
+     "safe_video_name": "Beta.mkv",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Delta.jpg"
+     },
+     "id": 30,
+     "image_filename": "Delta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Delta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Beta_mkv.jpg"
+     },
+     "id": 34,
+     "image_filename": "Beta_mkv.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Beta_mkv.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 36,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_36.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    null,
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 41,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_41.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 42,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": null,
+     "id": 43,
+     "image_filename": "",
+     "mime": "",
+     "safe_video_name": "telegram_43.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": ""
+     },
+     "id": 45,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "safe_video_name": "telegram_45.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "gamma.mp4"
+     },
+     "id": 49,
+     "image_filename": "gamma.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "gamma.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Delta.jpg"
+     },
+     "id": 51,
+     "image_filename": "Delta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Delta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 53,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_53.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "video/mp4",
+      "name": null
+     },
+     "id": 55,
+     "image_filename": "",
+     "mime": "video/mp4",
+     "safe_video_name": "telegram_55.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "beta.jpg"
+     },
+     "id": 57,
+     "image_filename": "beta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "beta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 58,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_58.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 59,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_59.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 63,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "video/mp4",
+      "name": null
+     },
+     "id": 64,
+     "image_filename": "",
+     "mime": "video/mp4",
+     "safe_video_name": "telegram_64.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "other.jpg"
+     },
+     "id": 68,
+     "image_filename": "other.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "other.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": ""
+     },
+     "id": 69,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "safe_video_name": "telegram_69.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "video/mp4",
+      "name": null
+     },
+     "id": 73,
+     "image_filename": "",
+     "mime": "video/mp4",
+     "safe_video_name": "telegram_73.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 74,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_74.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "beta.jpg"
+     },
+     "id": 75,
+     "image_filename": "beta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "beta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Alpha.mp4"
+     },
+     "id": 76,
+     "image_filename": "Alpha.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "Alpha.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.mp4.jpg"
+     },
+     "id": 77,
+     "image_filename": "Alpha.mp4.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.mp4.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "gamma.mp4"
+     },
+     "id": 81,
+     "image_filename": "gamma.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "gamma.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 82,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_82.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.jpg"
+     },
+     "id": 83,
+     "image_filename": "Alpha.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Beta.mkv"
+     },
+     "id": 84,
+     "image_filename": "Beta.mkv",
+     "mime": "video/mp4",
+     "safe_video_name": "Beta.mkv",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.mp4.jpg"
+     },
+     "id": 85,
+     "image_filename": "Alpha.mp4.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.mp4.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": null,
+     "id": 86,
+     "image_filename": "",
+     "mime": "",
+     "safe_video_name": "telegram_86.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Alpha.mp4"
+     },
+     "id": 87,
+     "image_filename": "Alpha.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "Alpha.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Beta.mkv"
+     },
+     "id": 88,
+     "image_filename": "Beta.mkv",
+     "mime": "video/mp4",
+     "safe_video_name": "Beta.mkv",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.jpg"
+     },
+     "id": 89,
+     "image_filename": "Alpha.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "beta.jpg"
+     },
+     "id": 91,
+     "image_filename": "beta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "beta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": null,
+     "id": 92,
+     "image_filename": "",
+     "mime": "",
+     "safe_video_name": "telegram_92.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "video/mp4",
+      "name": null
+     },
+     "id": 93,
+     "image_filename": "",
+     "mime": "video/mp4",
+     "safe_video_name": "telegram_93.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 94,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "video/mp4",
+      "name": null
+     },
+     "id": 95,
+     "image_filename": "",
+     "mime": "video/mp4",
+     "safe_video_name": "telegram_95.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "gamma thumb.png"
+     },
+     "id": 99,
+     "image_filename": "gamma thumb.png",
+     "mime": "image/jpeg",
+     "safe_video_name": "gamma thumb.png.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 101,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_101.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "beta.jpg"
+     },
+     "id": 102,
+     "image_filename": "beta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "beta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Delta.jpg"
+     },
+     "id": 103,
+     "image_filename": "Delta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Delta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Beta.mkv"
+     },
+     "id": 104,
+     "image_filename": "Beta.mkv",
+     "mime": "video/mp4",
+     "safe_video_name": "Beta.mkv",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "other.jpg"
+     },
+     "id": 108,
+     "image_filename": "other.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "other.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Beta_mkv.jpg"
+     },
+     "id": 110,
+     "image_filename": "Beta_mkv.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Beta_mkv.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "video/mp4",
+      "name": null
+     },
+     "id": 111,
+     "image_filename": "",
+     "mime": "video/mp4",
+     "safe_video_name": "telegram_111.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Beta_mkv.jpg"
+     },
+     "id": 113,
+     "image_filename": "Beta_mkv.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Beta_mkv.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Beta.mkv"
+     },
+     "id": 114,
+     "image_filename": "Beta.mkv",
+     "mime": "video/mp4",
+     "safe_video_name": "Beta.mkv",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 115,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.jpg"
+     },
+     "id": 116,
+     "image_filename": "Alpha.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 117,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "video/mp4",
+      "name": null
+     },
+     "id": 118,
+     "image_filename": "",
+     "mime": "video/mp4",
+     "safe_video_name": "telegram_118.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Delta.jpg"
+     },
+     "id": 119,
+     "image_filename": "Delta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Delta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "gamma thumb.png"
+     },
+     "id": 120,
+     "image_filename": "gamma thumb.png",
+     "mime": "image/jpeg",
+     "safe_video_name": "gamma thumb.png.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 124,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_124.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 125,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Alpha.mp4"
+     },
+     "id": 126,
+     "image_filename": "Alpha.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "Alpha.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Alpha.mp4"
+     },
+     "id": 127,
+     "image_filename": "Alpha.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "Alpha.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 128,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_128.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "video/mp4",
+      "name": null
+     },
+     "id": 129,
+     "image_filename": "",
+     "mime": "video/mp4",
+     "safe_video_name": "telegram_129.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "other.jpg"
+     },
+     "id": 131,
+     "image_filename": "other.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "other.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "beta.jpg"
+     },
+     "id": 132,
+     "image_filename": "beta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "beta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.jpg"
+     },
+     "id": 134,
+     "image_filename": "Alpha.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "other.jpg"
+     },
+     "id": 138,
+     "image_filename": "other.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "other.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.mp4.jpg"
+     },
+     "id": 142,
+     "image_filename": "Alpha.mp4.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.mp4.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "video/mp4",
+      "name": null
+     },
+     "id": 144,
+     "image_filename": "",
+     "mime": "video/mp4",
+     "safe_video_name": "telegram_144.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "gamma thumb.png"
+     },
+     "id": 145,
+     "image_filename": "gamma thumb.png",
+     "mime": "image/jpeg",
+     "safe_video_name": "gamma thumb.png.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 146,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Beta.mkv"
+     },
+     "id": 147,
+     "image_filename": "Beta.mkv",
+     "mime": "video/mp4",
+     "safe_video_name": "Beta.mkv",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 148,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_148.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": ""
+     },
+     "id": 149,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "safe_video_name": "telegram_149.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "video/mp4",
+      "name": null
+     },
+     "id": 151,
+     "image_filename": "",
+     "mime": "video/mp4",
+     "safe_video_name": "telegram_151.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "gamma.mp4"
+     },
+     "id": 155,
+     "image_filename": "gamma.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "gamma.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Alpha.mp4"
+     },
+     "id": 156,
+     "image_filename": "Alpha.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "Alpha.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 157,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_157.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "gamma.mp4"
+     },
+     "id": 158,
+     "image_filename": "gamma.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "gamma.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Beta_mkv.jpg"
+     },
+     "id": 160,
+     "image_filename": "Beta_mkv.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Beta_mkv.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Alpha.mp4"
+     },
+     "id": 161,
+     "image_filename": "Alpha.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "Alpha.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    }
+   ],
+   "missing": [
+    55,
+    64,
+    93,
+    95,
+    111,
+    117,
+    118,
+    125,
+    129,
+    144,
+    146,
+    151,
+    155,
+    158
+   ],
+   "orphan_images": [
+    7,
+    57,
+    68,
+    83,
+    108,
+    110,
+    131,
+    132,
+    138,
+    9,
+    36,
+    41,
+    53,
+    58,
+    59,
+    82,
+    101,
+    124,
+    128,
+    148,
+    157
+   ],
+   "orphan_named_docs": [
+    7,
+    57,
+    68,
+    83,
+    108,
+    110,
+    131,
+    132,
+    138
+   ],
+   "orphan_photos": [
+    9,
+    36,
+    41,
+    53,
+    58,
+    59,
+    82,
+    101,
+    124,
+    128,
+    148,
+    157
+   ],
+   "stats": {
+    "elapsed_seconds": 44.0,
+    "matched": 23,
+    "messages_scanned": 90,
+    "missing": 14,
+    "orphan_images": 21,
+    "orphan_named_docs": 9,
+    "orphan_photos": 12,
+    "videos": 37
+   },
+   "videos": [
+    1,
+    21,
+    22,
+    28,
+    29,
+    42,
+    49,
+    55,
+    63,
+    64,
+    73,
+    76,
+    81,
+    84,
+    87,
+    88,
+    93,
+    94,
+    95,
+    104,
+    111,
+    114,
+    115,
+    117,
+    118,
+    125,
+    126,
+    127,
+    129,
+    144,
+    146,
+    147,
+    151,
+    155,
+    156,
+    158,
+    161
+   ]
+  },
+  {
+   "images": [
+    1,
+    4,
+    9,
+    11,
+    13,
+    14,
+    15,
+    16,
+    21,
+    26,
+    29,
+    35,
+    36,
+    40,
+    45,
+    50,
+    53,
+    57,
+    66,
+    69,
+    74,
+    83,
+    88,
+    96,
+    97,
+    103,
+    104,
+    106,
+    108,
+    110,
+    115,
+    116,
+    117,
+    122,
+    124,
+    129,
+    130,
+    131,
+    132,
+    135,
+    143,
+    144,
+    149,
+    152,
+    154,
+    156,
+    164,
+    173,
+    178,
+    180,
+    181,
+    182,
+    187,
+    188,
+    189,
+    191,
+    192,
+    202,
+    203,
+    204,
+    205,
+    207,
+    214,
+    215,
+    221,
+    222,
+    226,
+    228,
+    231,
+    234,
+    235,
+    240,
+    241,
+    251,
+    253,
+    255,
+    256,
+    257,
+    266,
+    268,
+    269,
+    274,
+    278,
+    285,
+    291,
+    293
+   ],
+   "label": "random 3",
+   "lines": [
+    [
+     "\n====================================================================================================",
+     "\n"
+    ],
+    [
+     " TELEGRAM CHANNEL ORGANIZER — FULL CHANNEL AUDIT",
+     "\n"
+    ],
+    [
+     "====================================================================================================",
+     "\n"
+    ],
+    [
+     "Scanning: OLDEST -> NEWEST",
+     "\n"
+    ],
+    [
+     "Relevant messages are retained in memory; unrelated channel history is streamed and discarded.",
+     "\n"
+    ],
+    [
+     "Thumbnail matching uses indexed canonical names plus an immediate-next-message fallback.",
+     "\n"
+    ],
+    [
+     "\rScanned: 5 | Videos: 1 | Images/photos: 3",
+     ""
+    ],
+    [
+     "\rScanned: 9 | Videos: 1 | Images/photos: 7",
+     ""
+    ],
+    [
+     "\rScanned: 13 | Videos: 3 | Images/photos: 9",
+     ""
+    ],
+    [
+     "\rScanned: 17 | Videos: 5 | Images/photos: 10",
+     ""
+    ],
+    [
+     "\rScanned: 21 | Videos: 6 | Images/photos: 13",
+     ""
+    ],
+    [
+     "\rScanned: 25 | Videos: 7 | Images/photos: 15",
+     ""
+    ],
+    [
+     "\rScanned: 29 | Videos: 9 | Images/photos: 17",
+     ""
+    ],
+    [
+     "\rScanned: 33 | Videos: 12 | Images/photos: 18",
+     ""
+    ],
+    [
+     "\rScanned: 37 | Videos: 14 | Images/photos: 20",
+     ""
+    ],
+    [
+     "\rScanned: 41 | Videos: 16 | Images/photos: 21",
+     ""
+    ],
+    [
+     "\rScanned: 45 | Videos: 18 | Images/photos: 23",
+     ""
+    ],
+    [
+     "\rScanned: 49 | Videos: 20 | Images/photos: 25",
+     ""
+    ],
+    [
+     "\rScanned: 53 | Videos: 21 | Images/photos: 28",
+     ""
+    ],
+    [
+     "\rScanned: 57 | Videos: 23 | Images/photos: 30",
+     ""
+    ],
+    [
+     "\rScanned: 61 | Videos: 25 | Images/photos: 31",
+     ""
+    ],
+    [
+     "\rScanned: 65 | Videos: 26 | Images/photos: 34",
+     ""
+    ],
+    [
+     "\rScanned: 69 | Videos: 28 | Images/photos: 36",
+     ""
+    ],
+    [
+     "\rScanned: 73 | Videos: 29 | Images/photos: 39",
+     ""
+    ],
+    [
+     "\rScanned: 78 | Videos: 30 | Images/photos: 41",
+     ""
+    ],
+    [
+     "\rScanned: 82 | Videos: 32 | Images/photos: 43",
+     ""
+    ],
+    [
+     "\rScanned: 86 | Videos: 33 | Images/photos: 46",
+     ""
+    ],
+    [
+     "\rScanned: 90 | Videos: 35 | Images/photos: 47",
+     ""
+    ],
+    [
+     "\rScanned: 94 | Videos: 37 | Images/photos: 49",
+     ""
+    ],
+    [
+     "\rScanned: 98 | Videos: 38 | Images/photos: 52",
+     ""
+    ],
+    [
+     "\rScanned: 102 | Videos: 39 | Images/photos: 55",
+     ""
+    ],
+    [
+     "\rScanned: 106 | Videos: 41 | Images/photos: 57",
+     ""
+    ],
+    [
+     "\rScanned: 110 | Videos: 43 | Images/photos: 58",
+     ""
+    ],
+    [
+     "\rScanned: 114 | Videos: 44 | Images/photos: 61",
+     ""
+    ],
+    [
+     "\rScanned: 118 | Videos: 46 | Images/photos: 63",
+     ""
+    ],
+    [
+     "\rScanned: 122 | Videos: 48 | Images/photos: 65",
+     ""
+    ],
+    [
+     "\rScanned: 126 | Videos: 49 | Images/photos: 68",
+     ""
+    ],
+    [
+     "\rScanned: 130 | Videos: 51 | Images/photos: 70",
+     ""
+    ],
+    [
+     "\rScanned: 134 | Videos: 51 | Images/photos: 73",
+     ""
+    ],
+    [
+     "\rScanned: 138 | Videos: 53 | Images/photos: 74",
+     ""
+    ],
+    [
+     "\rScanned: 142 | Videos: 54 | Images/photos: 77",
+     ""
+    ],
+    [
+     "\rScanned: 146 | Videos: 55 | Images/photos: 79",
+     ""
+    ],
+    [
+     "\rScanned: 150 | Videos: 56 | Images/photos: 81",
+     ""
+    ],
+    [
+     "\rScanned: 154 | Videos: 57 | Images/photos: 83",
+     ""
+    ],
+    [
+     "\rScanned: 158 | Videos: 59 | Images/photos: 84",
+     ""
+    ],
+    [
+     "",
+     "\n"
+    ],
+    [
+     "\nSCAN COMPLETE",
+     "\n"
+    ],
+    [
+     "  Messages scanned             : 160",
+     "\n"
+    ],
+    [
+     "  Video/video-document found  : 59",
+     "\n"
+    ],
+    [
+     "  Videos with thumbnail       : 43",
+     "\n"
+    ],
+    [
+     "  Videos without thumbnail    : 16",
+     "\n"
+    ],
+    [
+     "  Orphan named image documents: 17",
+     "\n"
+    ],
+    [
+     "  Orphan Telegram photos      : 19",
+     "\n"
+    ],
+    [
+     "  Scan time                   : 79.5s",
+     "\n"
+    ]
+   ],
+   "matches": [
+    [
+     8,
+     35
+    ],
+    [
+     20,
+     15
+    ],
+    [
+     27,
+     69
+    ],
+    [
+     28,
+     97
+    ],
+    [
+     49,
+     74
+    ],
+    [
+     51,
+     4
+    ],
+    [
+     54,
+     106
+    ],
+    [
+     61,
+     104
+    ],
+    [
+     62,
+     115
+    ],
+    [
+     68,
+     57
+    ],
+    [
+     70,
+     66
+    ],
+    [
+     82,
+     96
+    ],
+    [
+     87,
+     83
+    ],
+    [
+     92,
+     116
+    ],
+    [
+     99,
+     132
+    ],
+    [
+     105,
+     268
+    ],
+    [
+     107,
+     144
+    ],
+    [
+     112,
+     117
+    ],
+    [
+     113,
+     122
+    ],
+    [
+     118,
+     143
+    ],
+    [
+     123,
+     156
+    ],
+    [
+     148,
+     240
+    ],
+    [
+     150,
+     45
+    ],
+    [
+     160,
+     164
+    ],
+    [
+     168,
+     257
+    ],
+    [
+     174,
+     173
+    ],
+    [
+     190,
+     191
+    ],
+    [
+     193,
+     203
+    ],
+    [
+     209,
+     266
+    ],
+    [
+     217,
+     215
+    ],
+    [
+     230,
+     228
+    ],
+    [
+     232,
+     235
+    ],
+    [
+     249,
+     253
+    ],
+    [
+     267,
+     291
+    ],
+    [
+     287,
+     40
+    ],
+    [
+     109,
+     110
+    ],
+    [
+     128,
+     129
+    ],
+    [
+     134,
+     135
+    ],
+    [
+     151,
+     152
+    ],
+    [
+     179,
+     180
+    ],
+    [
+     201,
+     202
+    ],
+    [
+     206,
+     207
+    ],
+    [
+     213,
+     214
+    ]
+   ],
+   "messages": [
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Beta_mkv.jpg"
+     },
+     "id": 1,
+     "image_filename": "Beta_mkv.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Beta_mkv.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    null,
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.mp4.jpg"
+     },
+     "id": 4,
+     "image_filename": "Alpha.mp4.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.mp4.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 8,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "beta.jpg"
+     },
+     "id": 9,
+     "image_filename": "beta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "beta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": ""
+     },
+     "id": 11,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "safe_video_name": "telegram_11.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Beta_mkv.jpg"
+     },
+     "id": 13,
+     "image_filename": "Beta_mkv.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Beta_mkv.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "other.jpg"
+     },
+     "id": 14,
+     "image_filename": "other.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "other.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.mp4.jpg"
+     },
+     "id": 15,
+     "image_filename": "Alpha.mp4.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.mp4.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 16,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_16.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Alpha.mp4"
+     },
+     "id": 20,
+     "image_filename": "Alpha.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "Alpha.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "other.jpg"
+     },
+     "id": 21,
+     "image_filename": "other.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "other.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "video/mp4",
+      "name": null
+     },
+     "id": 23,
+     "image_filename": "",
+     "mime": "video/mp4",
+     "safe_video_name": "telegram_23.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": null,
+     "id": 25,
+     "image_filename": "",
+     "mime": "",
+     "safe_video_name": "telegram_25.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 26,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_26.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 27,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 28,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "other.jpg"
+     },
+     "id": 29,
+     "image_filename": "other.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "other.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "video/mp4",
+      "name": null
+     },
+     "id": 33,
+     "image_filename": "",
+     "mime": "video/mp4",
+     "safe_video_name": "telegram_33.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Delta.jpg"
+     },
+     "id": 35,
+     "image_filename": "Delta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Delta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 36,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_36.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Beta_mkv.jpg"
+     },
+     "id": 40,
+     "image_filename": "Beta_mkv.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Beta_mkv.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": null,
+     "id": 41,
+     "image_filename": "",
+     "mime": "",
+     "safe_video_name": "telegram_41.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "beta.jpg"
+     },
+     "id": 45,
+     "image_filename": "beta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "beta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Alpha.mp4"
+     },
+     "id": 49,
+     "image_filename": "Alpha.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "Alpha.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": ""
+     },
+     "id": 50,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "safe_video_name": "telegram_50.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Alpha.mp4"
+     },
+     "id": 51,
+     "image_filename": "Alpha.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "Alpha.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 53,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_53.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 54,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "video/mp4",
+      "name": null
+     },
+     "id": 55,
+     "image_filename": "",
+     "mime": "video/mp4",
+     "safe_video_name": "telegram_55.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "video/mp4",
+      "name": null
+     },
+     "id": 56,
+     "image_filename": "",
+     "mime": "video/mp4",
+     "safe_video_name": "telegram_56.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "gamma thumb.png"
+     },
+     "id": 57,
+     "image_filename": "gamma thumb.png",
+     "mime": "image/jpeg",
+     "safe_video_name": "gamma thumb.png.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Alpha.mp4"
+     },
+     "id": 61,
+     "image_filename": "Alpha.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "Alpha.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Alpha.mp4"
+     },
+     "id": 62,
+     "image_filename": "Alpha.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "Alpha.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "beta.jpg"
+     },
+     "id": 66,
+     "image_filename": "beta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "beta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "gamma.mp4"
+     },
+     "id": 68,
+     "image_filename": "gamma.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "gamma.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Delta.jpg"
+     },
+     "id": 69,
+     "image_filename": "Delta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Delta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Beta.mkv"
+     },
+     "id": 70,
+     "image_filename": "Beta.mkv",
+     "mime": "video/mp4",
+     "safe_video_name": "Beta.mkv",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "video/mp4",
+      "name": null
+     },
+     "id": 72,
+     "image_filename": "",
+     "mime": "video/mp4",
+     "safe_video_name": "telegram_72.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.mp4.jpg"
+     },
+     "id": 74,
+     "image_filename": "Alpha.mp4.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.mp4.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": null,
+     "id": 78,
+     "image_filename": "",
+     "mime": "",
+     "safe_video_name": "telegram_78.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Beta.mkv"
+     },
+     "id": 82,
+     "image_filename": "Beta.mkv",
+     "mime": "video/mp4",
+     "safe_video_name": "Beta.mkv",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "gamma thumb.png"
+     },
+     "id": 83,
+     "image_filename": "gamma thumb.png",
+     "mime": "image/jpeg",
+     "safe_video_name": "gamma thumb.png.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "gamma.mp4"
+     },
+     "id": 87,
+     "image_filename": "gamma.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "gamma.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 88,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_88.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 92,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Beta_mkv.jpg"
+     },
+     "id": 96,
+     "image_filename": "Beta_mkv.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Beta_mkv.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Delta.jpg"
+     },
+     "id": 97,
+     "image_filename": "Delta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Delta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "gamma.mp4"
+     },
+     "id": 99,
+     "image_filename": "gamma.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "gamma.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": ""
+     },
+     "id": 103,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "safe_video_name": "telegram_103.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.jpg"
+     },
+     "id": 104,
+     "image_filename": "Alpha.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 105,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Delta.jpg"
+     },
+     "id": 106,
+     "image_filename": "Delta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Delta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "gamma.mp4"
+     },
+     "id": 107,
+     "image_filename": "gamma.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "gamma.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 108,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_108.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 109,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 110,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_110.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "file": null,
+     "id": 111,
+     "image_filename": "",
+     "mime": "",
+     "safe_video_name": "telegram_111.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Beta.mkv"
+     },
+     "id": 112,
+     "image_filename": "Beta.mkv",
+     "mime": "video/mp4",
+     "safe_video_name": "Beta.mkv",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Beta.mkv"
+     },
+     "id": 113,
+     "image_filename": "Beta.mkv",
+     "mime": "video/mp4",
+     "safe_video_name": "Beta.mkv",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.mp4.jpg"
+     },
+     "id": 115,
+     "image_filename": "Alpha.mp4.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.mp4.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Delta.jpg"
+     },
+     "id": 116,
+     "image_filename": "Delta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Delta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Beta_mkv.jpg"
+     },
+     "id": 117,
+     "image_filename": "Beta_mkv.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Beta_mkv.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Beta.mkv"
+     },
+     "id": 118,
+     "image_filename": "Beta.mkv",
+     "mime": "video/mp4",
+     "safe_video_name": "Beta.mkv",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "beta.jpg"
+     },
+     "id": 122,
+     "image_filename": "beta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "beta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Beta.mkv"
+     },
+     "id": 123,
+     "image_filename": "Beta.mkv",
+     "mime": "video/mp4",
+     "safe_video_name": "Beta.mkv",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 124,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_124.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "gamma.mp4"
+     },
+     "id": 128,
+     "image_filename": "gamma.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "gamma.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 129,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_129.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 130,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_130.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "other.jpg"
+     },
+     "id": 131,
+     "image_filename": "other.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "other.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "gamma thumb.png"
+     },
+     "id": 132,
+     "image_filename": "gamma thumb.png",
+     "mime": "image/jpeg",
+     "safe_video_name": "gamma thumb.png.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 134,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "other.jpg"
+     },
+     "id": 135,
+     "image_filename": "other.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "other.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    null,
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 137,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": null,
+     "id": 141,
+     "image_filename": "",
+     "mime": "",
+     "safe_video_name": "telegram_141.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "beta.jpg"
+     },
+     "id": 143,
+     "image_filename": "beta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "beta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "gamma thumb.png"
+     },
+     "id": 144,
+     "image_filename": "gamma thumb.png",
+     "mime": "image/jpeg",
+     "safe_video_name": "gamma thumb.png.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Beta.mkv"
+     },
+     "id": 148,
+     "image_filename": "Beta.mkv",
+     "mime": "video/mp4",
+     "safe_video_name": "Beta.mkv",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 149,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_149.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Beta.mkv"
+     },
+     "id": 150,
+     "image_filename": "Beta.mkv",
+     "mime": "video/mp4",
+     "safe_video_name": "Beta.mkv",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "video/mp4",
+      "name": null
+     },
+     "id": 151,
+     "image_filename": "",
+     "mime": "video/mp4",
+     "safe_video_name": "telegram_151.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 152,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_152.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.jpg"
+     },
+     "id": 154,
+     "image_filename": "Alpha.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Beta_mkv.jpg"
+     },
+     "id": 156,
+     "image_filename": "Beta_mkv.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Beta_mkv.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Alpha.mp4"
+     },
+     "id": 160,
+     "image_filename": "Alpha.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "Alpha.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.jpg"
+     },
+     "id": 164,
+     "image_filename": "Alpha.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Beta.mkv"
+     },
+     "id": 168,
+     "image_filename": "Beta.mkv",
+     "mime": "video/mp4",
+     "safe_video_name": "Beta.mkv",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": null,
+     "id": 169,
+     "image_filename": "",
+     "mime": "",
+     "safe_video_name": "telegram_169.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.jpg"
+     },
+     "id": 173,
+     "image_filename": "Alpha.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Alpha.mp4"
+     },
+     "id": 174,
+     "image_filename": "Alpha.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "Alpha.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 178,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_178.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "gamma.mp4"
+     },
+     "id": 179,
+     "image_filename": "gamma.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "gamma.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 180,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_180.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "other.jpg"
+     },
+     "id": 181,
+     "image_filename": "other.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "other.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 182,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_182.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "video/mp4",
+      "name": null
+     },
+     "id": 183,
+     "image_filename": "",
+     "mime": "video/mp4",
+     "safe_video_name": "telegram_183.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": ""
+     },
+     "id": 187,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "safe_video_name": "telegram_187.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 188,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_188.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 189,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_189.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Alpha.mp4"
+     },
+     "id": 190,
+     "image_filename": "Alpha.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "Alpha.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.jpg"
+     },
+     "id": 191,
+     "image_filename": "Alpha.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": ""
+     },
+     "id": 192,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "safe_video_name": "telegram_192.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Alpha.mp4"
+     },
+     "id": 193,
+     "image_filename": "Alpha.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "Alpha.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 194,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "gamma.mp4"
+     },
+     "id": 198,
+     "image_filename": "gamma.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "gamma.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": null,
+     "id": 199,
+     "image_filename": "",
+     "mime": "",
+     "safe_video_name": "telegram_199.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "video/mp4",
+      "name": null
+     },
+     "id": 201,
+     "image_filename": "",
+     "mime": "video/mp4",
+     "safe_video_name": "telegram_201.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "other.jpg"
+     },
+     "id": 202,
+     "image_filename": "other.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "other.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.jpg"
+     },
+     "id": 203,
+     "image_filename": "Alpha.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "other.jpg"
+     },
+     "id": 204,
+     "image_filename": "other.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "other.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "other.jpg"
+     },
+     "id": 205,
+     "image_filename": "other.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "other.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 206,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "other.jpg"
+     },
+     "id": 207,
+     "image_filename": "other.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "other.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Beta.mkv"
+     },
+     "id": 209,
+     "image_filename": "Beta.mkv",
+     "mime": "video/mp4",
+     "safe_video_name": "Beta.mkv",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "video/mp4",
+      "name": null
+     },
+     "id": 213,
+     "image_filename": "",
+     "mime": "video/mp4",
+     "safe_video_name": "telegram_213.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 214,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_214.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.jpg"
+     },
+     "id": 215,
+     "image_filename": "Alpha.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "video/mp4",
+      "name": null
+     },
+     "id": 216,
+     "image_filename": "",
+     "mime": "video/mp4",
+     "safe_video_name": "telegram_216.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Alpha.mp4"
+     },
+     "id": 217,
+     "image_filename": "Alpha.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "Alpha.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 221,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_221.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.mp4.jpg"
+     },
+     "id": 222,
+     "image_filename": "Alpha.mp4.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.mp4.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": ""
+     },
+     "id": 226,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "safe_video_name": "telegram_226.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 227,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.mp4.jpg"
+     },
+     "id": 228,
+     "image_filename": "Alpha.mp4.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.mp4.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Alpha.mp4"
+     },
+     "id": 230,
+     "image_filename": "Alpha.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "Alpha.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 231,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_231.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Alpha.mp4"
+     },
+     "id": 232,
+     "image_filename": "Alpha.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "Alpha.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 234,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_234.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.mp4.jpg"
+     },
+     "id": 235,
+     "image_filename": "Alpha.mp4.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.mp4.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": null,
+     "id": 236,
+     "image_filename": "",
+     "mime": "",
+     "safe_video_name": "telegram_236.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "beta.jpg"
+     },
+     "id": 240,
+     "image_filename": "beta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "beta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.mp4.jpg"
+     },
+     "id": 241,
+     "image_filename": "Alpha.mp4.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.mp4.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "gamma.mp4"
+     },
+     "id": 245,
+     "image_filename": "gamma.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "gamma.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Alpha.mp4"
+     },
+     "id": 249,
+     "image_filename": "Alpha.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "Alpha.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": null,
+     "id": 250,
+     "image_filename": "",
+     "mime": "",
+     "safe_video_name": "telegram_250.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "other.jpg"
+     },
+     "id": 251,
+     "image_filename": "other.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "other.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 252,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.mp4.jpg"
+     },
+     "id": 253,
+     "image_filename": "Alpha.mp4.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.mp4.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "other.jpg"
+     },
+     "id": 255,
+     "image_filename": "other.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "other.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": ""
+     },
+     "id": 256,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "safe_video_name": "telegram_256.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Beta_mkv.jpg"
+     },
+     "id": 257,
+     "image_filename": "Beta_mkv.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Beta_mkv.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Delta"
+     },
+     "id": 258,
+     "image_filename": "Delta",
+     "mime": "video/mp4",
+     "safe_video_name": "Delta.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": null,
+     "id": 262,
+     "image_filename": "",
+     "mime": "",
+     "safe_video_name": "telegram_262.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Beta_mkv.jpg"
+     },
+     "id": 266,
+     "image_filename": "Beta_mkv.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Beta_mkv.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Beta.mkv"
+     },
+     "id": 267,
+     "image_filename": "Beta.mkv",
+     "mime": "video/mp4",
+     "safe_video_name": "Beta.mkv",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Delta.jpg"
+     },
+     "id": 268,
+     "image_filename": "Delta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Delta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 269,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_269.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "file": null,
+     "id": 273,
+     "image_filename": "",
+     "mime": "",
+     "safe_video_name": "telegram_273.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "other.jpg"
+     },
+     "id": 274,
+     "image_filename": "other.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "other.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 278,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_278.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "file": null,
+     "id": 282,
+     "image_filename": "",
+     "mime": "",
+     "safe_video_name": "telegram_282.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "gamma.mp4"
+     },
+     "id": 283,
+     "image_filename": "gamma.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "gamma.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": {
+      "mime": "image/jpeg",
+      "name": null
+     },
+     "id": 285,
+     "image_filename": "",
+     "mime": "image/jpeg",
+     "photo": true,
+     "safe_video_name": "telegram_285.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "gamma.mp4"
+     },
+     "id": 286,
+     "image_filename": "gamma.mp4",
+     "mime": "video/mp4",
+     "safe_video_name": "gamma.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "document": [
+      "DocumentAttributeVideo"
+     ],
+     "file": {
+      "mime": "video/mp4",
+      "name": "Beta.mkv"
+     },
+     "id": 287,
+     "image_filename": "Beta.mkv",
+     "mime": "video/mp4",
+     "safe_video_name": "Beta.mkv",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video": true,
+     "video_candidate": true
+    },
+    {
+     "file": null,
+     "id": 289,
+     "image_filename": "",
+     "mime": "",
+     "safe_video_name": "telegram_289.mp4",
+     "thumbnail_candidate": false,
+     "thumbnail_document": false,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "beta.jpg"
+     },
+     "id": 291,
+     "image_filename": "beta.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "beta.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    },
+    {
+     "document": [
+      "DocumentAttributeFilename"
+     ],
+     "file": {
+      "mime": "image/jpeg",
+      "name": "Alpha.jpg"
+     },
+     "id": 293,
+     "image_filename": "Alpha.jpg",
+     "mime": "image/jpeg",
+     "safe_video_name": "Alpha.jpg.mp4",
+     "thumbnail_candidate": true,
+     "thumbnail_document": true,
+     "video_candidate": false
+    }
+   ],
+   "missing": [
+    23,
+    33,
+    55,
+    56,
+    72,
+    137,
+    183,
+    194,
+    198,
+    216,
+    227,
+    245,
+    252,
+    258,
+    283,
+    286
+   ],
+   "orphan_images": [
+    1,
+    9,
+    13,
+    14,
+    21,
+    29,
+    131,
+    154,
+    181,
+    204,
+    205,
+    222,
+    241,
+    251,
+    255,
+    274,
+    293,
+    16,
+    26,
+    36,
+    53,
+    88,
+    108,
+    124,
+    130,
+    149,
+    178,
+    182,
+    188,
+    189,
+    221,
+    231,
+    234,
+    269,
+    278,
+    285
+   ],
+   "orphan_named_docs": [
+    1,
+    9,
+    13,
+    14,
+    21,
+    29,
+    131,
+    154,
+    181,
+    204,
+    205,
+    222,
+    241,
+    251,
+    255,
+    274,
+    293
+   ],
+   "orphan_photos": [
+    16,
+    26,
+    36,
+    53,
+    88,
+    108,
+    124,
+    130,
+    149,
+    178,
+    182,
+    188,
+    189,
+    221,
+    231,
+    234,
+    269,
+    278,
+    285
+   ],
+   "stats": {
+    "elapsed_seconds": 79.5,
+    "matched": 43,
+    "messages_scanned": 160,
+    "missing": 16,
+    "orphan_images": 36,
+    "orphan_named_docs": 17,
+    "orphan_photos": 19,
+    "videos": 59
+   },
+   "videos": [
+    8,
+    20,
+    23,
+    27,
+    28,
+    33,
+    49,
+    51,
+    54,
+    55,
+    56,
+    61,
+    62,
+    68,
+    70,
+    72,
+    82,
+    87,
+    92,
+    99,
+    105,
+    107,
+    109,
+    112,
+    113,
+    118,
+    123,
+    128,
+    134,
+    137,
+    148,
+    150,
+    151,
+    160,
+    168,
+    174,
+    179,
+    183,
+    190,
+    193,
+    194,
+    198,
+    201,
+    206,
+    209,
+    213,
+    216,
+    217,
+    227,
+    230,
+    232,
+    245,
+    249,
+    252,
+    258,
+    267,
+    283,
+    286,
+    287
+   ]
+  }
+ ],
+ "states": [
+  [
+   null,
+   {
+    "items": {},
+    "orphan_items": {},
+    "version": 2
+   }
+  ],
+  [
+   [],
+   {
+    "items": {},
+    "orphan_items": {},
+    "version": 2
+   }
+  ],
+  [
+   "text",
+   {
+    "items": {},
+    "orphan_items": {},
+    "version": 2
+   }
+  ],
+  [
+   {},
+   {
+    "items": {},
+    "orphan_items": {},
+    "version": 2
+   }
+  ],
+  [
+   {
+    "version": 1
+   },
+   {
+    "items": {},
+    "orphan_items": {},
+    "version": 1
+   }
+  ],
+  [
+   {
+    "extra": true,
+    "items": {
+     "a": 1
+    }
+   },
+   {
+    "extra": true,
+    "items": {
+     "a": 1
+    },
+    "orphan_items": {},
+    "version": 2
+   }
+  ],
+  [
+   {
+    "items": {},
+    "orphan_items": {
+     "x": {}
+    },
+    "version": 2
+   },
+   {
+    "items": {},
+    "orphan_items": {
+     "x": {}
+    },
+    "version": 2
+   }
+  ]
+ ]
+}

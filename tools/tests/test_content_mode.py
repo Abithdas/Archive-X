@@ -74,7 +74,7 @@ def test_pin_is_hashed_checked_and_locks_out(db):
 
 def test_views_name_only_known_tables():
     assert [n for n, _ in cm.VISIBILITY_VIEWS] == ["archive_x_published_media", "archive_x_catalogued_media", "archive_x_library_media", "channels", "media", "photo_library_items", "photo_face_detections", "video_performers",
-                                                    "local_video_performers", "video_studios", "video_tags", "watch_history", "scene_markers",
+                                                    "local_video_performers", "video_studios", "video_tags", "watch_history", "scene_markers", "provider_field_sources",
                                                     "performers", "studios", "tags"]
 
 

@@ -1,0 +1,1937 @@
+{
+ "artifacts": [
+  {
+   "artifact": false,
+   "folder": "/f",
+   "path": "/f/a.mp4"
+  },
+  {
+   "artifact": true,
+   "folder": "/f",
+   "path": "/f/.work/a.mp4"
+  },
+  {
+   "artifact": true,
+   "folder": "/f",
+   "path": "/f/.a.mp4"
+  },
+  {
+   "artifact": false,
+   "folder": "/f",
+   "path": "/f/sub/a.mp4"
+  },
+  {
+   "artifact": true,
+   "folder": "/f",
+   "path": "/f/a_upload.mp4"
+  },
+  {
+   "artifact": true,
+   "folder": "/f",
+   "path": "/f/A_UPLOAD.MKV"
+  },
+  {
+   "artifact": false,
+   "folder": "/f",
+   "path": "/f/a_upload.mp4.part"
+  },
+  {
+   "artifact": true,
+   "folder": "/f",
+   "path": "/f/a._telegram_archive_x.mp4"
+  },
+  {
+   "artifact": true,
+   "folder": "/f",
+   "path": "/f/A._TELEGRAM_ARCHIVE_.mp4"
+  },
+  {
+   "artifact": true,
+   "folder": "/f",
+   "path": "/g/.h/a.mp4"
+  },
+  {
+   "artifact": false,
+   "folder": "/f",
+   "path": "/g/a.mp4"
+  },
+  {
+   "artifact": true,
+   "folder": "/f",
+   "path": "/f/sub/.h/a.mp4"
+  },
+  {
+   "artifact": true,
+   "folder": "/f",
+   "path": "/f/x_upload"
+  },
+  {
+   "artifact": true,
+   "folder": "/f",
+   "path": "/f/.mp4"
+  }
+ ],
+ "changing": [
+  {
+   "age": 10,
+   "changing": true,
+   "now": 1800000000.0
+  },
+  {
+   "age": 120,
+   "changing": false,
+   "now": 1800000000.0
+  },
+  {
+   "age": 59.5,
+   "changing": true,
+   "now": 1800000000.0
+  },
+  {
+   "age": 60.5,
+   "changing": false,
+   "now": 1800000000.0
+  },
+  {
+   "changing": true,
+   "missing": true,
+   "now": 1800000000.0
+  },
+  {
+   "age": -30,
+   "changing": true,
+   "now": 1800000000.0
+  }
+ ],
+ "deletes": [
+  {
+   "label": "a file",
+   "left": [],
+   "logs": [],
+   "make": "file",
+   "ok": true
+  },
+  {
+   "label": "a missing file",
+   "left": [],
+   "logs": [],
+   "make": null,
+   "ok": true
+  },
+  {
+   "label": "a folder",
+   "left": [
+    "Clip One.mp4"
+   ],
+   "logs": [
+    [
+     "Source cleanup refused because the target is not a file: <folder>/Clip One.mp4",
+     "WARN"
+    ]
+   ],
+   "make": "dir",
+   "ok": false
+  },
+  {
+   "attempts": 0,
+   "label": "no attempts",
+   "left": [],
+   "logs": [],
+   "make": "file",
+   "ok": true
+  },
+  {
+   "label": "a file and its neighbour",
+   "left": [
+    "Other.mp4"
+   ],
+   "logs": [],
+   "make": "file",
+   "neighbour": true,
+   "ok": true
+  }
+ ],
+ "hashes": [
+  {
+   "id": 1564084219865159730,
+   "oshash": "0123456789abcdef"
+  },
+  {
+   "id": 3961703917857372072,
+   "oshash": ""
+  },
+  {
+   "id": 3115715671005858500,
+   "oshash": "ffffffffffffffff"
+  },
+  {
+   "id": 6010763559650557209,
+   "oshash": "a"
+  }
+ ],
+ "indexes": [
+  {
+   "first": true,
+   "hex": "00000010667479700000000000000000000000186d6f6f7600000000000000000000000000000000000000286d6461740000000000000000000000000000000000000000000000000000000000000000",
+   "name": "a.mp4"
+  },
+  {
+   "first": false,
+   "hex": "00000010667479700000000000000000000000286d6461740000000000000000000000000000000000000000000000000000000000000000000000186d6f6f7600000000000000000000000000000000",
+   "name": "a.mp4"
+  },
+  {
+   "first": true,
+   "hex": "000000106674797000000000000000000000000866726565000000086d6f6f76",
+   "name": "a.MOV"
+  },
+  {
+   "first": true,
+   "hex": "000000086d6f6f76",
+   "name": "a.m4v"
+  },
+  {
+   "first": false,
+   "hex": "00000010667479700000000000000000000000186d6f6f7600000000000000000000000000000000",
+   "name": "a.mkv"
+  },
+  {
+   "first": false,
+   "hex": "",
+   "name": "a.mp4"
+  },
+  {
+   "first": false,
+   "hex": "00000010667479",
+   "name": "a.mp4"
+  },
+  {
+   "first": false,
+   "hex": "000000106674797000000000000000000000000466726565000000086d6f6f76",
+   "name": "a.mp4"
+  },
+  {
+   "first": false,
+   "hex": "00000040667479700000000000000000",
+   "name": "a.mp4"
+  },
+  {
+   "first": true,
+   "hex": "000000016674797000000000000000180000000000000000000000086d6f6f76",
+   "name": "a.mp4"
+  },
+  {
+   "first": false,
+   "hex": "00000001667479700000",
+   "name": "a.mp4"
+  },
+  {
+   "first": false,
+   "hex": "00000010667479700000000000000000000000106674797000000000000000000000001066747970000000000000000000000010667479700000000000000000000000106674797000000000000000000000001066747970000000000000000000000010667479700000000000000000000000106674797000000000000000000000001066747970000000000000000000000010667479700000000000000000000000106674797000000000000000000000001066747970000000000000000000000010667479700000000000000000000000106674797000000000000000000000001066747970000000000000000000000010667479700000000000000000000000106674797000000000000000000000001066747970000000000000000000000010667479700000000000000000000000106674797000000000000000000000001066747970000000000000000000000010667479700000000000000000000000106674797000000000000000000000001066747970000000000000000000000010667479700000000000000000000000106674797000000000000000000000001066747970000000000000000000000010667479700000000000000000000000106674797000000000000000000000001066747970000000000000000000000010667479700000000000000000000000106674797000000000000000000000001066747970000000000000000000000010667479700000000000000000000000106674797000000000000000000000001066747970000000000000000000000010667479700000000000000000000000106674797000000000000000000000001066747970000000000000000000000010667479700000000000000000000000106674797000000000000000000000001066747970000000000000000000000010667479700000000000000000000000106674797000000000000000000000001066747970000000000000000000000010667479700000000000000000000000106674797000000000000000000000001066747970000000000000000000000010667479700000000000000000000000106674797000000000000000000000001066747970000000000000000000000010667479700000000000000000000000106674797000000000000000000000001066747970000000000000000000000010667479700000000000000000000000106674797000000000000000000000001066747970000000000000000000000010667479700000000000000000000000106674797000000000000000000000001066747970000000000000000000000010667479700000000000000000000000106674797000000000000000000000001066747970000000000000000000000010667479700000000000000000000000106674797000000000000000000000001066747970000000000000000000000010667479700000000000000000000000106674797000000000000000000000001066747970000000000000000000000010667479700000000000000000000000086d6f6f76",
+   "name": "a.mp4"
+  },
+  {
+   "first": false,
+   "hex": "0000000066747970000000086d6f6f76",
+   "name": "a.mp4"
+  }
+ ],
+ "library": [
+  {
+   "channel": "-1001",
+   "message_id": 5,
+   "name": "Movie.mp4",
+   "rows": [
+    [
+     1,
+     "Movie.mp4"
+    ],
+    [
+     2,
+     "Edited Name.ts"
+    ],
+    [
+     3,
+     "Movie.mp4"
+    ],
+    [
+     4,
+     null
+    ],
+    [
+     5,
+     "dir/Clip.mkv"
+    ]
+   ]
+  },
+  {
+   "channel": "-1001",
+   "message_id": 6,
+   "name": "Movie.mp4",
+   "rows": [
+    [
+     1,
+     "Movie.ts"
+    ],
+    [
+     2,
+     "Edited Name.ts"
+    ],
+    [
+     3,
+     "Movie.mp4"
+    ],
+    [
+     4,
+     null
+    ],
+    [
+     5,
+     "dir/Clip.mkv"
+    ]
+   ]
+  },
+  {
+   "channel": "-1001",
+   "message_id": 7,
+   "name": "Movie.mp4",
+   "rows": [
+    [
+     1,
+     "Movie.ts"
+    ],
+    [
+     2,
+     "Edited Name.ts"
+    ],
+    [
+     3,
+     "Movie.mp4"
+    ],
+    [
+     4,
+     null
+    ],
+    [
+     5,
+     "dir/Clip.mkv"
+    ]
+   ]
+  },
+  {
+   "channel": "-1001",
+   "message_id": 8,
+   "name": "Movie.mp4",
+   "rows": [
+    [
+     1,
+     "Movie.ts"
+    ],
+    [
+     2,
+     "Edited Name.ts"
+    ],
+    [
+     3,
+     "Movie.mp4"
+    ],
+    [
+     4,
+     null
+    ],
+    [
+     5,
+     "dir/Clip.mkv"
+    ]
+   ]
+  },
+  {
+   "channel": "-1001",
+   "message_id": 9,
+   "name": "Clip.mp4",
+   "rows": [
+    [
+     1,
+     "Movie.ts"
+    ],
+    [
+     2,
+     "Edited Name.ts"
+    ],
+    [
+     3,
+     "Movie.mp4"
+    ],
+    [
+     4,
+     null
+    ],
+    [
+     5,
+     "Clip.mp4"
+    ]
+   ]
+  },
+  {
+   "channel": "-1001",
+   "message_id": 99,
+   "name": "Movie.mp4",
+   "rows": [
+    [
+     1,
+     "Movie.ts"
+    ],
+    [
+     2,
+     "Edited Name.ts"
+    ],
+    [
+     3,
+     "Movie.mp4"
+    ],
+    [
+     4,
+     null
+    ],
+    [
+     5,
+     "dir/Clip.mkv"
+    ]
+   ]
+  },
+  {
+   "channel": "-1002",
+   "message_id": 5,
+   "name": "Movie.mp4",
+   "rows": [
+    [
+     1,
+     "Movie.ts"
+    ],
+    [
+     2,
+     "Edited Name.ts"
+    ],
+    [
+     3,
+     "Movie.mp4"
+    ],
+    [
+     4,
+     null
+    ],
+    [
+     5,
+     "dir/Clip.mkv"
+    ]
+   ]
+  },
+  {
+   "channel": "-1001",
+   "message_id": 5,
+   "name": "Movie.ts",
+   "rows": [
+    [
+     1,
+     "Movie.ts"
+    ],
+    [
+     2,
+     "Edited Name.ts"
+    ],
+    [
+     3,
+     "Movie.mp4"
+    ],
+    [
+     4,
+     null
+    ],
+    [
+     5,
+     "dir/Clip.mkv"
+    ]
+   ]
+  },
+  {
+   "channel": "-1001",
+   "message_id": 5,
+   "name": "movie.mp4",
+   "rows": [
+    [
+     1,
+     "Movie.ts"
+    ],
+    [
+     2,
+     "Edited Name.ts"
+    ],
+    [
+     3,
+     "Movie.mp4"
+    ],
+    [
+     4,
+     null
+    ],
+    [
+     5,
+     "dir/Clip.mkv"
+    ]
+   ]
+  }
+ ],
+ "names": [
+  {
+   "delivered": "a.mp4",
+   "name": "a.mp4"
+  },
+  {
+   "delivered": "a.MP4",
+   "name": "a.MP4"
+  },
+  {
+   "delivered": "a.m4v",
+   "name": "a.m4v"
+  },
+  {
+   "delivered": "a.mp4",
+   "name": "a.mkv"
+  },
+  {
+   "delivered": "a.mp4",
+   "name": "a.ts"
+  },
+  {
+   "delivered": "a.tar.mp4",
+   "name": "a.tar.gz"
+  },
+  {
+   "delivered": "noext.mp4",
+   "name": "noext"
+  },
+  {
+   "delivered": ".hidden.mp4",
+   "name": ".hidden"
+  },
+  {
+   "delivered": "a..mp4",
+   "name": "a."
+  },
+  {
+   "delivered": "x.mp4",
+   "name": "dir/x.webm"
+  },
+  {
+   "delivered": "x.mp4",
+   "name": "x.MOV"
+  }
+ ],
+ "orientations": [
+  {
+   "height": 1080,
+   "orientation": "HORIZONTAL",
+   "rotation": 0,
+   "width": 1920
+  },
+  {
+   "height": 1920,
+   "orientation": "VERTICAL",
+   "rotation": 0,
+   "width": 1080
+  },
+  {
+   "height": 1080,
+   "orientation": "VERTICAL",
+   "rotation": 90,
+   "width": 1920
+  },
+  {
+   "height": 1080,
+   "orientation": "VERTICAL",
+   "rotation": 270,
+   "width": 1920
+  },
+  {
+   "height": 1080,
+   "orientation": "HORIZONTAL",
+   "rotation": 180,
+   "width": 1920
+  },
+  {
+   "height": 1080,
+   "orientation": "HORIZONTAL",
+   "rotation": 0,
+   "width": 1080
+  },
+  {
+   "height": 1080,
+   "orientation": "UNKNOWN",
+   "rotation": 0,
+   "width": 0
+  },
+  {
+   "height": 1080,
+   "orientation": "UNKNOWN",
+   "rotation": 0,
+   "width": null
+  },
+  {
+   "height": "1920",
+   "orientation": "VERTICAL",
+   "rotation": 0,
+   "width": "1080"
+  },
+  {
+   "height": 10,
+   "orientation": "UNKNOWN",
+   "rotation": 0,
+   "width": "x"
+  },
+  {
+   "height": 1080,
+   "orientation": "HORIZONTAL",
+   "rotation": 0,
+   "width": 1920.7
+  },
+  {
+   "height": 10,
+   "orientation": "UNKNOWN",
+   "rotation": 0,
+   "width": -5
+  },
+  {
+   "height": 10,
+   "orientation": "UNKNOWN",
+   "rotation": 0,
+   "width": [
+    1
+   ]
+  },
+  {
+   "height": 1080,
+   "orientation": "VERTICAL",
+   "rotation": -90,
+   "width": 1920
+  },
+  {
+   "height": 2,
+   "orientation": "VERTICAL",
+   "rotation": 0,
+   "width": true
+  }
+ ],
+ "owned": [
+  {
+   "owned": [
+    "<folder>/a.mp4",
+    "<folder>/b.mkv",
+    "<folder>/c.mp4"
+   ],
+   "rows": [
+    "{f}/A.mp4",
+    "{f}/sub/../b.MKV",
+    "  ",
+    "",
+    null,
+    "{f}/A.mp4",
+    "{f}\\c.mp4"
+   ]
+  },
+  {
+   "owned": [],
+   "rows": [
+    0,
+    0.0
+   ]
+  },
+  {
+   "owned": [],
+   "table": false
+  }
+ ],
+ "prepares": [
+  {
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "/v/x.mp4",
+     "-c",
+     "copy",
+     "-movflags",
+     "+faststart",
+     "/v/x_upload.mp4"
+    ]
+   ],
+   "codec": "h264",
+   "height": 1080,
+   "result": {
+    "ok": "/v/x_upload.mp4"
+   },
+   "src": "/v/x.mp4",
+   "width": 1920
+  },
+  {
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "/v/x.mp4",
+     "-c",
+     "copy",
+     "-movflags",
+     "+faststart",
+     "/v/x_upload.mp4"
+    ]
+   ],
+   "codec": "h264",
+   "height": 2160,
+   "result": {
+    "ok": "/v/x_upload.mp4"
+   },
+   "src": "/v/x.mp4",
+   "width": 3840
+  },
+  {
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "/v/x.mp4",
+     "-c",
+     "copy",
+     "-movflags",
+     "+faststart",
+     "/v/x_upload.mp4"
+    ]
+   ],
+   "codec": "h264",
+   "height": 721,
+   "result": {
+    "ok": "/v/x_upload.mp4"
+   },
+   "src": "/v/x.mp4",
+   "width": 1281
+  },
+  {
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "/v/x.mp4",
+     "-c",
+     "copy",
+     "-movflags",
+     "+faststart",
+     "/v/x_upload.mp4"
+    ]
+   ],
+   "codec": "h264",
+   "height": 0,
+   "result": {
+    "ok": "/v/x_upload.mp4"
+   },
+   "src": "/v/x.mp4",
+   "width": 0
+  },
+  {
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "/v/x.M4V",
+     "-c",
+     "copy",
+     "-movflags",
+     "+faststart",
+     "/v/x_upload.mp4"
+    ]
+   ],
+   "codec": "AVC",
+   "height": 1080,
+   "result": {
+    "ok": "/v/x_upload.mp4"
+   },
+   "src": "/v/x.M4V",
+   "width": 1920
+  },
+  {
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "/v/x.M4V",
+     "-c",
+     "copy",
+     "-movflags",
+     "+faststart",
+     "/v/x_upload.mp4"
+    ]
+   ],
+   "codec": "AVC",
+   "height": 2160,
+   "result": {
+    "ok": "/v/x_upload.mp4"
+   },
+   "src": "/v/x.M4V",
+   "width": 3840
+  },
+  {
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "/v/x.M4V",
+     "-c",
+     "copy",
+     "-movflags",
+     "+faststart",
+     "/v/x_upload.mp4"
+    ]
+   ],
+   "codec": "AVC",
+   "height": 721,
+   "result": {
+    "ok": "/v/x_upload.mp4"
+   },
+   "src": "/v/x.M4V",
+   "width": 1281
+  },
+  {
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "/v/x.M4V",
+     "-c",
+     "copy",
+     "-movflags",
+     "+faststart",
+     "/v/x_upload.mp4"
+    ]
+   ],
+   "codec": "AVC",
+   "height": 0,
+   "result": {
+    "ok": "/v/x_upload.mp4"
+   },
+   "src": "/v/x.M4V",
+   "width": 0
+  },
+  {
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "/v/x.mkv",
+     "-c:v",
+     "libx264",
+     "-crf",
+     "23",
+     "-preset",
+     "medium",
+     "-vf",
+     "scale=1920:1080",
+     "-c:a",
+     "aac",
+     "-b:a",
+     "128k",
+     "-movflags",
+     "+faststart",
+     "/v/x_upload.mp4"
+    ]
+   ],
+   "codec": "h264",
+   "height": 1080,
+   "result": {
+    "ok": "/v/x_upload.mp4"
+   },
+   "src": "/v/x.mkv",
+   "width": 1920
+  },
+  {
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "/v/x.mkv",
+     "-c:v",
+     "libx264",
+     "-crf",
+     "23",
+     "-preset",
+     "medium",
+     "-vf",
+     "scale=1920:1080",
+     "-c:a",
+     "aac",
+     "-b:a",
+     "128k",
+     "-movflags",
+     "+faststart",
+     "/v/x_upload.mp4"
+    ]
+   ],
+   "codec": "h264",
+   "height": 2160,
+   "result": {
+    "ok": "/v/x_upload.mp4"
+   },
+   "src": "/v/x.mkv",
+   "width": 3840
+  },
+  {
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "/v/x.mkv",
+     "-c:v",
+     "libx264",
+     "-crf",
+     "23",
+     "-preset",
+     "medium",
+     "-vf",
+     "scale=1282:722",
+     "-c:a",
+     "aac",
+     "-b:a",
+     "128k",
+     "-movflags",
+     "+faststart",
+     "/v/x_upload.mp4"
+    ]
+   ],
+   "codec": "h264",
+   "height": 721,
+   "result": {
+    "ok": "/v/x_upload.mp4"
+   },
+   "src": "/v/x.mkv",
+   "width": 1281
+  },
+  {
+   "calls": [],
+   "codec": "h264",
+   "height": 0,
+   "result": {
+    "error": "RuntimeError",
+    "text": "video has no usable width/height; cannot encode it"
+   },
+   "src": "/v/x.mkv",
+   "width": 0
+  },
+  {
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "/v/x.mp4",
+     "-c:v",
+     "libx264",
+     "-crf",
+     "23",
+     "-preset",
+     "medium",
+     "-vf",
+     "scale=1920:1080",
+     "-c:a",
+     "aac",
+     "-b:a",
+     "128k",
+     "-movflags",
+     "+faststart",
+     "/v/x_upload.mp4"
+    ]
+   ],
+   "codec": "hevc",
+   "height": 1080,
+   "result": {
+    "ok": "/v/x_upload.mp4"
+   },
+   "src": "/v/x.mp4",
+   "width": 1920
+  },
+  {
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "/v/x.mp4",
+     "-c:v",
+     "libx264",
+     "-crf",
+     "23",
+     "-preset",
+     "medium",
+     "-vf",
+     "scale=1920:1080",
+     "-c:a",
+     "aac",
+     "-b:a",
+     "128k",
+     "-movflags",
+     "+faststart",
+     "/v/x_upload.mp4"
+    ]
+   ],
+   "codec": "hevc",
+   "height": 2160,
+   "result": {
+    "ok": "/v/x_upload.mp4"
+   },
+   "src": "/v/x.mp4",
+   "width": 3840
+  },
+  {
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "/v/x.mp4",
+     "-c:v",
+     "libx264",
+     "-crf",
+     "23",
+     "-preset",
+     "medium",
+     "-vf",
+     "scale=1282:722",
+     "-c:a",
+     "aac",
+     "-b:a",
+     "128k",
+     "-movflags",
+     "+faststart",
+     "/v/x_upload.mp4"
+    ]
+   ],
+   "codec": "hevc",
+   "height": 721,
+   "result": {
+    "ok": "/v/x_upload.mp4"
+   },
+   "src": "/v/x.mp4",
+   "width": 1281
+  },
+  {
+   "calls": [],
+   "codec": "hevc",
+   "height": 0,
+   "result": {
+    "error": "RuntimeError",
+    "text": "video has no usable width/height; cannot encode it"
+   },
+   "src": "/v/x.mp4",
+   "width": 0
+  },
+  {
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "/v/x.ts",
+     "-c:v",
+     "libx264",
+     "-crf",
+     "23",
+     "-preset",
+     "medium",
+     "-vf",
+     "scale=1920:1080",
+     "-c:a",
+     "aac",
+     "-b:a",
+     "128k",
+     "-movflags",
+     "+faststart",
+     "/v/x_upload.mp4"
+    ]
+   ],
+   "codec": "mpeg2video",
+   "height": 1080,
+   "result": {
+    "ok": "/v/x_upload.mp4"
+   },
+   "src": "/v/x.ts",
+   "width": 1920
+  },
+  {
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "/v/x.ts",
+     "-c:v",
+     "libx264",
+     "-crf",
+     "23",
+     "-preset",
+     "medium",
+     "-vf",
+     "scale=1920:1080",
+     "-c:a",
+     "aac",
+     "-b:a",
+     "128k",
+     "-movflags",
+     "+faststart",
+     "/v/x_upload.mp4"
+    ]
+   ],
+   "codec": "mpeg2video",
+   "height": 2160,
+   "result": {
+    "ok": "/v/x_upload.mp4"
+   },
+   "src": "/v/x.ts",
+   "width": 3840
+  },
+  {
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "/v/x.ts",
+     "-c:v",
+     "libx264",
+     "-crf",
+     "23",
+     "-preset",
+     "medium",
+     "-vf",
+     "scale=1282:722",
+     "-c:a",
+     "aac",
+     "-b:a",
+     "128k",
+     "-movflags",
+     "+faststart",
+     "/v/x_upload.mp4"
+    ]
+   ],
+   "codec": "mpeg2video",
+   "height": 721,
+   "result": {
+    "ok": "/v/x_upload.mp4"
+   },
+   "src": "/v/x.ts",
+   "width": 1281
+  },
+  {
+   "calls": [],
+   "codec": "mpeg2video",
+   "height": 0,
+   "result": {
+    "error": "RuntimeError",
+    "text": "video has no usable width/height; cannot encode it"
+   },
+   "src": "/v/x.ts",
+   "width": 0
+  },
+  {
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "/v/x.mp4",
+     "-c",
+     "copy",
+     "-movflags",
+     "+faststart",
+     "/v/x_upload.mp4"
+    ]
+   ],
+   "codec": "H264",
+   "height": 1080,
+   "result": {
+    "ok": "/v/x_upload.mp4"
+   },
+   "src": "/v/x.mp4",
+   "width": 1920
+  },
+  {
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "/v/x.mp4",
+     "-c",
+     "copy",
+     "-movflags",
+     "+faststart",
+     "/v/x_upload.mp4"
+    ]
+   ],
+   "codec": "H264",
+   "height": 2160,
+   "result": {
+    "ok": "/v/x_upload.mp4"
+   },
+   "src": "/v/x.mp4",
+   "width": 3840
+  },
+  {
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "/v/x.mp4",
+     "-c",
+     "copy",
+     "-movflags",
+     "+faststart",
+     "/v/x_upload.mp4"
+    ]
+   ],
+   "codec": "H264",
+   "height": 721,
+   "result": {
+    "ok": "/v/x_upload.mp4"
+   },
+   "src": "/v/x.mp4",
+   "width": 1281
+  },
+  {
+   "calls": [
+    [
+     "ffmpeg",
+     "-v",
+     "error",
+     "-y",
+     "-i",
+     "/v/x.mp4",
+     "-c",
+     "copy",
+     "-movflags",
+     "+faststart",
+     "/v/x_upload.mp4"
+    ]
+   ],
+   "codec": "H264",
+   "height": 0,
+   "result": {
+    "ok": "/v/x_upload.mp4"
+   },
+   "src": "/v/x.mp4",
+   "width": 0
+  }
+ ],
+ "probes": [
+  {
+   "result": {
+    "ok": {
+     "audio_codec": "aac",
+     "bitrate": 4000000,
+     "codec": "h264",
+     "duration": 61.5,
+     "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+     "height": 1080,
+     "video_codec": "h264",
+     "width": 1920
+    }
+   },
+   "stdout": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": 1920, \"height\": 1080}, {\"codec_type\": \"audio\", \"codec_name\": \"aac\"}], \"format\": {\"duration\": \"61.5\", \"format_name\": \"mov,mp4,m4a,3gp,3g2,mj2\", \"bit_rate\": \"4000000\"}}"
+  },
+  {
+   "result": {
+    "ok": {
+     "audio_codec": "aac",
+     "bitrate": 0,
+     "codec": "h264",
+     "duration": 0.0,
+     "format_name": "",
+     "height": 1080,
+     "video_codec": "h264",
+     "width": 1920
+    }
+   },
+   "stdout": "{\"streams\": [{\"codec_type\": \"audio\", \"codec_name\": \"aac\"}, {\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": 1920, \"height\": 1080}]}"
+  },
+  {
+   "result": {
+    "error": "RuntimeError",
+    "text": "Media probe failed for Clip One.mkv: ffprobe found no video stream"
+   },
+   "stdout": "{\"streams\": [{\"codec_type\": \"audio\", \"codec_name\": \"aac\"}]}"
+  },
+  {
+   "result": {
+    "error": "RuntimeError",
+    "text": "Media probe failed for Clip One.mkv: ffprobe found no video stream"
+   },
+   "stdout": "{\"streams\": []}"
+  },
+  {
+   "result": {
+    "error": "RuntimeError",
+    "text": "Media probe failed for Clip One.mkv: ffprobe found no video stream"
+   },
+   "stdout": "{}"
+  },
+  {
+   "result": {
+    "ok": {
+     "audio_codec": "",
+     "bitrate": 0,
+     "codec": "",
+     "duration": 0.0,
+     "format_name": "",
+     "height": 0,
+     "video_codec": "",
+     "width": 0
+    }
+   },
+   "stdout": "{\"streams\": [{\"codec_type\": \"video\"}], \"format\": {}}"
+  },
+  {
+   "result": {
+    "ok": {
+     "audio_codec": "",
+     "bitrate": 0,
+     "codec": "h264",
+     "duration": 0.0,
+     "format_name": "",
+     "height": 0,
+     "video_codec": "h264",
+     "width": 1280
+    }
+   },
+   "stdout": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": \"1280\", \"height\": null}], \"format\": {\"duration\": null, \"bit_rate\": \"\"}}"
+  },
+  {
+   "result": {
+    "error": "RuntimeError",
+    "text": "Media probe failed for Clip One.mkv: invalid literal for int() with base 10: 'wide'"
+   },
+   "stdout": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": \"wide\", \"height\": 1080}]}"
+  },
+  {
+   "result": {
+    "ok": {
+     "audio_codec": "",
+     "bitrate": 3,
+     "codec": "h264",
+     "duration": 12.0,
+     "format_name": "",
+     "height": 1080,
+     "video_codec": "h264",
+     "width": 1920
+    }
+   },
+   "stdout": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": 1920.9, \"height\": 1080}], \"format\": {\"duration\": 12, \"bit_rate\": 3.5}}"
+  },
+  {
+   "result": {
+    "error": "RuntimeError",
+    "text": "Media probe failed for Clip One.mkv: could not convert string to float: 'long'"
+   },
+   "stdout": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": 1920, \"height\": 1080}], \"format\": {\"duration\": \"long\"}}"
+  },
+  {
+   "result": {
+    "error": "RuntimeError",
+    "text": "Media probe failed for Clip One.mkv: invalid literal for int() with base 10: '12.5'"
+   },
+   "stdout": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": 1920, \"height\": 1080}], \"format\": {\"bit_rate\": \"12.5\"}}"
+  },
+  {
+   "result": {
+    "error": "RuntimeError",
+    "text": "Media probe failed for Clip One.mkv: int() argument must be a string, a bytes-like object or a real number, not 'list'"
+   },
+   "stdout": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": 1920, \"height\": 1080}], \"format\": {\"bit_rate\": [1]}}"
+  },
+  {
+   "result": {
+    "error": "RuntimeError",
+    "text": "Media probe failed for Clip One.mkv: 'list' object has no attribute 'get'"
+   },
+   "stdout": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": 1920, \"height\": 1080}], \"format\": []}"
+  },
+  {
+   "result": {
+    "ok": {
+     "audio_codec": "",
+     "bitrate": 0,
+     "codec": "h264",
+     "duration": 0.0,
+     "format_name": null,
+     "height": 1080,
+     "video_codec": "h264",
+     "width": 1920
+    }
+   },
+   "stdout": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": 1920, \"height\": 1080}], \"format\": {\"format_name\": null}}"
+  },
+  {
+   "result": {
+    "ok": {
+     "audio_codec": 5,
+     "bitrate": 0,
+     "codec": null,
+     "duration": 0.0,
+     "format_name": "",
+     "height": 1080,
+     "video_codec": null,
+     "width": 1920
+    }
+   },
+   "stdout": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": null, \"width\": 1920, \"height\": 1080}, {\"codec_type\": \"audio\", \"codec_name\": 5}]}"
+  },
+  {
+   "result": {
+    "error": "RuntimeError",
+    "text": "Media probe failed for Clip One.mkv: 'int' object has no attribute 'get'"
+   },
+   "stdout": "{\"streams\": [5]}"
+  },
+  {
+   "result": {
+    "error": "RuntimeError",
+    "text": "Media probe failed for Clip One.mkv: 'str' object has no attribute 'get'"
+   },
+   "stdout": "{\"streams\": \"ab\"}"
+  },
+  {
+   "result": {
+    "error": "RuntimeError",
+    "text": "Media probe failed for Clip One.mkv: 'NoneType' object is not iterable"
+   },
+   "stdout": "{\"streams\": null}"
+  },
+  {
+   "result": {
+    "error": "RuntimeError",
+    "text": "Media probe failed for Clip One.mkv: 'str' object has no attribute 'get'"
+   },
+   "stdout": "{\"streams\": {\"codec_type\": \"video\"}}"
+  },
+  {
+   "result": {
+    "error": "RuntimeError",
+    "text": "Media probe failed for Clip One.mkv: 'list' object has no attribute 'get'"
+   },
+   "stdout": "[1, 2]"
+  },
+  {
+   "result": {
+    "error": "RuntimeError",
+    "text": "Media probe failed for Clip One.mkv: int() argument must be a string, a bytes-like object or a real number, not 'dict'"
+   },
+   "stdout": "{\"streams\": [{\"codec_type\": \"video\", \"codec_name\": \"h264\", \"width\": {\"a\": 1}, \"height\": 1080}]}"
+  },
+  {
+   "result": {
+    "error": "RuntimeError",
+    "text": "Media probe failed for Clip One.mkv: ffprobe found no video stream"
+   },
+   "stdout": ""
+  },
+  {
+   "result": {
+    "error": "RuntimeError",
+    "text": "Media probe failed for Clip One.mkv: Expecting value: line 2 column 3 (char 6)"
+   },
+   "stdout": "   \n  "
+  }
+ ],
+ "rotations": [
+  {
+   "rotation": 270,
+   "stdout": "{\"streams\": [{\"side_data_list\": [{\"rotation\": -90}]}]}"
+  },
+  {
+   "rotation": 90,
+   "stdout": "{\"streams\": [{\"side_data_list\": [{\"rotation\": \"90.0\"}]}]}"
+  },
+  {
+   "rotation": 180,
+   "stdout": "{\"streams\": [{\"side_data_list\": [{\"other\": 1}, {\"rotation\": 180}]}]}"
+  },
+  {
+   "rotation": 270,
+   "stdout": "{\"streams\": [{\"side_data_list\": [{\"other\": 1}], \"tags\": {\"rotate\": \"270\"}}]}"
+  },
+  {
+   "rotation": 0,
+   "stdout": "{\"streams\": [{\"tags\": {\"rotate\": \"0\"}}]}"
+  },
+  {
+   "rotation": 0,
+   "stdout": "{\"streams\": [{\"tags\": {\"rotate\": \"\"}}]}"
+  },
+  {
+   "rotation": 0,
+   "stdout": "{\"streams\": [{\"tags\": {\"rotate\": \"x\"}}]}"
+  },
+  {
+   "rotation": 0,
+   "stdout": "{\"streams\": [{\"side_data_list\": [{\"rotation\": \"x\"}], \"tags\": {\"rotate\": \"90\"}}]}"
+  },
+  {
+   "rotation": 0,
+   "stdout": "{\"streams\": [{\"side_data_list\": [\"rotation\"], \"tags\": {\"rotate\": \"90\"}}]}"
+  },
+  {
+   "rotation": 90,
+   "stdout": "{\"streams\": [{\"side_data_list\": [\"other\"], \"tags\": {\"rotate\": \"90\"}}]}"
+  },
+  {
+   "rotation": 0,
+   "stdout": "{\"streams\": [{\"side_data_list\": [5], \"tags\": {\"rotate\": \"90\"}}]}"
+  },
+  {
+   "rotation": 0,
+   "stdout": "{\"streams\": [{\"side_data_list\": {\"rotation\": 1}}]}"
+  },
+  {
+   "rotation": 0,
+   "stdout": "{\"streams\": [{\"side_data_list\": {\"rotation\": 1}, \"tags\": {\"rotate\": \"90\"}}]}"
+  },
+  {
+   "rotation": 0,
+   "stdout": "{\"streams\": [{\"side_data_list\": [[\"rotation\"]], \"tags\": {\"rotate\": \"90\"}}]}"
+  },
+  {
+   "rotation": 90,
+   "stdout": "{\"streams\": [{\"side_data_list\": [[\"other\"]], \"tags\": {\"rotate\": \"90\"}}]}"
+  },
+  {
+   "rotation": 90,
+   "stdout": "{\"streams\": [{\"side_data_list\": \"a rotation\", \"tags\": {\"rotate\": \"90\"}}]}"
+  },
+  {
+   "rotation": 0,
+   "stdout": "{\"streams\": [{\"side_data_list\": null, \"tags\": null}]}"
+  },
+  {
+   "rotation": 0,
+   "stdout": "{\"streams\": [{\"tags\": [1]}]}"
+  },
+  {
+   "rotation": 90,
+   "stdout": "{\"streams\": [{\"tags\": {\"rotate\": 450.5}}]}"
+  },
+  {
+   "rotation": 0,
+   "stdout": "{\"streams\": []}"
+  },
+  {
+   "rotation": 0,
+   "stdout": "{\"streams\": [5]}"
+  },
+  {
+   "rotation": 0,
+   "stdout": "{}"
+  },
+  {
+   "rotation": 0,
+   "stdout": "[1]"
+  },
+  {
+   "rotation": 0,
+   "stdout": "{\"streams\": [{\"side_data_list\": [{\"rotation\": 1e+300}]}]}"
+  },
+  {
+   "rotation": 0,
+   "stdout": ""
+  },
+  {
+   "rotation": 0,
+   "stdout": "not json"
+  }
+ ],
+ "scales": [
+  {
+   "height": 1080,
+   "result": {
+    "ok": [
+     1920,
+     1080
+    ]
+   },
+   "target": 1080,
+   "width": 1920
+  },
+  {
+   "height": 720,
+   "result": {
+    "ok": [
+     1280,
+     720
+    ]
+   },
+   "target": 720,
+   "width": 1280
+  },
+  {
+   "height": 1081,
+   "result": {
+    "ok": [
+     1920,
+     1080
+    ]
+   },
+   "target": 1080,
+   "width": 1921
+  },
+  {
+   "height": 480,
+   "result": {
+    "ok": [
+     854,
+     480
+    ]
+   },
+   "target": 480,
+   "width": 853
+  },
+  {
+   "height": 1280,
+   "result": {
+    "ok": [
+     608,
+     1080
+    ]
+   },
+   "target": 1080,
+   "width": 720
+  },
+  {
+   "height": 1080,
+   "result": {
+    "error": "RuntimeError",
+    "text": "video has no usable width/height; cannot encode it"
+   },
+   "target": 1080,
+   "width": 0
+  },
+  {
+   "height": 0,
+   "result": {
+    "error": "RuntimeError",
+    "text": "video has no usable width/height; cannot encode it"
+   },
+   "target": 1080,
+   "width": 1920
+  },
+  {
+   "height": 999,
+   "result": {
+    "ok": [
+     1002,
+     1000
+    ]
+   },
+   "target": 999,
+   "width": 1001
+  },
+  {
+   "height": 7,
+   "result": {
+    "ok": [
+     4,
+     8
+    ]
+   },
+   "target": 7,
+   "width": 3
+  },
+  {
+   "height": 1080,
+   "result": {
+    "ok": [
+     -1920,
+     1080
+    ]
+   },
+   "target": 1080,
+   "width": -1920
+  },
+  {
+   "height": 1080,
+   "result": {
+    "ok": [
+     -1920,
+     1080
+    ]
+   },
+   "target": 1080,
+   "width": -1921
+  },
+  {
+   "height": 2,
+   "result": {
+    "ok": [
+     2,
+     2
+    ]
+   },
+   "target": 1,
+   "width": 5
+  }
+ ],
+ "sorts": [
+  {
+   "manifest": {
+    "/v/a.mp4": {
+     "size": 30
+    },
+    "/v/b.mp4": {
+     "size": 10
+    },
+    "/v/c.mp4": {
+     "size": 20
+    }
+   },
+   "result": {
+    "ok": [
+     "/v/b.mp4",
+     "/v/c.mp4",
+     "/v/a.mp4"
+    ]
+   },
+   "videos": [
+    "/v/b.mp4",
+    "/v/a.mp4",
+    "/v/c.mp4"
+   ]
+  },
+  {
+   "manifest": {},
+   "result": {
+    "ok": [
+     "/v/a.mp4",
+     "/w/a.mp4",
+     "/v/B.mp4"
+    ]
+   },
+   "videos": [
+    "/v/B.mp4",
+    "/v/a.mp4",
+    "/w/a.mp4"
+   ]
+  },
+  {
+   "manifest": {
+    "/v/x.mp4": {
+     "size": "5"
+    },
+    "/v/y.mp4": {
+     "size": null
+    }
+   },
+   "result": {
+    "ok": [
+     "/v/y.mp4",
+     "/v/x.mp4"
+    ]
+   },
+   "videos": [
+    "/v/x.mp4",
+    "/v/y.mp4"
+   ]
+  },
+  {
+   "manifest": {
+    "/v/x.mp4": null,
+    "/v/y.mp4": {
+     "size": 0
+    }
+   },
+   "result": {
+    "ok": [
+     "/v/x.mp4",
+     "/v/y.mp4"
+    ]
+   },
+   "videos": [
+    "/v/x.mp4",
+    "/v/y.mp4"
+   ]
+  },
+  {
+   "manifest": {
+    "/v/x.mp4": {
+     "size": "big"
+    }
+   },
+   "result": {
+    "error": "ValueError",
+    "text": "invalid literal for int() with base 10: 'big'"
+   },
+   "videos": [
+    "/v/x.mp4"
+   ]
+  },
+  {
+   "manifest": {},
+   "result": {
+    "ok": [
+     "/v/Straße.mp4",
+     "/v/strasse.mp4",
+     "/v/z.mp4",
+     "/v/ä.mp4"
+    ]
+   },
+   "videos": [
+    "/v/ä.mp4",
+    "/v/z.mp4",
+    "/v/Straße.mp4",
+    "/v/strasse.mp4"
+   ]
+  }
+ ],
+ "telegram": {
+  "latest": [
+   [
+    -1001000000010,
+    9
+   ],
+   [
+    -1001000000011,
+    0
+   ]
+  ],
+  "world": {
+   "channels": [
+    {
+     "id": -1001000000010,
+     "messages": [
+      {
+       "id": 3,
+       "text": "a"
+      },
+      {
+       "id": 9,
+       "text": "b"
+      },
+      {
+       "id": 5,
+       "text": "c"
+      }
+     ],
+     "title": "Library"
+    },
+    {
+     "id": -1001000000011,
+     "messages": [],
+     "title": "Empty"
+    }
+   ]
+  }
+ },
+ "trees": [
+  {
+   "deep": [
+    "a.MKV",
+    "b.mp4",
+    "sub/d.mp4"
+   ],
+   "dirs": [
+    "empty.mp4"
+   ],
+   "files": [
+    "b.mp4",
+    "a.MKV",
+    "notes.txt",
+    "c.mp4.part",
+    ".hidden.mp4",
+    "x_upload.mp4",
+    "sub/d.mp4",
+    "sub/.w/e.mp4",
+    ".archivex_upload_work/f.mp4"
+   ],
+   "flat": [
+    "a.MKV",
+    "b.mp4"
+   ]
+  },
+  {
+   "deep": [
+    "B.avi",
+    "Z.ts",
+    "a.webm",
+    "sub/deeper/g.mov",
+    "sub/h.yuv"
+   ],
+   "dirs": [],
+   "files": [
+    "Z.ts",
+    "a.webm",
+    "B.avi",
+    "sub/deeper/g.mov",
+    "sub/h.yuv",
+    "sub/i._telegram_archive_1.mp4"
+   ],
+   "flat": [
+    "B.avi",
+    "Z.ts",
+    "a.webm"
+   ]
+  }
+ ]
+}

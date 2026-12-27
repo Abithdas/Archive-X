@@ -69,7 +69,7 @@ SIZE_DEPENDS = "<depends on the size of a folder>"
 
 def dump(db):
     tables = {}
-    for t, cols in (("ai_findings", "id,kind,title,title_key,detail,status,created_at,updated_at"), ("ai_knowledge", "id,source,ref,title,body,updated_at"), ("settings", "key,value")):
+    for t, cols in (("ai_findings", "id,kind,title,title_key,detail,status,content_mode,created_at,updated_at"), ("ai_knowledge", "id,source,ref,title,body,updated_at"), ("settings", "key,value")):
         tables[t] = [list(r) for r in db.conn.execute(f"SELECT {cols} FROM {t} ORDER BY 1")]
     return tables
 
@@ -109,6 +109,9 @@ def run(case: dict) -> dict:
                     res = kb.counts()
                 elif k == "search":
                     res = kb.search(op["query"], op["limit"])
+                elif k == "mode":
+                    db.set_setting("content_mode", op["value"])
+                    res = None
                 elif k == "files":
                     lay_out(base, op["files"])
                     res = None
@@ -142,6 +145,17 @@ def cases():
     titles = ["", "   ", "abc", "abcde", "abcdef", "!!!!!!!!!!", "Ünïcode tïtle here", "Tab\tand\nnewline words", "\x1c separated \x1f words", "x" * 200, "word " * 60,
               "api_key=" + "s" * 20 + " is leaking", "a" * 119 + " b" + "c" * 30, "İstanbul problem report", "Kelvin sign title", "ß straße title", "  padded   title   words  ", "UPPER lower MiXeD title",
               "UPPER   lower mixed TITLE", "1234567", "a_b_c_d_e_f", "😀 emoji title with words"]
+    out.append({"name": "each content mode has its own notebook", "ops": [
+        {"op": "mode", "value": "nsfw"}, rec("Adult channel thumbnails are missing", "issue", "seen on Adult/clip.mp4"), rec("Rejected adult idea here"),
+        {"op": "decide", "id": 2, "status": "REJECTED"}, {"op": "list", "status": None, "limit": 50}, {"op": "counts"},
+        {"op": "mode", "value": "sfw"}, {"op": "list", "status": None, "limit": 50}, {"op": "list", "status": "OPEN", "limit": 50}, {"op": "counts"},
+        {"op": "decide", "id": 1, "status": "FIXED"}, rec("Adult channel thumbnails are missing", "issue", "the same title in SFW"), rec("Rejected adult idea here", "idea", "not rejected here"),
+        rec("Adult channel thumbnails are missing", "issue", "a repeat in SFW"), {"op": "list", "status": None, "limit": 50}, {"op": "counts"},
+        {"op": "decide", "id": 3, "status": "ACCEPTED"}, {"op": "mode", "value": "NSFW"}, {"op": "list", "status": None, "limit": 50}, {"op": "decide", "id": 3, "status": "OPEN"},
+        rec("Rejected adult idea here"), {"op": "counts"}, {"op": "mode", "value": None}, {"op": "counts"},
+    ]})
+    out.append({"name": "each mode's notebook fills up on its own", "ops": [{"op": "mode", "value": "nsfw"}] + [rec(f"Adult open finding number {i:03d}") for i in range(200)]
+                + [rec("One more adult finding"), {"op": "mode", "value": "sfw"}, rec("The first SFW finding"), {"op": "counts"}, {"op": "mode", "value": "nsfw"}, {"op": "counts"}]})
     out.append({"name": "titles", "ops": [rec(t) for t in titles] + [{"op": "list", "status": None, "limit": 200}]})
     out.append({"name": "kinds", "ops": [rec("A title number " + str(i), k, "d") for i, k in enumerate(["issue", "IDEA", "Note", "fix", "", None, "ISSUE", "idea ", "İssue"])] + [{"op": "list", "status": None, "limit": 50}]})
     out.append({"name": "details", "ops": [rec("Detail test one", "issue", ""), rec("Detail test two", "issue", "g" * 1500), rec("Detail test three", "issue", "token=" + "t" * 15 + " seen"), {"op": "list", "status": None, "limit": 50}, rec("Detail test one", "issue", "later detail"),

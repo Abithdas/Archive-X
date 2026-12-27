@@ -1,0 +1,1082 @@
+{
+ "cases": [
+  {
+   "answer": "{\"app_dir\": \"<APP>\", \"package_dir\": \"<PKG>\", \"cwd\": \"C:\\\\Archive X\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"python_processes\": [{\"ProcessId\": \"4120\", \"ParentProcessId\": \"3988\", \"ExecutablePath\": \"C:\\\\Python312\\\\python.exe\", \"CommandLine\": \"python -m telegram_archive \\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\"}], \"player_port\": 8444, \"player_port_owners\": [{\"LocalAddress\": \"127.0.0.1\", \"LocalPort\": 8444, \"RemoteAddress\": \"0.0.0.0\", \"RemotePort\": 0, \"State\": 2, \"OwningProcess\": 4120}], \"source_files\": {\"config\": {\"path\": \"<PKG>/config.py\", \"sha256\": \"f888ac697ce3f9d886ac9f47dbca1721faf7f604b9187c480455dd38a28bc81e\"}, \"routes\": {\"path\": \"<PKG>/web/routes.py\", \"sha256\": \"c781c8a1379d06d37b2719ab07a555ff36ebfd8a9ddaa185034db4b394df68c9\"}, \"stream_server\": {\"path\": \"<PKG>/playback/stream_server.py\", \"sha256\": \"72fbfe85c374db6f3f5d76ba93eaf050fcb61c52cfc5976491dc9455572dc04f\"}, \"telegram_service\": {\"path\": \"<PKG>/telegram/service.py\", \"sha256\": \"4893254835824a4cb7a6c0f2a3836330a850de76cfdd9c1d2a467c2f941793f5\"}, \"telegram_client_policy\": {\"path\": \"<PKG>/telegram/client_policy.py\", \"sha256\": \"ed78f111d94f0bdae30950f89bf7a1ebbd2c15aecdeb3c23943ab78481a315fe\"}, \"diagnostics\": {\"path\": \"<ROOT>/telegram_archive/core/diagnostics.py\", \"sha256\": \"<not recorded>\"}}, \"telegram_import\": {\"service_module\": \"<PKG>/telegram/service.py\", \"client_policy_module\": \"<PKG>/telegram/client_policy.py\", \"make_telegram_client_available\": true, \"service_package_matches_runtime\": true, \"client_policy_package_matches_runtime\": true}}",
+   "asked": [
+    "procs",
+    "ports"
+   ],
+   "facts": {
+    "app_version": "4.2.0",
+    "cwd": "C:\\Archive X",
+    "executable": "C:\\Python312\\python.exe",
+    "hostname": "DESK-01",
+    "launch_id": "L-77",
+    "machine": "AMD64",
+    "os_name": "nt",
+    "pid": 4120,
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "runtime": "3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]"
+   },
+   "files": {
+    "config": "# config\nprint('ok')\n",
+    "routes": "# routes\nprint('ok')\n",
+    "stream_server": "# stream_server\nprint('ok')\n",
+    "telegram_client_policy": "# telegram_client_policy\nprint('ok')\n",
+    "telegram_service": "# telegram_service\nprint('ok')\n"
+   },
+   "kind": "topology",
+   "modules": {
+    "factory": true,
+    "policy": "<PKG>/telegram/client_policy.py",
+    "service": "<PKG>/telegram/service.py"
+   },
+   "name": "one process and one owner",
+   "os_name": "nt",
+   "ports": "{\"LocalAddress\": \"127.0.0.1\", \"LocalPort\": 8444, \"RemoteAddress\": \"0.0.0.0\", \"RemotePort\": 0, \"State\": 2, \"OwningProcess\": 4120}",
+   "procs": "{\"ProcessId\": 4120, \"ParentProcessId\": 3988, \"ExecutablePath\": \"C:\\\\Python312\\\\python.exe\", \"CommandLine\": \"python -m telegram_archive \\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\"}",
+   "unsure": false
+  },
+  {
+   "answer": "{\"app_dir\": \"<APP>\", \"package_dir\": \"<PKG>\", \"cwd\": \"C:\\\\Archive X\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"python_processes\": [], \"player_port\": 8444, \"player_port_owners\": [], \"source_files\": {\"config\": {\"path\": \"<PKG>/config.py\", \"sha256\": \"f888ac697ce3f9d886ac9f47dbca1721faf7f604b9187c480455dd38a28bc81e\"}, \"routes\": {\"path\": \"<PKG>/web/routes.py\", \"sha256\": \"c781c8a1379d06d37b2719ab07a555ff36ebfd8a9ddaa185034db4b394df68c9\"}, \"stream_server\": {\"path\": \"<PKG>/playback/stream_server.py\", \"sha256\": \"72fbfe85c374db6f3f5d76ba93eaf050fcb61c52cfc5976491dc9455572dc04f\"}, \"telegram_service\": {\"path\": \"<PKG>/telegram/service.py\", \"sha256\": \"4893254835824a4cb7a6c0f2a3836330a850de76cfdd9c1d2a467c2f941793f5\"}, \"telegram_client_policy\": {\"path\": \"<PKG>/telegram/client_policy.py\", \"sha256\": \"ed78f111d94f0bdae30950f89bf7a1ebbd2c15aecdeb3c23943ab78481a315fe\"}, \"diagnostics\": {\"path\": \"<ROOT>/telegram_archive/core/diagnostics.py\", \"sha256\": \"<not recorded>\"}}, \"telegram_import\": {\"service_module\": \"<PKG>/telegram/service.py\", \"client_policy_module\": \"<PKG>/telegram/client_policy.py\", \"make_telegram_client_available\": true, \"service_package_matches_runtime\": true, \"client_policy_package_matches_runtime\": true}}",
+   "asked": [],
+   "facts": {
+    "app_version": "4.2.0",
+    "cwd": "C:\\Archive X",
+    "executable": "C:\\Python312\\python.exe",
+    "hostname": "DESK-01",
+    "launch_id": "L-77",
+    "machine": "AMD64",
+    "os_name": "nt",
+    "pid": 4120,
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "runtime": "3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]"
+   },
+   "files": {
+    "config": "# config\nprint('ok')\n",
+    "routes": "# routes\nprint('ok')\n",
+    "stream_server": "# stream_server\nprint('ok')\n",
+    "telegram_client_policy": "# telegram_client_policy\nprint('ok')\n",
+    "telegram_service": "# telegram_service\nprint('ok')\n"
+   },
+   "kind": "topology",
+   "modules": {
+    "factory": true,
+    "policy": "<PKG>/telegram/client_policy.py",
+    "service": "<PKG>/telegram/service.py"
+   },
+   "name": "off Windows nothing is asked",
+   "os_name": "posix",
+   "ports": "{\"LocalAddress\": \"127.0.0.1\", \"LocalPort\": 8444, \"RemoteAddress\": \"0.0.0.0\", \"RemotePort\": 0, \"State\": 2, \"OwningProcess\": 4120}",
+   "procs": "{\"ProcessId\": 4120, \"ParentProcessId\": 3988, \"ExecutablePath\": \"C:\\\\Python312\\\\python.exe\", \"CommandLine\": \"python -m telegram_archive \\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\"}",
+   "unsure": false
+  },
+  {
+   "answer": "{\"app_dir\": \"<APP>\", \"package_dir\": \"<PKG>\", \"cwd\": \"C:\\\\Archive X\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"python_processes\": [{\"ProcessId\": \"4120\", \"ParentProcessId\": \"3988\", \"ExecutablePath\": \"C:\\\\Python312\\\\python.exe\", \"CommandLine\": \"python -m telegram_archive \\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\"}, {\"ProcessId\": \"1\"}], \"player_port\": 8444, \"player_port_owners\": [{\"LocalAddress\": \"127.0.0.1\", \"LocalPort\": 8444, \"RemoteAddress\": \"0.0.0.0\", \"RemotePort\": 0, \"State\": 2, \"OwningProcess\": 4120}, {\"LocalAddress\": \"::1\", \"LocalPort\": 8444, \"RemoteAddress\": \"0.0.0.0\", \"RemotePort\": 0, \"State\": null, \"OwningProcess\": 4120}], \"source_files\": {\"config\": {\"path\": \"<PKG>/config.py\", \"sha256\": \"f888ac697ce3f9d886ac9f47dbca1721faf7f604b9187c480455dd38a28bc81e\"}, \"routes\": {\"path\": \"<PKG>/web/routes.py\", \"sha256\": \"c781c8a1379d06d37b2719ab07a555ff36ebfd8a9ddaa185034db4b394df68c9\"}, \"stream_server\": {\"path\": \"<PKG>/playback/stream_server.py\", \"sha256\": \"72fbfe85c374db6f3f5d76ba93eaf050fcb61c52cfc5976491dc9455572dc04f\"}, \"telegram_service\": {\"path\": \"<PKG>/telegram/service.py\", \"sha256\": \"4893254835824a4cb7a6c0f2a3836330a850de76cfdd9c1d2a467c2f941793f5\"}, \"telegram_client_policy\": {\"path\": \"<PKG>/telegram/client_policy.py\", \"sha256\": \"ed78f111d94f0bdae30950f89bf7a1ebbd2c15aecdeb3c23943ab78481a315fe\"}, \"diagnostics\": {\"path\": \"<ROOT>/telegram_archive/core/diagnostics.py\", \"sha256\": \"<not recorded>\"}}, \"telegram_import\": {\"service_module\": \"<PKG>/telegram/service.py\", \"client_policy_module\": \"<PKG>/telegram/client_policy.py\", \"make_telegram_client_available\": true, \"service_package_matches_runtime\": true, \"client_policy_package_matches_runtime\": true}}",
+   "asked": [
+    "procs",
+    "ports"
+   ],
+   "facts": {
+    "app_version": "4.2.0",
+    "cwd": "C:\\Archive X",
+    "executable": "C:\\Python312\\python.exe",
+    "hostname": "DESK-01",
+    "launch_id": "L-77",
+    "machine": "AMD64",
+    "os_name": "nt",
+    "pid": 4120,
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "runtime": "3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]"
+   },
+   "files": {
+    "config": "# config\nprint('ok')\n",
+    "routes": "# routes\nprint('ok')\n",
+    "stream_server": "# stream_server\nprint('ok')\n",
+    "telegram_client_policy": "# telegram_client_policy\nprint('ok')\n",
+    "telegram_service": "# telegram_service\nprint('ok')\n"
+   },
+   "kind": "topology",
+   "modules": {
+    "factory": true,
+    "policy": "<PKG>/telegram/client_policy.py",
+    "service": "<PKG>/telegram/service.py"
+   },
+   "name": "lists of rows",
+   "os_name": "nt",
+   "ports": "[{\"LocalAddress\": \"127.0.0.1\", \"LocalPort\": 8444, \"RemoteAddress\": \"0.0.0.0\", \"RemotePort\": 0, \"State\": 2, \"OwningProcess\": 4120}, {\"LocalAddress\": \"::1\", \"LocalPort\": 8444, \"RemoteAddress\": \"0.0.0.0\", \"RemotePort\": 0, \"State\": null, \"OwningProcess\": 4120}]",
+   "procs": "[{\"ProcessId\": 4120, \"ParentProcessId\": 3988, \"ExecutablePath\": \"C:\\\\Python312\\\\python.exe\", \"CommandLine\": \"python -m telegram_archive \\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\"}, {\"ProcessId\": 1, \"ParentProcessId\": null, \"ExecutablePath\": null, \"CommandLine\": null}]",
+   "unsure": false
+  },
+  {
+   "answer": "{\"app_dir\": \"<APP>\", \"package_dir\": \"<PKG>\", \"cwd\": \"C:\\\\Archive X\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"python_processes\": [{\"a\": \"1.0\", \"b\": \"True\", \"c\": \"False\", \"d\": \"[1, 'x', None]\", \"e\": \"{'k': 1e+16, 'q': \\\"it's\\\"}\", \"f\": \"\", \"g\": \"1e-07\", \"h\": \"-3\", \"i\": \"2.5e+300\"}], \"player_port\": 8444, \"player_port_owners\": [{\"a\": [1, {\"b\": null}], \"c\": 1.5}], \"source_files\": {\"config\": {\"path\": \"<PKG>/config.py\", \"sha256\": \"f888ac697ce3f9d886ac9f47dbca1721faf7f604b9187c480455dd38a28bc81e\"}, \"routes\": {\"path\": \"<PKG>/web/routes.py\", \"sha256\": \"c781c8a1379d06d37b2719ab07a555ff36ebfd8a9ddaa185034db4b394df68c9\"}, \"stream_server\": {\"path\": \"<PKG>/playback/stream_server.py\", \"sha256\": \"72fbfe85c374db6f3f5d76ba93eaf050fcb61c52cfc5976491dc9455572dc04f\"}, \"telegram_service\": {\"path\": \"<PKG>/telegram/service.py\", \"sha256\": \"4893254835824a4cb7a6c0f2a3836330a850de76cfdd9c1d2a467c2f941793f5\"}, \"telegram_client_policy\": {\"path\": \"<PKG>/telegram/client_policy.py\", \"sha256\": \"ed78f111d94f0bdae30950f89bf7a1ebbd2c15aecdeb3c23943ab78481a315fe\"}, \"diagnostics\": {\"path\": \"<ROOT>/telegram_archive/core/diagnostics.py\", \"sha256\": \"<not recorded>\"}}, \"telegram_import\": {\"service_module\": \"<PKG>/telegram/service.py\", \"client_policy_module\": \"<PKG>/telegram/client_policy.py\", \"make_telegram_client_available\": true, \"service_package_matches_runtime\": true, \"client_policy_package_matches_runtime\": true}}",
+   "asked": [
+    "procs",
+    "ports"
+   ],
+   "facts": {
+    "app_version": "4.2.0",
+    "cwd": "C:\\Archive X",
+    "executable": "C:\\Python312\\python.exe",
+    "hostname": "DESK-01",
+    "launch_id": "L-77",
+    "machine": "AMD64",
+    "os_name": "nt",
+    "pid": 4120,
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "runtime": "3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]"
+   },
+   "files": {
+    "config": "# config\nprint('ok')\n",
+    "routes": "# routes\nprint('ok')\n",
+    "stream_server": "# stream_server\nprint('ok')\n",
+    "telegram_client_policy": "# telegram_client_policy\nprint('ok')\n",
+    "telegram_service": "# telegram_service\nprint('ok')\n"
+   },
+   "kind": "topology",
+   "modules": {
+    "factory": true,
+    "policy": "<PKG>/telegram/client_policy.py",
+    "service": "<PKG>/telegram/service.py"
+   },
+   "name": "values of every kind",
+   "os_name": "nt",
+   "ports": "[{\"a\": [1, {\"b\": null}], \"c\": 1.5}]",
+   "procs": "[{\"a\": 1.0, \"b\": true, \"c\": false, \"d\": [1, \"x\", null], \"e\": {\"k\": 1e+16, \"q\": \"it's\"}, \"f\": \"\", \"g\": 1e-07, \"h\": -3, \"i\": 2.5e+300}]",
+   "unsure": false
+  },
+  {
+   "answer": "{\"app_dir\": \"<APP>\", \"package_dir\": \"<PKG>\", \"cwd\": \"C:\\\\Archive X\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"python_processes\": [], \"player_port\": 8444, \"player_port_owners\": [], \"source_files\": {\"config\": {\"path\": \"<PKG>/config.py\", \"sha256\": \"f888ac697ce3f9d886ac9f47dbca1721faf7f604b9187c480455dd38a28bc81e\"}, \"routes\": {\"path\": \"<PKG>/web/routes.py\", \"sha256\": \"c781c8a1379d06d37b2719ab07a555ff36ebfd8a9ddaa185034db4b394df68c9\"}, \"stream_server\": {\"path\": \"<PKG>/playback/stream_server.py\", \"sha256\": \"72fbfe85c374db6f3f5d76ba93eaf050fcb61c52cfc5976491dc9455572dc04f\"}, \"telegram_service\": {\"path\": \"<PKG>/telegram/service.py\", \"sha256\": \"4893254835824a4cb7a6c0f2a3836330a850de76cfdd9c1d2a467c2f941793f5\"}, \"telegram_client_policy\": {\"path\": \"<PKG>/telegram/client_policy.py\", \"sha256\": \"ed78f111d94f0bdae30950f89bf7a1ebbd2c15aecdeb3c23943ab78481a315fe\"}, \"diagnostics\": {\"path\": \"<ROOT>/telegram_archive/core/diagnostics.py\", \"sha256\": \"<not recorded>\"}}, \"telegram_import\": {\"service_module\": \"<PKG>/telegram/service.py\", \"client_policy_module\": \"<PKG>/telegram/client_policy.py\", \"make_telegram_client_available\": true, \"service_package_matches_runtime\": true, \"client_policy_package_matches_runtime\": true}}",
+   "asked": [
+    "procs",
+    "ports"
+   ],
+   "facts": {
+    "app_version": "4.2.0",
+    "cwd": "C:\\Archive X",
+    "executable": "C:\\Python312\\python.exe",
+    "hostname": "DESK-01",
+    "launch_id": "L-77",
+    "machine": "AMD64",
+    "os_name": "nt",
+    "pid": 4120,
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "runtime": "3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]"
+   },
+   "files": {
+    "config": "# config\nprint('ok')\n",
+    "routes": "# routes\nprint('ok')\n",
+    "stream_server": "# stream_server\nprint('ok')\n",
+    "telegram_client_policy": "# telegram_client_policy\nprint('ok')\n",
+    "telegram_service": "# telegram_service\nprint('ok')\n"
+   },
+   "kind": "topology",
+   "modules": {
+    "factory": true,
+    "policy": "<PKG>/telegram/client_policy.py",
+    "service": "<PKG>/telegram/service.py"
+   },
+   "name": "no output",
+   "os_name": "nt",
+   "ports": "  \r\n\t ",
+   "procs": "",
+   "unsure": false
+  },
+  {
+   "answer": "{\"app_dir\": \"<APP>\", \"package_dir\": \"<PKG>\", \"cwd\": \"C:\\\\Archive X\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"python_processes\": [{\"ProcessId\": \"4120\", \"ParentProcessId\": \"3988\", \"ExecutablePath\": \"C:\\\\Python312\\\\python.exe\", \"CommandLine\": \"python -m telegram_archive \\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\"}], \"player_port\": 8444, \"player_port_owners\": [{\"LocalAddress\": \"127.0.0.1\", \"LocalPort\": 8444, \"RemoteAddress\": \"0.0.0.0\", \"RemotePort\": 0, \"State\": 2, \"OwningProcess\": 4120}], \"source_files\": {\"config\": {\"path\": \"<PKG>/config.py\", \"sha256\": \"f888ac697ce3f9d886ac9f47dbca1721faf7f604b9187c480455dd38a28bc81e\"}, \"routes\": {\"path\": \"<PKG>/web/routes.py\", \"sha256\": \"c781c8a1379d06d37b2719ab07a555ff36ebfd8a9ddaa185034db4b394df68c9\"}, \"stream_server\": {\"path\": \"<PKG>/playback/stream_server.py\", \"sha256\": \"72fbfe85c374db6f3f5d76ba93eaf050fcb61c52cfc5976491dc9455572dc04f\"}, \"telegram_service\": {\"path\": \"<PKG>/telegram/service.py\", \"sha256\": \"4893254835824a4cb7a6c0f2a3836330a850de76cfdd9c1d2a467c2f941793f5\"}, \"telegram_client_policy\": {\"path\": \"<PKG>/telegram/client_policy.py\", \"sha256\": \"ed78f111d94f0bdae30950f89bf7a1ebbd2c15aecdeb3c23943ab78481a315fe\"}, \"diagnostics\": {\"path\": \"<ROOT>/telegram_archive/core/diagnostics.py\", \"sha256\": \"<not recorded>\"}}, \"telegram_import\": {\"service_module\": \"<PKG>/telegram/service.py\", \"client_policy_module\": \"<PKG>/telegram/client_policy.py\", \"make_telegram_client_available\": true, \"service_package_matches_runtime\": true, \"client_policy_package_matches_runtime\": true}}",
+   "asked": [
+    "procs",
+    "ports"
+   ],
+   "facts": {
+    "app_version": "4.2.0",
+    "cwd": "C:\\Archive X",
+    "executable": "C:\\Python312\\python.exe",
+    "hostname": "DESK-01",
+    "launch_id": "L-77",
+    "machine": "AMD64",
+    "os_name": "nt",
+    "pid": 4120,
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "runtime": "3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]"
+   },
+   "files": {
+    "config": "# config\nprint('ok')\n",
+    "routes": "# routes\nprint('ok')\n",
+    "stream_server": "# stream_server\nprint('ok')\n",
+    "telegram_client_policy": "# telegram_client_policy\nprint('ok')\n",
+    "telegram_service": "# telegram_service\nprint('ok')\n"
+   },
+   "kind": "topology",
+   "modules": {
+    "factory": true,
+    "policy": "<PKG>/telegram/client_policy.py",
+    "service": "<PKG>/telegram/service.py"
+   },
+   "name": "output in spaces",
+   "os_name": "nt",
+   "ports": "\r\n[{\"LocalAddress\": \"127.0.0.1\", \"LocalPort\": 8444, \"RemoteAddress\": \"0.0.0.0\", \"RemotePort\": 0, \"State\": 2, \"OwningProcess\": 4120}]\r\n",
+   "procs": "\n  {\"ProcessId\": 4120, \"ParentProcessId\": 3988, \"ExecutablePath\": \"C:\\\\Python312\\\\python.exe\", \"CommandLine\": \"python -m telegram_archive \\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\"}  \n",
+   "unsure": false
+  },
+  {
+   "answer": "{\"app_dir\": \"<APP>\", \"package_dir\": \"<PKG>\", \"cwd\": \"C:\\\\Archive X\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"python_processes\": [], \"player_port\": 8444, \"player_port_owners\": [{}], \"source_files\": {\"config\": {\"path\": \"<PKG>/config.py\", \"sha256\": \"f888ac697ce3f9d886ac9f47dbca1721faf7f604b9187c480455dd38a28bc81e\"}, \"routes\": {\"path\": \"<PKG>/web/routes.py\", \"sha256\": \"c781c8a1379d06d37b2719ab07a555ff36ebfd8a9ddaa185034db4b394df68c9\"}, \"stream_server\": {\"path\": \"<PKG>/playback/stream_server.py\", \"sha256\": \"72fbfe85c374db6f3f5d76ba93eaf050fcb61c52cfc5976491dc9455572dc04f\"}, \"telegram_service\": {\"path\": \"<PKG>/telegram/service.py\", \"sha256\": \"4893254835824a4cb7a6c0f2a3836330a850de76cfdd9c1d2a467c2f941793f5\"}, \"telegram_client_policy\": {\"path\": \"<PKG>/telegram/client_policy.py\", \"sha256\": \"ed78f111d94f0bdae30950f89bf7a1ebbd2c15aecdeb3c23943ab78481a315fe\"}, \"diagnostics\": {\"path\": \"<ROOT>/telegram_archive/core/diagnostics.py\", \"sha256\": \"<not recorded>\"}}, \"telegram_import\": {\"service_module\": \"<PKG>/telegram/service.py\", \"client_policy_module\": \"<PKG>/telegram/client_policy.py\", \"make_telegram_client_available\": true, \"service_package_matches_runtime\": true, \"client_policy_package_matches_runtime\": true}}",
+   "asked": [
+    "procs",
+    "ports"
+   ],
+   "facts": {
+    "app_version": "4.2.0",
+    "cwd": "C:\\Archive X",
+    "executable": "C:\\Python312\\python.exe",
+    "hostname": "DESK-01",
+    "launch_id": "L-77",
+    "machine": "AMD64",
+    "os_name": "nt",
+    "pid": 4120,
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "runtime": "3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]"
+   },
+   "files": {
+    "config": "# config\nprint('ok')\n",
+    "routes": "# routes\nprint('ok')\n",
+    "stream_server": "# stream_server\nprint('ok')\n",
+    "telegram_client_policy": "# telegram_client_policy\nprint('ok')\n",
+    "telegram_service": "# telegram_service\nprint('ok')\n"
+   },
+   "kind": "topology",
+   "modules": {
+    "factory": true,
+    "policy": "<PKG>/telegram/client_policy.py",
+    "service": "<PKG>/telegram/service.py"
+   },
+   "name": "empty lists and objects",
+   "os_name": "nt",
+   "ports": "{}",
+   "procs": "[]",
+   "unsure": false
+  },
+  {
+   "answer": "{\"app_dir\": \"<APP>\", \"package_dir\": \"<PKG>\", \"cwd\": \"C:\\\\Archive X\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"python_processes\": [], \"player_port\": 8444, \"player_port_owners\": [{\"error\": \"AttributeError: 'str' object has no attribute 'items'\"}], \"source_files\": {\"config\": {\"path\": \"<PKG>/config.py\", \"sha256\": \"f888ac697ce3f9d886ac9f47dbca1721faf7f604b9187c480455dd38a28bc81e\"}, \"routes\": {\"path\": \"<PKG>/web/routes.py\", \"sha256\": \"c781c8a1379d06d37b2719ab07a555ff36ebfd8a9ddaa185034db4b394df68c9\"}, \"stream_server\": {\"path\": \"<PKG>/playback/stream_server.py\", \"sha256\": \"72fbfe85c374db6f3f5d76ba93eaf050fcb61c52cfc5976491dc9455572dc04f\"}, \"telegram_service\": {\"path\": \"<PKG>/telegram/service.py\", \"sha256\": \"4893254835824a4cb7a6c0f2a3836330a850de76cfdd9c1d2a467c2f941793f5\"}, \"telegram_client_policy\": {\"path\": \"<PKG>/telegram/client_policy.py\", \"sha256\": \"ed78f111d94f0bdae30950f89bf7a1ebbd2c15aecdeb3c23943ab78481a315fe\"}, \"diagnostics\": {\"path\": \"<ROOT>/telegram_archive/core/diagnostics.py\", \"sha256\": \"<not recorded>\"}}, \"telegram_import\": {\"service_module\": \"<PKG>/telegram/service.py\", \"client_policy_module\": \"<PKG>/telegram/client_policy.py\", \"make_telegram_client_available\": true, \"service_package_matches_runtime\": true, \"client_policy_package_matches_runtime\": true}}",
+   "asked": [
+    "procs",
+    "ports"
+   ],
+   "facts": {
+    "app_version": "4.2.0",
+    "cwd": "C:\\Archive X",
+    "executable": "C:\\Python312\\python.exe",
+    "hostname": "DESK-01",
+    "launch_id": "L-77",
+    "machine": "AMD64",
+    "os_name": "nt",
+    "pid": 4120,
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "runtime": "3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]"
+   },
+   "files": {
+    "config": "# config\nprint('ok')\n",
+    "routes": "# routes\nprint('ok')\n",
+    "stream_server": "# stream_server\nprint('ok')\n",
+    "telegram_client_policy": "# telegram_client_policy\nprint('ok')\n",
+    "telegram_service": "# telegram_service\nprint('ok')\n"
+   },
+   "kind": "topology",
+   "modules": {
+    "factory": true,
+    "policy": "<PKG>/telegram/client_policy.py",
+    "service": "<PKG>/telegram/service.py"
+   },
+   "name": "a JSON string",
+   "os_name": "nt",
+   "ports": "\"owner\"",
+   "procs": "\"\"",
+   "unsure": false
+  },
+  {
+   "answer": "{\"app_dir\": \"<APP>\", \"package_dir\": \"<PKG>\", \"cwd\": \"C:\\\\Archive X\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"python_processes\": [{\"error\": \"TypeError: 'int' object is not iterable\"}], \"player_port\": 8444, \"player_port_owners\": [{\"error\": \"TypeError: 'bool' object is not iterable\"}], \"source_files\": {\"config\": {\"path\": \"<PKG>/config.py\", \"sha256\": \"f888ac697ce3f9d886ac9f47dbca1721faf7f604b9187c480455dd38a28bc81e\"}, \"routes\": {\"path\": \"<PKG>/web/routes.py\", \"sha256\": \"c781c8a1379d06d37b2719ab07a555ff36ebfd8a9ddaa185034db4b394df68c9\"}, \"stream_server\": {\"path\": \"<PKG>/playback/stream_server.py\", \"sha256\": \"72fbfe85c374db6f3f5d76ba93eaf050fcb61c52cfc5976491dc9455572dc04f\"}, \"telegram_service\": {\"path\": \"<PKG>/telegram/service.py\", \"sha256\": \"4893254835824a4cb7a6c0f2a3836330a850de76cfdd9c1d2a467c2f941793f5\"}, \"telegram_client_policy\": {\"path\": \"<PKG>/telegram/client_policy.py\", \"sha256\": \"ed78f111d94f0bdae30950f89bf7a1ebbd2c15aecdeb3c23943ab78481a315fe\"}, \"diagnostics\": {\"path\": \"<ROOT>/telegram_archive/core/diagnostics.py\", \"sha256\": \"<not recorded>\"}}, \"telegram_import\": {\"service_module\": \"<PKG>/telegram/service.py\", \"client_policy_module\": \"<PKG>/telegram/client_policy.py\", \"make_telegram_client_available\": true, \"service_package_matches_runtime\": true, \"client_policy_package_matches_runtime\": true}}",
+   "asked": [
+    "procs",
+    "ports"
+   ],
+   "facts": {
+    "app_version": "4.2.0",
+    "cwd": "C:\\Archive X",
+    "executable": "C:\\Python312\\python.exe",
+    "hostname": "DESK-01",
+    "launch_id": "L-77",
+    "machine": "AMD64",
+    "os_name": "nt",
+    "pid": 4120,
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "runtime": "3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]"
+   },
+   "files": {
+    "config": "# config\nprint('ok')\n",
+    "routes": "# routes\nprint('ok')\n",
+    "stream_server": "# stream_server\nprint('ok')\n",
+    "telegram_client_policy": "# telegram_client_policy\nprint('ok')\n",
+    "telegram_service": "# telegram_service\nprint('ok')\n"
+   },
+   "kind": "topology",
+   "modules": {
+    "factory": true,
+    "policy": "<PKG>/telegram/client_policy.py",
+    "service": "<PKG>/telegram/service.py"
+   },
+   "name": "JSON that is not a list",
+   "os_name": "nt",
+   "ports": "true",
+   "procs": "5",
+   "unsure": false
+  },
+  {
+   "answer": "{\"app_dir\": \"<APP>\", \"package_dir\": \"<PKG>\", \"cwd\": \"C:\\\\Archive X\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"python_processes\": [{\"error\": \"TypeError: 'NoneType' object is not iterable\"}], \"player_port\": 8444, \"player_port_owners\": [{\"error\": \"TypeError: 'float' object is not iterable\"}], \"source_files\": {\"config\": {\"path\": \"<PKG>/config.py\", \"sha256\": \"f888ac697ce3f9d886ac9f47dbca1721faf7f604b9187c480455dd38a28bc81e\"}, \"routes\": {\"path\": \"<PKG>/web/routes.py\", \"sha256\": \"c781c8a1379d06d37b2719ab07a555ff36ebfd8a9ddaa185034db4b394df68c9\"}, \"stream_server\": {\"path\": \"<PKG>/playback/stream_server.py\", \"sha256\": \"72fbfe85c374db6f3f5d76ba93eaf050fcb61c52cfc5976491dc9455572dc04f\"}, \"telegram_service\": {\"path\": \"<PKG>/telegram/service.py\", \"sha256\": \"4893254835824a4cb7a6c0f2a3836330a850de76cfdd9c1d2a467c2f941793f5\"}, \"telegram_client_policy\": {\"path\": \"<PKG>/telegram/client_policy.py\", \"sha256\": \"ed78f111d94f0bdae30950f89bf7a1ebbd2c15aecdeb3c23943ab78481a315fe\"}, \"diagnostics\": {\"path\": \"<ROOT>/telegram_archive/core/diagnostics.py\", \"sha256\": \"<not recorded>\"}}, \"telegram_import\": {\"service_module\": \"<PKG>/telegram/service.py\", \"client_policy_module\": \"<PKG>/telegram/client_policy.py\", \"make_telegram_client_available\": true, \"service_package_matches_runtime\": true, \"client_policy_package_matches_runtime\": true}}",
+   "asked": [
+    "procs",
+    "ports"
+   ],
+   "facts": {
+    "app_version": "4.2.0",
+    "cwd": "C:\\Archive X",
+    "executable": "C:\\Python312\\python.exe",
+    "hostname": "DESK-01",
+    "launch_id": "L-77",
+    "machine": "AMD64",
+    "os_name": "nt",
+    "pid": 4120,
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "runtime": "3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]"
+   },
+   "files": {
+    "config": "# config\nprint('ok')\n",
+    "routes": "# routes\nprint('ok')\n",
+    "stream_server": "# stream_server\nprint('ok')\n",
+    "telegram_client_policy": "# telegram_client_policy\nprint('ok')\n",
+    "telegram_service": "# telegram_service\nprint('ok')\n"
+   },
+   "kind": "topology",
+   "modules": {
+    "factory": true,
+    "policy": "<PKG>/telegram/client_policy.py",
+    "service": "<PKG>/telegram/service.py"
+   },
+   "name": "null and floats",
+   "os_name": "nt",
+   "ports": "1.5",
+   "procs": "null",
+   "unsure": false
+  },
+  {
+   "answer": "{\"app_dir\": \"<APP>\", \"package_dir\": \"<PKG>\", \"cwd\": \"C:\\\\Archive X\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"python_processes\": [{\"error\": \"AttributeError: 'int' object has no attribute 'items'\"}], \"player_port\": 8444, \"player_port_owners\": [{\"error\": \"AttributeError: 'str' object has no attribute 'items'\"}], \"source_files\": {\"config\": {\"path\": \"<PKG>/config.py\", \"sha256\": \"f888ac697ce3f9d886ac9f47dbca1721faf7f604b9187c480455dd38a28bc81e\"}, \"routes\": {\"path\": \"<PKG>/web/routes.py\", \"sha256\": \"c781c8a1379d06d37b2719ab07a555ff36ebfd8a9ddaa185034db4b394df68c9\"}, \"stream_server\": {\"path\": \"<PKG>/playback/stream_server.py\", \"sha256\": \"72fbfe85c374db6f3f5d76ba93eaf050fcb61c52cfc5976491dc9455572dc04f\"}, \"telegram_service\": {\"path\": \"<PKG>/telegram/service.py\", \"sha256\": \"4893254835824a4cb7a6c0f2a3836330a850de76cfdd9c1d2a467c2f941793f5\"}, \"telegram_client_policy\": {\"path\": \"<PKG>/telegram/client_policy.py\", \"sha256\": \"ed78f111d94f0bdae30950f89bf7a1ebbd2c15aecdeb3c23943ab78481a315fe\"}, \"diagnostics\": {\"path\": \"<ROOT>/telegram_archive/core/diagnostics.py\", \"sha256\": \"<not recorded>\"}}, \"telegram_import\": {\"service_module\": \"<PKG>/telegram/service.py\", \"client_policy_module\": \"<PKG>/telegram/client_policy.py\", \"make_telegram_client_available\": true, \"service_package_matches_runtime\": true, \"client_policy_package_matches_runtime\": true}}",
+   "asked": [
+    "procs",
+    "ports"
+   ],
+   "facts": {
+    "app_version": "4.2.0",
+    "cwd": "C:\\Archive X",
+    "executable": "C:\\Python312\\python.exe",
+    "hostname": "DESK-01",
+    "launch_id": "L-77",
+    "machine": "AMD64",
+    "os_name": "nt",
+    "pid": 4120,
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "runtime": "3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]"
+   },
+   "files": {
+    "config": "# config\nprint('ok')\n",
+    "routes": "# routes\nprint('ok')\n",
+    "stream_server": "# stream_server\nprint('ok')\n",
+    "telegram_client_policy": "# telegram_client_policy\nprint('ok')\n",
+    "telegram_service": "# telegram_service\nprint('ok')\n"
+   },
+   "kind": "topology",
+   "modules": {
+    "factory": true,
+    "policy": "<PKG>/telegram/client_policy.py",
+    "service": "<PKG>/telegram/service.py"
+   },
+   "name": "a list of things that are not objects",
+   "os_name": "nt",
+   "ports": "[{\"a\": 1}, \"x\"]",
+   "procs": "[1]",
+   "unsure": false
+  },
+  {
+   "answer": "{\"app_dir\": \"<APP>\", \"package_dir\": \"<PKG>\", \"cwd\": \"C:\\\\Archive X\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"python_processes\": [{\"error\": \"AttributeError: 'list' object has no attribute 'items'\"}], \"player_port\": 8444, \"player_port_owners\": [{\"error\": \"AttributeError: 'NoneType' object has no attribute 'items'\"}], \"source_files\": {\"config\": {\"path\": \"<PKG>/config.py\", \"sha256\": \"f888ac697ce3f9d886ac9f47dbca1721faf7f604b9187c480455dd38a28bc81e\"}, \"routes\": {\"path\": \"<PKG>/web/routes.py\", \"sha256\": \"c781c8a1379d06d37b2719ab07a555ff36ebfd8a9ddaa185034db4b394df68c9\"}, \"stream_server\": {\"path\": \"<PKG>/playback/stream_server.py\", \"sha256\": \"72fbfe85c374db6f3f5d76ba93eaf050fcb61c52cfc5976491dc9455572dc04f\"}, \"telegram_service\": {\"path\": \"<PKG>/telegram/service.py\", \"sha256\": \"4893254835824a4cb7a6c0f2a3836330a850de76cfdd9c1d2a467c2f941793f5\"}, \"telegram_client_policy\": {\"path\": \"<PKG>/telegram/client_policy.py\", \"sha256\": \"ed78f111d94f0bdae30950f89bf7a1ebbd2c15aecdeb3c23943ab78481a315fe\"}, \"diagnostics\": {\"path\": \"<ROOT>/telegram_archive/core/diagnostics.py\", \"sha256\": \"<not recorded>\"}}, \"telegram_import\": {\"service_module\": \"<PKG>/telegram/service.py\", \"client_policy_module\": \"<PKG>/telegram/client_policy.py\", \"make_telegram_client_available\": true, \"service_package_matches_runtime\": true, \"client_policy_package_matches_runtime\": true}}",
+   "asked": [
+    "procs",
+    "ports"
+   ],
+   "facts": {
+    "app_version": "4.2.0",
+    "cwd": "C:\\Archive X",
+    "executable": "C:\\Python312\\python.exe",
+    "hostname": "DESK-01",
+    "launch_id": "L-77",
+    "machine": "AMD64",
+    "os_name": "nt",
+    "pid": 4120,
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "runtime": "3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]"
+   },
+   "files": {
+    "config": "# config\nprint('ok')\n",
+    "routes": "# routes\nprint('ok')\n",
+    "stream_server": "# stream_server\nprint('ok')\n",
+    "telegram_client_policy": "# telegram_client_policy\nprint('ok')\n",
+    "telegram_service": "# telegram_service\nprint('ok')\n"
+   },
+   "kind": "topology",
+   "modules": {
+    "factory": true,
+    "policy": "<PKG>/telegram/client_policy.py",
+    "service": "<PKG>/telegram/service.py"
+   },
+   "name": "lists and nulls inside",
+   "os_name": "nt",
+   "ports": "[null]",
+   "procs": "[[1]]",
+   "unsure": false
+  },
+  {
+   "answer": "{\"app_dir\": \"<APP>\", \"package_dir\": \"<PKG>\", \"cwd\": \"C:\\\\Archive X\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"python_processes\": [{\"error\": \"AttributeError: 'bool' object has no attribute 'items'\"}], \"player_port\": 8444, \"player_port_owners\": [{\"error\": \"AttributeError: 'float' object has no attribute 'items'\"}], \"source_files\": {\"config\": {\"path\": \"<PKG>/config.py\", \"sha256\": \"f888ac697ce3f9d886ac9f47dbca1721faf7f604b9187c480455dd38a28bc81e\"}, \"routes\": {\"path\": \"<PKG>/web/routes.py\", \"sha256\": \"c781c8a1379d06d37b2719ab07a555ff36ebfd8a9ddaa185034db4b394df68c9\"}, \"stream_server\": {\"path\": \"<PKG>/playback/stream_server.py\", \"sha256\": \"72fbfe85c374db6f3f5d76ba93eaf050fcb61c52cfc5976491dc9455572dc04f\"}, \"telegram_service\": {\"path\": \"<PKG>/telegram/service.py\", \"sha256\": \"4893254835824a4cb7a6c0f2a3836330a850de76cfdd9c1d2a467c2f941793f5\"}, \"telegram_client_policy\": {\"path\": \"<PKG>/telegram/client_policy.py\", \"sha256\": \"ed78f111d94f0bdae30950f89bf7a1ebbd2c15aecdeb3c23943ab78481a315fe\"}, \"diagnostics\": {\"path\": \"<ROOT>/telegram_archive/core/diagnostics.py\", \"sha256\": \"<not recorded>\"}}, \"telegram_import\": {\"service_module\": \"<PKG>/telegram/service.py\", \"client_policy_module\": \"<PKG>/telegram/client_policy.py\", \"make_telegram_client_available\": true, \"service_package_matches_runtime\": true, \"client_policy_package_matches_runtime\": true}}",
+   "asked": [
+    "procs",
+    "ports"
+   ],
+   "facts": {
+    "app_version": "4.2.0",
+    "cwd": "C:\\Archive X",
+    "executable": "C:\\Python312\\python.exe",
+    "hostname": "DESK-01",
+    "launch_id": "L-77",
+    "machine": "AMD64",
+    "os_name": "nt",
+    "pid": 4120,
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "runtime": "3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]"
+   },
+   "files": {
+    "config": "# config\nprint('ok')\n",
+    "routes": "# routes\nprint('ok')\n",
+    "stream_server": "# stream_server\nprint('ok')\n",
+    "telegram_client_policy": "# telegram_client_policy\nprint('ok')\n",
+    "telegram_service": "# telegram_service\nprint('ok')\n"
+   },
+   "kind": "topology",
+   "modules": {
+    "factory": true,
+    "policy": "<PKG>/telegram/client_policy.py",
+    "service": "<PKG>/telegram/service.py"
+   },
+   "name": "a bad object after good ones",
+   "os_name": "nt",
+   "ports": "[{\"LocalAddress\": \"127.0.0.1\", \"LocalPort\": 8444, \"RemoteAddress\": \"0.0.0.0\", \"RemotePort\": 0, \"State\": 2, \"OwningProcess\": 4120}, 2.5]",
+   "procs": "[{\"ProcessId\": 4120, \"ParentProcessId\": 3988, \"ExecutablePath\": \"C:\\\\Python312\\\\python.exe\", \"CommandLine\": \"python -m telegram_archive \\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\"}, {\"ProcessId\": 4120, \"ParentProcessId\": 3988, \"ExecutablePath\": \"C:\\\\Python312\\\\python.exe\", \"CommandLine\": \"python -m telegram_archive \\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\"}, false]",
+   "unsure": false
+  },
+  {
+   "answer": "{\"app_dir\": \"<APP>\", \"package_dir\": \"<PKG>\", \"cwd\": \"C:\\\\Archive X\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"python_processes\": [{\"error\": \"FileNotFoundError: [WinError 2] The system cannot find the file specified\"}], \"player_port\": 8444, \"player_port_owners\": [{\"error\": \"TimeoutExpired: Command '['powershell']' timed out after 2 seconds\"}], \"source_files\": {\"config\": {\"path\": \"<PKG>/config.py\", \"sha256\": \"f888ac697ce3f9d886ac9f47dbca1721faf7f604b9187c480455dd38a28bc81e\"}, \"routes\": {\"path\": \"<PKG>/web/routes.py\", \"sha256\": \"c781c8a1379d06d37b2719ab07a555ff36ebfd8a9ddaa185034db4b394df68c9\"}, \"stream_server\": {\"path\": \"<PKG>/playback/stream_server.py\", \"sha256\": \"72fbfe85c374db6f3f5d76ba93eaf050fcb61c52cfc5976491dc9455572dc04f\"}, \"telegram_service\": {\"path\": \"<PKG>/telegram/service.py\", \"sha256\": \"4893254835824a4cb7a6c0f2a3836330a850de76cfdd9c1d2a467c2f941793f5\"}, \"telegram_client_policy\": {\"path\": \"<PKG>/telegram/client_policy.py\", \"sha256\": \"ed78f111d94f0bdae30950f89bf7a1ebbd2c15aecdeb3c23943ab78481a315fe\"}, \"diagnostics\": {\"path\": \"<ROOT>/telegram_archive/core/diagnostics.py\", \"sha256\": \"<not recorded>\"}}, \"telegram_import\": {\"service_module\": \"<PKG>/telegram/service.py\", \"client_policy_module\": \"<PKG>/telegram/client_policy.py\", \"make_telegram_client_available\": true, \"service_package_matches_runtime\": true, \"client_policy_package_matches_runtime\": true}}",
+   "asked": [
+    "procs",
+    "ports"
+   ],
+   "facts": {
+    "app_version": "4.2.0",
+    "cwd": "C:\\Archive X",
+    "executable": "C:\\Python312\\python.exe",
+    "hostname": "DESK-01",
+    "launch_id": "L-77",
+    "machine": "AMD64",
+    "os_name": "nt",
+    "pid": 4120,
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "runtime": "3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]"
+   },
+   "files": {
+    "config": "# config\nprint('ok')\n",
+    "routes": "# routes\nprint('ok')\n",
+    "stream_server": "# stream_server\nprint('ok')\n",
+    "telegram_client_policy": "# telegram_client_policy\nprint('ok')\n",
+    "telegram_service": "# telegram_service\nprint('ok')\n"
+   },
+   "kind": "topology",
+   "modules": {
+    "factory": true,
+    "policy": "<PKG>/telegram/client_policy.py",
+    "service": "<PKG>/telegram/service.py"
+   },
+   "name": "the commands raise",
+   "os_name": "nt",
+   "ports": {
+    "raise": [
+     "TimeoutExpired",
+     "Command '['powershell']' timed out after 2 seconds"
+    ]
+   },
+   "procs": {
+    "raise": [
+     "FileNotFoundError",
+     "[WinError 2] The system cannot find the file specified"
+    ]
+   },
+   "unsure": false
+  },
+  {
+   "answer": "{\"app_dir\": \"<APP>\", \"package_dir\": \"<PKG>\", \"cwd\": \"C:\\\\Archive X\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"python_processes\": [{\"error\": \"OSError: \"}], \"player_port\": 8444, \"player_port_owners\": [], \"source_files\": {\"config\": {\"path\": \"<PKG>/config.py\", \"sha256\": \"f888ac697ce3f9d886ac9f47dbca1721faf7f604b9187c480455dd38a28bc81e\"}, \"routes\": {\"path\": \"<PKG>/web/routes.py\", \"sha256\": \"c781c8a1379d06d37b2719ab07a555ff36ebfd8a9ddaa185034db4b394df68c9\"}, \"stream_server\": {\"path\": \"<PKG>/playback/stream_server.py\", \"sha256\": \"72fbfe85c374db6f3f5d76ba93eaf050fcb61c52cfc5976491dc9455572dc04f\"}, \"telegram_service\": {\"path\": \"<PKG>/telegram/service.py\", \"sha256\": \"4893254835824a4cb7a6c0f2a3836330a850de76cfdd9c1d2a467c2f941793f5\"}, \"telegram_client_policy\": {\"path\": \"<PKG>/telegram/client_policy.py\", \"sha256\": \"ed78f111d94f0bdae30950f89bf7a1ebbd2c15aecdeb3c23943ab78481a315fe\"}, \"diagnostics\": {\"path\": \"<ROOT>/telegram_archive/core/diagnostics.py\", \"sha256\": \"<not recorded>\"}}, \"telegram_import\": {\"service_module\": \"<PKG>/telegram/service.py\", \"client_policy_module\": \"<PKG>/telegram/client_policy.py\", \"make_telegram_client_available\": true, \"service_package_matches_runtime\": true, \"client_policy_package_matches_runtime\": true}}",
+   "asked": [
+    "procs",
+    "ports"
+   ],
+   "facts": {
+    "app_version": "4.2.0",
+    "cwd": "C:\\Archive X",
+    "executable": "C:\\Python312\\python.exe",
+    "hostname": "DESK-01",
+    "launch_id": "L-77",
+    "machine": "AMD64",
+    "os_name": "nt",
+    "pid": 4120,
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "runtime": "3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]"
+   },
+   "files": {
+    "config": "# config\nprint('ok')\n",
+    "routes": "# routes\nprint('ok')\n",
+    "stream_server": "# stream_server\nprint('ok')\n",
+    "telegram_client_policy": "# telegram_client_policy\nprint('ok')\n",
+    "telegram_service": "# telegram_service\nprint('ok')\n"
+   },
+   "kind": "topology",
+   "modules": {
+    "factory": true,
+    "policy": "<PKG>/telegram/client_policy.py",
+    "service": "<PKG>/telegram/service.py"
+   },
+   "name": "one raises",
+   "os_name": "nt",
+   "ports": "[]",
+   "procs": {
+    "raise": [
+     "OSError",
+     ""
+    ]
+   },
+   "unsure": false
+  },
+  {
+   "answer": "{\"app_dir\": \"<APP>\", \"package_dir\": \"<PKG>\", \"cwd\": \"C:\\\\Archive X\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"python_processes\": [{\"ProcessId\": \"2\", \"CommandLine\": \"x\"}], \"player_port\": 8444, \"player_port_owners\": [{\"State\": 5, \"LocalPort\": 8444}], \"source_files\": {\"config\": {\"path\": \"<PKG>/config.py\", \"sha256\": \"f888ac697ce3f9d886ac9f47dbca1721faf7f604b9187c480455dd38a28bc81e\"}, \"routes\": {\"path\": \"<PKG>/web/routes.py\", \"sha256\": \"c781c8a1379d06d37b2719ab07a555ff36ebfd8a9ddaa185034db4b394df68c9\"}, \"stream_server\": {\"path\": \"<PKG>/playback/stream_server.py\", \"sha256\": \"72fbfe85c374db6f3f5d76ba93eaf050fcb61c52cfc5976491dc9455572dc04f\"}, \"telegram_service\": {\"path\": \"<PKG>/telegram/service.py\", \"sha256\": \"4893254835824a4cb7a6c0f2a3836330a850de76cfdd9c1d2a467c2f941793f5\"}, \"telegram_client_policy\": {\"path\": \"<PKG>/telegram/client_policy.py\", \"sha256\": \"ed78f111d94f0bdae30950f89bf7a1ebbd2c15aecdeb3c23943ab78481a315fe\"}, \"diagnostics\": {\"path\": \"<ROOT>/telegram_archive/core/diagnostics.py\", \"sha256\": \"<not recorded>\"}}, \"telegram_import\": {\"service_module\": \"<PKG>/telegram/service.py\", \"client_policy_module\": \"<PKG>/telegram/client_policy.py\", \"make_telegram_client_available\": true, \"service_package_matches_runtime\": true, \"client_policy_package_matches_runtime\": true}}",
+   "asked": [
+    "procs",
+    "ports"
+   ],
+   "facts": {
+    "app_version": "4.2.0",
+    "cwd": "C:\\Archive X",
+    "executable": "C:\\Python312\\python.exe",
+    "hostname": "DESK-01",
+    "launch_id": "L-77",
+    "machine": "AMD64",
+    "os_name": "nt",
+    "pid": 4120,
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "runtime": "3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]"
+   },
+   "files": {
+    "config": "# config\nprint('ok')\n",
+    "routes": "# routes\nprint('ok')\n",
+    "stream_server": "# stream_server\nprint('ok')\n",
+    "telegram_client_policy": "# telegram_client_policy\nprint('ok')\n",
+    "telegram_service": "# telegram_service\nprint('ok')\n"
+   },
+   "kind": "topology",
+   "modules": {
+    "factory": true,
+    "policy": "<PKG>/telegram/client_policy.py",
+    "service": "<PKG>/telegram/service.py"
+   },
+   "name": "repeated keys",
+   "os_name": "nt",
+   "ports": "{\"State\": 1, \"LocalPort\": 8444, \"State\": 5}",
+   "procs": "{\"ProcessId\": 1, \"ProcessId\": 2, \"CommandLine\": \"x\"}",
+   "unsure": false
+  },
+  {
+   "answer": "{\"app_dir\": \"<APP>\", \"package_dir\": \"<PKG>\", \"cwd\": \"C:\\\\Archive X\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"python_processes\": [{\"error\": \"JSONDecodeError: Expecting value: line 1 column 1 (char 0)\"}], \"player_port\": 8444, \"player_port_owners\": [{\"LocalAddress\": \"127.0.0.1\", \"LocalPort\": 8444, \"RemoteAddress\": \"0.0.0.0\", \"RemotePort\": 0, \"State\": 2, \"OwningProcess\": 4120}], \"source_files\": {\"config\": {\"path\": \"<PKG>/config.py\", \"sha256\": \"f888ac697ce3f9d886ac9f47dbca1721faf7f604b9187c480455dd38a28bc81e\"}, \"routes\": {\"path\": \"<PKG>/web/routes.py\", \"sha256\": \"c781c8a1379d06d37b2719ab07a555ff36ebfd8a9ddaa185034db4b394df68c9\"}, \"stream_server\": {\"path\": \"<PKG>/playback/stream_server.py\", \"sha256\": \"72fbfe85c374db6f3f5d76ba93eaf050fcb61c52cfc5976491dc9455572dc04f\"}, \"telegram_service\": {\"path\": \"<PKG>/telegram/service.py\", \"sha256\": \"4893254835824a4cb7a6c0f2a3836330a850de76cfdd9c1d2a467c2f941793f5\"}, \"telegram_client_policy\": {\"path\": \"<PKG>/telegram/client_policy.py\", \"sha256\": \"ed78f111d94f0bdae30950f89bf7a1ebbd2c15aecdeb3c23943ab78481a315fe\"}, \"diagnostics\": {\"path\": \"<ROOT>/telegram_archive/core/diagnostics.py\", \"sha256\": \"<not recorded>\"}}, \"telegram_import\": {\"service_module\": \"<PKG>/telegram/service.py\", \"client_policy_module\": \"<PKG>/telegram/client_policy.py\", \"make_telegram_client_available\": true, \"service_package_matches_runtime\": true, \"client_policy_package_matches_runtime\": true}}",
+   "asked": [
+    "procs",
+    "ports"
+   ],
+   "facts": {
+    "app_version": "4.2.0",
+    "cwd": "C:\\Archive X",
+    "executable": "C:\\Python312\\python.exe",
+    "hostname": "DESK-01",
+    "launch_id": "L-77",
+    "machine": "AMD64",
+    "os_name": "nt",
+    "pid": 4120,
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "runtime": "3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]"
+   },
+   "files": {
+    "config": "# config\nprint('ok')\n",
+    "routes": "# routes\nprint('ok')\n",
+    "stream_server": "# stream_server\nprint('ok')\n",
+    "telegram_client_policy": "# telegram_client_policy\nprint('ok')\n",
+    "telegram_service": "# telegram_service\nprint('ok')\n"
+   },
+   "kind": "topology",
+   "modules": {
+    "factory": true,
+    "policy": "<PKG>/telegram/client_policy.py",
+    "service": "<PKG>/telegram/service.py"
+   },
+   "name": "text that is not JSON",
+   "os_name": "nt",
+   "ports": "{\"LocalAddress\": \"127.0.0.1\", \"LocalPort\": 8444, \"RemoteAddress\": \"0.0.0.0\", \"RemotePort\": 0, \"State\": 2, \"OwningProcess\": 4120}",
+   "procs": "Get-CimInstance : Access denied",
+   "unsure": true
+  },
+  {
+   "answer": "{\"app_dir\": \"<APP>\", \"package_dir\": \"<PKG>\", \"cwd\": \"C:\\\\Archive X\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"python_processes\": [{\"ProcessId\": \"4120\", \"ParentProcessId\": \"3988\", \"ExecutablePath\": \"C:\\\\Python312\\\\python.exe\", \"CommandLine\": \"python -m telegram_archive \\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\"}], \"player_port\": 8444, \"player_port_owners\": [{\"State\": NaN}], \"source_files\": {\"config\": {\"path\": \"<PKG>/config.py\", \"sha256\": \"f888ac697ce3f9d886ac9f47dbca1721faf7f604b9187c480455dd38a28bc81e\"}, \"routes\": {\"path\": \"<PKG>/web/routes.py\", \"sha256\": \"c781c8a1379d06d37b2719ab07a555ff36ebfd8a9ddaa185034db4b394df68c9\"}, \"stream_server\": {\"path\": \"<PKG>/playback/stream_server.py\", \"sha256\": \"72fbfe85c374db6f3f5d76ba93eaf050fcb61c52cfc5976491dc9455572dc04f\"}, \"telegram_service\": {\"path\": \"<PKG>/telegram/service.py\", \"sha256\": \"4893254835824a4cb7a6c0f2a3836330a850de76cfdd9c1d2a467c2f941793f5\"}, \"telegram_client_policy\": {\"path\": \"<PKG>/telegram/client_policy.py\", \"sha256\": \"ed78f111d94f0bdae30950f89bf7a1ebbd2c15aecdeb3c23943ab78481a315fe\"}, \"diagnostics\": {\"path\": \"<ROOT>/telegram_archive/core/diagnostics.py\", \"sha256\": \"<not recorded>\"}}, \"telegram_import\": {\"service_module\": \"<PKG>/telegram/service.py\", \"client_policy_module\": \"<PKG>/telegram/client_policy.py\", \"make_telegram_client_available\": true, \"service_package_matches_runtime\": true, \"client_policy_package_matches_runtime\": true}}",
+   "asked": [
+    "procs",
+    "ports"
+   ],
+   "facts": {
+    "app_version": "4.2.0",
+    "cwd": "C:\\Archive X",
+    "executable": "C:\\Python312\\python.exe",
+    "hostname": "DESK-01",
+    "launch_id": "L-77",
+    "machine": "AMD64",
+    "os_name": "nt",
+    "pid": 4120,
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "runtime": "3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]"
+   },
+   "files": {
+    "config": "# config\nprint('ok')\n",
+    "routes": "# routes\nprint('ok')\n",
+    "stream_server": "# stream_server\nprint('ok')\n",
+    "telegram_client_policy": "# telegram_client_policy\nprint('ok')\n",
+    "telegram_service": "# telegram_service\nprint('ok')\n"
+   },
+   "kind": "topology",
+   "modules": {
+    "factory": true,
+    "policy": "<PKG>/telegram/client_policy.py",
+    "service": "<PKG>/telegram/service.py"
+   },
+   "name": "NaN that Python reads",
+   "os_name": "nt",
+   "ports": "{\"State\": NaN}",
+   "procs": "{\"ProcessId\": 4120, \"ParentProcessId\": 3988, \"ExecutablePath\": \"C:\\\\Python312\\\\python.exe\", \"CommandLine\": \"python -m telegram_archive \\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\"}",
+   "unsure": true
+  },
+  {
+   "answer": "{\"app_dir\": \"<APP>\", \"package_dir\": \"<PKG>\", \"cwd\": \"C:\\\\Archive X\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"python_processes\": [{\"ProcessId\": \"4120\", \"ParentProcessId\": \"3988\", \"ExecutablePath\": \"C:\\\\Python312\\\\python.exe\", \"CommandLine\": \"python -m telegram_archive \\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\"}], \"player_port\": 8444, \"player_port_owners\": [{\"LocalAddress\": \"127.0.0.1\", \"LocalPort\": 8444, \"RemoteAddress\": \"0.0.0.0\", \"RemotePort\": 0, \"State\": 2, \"OwningProcess\": 4120}], \"source_files\": {\"config\": {\"path\": \"<PKG>/config.py\", \"sha256\": \"9e26bf369911c45c243c684147b23fc9e1dcfcf257d299a1c632016a6fcd33f4\"}, \"routes\": {\"path\": \"<PKG>/web/routes.py\", \"sha256\": null}, \"stream_server\": {\"path\": \"<PKG>/playback/stream_server.py\", \"sha256\": null}, \"telegram_service\": {\"path\": \"<PKG>/telegram/service.py\", \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, \"telegram_client_policy\": {\"path\": \"<PKG>/telegram/client_policy.py\", \"sha256\": \"64314477fe33cfa97d3438b5218a1af4a75685471c048ca0d85292c83917ac5e\"}, \"diagnostics\": {\"path\": \"<ROOT>/telegram_archive/core/diagnostics.py\", \"sha256\": \"<not recorded>\"}}, \"telegram_import\": {\"service_module\": \"<PKG>/telegram/service.py\", \"client_policy_module\": \"<PKG>/telegram/client_policy.py\", \"make_telegram_client_available\": true, \"service_package_matches_runtime\": true, \"client_policy_package_matches_runtime\": true}}",
+   "asked": [
+    "procs",
+    "ports"
+   ],
+   "facts": {
+    "app_version": "4.2.0",
+    "cwd": "C:\\Archive X",
+    "executable": "C:\\Python312\\python.exe",
+    "hostname": "DESK-01",
+    "launch_id": "L-77",
+    "machine": "AMD64",
+    "os_name": "nt",
+    "pid": 4120,
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "runtime": "3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]"
+   },
+   "files": {
+    "config": "x = 1\n",
+    "routes": null,
+    "stream_server": "<dir>",
+    "telegram_client_policy": "üüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüü",
+    "telegram_service": ""
+   },
+   "kind": "topology",
+   "modules": {
+    "factory": true,
+    "policy": "<PKG>/telegram/client_policy.py",
+    "service": "<PKG>/telegram/service.py"
+   },
+   "name": "files missing or folders",
+   "os_name": "nt",
+   "ports": "{\"LocalAddress\": \"127.0.0.1\", \"LocalPort\": 8444, \"RemoteAddress\": \"0.0.0.0\", \"RemotePort\": 0, \"State\": 2, \"OwningProcess\": 4120}",
+   "procs": "{\"ProcessId\": 4120, \"ParentProcessId\": 3988, \"ExecutablePath\": \"C:\\\\Python312\\\\python.exe\", \"CommandLine\": \"python -m telegram_archive \\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\"}",
+   "unsure": false
+  },
+  {
+   "answer": "{\"app_dir\": \"<APP>\", \"package_dir\": \"<PKG>\", \"cwd\": \"C:\\\\Archive X\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"python_processes\": [{\"ProcessId\": \"4120\", \"ParentProcessId\": \"3988\", \"ExecutablePath\": \"C:\\\\Python312\\\\python.exe\", \"CommandLine\": \"python -m telegram_archive \\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\"}], \"player_port\": 8444, \"player_port_owners\": [{\"LocalAddress\": \"127.0.0.1\", \"LocalPort\": 8444, \"RemoteAddress\": \"0.0.0.0\", \"RemotePort\": 0, \"State\": 2, \"OwningProcess\": 4120}], \"source_files\": {\"config\": {\"path\": \"<PKG>/config.py\", \"sha256\": \"f888ac697ce3f9d886ac9f47dbca1721faf7f604b9187c480455dd38a28bc81e\"}, \"routes\": {\"path\": \"<PKG>/web/routes.py\", \"sha256\": \"c781c8a1379d06d37b2719ab07a555ff36ebfd8a9ddaa185034db4b394df68c9\"}, \"stream_server\": {\"path\": \"<PKG>/playback/stream_server.py\", \"sha256\": \"72fbfe85c374db6f3f5d76ba93eaf050fcb61c52cfc5976491dc9455572dc04f\"}, \"telegram_service\": {\"path\": \"<PKG>/telegram/service.py\", \"sha256\": \"4893254835824a4cb7a6c0f2a3836330a850de76cfdd9c1d2a467c2f941793f5\"}, \"telegram_client_policy\": {\"path\": \"<PKG>/telegram/client_policy.py\", \"sha256\": \"ed78f111d94f0bdae30950f89bf7a1ebbd2c15aecdeb3c23943ab78481a315fe\"}, \"diagnostics\": {\"path\": \"<ROOT>/telegram_archive/core/diagnostics.py\", \"sha256\": \"<not recorded>\"}}, \"telegram_import\": {\"service_module\": \"/opt/other/telegram/service.py\", \"client_policy_module\": \"<PKG>/telegram/client_policy.py\", \"make_telegram_client_available\": false, \"service_package_matches_runtime\": false, \"client_policy_package_matches_runtime\": true}}",
+   "asked": [
+    "procs",
+    "ports"
+   ],
+   "facts": {
+    "app_version": "4.2.0",
+    "cwd": "C:\\Archive X",
+    "executable": "C:\\Python312\\python.exe",
+    "hostname": "DESK-01",
+    "launch_id": "L-77",
+    "machine": "AMD64",
+    "os_name": "nt",
+    "pid": 4120,
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "runtime": "3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]"
+   },
+   "files": {
+    "config": "# config\nprint('ok')\n",
+    "routes": "# routes\nprint('ok')\n",
+    "stream_server": "# stream_server\nprint('ok')\n",
+    "telegram_client_policy": "# telegram_client_policy\nprint('ok')\n",
+    "telegram_service": "# telegram_service\nprint('ok')\n"
+   },
+   "kind": "topology",
+   "modules": {
+    "factory": false,
+    "policy": "<PKG>/telegram/client_policy.py",
+    "service": "/opt/other/telegram/service.py"
+   },
+   "name": "modules from elsewhere",
+   "os_name": "nt",
+   "ports": "{\"LocalAddress\": \"127.0.0.1\", \"LocalPort\": 8444, \"RemoteAddress\": \"0.0.0.0\", \"RemotePort\": 0, \"State\": 2, \"OwningProcess\": 4120}",
+   "procs": "{\"ProcessId\": 4120, \"ParentProcessId\": 3988, \"ExecutablePath\": \"C:\\\\Python312\\\\python.exe\", \"CommandLine\": \"python -m telegram_archive \\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\"}",
+   "unsure": false
+  },
+  {
+   "answer": "{\"app_dir\": \"<APP>\", \"package_dir\": \"<PKG>\", \"cwd\": \"C:\\\\Archive X\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"python_processes\": [{\"ProcessId\": \"4120\", \"ParentProcessId\": \"3988\", \"ExecutablePath\": \"C:\\\\Python312\\\\python.exe\", \"CommandLine\": \"python -m telegram_archive \\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\"}], \"player_port\": 8444, \"player_port_owners\": [{\"LocalAddress\": \"127.0.0.1\", \"LocalPort\": 8444, \"RemoteAddress\": \"0.0.0.0\", \"RemotePort\": 0, \"State\": 2, \"OwningProcess\": 4120}], \"source_files\": {\"config\": {\"path\": \"<PKG>/config.py\", \"sha256\": \"f888ac697ce3f9d886ac9f47dbca1721faf7f604b9187c480455dd38a28bc81e\"}, \"routes\": {\"path\": \"<PKG>/web/routes.py\", \"sha256\": \"c781c8a1379d06d37b2719ab07a555ff36ebfd8a9ddaa185034db4b394df68c9\"}, \"stream_server\": {\"path\": \"<PKG>/playback/stream_server.py\", \"sha256\": \"72fbfe85c374db6f3f5d76ba93eaf050fcb61c52cfc5976491dc9455572dc04f\"}, \"telegram_service\": {\"path\": \"<PKG>/telegram/service.py\", \"sha256\": \"4893254835824a4cb7a6c0f2a3836330a850de76cfdd9c1d2a467c2f941793f5\"}, \"telegram_client_policy\": {\"path\": \"<PKG>/telegram/client_policy.py\", \"sha256\": \"ed78f111d94f0bdae30950f89bf7a1ebbd2c15aecdeb3c23943ab78481a315fe\"}, \"diagnostics\": {\"path\": \"<ROOT>/telegram_archive/core/diagnostics.py\", \"sha256\": \"<not recorded>\"}}, \"telegram_import\": {\"service_module\": \"None\", \"client_policy_module\": \"\", \"make_telegram_client_available\": true, \"service_package_matches_runtime\": false, \"client_policy_package_matches_runtime\": false}}",
+   "asked": [
+    "procs",
+    "ports"
+   ],
+   "facts": {
+    "app_version": "4.2.0",
+    "cwd": "C:\\Archive X",
+    "executable": "C:\\Python312\\python.exe",
+    "hostname": "DESK-01",
+    "launch_id": "L-77",
+    "machine": "AMD64",
+    "os_name": "nt",
+    "pid": 4120,
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "runtime": "3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]"
+   },
+   "files": {
+    "config": "# config\nprint('ok')\n",
+    "routes": "# routes\nprint('ok')\n",
+    "stream_server": "# stream_server\nprint('ok')\n",
+    "telegram_client_policy": "# telegram_client_policy\nprint('ok')\n",
+    "telegram_service": "# telegram_service\nprint('ok')\n"
+   },
+   "kind": "topology",
+   "modules": {
+    "factory": true,
+    "policy": "<missing>",
+    "service": null
+   },
+   "name": "modules without files",
+   "os_name": "nt",
+   "ports": "{\"LocalAddress\": \"127.0.0.1\", \"LocalPort\": 8444, \"RemoteAddress\": \"0.0.0.0\", \"RemotePort\": 0, \"State\": 2, \"OwningProcess\": 4120}",
+   "procs": "{\"ProcessId\": 4120, \"ParentProcessId\": 3988, \"ExecutablePath\": \"C:\\\\Python312\\\\python.exe\", \"CommandLine\": \"python -m telegram_archive \\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\"}",
+   "unsure": false
+  },
+  {
+   "answer": "{\"app_dir\": \"<APP>\", \"package_dir\": \"<PKG>\", \"cwd\": \"C:\\\\Archive X\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"python_processes\": [{\"ProcessId\": \"4120\", \"ParentProcessId\": \"3988\", \"ExecutablePath\": \"C:\\\\Python312\\\\python.exe\", \"CommandLine\": \"python -m telegram_archive \\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\"}], \"player_port\": 8444, \"player_port_owners\": [{\"LocalAddress\": \"127.0.0.1\", \"LocalPort\": 8444, \"RemoteAddress\": \"0.0.0.0\", \"RemotePort\": 0, \"State\": 2, \"OwningProcess\": 4120}], \"source_files\": {\"config\": {\"path\": \"<PKG>/config.py\", \"sha256\": \"f888ac697ce3f9d886ac9f47dbca1721faf7f604b9187c480455dd38a28bc81e\"}, \"routes\": {\"path\": \"<PKG>/web/routes.py\", \"sha256\": \"c781c8a1379d06d37b2719ab07a555ff36ebfd8a9ddaa185034db4b394df68c9\"}, \"stream_server\": {\"path\": \"<PKG>/playback/stream_server.py\", \"sha256\": \"72fbfe85c374db6f3f5d76ba93eaf050fcb61c52cfc5976491dc9455572dc04f\"}, \"telegram_service\": {\"path\": \"<PKG>/telegram/service.py\", \"sha256\": \"4893254835824a4cb7a6c0f2a3836330a850de76cfdd9c1d2a467c2f941793f5\"}, \"telegram_client_policy\": {\"path\": \"<PKG>/telegram/client_policy.py\", \"sha256\": \"ed78f111d94f0bdae30950f89bf7a1ebbd2c15aecdeb3c23943ab78481a315fe\"}, \"diagnostics\": {\"path\": \"<ROOT>/telegram_archive/core/diagnostics.py\", \"sha256\": \"<not recorded>\"}}, \"telegram_import\": {\"error\": \"ModuleNotFoundError: No module named 'telethon'\"}}",
+   "asked": [
+    "procs",
+    "ports"
+   ],
+   "facts": {
+    "app_version": "4.2.0",
+    "cwd": "C:\\Archive X",
+    "executable": "C:\\Python312\\python.exe",
+    "hostname": "DESK-01",
+    "launch_id": "L-77",
+    "machine": "AMD64",
+    "os_name": "nt",
+    "pid": 4120,
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "runtime": "3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]"
+   },
+   "files": {
+    "config": "# config\nprint('ok')\n",
+    "routes": "# routes\nprint('ok')\n",
+    "stream_server": "# stream_server\nprint('ok')\n",
+    "telegram_client_policy": "# telegram_client_policy\nprint('ok')\n",
+    "telegram_service": "# telegram_service\nprint('ok')\n"
+   },
+   "kind": "topology",
+   "modules": {
+    "raise": [
+     "ModuleNotFoundError",
+     "No module named 'telethon'"
+    ]
+   },
+   "name": "the import raises",
+   "os_name": "nt",
+   "ports": "{\"LocalAddress\": \"127.0.0.1\", \"LocalPort\": 8444, \"RemoteAddress\": \"0.0.0.0\", \"RemotePort\": 0, \"State\": 2, \"OwningProcess\": 4120}",
+   "procs": "{\"ProcessId\": 4120, \"ParentProcessId\": 3988, \"ExecutablePath\": \"C:\\\\Python312\\\\python.exe\", \"CommandLine\": \"python -m telegram_archive \\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\"}",
+   "unsure": false
+  },
+  {
+   "answer": "{\"app_dir\": \"<APP>\", \"package_dir\": \"<PKG>\", \"cwd\": \"C:\\\\Archive X\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"python_processes\": [{\"ProcessId\": \"4120\", \"ParentProcessId\": \"3988\", \"ExecutablePath\": \"C:\\\\Python312\\\\python.exe\", \"CommandLine\": \"python -m telegram_archive \\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\"}], \"player_port\": 8444, \"player_port_owners\": [{\"LocalAddress\": \"127.0.0.1\", \"LocalPort\": 8444, \"RemoteAddress\": \"0.0.0.0\", \"RemotePort\": 0, \"State\": 2, \"OwningProcess\": 4120}], \"source_files\": {\"config\": {\"path\": \"<PKG>/config.py\", \"sha256\": \"f888ac697ce3f9d886ac9f47dbca1721faf7f604b9187c480455dd38a28bc81e\"}, \"routes\": {\"path\": \"<PKG>/web/routes.py\", \"sha256\": \"c781c8a1379d06d37b2719ab07a555ff36ebfd8a9ddaa185034db4b394df68c9\"}, \"stream_server\": {\"path\": \"<PKG>/playback/stream_server.py\", \"sha256\": \"72fbfe85c374db6f3f5d76ba93eaf050fcb61c52cfc5976491dc9455572dc04f\"}, \"telegram_service\": {\"path\": \"<PKG>/telegram/service.py\", \"sha256\": \"4893254835824a4cb7a6c0f2a3836330a850de76cfdd9c1d2a467c2f941793f5\"}, \"telegram_client_policy\": {\"path\": \"<PKG>/telegram/client_policy.py\", \"sha256\": \"ed78f111d94f0bdae30950f89bf7a1ebbd2c15aecdeb3c23943ab78481a315fe\"}, \"diagnostics\": {\"path\": \"<ROOT>/telegram_archive/core/diagnostics.py\", \"sha256\": \"<not recorded>\"}}, \"telegram_import\": {\"error\": \"ImportError: \"}}",
+   "asked": [
+    "procs",
+    "ports"
+   ],
+   "facts": {
+    "app_version": "4.2.0",
+    "cwd": "C:\\Archive X",
+    "executable": "C:\\Python312\\python.exe",
+    "hostname": "DESK-01",
+    "launch_id": "L-77",
+    "machine": "AMD64",
+    "os_name": "nt",
+    "pid": 4120,
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "runtime": "3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]"
+   },
+   "files": {
+    "config": "# config\nprint('ok')\n",
+    "routes": "# routes\nprint('ok')\n",
+    "stream_server": "# stream_server\nprint('ok')\n",
+    "telegram_client_policy": "# telegram_client_policy\nprint('ok')\n",
+    "telegram_service": "# telegram_service\nprint('ok')\n"
+   },
+   "kind": "topology",
+   "modules": {
+    "raise": [
+     "ImportError",
+     ""
+    ]
+   },
+   "name": "the import raises without a message",
+   "os_name": "nt",
+   "ports": "{\"LocalAddress\": \"127.0.0.1\", \"LocalPort\": 8444, \"RemoteAddress\": \"0.0.0.0\", \"RemotePort\": 0, \"State\": 2, \"OwningProcess\": 4120}",
+   "procs": "{\"ProcessId\": 4120, \"ParentProcessId\": 3988, \"ExecutablePath\": \"C:\\\\Python312\\\\python.exe\", \"CommandLine\": \"python -m telegram_archive \\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\\u00e9\"}",
+   "unsure": false
+  },
+  {
+   "answers": [
+    "making 1",
+    "making 1",
+    "making 1",
+    "making 2",
+    "making 2",
+    "making 2",
+    "making 3"
+   ],
+   "kind": "cache",
+   "name": "kept for 15 s",
+   "times": [
+    1000.0,
+    1000.5,
+    1014.999,
+    1015.0,
+    1015.1,
+    1029.99,
+    1030.0
+   ]
+  },
+  {
+   "answers": [
+    "making 1",
+    "making 1",
+    "making 1",
+    "making 2"
+   ],
+   "kind": "cache",
+   "name": "the clock going back",
+   "times": [
+    500.0,
+    400.0,
+    514.9,
+    515.0
+   ]
+  },
+  {
+   "answer": "{\"app_version\": \"4.2.0\", \"pid\": 4120, \"launch_id\": \"L-77\", \"python\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"platform\": \"Windows-11-10.0.22631-SP0\", \"machine\": \"AMD64\", \"processor\": \"Intel64 Family 6 Model 154 Stepping 3, GenuineIntel\", \"hostname\": \"DESK-01\", \"os_name\": \"nt\", \"cwd\": \"C:\\\\Archive X\", \"runtime_topology\": {\"app_dir\": \"C:\\\\Archive X\", \"python_processes\": [{\"ProcessId\": \"1\", \"token\": \"<REDACTED>\"}], \"player_port\": 8444}, \"browser_diagnostics\": {\"sessions\": 1, \"latest\": {\"session_id\": \"s\", \"api_key\": \"<REDACTED>\", \"nested\": [{\"Password\": \"<REDACTED>\", \"ok\": 1}]}}}",
+   "browser": "{\"sessions\": 1, \"latest\": {\"session_id\": \"s\", \"api_key\": \"k\", \"nested\": [{\"Password\": \"p\", \"ok\": 1}]}}",
+   "facts": "{\"app_version\": \"4.2.0\", \"pid\": 4120, \"launch_id\": \"L-77\", \"runtime\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\", \"executable\": \"C:\\\\Python312\\\\python.exe\", \"platform\": \"Windows-11-10.0.22631-SP0\", \"machine\": \"AMD64\", \"processor\": \"Intel64 Family 6 Model 154 Stepping 3, GenuineIntel\", \"hostname\": \"DESK-01\", \"os_name\": \"nt\", \"cwd\": \"C:\\\\Archive X\"}",
+   "kind": "environment",
+   "name": "the facts of a run",
+   "topology": "{\"app_dir\": \"C:\\\\Archive X\", \"python_processes\": [{\"ProcessId\": \"1\", \"token\": \"t\"}], \"player_port\": 8444}"
+  },
+  {
+   "answer": "{\"app_version\": \"4.2.0\", \"pid\": 4120, \"launch_id\": \"-\", \"python\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"platform\": \"Windows-11-10.0.22631-SP0\", \"machine\": \"AMD64\", \"processor\": \"Intel64 Family 6 Model 154 Stepping 3, GenuineIntel\", \"hostname\": \"DESK-01\", \"os_name\": \"nt\", \"cwd\": \"C:\\\\Archive X\", \"runtime_topology\": {\"app_dir\": \"C:\\\\Archive X\", \"python_processes\": [{\"ProcessId\": \"1\", \"token\": \"<REDACTED>\"}], \"player_port\": 8444}, \"browser_diagnostics\": {\"sessions\": 1, \"latest\": {\"session_id\": \"s\", \"api_key\": \"<REDACTED>\", \"nested\": [{\"Password\": \"<REDACTED>\", \"ok\": 1}]}}}",
+   "browser": "{\"sessions\": 1, \"latest\": {\"session_id\": \"s\", \"api_key\": \"k\", \"nested\": [{\"Password\": \"p\", \"ok\": 1}]}}",
+   "facts": "{\"app_version\": \"4.2.0\", \"pid\": 4120, \"launch_id\": null, \"runtime\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\", \"executable\": \"C:\\\\Python312\\\\python.exe\", \"platform\": \"Windows-11-10.0.22631-SP0\", \"machine\": \"AMD64\", \"processor\": \"Intel64 Family 6 Model 154 Stepping 3, GenuineIntel\", \"hostname\": \"DESK-01\", \"os_name\": \"nt\", \"cwd\": \"C:\\\\Archive X\"}",
+   "kind": "environment",
+   "name": "no launch id",
+   "topology": "{\"app_dir\": \"C:\\\\Archive X\", \"python_processes\": [{\"ProcessId\": \"1\", \"token\": \"t\"}], \"player_port\": 8444}"
+  },
+  {
+   "answer": "{\"app_version\": \"4.2.0\", \"pid\": 4120, \"launch_id\": \"-\", \"python\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"platform\": \"Windows-11-10.0.22631-SP0\", \"machine\": \"AMD64\", \"processor\": \"Intel64 Family 6 Model 154 Stepping 3, GenuineIntel\", \"hostname\": \"DESK-01\", \"os_name\": \"nt\", \"cwd\": \"C:\\\\Archive X\", \"runtime_topology\": {\"app_dir\": \"C:\\\\Archive X\", \"python_processes\": [{\"ProcessId\": \"1\", \"token\": \"<REDACTED>\"}], \"player_port\": 8444}, \"browser_diagnostics\": {\"sessions\": 1, \"latest\": {\"session_id\": \"s\", \"api_key\": \"<REDACTED>\", \"nested\": [{\"Password\": \"<REDACTED>\", \"ok\": 1}]}}}",
+   "browser": "{\"sessions\": 1, \"latest\": {\"session_id\": \"s\", \"api_key\": \"k\", \"nested\": [{\"Password\": \"p\", \"ok\": 1}]}}",
+   "facts": "{\"app_version\": \"4.2.0\", \"pid\": 4120, \"launch_id\": \"\", \"runtime\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\", \"executable\": \"C:\\\\Python312\\\\python.exe\", \"platform\": \"Windows-11-10.0.22631-SP0\", \"machine\": \"AMD64\", \"processor\": \"Intel64 Family 6 Model 154 Stepping 3, GenuineIntel\", \"hostname\": \"DESK-01\", \"os_name\": \"nt\", \"cwd\": \"C:\\\\Archive X\"}",
+   "kind": "environment",
+   "name": "an empty launch id",
+   "topology": "{\"app_dir\": \"C:\\\\Archive X\", \"python_processes\": [{\"ProcessId\": \"1\", \"token\": \"t\"}], \"player_port\": 8444}"
+  },
+  {
+   "answer": "{\"app_version\": \"4.2.0\", \"pid\": 4120, \"launch_id\": \"L-77\", \"python\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"platform\": \"Linux-6.8\", \"machine\": \"AMD64\", \"processor\": \"\", \"hostname\": \"box\", \"os_name\": \"posix\", \"cwd\": \"C:\\\\Archive X\", \"runtime_topology\": {\"app_dir\": \"C:\\\\Archive X\", \"python_processes\": [{\"ProcessId\": \"1\", \"token\": \"<REDACTED>\"}], \"player_port\": 8444}, \"browser_diagnostics\": {\"sessions\": 1, \"latest\": {\"session_id\": \"s\", \"api_key\": \"<REDACTED>\", \"nested\": [{\"Password\": \"<REDACTED>\", \"ok\": 1}]}}}",
+   "browser": "{\"sessions\": 1, \"latest\": {\"session_id\": \"s\", \"api_key\": \"k\", \"nested\": [{\"Password\": \"p\", \"ok\": 1}]}}",
+   "facts": "{\"app_version\": \"4.2.0\", \"pid\": 4120, \"launch_id\": \"L-77\", \"runtime\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\", \"executable\": \"C:\\\\Python312\\\\python.exe\", \"platform\": \"Linux-6.8\", \"machine\": \"AMD64\", \"processor\": \"\", \"hostname\": \"box\", \"os_name\": \"posix\", \"cwd\": \"C:\\\\Archive X\"}",
+   "kind": "environment",
+   "name": "off Windows",
+   "topology": "{\"app_dir\": \"C:\\\\Archive X\", \"python_processes\": [{\"ProcessId\": \"1\", \"token\": \"t\"}], \"player_port\": 8444}"
+  },
+  {
+   "answer": "{\"app_version\": \"4.2.0\", \"pid\": 4120, \"launch_id\": \"L-77\", \"python\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"platform\": \"Windows-11-10.0.22631-SP0\", \"machine\": \"AMD64\", \"processor\": \"Intel64 Family 6 Model 154 Stepping 3, GenuineIntel\", \"hostname\": \"DESK-01\", \"os_name\": \"nt\", \"cwd\": \"C:\\\\Archive X\", \"runtime_topology\": {\"secret_dir\": \"<REDACTED>\", \"PHONE\": \"<REDACTED>\", \"list\": [{\"api_hash\": \"<REDACTED>\"}]}, \"browser_diagnostics\": {\"Authorization_TOKEN\": \"<REDACTED>\"}}",
+   "browser": "{\"Authorization_TOKEN\": \"x\"}",
+   "facts": "{\"app_version\": \"4.2.0\", \"pid\": 4120, \"launch_id\": \"L-77\", \"runtime\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\", \"executable\": \"C:\\\\Python312\\\\python.exe\", \"platform\": \"Windows-11-10.0.22631-SP0\", \"machine\": \"AMD64\", \"processor\": \"Intel64 Family 6 Model 154 Stepping 3, GenuineIntel\", \"hostname\": \"DESK-01\", \"os_name\": \"nt\", \"cwd\": \"C:\\\\Archive X\"}",
+   "kind": "environment",
+   "name": "secret names anywhere",
+   "topology": "{\"secret_dir\": \"x\", \"PHONE\": \"1\", \"list\": [{\"api_hash\": \"h\"}]}"
+  },
+  {
+   "answer": "{\"app_version\": \"4.2.0\", \"pid\": 4120, \"launch_id\": \"L-77\", \"python\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\", \"python_executable\": \"C:\\\\Python312\\\\python.exe\", \"platform\": \"Windows-11-10.0.22631-SP0\", \"machine\": \"AMD64\", \"processor\": \"Intel64 Family 6 Model 154 Stepping 3, GenuineIntel\", \"hostname\": \"DESK-01\", \"os_name\": \"nt\", \"cwd\": \"C:\\\\Archive X\", \"runtime_topology\": {}, \"browser_diagnostics\": {}}",
+   "browser": "{}",
+   "facts": "{\"app_version\": \"4.2.0\", \"pid\": 4120, \"launch_id\": \"L-77\", \"runtime\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\", \"executable\": \"C:\\\\Python312\\\\python.exe\", \"platform\": \"Windows-11-10.0.22631-SP0\", \"machine\": \"AMD64\", \"processor\": \"Intel64 Family 6 Model 154 Stepping 3, GenuineIntel\", \"hostname\": \"DESK-01\", \"os_name\": \"nt\", \"cwd\": \"C:\\\\Archive X\"}",
+   "kind": "environment",
+   "name": "an empty topology",
+   "topology": "{}"
+  },
+  {
+   "browser": "{\"sessions\": 1, \"latest\": {\"session_id\": \"s\", \"api_key\": \"k\", \"nested\": [{\"Password\": \"p\", \"ok\": 1}]}}",
+   "facts": "{\"app_version\": \"4.2.0\", \"pid\": 4120, \"launch_id\": \"L-77\", \"runtime\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\", \"executable\": \"C:\\\\Python312\\\\python.exe\", \"platform\": \"Windows-11-10.0.22631-SP0\", \"machine\": \"AMD64\", \"processor\": \"Intel64 Family 6 Model 154 Stepping 3, GenuineIntel\", \"hostname\": \"DESK-01\", \"os_name\": \"nt\", \"cwd\": \"C:\\\\Archive X\"}",
+   "kind": "snapshot",
+   "left": [
+    "runtime_snapshot.json"
+   ],
+   "name": "a full snapshot",
+   "noted": [],
+   "state": "{\"captured_at\": \"2027-01-15T08:12:45+05:30\", \"user_data_dir\": \"C:\\\\Users\\\\a\\\\AppData\\\\Local\\\\ArchiveX\", \"telegram\": {\"connected\": true}, \"active_jobs\": [{\"id\": 3, \"job_type\": \"metadata\", \"status\": \"running\", \"detail\": \"{\\\"token\\\": \\\"x\\\"}\"}], \"pipelines\": [{\"name\": \"metadata\", \"stage\": \"match\"}], \"watchdogs\": {\"metadata\": {\"stalled\": false, \"api_key\": \"k\"}}, \"governor\": {\"cpu\": 0.4, \"paused\": []}, \"extra\": {\"reason\": \"startup\", \"password\": \"p\"}}",
+   "topology": "{\"app_dir\": \"C:\\\\Archive X\", \"python_processes\": [{\"ProcessId\": \"1\", \"token\": \"t\"}], \"player_port\": 8444}",
+   "written": "{\n  \"schema\": 1,\n  \"captured_at\": \"2027-01-15T08:12:45+05:30\",\n  \"pid\": 4120,\n  \"launch_id\": \"L-77\",\n  \"app_version\": \"4.2.0\",\n  \"host\": \"DESK-01\",\n  \"platform\": \"Windows-11-10.0.22631-SP0\",\n  \"python\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\",\n  \"user_data_dir\": \"C:\\\\Users\\\\a\\\\AppData\\\\Local\\\\ArchiveX\",\n  \"telegram_connected\": true,\n  \"active_jobs\": [\n    {\n      \"id\": 3,\n      \"job_type\": \"metadata\",\n      \"status\": \"running\",\n      \"detail\": \"{\\\"token\\\": \\\"x\\\"}\"\n    }\n  ],\n  \"pipelines\": [\n    {\n      \"name\": \"metadata\",\n      \"stage\": \"match\"\n    }\n  ],\n  \"watchdogs\": {\n    \"metadata\": {\n      \"stalled\": false,\n      \"api_key\": \"<REDACTED>\"\n    }\n  },\n  \"governor\": {\n    \"cpu\": 0.4,\n    \"paused\": []\n  },\n  \"extra\": {\n    \"reason\": \"startup\",\n    \"password\": \"<REDACTED>\",\n    \"runtime_topology\": {\n      \"app_dir\": \"C:\\\\Archive X\",\n      \"python_processes\": [\n        {\n          \"ProcessId\": \"1\",\n          \"token\": \"<REDACTED>\"\n        }\n      ],\n      \"player_port\": 8444\n    },\n    \"browser_diagnostics\": {\n      \"sessions\": 1,\n      \"latest\": {\n        \"session_id\": \"s\",\n        \"api_key\": \"<REDACTED>\",\n        \"nested\": [\n          {\n            \"Password\": \"<REDACTED>\",\n            \"ok\": 1\n          }\n        ]\n      }\n    }\n  }\n}"
+  },
+  {
+   "browser": "{\"sessions\": 1, \"latest\": {\"session_id\": \"s\", \"api_key\": \"k\", \"nested\": [{\"Password\": \"p\", \"ok\": 1}]}}",
+   "facts": "{\"app_version\": \"4.2.0\", \"pid\": 4120, \"launch_id\": \"L-77\", \"runtime\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\", \"executable\": \"C:\\\\Python312\\\\python.exe\", \"platform\": \"Windows-11-10.0.22631-SP0\", \"machine\": \"AMD64\", \"processor\": \"Intel64 Family 6 Model 154 Stepping 3, GenuineIntel\", \"hostname\": \"DESK-01\", \"os_name\": \"nt\", \"cwd\": \"C:\\\\Archive X\"}",
+   "kind": "snapshot",
+   "left": [
+    "runtime_snapshot.json"
+   ],
+   "name": "nothing to ask",
+   "noted": [],
+   "state": "{\"captured_at\": \"2027-01-15T08:12:45+05:30\", \"user_data_dir\": \"C:\\\\Users\\\\a\\\\AppData\\\\Local\\\\ArchiveX\", \"telegram\": null, \"active_jobs\": null, \"pipelines\": null, \"watchdogs\": null, \"governor\": null, \"extra\": null}",
+   "topology": "{\"app_dir\": \"C:\\\\Archive X\", \"python_processes\": [{\"ProcessId\": \"1\", \"token\": \"t\"}], \"player_port\": 8444}",
+   "written": "{\n  \"schema\": 1,\n  \"captured_at\": \"2027-01-15T08:12:45+05:30\",\n  \"pid\": 4120,\n  \"launch_id\": \"L-77\",\n  \"app_version\": \"4.2.0\",\n  \"host\": \"DESK-01\",\n  \"platform\": \"Windows-11-10.0.22631-SP0\",\n  \"python\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\",\n  \"user_data_dir\": \"C:\\\\Users\\\\a\\\\AppData\\\\Local\\\\ArchiveX\",\n  \"telegram_connected\": null,\n  \"active_jobs\": [],\n  \"pipelines\": [],\n  \"watchdogs\": {},\n  \"governor\": {},\n  \"extra\": {\n    \"runtime_topology\": {\n      \"app_dir\": \"C:\\\\Archive X\",\n      \"python_processes\": [\n        {\n          \"ProcessId\": \"1\",\n          \"token\": \"<REDACTED>\"\n        }\n      ],\n      \"player_port\": 8444\n    },\n    \"browser_diagnostics\": {\n      \"sessions\": 1,\n      \"latest\": {\n        \"session_id\": \"s\",\n        \"api_key\": \"<REDACTED>\",\n        \"nested\": [\n          {\n            \"Password\": \"<REDACTED>\",\n            \"ok\": 1\n          }\n        ]\n      }\n    }\n  }\n}"
+  },
+  {
+   "browser": "{\"sessions\": 1, \"latest\": {\"session_id\": \"s\", \"api_key\": \"k\", \"nested\": [{\"Password\": \"p\", \"ok\": 1}]}}",
+   "facts": "{\"app_version\": \"4.2.0\", \"pid\": 4120, \"launch_id\": \"L-77\", \"runtime\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\", \"executable\": \"C:\\\\Python312\\\\python.exe\", \"platform\": \"Windows-11-10.0.22631-SP0\", \"machine\": \"AMD64\", \"processor\": \"Intel64 Family 6 Model 154 Stepping 3, GenuineIntel\", \"hostname\": \"DESK-01\", \"os_name\": \"nt\", \"cwd\": \"C:\\\\Archive X\"}",
+   "kind": "snapshot",
+   "left": [
+    "runtime_snapshot.json"
+   ],
+   "name": "telegram without connected",
+   "noted": [],
+   "state": "{\"captured_at\": \"2027-01-15T08:12:45+05:30\", \"user_data_dir\": \"C:\\\\Users\\\\a\\\\AppData\\\\Local\\\\ArchiveX\", \"telegram\": {}, \"active_jobs\": [{\"id\": 3, \"job_type\": \"metadata\", \"status\": \"running\", \"detail\": \"{\\\"token\\\": \\\"x\\\"}\"}], \"pipelines\": [{\"name\": \"metadata\", \"stage\": \"match\"}], \"watchdogs\": {\"metadata\": {\"stalled\": false, \"api_key\": \"k\"}}, \"governor\": {\"cpu\": 0.4, \"paused\": []}, \"extra\": {\"reason\": \"startup\", \"password\": \"p\"}}",
+   "topology": "{\"app_dir\": \"C:\\\\Archive X\", \"python_processes\": [{\"ProcessId\": \"1\", \"token\": \"t\"}], \"player_port\": 8444}",
+   "written": "{\n  \"schema\": 1,\n  \"captured_at\": \"2027-01-15T08:12:45+05:30\",\n  \"pid\": 4120,\n  \"launch_id\": \"L-77\",\n  \"app_version\": \"4.2.0\",\n  \"host\": \"DESK-01\",\n  \"platform\": \"Windows-11-10.0.22631-SP0\",\n  \"python\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\",\n  \"user_data_dir\": \"C:\\\\Users\\\\a\\\\AppData\\\\Local\\\\ArchiveX\",\n  \"telegram_connected\": false,\n  \"active_jobs\": [\n    {\n      \"id\": 3,\n      \"job_type\": \"metadata\",\n      \"status\": \"running\",\n      \"detail\": \"{\\\"token\\\": \\\"x\\\"}\"\n    }\n  ],\n  \"pipelines\": [\n    {\n      \"name\": \"metadata\",\n      \"stage\": \"match\"\n    }\n  ],\n  \"watchdogs\": {\n    \"metadata\": {\n      \"stalled\": false,\n      \"api_key\": \"<REDACTED>\"\n    }\n  },\n  \"governor\": {\n    \"cpu\": 0.4,\n    \"paused\": []\n  },\n  \"extra\": {\n    \"reason\": \"startup\",\n    \"password\": \"<REDACTED>\",\n    \"runtime_topology\": {\n      \"app_dir\": \"C:\\\\Archive X\",\n      \"python_processes\": [\n        {\n          \"ProcessId\": \"1\",\n          \"token\": \"<REDACTED>\"\n        }\n      ],\n      \"player_port\": 8444\n    },\n    \"browser_diagnostics\": {\n      \"sessions\": 1,\n      \"latest\": {\n        \"session_id\": \"s\",\n        \"api_key\": \"<REDACTED>\",\n        \"nested\": [\n          {\n            \"Password\": \"<REDACTED>\",\n            \"ok\": 1\n          }\n        ]\n      }\n    }\n  }\n}"
+  },
+  {
+   "browser": "{\"sessions\": 1, \"latest\": {\"session_id\": \"s\", \"api_key\": \"k\", \"nested\": [{\"Password\": \"p\", \"ok\": 1}]}}",
+   "facts": "{\"app_version\": \"4.2.0\", \"pid\": 4120, \"launch_id\": \"L-77\", \"runtime\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\", \"executable\": \"C:\\\\Python312\\\\python.exe\", \"platform\": \"Windows-11-10.0.22631-SP0\", \"machine\": \"AMD64\", \"processor\": \"Intel64 Family 6 Model 154 Stepping 3, GenuineIntel\", \"hostname\": \"DESK-01\", \"os_name\": \"nt\", \"cwd\": \"C:\\\\Archive X\"}",
+   "kind": "snapshot",
+   "left": [
+    "runtime_snapshot.json"
+   ],
+   "name": "jobs without watchdogs",
+   "noted": [],
+   "state": "{\"captured_at\": \"2027-01-15T08:12:45+05:30\", \"user_data_dir\": \"C:\\\\Users\\\\a\\\\AppData\\\\Local\\\\ArchiveX\", \"telegram\": {\"connected\": true}, \"active_jobs\": [{\"id\": 3, \"job_type\": \"metadata\", \"status\": \"running\", \"detail\": \"{\\\"token\\\": \\\"x\\\"}\"}], \"pipelines\": [{\"name\": \"metadata\", \"stage\": \"match\"}], \"watchdogs\": \"missing\", \"governor\": {\"cpu\": 0.4, \"paused\": []}, \"extra\": {\"reason\": \"startup\", \"password\": \"p\"}}",
+   "topology": "{\"app_dir\": \"C:\\\\Archive X\", \"python_processes\": [{\"ProcessId\": \"1\", \"token\": \"t\"}], \"player_port\": 8444}",
+   "written": "{\n  \"schema\": 1,\n  \"captured_at\": \"2027-01-15T08:12:45+05:30\",\n  \"pid\": 4120,\n  \"launch_id\": \"L-77\",\n  \"app_version\": \"4.2.0\",\n  \"host\": \"DESK-01\",\n  \"platform\": \"Windows-11-10.0.22631-SP0\",\n  \"python\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\",\n  \"user_data_dir\": \"C:\\\\Users\\\\a\\\\AppData\\\\Local\\\\ArchiveX\",\n  \"telegram_connected\": true,\n  \"active_jobs\": [\n    {\n      \"id\": 3,\n      \"job_type\": \"metadata\",\n      \"status\": \"running\",\n      \"detail\": \"{\\\"token\\\": \\\"x\\\"}\"\n    }\n  ],\n  \"pipelines\": [\n    {\n      \"name\": \"metadata\",\n      \"stage\": \"match\"\n    }\n  ],\n  \"watchdogs\": {},\n  \"governor\": {\n    \"cpu\": 0.4,\n    \"paused\": []\n  },\n  \"extra\": {\n    \"reason\": \"startup\",\n    \"password\": \"<REDACTED>\",\n    \"runtime_topology\": {\n      \"app_dir\": \"C:\\\\Archive X\",\n      \"python_processes\": [\n        {\n          \"ProcessId\": \"1\",\n          \"token\": \"<REDACTED>\"\n        }\n      ],\n      \"player_port\": 8444\n    },\n    \"browser_diagnostics\": {\n      \"sessions\": 1,\n      \"latest\": {\n        \"session_id\": \"s\",\n        \"api_key\": \"<REDACTED>\",\n        \"nested\": [\n          {\n            \"Password\": \"<REDACTED>\",\n            \"ok\": 1\n          }\n        ]\n      }\n    }\n  }\n}"
+  },
+  {
+   "browser": "{\"sessions\": 1, \"latest\": {\"session_id\": \"s\", \"api_key\": \"k\", \"nested\": [{\"Password\": \"p\", \"ok\": 1}]}}",
+   "facts": "{\"app_version\": \"4.2.0\", \"pid\": 4120, \"launch_id\": \"L-77\", \"runtime\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\", \"executable\": \"C:\\\\Python312\\\\python.exe\", \"platform\": \"Windows-11-10.0.22631-SP0\", \"machine\": \"AMD64\", \"processor\": \"Intel64 Family 6 Model 154 Stepping 3, GenuineIntel\", \"hostname\": \"DESK-01\", \"os_name\": \"nt\", \"cwd\": \"C:\\\\Archive X\"}",
+   "kind": "snapshot",
+   "left": [
+    "runtime_snapshot.json"
+   ],
+   "name": "telegram not connected",
+   "noted": [],
+   "state": "{\"captured_at\": \"2027-01-15T08:12:45+05:30\", \"user_data_dir\": \"C:\\\\Users\\\\a\\\\AppData\\\\Local\\\\ArchiveX\", \"telegram\": {\"connected\": 0}, \"active_jobs\": [{\"id\": 3, \"job_type\": \"metadata\", \"status\": \"running\", \"detail\": \"{\\\"token\\\": \\\"x\\\"}\"}], \"pipelines\": [{\"name\": \"metadata\", \"stage\": \"match\"}], \"watchdogs\": {\"metadata\": {\"stalled\": false, \"api_key\": \"k\"}}, \"governor\": {\"cpu\": 0.4, \"paused\": []}, \"extra\": {\"reason\": \"startup\", \"password\": \"p\"}}",
+   "topology": "{\"app_dir\": \"C:\\\\Archive X\", \"python_processes\": [{\"ProcessId\": \"1\", \"token\": \"t\"}], \"player_port\": 8444}",
+   "written": "{\n  \"schema\": 1,\n  \"captured_at\": \"2027-01-15T08:12:45+05:30\",\n  \"pid\": 4120,\n  \"launch_id\": \"L-77\",\n  \"app_version\": \"4.2.0\",\n  \"host\": \"DESK-01\",\n  \"platform\": \"Windows-11-10.0.22631-SP0\",\n  \"python\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\",\n  \"user_data_dir\": \"C:\\\\Users\\\\a\\\\AppData\\\\Local\\\\ArchiveX\",\n  \"telegram_connected\": false,\n  \"active_jobs\": [\n    {\n      \"id\": 3,\n      \"job_type\": \"metadata\",\n      \"status\": \"running\",\n      \"detail\": \"{\\\"token\\\": \\\"x\\\"}\"\n    }\n  ],\n  \"pipelines\": [\n    {\n      \"name\": \"metadata\",\n      \"stage\": \"match\"\n    }\n  ],\n  \"watchdogs\": {\n    \"metadata\": {\n      \"stalled\": false,\n      \"api_key\": \"<REDACTED>\"\n    }\n  },\n  \"governor\": {\n    \"cpu\": 0.4,\n    \"paused\": []\n  },\n  \"extra\": {\n    \"reason\": \"startup\",\n    \"password\": \"<REDACTED>\",\n    \"runtime_topology\": {\n      \"app_dir\": \"C:\\\\Archive X\",\n      \"python_processes\": [\n        {\n          \"ProcessId\": \"1\",\n          \"token\": \"<REDACTED>\"\n        }\n      ],\n      \"player_port\": 8444\n    },\n    \"browser_diagnostics\": {\n      \"sessions\": 1,\n      \"latest\": {\n        \"session_id\": \"s\",\n        \"api_key\": \"<REDACTED>\",\n        \"nested\": [\n          {\n            \"Password\": \"<REDACTED>\",\n            \"ok\": 1\n          }\n        ]\n      }\n    }\n  }\n}"
+  },
+  {
+   "browser": "{\"sessions\": 1, \"latest\": {\"session_id\": \"s\", \"api_key\": \"k\", \"nested\": [{\"Password\": \"p\", \"ok\": 1}]}}",
+   "facts": "{\"app_version\": \"4.2.0\", \"pid\": 4120, \"launch_id\": \"L-77\", \"runtime\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\", \"executable\": \"C:\\\\Python312\\\\python.exe\", \"platform\": \"Windows-11-10.0.22631-SP0\", \"machine\": \"AMD64\", \"processor\": \"Intel64 Family 6 Model 154 Stepping 3, GenuineIntel\", \"hostname\": \"DESK-01\", \"os_name\": \"nt\", \"cwd\": \"C:\\\\Archive X\"}",
+   "kind": "snapshot",
+   "left": [
+    "runtime_snapshot.json"
+   ],
+   "name": "extra overrides the topology",
+   "noted": [],
+   "state": "{\"captured_at\": \"2027-01-15T08:12:45+05:30\", \"user_data_dir\": \"C:\\\\Users\\\\a\\\\AppData\\\\Local\\\\ArchiveX\", \"telegram\": {\"connected\": true}, \"active_jobs\": [{\"id\": 3, \"job_type\": \"metadata\", \"status\": \"running\", \"detail\": \"{\\\"token\\\": \\\"x\\\"}\"}], \"pipelines\": [{\"name\": \"metadata\", \"stage\": \"match\"}], \"watchdogs\": {\"metadata\": {\"stalled\": false, \"api_key\": \"k\"}}, \"governor\": {\"cpu\": 0.4, \"paused\": []}, \"extra\": {\"browser_diagnostics\": \"mine\", \"z\": 1, \"runtime_topology\": \"mine\", \"a\": 2}}",
+   "topology": "{\"app_dir\": \"C:\\\\Archive X\", \"python_processes\": [{\"ProcessId\": \"1\", \"token\": \"t\"}], \"player_port\": 8444}",
+   "written": "{\n  \"schema\": 1,\n  \"captured_at\": \"2027-01-15T08:12:45+05:30\",\n  \"pid\": 4120,\n  \"launch_id\": \"L-77\",\n  \"app_version\": \"4.2.0\",\n  \"host\": \"DESK-01\",\n  \"platform\": \"Windows-11-10.0.22631-SP0\",\n  \"python\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\",\n  \"user_data_dir\": \"C:\\\\Users\\\\a\\\\AppData\\\\Local\\\\ArchiveX\",\n  \"telegram_connected\": true,\n  \"active_jobs\": [\n    {\n      \"id\": 3,\n      \"job_type\": \"metadata\",\n      \"status\": \"running\",\n      \"detail\": \"{\\\"token\\\": \\\"x\\\"}\"\n    }\n  ],\n  \"pipelines\": [\n    {\n      \"name\": \"metadata\",\n      \"stage\": \"match\"\n    }\n  ],\n  \"watchdogs\": {\n    \"metadata\": {\n      \"stalled\": false,\n      \"api_key\": \"<REDACTED>\"\n    }\n  },\n  \"governor\": {\n    \"cpu\": 0.4,\n    \"paused\": []\n  },\n  \"extra\": {\n    \"browser_diagnostics\": {\n      \"sessions\": 1,\n      \"latest\": {\n        \"session_id\": \"s\",\n        \"api_key\": \"<REDACTED>\",\n        \"nested\": [\n          {\n            \"Password\": \"<REDACTED>\",\n            \"ok\": 1\n          }\n        ]\n      }\n    },\n    \"z\": 1,\n    \"runtime_topology\": {\n      \"app_dir\": \"C:\\\\Archive X\",\n      \"python_processes\": [\n        {\n          \"ProcessId\": \"1\",\n          \"token\": \"<REDACTED>\"\n        }\n      ],\n      \"player_port\": 8444\n    },\n    \"a\": 2\n  }\n}"
+  },
+  {
+   "browser": "{\"sessions\": 1, \"latest\": {\"session_id\": \"s\", \"api_key\": \"k\", \"nested\": [{\"Password\": \"p\", \"ok\": 1}]}}",
+   "facts": "{\"app_version\": \"4.2.0\", \"pid\": 4120, \"launch_id\": \"L-77\", \"runtime\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\", \"executable\": \"C:\\\\Python312\\\\python.exe\", \"platform\": \"Windows-11-10.0.22631-SP0\", \"machine\": \"AMD64\", \"processor\": \"Intel64 Family 6 Model 154 Stepping 3, GenuineIntel\", \"hostname\": \"B\\u00fcr\\u00f6-\\u673a\", \"os_name\": \"nt\", \"cwd\": \"C:\\\\Archive X\"}",
+   "kind": "snapshot",
+   "left": [
+    "runtime_snapshot.json"
+   ],
+   "name": "text beyond ASCII",
+   "noted": [],
+   "state": "{\"captured_at\": \"2027-01-15T08:12:45+05:30\", \"user_data_dir\": \"C:\\\\Users\\\\Zo\\u00eb\", \"telegram\": {\"connected\": true}, \"active_jobs\": [{\"id\": 3, \"job_type\": \"metadata\", \"status\": \"running\", \"detail\": \"{\\\"token\\\": \\\"x\\\"}\"}], \"pipelines\": [{\"name\": \"metadata\", \"stage\": \"match\"}], \"watchdogs\": {\"metadata\": {\"stalled\": false, \"api_key\": \"k\"}}, \"governor\": {\"cpu\": 0.4, \"paused\": []}, \"extra\": {\"note\": \"na\\u00efve \\u2028 ok\"}}",
+   "topology": "{\"app_dir\": \"C:\\\\Archive X\", \"python_processes\": [{\"ProcessId\": \"1\", \"token\": \"t\"}], \"player_port\": 8444}",
+   "written": "{\n  \"schema\": 1,\n  \"captured_at\": \"2027-01-15T08:12:45+05:30\",\n  \"pid\": 4120,\n  \"launch_id\": \"L-77\",\n  \"app_version\": \"4.2.0\",\n  \"host\": \"Bürö-机\",\n  \"platform\": \"Windows-11-10.0.22631-SP0\",\n  \"python\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\",\n  \"user_data_dir\": \"C:\\\\Users\\\\Zoë\",\n  \"telegram_connected\": true,\n  \"active_jobs\": [\n    {\n      \"id\": 3,\n      \"job_type\": \"metadata\",\n      \"status\": \"running\",\n      \"detail\": \"{\\\"token\\\": \\\"x\\\"}\"\n    }\n  ],\n  \"pipelines\": [\n    {\n      \"name\": \"metadata\",\n      \"stage\": \"match\"\n    }\n  ],\n  \"watchdogs\": {\n    \"metadata\": {\n      \"stalled\": false,\n      \"api_key\": \"<REDACTED>\"\n    }\n  },\n  \"governor\": {\n    \"cpu\": 0.4,\n    \"paused\": []\n  },\n  \"extra\": {\n    \"note\": \"naïve   ok\",\n    \"runtime_topology\": {\n      \"app_dir\": \"C:\\\\Archive X\",\n      \"python_processes\": [\n        {\n          \"ProcessId\": \"1\",\n          \"token\": \"<REDACTED>\"\n        }\n      ],\n      \"player_port\": 8444\n    },\n    \"browser_diagnostics\": {\n      \"sessions\": 1,\n      \"latest\": {\n        \"session_id\": \"s\",\n        \"api_key\": \"<REDACTED>\",\n        \"nested\": [\n          {\n            \"Password\": \"<REDACTED>\",\n            \"ok\": 1\n          }\n        ]\n      }\n    }\n  }\n}"
+  },
+  {
+   "browser": "{\"sessions\": 1, \"latest\": {\"session_id\": \"s\", \"api_key\": \"k\", \"nested\": [{\"Password\": \"p\", \"ok\": 1}]}}",
+   "facts": "{\"app_version\": \"4.2.0\", \"pid\": 4120, \"launch_id\": \"L-77\", \"runtime\": \"3.12.4 (main, Jun  6 2024) [MSC v.1938 64 bit (AMD64)]\", \"executable\": \"C:\\\\Python312\\\\python.exe\", \"platform\": \"Windows-11-10.0.22631-SP0\", \"machine\": \"AMD64\", \"processor\": \"Intel64 Family 6 Model 154 Stepping 3, GenuineIntel\", \"hostname\": \"DESK-01\", \"os_name\": \"nt\", \"cwd\": \"C:\\\\Archive X\"}",
+   "kind": "snapshot",
+   "left": null,
+   "name": "the folder cannot be made",
+   "noted": [
+    "diagnostics.write_runtime_snapshot"
+   ],
+   "state": "{\"captured_at\": \"2027-01-15T08:12:45+05:30\", \"user_data_dir\": \"C:\\\\Users\\\\a\\\\AppData\\\\Local\\\\ArchiveX\", \"telegram\": {\"connected\": true}, \"active_jobs\": [{\"id\": 3, \"job_type\": \"metadata\", \"status\": \"running\", \"detail\": \"{\\\"token\\\": \\\"x\\\"}\"}], \"pipelines\": [{\"name\": \"metadata\", \"stage\": \"match\"}], \"watchdogs\": {\"metadata\": {\"stalled\": false, \"api_key\": \"k\"}}, \"governor\": {\"cpu\": 0.4, \"paused\": []}, \"extra\": {\"reason\": \"startup\", \"password\": \"p\"}}",
+   "topology": "{\"app_dir\": \"C:\\\\Archive X\", \"python_processes\": [{\"ProcessId\": \"1\", \"token\": \"t\"}], \"player_port\": 8444}",
+   "written": null
+  }
+ ]
+}

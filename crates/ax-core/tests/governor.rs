@@ -67,6 +67,16 @@ fn every_recorded_operation_gives_the_recorded_answer_logs_and_state() {
                 "policy" => g.set_playback_policy(step["blocks"].as_bool().unwrap()),
                 "p_enter" => g.playback_enter(),
                 "p_exit" => g.playback_exit(),
+                // a probe that raises in Python counts as not stalled, as a probe that answers false does here
+                "stall" => {
+                    g.stall_probe = match s("probe").unwrap() {
+                        "none" => None,
+                        probe => {
+                            let stalled = probe == "stalled";
+                            Some(std::sync::Arc::new(move || stalled))
+                        }
+                    }
+                }
                 "clear_wait" => result = json!(if g.playback_clear_must_wait() { "waits" } else { "passes" }),
                 "limits" => g.set_telegram_download_limits(Some(&step["small"]), Some(&step["large"])),
                 "file_take" => {

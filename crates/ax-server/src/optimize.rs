@@ -36,28 +36,33 @@ fn body(bytes: Bytes) -> Body {
 
 /// A `200` JSON answer for `payload`, or the `304` the client's `If-None-Match` earns.
 pub fn json_response(request: &HeaderMap, payload: Vec<u8>) -> Response<Body> {
+    typed_response(request, "application/json", &[], payload)
+}
+
+/// `json_response` for any text type Python's middleware tags and compresses (`text/…`, JSON, JavaScript, XML), with the route's own
+/// headers (`extra`), which Python keeps on the `304` and on an answer too big to buffer.
+pub fn typed_response(request: &HeaderMap, content_type: &str, extra: &[(&str, &str)], payload: Vec<u8>) -> Response<Body> {
+    let start = |status: StatusCode| {
+        let mut b = Response::builder().status(status).header(CONTENT_TYPE, content_type);
+        for (name, value) in extra {
+            b = b.header(*name, *value);
+        }
+        b
+    };
     if payload.len() > MAX_BUFFERED {
-        return Response::builder()
-            .status(StatusCode::OK)
-            .header(CONTENT_TYPE, "application/json")
-            .header(CONTENT_LENGTH, payload.len())
-            .body(body(Bytes::from(payload)))
-            .unwrap();
+        return start(StatusCode::OK).header(CONTENT_LENGTH, payload.len()).body(body(Bytes::from(payload))).unwrap();
     }
+    // a route's own `no-store` stays, and the answer then has no ETag to be asked about again
+    let no_store = extra.iter().any(|(name, v)| name.eq_ignore_ascii_case("cache-control") && v.to_ascii_lowercase().contains("no-store"));
+    let start = |status: StatusCode| if no_store { start(status) } else { start(status).header(CACHE_CONTROL, "private, no-cache") };
     let etag = format!("\"{:08x}\"", adler32(&payload));
     let sent = request.get(IF_NONE_MATCH).and_then(|v| v.to_str().ok()).unwrap_or("");
-    if !sent.is_empty() && sent.trim() == etag {
-        return Response::builder()
-            .status(StatusCode::NOT_MODIFIED)
-            .header(CONTENT_TYPE, "application/json")
-            .header(ETAG, etag)
-            .header(CACHE_CONTROL, "private, no-cache")
-            .body(body(Bytes::new()))
-            .unwrap();
+    if !no_store && !sent.is_empty() && sent.trim() == etag {
+        return start(StatusCode::NOT_MODIFIED).header(ETAG, etag).body(body(Bytes::new())).unwrap();
     }
     // Python only looks for the word "gzip" anywhere in the header, case-insensitively.
     let wants_gzip = request.get(ACCEPT_ENCODING).and_then(|v| v.to_str().ok()).map(|v| v.to_ascii_lowercase().contains("gzip")).unwrap_or(false);
-    let mut builder = Response::builder().status(StatusCode::OK).header(CONTENT_TYPE, "application/json");
+    let mut builder = start(StatusCode::OK);
     let out = if wants_gzip && payload.len() >= MIN_COMPRESS {
         let mut enc = flate2::write::GzEncoder::new(Vec::with_capacity(payload.len() / 3), flate2::Compression::new(5));
         enc.write_all(&payload).ok();
@@ -66,12 +71,31 @@ pub fn json_response(request: &HeaderMap, payload: Vec<u8>) -> Response<Body> {
     } else {
         Bytes::from(payload)
     };
-    builder.header(ETAG, etag).header(CACHE_CONTROL, "private, no-cache").header(CONTENT_LENGTH, out.len()).body(body(out)).unwrap()
+    if !no_store {
+        builder = builder.header(ETAG, etag);
+    }
+    builder.header(CONTENT_LENGTH, out.len()).body(body(out)).unwrap()
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_no_store_answer_keeps_it_and_has_no_etag() {
+        let payload = br#"{"a":1}"#.to_vec();
+        let etag = format!("\"{:08x}\"", adler32(&payload));
+        let mut asked = HeaderMap::new();
+        asked.insert(IF_NONE_MATCH, etag.parse().unwrap());
+        let r = typed_response(&asked, "application/json", &[("Cache-Control", "no-store")], payload.clone());
+        let caching: Vec<_> = r.headers().get_all(CACHE_CONTROL).iter().map(|v| v.to_str().unwrap()).collect();
+        assert_eq!((r.status(), caching, r.headers().get(ETAG)), (StatusCode::OK, vec!["no-store"], None), "never a 304");
+        let r = typed_response(&asked, "application/json", &[], payload);
+        assert_eq!(
+            (r.status(), r.headers().get(CACHE_CONTROL).unwrap()),
+            (StatusCode::NOT_MODIFIED, &hyper::header::HeaderValue::from_static("private, no-cache"))
+        );
+    }
 
     #[test]
     fn adler32_matches_zlib() {

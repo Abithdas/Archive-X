@@ -663,7 +663,25 @@ class JobManager:
                 return True
         return False
 
+    def _rust_manager(self):
+        """The engine host, once the front door's Rust manager has claimed the jobs (`jobs/engine_host.py`); otherwise None."""
+        host = getattr(self, "engine_host", None)
+        return host if host is not None and host.active() else None
+
+    def _ask_rust_manager(self, host, op: str, job_id: str):
+        """A control the Rust manager answers: its answer, or on the event loop (where nobody can wait for it) the job's status now."""
+        if not self.db.get_job(job_id):
+            raise ValueError("Job not found")
+        answered, value = host.ask(op, job_id=job_id)
+        if answered:
+            return value
+        return str((self.db.get_job(job_id) or {}).get("status") or "")
+
     def submit(self, job_id: str):
+        host = self._rust_manager()
+        if host is not None:
+            host.post("submit", job_id=job_id)   # the Rust manager coalesces and enqueues it as this one does
+            return
         if self._coalesce_duplicate_job(job_id):
             return
         if self.queue is None:
@@ -679,12 +697,21 @@ class JobManager:
     # ------------------------------------------------------------------
     def pause(self):
         self.paused = True
+        host = self._rust_manager()
+        if host is not None:
+            host.post("set_paused", paused=True)
 
     def resume(self):
         self.paused = False
+        host = self._rust_manager()
+        if host is not None:
+            host.post("set_paused", paused=False)
 
     def pause_job(self, job_id: str) -> str:
         """Request a cooperative pause and return the durable state reached."""
+        host = self._rust_manager()
+        if host is not None:
+            return self._ask_rust_manager(host, "pause_job", job_id)
         job = self.db.get_job(job_id)
         if not job:
             raise ValueError("Job not found")
@@ -752,6 +779,9 @@ class JobManager:
                     await asyncio.sleep(0.25)
                 if media_manager.running:
                     raise ValueError("Telegram Transfer Manager is still stopping; retry Recover after a few seconds")
+        host = self._rust_manager()
+        if host is not None:
+            return await host.ask_async("recover_job", job_id=job_id)   # the runner is this process's, so it was stopped here first
 
         if status == INTERRUPTED:
             self.recovery.begin_recovery(job_id)
@@ -783,6 +813,9 @@ class JobManager:
         return {"ok": True, "action": "recovered", "status": "QUEUED"}
 
     def resume_job(self, job_id: str) -> str:
+        host = self._rust_manager()
+        if host is not None:
+            return self._ask_rust_manager(host, "resume_job", job_id)
         job = self.db.get_job(job_id)
         if not job:
             raise ValueError("Job not found")
@@ -822,6 +855,10 @@ class JobManager:
         return "QUEUED"
 
     def skip_current(self, job_id: str):
+        host = self._rust_manager()
+        if host is not None:
+            host.post("skip_current", job_id=job_id)   # the manager pushes the skip back into this set
+            return
         self._skip_current.add(job_id)
 
     def skip_requested(self, job_id: str) -> bool:
@@ -848,6 +885,9 @@ class JobManager:
 
     def cancel(self, job_id: str) -> str:
         """Request Stop; workers finish cooperatively or are escalated by the lifecycle monitor."""
+        host = self._rust_manager()
+        if host is not None:
+            return self._ask_rust_manager(host, "cancel", job_id)
         job = self.db.get_job(job_id)
         if not job:
             self._cancelled.discard(job_id)
@@ -915,6 +955,16 @@ class JobManager:
             self.db.update_job(job_id, status="CANCEL_REQUESTED", current_operation="Stop requested — finishing current operation")
         self._cancel_requested_at.setdefault(job_id, time.monotonic())
         return "CANCEL_REQUESTED"
+
+    async def cancel_and_wait(self, job_id: str) -> str:
+        """`cancel`, for a route on the event loop that needs the state reached: it waits for the Rust manager's answer when that
+        manager runs the jobs."""
+        host = self._rust_manager()
+        if host is None:
+            return self.cancel(job_id)
+        if not self.db.get_job(job_id):
+            raise ValueError("Job not found")
+        return await host.ask_async("cancel", job_id=job_id)
 
     def watchdog_stop_unrecovered(self, job_id: str, *, reason: str) -> bool:
         """Force-close an active job after its watchdog grace period expires.

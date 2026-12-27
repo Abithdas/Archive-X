@@ -39,6 +39,10 @@ Answer in short plain sentences. For each problem: what it is, the evidence (quo
 # missed runtime connection errors and returned HTTP 500 instead of 502.
 
 
+NOT_SET_UP = "The assistant is not set up yet. Open AI Assistance and press Set up."
+TEXT_ONLY = "The configured local model is text-only; screenshot evidence is not supported"
+
+
 class ArchiveXAI:
     """Embedded assistant: local runtime control, investigations, chat and tool calls."""
     def __init__(self, db, jobs=None, governor=None):
@@ -131,7 +135,7 @@ class ArchiveXAI:
             self.runtime.touch()
             return
         if not state["runtime"]["exists"] or not state["model"]["exists"]:
-            raise LocalAIError("The assistant is not set up yet. Open AI Assistance and press Set up.")
+            raise LocalAIError(NOT_SET_UP, public=NOT_SET_UP)
         if on_status:
             on_status("Starting the local model…")
         self.runtime.start(on_wait=(lambda secs: on_status(f"Loading the model… {secs}s") if on_status and secs and secs % 5 == 0 else None))
@@ -154,19 +158,28 @@ class ArchiveXAI:
             out.append(m)
         return out
 
+    def _log_failure(self, exc: LocalAIError) -> None:
+        """The whole reason of a failed turn, for the log; the page is told `exc.public`."""
+        if str(exc) != exc.public:
+            self.db.log(f"AI chat stopped: {str(exc)[:600]}", "WARN", event="ai.chat.failed")
+
+    @staticmethod
+    def why_400(detail: str) -> str:
+        """Plain words for a model server's HTTP 400: Archive X's own sentence, chosen by what the server said (which goes to the log)."""
+        low = detail.lower()
+        if "context" in low or "exceed" in low or "too long" in low or "n_ctx" in low:
+            return "The question and Archive X's context are longer than the model's window. Ask something shorter, or raise Context tokens under Models, Advanced."
+        if "template" in low or "jinja" in low or "parse" in low:
+            return "The model's chat template did not accept the message format."
+        if "tool" in low:
+            return "This model build does not accept tool calls while streaming."
+        return "The local model server rejected the request."
+
     @staticmethod
     def explain_400(detail: str) -> str:
-        """Plain words for a model server's HTTP 400, keeping a short piece of what it said."""
-        low = detail.lower()
+        """`why_400`, keeping a short piece of what the server said: the reason as the log keeps it."""
+        why = ArchiveXAI.why_400(detail)
         body = detail.split(":", 1)[-1].strip()[:240]
-        if "context" in low or "exceed" in low or "too long" in low or "n_ctx" in low:
-            why = "The question and Archive X's context are longer than the model's window. Ask something shorter, or raise Context tokens under Models, Advanced."
-        elif "template" in low or "jinja" in low or "parse" in low:
-            why = "The model's chat template did not accept the message format."
-        elif "tool" in low:
-            why = "This model build does not accept tool calls while streaming."
-        else:
-            why = "The local model server rejected the request."
         return f"{why} (server said: {body})" if body else why
 
     def _round_chunks(self, messages: list[dict[str, Any]], tools: list[dict[str, Any]]):
@@ -185,7 +198,7 @@ class ArchiveXAI:
                     raise
                 self.db.log(f"Local AI answered HTTP 400 ({name}): {str(exc)[:400]}", "WARN", event="ai.inference.http400", details={"attempt": number, "detail": str(exc)[:600]})
                 if number == len(attempts):
-                    raise LocalAIError(self.explain_400(str(exc))) from exc
+                    raise LocalAIError(self.explain_400(str(exc)), public=self.why_400(str(exc))) from exc
 
     def chat_events(self, message: str, context: str = "", user_identity: str = "operator", investigation_id: int | None = None):
         """Run one chat turn and yield what happens as it happens: status lines, each tool as it starts and ends, the answer word by word, then done.
@@ -204,7 +217,8 @@ class ArchiveXAI:
             self.ensure_running(lambda line: pending.append({"t": "status", "phase": "starting", "text": line}))
         except LocalAIError as exc:
             yield from pending
-            yield {"t": "error", "detail": str(exc)}
+            self._log_failure(exc)
+            yield {"t": "error", "detail": exc.public}
             return
         yield from pending
         session_id, iid = self._session_id(investigation_id)
@@ -268,7 +282,8 @@ class ArchiveXAI:
                 answer = "The local model did not finish within the tool-call limit."
                 yield {"t": "delta", "text": answer}
         except LocalAIError as exc:
-            yield {"t": "error", "detail": str(exc)}
+            self._log_failure(exc)
+            yield {"t": "error", "detail": exc.public}
             return
         latency_ms = round((time.monotonic() - started) * 1000, 1)
         self.db.ai_add_chat_message(session_id, "user", text, "", iid)
@@ -349,7 +364,7 @@ class ArchiveXAI:
         and avoids pretending a text model can inspect pixels.
         """
         if screenshot_data_url:
-            raise LocalAIError("The configured local model is text-only; screenshot evidence is not supported")
+            raise LocalAIError(TEXT_ONLY, public=TEXT_ONLY)
         parts = [str(evidence_prompt or "Continue using the approved evidence.")]
         if context:
             parts.append("ARCHIVE X CONTEXT:\n" + self._bounded_context(context))

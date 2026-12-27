@@ -11,8 +11,12 @@ ax-config = { path = "../ax-config" }
 rusqlite = { version = "0.42", features = ["bundled", "backup"] }
 tokio = { version = "1", features = ["rt", "sync", "time"] }
 serde_json = { version = "1", features = ["preserve_order"] }
+serde = { version = "1", features = ["derive"] }
 getrandom = "0.2"
 sha2 = "0.10"
+unicode-normalization = "0.1"
+# decoding the preview frames the channel-id repair checks (frame_quality_sync)
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
 
 [dev-dependencies]
 tempfile = "3"

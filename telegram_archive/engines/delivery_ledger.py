@@ -1207,8 +1207,10 @@ def repair_legacy_channel_peer_ids(db) -> dict[str, int]:
                 continue
             if message_col in cols and table in {"archive_x_deliveries", "automation_delivery_fingerprints"}:
                 # Avoid uniqueness conflicts where a canonical delivery is already recorded.
+                # rowid named: on archive_x_deliveries (an INTEGER PRIMARY KEY table) a bare "rowid" comes back as "id", so item["rowid"] failed
+                # and the delivery history of a raw channel id was never repaired
                 records = db.conn.execute(
-                    f"SELECT rowid,{message_col} AS mid FROM {table} WHERE {channel_col}=?", (raw,)
+                    f"SELECT rowid AS rid,{message_col} AS mid FROM {table} WHERE {channel_col}=?", (raw,)
                 ).fetchall()
                 for item in records:
                     mid = int(item["mid"] or 0)
@@ -1217,9 +1219,9 @@ def repair_legacy_channel_peer_ids(db) -> dict[str, int]:
                         (canonical, mid),
                     ).fetchone()
                     if collision:
-                        db.conn.execute(f"DELETE FROM {table} WHERE rowid=?", (int(item["rowid"]),))
+                        db.conn.execute(f"DELETE FROM {table} WHERE rowid=?", (int(item["rid"]),))
                     else:
-                        db.conn.execute(f"UPDATE {table} SET {channel_col}=? WHERE rowid=?", (canonical, int(item["rowid"])))
+                        db.conn.execute(f"UPDATE {table} SET {channel_col}=? WHERE rowid=?", (canonical, int(item["rid"])))
             else:
                 db.conn.execute(f"UPDATE {table} SET {channel_col}=? WHERE {channel_col}=?", (canonical, raw))
         with db.lock:

@@ -28,7 +28,7 @@ fn limit(a: &Value, default: i64) -> i64 {
 fn dump(conn: &Connection) -> Value {
     let mut tables = serde_json::Map::new();
     for (t, cols) in [
-        ("ai_investigations", "id,title,status,stage,local_session_id,summary,created_at,updated_at"),
+        ("ai_investigations", "id,title,status,stage,local_session_id,summary,content_mode,created_at,updated_at"),
         ("ai_chat_messages", "id,investigation_id,conversation_id,role,content,response_id,created_at"),
         ("ai_observations", "id,investigation_id,kind,content,created_at"),
         (
