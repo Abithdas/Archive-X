@@ -266,9 +266,16 @@ def process(db, channel: str) -> dict:
 
 
 def running_work() -> dict[int, dict]:
-    """The folders whose videos are being prepared now, by source id."""
+    """The folders whose videos are being prepared now, by source id (``_state`` is keyed by the folder's channel id, as ``process`` and ``progress`` use it)."""
+    from .local_scanner import source_id_of
     with _WORK_LOCK:
-        return {k: dict(v) for k, v in _state.items() if v.get("running")}
+        running = [(k, dict(v)) for k, v in _state.items() if v.get("running")]
+    out: dict[int, dict] = {}
+    for channel, state in running:
+        sid = source_id_of(channel)
+        if sid is not None:
+            out[sid] = state
+    return out
 
 
 def progress(channel: str) -> dict:
