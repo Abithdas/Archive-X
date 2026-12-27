@@ -57,6 +57,7 @@ pub mod split_send;
 pub mod thumbnail_capture;
 pub mod thumbnail_entry;
 pub mod transfer;
+pub mod transfer_copy;
 pub mod transfer_dedupe;
 pub mod transfer_destination;
 pub mod transfer_manager;
