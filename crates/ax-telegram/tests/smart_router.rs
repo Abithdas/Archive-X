@@ -2,7 +2,6 @@
 //! classification, whole scans, dry runs over saved states, and the state's defaults.
 
 use std::cell::{Cell, RefCell};
-use std::collections::BTreeMap;
 
 use ax_telegram::duplicate_finder::Chan;
 use ax_telegram::organizer::{OrgFile, OrgMsg};
@@ -142,7 +141,7 @@ fn scans_and_dry_runs_match_python() {
         assert_eq!(stats_json(&stats), case["stats"], "{label}: stats");
         results.push((records, stats));
     }
-    let dests: BTreeMap<String, Chan> = all["destinations"]
+    let mut dests: Vec<(String, Chan)> = all["destinations"]
         .as_object()
         .unwrap()
         .iter()
@@ -153,6 +152,8 @@ fn scans_and_dry_runs_match_python() {
             )
         })
         .collect();
+    // Python chose them in role order.
+    dests.sort_by_key(|(role, _)| ax_telegram::smart_router::DEST_ROLES.iter().position(|(r, _)| r == role));
     for (run, scan) in all["dry_runs"].as_array().unwrap().iter().zip(all["dry_run_scan"].as_array().unwrap()) {
         let (records, stats) = &results[scan.as_u64().unwrap() as usize];
         // The recorded records are the scan's own.

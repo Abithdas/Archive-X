@@ -285,13 +285,7 @@ fn no_get(v: &Value) -> PyError {
 
 /// `print_router_dry_run(records, state, destinations, scan_stats)`: what the router would do, video by video, and the counts. A state
 /// section that is not an object fails as Python's `.get` does.
-pub fn print_router_dry_run(
-    print: &dyn Fn(&str),
-    records: &[VideoRecord],
-    state: &Value,
-    destinations: &BTreeMap<String, Chan>,
-    scan_stats: &RouterScanStats,
-) -> Result<(), PyError> {
+pub fn print_router_dry_run(print: &dyn Fn(&str), records: &[VideoRecord], state: &Value, destinations: &[(String, Chan)], scan_stats: &RouterScanStats) -> Result<(), PyError> {
     print(&format!("\n{}", "=".repeat(110)));
     print(" SMART ROUTER DRY RUN");
     print(&"=".repeat(110));
@@ -299,11 +293,10 @@ pub fn print_router_dry_run(
     print("Transfer requires Archive X 36-frame contact sheets; missing snapshot assets are retried once.");
     print("Conversion is attempted only for non-streamable/document-video candidates.");
     print("\nDESTINATIONS");
-    // Python's dict keeps the order the destinations were chosen in; they are chosen in role order.
-    for (role, label) in DEST_ROLES {
-        if let Some(entity) = destinations.get(role) {
-            print(&format!("  {label:24}: {}", channel_display_name(entity)));
-        }
+    // In the order given, as Python's dict keeps it.
+    for (role, entity) in destinations {
+        let label = DEST_ROLES.iter().find(|(r, _)| r == role).map(|(_, n)| *n).ok_or_else(|| ("KeyError".to_string(), format!("'{role}'")))?;
+        print(&format!("  {label:24}: {}", channel_display_name(entity)));
     }
     let mut counts: BTreeMap<&str, i64> = BTreeMap::new();
     let (mut completed, mut pending) = (0i64, 0i64);

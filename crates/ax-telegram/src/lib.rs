@@ -38,6 +38,7 @@ pub mod range_bridge;
 pub mod range_cache;
 pub mod router_convert;
 pub mod router_delivery;
+pub mod router_main;
 pub mod router_native;
 pub mod router_prepare;
 pub mod router_verify;
