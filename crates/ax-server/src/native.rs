@@ -91,6 +91,7 @@ pub const ROUTES: &[&str] = &[
     "local_folder_settings",
     "operations_workflows",
     "caption_sync_state",
+    "automation_config",
     "snapshot_suggestions",
     "screen_of_media",
     "screen_calendar",
@@ -146,6 +147,8 @@ pub struct Native {
     pub(crate) settings_stores: Mutex<Option<Arc<ax_db::settings::Stores>>>,
     /// The desktop app's landing page (native_desktop.rs), asked of the backend once.
     pub(crate) desktop_landing: Mutex<Option<String>>,
+    /// Content Automation's default download and engine folders, asked of the backend once.
+    pub(crate) automation_dirs: Mutex<Option<(String, String)>>,
     /// Failed sign-ins per client address (native_login.rs).
     pub(crate) limiter: crate::native_login::Limiter,
 }
@@ -182,6 +185,7 @@ impl Native {
             photo_roots: Mutex::new(None),
             settings_stores: Mutex::new(None),
             desktop_landing: Mutex::new(None),
+            automation_dirs: Mutex::new(None),
             limiter: Default::default(),
         }))
     }
@@ -443,6 +447,7 @@ impl Native {
             "/api/local-folders/settings" => ("local_folder_settings", None),
             "/api/operations/workflows" => ("operations_workflows", None),
             "/api/media/caption-sync" => ("caption_sync_state", None),
+            "/api/operations/automation/config" => ("automation_config", None),
             "/api/media/snapshot-suggestions" => ("snapshot_suggestions", None),
             "/api/screen/of-media" => ("screen_of_media", None),
             "/api/screen/calendar.ics" => ("screen_calendar", None),
@@ -665,6 +670,11 @@ impl Native {
             }
             "operations_workflows" => {
                 let resp = self.operations_workflows(headers).await?;
+                self.keep_session_alive(headers, peer, &session.username);
+                Some(resp)
+            }
+            "automation_config" => {
+                let resp = self.automation_config(headers).await?;
                 self.keep_session_alive(headers, peer, &session.username);
                 Some(resp)
             }

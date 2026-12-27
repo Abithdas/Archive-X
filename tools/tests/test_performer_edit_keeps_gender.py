@@ -64,7 +64,7 @@ def test_internal_provider_keys_are_for_the_front_door_only(monkeypatch):
     assert c.get("/internal/provider-keys").status_code == 404
     assert c.get("/internal/provider-keys", headers={"x-archive-x-internal": "wrong"}).status_code == 404
     r = c.get("/internal/provider-keys", headers={"x-archive-x-internal": "0123456789abcdef0123456789abcdef"})
-    assert r.status_code == 200 and set(r.json()) == {"stashdb", "tpdb", "data_dir", "db_path", "playback_asset_dir", "user_data_dir", "cache_dir", "vault", "desktop_landing"}
+    assert r.status_code == 200 and set(r.json()) == {"stashdb", "tpdb", "data_dir", "db_path", "playback_asset_dir", "user_data_dir", "cache_dir", "vault", "automation", "desktop_landing"}
     from pathlib import Path
     from telegram_archive import config
     # the front door reads the sealed settings with these (crates/ax-server/src/native_settings.rs)

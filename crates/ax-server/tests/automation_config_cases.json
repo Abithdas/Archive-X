@@ -1,0 +1,267 @@
+{
+ "download_path": "/data/automation/downloads",
+ "torrent_engine_metadata": "/data/automation/torrent_engine",
+ "cases": [
+  {
+   "name": "no row",
+   "setting": null,
+   "secrets": {},
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": true
+  },
+  {
+   "name": "empty object",
+   "setting": "{}",
+   "secrets": {},
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": true
+  },
+  {
+   "name": "not an object",
+   "setting": "[1, 2]",
+   "secrets": {},
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": true
+  },
+  {
+   "name": "a number",
+   "setting": "5",
+   "secrets": {},
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": true
+  },
+  {
+   "name": "not JSON",
+   "setting": "plain text",
+   "secrets": {},
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": true
+  },
+  {
+   "name": "every field",
+   "setting": "{\"enabled\": 1, \"rss_url\": \"  https://feed/rss  \", \"poll_interval\": 10, \"max_concurrent_torrents\": 25, \"torrent_metadata_timeout_minutes\": 0, \"torrent_stall_timeout_minutes\": 99999, \"only_1080p\": 0, \"rss_must_contain\": \" 2160p \", \"rss_must_not_contain\": null, \"rss_use_regex\": \"yes\", \"rss_min_size_mb\": 900, \"rss_max_size_mb\": 300, \"download_path\": \"  D:\\\\Downloads  \", \"torrent_engine_metadata\": \"\", \"torrent_backend\": \"embedded\", \"torrent_listen_port\": 70000, \"torrent_enable_dht_upnp\": [], \"torrent_allow_incoming_peers\": [0], \"qbittorrent_url\": \" http://nas:8080 \", \"qbittorrent_auto_start\": false, \"qbittorrent_auto_install\": null, \"qbittorrent_auto_configure_local_webui\": \"\", \"destination_channel\": \"-100123\", \"remove_torrent_after_delivery\": false, \"delete_local_after_delivery\": 0, \"split_upload\": true, \"oversized_file_policy\": \" SKIP \"}",
+   "secrets": {},
+   "answer": "{\"enabled\":true,\"rss_url\":\"https://feed/rss\",\"poll_interval\":30,\"max_concurrent_torrents\":10,\"torrent_metadata_timeout_minutes\":0,\"torrent_stall_timeout_minutes\":10080,\"only_1080p\":false,\"rss_must_contain\":\"2160p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":true,\"rss_min_size_mb\":300,\"rss_max_size_mb\":900,\"download_path\":\"D:\\\\Downloads\",\"torrent_engine_metadata\":\"\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":65535,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":true,\"qbittorrent_url\":\"http://nas:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":false,\"qbittorrent_auto_install\":false,\"qbittorrent_auto_configure_local_webui\":false,\"destination_channel\":\"-100123\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"skip\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": true
+  },
+  {
+   "name": "falsy numbers take defaults",
+   "setting": "{\"poll_interval\": 0, \"max_concurrent_torrents\": null, \"torrent_listen_port\": 0, \"rss_min_size_mb\": false, \"rss_max_size_mb\": \"\"}",
+   "secrets": {},
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": true
+  },
+  {
+   "name": "timeouts null or a list",
+   "setting": "{\"torrent_metadata_timeout_minutes\": null, \"torrent_stall_timeout_minutes\": [5]}",
+   "secrets": {},
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": true
+  },
+  {
+   "name": "timeouts negative",
+   "setting": "{\"torrent_metadata_timeout_minutes\": -5, \"torrent_stall_timeout_minutes\": {\"a\": 1}}",
+   "secrets": {},
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":0,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": true
+  },
+  {
+   "name": "over the top",
+   "setting": "{\"poll_interval\": 5000, \"max_concurrent_torrents\": -3, \"torrent_listen_port\": -5}",
+   "secrets": {},
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":3600,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":0,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": true
+  },
+  {
+   "name": "Python's own spaces",
+   "setting": "{\"destination_channel\": \"\\u001f-100\\u001c\", \"rss_url\": \"\\u2028u\\u0085\"}",
+   "secrets": {
+    "qbittorrent_username": "\u001dme\u001e"
+   },
+   "answer": "{\"enabled\":false,\"rss_url\":\"u\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"me\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"-100\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": true
+  },
+  {
+   "name": "min only",
+   "setting": "{\"rss_min_size_mb\": 50000, \"rss_max_size_mb\": 0}",
+   "secrets": {},
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":10240,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": true
+  },
+  {
+   "name": "min and max kept",
+   "setting": "{\"rss_min_size_mb\": 10, \"rss_max_size_mb\": 20}",
+   "secrets": {},
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":10,\"rss_max_size_mb\":20,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": true
+  },
+  {
+   "name": "legacy split flag",
+   "setting": "{\"split_upload\": 1}",
+   "secrets": {},
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":true,\"oversized_file_policy\":\"split\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": true
+  },
+  {
+   "name": "legacy split flag with an empty policy",
+   "setting": "{\"split_upload\": \"x\", \"oversized_file_policy\": \"\"}",
+   "secrets": {},
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":true,\"oversized_file_policy\":\"split\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": true
+  },
+  {
+   "name": "policy beats the flag",
+   "setting": "{\"split_upload\": true, \"oversized_file_policy\": \"optimize\"}",
+   "secrets": {},
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": true
+  },
+  {
+   "name": "policy split",
+   "setting": "{\"oversized_file_policy\": \"Split\"}",
+   "secrets": {},
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":true,\"oversized_file_policy\":\"split\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": true
+  },
+  {
+   "name": "unicode text",
+   "setting": "{\"rss_must_contain\": \"été ☕\", \"destination_channel\": \" -100 \"}",
+   "secrets": {},
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"été ☕\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"-100\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": true
+  },
+  {
+   "name": "saved login",
+   "setting": "{}",
+   "secrets": {
+    "qbittorrent_username": "  me  ",
+    "qbittorrent_password": "pw",
+    "qbittorrent_api_key": "k"
+   },
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"me\",\"qbittorrent_password\":\"••••••\",\"qbittorrent_api_key\":\"••••••\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":true,\"qbittorrent_api_key_saved\":true}",
+   "rust": true
+  },
+  {
+   "name": "saved blank login",
+   "setting": "{}",
+   "secrets": {
+    "qbittorrent_username": "",
+    "qbittorrent_password": null,
+    "qbittorrent_api_key": ""
+   },
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": true
+  },
+  {
+   "name": "saved password only",
+   "setting": "{\"enabled\": true}",
+   "secrets": {
+    "qbittorrent_password": " secret "
+   },
+   "answer": "{\"enabled\":true,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"••••••\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":true,\"qbittorrent_api_key_saved\":false}",
+   "rust": true
+  },
+  {
+   "name": "saved spaces",
+   "setting": "{}",
+   "secrets": {
+    "qbittorrent_password": "   "
+   },
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": true
+  },
+  {
+   "name": "an unknown key",
+   "setting": "{\"legacy_engine\": \"x\"}",
+   "secrets": {},
+   "answer": null,
+   "rust": false
+  },
+  {
+   "name": "an old login field",
+   "setting": "{\"qbittorrent_password\": \"old\"}",
+   "secrets": {},
+   "answer": null,
+   "rust": false
+  },
+  {
+   "name": "an empty old login field",
+   "setting": "{\"qbittorrent_username\": \"\"}",
+   "secrets": {},
+   "answer": null,
+   "rust": false
+  },
+  {
+   "name": "a float",
+   "setting": "{\"poll_interval\": 60.0}",
+   "secrets": {},
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":60,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": false
+  },
+  {
+   "name": "true as a number",
+   "setting": "{\"max_concurrent_torrents\": true}",
+   "secrets": {},
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": false
+  },
+  {
+   "name": "a number as text",
+   "setting": "{\"rss_max_size_mb\": \"100\"}",
+   "secrets": {},
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":100,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": false
+  },
+  {
+   "name": "timeout as text",
+   "setting": "{\"torrent_stall_timeout_minutes\": \"x\"}",
+   "secrets": {},
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": false
+  },
+  {
+   "name": "timeout false",
+   "setting": "{\"torrent_stall_timeout_minutes\": false}",
+   "secrets": {},
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":0,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": false
+  },
+  {
+   "name": "a number where text goes",
+   "setting": "{\"rss_url\": 5}",
+   "secrets": {},
+   "answer": "{\"enabled\":false,\"rss_url\":\"5\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": false
+  },
+  {
+   "name": "a refused policy",
+   "setting": "{\"oversized_file_policy\": \"shrink\"}",
+   "secrets": {},
+   "answer": null,
+   "rust": false
+  },
+  {
+   "name": "a policy that is not text",
+   "setting": "{\"oversized_file_policy\": 1}",
+   "secrets": {},
+   "answer": null,
+   "rust": false
+  },
+  {
+   "name": "a policy beyond ASCII",
+   "setting": "{\"oversized_file_policy\": \"ſplit\"}",
+   "secrets": {},
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"admin\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":true,\"oversized_file_policy\":\"split\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": false
+  },
+  {
+   "name": "a saved login that is not text",
+   "setting": "{}",
+   "secrets": {
+    "qbittorrent_username": 7
+   },
+   "answer": "{\"enabled\":false,\"rss_url\":\"\",\"poll_interval\":120,\"max_concurrent_torrents\":1,\"torrent_metadata_timeout_minutes\":30,\"torrent_stall_timeout_minutes\":120,\"only_1080p\":true,\"rss_must_contain\":\"1080p\",\"rss_must_not_contain\":\"\",\"rss_use_regex\":false,\"rss_min_size_mb\":0,\"rss_max_size_mb\":0,\"download_path\":\"/data/automation/downloads\",\"torrent_engine_metadata\":\"/data/automation/torrent_engine\",\"torrent_backend\":\"qbittorrent\",\"torrent_listen_port\":6881,\"torrent_enable_dht_upnp\":false,\"torrent_allow_incoming_peers\":false,\"qbittorrent_url\":\"http://127.0.0.1:8080\",\"qbittorrent_username\":\"7\",\"qbittorrent_password\":\"\",\"qbittorrent_api_key\":\"\",\"qbittorrent_auto_start\":true,\"qbittorrent_auto_install\":true,\"qbittorrent_auto_configure_local_webui\":true,\"destination_channel\":\"\",\"remove_torrent_after_delivery\":true,\"delete_local_after_delivery\":true,\"split_upload\":false,\"oversized_file_policy\":\"optimize\",\"qbittorrent_username_saved\":true,\"qbittorrent_password_saved\":false,\"qbittorrent_api_key_saved\":false}",
+   "rust": false
+  }
+ ]
+}

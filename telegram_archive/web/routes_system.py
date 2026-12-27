@@ -524,6 +524,7 @@ def register_system_routes(
         if not expected or not presented or not hmac.compare_digest(presented, expected) or host not in ("127.0.0.1", "::1"):
             raise HTTPException(404, "Not Found")
         from ..core import desktop_mode as _desktop
+        from ..operations import automation as _automation
         return JSONResponse({"stashdb": str(db.setting("stashdb_api_key") or ""), "tpdb": str(db.setting("tpdb_api_token") or ""),
                              "data_dir": str(config.DATABASE_DIR), "db_path": str(config.DB_PATH),
                              "playback_asset_dir": str(config.PLAYBACK_ASSET_DIR),
@@ -534,6 +535,8 @@ def register_system_routes(
                                        "metadata_keys_path": str(config.METADATA_KEYS_PATH),
                                        "encrypted_user_files": [str(config.SECRETS_PATH), str(config.METADATA_KEYS_PATH),
                                                                 str(config.MEDIA_MANAGER_CONFIG_PATH)]},
+                             # Content Automation's default folders, as its settings page shows them (operations/automation.DEFAULT_CONFIG).
+                             "automation": {k: _automation.DEFAULT_CONFIG[k] for k in ("download_path", "torrent_engine_metadata")},
                              # The page /desktop/session moves the desktop window on to; None outside desktop mode (the route does not exist).
                              "desktop_landing": _desktop.landing() if _desktop.enabled() else None},
                             headers={"Cache-Control": "no-store"})

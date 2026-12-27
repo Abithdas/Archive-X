@@ -41,10 +41,11 @@ impl Paths {
         Vault { secret: secret_from_env(), key_dir: self.key_dir.clone(), encrypted_user_files: vec![self.secrets.clone(), self.provider_keys.clone()] }
     }
     fn internal(&self) -> String {
+        let cases: serde_json::Value = serde_json::from_str(include_str!("automation_config_cases.json")).unwrap();
         json!({"vault": {
             "key_dir": self.key_dir, "secrets_path": self.secrets, "metadata_keys_path": self.provider_keys,
             "encrypted_user_files": [self.secrets, self.provider_keys],
-        }})
+        }, "automation": {"download_path": cases["download_path"], "torrent_engine_metadata": cases["torrent_engine_metadata"]}})
         .to_string()
     }
 }
@@ -120,6 +121,7 @@ async fn door(rows: &[(&str, &str)], vault: bool) -> Door {
             "settings_weblogin".into(),
             "settings_experience".into(),
             "settings_experience_save".into(),
+            "automation_config".into(),
         ],
         launch_secret: None,
         session_touch_interval: Duration::from_secs(300),
@@ -374,4 +376,34 @@ async fn experience_saves_python_reads_its_own_way_go_to_python() {
         assert_eq!(json(&r)["from"], "python", "{body}");
         assert_eq!(d.settings(), before, "nothing written for {body}");
     }
+}
+
+/// `GET /api/operations/automation/config`: each case of `automation_config_cases.json` (Python's `get_config` over the same setting and
+/// secrets, kept by tools/tests/test_rust_automation_config.py), and Python where its read would write or fail.
+#[tokio::test]
+async fn the_automation_config_reads_like_python() {
+    let cases: serde_json::Value = serde_json::from_str(include_str!("automation_config_cases.json")).unwrap();
+    let d = door(&[], true).await;
+    let c = Connection::open(&d.db).unwrap();
+    let store = SecretsStore::new(d.paths.vault(), d.paths.secrets.clone());
+    let mut served = 0;
+    for case in cases["cases"].as_array().unwrap() {
+        let name = case["name"].as_str().unwrap();
+        c.execute("DELETE FROM settings WHERE key='content_automation_config'", []).unwrap();
+        if let Some(text) = case["setting"].as_str() {
+            c.execute("INSERT INTO settings(key,value) VALUES ('content_automation_config',?1)", [text]).unwrap();
+        }
+        // the file as written, empty and null values included (set_secret drops them, but an older file may hold them)
+        store.vault.write_json(&store.path, case["secrets"].as_object().unwrap(), ax_config::secrets::PURPOSE).unwrap();
+        let r = get(d.addr, "/api/operations/automation/config", "").await;
+        if case["rust"] == json!(true) {
+            assert_eq!((r.status, r.headers["x-served-by"].as_str()), (200, "rust"), "{name}");
+            assert_eq!(String::from_utf8(r.body).unwrap(), case["answer"].as_str().unwrap(), "{name}");
+            served += 1;
+        } else {
+            assert_eq!(r.headers["x-served-by"], "python", "{name}");
+        }
+    }
+    assert!(served >= 20, "most cases are Rust's");
+    assert!(d.settings().iter().all(|(k, _)| k == "content_automation_config"), "nothing else is written");
 }
