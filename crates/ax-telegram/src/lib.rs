@@ -57,6 +57,7 @@ pub mod smart_router;
 pub mod smart_thumbnail;
 pub mod snapshot_frames;
 pub mod snapshot_tools;
+pub mod source_download;
 pub mod split;
 pub mod split_send;
 pub mod thumbnail_capture;
