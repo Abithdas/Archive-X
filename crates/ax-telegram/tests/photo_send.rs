@@ -341,8 +341,9 @@ async fn photo_uploads_run_as_python_runs_them() {
     assert!(cases.len() >= 80, "{}", cases.len());
     for case in cases {
         let label = case["label"].as_str().unwrap();
-        let got = replay(case, &all).await;
+        // the saved state given names the file by its time too, so the case is read as NTFS keeps that time before the run
         let case = &ntfs(case, all["mtime_ns"].as_u64().unwrap());
+        let got = replay(case, &all).await;
         for key in ["result", "held", "left", "library"] {
             assert_eq!(canon(&waits_in(&got[key])), canon(&waits_in(&case[key])), "{label:?}: {key}");
         }

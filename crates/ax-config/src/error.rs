@@ -29,7 +29,23 @@ impl ConfigError {
             return Self::new("OSError", format!("{err}: '{}'", path.display()));
         };
         let text = err.to_string();
-        let text = text.split(" (os error").next().unwrap_or(&text);
+        let mut text = text.split(" (os error").next().unwrap_or(&text).to_string();
+        // On Windows `open()` reports the C runtime's errno and its words, not the system's error: map the system's codes to them
+        let code = match code {
+            2 | 3 if cfg!(windows) => {
+                text = "No such file or directory".into();
+                2
+            }
+            5 if cfg!(windows) => {
+                text = "Permission denied".into();
+                13
+            }
+            80 | 183 if cfg!(windows) => {
+                text = "File exists".into();
+                17
+            }
+            other => other,
+        };
         let kind = match code {
             17 => "FileExistsError",
             2 => "FileNotFoundError",
