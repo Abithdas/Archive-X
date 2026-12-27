@@ -64,6 +64,7 @@ pub mod transfer_finish;
 pub mod transfer_manager;
 pub mod transfer_post;
 pub mod transfer_prefetch;
+pub mod transfer_preparation;
 pub mod transfer_prepare;
 pub mod transfer_rules;
 pub mod transfer_scan;
