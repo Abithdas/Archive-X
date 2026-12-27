@@ -68,7 +68,10 @@ fn shown(m: &Message) -> Value {
 
 fn error(e: &SendError, folder: &Path) -> Value {
     let own = !matches!(e, SendError::Telegram(_) | SendError::Fault(_));
-    let text = if own { e.to_string().replace(&folder.to_string_lossy().to_string(), "<folder>").replace('\\', "/") } else { String::new() };
+    // the text holds the path as Python's repr writes it: on Windows each backslash doubled
+    let plain = folder.to_string_lossy().to_string();
+    let text =
+        if own { e.to_string().replace(&plain.replace('\\', "\\\\"), "<folder>").replace(&plain, "<folder>").replace("\\\\", "/").replace('\\', "/") } else { String::new() };
     json!({"error": e.class(), "text": text})
 }
 

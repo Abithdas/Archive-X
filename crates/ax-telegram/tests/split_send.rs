@@ -173,7 +173,14 @@ fn each_split_upload_as_python_makes_it() {
                 }})
             }
             Err(e) => {
-                let text = if own_text(&e) { e.to_string().replace(&folder.to_string_lossy().to_string(), "<folder>").replace('\\', "/") } else { String::new() };
+                let text = if own_text(&e) {
+                    {
+                        let plain = folder.to_string_lossy().to_string();
+                        e.to_string().replace(&plain.replace('\\', "\\\\"), "<folder>").replace(&plain, "<folder>").replace("\\\\", "/").replace('\\', "/")
+                    }
+                } else {
+                    String::new()
+                };
                 json!({"error": e.class(), "text": text})
             }
         };

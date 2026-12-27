@@ -249,7 +249,7 @@ jobs:
         with: { toolchain: stable }
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       - run: cargo build --release -p ax-server
-      - run: cargo test -p ax-server -p ax-db -p ax-names -p ax-faces -p ax-core -p ax-jobs -p ax-diag -p ax-telegram -p ax-backup -p ax-config -p ax-ai
+      - run: cargo test --no-fail-fast -p ax-server -p ax-db -p ax-names -p ax-faces -p ax-core -p ax-jobs -p ax-diag -p ax-telegram -p ax-backup -p ax-config -p ax-ai
       # The per-user key Python writes on Windows is DPAPI-wrapped: the Rust backup tool must open it (no fallback to Python)
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with: { python-version: "3.12", cache: pip }

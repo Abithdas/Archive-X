@@ -71,7 +71,9 @@ fn comparable(text: &str, own: bool, folder: &Path) -> String {
     if !own {
         return String::new();
     }
-    let text = text.replace(&folder.to_string_lossy().to_string(), "<folder>").replace('\\', "/");
+    // Python's repr of a path doubles each backslash (Windows)
+    let plain = folder.to_string_lossy().to_string();
+    let text = text.replace(&plain.replace('\\', "\\\\"), "<folder>").replace(&plain, "<folder>").replace("\\\\", "/").replace('\\', "/");
     let mut from = 0;
     while let Some(i) = text[from..].find(": ").map(|i| from + i) {
         let rest = &text[i + 2..];
