@@ -60,6 +60,7 @@ pub mod transfer;
 pub mod transfer_copy;
 pub mod transfer_dedupe;
 pub mod transfer_destination;
+pub mod transfer_finish;
 pub mod transfer_manager;
 pub mod transfer_post;
 pub mod transfer_prefetch;

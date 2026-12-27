@@ -109,6 +109,15 @@ pub struct PendingMove {
     pub prepared_display_name: Option<String>,
     pub generated: Option<String>,
     pub workdir: String,
+    /// The source messages to delete once the pair is verified (set by the bookkeeping).
+    pub source_ids: Vec<i64>,
+}
+
+impl PendingMove {
+    /// `expected_name`: the converted file's name, else the source's.
+    pub fn expected_name(&self) -> String {
+        self.prepared_display_name.clone().filter(|n| !n.is_empty()).unwrap_or_else(|| self.message.msg.safe_video_name())
+    }
 }
 
 fn runtime(text: String) -> PyFault {
@@ -413,5 +422,6 @@ fn post_in_workdir<H: PostPairHost>(
         prepared_display_name,
         generated: thumb.generated,
         workdir: td.to_string(),
+        source_ids: vec![],
     })
 }
