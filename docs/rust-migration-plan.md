@@ -366,7 +366,8 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
    - Batch 84 done (see the log): the source download (`ax_telegram::source_download`).
    - Batch 85 done (see the log): the media manager's connection and login (`ax_telegram::manager_login`).
    - Batch 86 done (see the log): `media_post_one` (`ax_telegram::transfer_job`); with it every function of `telegram_media_manager.py` has its Rust side, except `configure` and `_mm_load_parts`, which are Python's module machinery (the hosts carry those hooks in Rust).
-   - Batch 87 done (see the log): the runner's view of the app (`ax_telegram::runner_host`: the dependency summary, the hooks from the preflight, the source diagnostics). The runner's thread and job loop (`_thread_main`, `run_job`) are next, then the routes (step 6).
+   - Batch 87 done (see the log): the runner's view of the app (`ax_telegram::runner_host`: the dependency summary, the hooks from the preflight, the source diagnostics).
+   - Batch 88 done (see the log): the runner's thread body and job loop (`ax_telegram::runner_loop`). With it step 5 (the media manager) has its Rust side, apart from the runner's `_login`, which copies the app's session into the real client (step 1). The routes (step 6) are next.
    - Batch 4 done (see the log): one long-lived Rust process (`ax-server tool serve`) takes Python's hand-overs, so a write costs a line on a pipe, not a process start.
 2. ~~**Migrations:** the 42 `_migrate_*` / `ensure_*` steps, one test per step:~~ Done (see the log, two batches):
    - run each old database through Python and through Rust, then compare the schema and every row;

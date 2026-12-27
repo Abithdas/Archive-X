@@ -1,0 +1,1945 @@
+{
+ "job": [
+  {
+   "events": [],
+   "name": "already running",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Telegram Media Manager is already running"
+    ]
+   },
+   "running": true
+  },
+  {
+   "events": [],
+   "job": {
+    "detail": "{}",
+    "id": "j",
+    "job_type": "MEDIA_MANAGER"
+   },
+   "name": "no workflow",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Choose a Telegram Media Manager workflow"
+    ]
+   }
+  },
+  {
+   "events": [
+    [
+     "report",
+     {
+      "force": true,
+      "operation": "Starting Transfer job",
+      "progress": 0
+     }
+    ],
+    [
+     "start",
+     "TRANSFER",
+     false,
+     {},
+     "j"
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "heartbeat"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "report",
+     {
+      "completed": null,
+      "operation": "Transfer job",
+      "progress": 0,
+      "total": null
+     }
+    ],
+    [
+     "report",
+     {
+      "force": true,
+      "operation": "Completed",
+      "progress": 100
+     }
+    ]
+   ],
+   "job": {
+    "detail": "{bad",
+    "id": "j",
+    "job_type": "TELEGRAM_TRANSFER"
+   },
+   "name": "a detail that does not read",
+   "result": {
+    "ok": null
+   },
+   "ticks": [
+    {}
+   ]
+  },
+  {
+   "events": [
+    [
+     "report",
+     {
+      "force": true,
+      "operation": "Starting Transfer job",
+      "progress": 0
+     }
+    ],
+    [
+     "start",
+     "TRANSFER",
+     false,
+     [
+      1
+     ],
+     "j"
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "heartbeat"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "report",
+     {
+      "completed": null,
+      "operation": "Transfer job",
+      "progress": 0,
+      "total": null
+     }
+    ],
+    [
+     "report",
+     {
+      "force": true,
+      "operation": "Completed",
+      "progress": 100
+     }
+    ]
+   ],
+   "job": {
+    "detail": "[1]",
+    "id": "j",
+    "type": "telegram_transfer "
+   },
+   "name": "a detail that is not an object",
+   "result": {
+    "ok": null
+   },
+   "ticks": [
+    {}
+   ]
+  },
+  {
+   "connected": false,
+   "events": [],
+   "job": {
+    "detail": "{\"mode\": \"DUPLICATE\"}",
+    "id": "job-1",
+    "job_type": "MEDIA_MANAGER"
+   },
+   "name": "not connected",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "Telegram is not connected"
+    ]
+   }
+  },
+  {
+   "events": [
+    [
+     "report",
+     {
+      "force": true,
+      "operation": "Starting Duplicate job",
+      "progress": 0
+     }
+    ],
+    [
+     "start",
+     "DUPLICATE",
+     false,
+     {
+      "mode": "DUPLICATE"
+     },
+     "job-1"
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "heartbeat"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "report",
+     {
+      "completed": null,
+      "operation": "Duplicate job",
+      "progress": 0,
+      "total": null
+     }
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "heartbeat"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "report",
+     {
+      "completed": null,
+      "operation": "Scanning",
+      "progress": 0,
+      "total": null
+     }
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "heartbeat"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "heartbeat"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "report",
+     {
+      "completed": 1,
+      "operation": "ITEM 1/3",
+      "progress": null,
+      "total": 3
+     }
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "heartbeat"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "report",
+     {
+      "completed": 1,
+      "operation": "Waiting for your answer: Continue? [y/N]: ",
+      "progress": null,
+      "total": 3
+     }
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "heartbeat"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "report",
+     {
+      "completed": 3,
+      "operation": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "progress": null,
+      "total": 3
+     }
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "heartbeat"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "report",
+     {
+      "force": true,
+      "operation": "Completed",
+      "progress": 100
+     }
+    ]
+   ],
+   "job": {
+    "detail": "{\"mode\": \"DUPLICATE\"}",
+    "id": "job-1",
+    "job_type": "MEDIA_MANAGER"
+   },
+   "name": "a run with progress",
+   "result": {
+    "ok": null
+   },
+   "ticks": [
+    {},
+    {
+     "operation": "Scanning"
+    },
+    {
+     "operation": "Scanning"
+    },
+    {
+     "completed": 1,
+     "live": "ITEM 1/3",
+     "total": 3
+    },
+    {
+     "completed": 1,
+     "prompt": "Continue? [y/N]: ",
+     "total": 3
+    },
+    {
+     "completed": 3,
+     "operation": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "total": 3
+    },
+    {
+     "completed": 3,
+     "operation": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "total": 3
+    }
+   ]
+  },
+  {
+   "events": [
+    [
+     "report",
+     {
+      "force": true,
+      "operation": "Starting Duplicate job",
+      "progress": 0
+     }
+    ],
+    [
+     "start",
+     "DUPLICATE",
+     false,
+     {
+      "mode": "DUPLICATE"
+     },
+     "job-1"
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "heartbeat"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "report",
+     {
+      "completed": 0,
+      "operation": "Idle",
+      "progress": 0,
+      "total": 0
+     }
+    ],
+    [
+     "report",
+     {
+      "force": true,
+      "operation": "Completed",
+      "progress": 100
+     }
+    ]
+   ],
+   "job": {
+    "detail": "{\"mode\": \"DUPLICATE\"}",
+    "id": "job-1",
+    "job_type": "MEDIA_MANAGER"
+   },
+   "name": "a total of zero",
+   "result": {
+    "ok": null
+   },
+   "ticks": [
+    {
+     "completed": 0,
+     "operation": "Idle",
+     "total": 0
+    }
+   ]
+  },
+  {
+   "events": [
+    [
+     "report",
+     {
+      "force": true,
+      "operation": "Starting Transfer job",
+      "progress": 0
+     }
+    ],
+    [
+     "start",
+     "TRANSFER",
+     true,
+     {
+      "mode": "transfer",
+      "resume_after_restart": 1
+     },
+     "j"
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "heartbeat"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "report",
+     {
+      "completed": null,
+      "operation": "Transfer job",
+      "progress": 0,
+      "total": null
+     }
+    ],
+    [
+     "report",
+     {
+      "force": true,
+      "operation": "Completed",
+      "progress": 100
+     }
+    ]
+   ],
+   "job": {
+    "detail": "{\"mode\": \"transfer\", \"resume_after_restart\": 1}",
+    "id": "j",
+    "job_type": "MEDIA_MANAGER"
+   },
+   "name": "resumed after a restart",
+   "result": {
+    "ok": null
+   },
+   "ticks": [
+    {}
+   ]
+  },
+  {
+   "events": [
+    [
+     "report",
+     {
+      "force": true,
+      "operation": "Starting Duplicate job",
+      "progress": 0
+     }
+    ],
+    [
+     "start",
+     "DUPLICATE",
+     false,
+     {
+      "mode": "DUPLICATE"
+     },
+     "job-1"
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "heartbeat"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "report",
+     {
+      "completed": null,
+      "operation": "Working",
+      "progress": 0,
+      "total": null
+     }
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "heartbeat"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "report",
+     {
+      "completed": null,
+      "operation": "Duplicate job",
+      "progress": 0,
+      "total": null
+     }
+    ]
+   ],
+   "job": {
+    "detail": "{\"mode\": \"DUPLICATE\"}",
+    "id": "job-1",
+    "job_type": "MEDIA_MANAGER"
+   },
+   "name": "the manager fails",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "OSError: disk full"
+    ]
+   },
+   "ticks": [
+    {
+     "operation": "Working"
+    },
+    {
+     "error": "OSError: disk full"
+    }
+   ]
+  },
+  {
+   "cancel_at": 1,
+   "events": [
+    [
+     "report",
+     {
+      "force": true,
+      "operation": "Starting Duplicate job",
+      "progress": 0
+     }
+    ],
+    [
+     "start",
+     "DUPLICATE",
+     false,
+     {
+      "mode": "DUPLICATE"
+     },
+     "job-1"
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "heartbeat"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "report",
+     {
+      "completed": null,
+      "operation": "Duplicate job",
+      "progress": 0,
+      "total": null
+     }
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "heartbeat"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "stop"
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ]
+   ],
+   "job": {
+    "detail": "{\"mode\": \"DUPLICATE\"}",
+    "id": "job-1",
+    "job_type": "MEDIA_MANAGER"
+   },
+   "name": "stopped at a checkpoint",
+   "result": {
+    "error": [
+     "JobCancelled",
+     ""
+    ]
+   },
+   "ticks": [
+    {},
+    {},
+    {},
+    {},
+    {}
+   ]
+  },
+  {
+   "cancel_at": 0,
+   "events": [
+    [
+     "report",
+     {
+      "force": true,
+      "operation": "Starting Duplicate job",
+      "progress": 0
+     }
+    ],
+    [
+     "start",
+     "DUPLICATE",
+     false,
+     {
+      "mode": "DUPLICATE"
+     },
+     "job-1"
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "heartbeat"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "stop"
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "sleep",
+     0.5
+    ]
+   ],
+   "job": {
+    "detail": "{\"mode\": \"DUPLICATE\"}",
+    "id": "job-1",
+    "job_type": "MEDIA_MANAGER"
+   },
+   "name": "stopped and slow to end",
+   "result": {
+    "error": [
+     "JobCancelled",
+     ""
+    ]
+   },
+   "ticks": [
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
+   ]
+  },
+  {
+   "cancel_after": true,
+   "events": [
+    [
+     "report",
+     {
+      "force": true,
+      "operation": "Starting Duplicate job",
+      "progress": 0
+     }
+    ],
+    [
+     "start",
+     "DUPLICATE",
+     false,
+     {
+      "mode": "DUPLICATE"
+     },
+     "job-1"
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "heartbeat"
+    ],
+    [
+     "checkpoint"
+    ],
+    [
+     "report",
+     {
+      "completed": null,
+      "operation": "Duplicate job",
+      "progress": 0,
+      "total": null
+     }
+    ],
+    [
+     "stop"
+    ],
+    [
+     "stop"
+    ]
+   ],
+   "job": {
+    "detail": "{\"mode\": \"DUPLICATE\"}",
+    "id": "job-1",
+    "job_type": "MEDIA_MANAGER"
+   },
+   "name": "a stop seen after the end",
+   "result": {
+    "error": [
+     "JobCancelled",
+     ""
+    ]
+   },
+   "ticks": [
+    {}
+   ]
+  },
+  {
+   "checkpoint_error": 0,
+   "events": [
+    [
+     "report",
+     {
+      "force": true,
+      "operation": "Starting Duplicate job",
+      "progress": 0
+     }
+    ],
+    [
+     "start",
+     "DUPLICATE",
+     false,
+     {
+      "mode": "DUPLICATE"
+     },
+     "job-1"
+    ],
+    [
+     "sleep",
+     0.5
+    ],
+    [
+     "heartbeat"
+    ],
+    [
+     "checkpoint"
+    ]
+   ],
+   "job": {
+    "detail": "{\"mode\": \"DUPLICATE\"}",
+    "id": "job-1",
+    "job_type": "MEDIA_MANAGER"
+   },
+   "name": "a checkpoint that fails",
+   "result": {
+    "error": [
+     "ValueError",
+     "ledger closed"
+    ]
+   },
+   "ticks": [
+    {},
+    {}
+   ]
+  },
+  {
+   "events": [
+    [
+     "report",
+     {
+      "force": true,
+      "operation": "Starting Duplicate job",
+      "progress": 0
+     }
+    ],
+    [
+     "start",
+     "DUPLICATE",
+     false,
+     {
+      "mode": "DUPLICATE"
+     },
+     "job-1"
+    ],
+    [
+     "report",
+     {
+      "force": true,
+      "operation": "Completed",
+      "progress": 100
+     }
+    ]
+   ],
+   "job": {
+    "detail": "{\"mode\": \"DUPLICATE\"}",
+    "id": "job-1",
+    "job_type": "MEDIA_MANAGER"
+   },
+   "name": "no ticks at all",
+   "result": {
+    "ok": null
+   },
+   "ticks": []
+  }
+ ],
+ "thread": [
+  {
+   "error": null,
+   "events": [
+    [
+     "print",
+     "Dependency check (Python: /opt/py/bin/python3)"
+    ],
+    [
+     "print",
+     "  Telethon  OK 1.36"
+    ],
+    [
+     "print",
+     "  PyAV      OK 12.0"
+    ],
+    [
+     "print",
+     "  Pillow    OK 11.1"
+    ],
+    [
+     "print",
+     "  cryptg    OK 0.4"
+    ],
+    [
+     "print",
+     "  FFmpeg    OK /usr/bin/ffmpeg"
+    ],
+    [
+     "print",
+     "  FFprobe   OK /usr/bin/ffprobe"
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "run",
+     "TRANSFER"
+    ]
+   ],
+   "name": "a workflow that ends",
+   "preflight": {
+    "av": {
+     "error": "",
+     "ok": true,
+     "version": "12.0"
+    },
+    "cryptg": {
+     "error": "",
+     "ok": true,
+     "optional": true,
+     "version": "0.4"
+    },
+    "ffmpeg": {
+     "ok": true,
+     "path": "/usr/bin/ffmpeg"
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/usr/bin/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "",
+     "ok": true,
+     "version": "11.1"
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "",
+     "ok": true,
+     "version": "1.36"
+    },
+    "thumbnails_ok": true
+   }
+  },
+  {
+   "error": null,
+   "events": [
+    [
+     "print",
+     "Dependency check (Python: /opt/py/bin/python3)"
+    ],
+    [
+     "print",
+     "  Telethon  OK 1.36"
+    ],
+    [
+     "print",
+     "  PyAV      MISSING"
+    ],
+    [
+     "print",
+     "  Pillow    OK 11.1"
+    ],
+    [
+     "print",
+     "  cryptg    OK 0.4"
+    ],
+    [
+     "print",
+     "  FFmpeg    OK /usr/bin/ffmpeg"
+    ],
+    [
+     "print",
+     "  FFprobe   OK /usr/bin/ffprobe"
+    ],
+    [
+     "print",
+     "  PyAV import error: DLL load failed"
+    ],
+    [
+     "print",
+     "  Fix: close the app and run Setup-And-Run.ps1; it installs only missing packages and does not reinstall healthy PyAV."
+    ],
+    [
+     "print",
+     "  PyAV is unavailable; internal media features will use external FFmpeg only for operations PyAV cannot perform."
+    ],
+    [
+     "print",
+     "  NOTE: PyAV is unavailable; thumbnail generation will use the FFmpeg fallback."
+    ],
+    [
+     "log",
+     "Telegram Media Manager: PyAV unavailable — using FFmpeg thumbnail fallback",
+     "INFO"
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "run",
+     "TRANSFER"
+    ]
+   ],
+   "name": "no PyAV, with FFmpeg",
+   "preflight": {
+    "av": {
+     "error": "DLL load failed",
+     "ok": false,
+     "version": null
+    },
+    "cryptg": {
+     "error": "",
+     "ok": true,
+     "optional": true,
+     "version": "0.4"
+    },
+    "ffmpeg": {
+     "ok": true,
+     "path": "/usr/bin/ffmpeg"
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/usr/bin/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "",
+     "ok": true,
+     "version": "11.1"
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "",
+     "ok": true,
+     "version": "1.36"
+    },
+    "thumbnails_ok": true
+   }
+  },
+  {
+   "error": null,
+   "events": [
+    [
+     "print",
+     "Dependency check (Python: /opt/py/bin/python3)"
+    ],
+    [
+     "print",
+     "  Telethon  OK 1.36"
+    ],
+    [
+     "print",
+     "  PyAV      MISSING"
+    ],
+    [
+     "print",
+     "  Pillow    OK 11.1"
+    ],
+    [
+     "print",
+     "  cryptg    OK 0.4"
+    ],
+    [
+     "print",
+     "  FFmpeg    MISSING"
+    ],
+    [
+     "print",
+     "  FFprobe   OK /usr/bin/ffprobe"
+    ],
+    [
+     "print",
+     "  PyAV import error: DLL load failed"
+    ],
+    [
+     "print",
+     "  Fix: close the app and run Setup-And-Run.ps1; it installs only missing packages and does not reinstall healthy PyAV."
+    ],
+    [
+     "print",
+     "  PyAV is unavailable; internal media features will use external FFmpeg only for operations PyAV cannot perform."
+    ],
+    [
+     "print",
+     "  External FFmpeg fallback is unavailable; core PyAV media operations remain available when PyAV is healthy."
+    ],
+    [
+     "print",
+     "  NOTE: PyAV is unavailable; thumbnail generation will use the FFmpeg fallback."
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "run",
+     "TRANSFER"
+    ]
+   ],
+   "name": "no PyAV, no FFmpeg",
+   "preflight": {
+    "av": {
+     "error": "DLL load failed",
+     "ok": false,
+     "version": null
+    },
+    "cryptg": {
+     "error": "",
+     "ok": true,
+     "optional": true,
+     "version": "0.4"
+    },
+    "ffmpeg": {
+     "ok": false,
+     "path": ""
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/usr/bin/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "",
+     "ok": true,
+     "version": "11.1"
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "",
+     "ok": true,
+     "version": "1.36"
+    },
+    "thumbnails_ok": false
+   }
+  },
+  {
+   "db": false,
+   "error": null,
+   "events": [
+    [
+     "print",
+     "Dependency check (Python: /opt/py/bin/python3)"
+    ],
+    [
+     "print",
+     "  Telethon  OK 1.36"
+    ],
+    [
+     "print",
+     "  PyAV      MISSING"
+    ],
+    [
+     "print",
+     "  Pillow    OK 11.1"
+    ],
+    [
+     "print",
+     "  cryptg    OK 0.4"
+    ],
+    [
+     "print",
+     "  FFmpeg    OK /usr/bin/ffmpeg"
+    ],
+    [
+     "print",
+     "  FFprobe   OK /usr/bin/ffprobe"
+    ],
+    [
+     "print",
+     "  PyAV import error: DLL load failed"
+    ],
+    [
+     "print",
+     "  Fix: close the app and run Setup-And-Run.ps1; it installs only missing packages and does not reinstall healthy PyAV."
+    ],
+    [
+     "print",
+     "  PyAV is unavailable; internal media features will use external FFmpeg only for operations PyAV cannot perform."
+    ],
+    [
+     "print",
+     "  NOTE: PyAV is unavailable; thumbnail generation will use the FFmpeg fallback."
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "run",
+     "TRANSFER"
+    ]
+   ],
+   "name": "no PyAV, no record book",
+   "preflight": {
+    "av": {
+     "error": "DLL load failed",
+     "ok": false,
+     "version": null
+    },
+    "cryptg": {
+     "error": "",
+     "ok": true,
+     "optional": true,
+     "version": "0.4"
+    },
+    "ffmpeg": {
+     "ok": true,
+     "path": "/usr/bin/ffmpeg"
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/usr/bin/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "",
+     "ok": true,
+     "version": "11.1"
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "",
+     "ok": true,
+     "version": "1.36"
+    },
+    "thumbnails_ok": true
+   }
+  },
+  {
+   "error": "RuntimeError: Telethon cannot be imported: x; second",
+   "events": [
+    [
+     "print",
+     "Dependency check (Python: /opt/py/bin/python3)"
+    ],
+    [
+     "print",
+     "  Telethon  MISSING"
+    ],
+    [
+     "print",
+     "  PyAV      OK 12.0"
+    ],
+    [
+     "print",
+     "  Pillow    OK 11.1"
+    ],
+    [
+     "print",
+     "  cryptg    OK 0.4"
+    ],
+    [
+     "print",
+     "  FFmpeg    OK /usr/bin/ffmpeg"
+    ],
+    [
+     "print",
+     "  FFprobe   OK /usr/bin/ffprobe"
+    ],
+    [
+     "print",
+     "  Telethon import error: No module named 'telethon'"
+    ],
+    [
+     "print",
+     "  Fix: close the app and run Setup-And-Run.ps1; it installs only missing packages and does not reinstall healthy PyAV."
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "print",
+     "\nERROR: RuntimeError: Telethon cannot be imported: x; second"
+    ]
+   ],
+   "name": "startup errors",
+   "preflight": {
+    "av": {
+     "error": "",
+     "ok": true,
+     "version": "12.0"
+    },
+    "cryptg": {
+     "error": "",
+     "ok": true,
+     "optional": true,
+     "version": "0.4"
+    },
+    "ffmpeg": {
+     "ok": true,
+     "path": "/usr/bin/ffmpeg"
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/usr/bin/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "",
+     "ok": true,
+     "version": "11.1"
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "No module named 'telethon'",
+     "ok": false,
+     "version": null
+    },
+    "thumbnails_ok": false
+   },
+   "startup_errors": [
+    "Telethon cannot be imported: x",
+    "second"
+   ]
+  },
+  {
+   "end": [
+    "CancelledError",
+    ""
+   ],
+   "error": null,
+   "events": [
+    [
+     "print",
+     "Dependency check (Python: /opt/py/bin/python3)"
+    ],
+    [
+     "print",
+     "  Telethon  OK 1.36"
+    ],
+    [
+     "print",
+     "  PyAV      OK 12.0"
+    ],
+    [
+     "print",
+     "  Pillow    OK 11.1"
+    ],
+    [
+     "print",
+     "  cryptg    OK 0.4"
+    ],
+    [
+     "print",
+     "  FFmpeg    OK /usr/bin/ffmpeg"
+    ],
+    [
+     "print",
+     "  FFprobe   OK /usr/bin/ffprobe"
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "run",
+     "TRANSFER"
+    ],
+    [
+     "print",
+     "\nStopped."
+    ]
+   ],
+   "name": "stopped by a cancel",
+   "preflight": {
+    "av": {
+     "error": "",
+     "ok": true,
+     "version": "12.0"
+    },
+    "cryptg": {
+     "error": "",
+     "ok": true,
+     "optional": true,
+     "version": "0.4"
+    },
+    "ffmpeg": {
+     "ok": true,
+     "path": "/usr/bin/ffmpeg"
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/usr/bin/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "",
+     "ok": true,
+     "version": "11.1"
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "",
+     "ok": true,
+     "version": "1.36"
+    },
+    "thumbnails_ok": true
+   }
+  },
+  {
+   "end": [
+    "MediaManagerStopped",
+    ""
+   ],
+   "error": null,
+   "events": [
+    [
+     "print",
+     "Dependency check (Python: /opt/py/bin/python3)"
+    ],
+    [
+     "print",
+     "  Telethon  OK 1.36"
+    ],
+    [
+     "print",
+     "  PyAV      OK 12.0"
+    ],
+    [
+     "print",
+     "  Pillow    OK 11.1"
+    ],
+    [
+     "print",
+     "  cryptg    OK 0.4"
+    ],
+    [
+     "print",
+     "  FFmpeg    OK /usr/bin/ffmpeg"
+    ],
+    [
+     "print",
+     "  FFprobe   OK /usr/bin/ffprobe"
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "run",
+     "TRANSFER"
+    ],
+    [
+     "print",
+     "\nStopped."
+    ]
+   ],
+   "name": "stopped by the operator",
+   "preflight": {
+    "av": {
+     "error": "",
+     "ok": true,
+     "version": "12.0"
+    },
+    "cryptg": {
+     "error": "",
+     "ok": true,
+     "optional": true,
+     "version": "0.4"
+    },
+    "ffmpeg": {
+     "ok": true,
+     "path": "/usr/bin/ffmpeg"
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/usr/bin/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "",
+     "ok": true,
+     "version": "11.1"
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "",
+     "ok": true,
+     "version": "1.36"
+    },
+    "thumbnails_ok": true
+   }
+  },
+  {
+   "end": [
+    "OSError",
+    "disk full"
+   ],
+   "error": "OSError: disk full",
+   "events": [
+    [
+     "print",
+     "Dependency check (Python: /opt/py/bin/python3)"
+    ],
+    [
+     "print",
+     "  Telethon  OK 1.36"
+    ],
+    [
+     "print",
+     "  PyAV      OK 12.0"
+    ],
+    [
+     "print",
+     "  Pillow    OK 11.1"
+    ],
+    [
+     "print",
+     "  cryptg    OK 0.4"
+    ],
+    [
+     "print",
+     "  FFmpeg    OK /usr/bin/ffmpeg"
+    ],
+    [
+     "print",
+     "  FFprobe   OK /usr/bin/ffprobe"
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "run",
+     "TRANSFER"
+    ],
+    [
+     "print",
+     "\nERROR: OSError: disk full"
+    ]
+   ],
+   "name": "a workflow that fails",
+   "preflight": {
+    "av": {
+     "error": "",
+     "ok": true,
+     "version": "12.0"
+    },
+    "cryptg": {
+     "error": "",
+     "ok": true,
+     "optional": true,
+     "version": "0.4"
+    },
+    "ffmpeg": {
+     "ok": true,
+     "path": "/usr/bin/ffmpeg"
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/usr/bin/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "",
+     "ok": true,
+     "version": "11.1"
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "",
+     "ok": true,
+     "version": "1.36"
+    },
+    "thumbnails_ok": true
+   }
+  },
+  {
+   "end": [
+    "KeyboardInterrupt",
+    ""
+   ],
+   "error": "KeyboardInterrupt: ",
+   "events": [
+    [
+     "print",
+     "Dependency check (Python: /opt/py/bin/python3)"
+    ],
+    [
+     "print",
+     "  Telethon  OK 1.36"
+    ],
+    [
+     "print",
+     "  PyAV      OK 12.0"
+    ],
+    [
+     "print",
+     "  Pillow    OK 11.1"
+    ],
+    [
+     "print",
+     "  cryptg    OK 0.4"
+    ],
+    [
+     "print",
+     "  FFmpeg    OK /usr/bin/ffmpeg"
+    ],
+    [
+     "print",
+     "  FFprobe   OK /usr/bin/ffprobe"
+    ],
+    [
+     "print",
+     ""
+    ],
+    [
+     "run",
+     "TRANSFER"
+    ],
+    [
+     "print",
+     "\nERROR: KeyboardInterrupt: "
+    ]
+   ],
+   "name": "an interrupt",
+   "preflight": {
+    "av": {
+     "error": "",
+     "ok": true,
+     "version": "12.0"
+    },
+    "cryptg": {
+     "error": "",
+     "ok": true,
+     "optional": true,
+     "version": "0.4"
+    },
+    "ffmpeg": {
+     "ok": true,
+     "path": "/usr/bin/ffmpeg"
+    },
+    "ffprobe": {
+     "ok": true,
+     "path": "/usr/bin/ffprobe"
+    },
+    "install_command": "\"/opt/py/bin/python3\" -m pip install -r \"/app/requirements.txt\"",
+    "pillow": {
+     "error": "",
+     "ok": true,
+     "version": "11.1"
+    },
+    "python": "/opt/py/bin/python3",
+    "telethon": {
+     "error": "",
+     "ok": true,
+     "version": "1.36"
+    },
+    "thumbnails_ok": true
+   }
+  },
+  {
+   "error": "ValueError: bad module",
+   "events": [
+    [
+     "print",
+     "\nERROR: ValueError: bad module"
+    ]
+   ],
+   "load_error": [
+    "ValueError",
+    "bad module"
+   ],
+   "name": "the module cannot be loaded"
+  }
+ ]
+}
