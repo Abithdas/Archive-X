@@ -1,0 +1,2268 @@
+{
+ "console": [
+  {
+   "answers": [
+    ""
+   ],
+   "calls": [
+    [
+     "input",
+     "Proceed? [y/N]: "
+    ]
+   ],
+   "default": false,
+   "label": "ask, default no",
+   "op": "ask",
+   "prompt": "Proceed?",
+   "result": {
+    "ok": false
+   }
+  },
+  {
+   "answers": [
+    "  "
+   ],
+   "calls": [
+    [
+     "input",
+     "Go? [Y/n]: "
+    ]
+   ],
+   "default": true,
+   "label": "ask, default yes",
+   "op": "ask",
+   "prompt": "Go?",
+   "result": {
+    "ok": true
+   }
+  },
+  {
+   "answers": [
+    "maybe",
+    " YES ",
+    "n"
+   ],
+   "calls": [
+    [
+     "input",
+     "Go? [Y/n]: "
+    ],
+    [
+     "print",
+     "Please enter Y or N."
+    ],
+    [
+     "input",
+     "Go? [Y/n]: "
+    ]
+   ],
+   "default": true,
+   "label": "ask, until answered",
+   "op": "ask",
+   "prompt": "Go?",
+   "result": {
+    "ok": true
+   }
+  },
+  {
+   "answers": [
+    "No"
+   ],
+   "calls": [
+    [
+     "input",
+     "Go? [Y/n]: "
+    ]
+   ],
+   "default": true,
+   "label": "ask, no",
+   "op": "ask",
+   "prompt": "Go?",
+   "result": {
+    "ok": false
+   }
+  },
+  {
+   "answers": [
+    "x"
+   ],
+   "calls": [
+    [
+     "input",
+     "Go? [Y/n]: "
+    ],
+    [
+     "print",
+     "Please enter Y or N."
+    ],
+    [
+     "input",
+     "Go? [Y/n]: "
+    ]
+   ],
+   "default": true,
+   "label": "ask, stopped",
+   "op": "ask",
+   "prompt": "Go?",
+   "result": {
+    "error": [
+     "KeyboardInterrupt",
+     ""
+    ]
+   }
+  },
+  {
+   "blocked": [
+    10,
+    30
+   ],
+   "calls": [
+    [
+     "print",
+     "\nLoading Telegram channel list once..."
+    ],
+    [
+     "get_dialogs"
+    ],
+    [
+     "print",
+     "\nAVAILABLE CHANNELS"
+    ],
+    [
+     "print",
+     "------------------"
+    ],
+    [
+     "print",
+     "   1. 60"
+    ],
+    [
+     "print",
+     "   2. Alpha  @alpha  [ALREADY SELECTED - DO NOT SELECT]"
+    ],
+    [
+     "print",
+     "   3. alpha"
+    ],
+    [
+     "print",
+     "   4. beta  [SOURCE - DO NOT SELECT]"
+    ],
+    [
+     "print",
+     "   5. From the dialog"
+    ],
+    [
+     "print",
+     "   6. Straße"
+    ],
+    [
+     "print",
+     "   7. STRASSE"
+    ],
+    [
+     "print",
+     "   8. Zed"
+    ]
+   ],
+   "label": "the catalog",
+   "op": "catalog",
+   "result": {
+    "ok": [
+     {
+      "id": 60,
+      "number": 1,
+      "title": "60",
+      "username": null
+     },
+     {
+      "id": 10,
+      "number": 2,
+      "title": "Alpha",
+      "username": "alpha"
+     },
+     {
+      "id": 20,
+      "number": 3,
+      "title": "alpha",
+      "username": null
+     },
+     {
+      "id": 30,
+      "number": 4,
+      "title": "beta",
+      "username": null
+     },
+     {
+      "id": 50,
+      "number": 5,
+      "title": "From the dialog",
+      "username": null
+     },
+     {
+      "id": 70,
+      "number": 6,
+      "title": "Straße",
+      "username": null
+     },
+     {
+      "id": 80,
+      "number": 7,
+      "title": "STRASSE",
+      "username": null
+     },
+     {
+      "id": 90,
+      "number": 8,
+      "title": "Zed",
+      "username": ""
+     }
+    ]
+   },
+   "source": 30
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "\nLoading Telegram channel list once..."
+    ],
+    [
+     "get_dialogs"
+    ],
+    [
+     "print",
+     "\nAVAILABLE CHANNELS"
+    ],
+    [
+     "print",
+     "------------------"
+    ],
+    [
+     "print",
+     "   1. 60"
+    ],
+    [
+     "print",
+     "   2. Alpha  @alpha"
+    ],
+    [
+     "print",
+     "   3. alpha"
+    ],
+    [
+     "print",
+     "   4. beta"
+    ],
+    [
+     "print",
+     "   5. From the dialog"
+    ],
+    [
+     "print",
+     "   6. Straße"
+    ],
+    [
+     "print",
+     "   7. STRASSE"
+    ],
+    [
+     "print",
+     "   8. Zed"
+    ]
+   ],
+   "label": "the catalog, nothing blocked",
+   "op": "catalog",
+   "result": {
+    "ok": [
+     {
+      "id": 60,
+      "number": 1,
+      "title": "60",
+      "username": null
+     },
+     {
+      "id": 10,
+      "number": 2,
+      "title": "Alpha",
+      "username": "alpha"
+     },
+     {
+      "id": 20,
+      "number": 3,
+      "title": "alpha",
+      "username": null
+     },
+     {
+      "id": 30,
+      "number": 4,
+      "title": "beta",
+      "username": null
+     },
+     {
+      "id": 50,
+      "number": 5,
+      "title": "From the dialog",
+      "username": null
+     },
+     {
+      "id": 70,
+      "number": 6,
+      "title": "Straße",
+      "username": null
+     },
+     {
+      "id": 80,
+      "number": 7,
+      "title": "STRASSE",
+      "username": null
+     },
+     {
+      "id": 90,
+      "number": 8,
+      "title": "Zed",
+      "username": ""
+     }
+    ]
+   }
+  },
+  {
+   "blocked": [
+    20
+   ],
+   "calls": [
+    [
+     "print",
+     "\nLoading Telegram channel list once..."
+    ],
+    [
+     "get_dialogs"
+    ],
+    [
+     "print",
+     "\nAVAILABLE CHANNELS"
+    ],
+    [
+     "print",
+     "------------------"
+    ],
+    [
+     "print",
+     "   1. 60"
+    ],
+    [
+     "print",
+     "   2. Alpha  @alpha"
+    ],
+    [
+     "print",
+     "   3. alpha  [ALREADY SELECTED - DO NOT SELECT]"
+    ],
+    [
+     "print",
+     "   4. beta"
+    ],
+    [
+     "print",
+     "   5. From the dialog"
+    ],
+    [
+     "print",
+     "   6. Straße"
+    ],
+    [
+     "print",
+     "   7. STRASSE"
+    ],
+    [
+     "print",
+     "   8. Zed"
+    ]
+   ],
+   "label": "the catalog, blocked without a source",
+   "op": "catalog",
+   "result": {
+    "ok": [
+     {
+      "id": 60,
+      "number": 1,
+      "title": "60",
+      "username": null
+     },
+     {
+      "id": 10,
+      "number": 2,
+      "title": "Alpha",
+      "username": "alpha"
+     },
+     {
+      "id": 20,
+      "number": 3,
+      "title": "alpha",
+      "username": null
+     },
+     {
+      "id": 30,
+      "number": 4,
+      "title": "beta",
+      "username": null
+     },
+     {
+      "id": 50,
+      "number": 5,
+      "title": "From the dialog",
+      "username": null
+     },
+     {
+      "id": 70,
+      "number": 6,
+      "title": "Straße",
+      "username": null
+     },
+     {
+      "id": 80,
+      "number": 7,
+      "title": "STRASSE",
+      "username": null
+     },
+     {
+      "id": 90,
+      "number": 8,
+      "title": "Zed",
+      "username": ""
+     }
+    ]
+   }
+  },
+  {
+   "calls": [
+    [
+     "print",
+     "\nLoading Telegram channel list once..."
+    ],
+    [
+     "get_dialogs"
+    ]
+   ],
+   "dialogs": [
+    null,
+    {
+     "broadcast": false,
+     "id": 1
+    }
+   ],
+   "label": "no channels",
+   "op": "catalog",
+   "result": {
+    "error": [
+     "RuntimeError",
+     "No Telegram channels are available for selection."
+    ]
+   }
+  },
+  {
+   "answers": [
+    "",
+    "99",
+    "0",
+    "3"
+   ],
+   "calls": [
+    [
+     "print",
+     "\nLoading Telegram channel list once..."
+    ],
+    [
+     "get_dialogs"
+    ],
+    [
+     "print",
+     "\n=================================================================================="
+    ],
+    [
+     "print",
+     " SOURCE CHANNEL SELECTION"
+    ],
+    [
+     "print",
+     "=================================================================================="
+    ],
+    [
+     "print",
+     "Channel numbers are FIXED for this run."
+    ],
+    [
+     "print",
+     "\nAVAILABLE CHANNELS"
+    ],
+    [
+     "print",
+     "------------------"
+    ],
+    [
+     "print",
+     "   1. 60"
+    ],
+    [
+     "print",
+     "   2. Alpha  @alpha"
+    ],
+    [
+     "print",
+     "   3. alpha"
+    ],
+    [
+     "print",
+     "   4. beta"
+    ],
+    [
+     "print",
+     "   5. From the dialog"
+    ],
+    [
+     "print",
+     "   6. Straße"
+    ],
+    [
+     "print",
+     "   7. STRASSE"
+    ],
+    [
+     "print",
+     "   8. Zed"
+    ],
+    [
+     "print",
+     "\nEnter the channel NUMBER, or type @username/channel link."
+    ],
+    [
+     "input",
+     "Source channel > "
+    ],
+    [
+     "input",
+     "Source channel > "
+    ],
+    [
+     "print",
+     "Enter a number from 1 to 8."
+    ],
+    [
+     "input",
+     "Source channel > "
+    ],
+    [
+     "print",
+     "Enter a number from 1 to 8."
+    ],
+    [
+     "input",
+     "Source channel > "
+    ],
+    [
+     "print",
+     "\nSelected source channel: alpha (number 3, id 20)"
+    ]
+   ],
+   "label": "choose by number",
+   "op": "choose",
+   "result": {
+    "ok": {
+     "id": 20,
+     "title": "alpha",
+     "username": null
+    }
+   },
+   "role": "Source"
+  },
+  {
+   "answers": [
+    "2",
+    "3",
+    "007"
+   ],
+   "blocked": [
+    10,
+    20
+   ],
+   "calls": [
+    [
+     "print",
+     "\nLoading Telegram channel list once..."
+    ],
+    [
+     "get_dialogs"
+    ],
+    [
+     "print",
+     "\n=================================================================================="
+    ],
+    [
+     "print",
+     " DESTINATION CHANNEL SELECTION"
+    ],
+    [
+     "print",
+     "=================================================================================="
+    ],
+    [
+     "print",
+     "Channel numbers are FIXED for this run."
+    ],
+    [
+     "print",
+     "Use the SAME fixed channel numbers shown above."
+    ],
+    [
+     "print",
+     "\nEnter the channel NUMBER, or type @username/channel link."
+    ],
+    [
+     "input",
+     "Destination channel > "
+    ],
+    [
+     "print",
+     "That is the SOURCE channel. Choose a different number."
+    ],
+    [
+     "input",
+     "Destination channel > "
+    ],
+    [
+     "print",
+     "That channel is already selected. Choose a different number."
+    ],
+    [
+     "input",
+     "Destination channel > "
+    ],
+    [
+     "print",
+     "\nSelected destination channel: STRASSE (number 7, id 80)"
+    ]
+   ],
+   "label": "choose a blocked number",
+   "op": "choose",
+   "result": {
+    "ok": {
+     "id": 80,
+     "title": "STRASSE",
+     "username": null
+    }
+   },
+   "role": "Destination",
+   "show": false,
+   "source": 10
+  },
+  {
+   "answers": [
+    "@nobody",
+    "@bad",
+    "@src",
+    "@other"
+   ],
+   "blocked": [
+    5
+   ],
+   "calls": [
+    [
+     "print",
+     "\nLoading Telegram channel list once..."
+    ],
+    [
+     "get_dialogs"
+    ],
+    [
+     "print",
+     "\n=================================================================================="
+    ],
+    [
+     "print",
+     " TRASH CHANNEL SELECTION"
+    ],
+    [
+     "print",
+     "=================================================================================="
+    ],
+    [
+     "print",
+     "Channel numbers are FIXED for this run."
+    ],
+    [
+     "print",
+     "\nAVAILABLE CHANNELS"
+    ],
+    [
+     "print",
+     "------------------"
+    ],
+    [
+     "print",
+     "   1. 60"
+    ],
+    [
+     "print",
+     "   2. Alpha  @alpha"
+    ],
+    [
+     "print",
+     "   3. alpha"
+    ],
+    [
+     "print",
+     "   4. beta"
+    ],
+    [
+     "print",
+     "   5. From the dialog"
+    ],
+    [
+     "print",
+     "   6. Straße"
+    ],
+    [
+     "print",
+     "   7. STRASSE"
+    ],
+    [
+     "print",
+     "   8. Zed"
+    ],
+    [
+     "print",
+     "\nEnter the channel NUMBER, or type @username/channel link."
+    ],
+    [
+     "input",
+     "trash channel > "
+    ],
+    [
+     "get_entity",
+     "@nobody"
+    ],
+    [
+     "print",
+     "Could not open channel: ValueError: Cannot find any entity corresponding to \"@nobody\""
+    ],
+    [
+     "input",
+     "trash channel > "
+    ],
+    [
+     "get_entity",
+     "@bad"
+    ],
+    [
+     "print",
+     "Could not open channel: RuntimeError: flood"
+    ],
+    [
+     "input",
+     "trash channel > "
+    ],
+    [
+     "get_entity",
+     "@src"
+    ],
+    [
+     "print",
+     "That is the SOURCE channel. Choose another channel."
+    ],
+    [
+     "input",
+     "trash channel > "
+    ],
+    [
+     "get_entity",
+     "@other"
+    ],
+    [
+     "print",
+     "\nSelected trash channel: T (id 6)"
+    ]
+   ],
+   "entities": {
+    "@bad": {
+     "class": "RuntimeError",
+     "text": "flood"
+    },
+    "@other": {
+     "id": 6,
+     "title": "T"
+    },
+    "@src": {
+     "id": 5,
+     "title": "S"
+    }
+   },
+   "label": "choose by name",
+   "op": "choose",
+   "result": {
+    "ok": {
+     "id": 6,
+     "title": "T",
+     "username": null
+    }
+   },
+   "role": "trash",
+   "source": 5
+  },
+  {
+   "answers": [
+    "@o",
+    "@u"
+   ],
+   "blocked": [
+    6
+   ],
+   "calls": [
+    [
+     "print",
+     "\nLoading Telegram channel list once..."
+    ],
+    [
+     "get_dialogs"
+    ],
+    [
+     "print",
+     "\n=================================================================================="
+    ],
+    [
+     "print",
+     " TRASH CHANNEL SELECTION"
+    ],
+    [
+     "print",
+     "=================================================================================="
+    ],
+    [
+     "print",
+     "Channel numbers are FIXED for this run."
+    ],
+    [
+     "print",
+     "\nAVAILABLE CHANNELS"
+    ],
+    [
+     "print",
+     "------------------"
+    ],
+    [
+     "print",
+     "   1. 60"
+    ],
+    [
+     "print",
+     "   2. Alpha  @alpha"
+    ],
+    [
+     "print",
+     "   3. alpha"
+    ],
+    [
+     "print",
+     "   4. beta"
+    ],
+    [
+     "print",
+     "   5. From the dialog"
+    ],
+    [
+     "print",
+     "   6. Straße"
+    ],
+    [
+     "print",
+     "   7. STRASSE"
+    ],
+    [
+     "print",
+     "   8. Zed"
+    ],
+    [
+     "print",
+     "\nEnter the channel NUMBER, or type @username/channel link."
+    ],
+    [
+     "input",
+     "trash channel > "
+    ],
+    [
+     "get_entity",
+     "@o"
+    ],
+    [
+     "print",
+     "That channel is already selected. Choose another channel."
+    ],
+    [
+     "input",
+     "trash channel > "
+    ],
+    [
+     "get_entity",
+     "@u"
+    ],
+    [
+     "print",
+     "\nSelected trash channel: uu (id 7)"
+    ]
+   ],
+   "entities": {
+    "@o": {
+     "id": 6,
+     "title": "T"
+    },
+    "@u": {
+     "id": 7,
+     "title": null,
+     "username": "uu"
+    }
+   },
+   "label": "choose by name, already chosen",
+   "op": "choose",
+   "result": {
+    "ok": {
+     "id": 7,
+     "title": null,
+     "username": "uu"
+    }
+   },
+   "role": "trash"
+  },
+  {
+   "answers": [
+    "@n"
+   ],
+   "calls": [
+    [
+     "print",
+     "\nLoading Telegram channel list once..."
+    ],
+    [
+     "get_dialogs"
+    ],
+    [
+     "print",
+     "\n=================================================================================="
+    ],
+    [
+     "print",
+     " TRASH CHANNEL SELECTION"
+    ],
+    [
+     "print",
+     "=================================================================================="
+    ],
+    [
+     "print",
+     "Channel numbers are FIXED for this run."
+    ],
+    [
+     "print",
+     "\nAVAILABLE CHANNELS"
+    ],
+    [
+     "print",
+     "------------------"
+    ],
+    [
+     "print",
+     "   1. 60"
+    ],
+    [
+     "print",
+     "   2. Alpha  @alpha"
+    ],
+    [
+     "print",
+     "   3. alpha"
+    ],
+    [
+     "print",
+     "   4. beta"
+    ],
+    [
+     "print",
+     "   5. From the dialog"
+    ],
+    [
+     "print",
+     "   6. Straße"
+    ],
+    [
+     "print",
+     "   7. STRASSE"
+    ],
+    [
+     "print",
+     "   8. Zed"
+    ],
+    [
+     "print",
+     "\nEnter the channel NUMBER, or type @username/channel link."
+    ],
+    [
+     "input",
+     "trash channel > "
+    ],
+    [
+     "get_entity",
+     "@n"
+    ],
+    [
+     "print",
+     "\nSelected trash channel: 8 (id 8)"
+    ]
+   ],
+   "entities": {
+    "@n": {
+     "id": 8,
+     "title": "",
+     "username": null
+    }
+   },
+   "label": "choose by name without names",
+   "op": "choose",
+   "result": {
+    "ok": {
+     "id": 8,
+     "title": "",
+     "username": null
+    }
+   },
+   "role": "trash"
+  },
+  {
+   "answers": [
+    "@k"
+   ],
+   "calls": [
+    [
+     "print",
+     "\nLoading Telegram channel list once..."
+    ],
+    [
+     "get_dialogs"
+    ],
+    [
+     "print",
+     "\n=================================================================================="
+    ],
+    [
+     "print",
+     " SOURCE CHANNEL SELECTION"
+    ],
+    [
+     "print",
+     "=================================================================================="
+    ],
+    [
+     "print",
+     "Channel numbers are FIXED for this run."
+    ],
+    [
+     "print",
+     "\nAVAILABLE CHANNELS"
+    ],
+    [
+     "print",
+     "------------------"
+    ],
+    [
+     "print",
+     "   1. 60"
+    ],
+    [
+     "print",
+     "   2. Alpha  @alpha"
+    ],
+    [
+     "print",
+     "   3. alpha"
+    ],
+    [
+     "print",
+     "   4. beta"
+    ],
+    [
+     "print",
+     "   5. From the dialog"
+    ],
+    [
+     "print",
+     "   6. Straße"
+    ],
+    [
+     "print",
+     "   7. STRASSE"
+    ],
+    [
+     "print",
+     "   8. Zed"
+    ],
+    [
+     "print",
+     "\nEnter the channel NUMBER, or type @username/channel link."
+    ],
+    [
+     "input",
+     "Source channel > "
+    ],
+    [
+     "get_entity",
+     "@k"
+    ]
+   ],
+   "entities": {
+    "@k": {
+     "class": "KeyboardInterrupt",
+     "text": ""
+    }
+   },
+   "label": "choose, stopped",
+   "op": "choose",
+   "result": {
+    "error": [
+     "KeyboardInterrupt",
+     ""
+    ]
+   },
+   "role": "Source"
+  },
+  {
+   "answers": [
+    "2",
+    "3",
+    "1"
+   ],
+   "calls": [
+    [
+     "print",
+     "\nLoading Telegram channel list once..."
+    ],
+    [
+     "get_dialogs"
+    ],
+    [
+     "print",
+     "\n=================================================================================="
+    ],
+    [
+     "print",
+     " DEST CHANNEL SELECTION"
+    ],
+    [
+     "print",
+     "=================================================================================="
+    ],
+    [
+     "print",
+     "Channel numbers are FIXED for this run."
+    ],
+    [
+     "print",
+     "\nAVAILABLE CHANNELS"
+    ],
+    [
+     "print",
+     "------------------"
+    ],
+    [
+     "print",
+     "   1. 60"
+    ],
+    [
+     "print",
+     "   2. Alpha  @alpha  [SOURCE - DO NOT SELECT]"
+    ],
+    [
+     "print",
+     "   3. alpha  [ALREADY SELECTED - DO NOT SELECT]"
+    ],
+    [
+     "print",
+     "   4. beta"
+    ],
+    [
+     "print",
+     "   5. From the dialog"
+    ],
+    [
+     "print",
+     "   6. Straße"
+    ],
+    [
+     "print",
+     "   7. STRASSE"
+    ],
+    [
+     "print",
+     "   8. Zed"
+    ],
+    [
+     "print",
+     "\nEnter the channel NUMBER, or type @username/channel link."
+    ],
+    [
+     "input",
+     "DEST channel > "
+    ],
+    [
+     "print",
+     "That is the SOURCE channel. Choose a different number."
+    ],
+    [
+     "input",
+     "DEST channel > "
+    ],
+    [
+     "print",
+     "That channel is already selected. Choose a different number."
+    ],
+    [
+     "input",
+     "DEST channel > "
+    ],
+    [
+     "print",
+     "\nSelected dest channel: 60 (number 1, id 60)"
+    ]
+   ],
+   "exclude_id": 10,
+   "exclude_ids": [
+    20
+   ],
+   "label": "the older choice",
+   "op": "choose_channel",
+   "result": {
+    "ok": {
+     "id": 60,
+     "title": "",
+     "username": null
+    }
+   },
+   "role": "DEST"
+  },
+  {
+   "answers": [
+    "1"
+   ],
+   "calls": [
+    [
+     "print",
+     "\nLoading Telegram channel list once..."
+    ],
+    [
+     "get_dialogs"
+    ],
+    [
+     "print",
+     "\n=================================================================================="
+    ],
+    [
+     "print",
+     " DEST CHANNEL SELECTION"
+    ],
+    [
+     "print",
+     "=================================================================================="
+    ],
+    [
+     "print",
+     "Channel numbers are FIXED for this run."
+    ],
+    [
+     "print",
+     "\nAVAILABLE CHANNELS"
+    ],
+    [
+     "print",
+     "------------------"
+    ],
+    [
+     "print",
+     "   1. 60"
+    ],
+    [
+     "print",
+     "   2. Alpha  @alpha"
+    ],
+    [
+     "print",
+     "   3. alpha"
+    ],
+    [
+     "print",
+     "   4. beta"
+    ],
+    [
+     "print",
+     "   5. From the dialog"
+    ],
+    [
+     "print",
+     "   6. Straße"
+    ],
+    [
+     "print",
+     "   7. STRASSE"
+    ],
+    [
+     "print",
+     "   8. Zed"
+    ],
+    [
+     "print",
+     "\nEnter the channel NUMBER, or type @username/channel link."
+    ],
+    [
+     "input",
+     "DEST channel > "
+    ],
+    [
+     "print",
+     "\nSelected dest channel: 60 (number 1, id 60)"
+    ]
+   ],
+   "label": "the older choice, nothing excluded",
+   "op": "choose_channel",
+   "result": {
+    "ok": {
+     "id": 60,
+     "title": "",
+     "username": null
+    }
+   },
+   "role": "DEST"
+  },
+  {
+   "answers": [
+    "9",
+    " transfer "
+   ],
+   "calls": [
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM JOB MANAGER"
+    ],
+    [
+     "print",
+     " VERSION 9.9"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Start by choosing the type of job. The transfer workflow then asks for media type,\norientation, source-channel count, and destination before any scan/download work begins.\n"
+    ],
+    [
+     "print",
+     "  1. Transfer job — VIDEO/FILE source to VIDEO/FILE destination with orientation, duplicate policy and multi-source channel processing"
+    ],
+    [
+     "print",
+     "  2. Duplicate job — scan source channels for duplicate pairs/items and move older copies to the selected trash channel"
+    ],
+    [
+     "print",
+     "  3. Channel cleanup — repair missing thumbnail/metadata captions and remove orphaned thumbnail/image messages"
+    ],
+    [
+     "print",
+     "  0. Exit"
+    ],
+    [
+     "input",
+     "\nSelect module > "
+    ],
+    [
+     "print",
+     "Invalid selection. Choose 0-3."
+    ],
+    [
+     "input",
+     "\nSelect module > "
+    ]
+   ],
+   "label": "the menu",
+   "op": "menu",
+   "result": {
+    "ok": "Transfer"
+   }
+  },
+  {
+   "answers": [
+    "d"
+   ],
+   "calls": [
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM JOB MANAGER"
+    ],
+    [
+     "print",
+     " VERSION 9.9"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Start by choosing the type of job. The transfer workflow then asks for media type,\norientation, source-channel count, and destination before any scan/download work begins.\n"
+    ],
+    [
+     "print",
+     "  1. Transfer job — VIDEO/FILE source to VIDEO/FILE destination with orientation, duplicate policy and multi-source channel processing"
+    ],
+    [
+     "print",
+     "  2. Duplicate job — scan source channels for duplicate pairs/items and move older copies to the selected trash channel"
+    ],
+    [
+     "print",
+     "  3. Channel cleanup — repair missing thumbnail/metadata captions and remove orphaned thumbnail/image messages"
+    ],
+    [
+     "print",
+     "  0. Exit"
+    ],
+    [
+     "input",
+     "\nSelect module > "
+    ]
+   ],
+   "label": "the menu, duplicates",
+   "op": "menu",
+   "result": {
+    "ok": "Duplicate"
+   }
+  },
+  {
+   "answers": [
+    "3"
+   ],
+   "calls": [
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM JOB MANAGER"
+    ],
+    [
+     "print",
+     " VERSION 9.9"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Start by choosing the type of job. The transfer workflow then asks for media type,\norientation, source-channel count, and destination before any scan/download work begins.\n"
+    ],
+    [
+     "print",
+     "  1. Transfer job — VIDEO/FILE source to VIDEO/FILE destination with orientation, duplicate policy and multi-source channel processing"
+    ],
+    [
+     "print",
+     "  2. Duplicate job — scan source channels for duplicate pairs/items and move older copies to the selected trash channel"
+    ],
+    [
+     "print",
+     "  3. Channel cleanup — repair missing thumbnail/metadata captions and remove orphaned thumbnail/image messages"
+    ],
+    [
+     "print",
+     "  0. Exit"
+    ],
+    [
+     "input",
+     "\nSelect module > "
+    ]
+   ],
+   "label": "the menu, cleanup",
+   "op": "menu",
+   "result": {
+    "ok": "Cleanup"
+   }
+  },
+  {
+   "answers": [
+    "x",
+    " 0"
+   ],
+   "calls": [
+    [
+     "print",
+     "\n=============================================================================================="
+    ],
+    [
+     "print",
+     " TELEGRAM JOB MANAGER"
+    ],
+    [
+     "print",
+     " VERSION 9.9"
+    ],
+    [
+     "print",
+     "=============================================================================================="
+    ],
+    [
+     "print",
+     "Start by choosing the type of job. The transfer workflow then asks for media type,\norientation, source-channel count, and destination before any scan/download work begins.\n"
+    ],
+    [
+     "print",
+     "  1. Transfer job — VIDEO/FILE source to VIDEO/FILE destination with orientation, duplicate policy and multi-source channel processing"
+    ],
+    [
+     "print",
+     "  2. Duplicate job — scan source channels for duplicate pairs/items and move older copies to the selected trash channel"
+    ],
+    [
+     "print",
+     "  3. Channel cleanup — repair missing thumbnail/metadata captions and remove orphaned thumbnail/image messages"
+    ],
+    [
+     "print",
+     "  0. Exit"
+    ],
+    [
+     "input",
+     "\nSelect module > "
+    ],
+    [
+     "print",
+     "Invalid selection. Choose 0-3."
+    ],
+    [
+     "input",
+     "\nSelect module > "
+    ]
+   ],
+   "label": "the menu, exit",
+   "op": "menu",
+   "result": {
+    "ok": null
+   }
+  }
+ ],
+ "dialogs": [
+  {
+   "id": 30,
+   "title": "beta"
+  },
+  {
+   "id": 10,
+   "title": "Alpha",
+   "username": "alpha"
+  },
+  {
+   "id": 20,
+   "title": "alpha"
+  },
+  null,
+  {
+   "broadcast": false,
+   "id": 40,
+   "title": "Group"
+  },
+  {
+   "id": 10,
+   "title": "dup"
+  },
+  {
+   "id": 0,
+   "title": "zero"
+  },
+  {
+   "id": 50,
+   "name": "From the dialog",
+   "title": null
+  },
+  {
+   "id": 60,
+   "name": "",
+   "title": ""
+  },
+  {
+   "id": 70,
+   "title": "Straße"
+  },
+  {
+   "id": 80,
+   "title": "STRASSE"
+  },
+  {
+   "id": 90,
+   "title": "Zed",
+   "username": ""
+  }
+ ],
+ "misc": {
+  "photo": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "sessions": [
+   [
+    "<root>/s",
+    "<root>/legacy"
+   ],
+   [
+    "<root>/s"
+   ],
+   [
+    "<root>/S"
+   ],
+   [
+    "<root>/x/../s"
+   ]
+  ],
+  "thumb": [
+   "a.jpg",
+   "",
+   ""
+  ]
+ },
+ "state": [
+  {
+   "after": {},
+   "calls": [],
+   "default": {
+    "d": 1
+   },
+   "label": "no file",
+   "op": "load",
+   "path": "s.json",
+   "result": {
+    "ok": {
+     "d": 1
+    }
+   }
+  },
+  {
+   "after": {
+    "s.json": "{\"a\": [1, 2]}"
+   },
+   "calls": [],
+   "files": {
+    "s.json": {
+     "text": "{\"a\": [1, 2]}"
+    }
+   },
+   "label": "the file",
+   "op": "load",
+   "path": "s.json",
+   "result": {
+    "ok": {
+     "a": [
+      1,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "after": {
+    "s.json": "{\"a\": 1}",
+    "s.json.latest": "{\"a\": 2}"
+   },
+   "calls": [],
+   "files": {
+    "s.json": {
+     "mtime": 1000,
+     "text": "{\"a\": 1}"
+    },
+    "s.json.latest": {
+     "mtime": 2000,
+     "text": "{\"a\": 2}"
+    }
+   },
+   "label": "a newer sidecar",
+   "op": "load",
+   "path": "s.json",
+   "result": {
+    "ok": {
+     "a": 2
+    }
+   }
+  },
+  {
+   "after": {
+    "s.json": "{\"a\": 1}",
+    "s.json.latest": "{\"a\": 2}"
+   },
+   "calls": [],
+   "files": {
+    "s.json": {
+     "mtime": 3000,
+     "text": "{\"a\": 1}"
+    },
+    "s.json.latest": {
+     "mtime": 2000,
+     "text": "{\"a\": 2}"
+    }
+   },
+   "label": "an older sidecar",
+   "op": "load",
+   "path": "s.json",
+   "result": {
+    "ok": {
+     "a": 1
+    }
+   }
+  },
+  {
+   "after": {
+    "s.json": "{\"a\": 1}",
+    "s.json.latest": "{\"a\": 2}"
+   },
+   "calls": [],
+   "files": {
+    "s.json": {
+     "mtime": 2000,
+     "text": "{\"a\": 1}"
+    },
+    "s.json.latest": {
+     "mtime": 2000,
+     "text": "{\"a\": 2}"
+    }
+   },
+   "label": "equal times",
+   "op": "load",
+   "path": "s.json",
+   "result": {
+    "ok": {
+     "a": 1
+    }
+   }
+  },
+  {
+   "after": {
+    "s.json": "{\"a\": 1}",
+    "s.json.latest": "{"
+   },
+   "calls": [],
+   "files": {
+    "s.json": {
+     "mtime": 1000,
+     "text": "{\"a\": 1}"
+    },
+    "s.json.latest": {
+     "mtime": 2000,
+     "text": "{"
+    }
+   },
+   "label": "a broken newer sidecar",
+   "op": "load",
+   "path": "s.json",
+   "result": {
+    "ok": {
+     "a": 1
+    }
+   }
+  },
+  {
+   "after": {
+    "s.json.latest": "[3]"
+   },
+   "calls": [],
+   "files": {
+    "s.json.latest": {
+     "text": "[3]"
+    }
+   },
+   "label": "a sidecar alone",
+   "op": "load",
+   "path": "s.json",
+   "result": {
+    "ok": [
+     3
+    ]
+   }
+  },
+  {
+   "after": {
+    "s.json": "nope"
+   },
+   "calls": [
+    [
+     "db_log",
+     "Telegram Media Manager state read failed for <root>/s.json: JSONDecodeError",
+     "WARN"
+    ]
+   ],
+   "default": null,
+   "files": {
+    "s.json": {
+     "text": "nope"
+    }
+   },
+   "label": "a broken file",
+   "op": "load",
+   "path": "s.json",
+   "result": {
+    "ok": null
+   }
+  },
+  {
+   "after": {
+    "s.json": "nope"
+   },
+   "calls": [],
+   "db": false,
+   "files": {
+    "s.json": {
+     "text": "nope"
+    }
+   },
+   "label": "a broken file without a database",
+   "op": "load",
+   "path": "s.json",
+   "result": {
+    "ok": {}
+   }
+  },
+  {
+   "after": {
+    "s.json": "��\u0000"
+   },
+   "calls": [
+    [
+     "db_log",
+     "Telegram Media Manager state read failed for <root>/s.json: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte",
+     "WARN"
+    ]
+   ],
+   "files": {
+    "s.json": {
+     "hex": "ff fe 00"
+    }
+   },
+   "label": "a file that is not text",
+   "op": "load",
+   "path": "s.json",
+   "result": {
+    "ok": {}
+   }
+  },
+  {
+   "after": {
+    "s.json": "{�(�"
+   },
+   "calls": [
+    [
+     "db_log",
+     "Telegram Media Manager state read failed for <root>/s.json: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe2 in position 1: invalid continuation byte",
+     "WARN"
+    ]
+   ],
+   "files": {
+    "s.json": {
+     "hex": "7b e2 28 a1"
+    }
+   },
+   "label": "a broken continuation",
+   "op": "load",
+   "path": "s.json",
+   "result": {
+    "ok": {}
+   }
+  },
+  {
+   "after": {
+    "s.json": "{�"
+   },
+   "calls": [
+    [
+     "db_log",
+     "Telegram Media Manager state read failed for <root>/s.json: UnicodeDecodeError: 'utf-8' codec can't decode byte 0x80 in position 1: invalid start byte",
+     "WARN"
+    ]
+   ],
+   "files": {
+    "s.json": {
+     "hex": "7b 80"
+    }
+   },
+   "label": "a stray continuation byte",
+   "op": "load",
+   "path": "s.json",
+   "result": {
+    "ok": {}
+   }
+  },
+  {
+   "after": {
+    "s.json": "{\"�"
+   },
+   "calls": [
+    [
+     "db_log",
+     "Telegram Media Manager state read failed for <root>/s.json: UnicodeDecodeError: 'utf-8' codec can't decode bytes in position 2-3: unexpected end of data",
+     "WARN"
+    ]
+   ],
+   "files": {
+    "s.json": {
+     "hex": "7b 22 e2 82"
+    }
+   },
+   "label": "a cut character",
+   "op": "load",
+   "path": "s.json",
+   "result": {
+    "ok": {}
+   }
+  },
+  {
+   "after": {
+    "s.json": "{\"�"
+   },
+   "calls": [
+    [
+     "db_log",
+     "Telegram Media Manager state read failed for <root>/s.json: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe2 in position 2: unexpected end of data",
+     "WARN"
+    ]
+   ],
+   "files": {
+    "s.json": {
+     "hex": "7b 22 e2"
+    }
+   },
+   "label": "a cut start",
+   "op": "load",
+   "path": "s.json",
+   "result": {
+    "ok": {}
+   }
+  },
+  {
+   "after": {
+    "state.latest": "{\"x\": true}"
+   },
+   "calls": [],
+   "files": {
+    "state.latest": {
+     "text": "{\"x\": true}"
+    }
+   },
+   "label": "a file without a suffix",
+   "op": "load",
+   "path": "state",
+   "result": {
+    "ok": {
+     "x": true
+    }
+   }
+  },
+  {
+   "after": {
+    "config.json": "sealed",
+    "config.json.latest": "sealed"
+   },
+   "calls": [
+    [
+     "read_config",
+     "<root>/config.json.latest"
+    ]
+   ],
+   "files": {
+    "config.json": {
+     "mtime": 1000,
+     "text": "sealed"
+    },
+    "config.json.latest": {
+     "mtime": 2000,
+     "text": "sealed"
+    }
+   },
+   "label": "the settings file",
+   "op": "load",
+   "path": "config.json",
+   "result": {
+    "ok": {
+     "from": "vault"
+    }
+   }
+  },
+  {
+   "after": {
+    "config.json": "a",
+    "config.json.latest": "b"
+   },
+   "calls": [
+    [
+     "read_config",
+     "<root>/config.json"
+    ]
+   ],
+   "files": {
+    "config.json": {
+     "mtime": 1000,
+     "text": "a"
+    },
+    "config.json.latest": {
+     "mtime": 1000,
+     "text": "b"
+    }
+   },
+   "label": "the settings file, equal times",
+   "op": "load",
+   "path": "config.json",
+   "result": {
+    "ok": {
+     "from": "vault"
+    }
+   }
+  },
+  {
+   "after": {},
+   "calls": [],
+   "default": {
+    "none": 1
+   },
+   "label": "no settings file",
+   "op": "load",
+   "path": "config.json",
+   "result": {
+    "ok": {
+     "none": 1
+    }
+   }
+  },
+  {
+   "after": {
+    "s.json": "{\n  \"b\": [\n    1,\n    {\n      \"c\": \"é\"\n    }\n  ],\n  \"a\": {},\n  \"f\": 1.5,\n  \"e\": []\n}"
+   },
+   "calls": [],
+   "data": {
+    "a": {},
+    "b": [
+     1,
+     {
+      "c": "é"
+     }
+    ],
+    "e": [],
+    "f": 1.5
+   },
+   "data_text": "{\"b\": [1, {\"c\": \"é\"}], \"a\": {}, \"f\": 1.5, \"e\": []}",
+   "label": "save",
+   "op": "save",
+   "path": "s.json",
+   "result": {
+    "ok": null
+   }
+  },
+  {
+   "after": {
+    "s.json": "[\n  1\n]"
+   },
+   "calls": [],
+   "data": [
+    1
+   ],
+   "data_text": "[1]",
+   "files": {
+    "s.json": {
+     "text": "old"
+    },
+    "s.json.latest": {
+     "text": "older"
+    }
+   },
+   "label": "save over a file and its sidecar",
+   "op": "save",
+   "path": "s.json",
+   "result": {
+    "ok": null
+   }
+  },
+  {
+   "after": {
+    "s.json": null,
+    "s.json.latest": "{\n  \"held\": true\n}",
+    "s.json.tmp": "{\n  \"held\": true\n}"
+   },
+   "calls": [
+    [
+     "sleep",
+     0.15
+    ],
+    [
+     "sleep",
+     0.3
+    ],
+    [
+     "sleep",
+     0.44999999999999996
+    ],
+    [
+     "sleep",
+     0.6
+    ],
+    [
+     "sleep",
+     0.75
+    ],
+    [
+     "sleep",
+     0.8999999999999999
+    ],
+    [
+     "print",
+     "  WARNING: state file is locked; saved latest state to <root>/s.json.latest"
+    ]
+   ],
+   "data": {
+    "held": true
+   },
+   "data_text": "{\"held\": true}",
+   "files": {
+    "s.json": {
+     "dir": true
+    }
+   },
+   "label": "save while the file is held",
+   "op": "save",
+   "path": "s.json",
+   "result": {
+    "ok": null
+   }
+  },
+  {
+   "after": {},
+   "calls": [
+    [
+     "sleep",
+     0.15
+    ],
+    [
+     "sleep",
+     0.3
+    ],
+    [
+     "sleep",
+     0.44999999999999996
+    ],
+    [
+     "sleep",
+     0.6
+    ],
+    [
+     "sleep",
+     0.75
+    ],
+    [
+     "sleep",
+     0.8999999999999999
+    ],
+    [
+     "db_log",
+     "Telegram Media Manager state sidecar save failed for <root>/gone/s.json.latest: FileNotFoundError: [Errno 2] No such file or directory: '<root>/gone/s.json.latest'",
+     "WARN"
+    ]
+   ],
+   "data": {
+    "a": 1
+   },
+   "data_text": "{\"a\": 1}",
+   "label": "save into a missing folder",
+   "op": "save",
+   "path": "gone/s.json",
+   "result": {
+    "error": [
+     "FileNotFoundError",
+     "[Errno 2] No such file or directory: '<root>/gone/s.json.latest'"
+    ]
+   }
+  },
+  {
+   "after": {},
+   "calls": [
+    [
+     "sleep",
+     0.15
+    ],
+    [
+     "sleep",
+     0.3
+    ],
+    [
+     "sleep",
+     0.44999999999999996
+    ],
+    [
+     "sleep",
+     0.6
+    ],
+    [
+     "sleep",
+     0.75
+    ],
+    [
+     "sleep",
+     0.8999999999999999
+    ]
+   ],
+   "data": {
+    "a": 1
+   },
+   "data_text": "{\"a\": 1}",
+   "db": false,
+   "label": "save into a missing folder without a database",
+   "op": "save",
+   "path": "gone/s.json",
+   "result": {
+    "error": [
+     "FileNotFoundError",
+     "[Errno 2] No such file or directory: '<root>/gone/s.json.latest'"
+    ]
+   }
+  },
+  {
+   "after": {},
+   "calls": [
+    [
+     "write_config",
+     "<root>/config.json",
+     {
+      "api_id": 1
+     }
+    ]
+   ],
+   "data": {
+    "api_id": 1
+   },
+   "data_text": "{\"api_id\": 1}",
+   "label": "save the settings",
+   "op": "save",
+   "path": "config.json",
+   "result": {
+    "ok": null
+   }
+  }
+ ]
+}
