@@ -48,6 +48,7 @@ pub mod router_main;
 pub mod router_native;
 pub mod router_prepare;
 pub mod router_verify;
+pub mod runner_host;
 pub mod safe_move;
 pub mod send_copy;
 pub mod send_retry;
