@@ -357,7 +357,8 @@ Estimates assume one person working with Claude sessions, as so far. Each phase 
    - Batch 75 done (see the log): one source channel's candidates in a transfer job (`ax_telegram::transfer_candidates`).
    - Batch 76 done (see the log): a transfer job's run over its source channels (`ax_telegram::transfer_run`).
    - Batch 77 done (see the log): a transfer job put together, and one item moved on its own (`ax_telegram::transfer_job`).
-   - Batch 78 done (see the log): the channel cleanup job (`ax_telegram::channel_cleanup`). The vertical mobile mover (`vertical_mobile_mover_main`, `_vertical_mobile_scan_impl`) is next.
+   - Batch 78 done (see the log): the channel cleanup job (`ax_telegram::channel_cleanup`).
+   - Batch 79 done (see the log): the vertical mobile mover's entry (`ax_telegram::vertical_mover`; its scan was already `mover_scan`). Next is an inventory of what is left of `runner` and `telegram_media_manager`.
    - Batch 4 done (see the log): one long-lived Rust process (`ax-server tool serve`) takes Python's hand-overs, so a write costs a line on a pipe, not a process start.
 2. ~~**Migrations:** the 42 `_migrate_*` / `ensure_*` steps, one test per step:~~ Done (see the log, two batches):
    - run each old database through Python and through Rust, then compare the schema and every row;

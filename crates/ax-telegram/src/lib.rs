@@ -77,6 +77,7 @@ pub mod transfer_verified;
 pub mod transport;
 pub mod uploader;
 pub mod vertical_archiver;
+pub mod vertical_mover;
 
 use std::fmt;
 use std::future::Future;
