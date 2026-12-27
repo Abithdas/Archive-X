@@ -504,7 +504,7 @@ async fn powershell_delete(live: &Path) -> Result<(), String> {
 /// `delay` seconds apart (on Windows its read-only flag cleared first, and PowerShell tried on the 1st, 4th, 10th and last attempt);
 /// a failure puts it back under its name. True only once neither name is there. A failure, or a success found only after the last
 /// attempt, is logged with both names' state and the last error. `token` names the tombstone (Python's `uuid4().hex`).
-pub async fn delete_verified_source_file<P: Pause>(path: &Path, log: Option<&LogFn<'_>>, attempts: i64, delay: f64, pause: &P, token: &dyn Fn() -> String) -> bool {
+pub async fn delete_verified_source_file<P: Pause>(path: &Path, log: Option<&LogFn<'_>>, attempts: i64, delay: f64, pause: &P, token: &(dyn Fn() -> String + Sync)) -> bool {
     let target = path.to_path_buf();
     let say = |m: &str, level: &str| {
         if let Some(log) = log {

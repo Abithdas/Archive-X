@@ -7,6 +7,10 @@ contact sheets), Telegram's send, publish and checks, the delivery's record, the
 does from the report that closes the plan is recorded in order: its reports, logs, saved states, activities and telemetry, each
 stand-in's call, and Telegram's calls.
 
+The cases marked `real` are the recorded scenarios of the migration plan (Phase 4 step 7): the send, the contact sheet's publish, the
+delivery's check and the source's removal are Archive X's own, on the fake Telegram (only FFmpeg, the snapshots and the record stay
+stood in), and the messages left in the channel and the files left in the folder are recorded too.
+
 `crates/ax-telegram/tests/uploader_send.rs` replays them.
 
     python tools/parity/gen_uploader_send_vectors.py            # rewrite the cases
@@ -18,9 +22,12 @@ import asyncio
 import contextlib
 import copy
 import dataclasses
+import itertools
 import json
+import mimetypes
 import sys
 import tempfile
+import time
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -36,7 +43,7 @@ from gen_uploader_plan_vectors import DST, HD, MTIME_NS, TWO, WALL, WORLD, Async
 from gen_uploader_prepare_vectors import norm  # noqa: E402
 
 from telegram_archive.core import resource_registry, size_optimizer, split_files, upload_limits, video_locks  # noqa: E402
-from telegram_archive.engines import delivery_pipeline, preview_prefetch, telegram_sender, thumbnail_cache, transfer_progress  # noqa: E402
+from telegram_archive.engines import delivery_pipeline, preview_prefetch, telegram_sender, thumbnail_cache, transfer_progress, transfer_timing  # noqa: E402
 from telegram_archive.engines import uploader as u  # noqa: E402
 from telegram_archive.engines.telegram_sender import LocalVideoCoverError  # noqa: E402
 from telegram_archive.jobs.context import JobCancelled, JobSkipped  # noqa: E402
@@ -181,6 +188,12 @@ CASES = [
      "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5, "thumb_id": 6}}}},
     {"label": "a saved pair's own caption", "files": [TWO[1]], "blank_caption": True,
      "state": {"pending_delivery": {"{folder}/b.mp4": {"video_id": 5, "thumb_id": 6, "caption": "<i>b</i>"}}}},
+    {"label": "scenario: uploads checked and their sources deleted", "real": True},
+    {"label": "scenario: uploads checked, their sources kept by the setting", "real": True, "cfg": {"delete_local_after_delivery": False}},
+    {"label": "scenario: an upload whose cover Telegram drops, repaired", "real": True, "files": [TWO[1]],
+     "faults": [{"method": "send_media", "call": 1, "error": "uncovered"}]},
+    {"label": "scenario: an upload whose cover stays lost, its source kept", "real": True, "files": [TWO[1]],
+     "faults": [{"method": "send_media", "call": 1, "error": "uncovered"}, {"method": "edit_media", "call": 1, "error": "unpersisted"}]},
     {"label": "six failures summed up", "files": [{"name": f"f{i}.mp4", "size": 10 + i, "row": 20 + i} for i in range(6)],
      "send": {f"f{i}.mp4": [{"then": "fail"}] for i in range(6)}},
 ]
@@ -212,7 +225,7 @@ async def run_case(case: dict) -> dict:
         state = placed(case.get("state", {}), folder)
         cfg = placed({"folder": str(folder), **case.get("cfg", {})}, folder)
         job = {"detail": json.dumps(cfg), "destination_channel": str(DST)}
-        fake = FakeTelegram(WORLD)
+        fake = FakeTelegram({**WORLD, "faults": case.get("faults", [])})
         real_entity, real_messages = fake.get_entity, fake.get_messages
         phase = {"sending": False, "checkpoints": 0, "random": 5000, "uuid": 0, "sent": 0, "published": 0}
         sends = {k: list(v) for k, v in case.get("send", {}).items()}
@@ -235,7 +248,9 @@ async def run_case(case: dict) -> dict:
                 return None
             return SimpleNamespace(id=ids, video=True) if kind == "video" else SimpleNamespace(id=ids, document=None)
 
-        fake.get_entity, fake.get_messages = get_entity, get_messages
+        fake.get_entity = get_entity
+        if not case.get("real"):
+            fake.get_messages = get_messages
 
         def report(**kw):
             progress = kw.get("progress")
@@ -308,7 +323,20 @@ async def run_case(case: dict) -> dict:
 
         async def policy(client):
             got = await real_policy(client)
-            return dataclasses.replace(got, safe_limit_bytes=case["limit"]) if "limit" in case else got
+            phase["policy"] = dataclasses.replace(got, safe_limit_bytes=case["limit"]) if "limit" in case else got
+            return phase["policy"]
+
+        async def planned_policy(client):
+            return phase["policy"]   # the real send reads the plan's policy, as the Rust test seeds it
+
+        bits = itertools.count(1001)
+
+        class Timer:
+            def flood(self, seconds):
+                events.append(["flood", int(seconds)])
+
+            def reuse(self, ok):
+                pass
 
         def save_state(s):
             note(["save_state", sorted_sets(copy.deepcopy(s))])
@@ -500,6 +528,15 @@ async def run_case(case: dict) -> dict:
                    (split_files, "finalize_split_group", finalize),
                    (u, "secrets", SimpleNamespace(randbits=randbits)), (u, "uuid", SimpleNamespace(uuid4=uuid4))]
         ctx.save_state = save_state
+        if case.get("real"):
+            kept = {(delivery_pipeline, "send_local_video"), (delivery_pipeline, "publish_snapshot"), (delivery_pipeline, "verify_delivery"),
+                    (u, "_delete_verified_source_file")}
+            patches = [x for x in patches if (x[0], x[1]) not in kept] + [
+                (delivery_pipeline, "get_upload_policy", planned_policy),
+                (upload_limits, "get_upload_policy", planned_policy), (telegram_sender.secrets, "randbits", lambda n: next(bits)),
+                (transfer_timing, "TIMER", Timer()), (time, "monotonic", lambda: 100.0), (mimetypes, "guess_type", mimetypes.MimeTypes().guess_type)]
+            telegram_sender._UPLOAD_LEDGER.clear()
+            telegram_sender.CoverReuse.reset()
         saved = [(m, n, getattr(m, n)) for m, n, _ in patches]
         for m, n, f in patches:
             setattr(m, n, f)
@@ -512,6 +549,9 @@ async def run_case(case: dict) -> dict:
             for m, n, f in saved:
                 setattr(m, n, f)
         out = {**case, "given_state": case.get("state", {}), "result": result, "events": events, "calls": dict(sorted(fake.calls.items()))}
+        if case.get("real"):
+            out["left"] = [[k, v.get("document"), v.get("cover"), v.get("text", "")] for k, v in sorted(fake.channels[DST]["messages"].items())]
+            out["files_left"] = sorted(name for name in by_name if (folder / name).exists())
         out.pop("state", None)
         return signed(norm(out, folder))
 

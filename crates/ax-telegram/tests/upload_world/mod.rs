@@ -10,6 +10,11 @@ use std::sync::Mutex;
 use std::time::{Duration, UNIX_EPOCH};
 
 use ax_db::rusqlite::{params, Connection};
+use ax_telegram::cover::CoverReuse;
+use ax_telegram::fake::FakeTelegram;
+use ax_telegram::limits::{UploadPolicy, UploadPolicyCache};
+use ax_telegram::send_retry::{Pause, UploadLedger};
+use ax_telegram::transfer::TransferTimer;
 use ax_telegram::transfer_manager::TransferError;
 use ax_telegram::uploader::*;
 use serde_json::{json, Value};
@@ -52,6 +57,44 @@ pub struct Host<'a> {
     pub sending: AtomicBool,
     /// What the sends' stand-ins count (`uploader_send.rs`).
     pub counters: Mutex<Value>,
+    /// The fake, for the cases whose sends are Archive X's own (`real`).
+    pub api: Option<&'a FakeTelegram>,
+    /// The sender's state in those cases.
+    pub real: Real,
+}
+
+/// What a real send keeps between its calls: the request ids (`secrets.randbits`, from 1001 as the generator pins them), the upload
+/// ledger, the timer, the account's policy (the plan's, seeded once it is made) and the covers to reuse.
+pub struct Real {
+    pub pauses: Sleeps,
+    pub timer: Mutex<TransferTimer>,
+    pub bits: std::sync::atomic::AtomicU64,
+    pub ledger: Mutex<UploadLedger>,
+    pub policy: tokio::sync::Mutex<UploadPolicyCache>,
+    pub reuse: CoverReuse,
+}
+
+impl Default for Real {
+    fn default() -> Self {
+        Real {
+            pauses: Sleeps::default(),
+            timer: Mutex::new(TransferTimer::new()),
+            bits: std::sync::atomic::AtomicU64::new(1001),
+            ledger: Mutex::default(),
+            policy: tokio::sync::Mutex::new(UploadPolicyCache::seeded(UploadPolicy { premium: false, telegram_limit_bytes: 0, safe_limit_bytes: 0 }, 100.0)),
+            reuse: CoverReuse::default(),
+        }
+    }
+}
+
+/// The sender's own waits (Python's `asyncio.sleep` in `telegram_sender`, not the job's): counted, not slept.
+#[derive(Default)]
+pub struct Sleeps(pub Mutex<Vec<f64>>);
+
+impl Pause for Sleeps {
+    async fn sleep(&self, seconds: f64) {
+        self.0.lock().unwrap().push(seconds);
+    }
 }
 
 impl<'a> Host<'a> {
@@ -68,6 +111,8 @@ impl<'a> Host<'a> {
             checks: Mutex::new(Vec::new()),
             sending: AtomicBool::new(false),
             counters: Mutex::new(json!({})),
+            api: None,
+            real: Real::default(),
         }
     }
 }

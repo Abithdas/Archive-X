@@ -5,16 +5,25 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::Ordering;
 
+use ax_telegram::cover::{CoverError, Sending};
+use ax_telegram::delivery_pipeline::{publish_snapshot, send_local_video, verify_delivery, Delivered, LocalDelivery, Optimizer};
 use ax_telegram::fake::FakeTelegram;
+use ax_telegram::limits::UploadPolicyCache;
+use ax_telegram::local_send::{SendError, Uploader, VideoMeta};
+use ax_telegram::part_upload::{NoPacing, ProgressFn, StatusFn};
+use ax_telegram::send_retry::Pause;
+use ax_telegram::split::{SplitError, SplitVolumeSet};
+use ax_telegram::split_send::SplitTools;
 use ax_telegram::transfer_manager::TransferError;
 use ax_telegram::uploader::*;
-use ax_telegram::{Document, Message};
+use ax_telegram::{Document, Message, TelegramApi, TelegramError};
 use serde_json::{json, Value};
 
 mod upload_world;
 use upload_world::*;
 
 const CASES: &str = include_str!("uploader_send_cases.json");
+const DST: i64 = -1001000000010;
 
 fn text(p: &Path) -> Value {
     json!(p.to_string_lossy())
@@ -54,6 +63,98 @@ impl Host<'_> {
         let step = if steps.len() > 1 { steps.remove(0) } else { steps[0].clone() };
         c[format!("steps:{name}")] = json!(steps);
         step
+    }
+}
+
+/// The uploader's own pause between deletion attempts (`asyncio.sleep` in `engines/uploader.py`, the job's stand-in): an event.
+struct JobSleep<'h, 'a>(&'h Host<'a>);
+
+impl Pause for JobSleep<'_, '_> {
+    async fn sleep(&self, seconds: f64) {
+        self.0.push(json!(["sleep", seconds]));
+    }
+}
+
+impl Host<'_> {
+    fn api(&self) -> &FakeTelegram {
+        self.api.expect("a real case is given the fake")
+    }
+
+    fn uploader<'s>(&'s self, status: Option<&'s StatusFn<'s>>, bits: &'s (dyn Fn() -> u64 + Sync)) -> Uploader<'s, Sleeps, NoPacing> {
+        Uploader {
+            sending: Sending { pause: &self.real.pauses, timer: &self.real.timer, status, interval: 15.0 },
+            pacing: &NoPacing,
+            ledger: &self.real.ledger,
+            now: 100.0,
+            random_bits: bits,
+            policy: &self.real.policy,
+            profile: None,
+            reuse: &self.real.reuse,
+        }
+    }
+
+    fn bit(&self) -> u64 {
+        self.real.bits.fetch_add(1, Ordering::SeqCst)
+    }
+
+    /// `delivery_pipeline.send_local_video(client, destination, path, sheet, …)` itself, on the fake.
+    async fn real_send(&self, send: &VideoSend<'_>, progress: &ProgressFn<'_>, status: &StatusFn<'_>) -> Result<SentVideo, SendFailure> {
+        let bits = || self.bit();
+        let up = self.uploader(Some(status), &bits);
+        let m = send.meta;
+        let meta =
+            VideoMeta { width: m["width"].as_i64(), height: m["height"].as_i64(), duration: m["duration"].as_f64(), audio_codec: m["audio_codec"].as_str().map(str::to_string) };
+        let how = LocalDelivery {
+            path: send.video,
+            snapshot_path: send.contact_sheet,
+            caption: send.caption,
+            meta: &meta,
+            file_name: send.file_name,
+            split_upload: send.split_upload,
+            oversized_file_policy: None,
+            split_group_id: None,
+            part_callback: None,
+            message_random_id: Some(send.message_random_id),
+            baseline_message_id: Some(send.baseline_message_id),
+            progress: Some(progress),
+        };
+        let probe = |_: &Path| -> Result<VideoMeta, String> { panic!("the uploader gives the video's facts") };
+        match send_local_video(self.api(), &up, &NoTools, &NoOptimizer, DST, &how, &probe).await {
+            Ok(Delivered::Video(message)) => Ok(SentVideo { message, split: None }),
+            Ok(Delivered::Split(_)) => panic!("no scenario splits"),
+            Err(SendError::Cover(CoverError::LocalVideoCover { message, message_id })) => {
+                Err(SendFailure::Cover { message_id, error: TransferError::new("LocalVideoCoverError", message) })
+            }
+            Err(SendError::Telegram(TelegramError::FloodWait { seconds })) => Err(SendFailure::FloodWait(seconds as i64)),
+            Err(e) => Err(SendFailure::Other(TransferError::new(e.class(), e.to_string()))),
+        }
+    }
+}
+
+/// FFmpeg is not needed by a scenario's send: nothing is split or re-encoded.
+struct NoTools;
+
+impl SplitTools for NoTools {
+    async fn split(&self, _: &Path, _: &Path, _: i64, _: &str) -> Result<SplitVolumeSet, SplitError> {
+        panic!("no scenario splits")
+    }
+
+    async fn probe(&self, _: &Path) -> Result<VideoMeta, String> {
+        panic!("no scenario splits")
+    }
+}
+
+struct NoOptimizer;
+
+impl Optimizer for NoOptimizer {
+    fn ffmpeg(&self) -> Option<String> {
+        None
+    }
+
+    // not an `async fn`: that would hold the reporter (not `Send`) in the future the uploader awaits
+    #[allow(clippy::manual_async_fn)]
+    fn optimize(&self, _: &str, _: &Path, _: &Path, _: i64, _: &mut dyn FnMut(String)) -> impl std::future::Future<Output = Result<(PathBuf, Value), SendError>> {
+        async { panic!("no scenario re-encodes") }
     }
 }
 
@@ -185,6 +286,9 @@ impl SendHost for Host<'_> {
 
     async fn send_video(&self, send: &VideoSend<'_>, progress: &(dyn Fn(i64, i64) + Sync), status: &(dyn Fn(&str, i64) + Sync)) -> Result<SentVideo, SendFailure> {
         let name = send.video.file_name().unwrap().to_string_lossy().into_owned();
+        if self.flag("real") {
+            return self.real_send(send, progress, status).await;
+        }
         self.push(json!(["send_video", {"path": text(send.video), "sheet": text(send.contact_sheet), "caption": send.caption, "meta": send.meta,
                                          "file_name": send.file_name, "split_upload": send.split_upload, "message_random_id": send.message_random_id,
                                          "baseline_message_id": send.baseline_message_id}]));
@@ -214,6 +318,12 @@ impl SendHost for Host<'_> {
     }
 
     async fn publish_snapshot(&self, sheet: &Path, file_name: &str, random_id: i64, baseline: i64) -> Result<i64, TransferError> {
+        if self.flag("real") {
+            let bits = || self.bit();
+            let up = self.uploader(None, &bits);
+            let sent = publish_snapshot(self.api(), &up, DST, sheet, Some(file_name), Some(random_id), Some(baseline), None).await;
+            return sent.map(|m| m.id).map_err(|e| TransferError::new(e.class(), e.to_string()));
+        }
         self.push(json!(["publish", [text(sheet), file_name, random_id, baseline]]));
         let video = format!("{}.mp4", Path::new(file_name).file_stem().unwrap().to_string_lossy());
         let how = self.case.get("publish").and_then(|p| p.get(&video)).and_then(Value::as_str);
@@ -228,6 +338,9 @@ impl SendHost for Host<'_> {
     }
 
     async fn verify_delivery(&self, video_id: i64, thumb_id: i64, expected_name: &str) -> Result<(bool, String), TransferError> {
+        if self.flag("real") {
+            return Ok(verify_delivery(self.api(), DST, video_id, thumb_id, expected_name).await);
+        }
         self.push(json!(["verify_delivery", [video_id, thumb_id, expected_name]]));
         self.verified(expected_name)
     }
@@ -292,6 +405,10 @@ impl SendHost for Host<'_> {
     }
 
     async fn delete_source(&self, video: &Path) -> bool {
+        if self.flag("real") {
+            let log = |m: &str, level: &str| self.log(m, level);
+            return delete_verified_source_file(video, Some(&log), 20, 0.5, &JobSleep(self), &|| self.unique_name()).await;
+        }
         self.push(json!(["delete", text(video)]));
         !self.listed("delete_fails", video)
     }
@@ -326,9 +443,11 @@ async fn planned_videos_sent_as_python_sends_them() {
             fs::create_dir_all(folder.join("snaps")).unwrap();
             fs::write(folder.join("snaps").join(format!("{stem}.jpg")), b"snap").unwrap();
         }
-        let api = FakeTelegram::new(&c["world"]);
+        let mut world = c["world"].clone();
+        world["faults"] = case.get("faults").cloned().unwrap_or(json!([]));
+        let api = FakeTelegram::new(&world);
         let state = norm_text_back(case.get("given_state").unwrap_or(&json!({})), folder);
-        let host = Host::new(case, files, &c["hd"], wall, folder, state);
+        let host = Host { api: Some(&api), ..Host::new(case, files, &c["hd"], wall, folder, state) };
         host.counters.lock().unwrap()["split"] = c["split"].clone();
         let mut plan = plan_local_upload(&api, &conn, &host).await.unwrap_or_else(|e| panic!("{label}: {e:?}"));
         host.sending.store(true, Ordering::SeqCst);
@@ -339,6 +458,8 @@ async fn planned_videos_sent_as_python_sends_them() {
         if let Some(limit) = case.get("limit").and_then(Value::as_i64) {
             plan.policy.safe_limit_bytes = limit;
         }
+        // the real send reads the plan's policy (the generator pins Python's the same way)
+        *host.real.policy.lock().await = UploadPolicyCache::seeded(plan.policy, 100.0);
         let result = match send_planned_uploads(&api, &host, &mut plan).await {
             Ok(()) => json!({"ok": true}),
             Err(e) => json!({"error": e.class, "text": e.text}),
@@ -351,5 +472,28 @@ async fn planned_videos_sent_as_python_sends_them() {
         }
         assert_eq!(events.len(), want.len(), "{label}: events");
         assert_eq!(json!(api.calls()), case["calls"], "{label}: calls");
+        if case["real"] == true {
+            // the scenario's end: what the channel holds and which sources are still on disk
+            let held = api.held(DST);
+            let ids: Vec<i64> = held.iter().map(|h| h.0).collect();
+            let found = api.messages(DST, &ids).await.unwrap();
+            let left: Vec<Value> = held
+                .iter()
+                .zip(found)
+                .map(|(h, m)| {
+                    let m = m.unwrap();
+                    json!([h.0, h.1, m.document.and_then(|d| d.cover), m.text])
+                })
+                .collect();
+            assert_eq!(json!(left), case["left"], "{label}: the channel");
+            let mut on_disk: Vec<String> = case_files(case, &c).into_iter().filter(|n| folder.join(n).exists()).collect();
+            on_disk.sort();
+            assert_eq!(json!(on_disk), case["files_left"], "{label}: the folder");
+        }
     }
+}
+
+fn case_files(case: &Value, c: &Value) -> Vec<String> {
+    let files = case.get("files").and_then(Value::as_array).cloned().unwrap_or_else(|| c["two"].as_array().unwrap().clone());
+    files.iter().map(|f| Path::new(f["name"].as_str().unwrap()).file_name().unwrap().to_string_lossy().into_owned()).collect()
 }
